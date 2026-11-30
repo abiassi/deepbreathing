@@ -16,7 +16,6 @@ export function LocalizedHomeResonance({
       apiKey={process.env.NEXT_PUBLIC_GEMINI_API_KEY}
       className="flex-1 min-h-[60vh] w-full overflow-hidden lg:min-h-screen"
       defaultMode={"Box Breathing" as ModeName}
-      noMobileBottomPad
       locale={locale}
       localizedRoutePaths={localizedRoutePaths}
       modeDisplayName={modeDisplayName}
