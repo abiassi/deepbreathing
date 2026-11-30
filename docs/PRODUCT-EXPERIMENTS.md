@@ -84,6 +84,8 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - Added localized phrases across all 7 runtime locales (`en`, `es`, `fr`, `de`, `pt`, `ja`, `it`).
 - Instrumented GA4 events: `sound_preset_selected` (`preset`, `previous_preset`, `mode`, `is_running`) and `breath_pace_calibrated` (`mode`, `exhale_seconds`, `multiplier`).
 
+**Refinement (2026-11-30):** Added a compact master **Volume** slider (`0%–100%`, 5% step) inside the Sound section backed by `AudioService.setMasterVolume(volume)` (scaling all layers via `masterGain` without fighting `toggleMute`), persisted in `resonance_settings` (default `1.0`). Dragging to `0%` mutes cleanly and syncs the inline icon; dragging up from `Off` restores the last active sound preset.
+
 **Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), 2026-11-11 refresh):**
 - 7d GA4 (2026-11-04 to 2026-11-10): `page_viewed_breathing` 500 users (Web 274), `breathing_session_start` 203 users (Web 118; viewed → start 40.6% all / 43.1% web), `breathing_session_end` 191 users (start → end 94.1% all / 97.5% web), `conversion_signup_completed` 14 users (11.0% of prompt-shown).
 - 28d GA4 (2026-10-14 to 2026-11-10): 799 starters / 1,581 start events; 39.2% completed share of starts (620 completed events / 342 users); `binaural_toggled` 15 users / 35 events (<2% of starters).
@@ -116,6 +118,8 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - Render a compact 4-pill intent bar (`HeroIntentPills`) inside `FadingHeroTitle` on the English homepage (`!renderContext`, omitted on localized homepages until translated copy is added). Clicking a pill switches the live orb's mode via the `resonance:select-mode` / `resonance:state` DOM event bridge (and sets a 60s duration for `1-min reset · Sigh`), stays on the homepage, and emits GA4 `mode_switch` with `{ from_mode, to_mode, source: 'hero_intent_pill' }`.
 - Keep the hero overlay `pointer-events-none` outside interactive buttons/links (and disable pointer events across `.resonance-hero-fade` while running) so the orb remains tappable on 375px mobile viewports.
 
+**Refinement (2026-11-30):** Removed the 4 `HeroIntentPills` from the homepage hero and removed the cadence numbers (`· 4-4-4-4`) from `[data-active-pattern-tag]` to keep the hero calm and uncluttered. Replaced them with subtle `<` / `>` chevron stepper buttons flanking the simplified `• Mode` pill directly above the orb (`!isRunning && !embedMode && !isProtocolMode`), cycling cleanly through the quick-mode list in-place on both English and localized pages and emitting `mode_switch` with `{ from_mode, to_mode, source: 'pattern_stepper' }`.
+
 **Pre-committed success criteria:**
 - **Primary metrics (14-day mature post-deploy window, English homepage + all web breathing pages):**
   - ✅ **Success** if `viewed → start` rises by **≥ +5 pp** (from 40.6% to **≥ 45.6%**) OR `mode_switch` reaches **≥ 8%** of `page_viewed_breathing` users, while the start-rate guardrail holds.
@@ -137,6 +141,8 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - Wired smooth wall-clock session progress (`0..1`) in `Resonance.tsx` into `Visualizer` for timed sessions (`selectedDuration > 0`), freezing/hiding on pause and resetting on stop/completion/duration change.
 - Added an inline Silent-Desk / Sound Status pill beneath the duration chips in `Resonance.tsx` with `Volume2` / `VolumeX` icon and localized labels (`Sound on` / `Visual only · Muted` across all 7 locales in `runtime-phrases.ts`). Tapping toggles mute immediately without opening Settings and emits `player_mute_toggled` (`{ muted, source: 'player_pill' | 'settings_drawer', mode, running }`). While running, the duration chips fade cleanly without shifting the orb and the sound pill softens to low opacity while remaining accessible.
 - Fixed `AudioService` (`packages/audio/src/audioService.ts`) so pre-session muting initializes `masterGain` to `0` (preventing sound-guide playback when starting muted), allows visual-only sessions even when autoplay blocks audio, and smoothly restores ambient bed gains if unmuted mid-session.
+
+**Refinement (2026-11-30):** Simplified `[data-sound-pill]` beneath the duration chips from a text pill to a compact icon-only circular button (`Volume2` / `VolumeX`), preserving the localized labels as `aria-label` and `title` tooltip, soft running opacity (`opacity-45 hover:opacity-90`), `player_mute_toggled` tracking, and bidirectional sync with Quick Controls sound presets and volume.
 
 **Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), Nov 4–10, 2026 GA4 7-day refresh):**
 

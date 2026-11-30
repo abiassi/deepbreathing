@@ -272,6 +272,33 @@ describe('AudioService lifecycle safety', () => {
 
     expect((service as unknown as { activeCueBuses: Set<unknown> }).activeCueBuses.size).toBe(0);
   });
+
+  it('scales masterGain cleanly with setMasterVolume without fighting toggleMute', async () => {
+    const context = new FakeContext();
+    const service = createService(context);
+
+    // Pre-context volume should be applied when output chain builds.
+    service.setMasterVolume(0.65);
+    expect(service.getMasterVolume()).toBe(0.65);
+    await service.startDrone('#e11d48');
+
+    const masterGain = (service as unknown as { masterGain: FakeGain }).masterGain;
+    expect(masterGain.gain.value).toBeCloseTo(0.65, 5);
+
+    // Muting drops gain to 0; unmuting restores the saved volume, not 1.
+    service.toggleMute(true);
+    expect(masterGain.gain.value).toBe(0);
+    service.setMasterVolume(0.4);
+    expect(masterGain.gain.value).toBe(0);
+    service.toggleMute(false);
+    expect(masterGain.gain.value).toBeCloseTo(0.4, 5);
+
+    // Clamping boundaries.
+    service.setMasterVolume(1.5);
+    expect(masterGain.gain.value).toBe(1);
+    service.setMasterVolume(-0.2);
+    expect(masterGain.gain.value).toBe(0);
+  });
 });
 
 describe('sound guide phase plan', () => {

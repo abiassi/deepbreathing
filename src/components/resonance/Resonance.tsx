@@ -4,15 +4,17 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import dynamic from 'next/dynamic';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Volume2, VolumeX, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, VolumeX, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
 import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
 import { AudioService, type GuidePhaseKind } from '@resonance/audio';
 import { MAX_SPEED, MIN_SPEED, phaseDurationMs, remapPhaseStartMs } from '@resonance/domain';
 import Visualizer from './components/Visualizer';
 import {
+  DEFAULT_VOLUME,
   QuickControlsSheet,
   resolveInitialSoundPreset,
+  resolveInitialVolume,
   type SoundPreset,
   type ThemePreference,
 } from './components/QuickControlsSheet';
@@ -27,13 +29,8 @@ import {
   trackAccountMenuStatsEntryClick,
 } from './authenticated-practice-receipt';
 import {
-  RESONANCE_SELECT_MODE_EVENT,
-  RESONANCE_STATE_EVENT,
-  consumePendingResonanceMode,
   formatActivePatternTag,
-  isModeName,
-  type ResonanceSelectModeDetail,
-  type ResonanceStateDetail,
+  getStepperModes,
 } from './active-pattern-tag';
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
@@ -228,6 +225,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [soundPreset, setSoundPreset] = useState<SoundPreset>(() =>
     resolveInitialSoundPreset(null, binauralFromUrl)
   );
+  const [volume, setVolume] = useState<number>(DEFAULT_VOLUME);
   const [eyesClosed, setEyesClosed] = useState<boolean>(() => eyesClosedFromUrl ?? false);
   const [totalMinutes, setTotalMinutes] = useState(0);
   const [sessionsCompleted, setSessionsCompleted] = useState(0);
@@ -275,9 +273,22 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       if (!defaultMode && parsed.mode) setActiveMode(parsed.mode);
       if (parsed.speed) setSpeedMultiplier(parsed.speed);
       if (!defaultMode && parsed.color) setThemeColor(parsed.color);
-      const initialPreset = resolveInitialSoundPreset(parsed, binauralFromUrl);
+      const initialVolume = resolveInitialVolume(parsed);
+      const initialPreset =
+        initialVolume === 0 && binauralFromUrl !== true
+          ? 'off'
+          : resolveInitialSoundPreset(parsed, binauralFromUrl);
+      const resolvedVolume =
+        initialPreset !== 'off' && initialVolume === 0 ? DEFAULT_VOLUME : initialVolume;
       setSoundPreset(initialPreset);
-      getAudioService().toggleMute(initialPreset === 'off');
+      setVolume(resolvedVolume);
+      volumeRef.current = resolvedVolume;
+      if (resolvedVolume >= 0.15) {
+        lastAudibleVolumeRef.current = resolvedVolume;
+      }
+      const audio = getAudioService();
+      audio.setMasterVolume(resolvedVolume);
+      audio.toggleMute(initialPreset === 'off');
       if (eyesClosedFromUrl === undefined && typeof parsed.eyesClosed === 'boolean') {
         setEyesClosed(parsed.eyesClosed);
       }
@@ -376,14 +387,22 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const protocolPhaseStartRef = useRef<number>(0);
   const retentionStartRef = useRef<number>(0);
   const muted = soundPreset === 'off';
+  const activeModeRef = useRef<ModeName>(activeMode);
   const soundPresetRef = useRef<SoundPreset>(soundPreset);
   const lastActiveSoundPresetRef = useRef<Exclude<SoundPreset, 'off'>>(
     soundPreset === 'off' ? 'ambient' : soundPreset
   );
+  const volumeRef = useRef<number>(volume);
+  const lastAudibleVolumeRef = useRef<number>(DEFAULT_VOLUME);
   const isRunningRef = useRef<boolean>(isRunning);
+  activeModeRef.current = activeMode;
   soundPresetRef.current = soundPreset;
+  volumeRef.current = volume;
   if (soundPreset !== 'off') {
     lastActiveSoundPresetRef.current = soundPreset;
+  }
+  if (volume >= 0.15) {
+    lastAudibleVolumeRef.current = volume;
   }
   isRunningRef.current = isRunning;
   const [controlsOpen, setControlsOpen] = useState(false);
@@ -604,6 +623,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       color: themeColor,
       duration: selectedDuration,
       soundPreset,
+      volume,
       muted: soundPreset === 'off',
       binauralEnabled: soundPreset === 'deep',
       eyesClosed,
@@ -613,7 +633,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       onSettingsChange();
       syncSettings({ mode: activeMode, speed: speedMultiplier, duration: selectedDuration });
     }
-  }, [activeMode, speedMultiplier, themeColor, selectedDuration, soundPreset, eyesClosed, mounted, onSettingsChange, syncSettings]);
+  }, [activeMode, speedMultiplier, themeColor, selectedDuration, soundPreset, volume, eyesClosed, mounted, onSettingsChange, syncSettings]);
 
   useEffect(() => {
     if (serverStreak > 0) setCurrentStreak(serverStreak);
@@ -772,6 +792,14 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
 
     const audio = getAudioService();
+    if (nextPreset !== 'off' && volumeRef.current <= 0) {
+      const restoredVolume =
+        lastAudibleVolumeRef.current > 0 ? lastAudibleVolumeRef.current : DEFAULT_VOLUME;
+      volumeRef.current = restoredVolume;
+      setVolume(restoredVolume);
+      audio.setMasterVolume(restoredVolume);
+    }
+
     if (!isRunning) {
       audio.toggleMute(nextPreset === 'off');
       return;
@@ -812,6 +840,26 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       await startAmbientLayers(audio, nextPreset);
     })();
   }, [activeMode, getAudioService, isRunning, soundPreset, startAmbientLayers, startBinauralForActiveMode]);
+
+  const handleVolumeChange = useCallback((nextValue: number) => {
+    const clamped = Number.isFinite(nextValue)
+      ? Math.min(1, Math.max(0, Math.round(nextValue * 100) / 100))
+      : DEFAULT_VOLUME;
+    volumeRef.current = clamped;
+    setVolume(clamped);
+    if (clamped >= 0.15) {
+      lastAudibleVolumeRef.current = clamped;
+    }
+    const audio = getAudioService();
+    audio.setMasterVolume(clamped);
+    if (clamped <= 0) {
+      if (soundPresetRef.current !== 'off') {
+        handleSoundPresetChange('off', 'settings_drawer');
+      }
+    } else if (soundPresetRef.current === 'off') {
+      handleSoundPresetChange(lastActiveSoundPresetRef.current, 'settings_drawer');
+    }
+  }, [getAudioService, handleSoundPresetChange]);
 
   const handleSpeedChange = useCallback((nextSpeed: number) => {
     const clamped = Math.min(
@@ -1141,6 +1189,29 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     setAiReasoning(rec.explanation);
     handleStop();
   };
+
+  const handleStepMode = useCallback((direction: -1 | 1) => {
+    if (isRunning || isProtocolMode) return;
+    const currentMode = activeModeRef.current;
+    const modes = getStepperModes(initialMode, currentMode);
+    const currentIndex = modes.indexOf(currentMode);
+    const nextIndex = (currentIndex + direction + modes.length) % modes.length;
+    const nextMode = modes[nextIndex];
+    if (!nextMode || nextMode === currentMode) return;
+    activeModeRef.current = nextMode;
+    trackEvent('mode_switch', {
+      from_mode: currentMode,
+      to_mode: nextMode,
+      from: currentMode,
+      to: nextMode,
+      source: 'pattern_stepper',
+      origin_path: pathname,
+      destination_path: pathname,
+    });
+    setActiveMode(nextMode);
+    setAiReasoning(null);
+    setThemeColor(BREATHING_PATTERNS[nextMode].color);
+  }, [initialMode, isProtocolMode, isRunning, pathname]);
 
   const toggleMute = useCallback((source: 'player_pill' | 'settings_drawer' = 'player_pill') => {
     const nextPreset: SoundPreset = soundPreset === 'off' ? lastActiveSoundPresetRef.current : 'off';
@@ -1606,59 +1677,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [activeMode, isRunning, handleTogglePlay]);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !mounted) return;
-    document.body.dataset.resonanceMode = activeMode;
-    window.dispatchEvent(
-      new CustomEvent<ResonanceStateDetail>(RESONANCE_STATE_EVENT, {
-        detail: { mode: activeMode, duration: selectedDuration, running: isRunning },
-      })
-    );
-    return () => {
-      delete document.body.dataset.resonanceMode;
-    };
-  }, [activeMode, selectedDuration, isRunning, mounted]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !mounted) return;
-    const applyModeSelection = (detail: ResonanceSelectModeDetail | null | undefined) => {
-      if (!detail || !isModeName(detail.mode) || isRunning) return;
-      const nextMode = detail.mode;
-      if (nextMode !== activeMode) {
-        trackEvent('mode_switch', {
-          from_mode: activeMode,
-          to_mode: nextMode,
-          from: activeMode,
-          to: nextMode,
-          source: detail.source ?? 'hero_intent_pill',
-          origin_path: pathname,
-          destination_path: pathname,
-        });
-        setActiveMode(nextMode);
-        setAiReasoning(null);
-        setThemeColor(BREATHING_PATTERNS[nextMode].color);
-      }
-      if (typeof detail.duration === 'number' && selectedDuration !== detail.duration) {
-        handleDurationSelect(detail.duration);
-      }
-    };
-
-    const pending = consumePendingResonanceMode();
-    if (pending) {
-      applyModeSelection(pending);
-    }
-
-    const handleSelectModeEvent = (event: Event) => {
-      applyModeSelection((event as CustomEvent<ResonanceSelectModeDetail>).detail);
-      consumePendingResonanceMode();
-    };
-
-    window.addEventListener(RESONANCE_SELECT_MODE_EVENT, handleSelectModeEvent);
-    return () => {
-      window.removeEventListener(RESONANCE_SELECT_MODE_EVENT, handleSelectModeEvent);
-    };
-  }, [activeMode, handleDurationSelect, isRunning, mounted, pathname, selectedDuration]);
-
-  useEffect(() => {
     if (isAuthenticated) return;
     authenticatedReceiptFiredRef.current = false;
     setAuthenticatedReceipt(null);
@@ -1806,7 +1824,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       </header>
 
       <main
-        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-52'}`}
+        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-40'}`}
         style={dimmedStyle}
       >
         {isProtocolMode && isRunning && (
@@ -1824,19 +1842,52 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
         {!embedMode && (
           <div
-            data-active-pattern-tag
-            aria-live="polite"
-            aria-hidden={isRunning}
-            className={`mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 py-1 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-all duration-500 dark:border-border/40 dark:bg-card/40 ${
-              isRunning ? 'pointer-events-none -translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
+            data-active-pattern-controls
+            aria-hidden={isRunning || isProtocolMode}
+            className={`mb-4 inline-flex items-center gap-1.5 transition-all duration-500 ${
+              isRunning || isProtocolMode
+                ? 'pointer-events-none -translate-y-1 opacity-0'
+                : 'translate-y-0 opacity-100'
             }`}
           >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full transition-colors duration-500"
-              style={{ backgroundColor: themeColor }}
-            />
-            <span>{activePatternTag}</span>
+            <button
+              type="button"
+              data-mode-prev
+              onClick={() => handleStepMode(-1)}
+              disabled={isRunning || isProtocolMode}
+              tabIndex={isRunning || isProtocolMode ? -1 : 0}
+              aria-label={getSafePhrase('ui.previous_mode')}
+              title={getSafePhrase('ui.previous_mode')}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
+            >
+              <ChevronLeft size={14} aria-hidden="true" />
+            </button>
+
+            <div
+              data-active-pattern-tag
+              aria-live="polite"
+              className="inline-flex h-7 items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-colors duration-300 dark:border-border/40 dark:bg-card/40"
+            >
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
+                style={{ backgroundColor: themeColor }}
+              />
+              <span className="whitespace-nowrap">{activePatternTag}</span>
+            </div>
+
+            <button
+              type="button"
+              data-mode-next
+              onClick={() => handleStepMode(1)}
+              disabled={isRunning || isProtocolMode}
+              tabIndex={isRunning || isProtocolMode ? -1 : 0}
+              aria-label={getSafePhrase('ui.next_mode')}
+              title={getSafePhrase('ui.next_mode')}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
+            >
+              <ChevronRight size={14} aria-hidden="true" />
+            </button>
           </div>
         )}
 
@@ -1935,20 +1986,21 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             onClick={() => toggleMute('player_pill')}
             data-sound-pill
             data-muted={muted ? 'true' : 'false'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium shadow-sm backdrop-blur transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            aria-label={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
+            title={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               muted
                 ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card'
                 : 'border-border/50 bg-card/65 text-muted-foreground hover:bg-card/90 hover:text-card-foreground'
             } ${
-              isRunning ? 'opacity-45 hover:opacity-100 focus-visible:opacity-100' : 'opacity-100'
+              isRunning ? 'opacity-45 hover:opacity-90 focus-visible:opacity-100' : 'opacity-100'
             }`}
           >
             {muted ? (
-              <VolumeX size={13} className="shrink-0 opacity-90" aria-hidden="true" />
+              <VolumeX size={15} className="shrink-0 opacity-90" aria-hidden="true" />
             ) : (
-              <Volume2 size={13} className="shrink-0 opacity-80" aria-hidden="true" />
+              <Volume2 size={15} className="shrink-0 opacity-80" aria-hidden="true" />
             )}
-            <span>{muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}</span>
           </button>
         </div>
 
@@ -1989,6 +2041,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         themeColor={themeColor}
         soundPreset={soundPreset}
         onSoundPresetChange={handleSoundPresetChange}
+        volume={volume}
+        onVolumeChange={handleVolumeChange}
         speedMultiplier={speedMultiplier}
         onSpeedChange={handleSpeedChange}
         onCalibrateApply={handleCalibrateApply}
