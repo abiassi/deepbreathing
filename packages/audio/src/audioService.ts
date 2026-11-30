@@ -483,6 +483,7 @@ export class AudioService {
   private buildOutputChain() {
     if (!this.ctx) return;
     this.masterGain = this.ctx.createGain();
+    this.masterGain.gain.value = this.isMuted ? 0 : 1;
 
     // DynamicsCompressorNode is not implemented yet on react-native-audio-api
     // (it's on their roadmap). Where it's missing, a tanh WaveShaper soft-clip
@@ -834,7 +835,22 @@ export class AudioService {
   public toggleMute(muted: boolean) {
     this.isMuted = muted;
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setTargetAtTime(muted ? 0 : 1, this.ctx.currentTime, 0.1);
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.setTargetAtTime(muted ? 0 : 1, now, 0.1);
+      if (!muted) {
+        this.droneNodes.forEach((node) =>
+          node.gain.gain.setTargetAtTime(this.droneTargetGain(), now, 0.3)
+        );
+        this.binauralNodes.forEach((node) =>
+          node.gain.gain.setTargetAtTime(this.binauralTargetGain(), now, 0.3)
+        );
+        if (this.noiseNode) {
+          this.noiseNode.gain.gain.setTargetAtTime(this.pinkNoiseTargetGain(), now, 0.3);
+        }
+        if (this.subBassNode) {
+          this.subBassNode.gain.gain.setTargetAtTime(this.subBassTargetGain(), now, 0.3);
+        }
+      }
     }
   }
 

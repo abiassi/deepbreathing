@@ -24,6 +24,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | Date | Entry | Status |
 |------|-------|--------|
 | 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
+| 2026-11-30 | [Web player bar: silent-desk sound pill and orbiting session-progress dot](#2026-11-30-web-player-bar-silent-desk-sound-pill-and-orbiting-session-progress-dot) | 🔄 Implemented; PR pending |
 | 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🔄 Implemented; rolled out to all web visitors on merge |
 | 2026-11-14 | [Track mode changes through practice links](#2026-11-14-track-mode-changes-through-practice-links) | 🔄 Implemented locally; deployment pending |
 | 2026-11-13 | [Fit the iOS Modes sheet to its rows](#2026-11-13-fit-the-ios-modes-sheet-to-its-rows) | 🔄 Implemented locally; release pending |
@@ -90,6 +91,41 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
   - ⚪ **Inconclusive** otherwise (e.g., positive lift below thresholds or insufficient volume).
 
 **Measure-after:** 2026-12-14 (+14 days after 2026-11-30, plus GA4's 2-day maturation lag after deployment).
+
+---
+
+### 2026-11-30: Web player bar: silent-desk sound pill and orbiting session-progress dot
+
+**Status:** 🔄 Implemented locally on `feat/web-silent-desk-progress-dot`; PR against `main` pending.
+
+**Hypothesis:** Nearly 6 in 10 breathing-page viewers never start a session, and desktop visitors in quiet offices or shared spaces have no upfront way to tell whether pressing the orb will play audio or to start silently without opening Settings. Surfacing an inline Sound Status / Silent-Desk pill directly beneath the duration chips (`Sound on` / `Visual only · Muted`) removes audio-hesitation friction before start, while porting mobile's subtle clockwise orbiting session-progress dot (`data-session-dot`) onto the outer ring gives timed sessions calm, clockless progress feedback without adding numeric countdown clutter.
+
+**Exact change:**
+- Ported mobile's clockwise orbiting session-progress dot to web `Visualizer` (`src/components/resonance/components/Visualizer.tsx`), riding the outer circular ring border from 12 o'clock based on `progress` (0..1) and hidden when idle, `progress <= 0`, or open-ended.
+- Wired smooth wall-clock session progress (`0..1`) in `Resonance.tsx` into `Visualizer` for timed sessions (`selectedDuration > 0`), freezing/hiding on pause and resetting on stop/completion/duration change.
+- Added an inline Silent-Desk / Sound Status pill beneath the duration chips in `Resonance.tsx` with `Volume2` / `VolumeX` icon and localized labels (`Sound on` / `Visual only · Muted` across all 7 locales in `runtime-phrases.ts`). Tapping toggles mute immediately without opening Settings and emits `player_mute_toggled` (`{ muted, source: 'player_pill' | 'settings_drawer', mode, running }`). While running, the duration chips fade cleanly without shifting the orb and the sound pill softens to low opacity while remaining accessible.
+- Fixed `AudioService` (`packages/audio/src/audioService.ts`) so pre-session muting initializes `masterGain` to `0` (preventing sound-guide playback when starting muted), allows visual-only sessions even when autoplay blocks audio, and smoothly restores ambient bed gains if unmuted mid-session.
+
+**Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), Nov 4–10, 2026 GA4 7-day refresh):**
+
+| Metric | All | Web (Desktop) | Mobile |
+|---|---:|---:|---:|
+| `page_viewed_breathing` users | 500 | 274 | 226 |
+| `breathing_session_start` users | 203 | 118 | 85 |
+| `breathing_session_end` users | 191 | 115 | 76 |
+| **`viewed → start`** | **40.6%** | **43.1%** | **37.6%** |
+| **`start → end`** | **94.1%** | **97.5%** | **89.4%** |
+
+- **Mute usage baseline:** none prior to this change (`player_mute_toggled` is new instrumentation).
+
+**Pre-committed success criteria (14 full days post-deploy, minimum 500 `page_viewed_breathing` web users):**
+- **Primary metric:** Desktop/web `viewed → start` (`breathing_session_start` users ÷ `page_viewed_breathing` users) and overall `viewed → start`.
+- ✅ **Success** if desktop/web `viewed → start` rises by ≥ +3.0 pp above the 43.1% baseline (to ≥ 46.1%) OR overall `viewed → start` rises by ≥ +2.5 pp above 40.6% (to ≥ 43.1%), AND guardrails hold, AND `player_mute_toggled` (`source = player_pill`) shows real usage (≥ 2% of breathing-page viewers).
+- ❌ **Failed** if desktop/web `viewed → start` drops by ≥ 2.5 pp (to ≤ 40.6%), OR overall `start → end` drops by ≥ 3.0 pp below 94.1% (to ≤ 91.1%).
+- ⚪ **Inconclusive** otherwise, or if post-deploy volume is below 500 web `page_viewed_breathing` users (extend once by 14 days before calling).
+- **Guardrails:** overall `start → end` stays ≥ 91.1%; `prompt_shown → signup` does not regress materially; zero audio leaks when starting from `Visual only · Muted`; clean desktop (1280px), mobile (375px), and `/embed/box` layouts.
+
+**Measure-after:** 2026-12-14 (+14 days; allow +2 days GA4 maturation through 2026-12-16).
 
 ---
 

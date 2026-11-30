@@ -379,6 +379,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [instruction, setInstruction] = useState(() => runtimePhrases.resolve('session.ready_to_start').text);
   const [runtimeFallbackCount, setRuntimeFallbackCount] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
+  const [sessionProgress, setSessionProgress] = useState(0);
   // Duration of the just-completed session, frozen at completion. The live
   // `sessionSeconds` is reset to 0 in endSession, but the conversion prompt opens
   // ~1.5s later, so it needs this stable value to show the real session time
@@ -418,6 +419,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   // Mirror sessionSeconds into a ref so the rAF loop can read it without
   // re-creating the animate callback on every tick.
   const sessionSecondsRef = useRef<number>(0);
+  const sessionClockStartRef = useRef<number>(0);
+  const selectedDurationRef = useRef<number | null>(selectedDuration);
+  selectedDurationRef.current = selectedDuration;
   // Guards the signed-out conversion prompt to fire at most once per physical
   // session. endSession can run several times for one session (a manual
   // pause, an iOS background pause, then a timer auto-complete), and each such
@@ -679,6 +683,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const handleDurationSelect = useCallback((value: number | null) => {
     setSelectedDuration(value);
+    sessionClockStartRef.current = 0;
+    setSessionProgress(0);
     updateDurationParam(value);
   }, [updateDurationParam]);
 
@@ -814,7 +820,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         ...(soundGuideEnabled ? { sound: 'guide' } : {}),
       });
       if (hard) {
+        sessionClockStartRef.current = 0;
         setSessionSeconds(0);
+        setSessionProgress(0);
         setSessionId(null);
         setSessionCommittedSeconds(0);
       }
@@ -842,11 +850,19 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const audio = getAudioService();
     if (!isRunning) {
       setAuthenticatedReceipt(null);
-      // Resume audio context first (critical for mobile)
+      // Resume audio context first (critical for mobile). When muted for a
+      // visual-only session, allow playback even if autoplay blocks audio.
       const resumed = await audio.resume();
-      if (!resumed) {
+      if (!resumed && !muted) {
         setInstructionKey('session.tap_enable_sound');
         return;
+      }
+
+      sessionClockStartRef.current = Date.now() - (sessionSeconds * 1000);
+      if (typeof selectedDuration === 'number' && selectedDuration > 0) {
+        setSessionProgress(Math.min(Math.max(sessionSeconds / selectedDuration, 0), 1));
+      } else {
+        setSessionProgress(0);
       }
 
       setIsRunning(true);
@@ -965,7 +981,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopSoundGuide();
       setScale(0);
     }
-  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, binauralEnabled, eyesClosed, soundGuideEnabled, soundGuideBed, speedMultiplier]);
+  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, binauralEnabled, eyesClosed, soundGuideEnabled, soundGuideBed, speedMultiplier, muted]);
 
   const handleStop = () => {
     const audio = getAudioService();
@@ -1028,14 +1044,27 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     handleStop();
   };
 
-  const toggleMute = () => {
+  const toggleMute = useCallback((source: 'player_pill' | 'settings_drawer' = 'settings_drawer') => {
     const newMute = !muted;
     setMuted(newMute);
     getAudioService().toggleMute(newMute);
-  };
+    trackEvent('player_mute_toggled', {
+      muted: newMute,
+      source,
+      mode: activeMode,
+      running: isRunning,
+    });
+  }, [activeMode, getAudioService, isRunning, muted]);
 
   const animate = useCallback((time: number) => {
     if (!isRunning) return;
+
+    const activeDuration = selectedDurationRef.current;
+    if (typeof activeDuration === 'number' && activeDuration > 0 && sessionClockStartRef.current > 0) {
+      setSessionProgress(
+        Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / activeDuration, 0), 1)
+      );
+    }
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1151,6 +1180,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode) return;
+
+    const activeDuration = selectedDurationRef.current;
+    if (typeof activeDuration === 'number' && activeDuration > 0 && sessionClockStartRef.current > 0) {
+      setSessionProgress(
+        Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / activeDuration, 0), 1)
+      );
+    }
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1805,7 +1841,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
               ? getSafePhrase('ui.power_breath')
               : ''
           }
-          progress={0}
+          progress={
+            isRunning && typeof selectedDuration === 'number' && selectedDuration > 0
+              ? sessionProgress
+              : 0
+          }
           isRunning={isRunning}
           onClick={handleTogglePlay}
           interactionLabel={getSafePhrase(isRunning ? 'ui.pause_session' : 'ui.start_session')}
@@ -1849,13 +1889,21 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         )}
 
-        {!isRunning && (
-          <div className="mt-5 flex items-center gap-1.5">
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <div
+            className={`flex items-center gap-1.5 transition-all duration-500 ease-out ${
+              isRunning ? 'pointer-events-none translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
+            }`}
+            aria-hidden={isRunning}
+            data-duration-controls
+          >
             {durationOptions.filter(o => o.value !== null).map((option) => {
               const isSelected = selectedDuration === option.value;
               return (
                 <button
                   key={option.value ?? 'open'}
+                  type="button"
+                  tabIndex={isRunning ? -1 : 0}
                   onClick={() => handleDurationSelect(option.value)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                     isSelected
@@ -1868,7 +1916,28 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
               );
             })}
           </div>
-        )}
+
+          <button
+            type="button"
+            onClick={() => toggleMute('player_pill')}
+            data-sound-pill
+            data-muted={muted ? 'true' : 'false'}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium shadow-sm backdrop-blur transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              muted
+                ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card'
+                : 'border-border/50 bg-card/65 text-muted-foreground hover:bg-card/90 hover:text-card-foreground'
+            } ${
+              isRunning ? 'opacity-45 hover:opacity-100 focus-visible:opacity-100' : 'opacity-100'
+            }`}
+          >
+            {muted ? (
+              <VolumeX size={13} className="shrink-0 opacity-90" aria-hidden="true" />
+            ) : (
+              <Volume2 size={13} className="shrink-0 opacity-80" aria-hidden="true" />
+            )}
+            <span>{muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}</span>
+          </button>
+        </div>
 
         {isProtocolMode && protocolState.phase === ProtocolPhase.RetentionHold && protocolState.retentionTime >= WIM_HOF_PROTOCOL.retentionHoldMin && (
           <button
@@ -1921,7 +1990,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button
-                    onClick={toggleMute}
+                    onClick={() => toggleMute('settings_drawer')}
                     className={`flex flex-1 items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition ${muted ? 'bg-foreground text-background' : 'bg-card text-card-foreground'
                       }`}
                   >
