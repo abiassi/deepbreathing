@@ -1824,7 +1824,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       </header>
 
       <main
-        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-40'}`}
+        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-56'}`}
         style={dimmedStyle}
       >
         {isProtocolMode && isRunning && (
@@ -1837,57 +1837,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 {getSafePhrase('ui.breath_of', { current: protocolState.currentBreathIndex, total: WIM_HOF_PROTOCOL.powerBreathCount })}
               </div>
             )}
-          </div>
-        )}
-
-        {!embedMode && (
-          <div
-            data-active-pattern-controls
-            aria-hidden={isRunning || isProtocolMode}
-            className={`mb-4 inline-flex items-center gap-1.5 transition-all duration-500 ${
-              isRunning || isProtocolMode
-                ? 'pointer-events-none -translate-y-1 opacity-0'
-                : 'translate-y-0 opacity-100'
-            }`}
-          >
-            <button
-              type="button"
-              data-mode-prev
-              onClick={() => handleStepMode(-1)}
-              disabled={isRunning || isProtocolMode}
-              tabIndex={isRunning || isProtocolMode ? -1 : 0}
-              aria-label={getSafePhrase('ui.previous_mode')}
-              title={getSafePhrase('ui.previous_mode')}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
-            >
-              <ChevronLeft size={14} aria-hidden="true" />
-            </button>
-
-            <div
-              data-active-pattern-tag
-              aria-live="polite"
-              className="inline-flex h-7 items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-colors duration-300 dark:border-border/40 dark:bg-card/40"
-            >
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
-                style={{ backgroundColor: themeColor }}
-              />
-              <span className="whitespace-nowrap">{activePatternTag}</span>
-            </div>
-
-            <button
-              type="button"
-              data-mode-next
-              onClick={() => handleStepMode(1)}
-              disabled={isRunning || isProtocolMode}
-              tabIndex={isRunning || isProtocolMode ? -1 : 0}
-              aria-label={getSafePhrase('ui.next_mode')}
-              title={getSafePhrase('ui.next_mode')}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
-            >
-              <ChevronRight size={14} aria-hidden="true" />
-            </button>
           </div>
         )}
 
@@ -1953,7 +1902,58 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         )}
 
-        <div className="mt-5 flex flex-col items-center gap-2">
+        <div className="mt-5 flex flex-col items-center gap-2 sm:mt-6">
+          {!embedMode && (
+            <div
+              data-active-pattern-controls
+              aria-hidden={isRunning || isProtocolMode}
+              className={`inline-flex items-center gap-1.5 transition-all duration-500 ease-out ${
+                isRunning || isProtocolMode
+                  ? 'pointer-events-none translate-y-1 opacity-0'
+                  : 'translate-y-0 opacity-100'
+              }`}
+            >
+              <button
+                type="button"
+                data-mode-prev
+                onClick={() => handleStepMode(-1)}
+                disabled={isRunning || isProtocolMode}
+                tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                aria-label={getSafePhrase('ui.previous_mode')}
+                title={getSafePhrase('ui.previous_mode')}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
+              >
+                <ChevronLeft size={14} aria-hidden="true" />
+              </button>
+
+              <div
+                data-active-pattern-tag
+                aria-live="polite"
+                className="inline-flex h-7 items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-colors duration-300 dark:border-border/40 dark:bg-card/40"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
+                  style={{ backgroundColor: themeColor }}
+                />
+                <span className="whitespace-nowrap">{activePatternTag}</span>
+              </div>
+
+              <button
+                type="button"
+                data-mode-next
+                onClick={() => handleStepMode(1)}
+                disabled={isRunning || isProtocolMode}
+                tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                aria-label={getSafePhrase('ui.next_mode')}
+                title={getSafePhrase('ui.next_mode')}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
+              >
+                <ChevronRight size={14} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           <div
             className={`flex items-center gap-1.5 transition-all duration-500 ease-out ${
               isRunning ? 'pointer-events-none translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
