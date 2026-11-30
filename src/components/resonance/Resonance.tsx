@@ -430,8 +430,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const durationHoverOpenedAtRef = useRef<number>(0);
   const durationCloseTimeoutRef = useRef<number | null>(null);
   const [durationMetrics, setDurationMetrics] = useState<DurationMetrics | null>(null);
-  const modePillSizerRef = useRef<HTMLDivElement | null>(null);
-  const [modePillWidth, setModePillWidth] = useState<number | null>(null);
   const [dockTransitionsReady, setDockTransitionsReady] = useState(false);
   const modeStepDirectionRef = useRef<-1 | 1>(1);
   const lastPatternTagRef = useRef<string | null>(null);
@@ -1680,11 +1678,15 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       delete body.dataset.resonanceImmersive;
       document.documentElement.style.removeProperty('--immersive-color');
     }
+  }, [immersive, isRunning, themeColor]);
+
+  useEffect(() => {
     return () => {
-      delete body.dataset.resonanceImmersive;
+      if (typeof document === 'undefined') return;
+      delete document.body.dataset.resonanceImmersive;
       document.documentElement.style.removeProperty('--immersive-color');
     };
-  }, [immersive, isRunning, themeColor]);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -1845,11 +1847,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     () =>
       formatActivePatternTag({
         mode: activeMode,
-        initialMode,
         locale: runtimePhrases.locale,
-        modeDisplayName,
       }),
-    [activeMode, initialMode, runtimePhrases.locale, modeDisplayName]
+    [activeMode, runtimePhrases.locale]
   );
 
   const durationSummary = useMemo(() => {
@@ -1952,14 +1952,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           });
         }
       }
-
-      const modeSizerEl = modePillSizerRef.current;
-      if (modeSizerEl) {
-        const measuredModeWidth = Math.ceil(modeSizerEl.getBoundingClientRect().width);
-        if (measuredModeWidth > 0) {
-          setModePillWidth((prev) => (prev === measuredModeWidth ? prev : measuredModeWidth));
-        }
-      }
     };
 
     measure();
@@ -1969,7 +1961,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       observer = new ResizeObserver(measure);
       if (durationTrackRef.current) observer.observe(durationTrackRef.current);
       if (durationSummaryRef.current) observer.observe(durationSummaryRef.current);
-      if (modePillSizerRef.current) observer.observe(modePillSizerRef.current);
     }
 
     let cancelled = false;
@@ -1983,13 +1974,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       cancelled = true;
       observer?.disconnect();
     };
-  }, [mounted, activePatternTag, timedDurationOptions, durationSummary, hasCustomDuration, embedMode]);
+  }, [mounted, timedDurationOptions, durationSummary, hasCustomDuration]);
 
   useEffect(() => {
     if (!mounted || dockTransitionsReady) return;
-    const hasInitialMeasurements =
-      durationMetrics !== null && (embedMode || modePillWidth !== null);
-    if (!hasInitialMeasurements) return;
+    if (durationMetrics === null) return;
     let raf2 = 0;
     const raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
@@ -2000,7 +1989,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       window.cancelAnimationFrame(raf1);
       if (raf2) window.cancelAnimationFrame(raf2);
     };
-  }, [mounted, dockTransitionsReady, durationMetrics, embedMode, modePillWidth]);
+  }, [mounted, dockTransitionsReady, durationMetrics]);
 
   const activeDurationChip =
     selectedDuration !== null && durationMetrics
@@ -2230,101 +2219,79 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           className="relative mt-5 flex max-w-full flex-col items-center gap-2 px-3 sm:mt-6 sm:px-4"
         >
           {!embedMode && (
-            <>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden"
+            <div
+              data-active-pattern-controls
+              data-step-direction={modeLabelState.direction}
+              aria-hidden={isRunning || isProtocolMode}
+              className={`dock-mode-pill inline-flex w-[208px] max-w-[calc(100vw-2rem)] items-center justify-between overflow-hidden p-1 ${dockPillSurface} ${
+                isRunning || isProtocolMode
+                  ? 'pointer-events-none translate-y-1 opacity-0 blur-[2px] motion-reduce:translate-y-0 motion-reduce:blur-0'
+                  : 'translate-y-0 opacity-100 blur-0'
+              }`}
+            >
+              <button
+                type="button"
+                data-mode-prev
+                onClick={() => handleStepMode(-1)}
+                disabled={isRunning || isProtocolMode}
+                tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                aria-label={getSafePhrase('ui.previous_mode')}
+                title={getSafePhrase('ui.previous_mode')}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
               >
-                <div
-                  ref={modePillSizerRef}
-                  className={`inline-flex items-center p-1 ${dockPillBase}`}
-                >
-                  <span className="h-7 w-7 shrink-0" />
-                  <span className="inline-flex items-center gap-2 px-1.5 text-xs font-medium tracking-wide sm:px-2">
-                    <span className="h-2 w-2 shrink-0" />
-                    <span className="whitespace-nowrap">{activePatternTag}</span>
-                  </span>
-                  <span className="h-7 w-7 shrink-0" />
-                </div>
-              </div>
+                <ChevronLeft size={14} aria-hidden="true" />
+              </button>
 
               <div
-                data-active-pattern-controls
-                data-step-direction={modeLabelState.direction}
-                aria-hidden={isRunning || isProtocolMode}
-                style={modePillWidth !== null ? { width: `${modePillWidth}px` } : undefined}
-                className={`inline-flex max-w-full items-center overflow-hidden p-1 ${
-                  dockTransitionsReady ? 'dock-mode-pill-animated' : ''
-                } ${dockPillSurface} ${
-                  isRunning || isProtocolMode
-                    ? 'pointer-events-none translate-y-1 opacity-0 blur-[2px] motion-reduce:translate-y-0 motion-reduce:blur-0'
-                    : 'translate-y-0 opacity-100 blur-0'
-                }`}
+                data-active-pattern-tag
+                aria-live="polite"
+                className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden px-1.5 text-xs font-medium tracking-wide text-card-foreground/90"
               >
-                <button
-                  type="button"
-                  data-mode-prev
-                  onClick={() => handleStepMode(-1)}
-                  disabled={isRunning || isProtocolMode}
-                  tabIndex={isRunning || isProtocolMode ? -1 : 0}
-                  aria-label={getSafePhrase('ui.previous_mode')}
-                  title={getSafePhrase('ui.previous_mode')}
-                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
-                >
-                  <ChevronLeft size={14} aria-hidden="true" />
-                </button>
-
-                <div
-                  data-active-pattern-tag
-                  aria-live="polite"
-                  className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 px-1.5 text-xs font-medium tracking-wide text-card-foreground/90 sm:px-2"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full transition-[background-color] duration-[450ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:duration-200"
-                    style={{ backgroundColor: themeColor }}
-                  />
-                  <span className="relative inline-flex min-w-0 items-center">
-                    {modeLabelState.previous !== null && (
-                      <span
-                        key={`exit-${modeLabelState.key}`}
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap ${
-                          modeLabelState.direction > 0 ? 'dock-label-exit-next' : 'dock-label-exit-prev'
-                        }`}
-                      >
-                        {modeLabelState.previous}
-                      </span>
-                    )}
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full transition-[background-color] duration-[450ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:duration-200"
+                  style={{ backgroundColor: themeColor }}
+                />
+                <span className="relative inline-flex min-w-0 items-center">
+                  {modeLabelState.previous !== null && (
                     <span
-                      key={`enter-${modeLabelState.key}`}
-                      className={`block truncate whitespace-nowrap ${
-                        modeLabelState.key > 0
-                          ? modeLabelState.direction > 0
-                            ? 'dock-label-enter-next'
-                            : 'dock-label-enter-prev'
-                          : ''
+                      key={`exit-${modeLabelState.key}`}
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap ${
+                        modeLabelState.direction > 0 ? 'dock-label-exit-next' : 'dock-label-exit-prev'
                       }`}
                     >
-                      {modeLabelState.current || activePatternTag}
+                      {modeLabelState.previous}
                     </span>
+                  )}
+                  <span
+                    key={`enter-${modeLabelState.key}`}
+                    className={`block truncate whitespace-nowrap ${
+                      modeLabelState.key > 0
+                        ? modeLabelState.direction > 0
+                          ? 'dock-label-enter-next'
+                          : 'dock-label-enter-prev'
+                        : ''
+                    }`}
+                  >
+                    {modeLabelState.current || activePatternTag}
                   </span>
-                </div>
-
-                <button
-                  type="button"
-                  data-mode-next
-                  onClick={() => handleStepMode(1)}
-                  disabled={isRunning || isProtocolMode}
-                  tabIndex={isRunning || isProtocolMode ? -1 : 0}
-                  aria-label={getSafePhrase('ui.next_mode')}
-                  title={getSafePhrase('ui.next_mode')}
-                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
-                >
-                  <ChevronRight size={14} aria-hidden="true" />
-                </button>
+                </span>
               </div>
-            </>
+
+              <button
+                type="button"
+                data-mode-next
+                onClick={() => handleStepMode(1)}
+                disabled={isRunning || isProtocolMode}
+                tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                aria-label={getSafePhrase('ui.next_mode')}
+                title={getSafePhrase('ui.next_mode')}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
+              >
+                <ChevronRight size={14} aria-hidden="true" />
+              </button>
+            </div>
           )}
 
           <div className="flex max-w-full items-center justify-center">

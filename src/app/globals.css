@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --immersive-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(0, 0, 0, 0);
+}
+
+@property --visualizer-glow-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #e11d48;
+}
+
 :root {
   --background: 32 72% 97%;
   --foreground: 24 33% 12%;
@@ -117,7 +129,7 @@
 body {
   @apply bg-background text-foreground antialiased;
   font-feature-settings: "ss01" on, "case" on, "cv11" on;
-  transition: background-color 400ms ease, background-image 800ms ease;
+  transition: background-color 400ms ease, --immersive-color 450ms var(--dock-ease-out);
 }
 
 body[data-resonance-immersive="true"] {
@@ -296,9 +308,8 @@ body[data-resonance-running] .resonance-hero-fade * {
   --dock-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.dock-mode-pill-animated {
+.dock-mode-pill {
   transition:
-    width 240ms var(--dock-ease-out),
     opacity 260ms var(--dock-ease-out),
     transform 260ms var(--dock-ease-out),
     filter 260ms var(--dock-ease-out),
@@ -349,6 +360,21 @@ body[data-resonance-running] .resonance-hero-fade * {
     opacity 180ms var(--dock-ease-out),
     transform 180ms var(--dock-ease-out),
     filter 180ms var(--dock-ease-out);
+}
+
+.visualizer-glow-wash {
+  background: radial-gradient(
+    circle,
+    var(--visualizer-glow-color) 0%,
+    transparent 70%
+  );
+  background: radial-gradient(
+    circle,
+    var(--visualizer-glow-color) 0%,
+    color-mix(in srgb, var(--visualizer-glow-color) 42%, transparent) 38%,
+    transparent 70%
+  );
+  transition: --visualizer-glow-color 450ms var(--dock-ease-out);
 }
 
 .visualizer-orb-wash {
@@ -461,7 +487,11 @@ body[data-resonance-running] .resonance-hero-fade * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dock-mode-pill-animated {
+  body {
+    transition: background-color 200ms ease, --immersive-color 200ms ease;
+  }
+
+  .dock-mode-pill {
     transition:
       opacity 180ms ease,
       border-color 180ms ease,
@@ -495,6 +525,10 @@ body[data-resonance-running] .resonance-hero-fade * {
 
   .dock-mute-icon {
     transition: opacity 150ms ease;
+  }
+
+  .visualizer-glow-wash {
+    transition: --visualizer-glow-color 200ms ease;
   }
 
   .visualizer-orb-wash {

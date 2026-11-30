@@ -67,16 +67,16 @@ const Visualizer: React.FC<VisualizerProps> = ({
   };
 
   const glowStyle = useMemo(
-    () => ({
-      backgroundColor: accentColor,
-      filter: 'blur(50px)',
-      transform: `scale(${glowScale})`,
-      width: '180%',
-      height: '180%',
-      borderRadius: '50%',
-      opacity: 0.32 * lightIntensity,
-      willChange: 'transform, opacity'
-    }),
+    () =>
+      ({
+        '--visualizer-glow-color': accentColor,
+        transform: `scale(${glowScale})`,
+        width: '180%',
+        height: '180%',
+        borderRadius: '50%',
+        opacity: 0.42 * lightIntensity,
+        willChange: 'transform, opacity'
+      }) as React.CSSProperties,
     [accentColor, glowScale, lightIntensity]
   );
 
@@ -122,7 +122,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
       style={rootStyle}
     >
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <span className="visualizer-orb-wash block rounded-full" aria-hidden style={glowStyle} />
+        <span className="visualizer-glow-wash block shrink-0 rounded-full" aria-hidden style={glowStyle} />
       </div>
 
       <div
