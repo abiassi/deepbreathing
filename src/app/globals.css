@@ -285,4 +285,9 @@ body[data-resonance-immersive="true"] {
 body[data-resonance-running] .resonance-hero-fade {
     opacity: 0;
     transform: translateY(0.5rem);
+    pointer-events: none;
+}
+
+body[data-resonance-running] .resonance-hero-fade * {
+    pointer-events: none;
 }

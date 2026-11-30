@@ -447,19 +447,19 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                   )}
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:tracking-[0.22em]">
                       {getSafePhrase('ui.appearance')}
                     </span>
                     <div
                       role="radiogroup"
                       aria-label={getSafePhrase('ui.appearance')}
-                      className="inline-flex items-center gap-0.5 rounded-xl bg-muted/60 p-0.5 dark:bg-muted/30"
+                      className="inline-flex shrink-0 items-center gap-0.5 rounded-xl bg-muted/60 p-1 dark:bg-muted/30"
                     >
                       {(
                         [
-                          { id: 'light', icon: <Sun size={12} aria-hidden />, labelKey: 'ui.light' },
-                          { id: 'dark', icon: <Moon size={12} aria-hidden />, labelKey: 'ui.dark' },
-                          { id: 'system', icon: <Monitor size={12} aria-hidden />, labelKey: 'ui.system' },
+                          { id: 'light', icon: <Sun size={12} className="shrink-0" aria-hidden />, labelKey: 'ui.light' },
+                          { id: 'dark', icon: <Moon size={12} className="shrink-0" aria-hidden />, labelKey: 'ui.dark' },
+                          { id: 'system', icon: <Monitor size={12} className="shrink-0" aria-hidden />, labelKey: 'ui.system' },
                         ] as const
                       ).map((option) => {
                         const active = themePreference === option.id;
@@ -471,7 +471,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                             aria-checked={active}
                             data-appearance-option={option.id}
                             onClick={() => onThemePreferenceChange(option.id)}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-all ${
+                            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-medium transition-all sm:px-2.5 ${
                               active
                                 ? 'bg-background text-foreground shadow-sm dark:bg-card'
                                 : 'text-muted-foreground hover:text-card-foreground'

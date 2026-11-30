@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import dynamic from 'next/dynamic';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Volume2, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
+import { Volume2, VolumeX, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
 import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
 import { AudioService, type GuidePhaseKind } from '@resonance/audio';
@@ -26,6 +26,15 @@ import {
   AuthenticatedPracticeReceipt,
   trackAccountMenuStatsEntryClick,
 } from './authenticated-practice-receipt';
+import {
+  RESONANCE_SELECT_MODE_EVENT,
+  RESONANCE_STATE_EVENT,
+  consumePendingResonanceMode,
+  formatActivePatternTag,
+  isModeName,
+  type ResonanceSelectModeDetail,
+  type ResonanceStateDetail,
+} from './active-pattern-tag';
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
@@ -266,7 +275,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       if (!defaultMode && parsed.mode) setActiveMode(parsed.mode);
       if (parsed.speed) setSpeedMultiplier(parsed.speed);
       if (!defaultMode && parsed.color) setThemeColor(parsed.color);
-      setSoundPreset(resolveInitialSoundPreset(parsed, binauralFromUrl));
+      const initialPreset = resolveInitialSoundPreset(parsed, binauralFromUrl);
+      setSoundPreset(initialPreset);
+      getAudioService().toggleMute(initialPreset === 'off');
       if (eyesClosedFromUrl === undefined && typeof parsed.eyesClosed === 'boolean') {
         setEyesClosed(parsed.eyesClosed);
       }
@@ -364,9 +375,16 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   });
   const protocolPhaseStartRef = useRef<number>(0);
   const retentionStartRef = useRef<number>(0);
+  const muted = soundPreset === 'off';
   const soundPresetRef = useRef<SoundPreset>(soundPreset);
+  const lastActiveSoundPresetRef = useRef<Exclude<SoundPreset, 'off'>>(
+    soundPreset === 'off' ? 'ambient' : soundPreset
+  );
   const isRunningRef = useRef<boolean>(isRunning);
   soundPresetRef.current = soundPreset;
+  if (soundPreset !== 'off') {
+    lastActiveSoundPresetRef.current = soundPreset;
+  }
   isRunningRef.current = isRunning;
   const [controlsOpen, setControlsOpen] = useState(false);
   const [soundStatus, setSoundStatus] = useState<'unknown' | 'confirmed'>('unknown');
@@ -379,6 +397,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [instruction, setInstruction] = useState(() => runtimePhrases.resolve('session.ready_to_start').text);
   const [runtimeFallbackCount, setRuntimeFallbackCount] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
+  const [sessionProgress, setSessionProgress] = useState(0);
   // Duration of the just-completed session, frozen at completion. The live
   // `sessionSeconds` is reset to 0 in endSession, but the conversion prompt opens
   // ~1.5s later, so it needs this stable value to show the real session time
@@ -418,6 +437,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   // Mirror sessionSeconds into a ref so the rAF loop can read it without
   // re-creating the animate callback on every tick.
   const sessionSecondsRef = useRef<number>(0);
+  const sessionClockStartRef = useRef<number>(0);
+  const selectedDurationRef = useRef<number | null>(selectedDuration);
+  selectedDurationRef.current = selectedDuration;
   // Guards the signed-out conversion prompt to fire at most once per physical
   // session. endSession can run several times for one session (a manual
   // pause, an iOS background pause, then a timer auto-complete), and each such
@@ -664,6 +686,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const handleDurationSelect = useCallback((value: number | null) => {
     setSelectedDuration(value);
+    sessionClockStartRef.current = 0;
+    setSessionProgress(0);
     updateDurationParam(value);
   }, [updateDurationParam]);
 
@@ -724,9 +748,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
   }, [activeMode, eyesClosed, soundGuideBed, soundGuideEnabled, themeColor]);
 
-  const handleSoundPresetChange = useCallback((nextPreset: SoundPreset) => {
+  const handleSoundPresetChange = useCallback((nextPreset: SoundPreset, source: 'player_pill' | 'settings_drawer' = 'settings_drawer') => {
     if (nextPreset === soundPreset) return;
     const prevPreset = soundPreset;
+    if (nextPreset !== 'off') {
+      lastActiveSoundPresetRef.current = nextPreset;
+    }
     soundPresetRef.current = nextPreset;
     setSoundPreset(nextPreset);
     trackEvent('sound_preset_selected', {
@@ -735,6 +762,14 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       mode: activeMode,
       is_running: isRunning,
     });
+    if ((prevPreset === 'off') !== (nextPreset === 'off')) {
+      trackEvent('player_mute_toggled', {
+        muted: nextPreset === 'off',
+        source,
+        mode: activeMode,
+        running: isRunning,
+      });
+    }
 
     const audio = getAudioService();
     if (!isRunning) {
@@ -908,7 +943,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         ...(soundGuideEnabled ? { sound: 'guide' } : {}),
       });
       if (hard) {
+        sessionClockStartRef.current = 0;
         setSessionSeconds(0);
+        setSessionProgress(0);
         setSessionId(null);
         setSessionCommittedSeconds(0);
       }
@@ -946,6 +983,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           setInstructionKey('session.tap_enable_sound');
           return;
         }
+      }
+
+      sessionClockStartRef.current = Date.now() - (sessionSeconds * 1000);
+      if (typeof selectedDuration === 'number' && selectedDuration > 0) {
+        setSessionProgress(Math.min(Math.max(sessionSeconds / selectedDuration, 0), 1));
+      } else {
+        setSessionProgress(0);
       }
 
       setIsRunning(true);
@@ -1098,8 +1142,19 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     handleStop();
   };
 
+  const toggleMute = useCallback((source: 'player_pill' | 'settings_drawer' = 'player_pill') => {
+    const nextPreset: SoundPreset = soundPreset === 'off' ? lastActiveSoundPresetRef.current : 'off';
+    handleSoundPresetChange(nextPreset, source);
+  }, [handleSoundPresetChange, soundPreset]);
   const animate = useCallback((time: number) => {
     if (!isRunning) return;
+
+    const activeDuration = selectedDurationRef.current;
+    if (typeof activeDuration === 'number' && activeDuration > 0 && sessionClockStartRef.current > 0) {
+      setSessionProgress(
+        Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / activeDuration, 0), 1)
+      );
+    }
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1218,6 +1273,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode) return;
+
+    const activeDuration = selectedDurationRef.current;
+    if (typeof activeDuration === 'number' && activeDuration > 0 && sessionClockStartRef.current > 0) {
+      setSessionProgress(
+        Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / activeDuration, 0), 1)
+      );
+    }
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1544,6 +1606,59 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [activeMode, isRunning, handleTogglePlay]);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !mounted) return;
+    document.body.dataset.resonanceMode = activeMode;
+    window.dispatchEvent(
+      new CustomEvent<ResonanceStateDetail>(RESONANCE_STATE_EVENT, {
+        detail: { mode: activeMode, duration: selectedDuration, running: isRunning },
+      })
+    );
+    return () => {
+      delete document.body.dataset.resonanceMode;
+    };
+  }, [activeMode, selectedDuration, isRunning, mounted]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !mounted) return;
+    const applyModeSelection = (detail: ResonanceSelectModeDetail | null | undefined) => {
+      if (!detail || !isModeName(detail.mode) || isRunning) return;
+      const nextMode = detail.mode;
+      if (nextMode !== activeMode) {
+        trackEvent('mode_switch', {
+          from_mode: activeMode,
+          to_mode: nextMode,
+          from: activeMode,
+          to: nextMode,
+          source: detail.source ?? 'hero_intent_pill',
+          origin_path: pathname,
+          destination_path: pathname,
+        });
+        setActiveMode(nextMode);
+        setAiReasoning(null);
+        setThemeColor(BREATHING_PATTERNS[nextMode].color);
+      }
+      if (typeof detail.duration === 'number' && selectedDuration !== detail.duration) {
+        handleDurationSelect(detail.duration);
+      }
+    };
+
+    const pending = consumePendingResonanceMode();
+    if (pending) {
+      applyModeSelection(pending);
+    }
+
+    const handleSelectModeEvent = (event: Event) => {
+      applyModeSelection((event as CustomEvent<ResonanceSelectModeDetail>).detail);
+      consumePendingResonanceMode();
+    };
+
+    window.addEventListener(RESONANCE_SELECT_MODE_EVENT, handleSelectModeEvent);
+    return () => {
+      window.removeEventListener(RESONANCE_SELECT_MODE_EVENT, handleSelectModeEvent);
+    };
+  }, [activeMode, handleDurationSelect, isRunning, mounted, pathname, selectedDuration]);
+
+  useEffect(() => {
     if (isAuthenticated) return;
     authenticatedReceiptFiredRef.current = false;
     setAuthenticatedReceipt(null);
@@ -1557,6 +1672,17 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     if (p === BreathingPhase.Exhale) return getSafePhrase('phase.exhale');
     return getSafePhrase('phase.ready');
   };
+
+  const activePatternTag = useMemo(
+    () =>
+      formatActivePatternTag({
+        mode: activeMode,
+        initialMode,
+        locale: runtimePhrases.locale,
+        modeDisplayName,
+      }),
+    [activeMode, initialMode, runtimePhrases.locale, modeDisplayName]
+  );
 
   const durationSummary = useMemo(() => {
     if (selectedDuration === null) return getSafePhrase('ui.open');
@@ -1680,7 +1806,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       </header>
 
       <main
-        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : 'pb-44'}`}
+        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-52'}`}
         style={dimmedStyle}
       >
         {isProtocolMode && isRunning && (
@@ -1693,6 +1819,24 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 {getSafePhrase('ui.breath_of', { current: protocolState.currentBreathIndex, total: WIM_HOF_PROTOCOL.powerBreathCount })}
               </div>
             )}
+          </div>
+        )}
+
+        {!embedMode && (
+          <div
+            data-active-pattern-tag
+            aria-live="polite"
+            aria-hidden={isRunning}
+            className={`mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 py-1 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-all duration-500 dark:border-border/40 dark:bg-card/40 ${
+              isRunning ? 'pointer-events-none -translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full transition-colors duration-500"
+              style={{ backgroundColor: themeColor }}
+            />
+            <span>{activePatternTag}</span>
           </div>
         )}
 
@@ -1710,7 +1854,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
               ? getSafePhrase('ui.power_breath')
               : ''
           }
-          progress={0}
+          progress={
+            isRunning && typeof selectedDuration === 'number' && selectedDuration > 0
+              ? sessionProgress
+              : 0
+          }
           isRunning={isRunning}
           onClick={handleTogglePlay}
           interactionLabel={getSafePhrase(isRunning ? 'ui.pause_session' : 'ui.start_session')}
@@ -1754,13 +1902,21 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         )}
 
-        {!isRunning && (
-          <div className="mt-5 flex items-center gap-1.5">
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <div
+            className={`flex items-center gap-1.5 transition-all duration-500 ease-out ${
+              isRunning ? 'pointer-events-none translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
+            }`}
+            aria-hidden={isRunning}
+            data-duration-controls
+          >
             {durationOptions.filter(o => o.value !== null).map((option) => {
               const isSelected = selectedDuration === option.value;
               return (
                 <button
                   key={option.value ?? 'open'}
+                  type="button"
+                  tabIndex={isRunning ? -1 : 0}
                   onClick={() => handleDurationSelect(option.value)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                     isSelected
@@ -1773,7 +1929,28 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
               );
             })}
           </div>
-        )}
+
+          <button
+            type="button"
+            onClick={() => toggleMute('player_pill')}
+            data-sound-pill
+            data-muted={muted ? 'true' : 'false'}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium shadow-sm backdrop-blur transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              muted
+                ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card'
+                : 'border-border/50 bg-card/65 text-muted-foreground hover:bg-card/90 hover:text-card-foreground'
+            } ${
+              isRunning ? 'opacity-45 hover:opacity-100 focus-visible:opacity-100' : 'opacity-100'
+            }`}
+          >
+            {muted ? (
+              <VolumeX size={13} className="shrink-0 opacity-90" aria-hidden="true" />
+            ) : (
+              <Volume2 size={13} className="shrink-0 opacity-80" aria-hidden="true" />
+            )}
+            <span>{muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}</span>
+          </button>
+        </div>
 
         {isProtocolMode && protocolState.phase === ProtocolPhase.RetentionHold && protocolState.retentionTime >= WIM_HOF_PROTOCOL.retentionHoldMin && (
           <button

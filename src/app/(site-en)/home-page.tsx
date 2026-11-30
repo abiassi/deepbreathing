@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { AppStorePromotion } from "@/components/app-store-promotion";
 import { FadingHeroTitle } from "@/components/breathe/fading-hero-title";
+import { HeroIntentPills } from "@/components/home/hero-intent-pills";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LanguageSwitcherFooter } from "@/components/language-switcher-footer-lazy";
 import type { HomePageContent } from "@/i18n/content/bespoke/home/types";
@@ -241,11 +242,12 @@ export function HomePage({
         subtitle={content.hero.subtitle}
         headingLevel={content.hero.headingLevel === 2 ? 2 : 1}
       >
-        <div className="flex flex-wrap gap-4">
+        {!renderContext ? <HeroIntentPills /> : null}
+        <div className="pointer-events-none flex flex-wrap gap-4">
           <button
             type="button"
             data-resonance-start
-            className="inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-6 text-base shadow-none text-white hover:brightness-105 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-white/70"
+            className="pointer-events-auto inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-6 text-base shadow-none text-white hover:brightness-105 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-white/70"
             style={{
               backgroundColor: content.hero.startButton.color,
               boxShadow: content.hero.startButton.shadow,
@@ -255,7 +257,7 @@ export function HomePage({
           </button>
           <a
             href="#mode-picker"
-            className="inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-12 px-6 text-base"
+            className="pointer-events-auto inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-12 px-6 text-base"
           >
             {content.hero.actions.pickMode}
           </a>
@@ -275,10 +277,10 @@ export function HomePage({
           </div>
         </section>
         <div className={cn(
-          "pointer-events-none bottom-0 left-0 right-0 z-20 px-6 pb-20 sm:px-8 lg:absolute lg:inset-y-0 lg:right-auto lg:z-30 lg:flex lg:w-full lg:max-w-xl lg:flex-col lg:justify-center lg:px-6 lg:py-20",
+          "pointer-events-none bottom-0 left-0 right-0 z-20 px-6 pb-6 sm:px-8 sm:pb-16 lg:absolute lg:inset-y-0 lg:right-auto lg:z-30 lg:flex lg:w-full lg:max-w-xl lg:flex-col lg:justify-center lg:px-6 lg:py-20",
           renderContext?.locale === "it-IT" ? "relative -mt-40 lg:mt-0" : "absolute",
         )}>
-          <div className="pointer-events-auto">
+          <div className="pointer-events-none">
             {heroHeader}
           </div>
         </div>

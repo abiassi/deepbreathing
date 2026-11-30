@@ -24,6 +24,8 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | Date | Entry | Status |
 |------|-------|--------|
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
+| 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
+| 2026-11-30 | [Web player bar: silent-desk sound pill and orbiting session-progress dot](#2026-11-30-web-player-bar-silent-desk-sound-pill-and-orbiting-session-progress-dot) | 🔄 Implemented; PR pending |
 | 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🔄 Implemented; rolled out to all web visitors on merge |
 | 2026-11-14 | [Track mode changes through practice links](#2026-11-14-track-mode-changes-through-practice-links) | 🔄 Implemented locally; deployment pending |
 | 2026-11-13 | [Fit the iOS Modes sheet to its rows](#2026-11-13-fit-the-ios-modes-sheet-to-its-rows) | 🔄 Implemented locally; release pending |
@@ -75,7 +77,7 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 **Exact change:**
 - Extracted the right-hand Settings drawer from `src/components/resonance/Resonance.tsx` into `src/components/resonance/components/QuickControlsSheet.tsx` and `src/components/resonance/components/BreathCalibrator.tsx`.
-- Added 4 instant sound presets (`Off`, `Chimes`, `Ambient`, `Deep`) backed by `packages/audio/src/audioService.ts`, updating live audio smoothly mid-session and persisting `soundPreset` alongside backward-compatible `muted` and `binauralEnabled` booleans in `resonance_settings`.
+- Added 4 instant sound presets (`Off`, `Chimes`, `Ambient`, `Deep`) backed by `packages/audio/src/audioService.ts`, updating live audio smoothly mid-session, syncing with the inline Silent-Desk sound pill (`Off` ↔ `Visual only · Muted`, restoring the last active non-`Off` preset when unmuted), and persisting `soundPreset` alongside backward-compatible `muted` and `binauralEnabled` booleans in `resonance_settings`.
 - Added 3 pace presets (`Easier` 0.8× duration, `Standard` 1.0×, `Deeper` 1.3×), tucked the existing turtle-to-rabbit range slider into a collapsible `Fine-tune` disclosure, and added live progress-preserving pace remapping (`remapPhaseStartMs`).
 - Added inline hold-to-calibrate flow supporting pointer (mouse/touch) and keyboard (`Space`) hold with a 1.5s accidental-tap guard, 2.0s–12.0s exhale clamping, active-pattern cadence preview, and automatic persistence/sync via `speedMultiplier`.
 - Compacted Mode switching (`!isRunning && !locale`), Light/Dark/System appearance selector, and pattern stats summary so the default sheet fits cleanly on desktop (1280px) and mobile (375px).
@@ -95,6 +97,67 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - **Secondary signals to track:** distribution of chosen sound presets (`off` vs `chimes` vs `ambient` vs `deep`), median calibrated exhale seconds and multiplier, and day-1+ return rate for users who calibrate pace.
 
 **Measure-after:** 2026-12-14 (+14 days from 2026-11-30; allow GA4 two-day maturation through 2026-12-16 before final verdict).
+
+---
+
+### 2026-11-30: Web homepage above-the-fold intent pills and active pattern tag
+
+**Status:** 🔄 Implemented locally; deployment pending.
+
+**Hypothesis:** First-time homepage visitors currently see an unlabeled orb and must open Settings or scroll below the fold to discover which breathing pattern is active or switch to another technique. Showing the active pattern and cadence right above the orb (`Box Breathing · 4-4-4-4`) and adding a compact 4-pill intent bar inside the English hero (`Calm · Box`, `Sleep · 4-7-8`, `1-min reset · Sigh`, `Balance · Coherent`) reduces hesitation before pressing Start and makes mode selection discoverable above the fold without navigating away.
+
+**Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), Nov 4–10, 2026 7d snapshot and Oct 14–Nov 10, 2026 28d window):**
+
+- `viewed → start` (`breathing_session_start` users ÷ `page_viewed_breathing` users, 7d): **40.6%** overall (37.6% mobile, 43.1% web; 203 starters ÷ 500 viewers).
+- `mode_switch`: **0 users** in the 7d window (Nov 4–10) and **6 users** across the 28d window (Oct 14–Nov 10; 1,981 breathing-page viewers, ~0.3% of viewers).
+
+**Exact change:**
+- Render an idle-only active pattern pill right above the orb in `Resonance.tsx` (hidden in `embedMode`, fades out smoothly on start without shifting orb layout) displaying the active mode name and cadence from `BREATHING_PATTERNS` (localized via `modeDisplayName` / `resolveRuntimeModeLabel`).
+- Render a compact 4-pill intent bar (`HeroIntentPills`) inside `FadingHeroTitle` on the English homepage (`!renderContext`, omitted on localized homepages until translated copy is added). Clicking a pill switches the live orb's mode via the `resonance:select-mode` / `resonance:state` DOM event bridge (and sets a 60s duration for `1-min reset · Sigh`), stays on the homepage, and emits GA4 `mode_switch` with `{ from_mode, to_mode, source: 'hero_intent_pill' }`.
+- Keep the hero overlay `pointer-events-none` outside interactive buttons/links (and disable pointer events across `.resonance-hero-fade` while running) so the orb remains tappable on 375px mobile viewports.
+
+**Pre-committed success criteria:**
+- **Primary metrics (14-day mature post-deploy window, English homepage + all web breathing pages):**
+  - ✅ **Success** if `viewed → start` rises by **≥ +5 pp** (from 40.6% to **≥ 45.6%**) OR `mode_switch` reaches **≥ 8%** of `page_viewed_breathing` users, while the start-rate guardrail holds.
+  - ❌ **Failed** if `viewed → start` declines by more than 2 pp below baseline (< 38.6%) OR mobile `viewed → start` declines by more than 3 pp below baseline (< 34.6%).
+  - ⚪ **Inconclusive** otherwise (e.g., positive lift below thresholds or insufficient volume).
+
+**Measure-after:** 2026-12-14 (+14 days after 2026-11-30, plus GA4's 2-day maturation lag after deployment).
+
+---
+
+### 2026-11-30: Web player bar: silent-desk sound pill and orbiting session-progress dot
+
+**Status:** 🔄 Implemented locally on `feat/web-silent-desk-progress-dot`; PR against `main` pending.
+
+**Hypothesis:** Nearly 6 in 10 breathing-page viewers never start a session, and desktop visitors in quiet offices or shared spaces have no upfront way to tell whether pressing the orb will play audio or to start silently without opening Settings. Surfacing an inline Sound Status / Silent-Desk pill directly beneath the duration chips (`Sound on` / `Visual only · Muted`) removes audio-hesitation friction before start, while porting mobile's subtle clockwise orbiting session-progress dot (`data-session-dot`) onto the outer ring gives timed sessions calm, clockless progress feedback without adding numeric countdown clutter.
+
+**Exact change:**
+- Ported mobile's clockwise orbiting session-progress dot to web `Visualizer` (`src/components/resonance/components/Visualizer.tsx`), riding the outer circular ring border from 12 o'clock based on `progress` (0..1) and hidden when idle, `progress <= 0`, or open-ended.
+- Wired smooth wall-clock session progress (`0..1`) in `Resonance.tsx` into `Visualizer` for timed sessions (`selectedDuration > 0`), freezing/hiding on pause and resetting on stop/completion/duration change.
+- Added an inline Silent-Desk / Sound Status pill beneath the duration chips in `Resonance.tsx` with `Volume2` / `VolumeX` icon and localized labels (`Sound on` / `Visual only · Muted` across all 7 locales in `runtime-phrases.ts`). Tapping toggles mute immediately without opening Settings and emits `player_mute_toggled` (`{ muted, source: 'player_pill' | 'settings_drawer', mode, running }`). While running, the duration chips fade cleanly without shifting the orb and the sound pill softens to low opacity while remaining accessible.
+- Fixed `AudioService` (`packages/audio/src/audioService.ts`) so pre-session muting initializes `masterGain` to `0` (preventing sound-guide playback when starting muted), allows visual-only sessions even when autoplay blocks audio, and smoothly restores ambient bed gains if unmuted mid-session.
+
+**Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), Nov 4–10, 2026 GA4 7-day refresh):**
+
+| Metric | All | Web (Desktop) | Mobile |
+|---|---:|---:|---:|
+| `page_viewed_breathing` users | 500 | 274 | 226 |
+| `breathing_session_start` users | 203 | 118 | 85 |
+| `breathing_session_end` users | 191 | 115 | 76 |
+| **`viewed → start`** | **40.6%** | **43.1%** | **37.6%** |
+| **`start → end`** | **94.1%** | **97.5%** | **89.4%** |
+
+- **Mute usage baseline:** none prior to this change (`player_mute_toggled` is new instrumentation).
+
+**Pre-committed success criteria (14 full days post-deploy, minimum 500 `page_viewed_breathing` web users):**
+- **Primary metric:** Desktop/web `viewed → start` (`breathing_session_start` users ÷ `page_viewed_breathing` users) and overall `viewed → start`.
+- ✅ **Success** if desktop/web `viewed → start` rises by ≥ +3.0 pp above the 43.1% baseline (to ≥ 46.1%) OR overall `viewed → start` rises by ≥ +2.5 pp above 40.6% (to ≥ 43.1%), AND guardrails hold, AND `player_mute_toggled` (`source = player_pill`) shows real usage (≥ 2% of breathing-page viewers).
+- ❌ **Failed** if desktop/web `viewed → start` drops by ≥ 2.5 pp (to ≤ 40.6%), OR overall `start → end` drops by ≥ 3.0 pp below 94.1% (to ≤ 91.1%).
+- ⚪ **Inconclusive** otherwise, or if post-deploy volume is below 500 web `page_viewed_breathing` users (extend once by 14 days before calling).
+- **Guardrails:** overall `start → end` stays ≥ 91.1%; `prompt_shown → signup` does not regress materially; zero audio leaks when starting from `Visual only · Muted`; clean desktop (1280px), mobile (375px), and `/embed/box` layouts.
+
+**Measure-after:** 2026-12-14 (+14 days; allow +2 days GA4 maturation through 2026-12-16).
 
 ---
 

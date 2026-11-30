@@ -30,6 +30,7 @@ export interface VisualizerProps {
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 const Visualizer: React.FC<VisualizerProps> = ({
+  progress,
   scale,
   color,
   label,
@@ -40,6 +41,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
   tuning,
 }) => {
   const normalizedScale = clamp01(scale);
+  const clampedProgress = clamp01(progress);
   const minScale = tuning?.minScale ?? 0.6;
   const maxScale = tuning?.maxScale ?? 1;
   const accentColor = tuning?.accentColor ?? color;
@@ -78,15 +80,37 @@ const Visualizer: React.FC<VisualizerProps> = ({
     [accentColor, glowScale, lightIntensity]
   );
 
-  const ringStyle = useMemo(
+  const ringTrackStyle = useMemo(
+    () => ({
+      transform: 'scale(1.08)',
+    }),
+    []
+  );
+
+  const ringBorderStyle = useMemo(
     () => ({
       borderColor: `${accentColor}55`,
       opacity: 0.3 * edgeGlow,
-      transform: 'scale(1.08)',
-      animation: 'morph 30s ease-in-out infinite'
     }),
     [accentColor, edgeGlow]
   );
+
+  const showDot = isRunning && clampedProgress > 0;
+  const dotAngle = clampedProgress * 2 * Math.PI;
+  const dotStyle = useMemo(
+    () => ({
+      left: `calc(50% + ${50 * Math.sin(dotAngle)}% - 3px)`,
+      top: `calc(50% - ${50 * Math.cos(dotAngle)}% - 3px)`,
+      width: '6px',
+      height: '6px',
+      backgroundColor: accentColor,
+      boxShadow: `0 0 7px ${accentColor}, 0 0 16px ${accentColor}44`,
+      opacity: showDot ? 0.75 : 0,
+      transition: 'opacity 300ms',
+    }),
+    [accentColor, dotAngle, showDot]
+  );
+
   const rootStyle = tuning?.hueShiftDegrees === undefined
     ? undefined
     : { filter: `hue-rotate(${tuning.hueShiftDegrees}deg)` };
@@ -102,9 +126,20 @@ const Visualizer: React.FC<VisualizerProps> = ({
 
       <div
         aria-hidden
-        className="absolute inset-0 z-10 rounded-full border opacity-30 pointer-events-none"
-        style={ringStyle}
-      />
+        className="pointer-events-none absolute inset-0 z-10"
+        style={ringTrackStyle}
+      >
+        <div
+          className="absolute inset-0 rounded-full border"
+          style={ringBorderStyle}
+        />
+        <span
+          data-session-dot
+          aria-hidden
+          className="absolute rounded-full will-change-[left,top]"
+          style={dotStyle}
+        />
+      </div>
 
       <button
         onClick={onClick}
