@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { AppStorePromotion } from "@/components/app-store-promotion";
 import { FadingHeroTitle } from "@/components/breathe/fading-hero-title";
-import { HeroIntentPills } from "@/components/home/hero-intent-pills";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LanguageSwitcherFooter } from "@/components/language-switcher-footer-lazy";
 import type { HomePageContent } from "@/i18n/content/bespoke/home/types";
@@ -242,7 +241,6 @@ export function HomePage({
         subtitle={content.hero.subtitle}
         headingLevel={content.hero.headingLevel === 2 ? 2 : 1}
       >
-        {!renderContext ? <HeroIntentPills /> : null}
         <div className="pointer-events-none flex flex-wrap gap-4">
           <button
             type="button"

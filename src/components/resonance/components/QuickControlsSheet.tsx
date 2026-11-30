@@ -12,6 +12,8 @@ import {
   Rabbit,
   Sun,
   Turtle,
+  Volume1,
+  Volume2,
   VolumeX,
   Waves,
   Wind,
@@ -99,6 +101,17 @@ export function resolveInitialSoundPreset(
   return preset;
 }
 
+export const DEFAULT_VOLUME = 1;
+
+export function resolveInitialVolume(
+  saved: Record<string, unknown> | null | undefined,
+): number {
+  if (saved && typeof saved.volume === 'number' && Number.isFinite(saved.volume)) {
+    return Math.min(1, Math.max(0, Math.round(saved.volume * 100) / 100));
+  }
+  return DEFAULT_VOLUME;
+}
+
 interface QuickControlsSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -111,6 +124,8 @@ interface QuickControlsSheetProps {
   themeColor: string;
   soundPreset: SoundPreset;
   onSoundPresetChange: (preset: SoundPreset) => void;
+  volume: number;
+  onVolumeChange: (volume: number) => void;
   speedMultiplier: number;
   onSpeedChange: (multiplier: number) => void;
   onCalibrateApply: (result: CalibrationResult) => void;
@@ -145,6 +160,8 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
   themeColor,
   soundPreset,
   onSoundPresetChange,
+  volume,
+  onVolumeChange,
   speedMultiplier,
   onSpeedChange,
   onCalibrateApply,
@@ -171,6 +188,8 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
   const currentPattern = BREATHING_PATTERNS[activeMode];
   const activeModeLabel = resolveRuntimeModeLabel(runtimeLocale, activeMode);
   const activeSoundMeta = SOUND_PRESETS.find((item) => item.id === soundPreset) ?? SOUND_PRESETS[2];
+  const displayedVolume = soundPreset === 'off' ? 0 : Math.min(1, Math.max(0, volume));
+  const displayedVolumePercent = Math.round(displayedVolume * 100);
   const isWimHof = activeMode === ModeName.WimHof;
   const isRelax = activeMode === ModeName.Relax;
   const isRainBed = activeMode === ModeName.Relax || activeMode === ModeName.Coherent;
@@ -208,9 +227,9 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
       >
         <div
           data-quick-controls-sheet="true"
-          className="pointer-events-auto fixed inset-x-3 bottom-3 z-50 flex max-h-[86dvh] flex-col overflow-hidden rounded-[28px] border border-border/70 bg-background/95 p-5 text-foreground shadow-[0_24px_70px_rgba(15,23,42,0.28)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-20 sm:w-[368px] sm:max-h-[calc(100vh-6rem)]"
+          className="pointer-events-auto fixed inset-x-3 bottom-3 z-50 flex max-h-[88dvh] flex-col overflow-hidden rounded-[28px] border border-border/70 bg-background/95 p-4 text-foreground shadow-[0_24px_70px_rgba(15,23,42,0.28)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-20 sm:w-[368px] sm:max-h-[calc(100vh-6rem)] sm:p-5"
         >
-          <SheetHeader className="mb-4 text-left">
+          <SheetHeader className="mb-3 text-left">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <SheetTitle className="text-base font-semibold tracking-tight text-card-foreground">
@@ -245,7 +264,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                 onCancel={() => setIsCalibrating(false)}
               />
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {/* Section 1 — Sound */}
                 <section aria-labelledby="quick-controls-sound-label" className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -288,6 +307,43 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                   <p className="px-0.5 text-xs text-muted-foreground">
                     {getSafePhrase(activeSoundMeta.descKey)}
                   </p>
+                  <div
+                    data-volume-control="true"
+                    className="flex items-center gap-2 rounded-xl bg-muted/45 px-2.5 py-1.5 dark:bg-muted/25"
+                  >
+                    <label
+                      htmlFor="quick-controls-volume"
+                      className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground"
+                    >
+                      {displayedVolume === 0 ? (
+                        <VolumeX size={14} className="shrink-0" aria-hidden="true" />
+                      ) : displayedVolume <= 0.5 ? (
+                        <Volume1 size={14} className="shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Volume2 size={14} className="shrink-0" aria-hidden="true" />
+                      )}
+                      <span>{getSafePhrase('ui.volume')}</span>
+                    </label>
+                    <input
+                      id="quick-controls-volume"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value={displayedVolume}
+                      data-volume-slider="true"
+                      aria-label={getSafePhrase('ui.volume')}
+                      aria-valuetext={`${displayedVolumePercent}%`}
+                      onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
+                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-primary"
+                    />
+                    <span
+                      data-volume-percent="true"
+                      className="w-8 shrink-0 text-right text-[11px] font-medium tabular-nums text-muted-foreground"
+                    >
+                      {displayedVolumePercent}%
+                    </span>
+                  </div>
                 </section>
 
                 {/* Section 2 — Pace */}
@@ -411,7 +467,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                 )}
 
                 {/* Section 3 — Mode & Appearance (compact) */}
-                <section className="space-y-3 border-t border-border/60 pt-3.5">
+                <section className="space-y-2.5 border-t border-border/60 pt-3">
                   {!isRunning ? (
                     !locale && (
                       <div className="space-y-1.5">
@@ -497,7 +553,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                 )}
 
                 {/* Compact stats summary */}
-                <div className="rounded-2xl bg-card/70 px-3 py-2.5 text-xs text-muted-foreground shadow-inner dark:bg-card/30">
+                <div className="rounded-2xl bg-card/70 px-3 py-2 text-xs text-muted-foreground shadow-inner dark:bg-card/30">
                   {isWimHof ? (
                     <div className="grid grid-cols-3 gap-2 divide-x divide-border/60 text-center">
                       <div>

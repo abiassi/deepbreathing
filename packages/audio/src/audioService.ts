@@ -271,9 +271,14 @@ export class AudioService {
   private soundGuideDisposeTimers = new Set<ReturnType<typeof setTimeout>>();
 
   private isMuted = false;
+  private masterVolume = 1;
   private cueVolume = 0.32;
   private musicVolume = 0.3;
   private themeColor = '#4f46e5';
+
+  private effectiveMasterGain(): number {
+    return this.isMuted ? 0 : this.masterVolume;
+  }
 
   private platform: AudioPlatformAdapter | null = null;
 
@@ -483,7 +488,7 @@ export class AudioService {
   private buildOutputChain() {
     if (!this.ctx) return;
     this.masterGain = this.ctx.createGain();
-    this.masterGain.gain.value = this.isMuted ? 0 : 1;
+    this.masterGain.gain.value = this.effectiveMasterGain();
 
     // DynamicsCompressorNode is not implemented yet on react-native-audio-api
     // (it's on their roadmap). Where it's missing, a tanh WaveShaper soft-clip
@@ -832,11 +837,24 @@ export class AudioService {
     return this.isMuted ? 0 : this.musicVolume * 0.22 * this.phaseEnvelopeScale;
   }
 
+  public setMasterVolume(volume: number) {
+    const clamped = Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 1;
+    this.masterVolume = clamped;
+    if (this.masterGain && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.setTargetAtTime(this.effectiveMasterGain(), now, 0.04);
+    }
+  }
+
+  public getMasterVolume(): number {
+    return this.masterVolume;
+  }
+
   public toggleMute(muted: boolean) {
     this.isMuted = muted;
     if (this.masterGain && this.ctx) {
       const now = this.ctx.currentTime;
-      this.masterGain.gain.setTargetAtTime(muted ? 0 : 1, now, 0.1);
+      this.masterGain.gain.setTargetAtTime(this.effectiveMasterGain(), now, 0.1);
       if (!muted) {
         this.droneNodes.forEach((node) =>
           node.gain.gain.setTargetAtTime(this.droneTargetGain(), now, 0.3)
@@ -984,7 +1002,7 @@ export class AudioService {
 
     try {
       masterGain.gain.cancelScheduledValues(context.currentTime);
-      masterGain.gain.setValueAtTime(previousMaster, context.currentTime);
+      masterGain.gain.setValueAtTime(this.effectiveMasterGain(), context.currentTime);
     } catch {
       // ignore
     }

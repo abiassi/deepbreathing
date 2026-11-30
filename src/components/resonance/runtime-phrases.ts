@@ -39,6 +39,9 @@ export type RuntimePhraseKey =
   | 'ui.sound_desc_chimes'
   | 'ui.sound_desc_ambient'
   | 'ui.sound_desc_deep'
+  | 'ui.volume'
+  | 'ui.previous_mode'
+  | 'ui.next_mode'
   | 'ui.pace'
   | 'ui.pace_easier'
   | 'ui.pace_standard'
@@ -198,6 +201,9 @@ const EN: LocaleTable = {
   'ui.sound_desc_chimes': 'Gentle phase chimes only.',
   'ui.sound_desc_ambient': 'Warm ambient bed and phase cues.',
   'ui.sound_desc_deep': 'Ambient bed + binaural beats (best with headphones).',
+  'ui.volume': 'Volume',
+  'ui.previous_mode': 'Previous breathing mode',
+  'ui.next_mode': 'Next breathing mode',
   'ui.pace': 'Pace',
   'ui.pace_easier': 'Easier',
   'ui.pace_standard': 'Standard',
@@ -349,6 +355,9 @@ const ES: LocaleTable = {
   'ui.sound_desc_chimes': 'Solo suaves avisos por fase.',
   'ui.sound_desc_ambient': 'Fondo cálido y avisos por fase.',
   'ui.sound_desc_deep': 'Fondo ambiente + ondas binaurales (mejor con auriculares).',
+  'ui.volume': 'Volumen',
+  'ui.previous_mode': 'Modo de respiración anterior',
+  'ui.next_mode': 'Siguiente modo de respiración',
   'ui.pace': 'Ritmo',
   'ui.pace_easier': 'Suave',
   'ui.pace_standard': 'Estándar',
@@ -500,6 +509,9 @@ const FR: LocaleTable = {
   'ui.sound_desc_chimes': 'Signaux doux de phase uniquement.',
   'ui.sound_desc_ambient': 'Nappe chaleureuse et signaux de phase.',
   'ui.sound_desc_deep': 'Ambiance + battements binauraux (idéal avec un casque).',
+  'ui.volume': 'Volume',
+  'ui.previous_mode': 'Mode de respiration précédent',
+  'ui.next_mode': 'Mode de respiration suivant',
   'ui.pace': 'Rythme',
   'ui.pace_easier': 'Doux',
   'ui.pace_standard': 'Standard',
@@ -651,6 +663,9 @@ const DE: LocaleTable = {
   'ui.sound_desc_chimes': 'Nur sanfte Phasensignale.',
   'ui.sound_desc_ambient': 'Warmer Klangteppich und Phasensignale.',
   'ui.sound_desc_deep': 'Ambient + binaurale Beats (am besten mit Kopfhörern).',
+  'ui.volume': 'Lautstärke',
+  'ui.previous_mode': 'Vorheriger Atemmodus',
+  'ui.next_mode': 'Nächster Atemmodus',
   'ui.pace': 'Tempo',
   'ui.pace_easier': 'Sanfter',
   'ui.pace_standard': 'Standard',
@@ -802,6 +817,9 @@ const PT: LocaleTable = {
   'ui.sound_desc_chimes': 'Apenas avisos suaves de fase.',
   'ui.sound_desc_ambient': 'Fundo ambiente acolhedor e avisos de fase.',
   'ui.sound_desc_deep': 'Ambiente + batidas binaurais (melhor com fones).',
+  'ui.volume': 'Volume',
+  'ui.previous_mode': 'Modo de respiração anterior',
+  'ui.next_mode': 'Próximo modo de respiração',
   'ui.pace': 'Ritmo',
   'ui.pace_easier': 'Suave',
   'ui.pace_standard': 'Padrão',
@@ -953,6 +971,9 @@ const JA: LocaleTable = {
   'ui.sound_desc_chimes': 'フェーズ切り替えの優しいチャイムのみ。',
   'ui.sound_desc_ambient': '穏やかなアンビエント音とフェーズガイド。',
   'ui.sound_desc_deep': 'アンビエント＋バイノーラルビート（ヘッドフォン推奨）。',
+  'ui.volume': '音量',
+  'ui.previous_mode': '前の呼吸モード',
+  'ui.next_mode': '次の呼吸モード',
   'ui.pace': 'ペース',
   'ui.pace_easier': 'やさしい',
   'ui.pace_standard': '標準',
@@ -1104,6 +1125,9 @@ const IT: LocaleTable = {
   'ui.sound_desc_chimes': 'Solo delicati segnali di fase.',
   'ui.sound_desc_ambient': 'Sottofondo caldo e segnali di fase.',
   'ui.sound_desc_deep': 'Ambiente + battiti binaurali (meglio con le cuffie).',
+  'ui.volume': 'Volume',
+  'ui.previous_mode': 'Modalità di respirazione precedente',
+  'ui.next_mode': 'Modalità di respirazione successiva',
   'ui.pace': 'Ritmo',
   'ui.pace_easier': 'Dolce',
   'ui.pace_standard': 'Standard',
@@ -1265,6 +1289,9 @@ const NEUTRAL_FALLBACKS: Record<RuntimePhraseKey, string> = {
   'ui.sound_desc_chimes': '...',
   'ui.sound_desc_ambient': '...',
   'ui.sound_desc_deep': '...',
+  'ui.volume': '...',
+  'ui.previous_mode': '...',
+  'ui.next_mode': '...',
   'ui.pace': '...',
   'ui.pace_easier': '...',
   'ui.pace_standard': '...',
