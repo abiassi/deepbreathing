@@ -406,6 +406,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }
   isRunningRef.current = isRunning;
   const [controlsOpen, setControlsOpen] = useState(false);
+  const [durationExpanded, setDurationExpanded] = useState(false);
+  const durationPillRef = useRef<HTMLDivElement | null>(null);
+  const durationHoverOpenedAtRef = useRef<number>(0);
   const [soundStatus, setSoundStatus] = useState<'unknown' | 'confirmed'>('unknown');
   const [soundHintVisible, setSoundHintVisible] = useState(false);
   const [soundHintMounted, setSoundHintMounted] = useState(false);
@@ -1682,6 +1685,36 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     setAuthenticatedReceipt(null);
   }, [isAuthenticated]);
 
+  useEffect(() => {
+    if (isRunning) {
+      setDurationExpanded(false);
+    }
+  }, [isRunning]);
+
+  useEffect(() => {
+    if (!durationExpanded) return;
+    const handlePointerDownOutside = (event: PointerEvent) => {
+      if (
+        durationPillRef.current &&
+        event.target instanceof Node &&
+        !durationPillRef.current.contains(event.target)
+      ) {
+        setDurationExpanded(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDurationExpanded(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDownOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDownOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [durationExpanded]);
+
   const getPhaseLabel = (p: BreathingPhase) => {
     if (p === BreathingPhase.Idle) return getSafePhrase('phase.ready');
     if (p === BreathingPhase.HoldIn || p === BreathingPhase.HoldOut) return getSafePhrase('phase.hold');
@@ -1709,6 +1742,21 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
     return getSafePhrase('ui.duration_sec', { n: selectedDuration });
   }, [selectedDuration, getSafePhrase]);
+
+  const timedDurationOptions = useMemo(
+    () =>
+      durationOptions.filter(
+        (option): option is { label: string; value: number } => option.value !== null
+      ),
+    [durationOptions]
+  );
+
+  const hasCustomDuration =
+    selectedDuration === null ||
+    !timedDurationOptions.some((option) => option.value === selectedDuration);
+
+  const dockPillBase = 'h-9 rounded-full border shadow-sm backdrop-blur';
+  const dockPillSurface = `${dockPillBase} border-border/60 bg-card/80 dark:border-border/40 dark:bg-card/50`;
 
   if (!mounted) return null;
 
@@ -1824,7 +1872,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       </header>
 
       <main
-        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-56'}`}
+        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-36' : 'pb-40'}`}
         style={dimmedStyle}
       >
         {isProtocolMode && isRunning && (
@@ -1902,84 +1950,190 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         )}
 
-        <div className="mt-5 flex flex-col items-center gap-2 sm:mt-6">
-          {!embedMode && (
-            <div
-              data-active-pattern-controls
-              aria-hidden={isRunning || isProtocolMode}
-              className={`inline-flex items-center gap-1.5 transition-all duration-500 ease-out ${
-                isRunning || isProtocolMode
-                  ? 'pointer-events-none translate-y-1 opacity-0'
-                  : 'translate-y-0 opacity-100'
-              }`}
-            >
-              <button
-                type="button"
-                data-mode-prev
-                onClick={() => handleStepMode(-1)}
-                disabled={isRunning || isProtocolMode}
-                tabIndex={isRunning || isProtocolMode ? -1 : 0}
-                aria-label={getSafePhrase('ui.previous_mode')}
-                title={getSafePhrase('ui.previous_mode')}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
-              >
-                <ChevronLeft size={14} aria-hidden="true" />
-              </button>
-
-              <div
-                data-active-pattern-tag
-                aria-live="polite"
-                className="inline-flex h-7 items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-colors duration-300 dark:border-border/40 dark:bg-card/40"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
-                  style={{ backgroundColor: themeColor }}
-                />
-                <span className="whitespace-nowrap">{activePatternTag}</span>
-              </div>
-
-              <button
-                type="button"
-                data-mode-next
-                onClick={() => handleStepMode(1)}
-                disabled={isRunning || isProtocolMode}
-                tabIndex={isRunning || isProtocolMode ? -1 : 0}
-                aria-label={getSafePhrase('ui.next_mode')}
-                title={getSafePhrase('ui.next_mode')}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
-              >
-                <ChevronRight size={14} aria-hidden="true" />
-              </button>
-            </div>
-          )}
-
+        <div
+          data-player-dock
+          className="mt-5 flex max-w-full items-center justify-center px-3 sm:mt-6 sm:px-4"
+        >
           <div
-            className={`flex items-center gap-1.5 transition-all duration-500 ease-out ${
+            ref={durationPillRef}
+            data-duration-controls
+            data-expanded={durationExpanded ? 'true' : 'false'}
+            role="group"
+            aria-label={getSafePhrase('ui.session_length')}
+            aria-hidden={isRunning}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse' && !isRunning) {
+                if (!durationExpanded) {
+                  durationHoverOpenedAtRef.current = performance.now();
+                }
+                setDurationExpanded(true);
+              }
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === 'mouse') {
+                setDurationExpanded(false);
+              }
+            }}
+            onFocus={(event) => {
+              if (
+                !isRunning &&
+                event.target instanceof HTMLElement &&
+                event.target.matches(':focus-visible')
+              ) {
+                setDurationExpanded(true);
+              }
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setDurationExpanded(false);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && durationExpanded) {
+                event.stopPropagation();
+                setDurationExpanded(false);
+              }
+            }}
+            className={`inline-flex shrink-0 items-center p-1 transition-[opacity,transform,border-color,background-color] duration-300 ease-out motion-reduce:transition-none ${dockPillSurface} ${
               isRunning ? 'pointer-events-none translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
             }`}
-            aria-hidden={isRunning}
-            data-duration-controls
           >
-            {durationOptions.filter(o => o.value !== null).map((option) => {
+            {hasCustomDuration && (
+              <div
+                className={`grid transition-[grid-template-columns,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                  !durationExpanded
+                    ? 'grid-cols-[1fr] opacity-100'
+                    : 'pointer-events-none grid-cols-[0fr] opacity-0'
+                }`}
+              >
+                <div className="min-w-0 overflow-hidden">
+                  <button
+                    type="button"
+                    data-duration-summary
+                    aria-expanded={durationExpanded}
+                    aria-hidden={durationExpanded}
+                    tabIndex={isRunning || durationExpanded ? -1 : 0}
+                    onClick={() => setDurationExpanded(true)}
+                    className="inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium tabular-nums text-card-foreground/90 transition-colors duration-150 hover:text-card-foreground active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  >
+                    {durationSummary}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {timedDurationOptions.map((option) => {
               const isSelected = selectedDuration === option.value;
+              const isVisible = durationExpanded || isSelected;
               return (
-                <button
-                  key={option.value ?? 'open'}
-                  type="button"
-                  tabIndex={isRunning ? -1 : 0}
-                  onClick={() => handleDurationSelect(option.value)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
-                    isSelected
-                      ? 'bg-card/80 text-card-foreground shadow-sm backdrop-blur'
-                      : 'text-muted-foreground hover:text-card-foreground'
+                <div
+                  key={option.value}
+                  className={`grid transition-[grid-template-columns,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                    isVisible
+                      ? 'grid-cols-[1fr] opacity-100'
+                      : 'pointer-events-none grid-cols-[0fr] opacity-0'
                   }`}
                 >
-                  {option.label}
-                </button>
+                  <div className="min-w-0 overflow-hidden">
+                    <div className="px-[1px]">
+                      <button
+                        type="button"
+                        data-duration-option={option.value}
+                        aria-pressed={isSelected}
+                        aria-expanded={isSelected && !durationExpanded ? false : undefined}
+                        aria-hidden={!isVisible}
+                        tabIndex={isRunning || !isVisible ? -1 : 0}
+                        onClick={() => {
+                          if (!durationExpanded) {
+                            setDurationExpanded(true);
+                            return;
+                          }
+                          if (
+                            isSelected &&
+                            performance.now() - durationHoverOpenedAtRef.current < 250
+                          ) {
+                            return;
+                          }
+                          handleDurationSelect(option.value);
+                          setDurationExpanded(false);
+                        }}
+                        className={`inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full text-xs font-medium tabular-nums transition-[color,background-color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+                          durationExpanded
+                            ? isSelected
+                              ? 'bg-foreground/[0.11] px-2 text-card-foreground sm:px-2.5 dark:bg-white/15'
+                              : 'px-2 text-muted-foreground hover:bg-foreground/[0.04] hover:text-card-foreground sm:px-2.5 dark:hover:bg-white/[0.06]'
+                            : 'px-2.5 text-card-foreground/90 hover:text-card-foreground'
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>
+
+          {!embedMode && (
+            <div
+              className={`grid min-w-0 transition-[grid-template-columns,opacity,margin] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                durationExpanded
+                  ? 'max-sm:pointer-events-none max-sm:ml-0 max-sm:grid-cols-[0fr] max-sm:opacity-0 sm:ml-2 sm:grid-cols-[1fr]'
+                  : 'ml-2 grid-cols-[1fr]'
+              }`}
+            >
+              <div className="min-w-0 max-sm:-my-1 max-sm:overflow-hidden max-sm:py-1">
+                <div
+                  data-active-pattern-controls
+                  aria-hidden={isRunning || isProtocolMode}
+                  className={`inline-flex max-w-full items-center p-1 transition-[opacity,transform,border-color,background-color] duration-300 ease-out motion-reduce:transition-none ${dockPillSurface} ${
+                    isRunning || isProtocolMode
+                      ? 'pointer-events-none translate-y-1 opacity-0'
+                      : 'translate-y-0 opacity-100'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    data-mode-prev
+                    onClick={() => handleStepMode(-1)}
+                    disabled={isRunning || isProtocolMode}
+                    tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                    aria-label={getSafePhrase('ui.previous_mode')}
+                    title={getSafePhrase('ui.previous_mode')}
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-white/10"
+                  >
+                    <ChevronLeft size={14} aria-hidden="true" />
+                  </button>
+
+                  <div
+                    data-active-pattern-tag
+                    aria-live="polite"
+                    className="inline-flex min-w-0 items-center gap-2 px-1.5 text-xs font-medium tracking-wide text-card-foreground/90 sm:px-2"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
+                      style={{ backgroundColor: themeColor }}
+                    />
+                    <span className="truncate whitespace-nowrap">{activePatternTag}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-mode-next
+                    onClick={() => handleStepMode(1)}
+                    disabled={isRunning || isProtocolMode}
+                    tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                    aria-label={getSafePhrase('ui.next_mode')}
+                    title={getSafePhrase('ui.next_mode')}
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-white/10"
+                  >
+                    <ChevronRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           <button
             type="button"
@@ -1988,18 +2142,18 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             data-muted={muted ? 'true' : 'false'}
             aria-label={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
             title={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`ml-2 inline-flex w-9 shrink-0 items-center justify-center transition-[opacity,color,background-color,border-color,transform] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${dockPillBase} ${
               muted
-                ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card'
-                : 'border-border/50 bg-card/65 text-muted-foreground hover:bg-card/90 hover:text-card-foreground'
+                ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card dark:border-border/60 dark:bg-card/70 dark:hover:bg-card/85'
+                : 'border-border/60 bg-card/80 text-muted-foreground hover:bg-card/95 hover:text-card-foreground dark:border-border/40 dark:bg-card/50 dark:hover:bg-card/70'
             } ${
               isRunning ? 'opacity-45 hover:opacity-90 focus-visible:opacity-100' : 'opacity-100'
             }`}
           >
             {muted ? (
-              <VolumeX size={15} className="shrink-0 opacity-90" aria-hidden="true" />
+              <VolumeX size={15} className="shrink-0" aria-hidden="true" />
             ) : (
-              <Volume2 size={15} className="shrink-0 opacity-80" aria-hidden="true" />
+              <Volume2 size={15} className="shrink-0" aria-hidden="true" />
             )}
           </button>
         </div>
