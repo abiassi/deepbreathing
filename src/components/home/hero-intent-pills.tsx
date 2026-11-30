@@ -57,7 +57,7 @@ export function HeroIntentPills({
       role="group"
       aria-label="Choose a breathing goal"
       data-hero-intent-pills
-      className="pointer-events-none flex flex-wrap gap-2"
+      className="pointer-events-none flex flex-wrap gap-2 lg:max-w-[340px]"
     >
       {HERO_INTENT_PILLS.map((pill) => {
         const isActive = activeMode === pill.mode;
