@@ -241,17 +241,18 @@ test("mobile: Wim Hof completion commits the session exactly once", () => {
 });
 
 const resonance = read("src/components/resonance/Resonance.tsx");
+const quickControlsSheet = read("src/components/resonance/components/QuickControlsSheet.tsx");
 const desktopPb = read("src/components/resonance/components/ParticleBackground.tsx");
 
 test("desktop: single speed slider — LEFT = slower, RIGHT = faster, default centered", () => {
   assert.match(resonance, /const \[speedMultiplier, setSpeedMultiplier\] = useState/);
-  assert.match(resonance, /type="range"/);
-  assert.match(resonance, /import \{ multiplierToSlider, sliderToMultiplier, speedOf \} from '@resonance\/domain'/,
+  assert.match(quickControlsSheet, /type="range"/);
+  assert.match(quickControlsSheet, /import \{ multiplierToSlider, sliderToMultiplier, speedOf \} from '@resonance\/domain'/,
     "desktop imports slider and display-speed fns from shared domain package");
-  assert.match(resonance, /value=\{multiplierToSlider\(speedMultiplier\)\}/);
-  assert.match(resonance, /onChange=\{\(e\) => setSpeedMultiplier\(sliderToMultiplier\(parseFloat\(e\.target\.value\)\)\)/);
-  assert.match(resonance, /step="0\.05"/, "0.05 step keeps the centered default on-grid");
-  assert.match(resonance, /ui\.speed_multiplier.*speedOf\(speedMultiplier\)\.toFixed\(1\)/,
+  assert.match(quickControlsSheet, /value=\{multiplierToSlider\(speedMultiplier\)\}/);
+  assert.match(quickControlsSheet, /onChange=\{\(e\) => onSpeedChange\(sliderToMultiplier\(parseFloat\(e\.target\.value\)\)\)/);
+  assert.match(quickControlsSheet, /step="0\.05"/, "0.05 step keeps the centered default on-grid");
+  assert.match(quickControlsSheet, /ui\.speed_multiplier.*speedOf\(speedMultiplier\)\.toFixed\(1\)/,
     "desktop displays speedOf so the label preserves slow-left/fast-right semantics");
   assert.match(sharedPacing, /multiplierToSlider = /, "shared source defines multiplierToSlider");
   assert.match(sharedPacing, /sliderToMultiplier = /, "shared source defines sliderToMultiplier");
