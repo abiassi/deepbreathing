@@ -127,14 +127,14 @@ export function ShareButton({
     : 'px-5 py-2.5 text-sm font-medium';
 
   const variantClasses = variant === 'accent' && accentColor
-    ? ''
-    : 'border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary/50';
+    ? 'resonance-accent-share'
+    : 'border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary/50 transition-all';
 
   const accentStyles = variant === 'accent' && accentColor
     ? {
-        borderColor: `${accentColor}40`,
-        backgroundColor: `${accentColor}15`,
-        color: accentColor,
+        borderColor: `var(--resonance-accent-border, ${accentColor}40)`,
+        backgroundColor: `var(--resonance-accent-bg, ${accentColor}15)`,
+        color: `var(--resonance-accent, ${accentColor})`,
       }
     : undefined;
 
@@ -142,7 +142,7 @@ export function ShareButton({
     <div ref={containerRef} className="relative inline-block">
       <button
         onClick={handleShare}
-        className={`inline-flex items-center gap-2 rounded-full border transition-all ${sizeClasses} ${variantClasses}`}
+        className={`inline-flex items-center gap-2 rounded-full border ${sizeClasses} ${variantClasses}`}
         style={accentStyles}
       >
         <ShareIcon className="h-4 w-4" />

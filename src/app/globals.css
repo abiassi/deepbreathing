@@ -361,6 +361,19 @@ body[data-resonance-running] .resonance-hero-fade * {
   transition: border-color 450ms var(--dock-ease-out);
 }
 
+.resonance-accent-cta {
+  transition:
+    background-color 450ms var(--dock-ease-out),
+    box-shadow 450ms var(--dock-ease-out);
+}
+
+.resonance-accent-share {
+  transition:
+    color 450ms var(--dock-ease-out),
+    background-color 450ms var(--dock-ease-out),
+    border-color 450ms var(--dock-ease-out);
+}
+
 @keyframes dock-label-enter-next {
   from {
     opacity: 0;
@@ -492,6 +505,11 @@ body[data-resonance-running] .resonance-hero-fade * {
 
   .visualizer-ring-wash {
     transition: border-color 200ms ease;
+  }
+
+  .resonance-accent-cta,
+  .resonance-accent-share {
+    transition: none;
   }
 
   .dock-label-enter-next,

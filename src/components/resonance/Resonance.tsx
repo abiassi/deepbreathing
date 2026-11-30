@@ -31,6 +31,7 @@ import {
 import {
   formatActivePatternTag,
   getStepperModes,
+  isTechniqueSpecificPath,
 } from './active-pattern-tag';
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
@@ -1237,6 +1238,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     handleStop();
   };
 
+  const isTechniqueSpecificRoute = useMemo(
+    () => isTechniqueSpecificPath(pathname),
+    [pathname]
+  );
+
   const handleStepMode = useCallback((direction: -1 | 1) => {
     if (isRunning || isProtocolMode) return;
     const currentMode = activeModeRef.current;
@@ -1247,6 +1253,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     if (!nextMode || nextMode === currentMode) return;
     activeModeRef.current = nextMode;
     modeStepDirectionRef.current = direction;
+
+    const slug = isTechniqueSpecificRoute ? modeToSlug[nextMode] : undefined;
+    const destinationPath = slug ? resolveClientHref(`/breathe/${slug}`) : pathname;
+    const shouldNavigate = Boolean(slug && destinationPath !== pathname);
+
     trackEvent('mode_switch', {
       from_mode: currentMode,
       to_mode: nextMode,
@@ -1254,12 +1265,41 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       to: nextMode,
       source: 'pattern_stepper',
       origin_path: pathname,
-      destination_path: pathname,
+      destination_path: destinationPath,
     });
     setActiveMode(nextMode);
     setAiReasoning(null);
     setThemeColor(BREATHING_PATTERNS[nextMode].color);
-  }, [initialMode, isProtocolMode, isRunning, pathname]);
+
+    if (shouldNavigate) {
+      const durationParam = searchParams.get('duration');
+      const destinationUrl = durationParam
+        ? `${destinationPath}?${new URLSearchParams({ duration: durationParam }).toString()}`
+        : destinationPath;
+      router.push(destinationUrl, { scroll: false });
+    }
+  }, [initialMode, isProtocolMode, isRunning, isTechniqueSpecificRoute, pathname, resolveClientHref, router, searchParams]);
+
+  useEffect(() => {
+    if (!mounted || embedMode || isRunning || isProtocolMode || !isTechniqueSpecificRoute) return;
+    const modes = getStepperModes(initialMode, activeMode);
+    const currentIndex = modes.indexOf(activeMode);
+    if (currentIndex === -1 || modes.length < 2) return;
+    const adjacentModes = [
+      modes[(currentIndex - 1 + modes.length) % modes.length],
+      modes[(currentIndex + 1) % modes.length],
+    ];
+    const seen = new Set<string>();
+    for (const mode of adjacentModes) {
+      if (!mode || mode === activeMode) continue;
+      const slug = modeToSlug[mode];
+      if (!slug) continue;
+      const href = resolveClientHref(`/breathe/${slug}`);
+      if (href === pathname || seen.has(href)) continue;
+      seen.add(href);
+      router.prefetch(href);
+    }
+  }, [activeMode, embedMode, initialMode, isProtocolMode, isRunning, isTechniqueSpecificRoute, mounted, pathname, resolveClientHref, router]);
 
   const toggleMute = useCallback((source: 'player_pill' | 'settings_drawer' = 'player_pill') => {
     const nextPreset: SoundPreset = soundPreset === 'off' ? lastActiveSoundPresetRef.current : 'off';
@@ -1609,6 +1649,26 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setThemeColor(BREATHING_PATTERNS[activeMode].color);
     }
   }, [activeMode, isRunning, aiReasoning]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    root.style.setProperty('--resonance-accent', themeColor);
+    root.style.setProperty('--resonance-accent-shadow', `0 20px 45px ${toRgba(themeColor, 0.35)}`);
+    root.style.setProperty('--resonance-accent-border', toRgba(themeColor, 0.25));
+    root.style.setProperty('--resonance-accent-bg', toRgba(themeColor, 0.08));
+  }, [themeColor]);
+
+  useEffect(() => {
+    return () => {
+      if (typeof document === 'undefined') return;
+      const root = document.documentElement;
+      root.style.removeProperty('--resonance-accent');
+      root.style.removeProperty('--resonance-accent-shadow');
+      root.style.removeProperty('--resonance-accent-border');
+      root.style.removeProperty('--resonance-accent-bg');
+    };
+  }, []);
 
   useEffect(() => {
     if (!immersive || typeof document === 'undefined') return;
