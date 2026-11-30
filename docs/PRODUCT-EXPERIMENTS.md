@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
 | 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🔄 Implemented; rolled out to all web visitors on merge |
 | 2026-11-14 | [Track mode changes through practice links](#2026-11-14-track-mode-changes-through-practice-links) | 🔄 Implemented locally; deployment pending |
 | 2026-11-13 | [Fit the iOS Modes sheet to its rows](#2026-11-13-fit-the-ios-modes-sheet-to-its-rows) | 🔄 Implemented locally; release pending |
@@ -65,6 +66,32 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-11-30: Web homepage above-the-fold intent pills and active pattern tag
+
+**Status:** 🔄 Implemented locally; deployment pending.
+
+**Hypothesis:** First-time homepage visitors currently see an unlabeled orb and must open Settings or scroll below the fold to discover which breathing pattern is active or switch to another technique. Showing the active pattern and cadence right above the orb (`Box Breathing · 4-4-4-4`) and adding a compact 4-pill intent bar inside the English hero (`Calm · Box`, `Sleep · 4-7-8`, `1-min reset · Sigh`, `Balance · Coherent`) reduces hesitation before pressing Start and makes mode selection discoverable above the fold without navigating away.
+
+**Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), Nov 4–10, 2026 7d snapshot and Oct 14–Nov 10, 2026 28d window):**
+
+- `viewed → start` (`breathing_session_start` users ÷ `page_viewed_breathing` users, 7d): **40.6%** overall (37.6% mobile, 43.1% web; 203 starters ÷ 500 viewers).
+- `mode_switch`: **0 users** in the 7d window (Nov 4–10) and **6 users** across the 28d window (Oct 14–Nov 10; 1,981 breathing-page viewers, ~0.3% of viewers).
+
+**Exact change:**
+- Render an idle-only active pattern pill right above the orb in `Resonance.tsx` (hidden in `embedMode`, fades out smoothly on start without shifting orb layout) displaying the active mode name and cadence from `BREATHING_PATTERNS` (localized via `modeDisplayName` / `resolveRuntimeModeLabel`).
+- Render a compact 4-pill intent bar (`HeroIntentPills`) inside `FadingHeroTitle` on the English homepage (`!renderContext`, omitted on localized homepages until translated copy is added). Clicking a pill switches the live orb's mode via the `resonance:select-mode` / `resonance:state` DOM event bridge (and sets a 60s duration for `1-min reset · Sigh`), stays on the homepage, and emits GA4 `mode_switch` with `{ from_mode, to_mode, source: 'hero_intent_pill' }`.
+- Keep the hero overlay `pointer-events-none` outside interactive buttons/links (and disable pointer events across `.resonance-hero-fade` while running) so the orb remains tappable on 375px mobile viewports.
+
+**Pre-committed success criteria:**
+- **Primary metrics (14-day mature post-deploy window, English homepage + all web breathing pages):**
+  - ✅ **Success** if `viewed → start` rises by **≥ +5 pp** (from 40.6% to **≥ 45.6%**) OR `mode_switch` reaches **≥ 8%** of `page_viewed_breathing` users, while the start-rate guardrail holds.
+  - ❌ **Failed** if `viewed → start` declines by more than 2 pp below baseline (< 38.6%) OR mobile `viewed → start` declines by more than 3 pp below baseline (< 34.6%).
+  - ⚪ **Inconclusive** otherwise (e.g., positive lift below thresholds or insufficient volume).
+
+**Measure-after:** 2026-12-14 (+14 days after 2026-11-30, plus GA4's 2-day maturation lag after deployment).
+
+---
 
 ### 2026-11-14: Sound guide: a breath-shaped voice for eyes-closed practice
 

@@ -19,6 +19,15 @@ import {
   AuthenticatedPracticeReceipt,
   trackAccountMenuStatsEntryClick,
 } from './authenticated-practice-receipt';
+import {
+  RESONANCE_SELECT_MODE_EVENT,
+  RESONANCE_STATE_EVENT,
+  consumePendingResonanceMode,
+  formatActivePatternTag,
+  isModeName,
+  type ResonanceSelectModeDetail,
+  type ResonanceStateDetail,
+} from './active-pattern-tag';
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
@@ -1464,6 +1473,59 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [activeMode, isRunning, handleTogglePlay]);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !mounted) return;
+    document.body.dataset.resonanceMode = activeMode;
+    window.dispatchEvent(
+      new CustomEvent<ResonanceStateDetail>(RESONANCE_STATE_EVENT, {
+        detail: { mode: activeMode, duration: selectedDuration, running: isRunning },
+      })
+    );
+    return () => {
+      delete document.body.dataset.resonanceMode;
+    };
+  }, [activeMode, selectedDuration, isRunning, mounted]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !mounted) return;
+    const applyModeSelection = (detail: ResonanceSelectModeDetail | null | undefined) => {
+      if (!detail || !isModeName(detail.mode) || isRunning) return;
+      const nextMode = detail.mode;
+      if (nextMode !== activeMode) {
+        trackEvent('mode_switch', {
+          from_mode: activeMode,
+          to_mode: nextMode,
+          from: activeMode,
+          to: nextMode,
+          source: detail.source ?? 'hero_intent_pill',
+          origin_path: pathname,
+          destination_path: pathname,
+        });
+        setActiveMode(nextMode);
+        setAiReasoning(null);
+        setThemeColor(BREATHING_PATTERNS[nextMode].color);
+      }
+      if (typeof detail.duration === 'number' && selectedDuration !== detail.duration) {
+        handleDurationSelect(detail.duration);
+      }
+    };
+
+    const pending = consumePendingResonanceMode();
+    if (pending) {
+      applyModeSelection(pending);
+    }
+
+    const handleSelectModeEvent = (event: Event) => {
+      applyModeSelection((event as CustomEvent<ResonanceSelectModeDetail>).detail);
+      consumePendingResonanceMode();
+    };
+
+    window.addEventListener(RESONANCE_SELECT_MODE_EVENT, handleSelectModeEvent);
+    return () => {
+      window.removeEventListener(RESONANCE_SELECT_MODE_EVENT, handleSelectModeEvent);
+    };
+  }, [activeMode, handleDurationSelect, isRunning, mounted, pathname, selectedDuration]);
+
+  useEffect(() => {
     if (isAuthenticated) return;
     authenticatedReceiptFiredRef.current = false;
     setAuthenticatedReceipt(null);
@@ -1477,6 +1539,17 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     if (p === BreathingPhase.Exhale) return getSafePhrase('phase.exhale');
     return getSafePhrase('phase.ready');
   };
+
+  const activePatternTag = useMemo(
+    () =>
+      formatActivePatternTag({
+        mode: activeMode,
+        initialMode,
+        locale: runtimePhrases.locale,
+        modeDisplayName,
+      }),
+    [activeMode, initialMode, runtimePhrases.locale, modeDisplayName]
+  );
 
   const durationSummary = useMemo(() => {
     if (selectedDuration === null) return getSafePhrase('ui.open');
@@ -1697,6 +1770,24 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 {getSafePhrase('ui.breath_of', { current: protocolState.currentBreathIndex, total: WIM_HOF_PROTOCOL.powerBreathCount })}
               </div>
             )}
+          </div>
+        )}
+
+        {!embedMode && (
+          <div
+            data-active-pattern-tag
+            aria-live="polite"
+            aria-hidden={isRunning}
+            className={`mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 py-1 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-all duration-500 dark:border-border/40 dark:bg-card/40 ${
+              isRunning ? 'pointer-events-none -translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full transition-colors duration-500"
+              style={{ backgroundColor: themeColor }}
+            />
+            <span>{activePatternTag}</span>
           </div>
         )}
 
