@@ -31,6 +31,8 @@ export type RuntimePhraseKey =
   | 'ui.settings'
   | 'ui.sound_off'
   | 'ui.sound_on'
+  | 'ui.sound_pill_on'
+  | 'ui.sound_visual_only'
   | 'ui.session_length'
   | 'ui.open'
   | 'ui.pause_to_change'
@@ -159,6 +161,8 @@ const EN: LocaleTable = {
   'ui.settings': 'Settings',
   'ui.sound_off': 'Sound Off',
   'ui.sound_on': 'Sound On',
+  'ui.sound_pill_on': 'Sound on',
+  'ui.sound_visual_only': 'Visual only · Muted',
   'ui.session_length': 'Session length',
   'ui.open': 'Open',
   'ui.pause_to_change': 'Pause to change the session length.',
@@ -279,6 +283,8 @@ const ES: LocaleTable = {
   'ui.settings': 'Ajustes',
   'ui.sound_off': 'Sonido apagado',
   'ui.sound_on': 'Sonido encendido',
+  'ui.sound_pill_on': 'Sonido encendido',
+  'ui.sound_visual_only': 'Solo visual · Silenciado',
   'ui.session_length': 'Duración de la sesión',
   'ui.open': 'Sin límite',
   'ui.pause_to_change': 'Pausa para cambiar la duración de la sesión.',
@@ -399,6 +405,8 @@ const FR: LocaleTable = {
   'ui.settings': 'Paramètres',
   'ui.sound_off': 'Son coupé',
   'ui.sound_on': 'Son activé',
+  'ui.sound_pill_on': 'Son activé',
+  'ui.sound_visual_only': 'Visuel uniquement · Muet',
   'ui.session_length': 'Durée de la session',
   'ui.open': 'Sans limite',
   'ui.pause_to_change': 'Mettez en pause pour changer la durée de la session.',
@@ -519,6 +527,8 @@ const DE: LocaleTable = {
   'ui.settings': 'Einstellungen',
   'ui.sound_off': 'Ton aus',
   'ui.sound_on': 'Ton an',
+  'ui.sound_pill_on': 'Ton an',
+  'ui.sound_visual_only': 'Nur visuell · Stumm',
   'ui.session_length': 'Sitzungsdauer',
   'ui.open': 'Ohne Limit',
   'ui.pause_to_change': 'Pausiere, um die Sitzungsdauer zu ändern.',
@@ -639,6 +649,8 @@ const PT: LocaleTable = {
   'ui.settings': 'Configurações',
   'ui.sound_off': 'Som desligado',
   'ui.sound_on': 'Som ligado',
+  'ui.sound_pill_on': 'Som ligado',
+  'ui.sound_visual_only': 'Só visual · Sem som',
   'ui.session_length': 'Duração da sessão',
   'ui.open': 'Sem limite',
   'ui.pause_to_change': 'Pause para alterar a duração da sessão.',
@@ -759,6 +771,8 @@ const JA: LocaleTable = {
   'ui.settings': '設定',
   'ui.sound_off': 'サウンドオフ',
   'ui.sound_on': 'サウンドオン',
+  'ui.sound_pill_on': 'サウンドオン',
+  'ui.sound_visual_only': '視覚のみ・ミュート',
   'ui.session_length': 'セッション時間',
   'ui.open': '制限なし',
   'ui.pause_to_change': '一時停止してセッション時間を変更してください。',
@@ -879,6 +893,8 @@ const IT: LocaleTable = {
   'ui.settings': 'Impostazioni',
   'ui.sound_off': 'Audio disattivato',
   'ui.sound_on': 'Audio attivato',
+  'ui.sound_pill_on': 'Audio attivato',
+  'ui.sound_visual_only': 'Solo visivo · Silenziato',
   'ui.session_length': 'Durata della sessione',
   'ui.open': 'Senza limite',
   'ui.pause_to_change': 'Metti in pausa per cambiare la durata della sessione.',
@@ -1009,6 +1025,8 @@ const NEUTRAL_FALLBACKS: Record<RuntimePhraseKey, string> = {
   'ui.settings': '...',
   'ui.sound_off': '...',
   'ui.sound_on': '...',
+  'ui.sound_pill_on': '...',
+  'ui.sound_visual_only': '...',
   'ui.session_length': '...',
   'ui.open': '...',
   'ui.pause_to_change': '...',
