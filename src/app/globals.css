@@ -308,7 +308,7 @@ body[data-resonance-running] .resonance-hero-fade * {
   --dock-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.dock-mode-pill {
+.dock-line-transition {
   transition:
     opacity 260ms var(--dock-ease-out),
     transform 260ms var(--dock-ease-out),
@@ -317,13 +317,11 @@ body[data-resonance-running] .resonance-hero-fade * {
     background-color 220ms ease;
 }
 
-.dock-duration-slot-animated {
-  transition:
-    width 240ms var(--dock-ease-out),
-    margin-right 240ms var(--dock-ease-out),
-    opacity 220ms var(--dock-ease-out),
-    transform 240ms var(--dock-ease-out),
-    filter 220ms var(--dock-ease-out);
+.dock-line-hidden {
+  opacity: 0;
+  transform: translateY(4px);
+  filter: blur(2px);
+  pointer-events: none;
 }
 
 .dock-duration-capsule-animated {
@@ -491,15 +489,16 @@ body[data-resonance-running] .resonance-hero-fade * {
     transition: background-color 200ms ease, --immersive-color 200ms ease;
   }
 
-  .dock-mode-pill {
+  .dock-line-transition {
     transition:
       opacity 180ms ease,
       border-color 180ms ease,
       background-color 180ms ease;
   }
 
-  .dock-duration-slot-animated {
-    transition: opacity 160ms ease;
+  .dock-line-hidden {
+    transform: none;
+    filter: none;
   }
 
   .dock-duration-capsule-animated {
