@@ -21,6 +21,36 @@ interface ParticleProps {
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
+interface RgbColor {
+  r: number;
+  g: number;
+  b: number;
+}
+
+const DEFAULT_PARTICLE_RGB: RgbColor = { r: 225, g: 29, b: 72 };
+
+const parseHexColor = (hex: string): RgbColor | null => {
+  const normalized = hex.trim().replace(/^#/, '');
+  if (normalized.length === 3) {
+    const r = parseInt(normalized[0] + normalized[0], 16);
+    const g = parseInt(normalized[1] + normalized[1], 16);
+    const b = parseInt(normalized[2] + normalized[2], 16);
+    return Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b) ? null : { r, g, b };
+  }
+  if (normalized.length >= 6) {
+    const r = parseInt(normalized.slice(0, 2), 16);
+    const g = parseInt(normalized.slice(2, 4), 16);
+    const b = parseInt(normalized.slice(4, 6), 16);
+    return Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b) ? null : { r, g, b };
+  }
+  return null;
+};
+
+const toHexChannel = (value: number) => clamp(Math.round(value), 0, 255).toString(16).padStart(2, '0');
+
+const formatHexColor = (rgb: RgbColor) =>
+  `#${toHexChannel(rgb.r)}${toHexChannel(rgb.g)}${toHexChannel(rgb.b)}`;
+
 class Particle {
   x: number;
   y: number;
@@ -169,29 +199,43 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     let animationFrameId: number;
     let lastTimestamp = 0;
 
-    let resizeTimeout: ReturnType<typeof setTimeout>;
-    const resize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        const rect = canvas.getBoundingClientRect();
-        displayWidth = rect.width || window.innerWidth;
-        displayHeight = rect.height || window.innerHeight;
+    const initialRgb = parseHexColor(colorRef.current) ?? DEFAULT_PARTICLE_RGB;
+    const displayedColor: RgbColor = { ...initialRgb };
 
-        const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+    const reducedMotionQuery = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+    let prefersReducedMotion = reducedMotionQuery?.matches ?? false;
+    const handleReducedMotionChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+    };
+    reducedMotionQuery?.addEventListener('change', handleReducedMotionChange);
 
-        if (displayWidth === 0) displayWidth = 1;
-        if (displayHeight === 0) displayHeight = 1;
+    const applySize = () => {
+      const rect = canvas.getBoundingClientRect();
+      displayWidth = rect.width || window.innerWidth;
+      displayHeight = rect.height || window.innerHeight;
 
-        canvas.width = displayWidth * ratio;
-        canvas.height = displayHeight * ratio;
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        initParticles();
-        lastTimestamp = 0;
-      }, 100);
+      const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+
+      if (displayWidth === 0) displayWidth = 1;
+      if (displayHeight === 0) displayHeight = 1;
+
+      canvas.width = displayWidth * ratio;
+      canvas.height = displayHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      initParticles();
+      lastTimestamp = 0;
     };
 
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
+    let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
+    const handleResize = () => {
+      if (resizeTimeout !== undefined) clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(applySize, 100);
+    };
+
+    applySize();
+    window.addEventListener('resize', handleResize, { passive: true });
 
     const animate = (timestamp: number) => {
       if (!canvas || !ctx) return;
@@ -208,6 +252,31 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       const currentColor = colorRef.current;
       const currentMultiplier = speedMultiplierRef.current;
       const currentTuning = tuningRef.current;
+
+      const targetRgb = parseHexColor(currentColor);
+      let frameColor = currentColor;
+      if (targetRgb) {
+        if (prefersReducedMotion) {
+          displayedColor.r = targetRgb.r;
+          displayedColor.g = targetRgb.g;
+          displayedColor.b = targetRgb.b;
+        } else {
+          const blend = 1 - Math.exp(-deltaSeconds * 9);
+          displayedColor.r += (targetRgb.r - displayedColor.r) * blend;
+          displayedColor.g += (targetRgb.g - displayedColor.g) * blend;
+          displayedColor.b += (targetRgb.b - displayedColor.b) * blend;
+          if (
+            Math.abs(targetRgb.r - displayedColor.r) < 0.25 &&
+            Math.abs(targetRgb.g - displayedColor.g) < 0.25 &&
+            Math.abs(targetRgb.b - displayedColor.b) < 0.25
+          ) {
+            displayedColor.r = targetRgb.r;
+            displayedColor.g = targetRgb.g;
+            displayedColor.b = targetRgb.b;
+          }
+        }
+        frameColor = formatHexColor(displayedColor);
+      }
 
       syncParticleCount();
 
@@ -256,7 +325,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
           displayHeight,
           currentTuning?.gravityOffsetY,
         );
-        p.draw(ctx, currentColor);
+        p.draw(ctx, frameColor);
       });
 
       ctx.restore();
@@ -267,8 +336,9 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     animationFrameId = requestAnimationFrame(animate);
 
     return () => {
-      clearTimeout(resizeTimeout);
-      window.removeEventListener('resize', resize);
+      if (resizeTimeout !== undefined) clearTimeout(resizeTimeout);
+      window.removeEventListener('resize', handleResize);
+      reducedMotionQuery?.removeEventListener('change', handleReducedMotionChange);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

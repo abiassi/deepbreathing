@@ -245,10 +245,10 @@ export function HomePage({
           <button
             type="button"
             data-resonance-start
-            className="pointer-events-auto inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-6 text-base shadow-none text-white hover:brightness-105 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-white/70"
+            className="resonance-accent-cta pointer-events-auto inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 h-12 px-6 text-base shadow-none text-white hover:brightness-105 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-white/70"
             style={{
-              backgroundColor: content.hero.startButton.color,
-              boxShadow: content.hero.startButton.shadow,
+              backgroundColor: `var(--resonance-accent, ${content.hero.startButton.color})`,
+              boxShadow: `var(--resonance-accent-shadow, ${content.hero.startButton.shadow})`,
             }}
           >
             {content.hero.actions.startSession}

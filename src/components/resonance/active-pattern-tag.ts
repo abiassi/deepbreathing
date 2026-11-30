@@ -1,4 +1,4 @@
-import { BREATHING_PATTERNS } from './constants';
+import { stripLocalePrefix } from '@/i18n';
 import { resolveRuntimeModeLabel } from './runtime-phrases';
 import { ModeName } from './types';
 
@@ -10,6 +10,38 @@ export const QUICK_CYCLE_MODES: readonly ModeName[] = [
   ModeName.PursedLip,
   ModeName.Belly,
 ];
+
+const CONCISE_EN_MODE_LABELS: Record<ModeName, string> = {
+  [ModeName.Box]: 'Box Breathing',
+  [ModeName.Relax]: '4-7-8 Relax',
+  [ModeName.Coherent]: 'Coherent',
+  [ModeName.Sigh]: 'Sigh',
+  [ModeName.WimHof]: 'Wim Hof',
+  [ModeName.PursedLip]: 'Pursed Lip',
+  [ModeName.NadiShodhana]: 'Nadi Shodhana',
+  [ModeName.Ujjayi]: 'Ujjayi',
+  [ModeName.Belly]: 'Belly',
+  [ModeName.Buteyko]: 'Buteyko',
+  [ModeName.Tummo]: 'Tummo',
+  [ModeName.BreathOfFire]: 'Breath of Fire',
+};
+
+const TECHNIQUE_LANDING_PATHS = new Set<string>([
+  '/box-breathing-app',
+  '/4-7-8-breathing-timer',
+  '/coherent-breathing-app',
+  '/4-7-8-breathing-for-insomnia',
+  '/physiological-sigh-panic-attack',
+  '/box-breathing-before-presentation',
+]);
+
+export function isTechniqueSpecificPath(pathname: string): boolean {
+  const stripped = stripLocalePrefix(pathname).replace(/\/+$/, '') || '/';
+  return (
+    (stripped.startsWith('/breathe/') && stripped.length > '/breathe/'.length) ||
+    TECHNIQUE_LANDING_PATHS.has(stripped)
+  );
+}
 
 export function getStepperModes(initialMode: ModeName, activeMode: ModeName): ModeName[] {
   const modes: ModeName[] = [...QUICK_CYCLE_MODES];
@@ -24,19 +56,13 @@ export function getStepperModes(initialMode: ModeName, activeMode: ModeName): Mo
 
 export function formatActivePatternTag({
   mode,
-  initialMode,
   locale,
-  modeDisplayName,
 }: {
   mode: ModeName;
-  initialMode: ModeName;
   locale: string;
-  modeDisplayName?: string;
 }): string {
-  if (mode === initialMode && modeDisplayName) {
-    return modeDisplayName;
-  }
-  return locale === 'en'
-    ? BREATHING_PATTERNS[mode].name
+  const baseLocale = locale.toLowerCase().split('-')[0];
+  return baseLocale === 'en'
+    ? CONCISE_EN_MODE_LABELS[mode]
     : resolveRuntimeModeLabel(locale, mode);
 }

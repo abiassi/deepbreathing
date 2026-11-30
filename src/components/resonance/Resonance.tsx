@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -31,6 +31,7 @@ import {
 import {
   formatActivePatternTag,
   getStepperModes,
+  isTechniqueSpecificPath,
 } from './active-pattern-tag';
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
@@ -164,6 +165,21 @@ const toRgba = (hex: string, alpha: number) => {
   const g = (bigint >> 8) & 255;
   const b = bigint & 255;
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+type DurationChipMetric = {
+  left: number;
+  width: number;
+};
+
+type DurationMetrics = {
+  chromeX: number;
+  expandedTrackWidth: number;
+  summaryWidth: number;
+  chips: Record<number, DurationChipMetric>;
 };
 
 
@@ -406,6 +422,36 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }
   isRunningRef.current = isRunning;
   const [controlsOpen, setControlsOpen] = useState(false);
+  const [durationExpanded, setDurationExpanded] = useState(false);
+  const durationPillRef = useRef<HTMLDivElement | null>(null);
+  const durationTrackRef = useRef<HTMLDivElement | null>(null);
+  const durationSummaryRef = useRef<HTMLButtonElement | null>(null);
+  const durationChipRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const durationHoverOpenedAtRef = useRef<number>(0);
+  const durationCloseTimeoutRef = useRef<number | null>(null);
+  const [durationMetrics, setDurationMetrics] = useState<DurationMetrics | null>(null);
+  const [dockTransitionsReady, setDockTransitionsReady] = useState(false);
+  const modeStepDirectionRef = useRef<-1 | 1>(1);
+  const lastPatternTagRef = useRef<string | null>(null);
+  const modeLabelExitTimeoutRef = useRef<number | null>(null);
+  const [modeLabelState, setModeLabelState] = useState<{
+    key: number;
+    current: string;
+    previous: string | null;
+    direction: -1 | 1;
+  }>({
+    key: 0,
+    current: '',
+    previous: null,
+    direction: 1,
+  });
+
+  const clearDurationCloseTimeout = useCallback(() => {
+    if (durationCloseTimeoutRef.current !== null) {
+      window.clearTimeout(durationCloseTimeoutRef.current);
+      durationCloseTimeoutRef.current = null;
+    }
+  }, []);
   const [soundStatus, setSoundStatus] = useState<'unknown' | 'confirmed'>('unknown');
   const [soundHintVisible, setSoundHintVisible] = useState(false);
   const [soundHintMounted, setSoundHintMounted] = useState(false);
@@ -1190,6 +1236,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     handleStop();
   };
 
+  const isTechniqueSpecificRoute = useMemo(
+    () => isTechniqueSpecificPath(pathname),
+    [pathname]
+  );
+
   const handleStepMode = useCallback((direction: -1 | 1) => {
     if (isRunning || isProtocolMode) return;
     const currentMode = activeModeRef.current;
@@ -1199,6 +1250,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const nextMode = modes[nextIndex];
     if (!nextMode || nextMode === currentMode) return;
     activeModeRef.current = nextMode;
+    modeStepDirectionRef.current = direction;
+
+    const slug = isTechniqueSpecificRoute ? modeToSlug[nextMode] : undefined;
+    const destinationPath = slug ? resolveClientHref(`/breathe/${slug}`) : pathname;
+    const shouldNavigate = Boolean(slug && destinationPath !== pathname);
+
     trackEvent('mode_switch', {
       from_mode: currentMode,
       to_mode: nextMode,
@@ -1206,12 +1263,41 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       to: nextMode,
       source: 'pattern_stepper',
       origin_path: pathname,
-      destination_path: pathname,
+      destination_path: destinationPath,
     });
     setActiveMode(nextMode);
     setAiReasoning(null);
     setThemeColor(BREATHING_PATTERNS[nextMode].color);
-  }, [initialMode, isProtocolMode, isRunning, pathname]);
+
+    if (shouldNavigate) {
+      const durationParam = searchParams.get('duration');
+      const destinationUrl = durationParam
+        ? `${destinationPath}?${new URLSearchParams({ duration: durationParam }).toString()}`
+        : destinationPath;
+      router.push(destinationUrl, { scroll: false });
+    }
+  }, [initialMode, isProtocolMode, isRunning, isTechniqueSpecificRoute, pathname, resolveClientHref, router, searchParams]);
+
+  useEffect(() => {
+    if (!mounted || embedMode || isRunning || isProtocolMode || !isTechniqueSpecificRoute) return;
+    const modes = getStepperModes(initialMode, activeMode);
+    const currentIndex = modes.indexOf(activeMode);
+    if (currentIndex === -1 || modes.length < 2) return;
+    const adjacentModes = [
+      modes[(currentIndex - 1 + modes.length) % modes.length],
+      modes[(currentIndex + 1) % modes.length],
+    ];
+    const seen = new Set<string>();
+    for (const mode of adjacentModes) {
+      if (!mode || mode === activeMode) continue;
+      const slug = modeToSlug[mode];
+      if (!slug) continue;
+      const href = resolveClientHref(`/breathe/${slug}`);
+      if (href === pathname || seen.has(href)) continue;
+      seen.add(href);
+      router.prefetch(href);
+    }
+  }, [activeMode, embedMode, initialMode, isProtocolMode, isRunning, isTechniqueSpecificRoute, mounted, pathname, resolveClientHref, router]);
 
   const toggleMute = useCallback((source: 'player_pill' | 'settings_drawer' = 'player_pill') => {
     const nextPreset: SoundPreset = soundPreset === 'off' ? lastActiveSoundPresetRef.current : 'off';
@@ -1563,6 +1649,26 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [activeMode, isRunning, aiReasoning]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    root.style.setProperty('--resonance-accent', themeColor);
+    root.style.setProperty('--resonance-accent-shadow', `0 20px 45px ${toRgba(themeColor, 0.35)}`);
+    root.style.setProperty('--resonance-accent-border', toRgba(themeColor, 0.25));
+    root.style.setProperty('--resonance-accent-bg', toRgba(themeColor, 0.08));
+  }, [themeColor]);
+
+  useEffect(() => {
+    return () => {
+      if (typeof document === 'undefined') return;
+      const root = document.documentElement;
+      root.style.removeProperty('--resonance-accent');
+      root.style.removeProperty('--resonance-accent-shadow');
+      root.style.removeProperty('--resonance-accent-border');
+      root.style.removeProperty('--resonance-accent-bg');
+    };
+  }, []);
+
+  useEffect(() => {
     if (!immersive || typeof document === 'undefined') return;
     const body = document.body;
     if (isRunning) {
@@ -1572,11 +1678,15 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       delete body.dataset.resonanceImmersive;
       document.documentElement.style.removeProperty('--immersive-color');
     }
+  }, [immersive, isRunning, themeColor]);
+
+  useEffect(() => {
     return () => {
-      delete body.dataset.resonanceImmersive;
+      if (typeof document === 'undefined') return;
+      delete document.body.dataset.resonanceImmersive;
       document.documentElement.style.removeProperty('--immersive-color');
     };
-  }, [immersive, isRunning, themeColor]);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -1682,6 +1792,48 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     setAuthenticatedReceipt(null);
   }, [isAuthenticated]);
 
+  useEffect(() => {
+    if (isRunning) {
+      clearDurationCloseTimeout();
+      setDurationExpanded(false);
+    }
+  }, [clearDurationCloseTimeout, isRunning]);
+
+  useEffect(() => {
+    if (!durationExpanded) return;
+    const handlePointerDownOutside = (event: PointerEvent) => {
+      if (
+        durationPillRef.current &&
+        event.target instanceof Node &&
+        !durationPillRef.current.contains(event.target)
+      ) {
+        clearDurationCloseTimeout();
+        setDurationExpanded(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        clearDurationCloseTimeout();
+        setDurationExpanded(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDownOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDownOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [clearDurationCloseTimeout, durationExpanded]);
+
+  useEffect(() => {
+    return () => {
+      clearDurationCloseTimeout();
+      if (modeLabelExitTimeoutRef.current !== null) {
+        window.clearTimeout(modeLabelExitTimeoutRef.current);
+      }
+    };
+  }, [clearDurationCloseTimeout]);
+
   const getPhaseLabel = (p: BreathingPhase) => {
     if (p === BreathingPhase.Idle) return getSafePhrase('phase.ready');
     if (p === BreathingPhase.HoldIn || p === BreathingPhase.HoldOut) return getSafePhrase('phase.hold');
@@ -1695,11 +1847,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     () =>
       formatActivePatternTag({
         mode: activeMode,
-        initialMode,
         locale: runtimePhrases.locale,
-        modeDisplayName,
       }),
-    [activeMode, initialMode, runtimePhrases.locale, modeDisplayName]
+    [activeMode, runtimePhrases.locale]
   );
 
   const durationSummary = useMemo(() => {
@@ -1709,6 +1859,167 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
     return getSafePhrase('ui.duration_sec', { n: selectedDuration });
   }, [selectedDuration, getSafePhrase]);
+
+  const timedDurationOptions = useMemo(
+    () =>
+      durationOptions.filter(
+        (option): option is { label: string; value: number } => option.value !== null
+      ),
+    [durationOptions]
+  );
+
+  const hasCustomDuration =
+    selectedDuration === null ||
+    !timedDurationOptions.some((option) => option.value === selectedDuration);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!mounted) return;
+    if (lastPatternTagRef.current === null) {
+      lastPatternTagRef.current = activePatternTag;
+      setModeLabelState({
+        key: 0,
+        current: activePatternTag,
+        previous: null,
+        direction: 1,
+      });
+      return;
+    }
+    if (lastPatternTagRef.current === activePatternTag) return;
+    const prevTag = lastPatternTagRef.current;
+    lastPatternTagRef.current = activePatternTag;
+    const direction = modeStepDirectionRef.current;
+    setModeLabelState((prev) => ({
+      key: prev.key + 1,
+      current: activePatternTag,
+      previous: prevTag,
+      direction,
+    }));
+    if (modeLabelExitTimeoutRef.current !== null) {
+      window.clearTimeout(modeLabelExitTimeoutRef.current);
+    }
+    modeLabelExitTimeoutRef.current = window.setTimeout(() => {
+      modeLabelExitTimeoutRef.current = null;
+      setModeLabelState((prev) =>
+        prev.previous === null ? prev : { ...prev, previous: null }
+      );
+    }, 200);
+  }, [activePatternTag, mounted]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!mounted) return;
+
+    const measure = () => {
+      const pillEl = durationPillRef.current;
+      const trackEl = durationTrackRef.current;
+      if (pillEl && trackEl) {
+        const pillStyle = window.getComputedStyle(pillEl);
+        const chromeX = Math.ceil(
+          (parseFloat(pillStyle.paddingLeft) || 0) +
+          (parseFloat(pillStyle.paddingRight) || 0) +
+          (parseFloat(pillStyle.borderLeftWidth) || 0) +
+          (parseFloat(pillStyle.borderRightWidth) || 0)
+        );
+        const expandedTrackWidth = Math.ceil(trackEl.getBoundingClientRect().width);
+        const chips: Record<number, DurationChipMetric> = {};
+        for (const option of timedDurationOptions) {
+          const chipEl = durationChipRefs.current[option.value];
+          if (!chipEl) continue;
+          chips[option.value] = {
+            left: chipEl.offsetLeft,
+            width: chipEl.offsetWidth,
+          };
+        }
+        const summaryEl = durationSummaryRef.current;
+        const summaryWidth = summaryEl ? summaryEl.offsetWidth : 0;
+
+        if (expandedTrackWidth > 0) {
+          setDurationMetrics((prev) => {
+            if (
+              prev &&
+              prev.chromeX === chromeX &&
+              prev.expandedTrackWidth === expandedTrackWidth &&
+              prev.summaryWidth === summaryWidth &&
+              Object.keys(chips).length === Object.keys(prev.chips).length &&
+              Object.entries(chips).every(
+                ([key, metric]) =>
+                  prev.chips[Number(key)]?.left === metric.left &&
+                  prev.chips[Number(key)]?.width === metric.width
+              )
+            ) {
+              return prev;
+            }
+            return { chromeX, expandedTrackWidth, summaryWidth, chips };
+          });
+        }
+      }
+    };
+
+    measure();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      if (durationTrackRef.current) observer.observe(durationTrackRef.current);
+      if (durationSummaryRef.current) observer.observe(durationSummaryRef.current);
+    }
+
+    let cancelled = false;
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      void document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [mounted, timedDurationOptions, durationSummary, hasCustomDuration]);
+
+  useEffect(() => {
+    if (!mounted || dockTransitionsReady) return;
+    if (durationMetrics === null) return;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setDockTransitionsReady(true);
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [mounted, dockTransitionsReady, durationMetrics]);
+
+  const activeDurationChip =
+    selectedDuration !== null && durationMetrics
+      ? durationMetrics.chips[selectedDuration] ?? null
+      : null;
+
+  const durationCapsuleWidth = useMemo(() => {
+    if (!durationMetrics) return null;
+    if (durationExpanded) {
+      return durationMetrics.expandedTrackWidth + durationMetrics.chromeX;
+    }
+    if (hasCustomDuration) {
+      return durationMetrics.summaryWidth > 0
+        ? durationMetrics.summaryWidth + durationMetrics.chromeX
+        : null;
+    }
+    return activeDurationChip
+      ? activeDurationChip.width + durationMetrics.chromeX
+      : null;
+  }, [durationMetrics, durationExpanded, hasCustomDuration, activeDurationChip]);
+
+  const durationTrackOffsetX =
+    !durationExpanded && !hasCustomDuration && activeDurationChip
+      ? -activeDurationChip.left
+      : 0;
+  const showDurationIndicator =
+    durationExpanded && !hasCustomDuration && activeDurationChip !== null;
+
+  const dockPillBase = 'h-9 rounded-full border shadow-sm backdrop-blur';
+  const dockPillSurface = `${dockPillBase} border-border/60 bg-card/80 dark:border-border/40 dark:bg-card/50`;
 
   if (!mounted) return null;
 
@@ -1824,7 +2135,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       </header>
 
       <main
-        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-44' : 'pb-56'}`}
+        className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : embedMode ? 'pb-36' : 'pb-48'}`}
         style={dimmedStyle}
       >
         {isProtocolMode && isRunning && (
@@ -1902,15 +2213,17 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         )}
 
-        <div className="mt-5 flex flex-col items-center gap-2 sm:mt-6">
+        <div
+          data-player-dock
+          className="relative mt-5 flex max-w-full flex-col items-center gap-2 px-3 sm:mt-6 sm:px-4"
+        >
           {!embedMode && (
             <div
               data-active-pattern-controls
+              data-step-direction={modeLabelState.direction}
               aria-hidden={isRunning || isProtocolMode}
-              className={`inline-flex items-center gap-1.5 transition-all duration-500 ease-out ${
-                isRunning || isProtocolMode
-                  ? 'pointer-events-none translate-y-1 opacity-0'
-                  : 'translate-y-0 opacity-100'
+              className={`dock-line-transition inline-flex w-[208px] max-w-[calc(100vw-2rem)] items-center justify-between overflow-hidden p-1 ${dockPillSurface} ${
+                isRunning || isProtocolMode ? 'dock-line-hidden' : ''
               }`}
             >
               <button
@@ -1921,7 +2234,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 tabIndex={isRunning || isProtocolMode ? -1 : 0}
                 aria-label={getSafePhrase('ui.previous_mode')}
                 title={getSafePhrase('ui.previous_mode')}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
               >
                 <ChevronLeft size={14} aria-hidden="true" />
               </button>
@@ -1929,14 +2242,38 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
               <div
                 data-active-pattern-tag
                 aria-live="polite"
-                className="inline-flex h-7 items-center gap-2 rounded-full border border-border/50 bg-card/70 px-3.5 text-xs font-medium tracking-wide text-muted-foreground backdrop-blur transition-colors duration-300 dark:border-border/40 dark:bg-card/40"
+                className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden px-1.5 text-xs font-medium tracking-wide text-card-foreground/90"
               >
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
+                  className="h-2 w-2 shrink-0 rounded-full transition-[background-color] duration-[450ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:duration-200"
                   style={{ backgroundColor: themeColor }}
                 />
-                <span className="whitespace-nowrap">{activePatternTag}</span>
+                <span className="relative inline-flex min-w-0 items-center">
+                  {modeLabelState.previous !== null && (
+                    <span
+                      key={`exit-${modeLabelState.key}`}
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap ${
+                        modeLabelState.direction > 0 ? 'dock-label-exit-next' : 'dock-label-exit-prev'
+                      }`}
+                    >
+                      {modeLabelState.previous}
+                    </span>
+                  )}
+                  <span
+                    key={`enter-${modeLabelState.key}`}
+                    className={`block truncate whitespace-nowrap ${
+                      modeLabelState.key > 0
+                        ? modeLabelState.direction > 0
+                          ? 'dock-label-enter-next'
+                          : 'dock-label-enter-prev'
+                        : ''
+                    }`}
+                  >
+                    {modeLabelState.current || activePatternTag}
+                  </span>
+                </span>
               </div>
 
               <button
@@ -1947,7 +2284,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 tabIndex={isRunning || isProtocolMode ? -1 : 0}
                 aria-label={getSafePhrase('ui.next_mode')}
                 title={getSafePhrase('ui.next_mode')}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/50 bg-card/60 text-muted-foreground backdrop-blur transition-colors hover:bg-card hover:text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 dark:bg-card/35"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
               >
                 <ChevronRight size={14} aria-hidden="true" />
               </button>
@@ -1955,53 +2292,210 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           )}
 
           <div
-            className={`flex items-center gap-1.5 transition-all duration-500 ease-out ${
-              isRunning ? 'pointer-events-none translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
-            }`}
+            data-dock-secondary-row
             aria-hidden={isRunning}
-            data-duration-controls
+            className={`dock-line-transition flex max-w-full items-center justify-center gap-2 ${
+              isRunning ? 'dock-line-hidden' : ''
+            }`}
           >
-            {durationOptions.filter(o => o.value !== null).map((option) => {
-              const isSelected = selectedDuration === option.value;
-              return (
+            <div
+              ref={durationPillRef}
+              data-duration-controls
+              data-expanded={durationExpanded ? 'true' : 'false'}
+              role="group"
+              aria-label={getSafePhrase('ui.session_length')}
+              aria-hidden={isRunning}
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse' && !isRunning) {
+                  clearDurationCloseTimeout();
+                  if (!durationExpanded) {
+                    durationHoverOpenedAtRef.current = performance.now();
+                  }
+                  setDurationExpanded(true);
+                }
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse') {
+                  clearDurationCloseTimeout();
+                  durationCloseTimeoutRef.current = window.setTimeout(() => {
+                    durationCloseTimeoutRef.current = null;
+                    setDurationExpanded(false);
+                  }, 90);
+                }
+              }}
+              onFocus={(event) => {
+                if (
+                  !isRunning &&
+                  event.target instanceof HTMLElement &&
+                  event.target.matches(':focus-visible')
+                ) {
+                  clearDurationCloseTimeout();
+                  setDurationExpanded(true);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  clearDurationCloseTimeout();
+                  setDurationExpanded(false);
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape' && durationExpanded) {
+                  event.stopPropagation();
+                  clearDurationCloseTimeout();
+                  setDurationExpanded(false);
+                }
+              }}
+              style={
+                durationCapsuleWidth !== null
+                  ? { width: `${durationCapsuleWidth}px`, maxWidth: 'calc(100vw - 4.25rem)' }
+                  : { maxWidth: 'calc(100vw - 4.25rem)' }
+              }
+              className={`relative flex shrink-0 items-center overflow-hidden p-1 ${
+                dockTransitionsReady ? 'dock-duration-capsule-animated' : ''
+              } ${dockPillSurface}`}
+            >
+              {hasCustomDuration && (
                 <button
-                  key={option.value ?? 'open'}
+                  ref={durationSummaryRef}
                   type="button"
-                  tabIndex={isRunning ? -1 : 0}
-                  onClick={() => handleDurationSelect(option.value)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
-                    isSelected
-                      ? 'bg-card/80 text-card-foreground shadow-sm backdrop-blur'
-                      : 'text-muted-foreground hover:text-card-foreground'
+                  data-duration-summary
+                  disabled={isRunning}
+                  aria-expanded={durationExpanded}
+                  aria-hidden={durationExpanded}
+                  tabIndex={isRunning || durationExpanded ? -1 : 0}
+                  onClick={() => {
+                    clearDurationCloseTimeout();
+                    setDurationExpanded(true);
+                  }}
+                  className={`dock-duration-chip absolute left-1 top-1 z-20 inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium tabular-nums text-card-foreground/90 hover:text-card-foreground active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:active:scale-100 ${
+                    !durationExpanded
+                      ? 'scale-100 opacity-100 blur-0'
+                      : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-0'
                   }`}
                 >
-                  {option.label}
+                  {durationSummary}
                 </button>
-              );
-            })}
-          </div>
+              )}
 
-          <button
-            type="button"
-            onClick={() => toggleMute('player_pill')}
-            data-sound-pill
-            data-muted={muted ? 'true' : 'false'}
-            aria-label={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
-            title={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              muted
-                ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card'
-                : 'border-border/50 bg-card/65 text-muted-foreground hover:bg-card/90 hover:text-card-foreground'
-            } ${
-              isRunning ? 'opacity-45 hover:opacity-90 focus-visible:opacity-100' : 'opacity-100'
-            }`}
-          >
-            {muted ? (
-              <VolumeX size={15} className="shrink-0 opacity-90" aria-hidden="true" />
-            ) : (
-              <Volume2 size={15} className="shrink-0 opacity-80" aria-hidden="true" />
-            )}
-          </button>
+              <div
+                ref={durationTrackRef}
+                data-duration-track
+                style={{ transform: `translateX(${durationTrackOffsetX}px)` }}
+                className={`relative inline-flex shrink-0 items-center gap-0.5 ${
+                  dockTransitionsReady ? 'dock-duration-track-animated' : ''
+                } ${
+                  hasCustomDuration && !durationExpanded
+                    ? 'pointer-events-none opacity-0'
+                    : 'opacity-100'
+                }`}
+              >
+                <span
+                  data-duration-indicator
+                  aria-hidden="true"
+                  style={
+                    activeDurationChip
+                      ? {
+                          transform: `translateX(${activeDurationChip.left}px)`,
+                          width: `${activeDurationChip.width}px`,
+                        }
+                      : undefined
+                  }
+                  className={`pointer-events-none absolute bottom-0 left-0 top-0 z-0 rounded-full bg-foreground/[0.11] dark:bg-white/15 ${
+                    dockTransitionsReady ? 'dock-duration-indicator-animated' : ''
+                  } ${showDurationIndicator ? 'opacity-100' : 'opacity-0'}`}
+                />
+
+                {timedDurationOptions.map((option) => {
+                  const isSelected = selectedDuration === option.value;
+                  const isVisible = durationExpanded || isSelected;
+                  return (
+                    <button
+                      key={option.value}
+                      ref={(el) => {
+                        durationChipRefs.current[option.value] = el;
+                      }}
+                      type="button"
+                      data-duration-option={option.value}
+                      disabled={isRunning}
+                      aria-pressed={isSelected}
+                      aria-expanded={isSelected && !durationExpanded ? false : undefined}
+                      aria-hidden={!isVisible}
+                      tabIndex={isRunning || !isVisible ? -1 : 0}
+                      onClick={() => {
+                        clearDurationCloseTimeout();
+                        if (!durationExpanded) {
+                          setDurationExpanded(true);
+                          return;
+                        }
+                        if (
+                          isSelected &&
+                          performance.now() - durationHoverOpenedAtRef.current < 250
+                        ) {
+                          return;
+                        }
+                        handleDurationSelect(option.value);
+                        setDurationExpanded(false);
+                      }}
+                      className={`dock-duration-chip relative z-10 inline-flex h-7 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2 text-xs font-medium tabular-nums active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:active:scale-100 sm:px-2.5 ${
+                        isVisible
+                          ? 'scale-100 opacity-100 blur-0'
+                          : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-0'
+                      } ${
+                        durationExpanded
+                          ? isSelected
+                            ? 'text-card-foreground'
+                            : 'text-muted-foreground hover:bg-foreground/[0.04] hover:text-card-foreground dark:hover:bg-white/[0.06]'
+                          : 'text-card-foreground/90 hover:text-card-foreground'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => toggleMute('player_pill')}
+              data-sound-pill
+              data-muted={muted ? 'true' : 'false'}
+              disabled={isRunning}
+              tabIndex={isRunning ? -1 : 0}
+              aria-label={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
+              title={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
+              className={`inline-flex w-9 shrink-0 items-center justify-center transition-[color,background-color,border-color,transform] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-[color,background-color,border-color] motion-reduce:active:scale-100 ${dockPillBase} ${
+                muted
+                  ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card dark:border-border/60 dark:bg-card/70 dark:hover:bg-card/85'
+                  : 'border-border/60 bg-card/80 text-muted-foreground hover:bg-card/95 hover:text-card-foreground dark:border-border/40 dark:bg-card/50 dark:hover:bg-card/70'
+              }`}
+            >
+              <span
+                className="relative inline-flex h-[15px] w-[15px] shrink-0 items-center justify-center"
+                aria-hidden="true"
+              >
+                <Volume2
+                  size={15}
+                  aria-hidden="true"
+                  className={`dock-mute-icon absolute inset-0 ${
+                    muted
+                      ? 'scale-[0.82] opacity-0 blur-[1.5px] motion-reduce:scale-100 motion-reduce:blur-0'
+                      : 'scale-100 opacity-100 blur-0'
+                  }`}
+                />
+                <VolumeX
+                  size={15}
+                  aria-hidden="true"
+                  className={`dock-mute-icon absolute inset-0 ${
+                    muted
+                      ? 'scale-100 opacity-100 blur-0'
+                      : 'scale-[0.82] opacity-0 blur-[1.5px] motion-reduce:scale-100 motion-reduce:blur-0'
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
         </div>
 
         {isProtocolMode && protocolState.phase === ProtocolPhase.RetentionHold && protocolState.retentionTime >= WIM_HOF_PROTOCOL.retentionHoldMin && (
