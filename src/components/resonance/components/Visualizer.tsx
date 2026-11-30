@@ -106,7 +106,8 @@ const Visualizer: React.FC<VisualizerProps> = ({
       backgroundColor: accentColor,
       boxShadow: `0 0 7px ${accentColor}, 0 0 16px ${accentColor}44`,
       opacity: showDot ? 0.75 : 0,
-      transition: 'opacity 300ms',
+      transition:
+        'opacity 300ms ease, background-color 450ms var(--dock-ease-out, cubic-bezier(0.23, 1, 0.32, 1)), box-shadow 450ms var(--dock-ease-out, cubic-bezier(0.23, 1, 0.32, 1))',
     }),
     [accentColor, dotAngle, showDot]
   );
@@ -121,7 +122,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
       style={rootStyle}
     >
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <span className="block rounded-full" aria-hidden style={glowStyle} />
+        <span className="visualizer-orb-wash block rounded-full" aria-hidden style={glowStyle} />
       </div>
 
       <div
@@ -130,7 +131,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
         style={ringTrackStyle}
       >
         <div
-          className="absolute inset-0 rounded-full border"
+          className="visualizer-ring-wash absolute inset-0 rounded-full border"
           style={ringBorderStyle}
         />
         <span
@@ -143,7 +144,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
 
       <button
         onClick={onClick}
-        className="group absolute z-20 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
+        className="visualizer-orb-wash group absolute z-20 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
         style={{ ...orbStyle, ...orbTransformStyle }}
         aria-label={interactionLabel ?? (isRunning ? 'Pause Session' : 'Start Session')}
       />

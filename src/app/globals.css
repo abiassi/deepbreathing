@@ -291,3 +291,216 @@ body[data-resonance-running] .resonance-hero-fade {
 body[data-resonance-running] .resonance-hero-fade * {
     pointer-events: none;
 }
+
+:root {
+  --dock-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dock-mode-pill-animated {
+  transition:
+    width 240ms var(--dock-ease-out),
+    opacity 260ms var(--dock-ease-out),
+    transform 260ms var(--dock-ease-out),
+    filter 260ms var(--dock-ease-out),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.dock-duration-slot-animated {
+  transition:
+    width 240ms var(--dock-ease-out),
+    margin-right 240ms var(--dock-ease-out),
+    opacity 220ms var(--dock-ease-out),
+    transform 240ms var(--dock-ease-out),
+    filter 220ms var(--dock-ease-out);
+}
+
+.dock-duration-capsule-animated {
+  transition:
+    width 240ms var(--dock-ease-out),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.dock-duration-track-animated {
+  transition:
+    transform 240ms var(--dock-ease-out),
+    opacity 200ms var(--dock-ease-out);
+}
+
+.dock-duration-indicator-animated {
+  transition:
+    transform 200ms var(--dock-ease-out),
+    width 200ms var(--dock-ease-out),
+    opacity 180ms var(--dock-ease-out);
+}
+
+.dock-duration-chip {
+  transition:
+    opacity 200ms var(--dock-ease-out),
+    transform 200ms var(--dock-ease-out),
+    filter 200ms var(--dock-ease-out),
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dock-mute-icon {
+  transition:
+    opacity 180ms var(--dock-ease-out),
+    transform 180ms var(--dock-ease-out),
+    filter 180ms var(--dock-ease-out);
+}
+
+.visualizer-orb-wash {
+  transition:
+    background-color 450ms var(--dock-ease-out),
+    box-shadow 450ms var(--dock-ease-out);
+}
+
+.visualizer-ring-wash {
+  transition: border-color 450ms var(--dock-ease-out);
+}
+
+@keyframes dock-label-enter-next {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes dock-label-enter-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes dock-label-exit-next {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes dock-label-exit-prev {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes dock-label-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dock-label-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.dock-label-enter-next {
+  animation: dock-label-enter-next 200ms var(--dock-ease-out) both;
+}
+
+.dock-label-enter-prev {
+  animation: dock-label-enter-prev 200ms var(--dock-ease-out) both;
+}
+
+.dock-label-exit-next {
+  animation: dock-label-exit-next 180ms var(--dock-ease-out) both;
+}
+
+.dock-label-exit-prev {
+  animation: dock-label-exit-prev 180ms var(--dock-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-mode-pill-animated {
+    transition:
+      opacity 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .dock-duration-slot-animated {
+    transition: opacity 160ms ease;
+  }
+
+  .dock-duration-capsule-animated {
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .dock-duration-track-animated {
+    transition: opacity 150ms ease;
+  }
+
+  .dock-duration-indicator-animated {
+    transition: opacity 150ms ease;
+  }
+
+  .dock-duration-chip {
+    transition:
+      opacity 150ms ease,
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .dock-mute-icon {
+    transition: opacity 150ms ease;
+  }
+
+  .visualizer-orb-wash {
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .visualizer-ring-wash {
+    transition: border-color 200ms ease;
+  }
+
+  .dock-label-enter-next,
+  .dock-label-enter-prev {
+    animation: dock-label-fade-in 150ms ease both;
+  }
+
+  .dock-label-exit-next,
+  .dock-label-exit-prev {
+    animation: dock-label-fade-out 150ms ease both;
+  }
+}

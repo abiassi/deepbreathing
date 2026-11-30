@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -164,6 +164,21 @@ const toRgba = (hex: string, alpha: number) => {
   const g = (bigint >> 8) & 255;
   const b = bigint & 255;
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+type DurationChipMetric = {
+  left: number;
+  width: number;
+};
+
+type DurationMetrics = {
+  chromeX: number;
+  expandedTrackWidth: number;
+  summaryWidth: number;
+  chips: Record<number, DurationChipMetric>;
 };
 
 
@@ -408,7 +423,36 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [controlsOpen, setControlsOpen] = useState(false);
   const [durationExpanded, setDurationExpanded] = useState(false);
   const durationPillRef = useRef<HTMLDivElement | null>(null);
+  const durationTrackRef = useRef<HTMLDivElement | null>(null);
+  const durationSummaryRef = useRef<HTMLButtonElement | null>(null);
+  const durationChipRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const durationHoverOpenedAtRef = useRef<number>(0);
+  const durationCloseTimeoutRef = useRef<number | null>(null);
+  const [durationMetrics, setDurationMetrics] = useState<DurationMetrics | null>(null);
+  const modePillSizerRef = useRef<HTMLDivElement | null>(null);
+  const [modePillWidth, setModePillWidth] = useState<number | null>(null);
+  const [dockTransitionsReady, setDockTransitionsReady] = useState(false);
+  const modeStepDirectionRef = useRef<-1 | 1>(1);
+  const lastPatternTagRef = useRef<string | null>(null);
+  const modeLabelExitTimeoutRef = useRef<number | null>(null);
+  const [modeLabelState, setModeLabelState] = useState<{
+    key: number;
+    current: string;
+    previous: string | null;
+    direction: -1 | 1;
+  }>({
+    key: 0,
+    current: '',
+    previous: null,
+    direction: 1,
+  });
+
+  const clearDurationCloseTimeout = useCallback(() => {
+    if (durationCloseTimeoutRef.current !== null) {
+      window.clearTimeout(durationCloseTimeoutRef.current);
+      durationCloseTimeoutRef.current = null;
+    }
+  }, []);
   const [soundStatus, setSoundStatus] = useState<'unknown' | 'confirmed'>('unknown');
   const [soundHintVisible, setSoundHintVisible] = useState(false);
   const [soundHintMounted, setSoundHintMounted] = useState(false);
@@ -1202,6 +1246,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const nextMode = modes[nextIndex];
     if (!nextMode || nextMode === currentMode) return;
     activeModeRef.current = nextMode;
+    modeStepDirectionRef.current = direction;
     trackEvent('mode_switch', {
       from_mode: currentMode,
       to_mode: nextMode,
@@ -1687,9 +1732,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   useEffect(() => {
     if (isRunning) {
+      clearDurationCloseTimeout();
       setDurationExpanded(false);
     }
-  }, [isRunning]);
+  }, [clearDurationCloseTimeout, isRunning]);
 
   useEffect(() => {
     if (!durationExpanded) return;
@@ -1699,11 +1745,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         event.target instanceof Node &&
         !durationPillRef.current.contains(event.target)
       ) {
+        clearDurationCloseTimeout();
         setDurationExpanded(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        clearDurationCloseTimeout();
         setDurationExpanded(false);
       }
     };
@@ -1713,7 +1761,16 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       document.removeEventListener('pointerdown', handlePointerDownOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [durationExpanded]);
+  }, [clearDurationCloseTimeout, durationExpanded]);
+
+  useEffect(() => {
+    return () => {
+      clearDurationCloseTimeout();
+      if (modeLabelExitTimeoutRef.current !== null) {
+        window.clearTimeout(modeLabelExitTimeoutRef.current);
+      }
+    };
+  }, [clearDurationCloseTimeout]);
 
   const getPhaseLabel = (p: BreathingPhase) => {
     if (p === BreathingPhase.Idle) return getSafePhrase('phase.ready');
@@ -1754,6 +1811,164 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const hasCustomDuration =
     selectedDuration === null ||
     !timedDurationOptions.some((option) => option.value === selectedDuration);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!mounted) return;
+    if (lastPatternTagRef.current === null) {
+      lastPatternTagRef.current = activePatternTag;
+      setModeLabelState({
+        key: 0,
+        current: activePatternTag,
+        previous: null,
+        direction: 1,
+      });
+      return;
+    }
+    if (lastPatternTagRef.current === activePatternTag) return;
+    const prevTag = lastPatternTagRef.current;
+    lastPatternTagRef.current = activePatternTag;
+    const direction = modeStepDirectionRef.current;
+    setModeLabelState((prev) => ({
+      key: prev.key + 1,
+      current: activePatternTag,
+      previous: prevTag,
+      direction,
+    }));
+    if (modeLabelExitTimeoutRef.current !== null) {
+      window.clearTimeout(modeLabelExitTimeoutRef.current);
+    }
+    modeLabelExitTimeoutRef.current = window.setTimeout(() => {
+      modeLabelExitTimeoutRef.current = null;
+      setModeLabelState((prev) =>
+        prev.previous === null ? prev : { ...prev, previous: null }
+      );
+    }, 200);
+  }, [activePatternTag, mounted]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!mounted) return;
+
+    const measure = () => {
+      const pillEl = durationPillRef.current;
+      const trackEl = durationTrackRef.current;
+      if (pillEl && trackEl) {
+        const pillStyle = window.getComputedStyle(pillEl);
+        const chromeX = Math.ceil(
+          (parseFloat(pillStyle.paddingLeft) || 0) +
+          (parseFloat(pillStyle.paddingRight) || 0) +
+          (parseFloat(pillStyle.borderLeftWidth) || 0) +
+          (parseFloat(pillStyle.borderRightWidth) || 0)
+        );
+        const expandedTrackWidth = Math.ceil(trackEl.getBoundingClientRect().width);
+        const chips: Record<number, DurationChipMetric> = {};
+        for (const option of timedDurationOptions) {
+          const chipEl = durationChipRefs.current[option.value];
+          if (!chipEl) continue;
+          chips[option.value] = {
+            left: chipEl.offsetLeft,
+            width: chipEl.offsetWidth,
+          };
+        }
+        const summaryEl = durationSummaryRef.current;
+        const summaryWidth = summaryEl ? summaryEl.offsetWidth : 0;
+
+        if (expandedTrackWidth > 0) {
+          setDurationMetrics((prev) => {
+            if (
+              prev &&
+              prev.chromeX === chromeX &&
+              prev.expandedTrackWidth === expandedTrackWidth &&
+              prev.summaryWidth === summaryWidth &&
+              Object.keys(chips).length === Object.keys(prev.chips).length &&
+              Object.entries(chips).every(
+                ([key, metric]) =>
+                  prev.chips[Number(key)]?.left === metric.left &&
+                  prev.chips[Number(key)]?.width === metric.width
+              )
+            ) {
+              return prev;
+            }
+            return { chromeX, expandedTrackWidth, summaryWidth, chips };
+          });
+        }
+      }
+
+      const modeSizerEl = modePillSizerRef.current;
+      if (modeSizerEl) {
+        const measuredModeWidth = Math.ceil(modeSizerEl.getBoundingClientRect().width);
+        if (measuredModeWidth > 0) {
+          setModePillWidth((prev) => (prev === measuredModeWidth ? prev : measuredModeWidth));
+        }
+      }
+    };
+
+    measure();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      if (durationTrackRef.current) observer.observe(durationTrackRef.current);
+      if (durationSummaryRef.current) observer.observe(durationSummaryRef.current);
+      if (modePillSizerRef.current) observer.observe(modePillSizerRef.current);
+    }
+
+    let cancelled = false;
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      void document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [mounted, activePatternTag, timedDurationOptions, durationSummary, hasCustomDuration, embedMode]);
+
+  useEffect(() => {
+    if (!mounted || dockTransitionsReady) return;
+    const hasInitialMeasurements =
+      durationMetrics !== null && (embedMode || modePillWidth !== null);
+    if (!hasInitialMeasurements) return;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setDockTransitionsReady(true);
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [mounted, dockTransitionsReady, durationMetrics, embedMode, modePillWidth]);
+
+  const activeDurationChip =
+    selectedDuration !== null && durationMetrics
+      ? durationMetrics.chips[selectedDuration] ?? null
+      : null;
+
+  const durationCapsuleWidth = useMemo(() => {
+    if (!durationMetrics) return null;
+    if (durationExpanded) {
+      return durationMetrics.expandedTrackWidth + durationMetrics.chromeX;
+    }
+    if (hasCustomDuration) {
+      return durationMetrics.summaryWidth > 0
+        ? durationMetrics.summaryWidth + durationMetrics.chromeX
+        : null;
+    }
+    return activeDurationChip
+      ? activeDurationChip.width + durationMetrics.chromeX
+      : null;
+  }, [durationMetrics, durationExpanded, hasCustomDuration, activeDurationChip]);
+
+  const durationSlotWidth = isRunning ? 0 : durationCapsuleWidth;
+  const durationTrackOffsetX =
+    !durationExpanded && !hasCustomDuration && activeDurationChip
+      ? -activeDurationChip.left
+      : 0;
+  const showDurationIndicator =
+    durationExpanded && !hasCustomDuration && activeDurationChip !== null;
 
   const dockPillBase = 'h-9 rounded-full border shadow-sm backdrop-blur';
   const dockPillSurface = `${dockPillBase} border-border/60 bg-card/80 dark:border-border/40 dark:bg-card/50`;
@@ -1952,182 +2167,273 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
         <div
           data-player-dock
-          className="mt-5 flex max-w-full flex-col items-center gap-2 px-3 sm:mt-6 sm:px-4"
+          className="relative mt-5 flex max-w-full flex-col items-center gap-2 px-3 sm:mt-6 sm:px-4"
         >
           {!embedMode && (
-            <div
-              data-active-pattern-controls
-              aria-hidden={isRunning || isProtocolMode}
-              className={`inline-flex max-w-full items-center p-1 transition-[opacity,transform,border-color,background-color] duration-300 ease-out motion-reduce:transition-none ${dockPillSurface} ${
-                isRunning || isProtocolMode
-                  ? 'pointer-events-none translate-y-1 opacity-0'
-                  : 'translate-y-0 opacity-100'
-              }`}
-            >
-              <button
-                type="button"
-                data-mode-prev
-                onClick={() => handleStepMode(-1)}
-                disabled={isRunning || isProtocolMode}
-                tabIndex={isRunning || isProtocolMode ? -1 : 0}
-                aria-label={getSafePhrase('ui.previous_mode')}
-                title={getSafePhrase('ui.previous_mode')}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-white/10"
-              >
-                <ChevronLeft size={14} aria-hidden="true" />
-              </button>
-
+            <>
               <div
-                data-active-pattern-tag
-                aria-live="polite"
-                className="inline-flex min-w-0 items-center gap-2 px-1.5 text-xs font-medium tracking-wide text-card-foreground/90 sm:px-2"
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden"
               >
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
-                  style={{ backgroundColor: themeColor }}
-                />
-                <span className="truncate whitespace-nowrap">{activePatternTag}</span>
+                <div
+                  ref={modePillSizerRef}
+                  className={`inline-flex items-center p-1 ${dockPillBase}`}
+                >
+                  <span className="h-7 w-7 shrink-0" />
+                  <span className="inline-flex items-center gap-2 px-1.5 text-xs font-medium tracking-wide sm:px-2">
+                    <span className="h-2 w-2 shrink-0" />
+                    <span className="whitespace-nowrap">{activePatternTag}</span>
+                  </span>
+                  <span className="h-7 w-7 shrink-0" />
+                </div>
               </div>
 
-              <button
-                type="button"
-                data-mode-next
-                onClick={() => handleStepMode(1)}
-                disabled={isRunning || isProtocolMode}
-                tabIndex={isRunning || isProtocolMode ? -1 : 0}
-                aria-label={getSafePhrase('ui.next_mode')}
-                title={getSafePhrase('ui.next_mode')}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:bg-white/10"
+              <div
+                data-active-pattern-controls
+                data-step-direction={modeLabelState.direction}
+                aria-hidden={isRunning || isProtocolMode}
+                style={modePillWidth !== null ? { width: `${modePillWidth}px` } : undefined}
+                className={`inline-flex max-w-full items-center overflow-hidden p-1 ${
+                  dockTransitionsReady ? 'dock-mode-pill-animated' : ''
+                } ${dockPillSurface} ${
+                  isRunning || isProtocolMode
+                    ? 'pointer-events-none translate-y-1 opacity-0 blur-[2px] motion-reduce:translate-y-0 motion-reduce:blur-0'
+                    : 'translate-y-0 opacity-100 blur-0'
+                }`}
               >
-                <ChevronRight size={14} aria-hidden="true" />
-              </button>
-            </div>
+                <button
+                  type="button"
+                  data-mode-prev
+                  onClick={() => handleStepMode(-1)}
+                  disabled={isRunning || isProtocolMode}
+                  tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                  aria-label={getSafePhrase('ui.previous_mode')}
+                  title={getSafePhrase('ui.previous_mode')}
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
+                >
+                  <ChevronLeft size={14} aria-hidden="true" />
+                </button>
+
+                <div
+                  data-active-pattern-tag
+                  aria-live="polite"
+                  className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 px-1.5 text-xs font-medium tracking-wide text-card-foreground/90 sm:px-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 rounded-full transition-[background-color] duration-[450ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:duration-200"
+                    style={{ backgroundColor: themeColor }}
+                  />
+                  <span className="relative inline-flex min-w-0 items-center">
+                    {modeLabelState.previous !== null && (
+                      <span
+                        key={`exit-${modeLabelState.key}`}
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap ${
+                          modeLabelState.direction > 0 ? 'dock-label-exit-next' : 'dock-label-exit-prev'
+                        }`}
+                      >
+                        {modeLabelState.previous}
+                      </span>
+                    )}
+                    <span
+                      key={`enter-${modeLabelState.key}`}
+                      className={`block truncate whitespace-nowrap ${
+                        modeLabelState.key > 0
+                          ? modeLabelState.direction > 0
+                            ? 'dock-label-enter-next'
+                            : 'dock-label-enter-prev'
+                          : ''
+                      }`}
+                    >
+                      {modeLabelState.current || activePatternTag}
+                    </span>
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  data-mode-next
+                  onClick={() => handleStepMode(1)}
+                  disabled={isRunning || isProtocolMode}
+                  tabIndex={isRunning || isProtocolMode ? -1 : 0}
+                  aria-label={getSafePhrase('ui.next_mode')}
+                  title={getSafePhrase('ui.next_mode')}
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-foreground/10 hover:text-card-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100 dark:hover:bg-white/10"
+                >
+                  <ChevronRight size={14} aria-hidden="true" />
+                </button>
+              </div>
+            </>
           )}
 
           <div className="flex max-w-full items-center justify-center">
             <div
-              className={`grid transition-[grid-template-columns,opacity,transform,margin] duration-300 ease-out motion-reduce:transition-none ${
+              data-duration-slot
+              className={`-my-1 shrink-0 overflow-hidden py-1 ${
+                dockTransitionsReady ? 'dock-duration-slot-animated' : ''
+              } ${
                 isRunning
-                  ? 'pointer-events-none mr-0 translate-y-1 grid-cols-[0fr] opacity-0'
-                  : 'mr-2 translate-y-0 grid-cols-[1fr] opacity-100'
+                  ? 'pointer-events-none mr-0 translate-y-1 opacity-0 blur-[2px] motion-reduce:translate-y-0 motion-reduce:blur-0'
+                  : 'mr-2 translate-y-0 opacity-100 blur-0'
               }`}
+              style={
+                durationSlotWidth !== null
+                  ? { width: `${durationSlotWidth}px`, maxWidth: 'calc(100vw - 4.25rem)' }
+                  : { maxWidth: 'calc(100vw - 4.25rem)' }
+              }
             >
-              <div className="min-w-0 -my-1 overflow-hidden py-1">
+              <div
+                ref={durationPillRef}
+                data-duration-controls
+                data-expanded={durationExpanded ? 'true' : 'false'}
+                role="group"
+                aria-label={getSafePhrase('ui.session_length')}
+                aria-hidden={isRunning}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse' && !isRunning) {
+                    clearDurationCloseTimeout();
+                    if (!durationExpanded) {
+                      durationHoverOpenedAtRef.current = performance.now();
+                    }
+                    setDurationExpanded(true);
+                  }
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === 'mouse') {
+                    clearDurationCloseTimeout();
+                    durationCloseTimeoutRef.current = window.setTimeout(() => {
+                      durationCloseTimeoutRef.current = null;
+                      setDurationExpanded(false);
+                    }, 90);
+                  }
+                }}
+                onFocus={(event) => {
+                  if (
+                    !isRunning &&
+                    event.target instanceof HTMLElement &&
+                    event.target.matches(':focus-visible')
+                  ) {
+                    clearDurationCloseTimeout();
+                    setDurationExpanded(true);
+                  }
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    clearDurationCloseTimeout();
+                    setDurationExpanded(false);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape' && durationExpanded) {
+                    event.stopPropagation();
+                    clearDurationCloseTimeout();
+                    setDurationExpanded(false);
+                  }
+                }}
+                style={
+                  durationCapsuleWidth !== null
+                    ? { width: `${durationCapsuleWidth}px`, maxWidth: 'calc(100vw - 4.25rem)' }
+                    : { maxWidth: 'calc(100vw - 4.25rem)' }
+                }
+                className={`relative flex shrink-0 items-center overflow-hidden p-1 ${
+                  dockTransitionsReady ? 'dock-duration-capsule-animated' : ''
+                } ${dockPillSurface}`}
+              >
+                {hasCustomDuration && (
+                  <button
+                    ref={durationSummaryRef}
+                    type="button"
+                    data-duration-summary
+                    aria-expanded={durationExpanded}
+                    aria-hidden={durationExpanded}
+                    tabIndex={isRunning || durationExpanded ? -1 : 0}
+                    onClick={() => {
+                      clearDurationCloseTimeout();
+                      setDurationExpanded(true);
+                    }}
+                    className={`dock-duration-chip absolute left-1 top-1 z-20 inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium tabular-nums text-card-foreground/90 hover:text-card-foreground active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:active:scale-100 ${
+                      !durationExpanded
+                        ? 'scale-100 opacity-100 blur-0'
+                        : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-0'
+                    }`}
+                  >
+                    {durationSummary}
+                  </button>
+                )}
+
                 <div
-                  ref={durationPillRef}
-                  data-duration-controls
-                  data-expanded={durationExpanded ? 'true' : 'false'}
-                  role="group"
-                  aria-label={getSafePhrase('ui.session_length')}
-                  aria-hidden={isRunning}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === 'mouse' && !isRunning) {
-                      if (!durationExpanded) {
-                        durationHoverOpenedAtRef.current = performance.now();
-                      }
-                      setDurationExpanded(true);
-                    }
-                  }}
-                  onPointerLeave={(event) => {
-                    if (event.pointerType === 'mouse') {
-                      setDurationExpanded(false);
-                    }
-                  }}
-                  onFocus={(event) => {
-                    if (
-                      !isRunning &&
-                      event.target instanceof HTMLElement &&
-                      event.target.matches(':focus-visible')
-                    ) {
-                      setDurationExpanded(true);
-                    }
-                  }}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                      setDurationExpanded(false);
-                    }
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Escape' && durationExpanded) {
-                      event.stopPropagation();
-                      setDurationExpanded(false);
-                    }
-                  }}
-                  className={`flex shrink-0 items-center p-1 transition-[border-color,background-color] duration-300 ease-out motion-reduce:transition-none ${dockPillSurface}`}
+                  ref={durationTrackRef}
+                  data-duration-track
+                  style={{ transform: `translateX(${durationTrackOffsetX}px)` }}
+                  className={`relative inline-flex shrink-0 items-center gap-0.5 ${
+                    dockTransitionsReady ? 'dock-duration-track-animated' : ''
+                  } ${
+                    hasCustomDuration && !durationExpanded
+                      ? 'pointer-events-none opacity-0'
+                      : 'opacity-100'
+                  }`}
                 >
-                  {hasCustomDuration && (
-                    <div
-                      className={`grid transition-[grid-template-columns,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
-                        !durationExpanded
-                          ? 'grid-cols-[1fr] opacity-100'
-                          : 'pointer-events-none grid-cols-[0fr] opacity-0'
-                      }`}
-                    >
-                      <div className="min-w-0 overflow-hidden">
-                        <button
-                          type="button"
-                          data-duration-summary
-                          aria-expanded={durationExpanded}
-                          aria-hidden={durationExpanded}
-                          tabIndex={isRunning || durationExpanded ? -1 : 0}
-                          onClick={() => setDurationExpanded(true)}
-                          className="inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium tabular-nums text-card-foreground/90 transition-colors duration-150 hover:text-card-foreground active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                        >
-                          {durationSummary}
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                  <span
+                    data-duration-indicator
+                    aria-hidden="true"
+                    style={
+                      activeDurationChip
+                        ? {
+                            transform: `translateX(${activeDurationChip.left}px)`,
+                            width: `${activeDurationChip.width}px`,
+                          }
+                        : undefined
+                    }
+                    className={`pointer-events-none absolute bottom-0 left-0 top-0 z-0 rounded-full bg-foreground/[0.11] dark:bg-white/15 ${
+                      dockTransitionsReady ? 'dock-duration-indicator-animated' : ''
+                    } ${showDurationIndicator ? 'opacity-100' : 'opacity-0'}`}
+                  />
 
                   {timedDurationOptions.map((option) => {
                     const isSelected = selectedDuration === option.value;
                     const isVisible = durationExpanded || isSelected;
                     return (
-                      <div
+                      <button
                         key={option.value}
-                        className={`grid transition-[grid-template-columns,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                        ref={(el) => {
+                          durationChipRefs.current[option.value] = el;
+                        }}
+                        type="button"
+                        data-duration-option={option.value}
+                        aria-pressed={isSelected}
+                        aria-expanded={isSelected && !durationExpanded ? false : undefined}
+                        aria-hidden={!isVisible}
+                        tabIndex={isRunning || !isVisible ? -1 : 0}
+                        onClick={() => {
+                          clearDurationCloseTimeout();
+                          if (!durationExpanded) {
+                            setDurationExpanded(true);
+                            return;
+                          }
+                          if (
+                            isSelected &&
+                            performance.now() - durationHoverOpenedAtRef.current < 250
+                          ) {
+                            return;
+                          }
+                          handleDurationSelect(option.value);
+                          setDurationExpanded(false);
+                        }}
+                        className={`dock-duration-chip relative z-10 inline-flex h-7 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2 text-xs font-medium tabular-nums active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:active:scale-100 sm:px-2.5 ${
                           isVisible
-                            ? 'grid-cols-[1fr] opacity-100'
-                            : 'pointer-events-none grid-cols-[0fr] opacity-0'
+                            ? 'scale-100 opacity-100 blur-0'
+                            : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-0'
+                        } ${
+                          durationExpanded
+                            ? isSelected
+                              ? 'text-card-foreground'
+                              : 'text-muted-foreground hover:bg-foreground/[0.04] hover:text-card-foreground dark:hover:bg-white/[0.06]'
+                            : 'text-card-foreground/90 hover:text-card-foreground'
                         }`}
                       >
-                        <div className="min-w-0 overflow-hidden">
-                          <div className="px-[1px]">
-                            <button
-                              type="button"
-                              data-duration-option={option.value}
-                              aria-pressed={isSelected}
-                              aria-expanded={isSelected && !durationExpanded ? false : undefined}
-                              aria-hidden={!isVisible}
-                              tabIndex={isRunning || !isVisible ? -1 : 0}
-                              onClick={() => {
-                                if (!durationExpanded) {
-                                  setDurationExpanded(true);
-                                  return;
-                                }
-                                if (
-                                  isSelected &&
-                                  performance.now() - durationHoverOpenedAtRef.current < 250
-                                ) {
-                                  return;
-                                }
-                                handleDurationSelect(option.value);
-                                setDurationExpanded(false);
-                              }}
-                              className={`inline-flex h-7 items-center justify-center whitespace-nowrap rounded-full text-xs font-medium tabular-nums transition-[color,background-color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
-                                durationExpanded
-                                  ? isSelected
-                                    ? 'bg-foreground/[0.11] px-2 text-card-foreground sm:px-2.5 dark:bg-white/15'
-                                    : 'px-2 text-muted-foreground hover:bg-foreground/[0.04] hover:text-card-foreground sm:px-2.5 dark:hover:bg-white/[0.06]'
-                                  : 'px-2.5 text-card-foreground/90 hover:text-card-foreground'
-                              }`}
-                            >
-                              {option.label}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+                        {option.label}
+                      </button>
                     );
                   })}
                 </div>
@@ -2141,7 +2447,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
               data-muted={muted ? 'true' : 'false'}
               aria-label={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
               title={muted ? getSafePhrase('ui.sound_visual_only') : getSafePhrase('ui.sound_pill_on')}
-              className={`inline-flex w-9 shrink-0 items-center justify-center transition-[opacity,color,background-color,border-color,transform] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${dockPillBase} ${
+              className={`inline-flex w-9 shrink-0 items-center justify-center transition-[opacity,color,background-color,border-color,transform] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-[opacity,color,background-color,border-color] motion-reduce:active:scale-100 ${dockPillBase} ${
                 muted
                   ? 'border-border/80 bg-card/95 text-card-foreground hover:bg-card dark:border-border/60 dark:bg-card/70 dark:hover:bg-card/85'
                   : 'border-border/60 bg-card/80 text-muted-foreground hover:bg-card/95 hover:text-card-foreground dark:border-border/40 dark:bg-card/50 dark:hover:bg-card/70'
@@ -2149,11 +2455,29 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
                 isRunning ? 'opacity-45 hover:opacity-90 focus-visible:opacity-100' : 'opacity-100'
               }`}
             >
-              {muted ? (
-                <VolumeX size={15} className="shrink-0" aria-hidden="true" />
-              ) : (
-                <Volume2 size={15} className="shrink-0" aria-hidden="true" />
-              )}
+              <span
+                className="relative inline-flex h-[15px] w-[15px] shrink-0 items-center justify-center"
+                aria-hidden="true"
+              >
+                <Volume2
+                  size={15}
+                  aria-hidden="true"
+                  className={`dock-mute-icon absolute inset-0 ${
+                    muted
+                      ? 'scale-[0.82] opacity-0 blur-[1.5px] motion-reduce:scale-100 motion-reduce:blur-0'
+                      : 'scale-100 opacity-100 blur-0'
+                  }`}
+                />
+                <VolumeX
+                  size={15}
+                  aria-hidden="true"
+                  className={`dock-mute-icon absolute inset-0 ${
+                    muted
+                      ? 'scale-100 opacity-100 blur-0'
+                      : 'scale-[0.82] opacity-0 blur-[1.5px] motion-reduce:scale-100 motion-reduce:blur-0'
+                  }`}
+                />
+              </span>
             </button>
           </div>
         </div>
