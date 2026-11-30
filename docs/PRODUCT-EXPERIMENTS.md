@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
 | 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🔄 Implemented; rolled out to all web visitors on merge |
 | 2026-11-14 | [Track mode changes through practice links](#2026-11-14-track-mode-changes-through-practice-links) | 🔄 Implemented locally; deployment pending |
 | 2026-11-13 | [Fit the iOS Modes sheet to its rows](#2026-11-13-fit-the-ios-modes-sheet-to-its-rows) | 🔄 Implemented locally; release pending |
@@ -65,6 +66,37 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-11-30: Web Quick Controls sheet and hold-to-calibrate breath pace
+
+**Status:** 🔄 Implemented locally on `feat/web-quick-controls-calibrate`; deployment pending.
+
+**Hypothesis:** The legacy right-hand Settings drawer stacked tall session, sound, binaural, appearance, mode, and raw speed-slider cards, requiring heavy scrolling and yielding under 2% audio-control engagement (`binaural_toggled`). Replacing it with a compact Breathwrk-style Quick Controls sheet — featuring 4 instant sound presets (`Off`, `Chimes`, `Ambient`, `Deep`), 3 plain-language pace presets (`Easier`, `Standard`, `Deeper`), a collapsible fine-tune slider, and an interactive hold-to-calibrate exhale tool — will make audio and pace customization immediately approachable and improve session completion and return behavior without harming session starts.
+
+**Exact change:**
+- Extracted the right-hand Settings drawer from `src/components/resonance/Resonance.tsx` into `src/components/resonance/components/QuickControlsSheet.tsx` and `src/components/resonance/components/BreathCalibrator.tsx`.
+- Added 4 instant sound presets (`Off`, `Chimes`, `Ambient`, `Deep`) backed by `packages/audio/src/audioService.ts`, updating live audio smoothly mid-session and persisting `soundPreset` alongside backward-compatible `muted` and `binauralEnabled` booleans in `resonance_settings`.
+- Added 3 pace presets (`Easier` 0.8× duration, `Standard` 1.0×, `Deeper` 1.3×), tucked the existing turtle-to-rabbit range slider into a collapsible `Fine-tune` disclosure, and added live progress-preserving pace remapping (`remapPhaseStartMs`).
+- Added inline hold-to-calibrate flow supporting pointer (mouse/touch) and keyboard (`Space`) hold with a 1.5s accidental-tap guard, 2.0s–12.0s exhale clamping, active-pattern cadence preview, and automatic persistence/sync via `speedMultiplier`.
+- Compacted Mode switching (`!isRunning && !locale`), Light/Dark/System appearance selector, and pattern stats summary so the default sheet fits cleanly on desktop (1280px) and mobile (375px).
+- Added localized phrases across all 7 runtime locales (`en`, `es`, `fr`, `de`, `pt`, `ja`, `it`).
+- Instrumented GA4 events: `sound_preset_selected` (`preset`, `previous_preset`, `mode`, `is_running`) and `breath_pace_calibrated` (`mode`, `exhale_seconds`, `multiplier`).
+
+**Baseline (from [`docs/FUNNEL-DASHBOARD.md`](FUNNEL-DASHBOARD.md), 2026-11-11 refresh):**
+- 7d GA4 (2026-11-04 to 2026-11-10): `page_viewed_breathing` 500 users (Web 274), `breathing_session_start` 203 users (Web 118; viewed → start 40.6% all / 43.1% web), `breathing_session_end` 191 users (start → end 94.1% all / 97.5% web), `conversion_signup_completed` 14 users (11.0% of prompt-shown).
+- 28d GA4 (2026-10-14 to 2026-11-10): 799 starters / 1,581 start events; 39.2% completed share of starts (620 completed events / 342 users); `binaural_toggled` 15 users / 35 events (<2% of starters).
+- Neon DB cohort (2026-11-11): 271 total users, 52% returned after day 1 (142/271), 66% logged any minutes (180/271), 68% `sessions_completed > 0` (185/271).
+- `sound_preset_selected` and `breath_pace_calibrated`: 0 baseline (new events).
+
+**Pre-committed success criteria (14-day post-deploy window, measured after GA4 2-day maturation):**
+- ✅ **Success** if at least **6% of web starters** fire `sound_preset_selected` (≥3× the prior <2% `binaural_toggled` rate) **OR** at least **3% of web starters** complete `breath_pace_calibrated`, **AND** web completed share of starts (`breathing_session_end` with `reason = completed` / `breathing_session_start`) holds at or above baseline (≥39.2%) with no regression in viewed → start guardrail.
+- ❌ **Failed** if web viewed → start drops by ≥3 pp below baseline (43.1% → ≤40.1%) or web completed share of starts drops by ≥3 pp below baseline (≤36.2%) or either new event fails to fire in production.
+- ⚪ **Inconclusive** if feature engagement lands below the success thresholds (e.g. 2–6% sound preset usage and <3% calibration usage) while all funnel guardrails hold neutral, or if web starts fall below 200 in the 14-day window.
+- **Secondary signals to track:** distribution of chosen sound presets (`off` vs `chimes` vs `ambient` vs `deep`), median calibrated exhale seconds and multiplier, and day-1+ return rate for users who calibrate pace.
+
+**Measure-after:** 2026-12-14 (+14 days from 2026-11-30; allow GA4 two-day maturation through 2026-12-16 before final verdict).
+
+---
 
 ### 2026-11-14: Sound guide: a breath-shaped voice for eyes-closed practice
 

@@ -4,13 +4,20 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import dynamic from 'next/dynamic';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Volume2, VolumeX, Eye, EyeOff, Activity, Waves, Wind, Sun, Moon, Turtle, Rabbit, X, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
+import { Volume2, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
 import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
 import { AudioService, type GuidePhaseKind } from '@resonance/audio';
-import { multiplierToSlider, sliderToMultiplier, speedOf } from '@resonance/domain';
+import { MAX_SPEED, MIN_SPEED, phaseDurationMs, remapPhaseStartMs } from '@resonance/domain';
 import Visualizer from './components/Visualizer';
-import { createRuntimePhraseResolver, detectRuntimeLocale, resolveRuntimeModeLabel, RuntimePhraseKey } from './runtime-phrases';
+import {
+  QuickControlsSheet,
+  resolveInitialSoundPreset,
+  type SoundPreset,
+  type ThemePreference,
+} from './components/QuickControlsSheet';
+import type { CalibrationResult } from './components/BreathCalibrator';
+import { createRuntimePhraseResolver, detectRuntimeLocale, RuntimePhraseKey } from './runtime-phrases';
 import { LanguageSwitcherInline } from '@/components/language-switcher';
 import { localizePathname, stripLocalePrefix } from '@/i18n';
 import type { ResonanceRouteClientMessages } from '@/i18n/content/remaining-pages/rw02-route-client/types';
@@ -63,12 +70,10 @@ const AudioDebugPanel = dynamic(
   () => import('./AudioDebugPanel'),
   { ssr: false }
 );
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import { useAuth } from '@/components/auth/auth-provider';
 import { signOut } from '@/lib/auth-client';
 import { useConversionTriggers } from '@/lib/conversion/use-conversion-triggers';
 import { SessionCompletePrompt } from '@/components/auth/session-complete-prompt';
-import { ConversionNudge } from '@/components/auth/conversion-nudge';
 import { SignInSheet } from '@/components/auth/sign-in-sheet';
 import {
   createWebSessionEvent,
@@ -138,8 +143,6 @@ function parseBoolParam(value: string | null): boolean | undefined {
 function durationLabel(seconds: number): string {
   return seconds < 60 ? `${seconds}s` : `${seconds / 60} min`;
 }
-
-type ThemePreference = 'system' | 'light' | 'dark';
 
 type AuthenticatedReceiptState = {
   mode: ModeName;
@@ -213,7 +216,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [activeMode, setActiveMode] = useState<ModeName>(initialMode);
   const [speedMultiplier, setSpeedMultiplier] = useState(DEFAULT_SPEED_MULTIPLIER);
   const [themeColor, setThemeColor] = useState(BREATHING_PATTERNS[initialMode].color);
-  const [binauralEnabled, setBinauralEnabled] = useState<boolean>(() => binauralFromUrl ?? true);
+  const [soundPreset, setSoundPreset] = useState<SoundPreset>(() =>
+    resolveInitialSoundPreset(null, binauralFromUrl)
+  );
   const [eyesClosed, setEyesClosed] = useState<boolean>(() => eyesClosedFromUrl ?? false);
   const [totalMinutes, setTotalMinutes] = useState(0);
   const [sessionsCompleted, setSessionsCompleted] = useState(0);
@@ -261,9 +266,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       if (!defaultMode && parsed.mode) setActiveMode(parsed.mode);
       if (parsed.speed) setSpeedMultiplier(parsed.speed);
       if (!defaultMode && parsed.color) setThemeColor(parsed.color);
-      if (binauralFromUrl === undefined && typeof parsed.binauralEnabled === 'boolean') {
-        setBinauralEnabled(parsed.binauralEnabled);
-      }
+      setSoundPreset(resolveInitialSoundPreset(parsed, binauralFromUrl));
       if (eyesClosedFromUrl === undefined && typeof parsed.eyesClosed === 'boolean') {
         setEyesClosed(parsed.eyesClosed);
       }
@@ -323,7 +326,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   useEffect(() => {
     if (binauralFromUrl === undefined) return;
-    setBinauralEnabled(binauralFromUrl);
+    setSoundPreset((prev) => {
+      if (binauralFromUrl) return 'deep';
+      return prev === 'deep' ? 'ambient' : prev;
+    });
   }, [binauralFromUrl]);
   useEffect(() => {
     if (eyesClosedFromUrl === undefined) return;
@@ -358,7 +364,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   });
   const protocolPhaseStartRef = useRef<number>(0);
   const retentionStartRef = useRef<number>(0);
-  const [muted, setMuted] = useState(false);
+  const soundPresetRef = useRef<SoundPreset>(soundPreset);
+  const isRunningRef = useRef<boolean>(isRunning);
+  soundPresetRef.current = soundPreset;
+  isRunningRef.current = isRunning;
   const [controlsOpen, setControlsOpen] = useState(false);
   const [soundStatus, setSoundStatus] = useState<'unknown' | 'confirmed'>('unknown');
   const [soundHintVisible, setSoundHintVisible] = useState(false);
@@ -572,7 +581,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       speed: speedMultiplier,
       color: themeColor,
       duration: selectedDuration,
-      binauralEnabled,
+      soundPreset,
+      muted: soundPreset === 'off',
+      binauralEnabled: soundPreset === 'deep',
       eyesClosed,
     }));
     settingsChangeCountRef.current++;
@@ -580,7 +591,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       onSettingsChange();
       syncSettings({ mode: activeMode, speed: speedMultiplier, duration: selectedDuration });
     }
-  }, [activeMode, speedMultiplier, themeColor, selectedDuration, binauralEnabled, eyesClosed, mounted, onSettingsChange, syncSettings]);
+  }, [activeMode, speedMultiplier, themeColor, selectedDuration, soundPreset, eyesClosed, mounted, onSettingsChange, syncSettings]);
 
   useEffect(() => {
     if (serverStreak > 0) setCurrentStreak(serverStreak);
@@ -640,23 +651,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     applyThemePreference(activeTheme);
   }, [activeTheme, applyThemePreference, themeReady]);
 
-  const currentPattern = BREATHING_PATTERNS[activeMode];
-  const isDarkTheme = activeTheme === 'dark';
-  const appearanceLabel = themePreference === 'system'
-    ? getSafePhrase(systemPrefersDark ? 'ui.auto_dark' : 'ui.auto_light')
-    : getSafePhrase(themePreference === 'dark' ? 'ui.dark' : 'ui.light');
-
-  const handleThemeToggle = useCallback(() => {
-    setThemePreference(prev => {
-      const current = prev === 'system' ? (systemPrefersDark ? 'dark' : 'light') : prev;
-      return current === 'dark' ? 'light' : 'dark';
-    });
-  }, [systemPrefersDark]);
-
-  const handleThemeReset = useCallback(() => {
-    setThemePreference('system');
-  }, []);
-
   const updateDurationParam = useCallback((value: number | null) => {
     const params = new URLSearchParams(searchParams.toString());
     if (value === null) {
@@ -673,47 +667,156 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     updateDurationParam(value);
   }, [updateDurationParam]);
 
-  // Set/clear a URL param. Used for v2 toggle round-trip — only writes the
-  // param when the value differs from the default, so share links stay clean.
-  const updateBoolParam = useCallback((name: string, value: boolean, defaultValue: boolean) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (value === defaultValue) {
-      params.delete(name);
+  const startBinauralForActiveMode = useCallback(async (audio: AudioService) => {
+    if (activeMode === ModeName.WimHof) {
+      await audio.startBinaural(15);
+      return;
+    }
+    const hz = activeMode === ModeName.Relax ? 2 : 10;
+    if (soundGuideEnabled) {
+      await audio.startBinaural(hz, audio.inKeyBinauralCarrierHz(themeColor));
     } else {
-      params.set(name, value ? '1' : '0');
+      await audio.startBinaural(hz);
     }
-    const queryString = params.toString();
-    router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
-  }, [pathname, router, searchParams]);
+  }, [activeMode, soundGuideEnabled, themeColor]);
 
-  const handleBinauralToggle = useCallback(() => {
-    const next = !binauralEnabled;
-    setBinauralEnabled(next);
-    updateBoolParam('binaural', next, true);
-    trackEvent('binaural_toggled', { enabled: next, mode: activeMode });
-    // Live response: stop binaural mid-session if user disables; if they
-    // re-enable mid-session it picks up at the next phase transition.
-    if (!next) {
-      getAudioService().stopBinaural();
+  const startAmbientLayers = useCallback(async (audio: AudioService, preset: 'ambient' | 'deep') => {
+    const withBinaural = preset === 'deep';
+    if (activeMode === ModeName.WimHof) {
+      await audio.startDrone(themeColor);
+      await audio.startSubBass(themeColor);
+      if (withBinaural) {
+        await audio.startBinaural(15);
+      }
+      if (eyesClosed) {
+        await audio.startPhaseEnvelope(themeColor);
+      }
+      return;
     }
-  }, [binauralEnabled, updateBoolParam, getAudioService, activeMode]);
 
-  const handleEyesClosedToggle = useCallback(() => {
-    const next = !eyesClosed;
-    setEyesClosed(next);
-    updateBoolParam('eyesClosed', next, false);
-    trackEvent('eyes_closed_toggled', { enabled: next, mode: activeMode });
-  }, [eyesClosed, updateBoolParam, activeMode]);
+    if (soundGuideEnabled) {
+      await audio.startSoundGuide(themeColor);
+      if (soundGuideBed) {
+        const noiseBed = activeMode === ModeName.Relax || activeMode === ModeName.Coherent;
+        if (noiseBed) await audio.startPinkNoise();
+        else await audio.startDrone(themeColor);
+        if (withBinaural) {
+          const hz = activeMode === ModeName.Relax ? 2 : 10;
+          await audio.startBinaural(hz, audio.inKeyBinauralCarrierHz(themeColor));
+        }
+        await audio.startSubBass(themeColor);
+      }
+      return;
+    }
+
+    if (activeMode === ModeName.Relax || activeMode === ModeName.Coherent) {
+      await audio.startPinkNoise();
+    } else {
+      await audio.startDrone(themeColor);
+    }
+    if (withBinaural) {
+      const hz = activeMode === ModeName.Relax ? 2 : 10;
+      await audio.startBinaural(hz);
+    }
+    await audio.startSubBass(themeColor);
+    if (eyesClosed) {
+      await audio.startPhaseEnvelope(themeColor);
+    }
+  }, [activeMode, eyesClosed, soundGuideBed, soundGuideEnabled, themeColor]);
+
+  const handleSoundPresetChange = useCallback((nextPreset: SoundPreset) => {
+    if (nextPreset === soundPreset) return;
+    const prevPreset = soundPreset;
+    soundPresetRef.current = nextPreset;
+    setSoundPreset(nextPreset);
+    trackEvent('sound_preset_selected', {
+      preset: nextPreset,
+      previous_preset: prevPreset,
+      mode: activeMode,
+      is_running: isRunning,
+    });
+
+    const audio = getAudioService();
+    if (!isRunning) {
+      audio.toggleMute(nextPreset === 'off');
+      return;
+    }
+
+    if (nextPreset === 'off') {
+      audio.toggleMute(true);
+      audio.stopCues();
+      audio.stopAmbient();
+      return;
+    }
+
+    audio.toggleMute(false);
+
+    if (nextPreset === 'chimes') {
+      audio.stopAmbient();
+      void audio.resume();
+      return;
+    }
+
+    if (prevPreset === 'deep' && nextPreset === 'ambient') {
+      audio.stopBinaural();
+      return;
+    }
+
+    if (prevPreset === 'ambient' && nextPreset === 'deep') {
+      void (async () => {
+        const ready = await audio.resume();
+        if (!ready || !isRunningRef.current || soundPresetRef.current !== 'deep') return;
+        await startBinauralForActiveMode(audio);
+      })();
+      return;
+    }
+
+    void (async () => {
+      const ready = await audio.resume();
+      if (!ready || !isRunningRef.current || soundPresetRef.current !== nextPreset) return;
+      await startAmbientLayers(audio, nextPreset);
+    })();
+  }, [activeMode, getAudioService, isRunning, soundPreset, startAmbientLayers, startBinauralForActiveMode]);
+
+  const handleSpeedChange = useCallback((nextSpeed: number) => {
+    const clamped = Math.min(
+      MAX_SPEED,
+      Math.max(MIN_SPEED, Number(nextSpeed) || DEFAULT_SPEED_MULTIPLIER)
+    );
+    if (isRunning && !isProtocolMode && phase !== BreathingPhase.Idle) {
+      const now = performance.now();
+      const pattern = BREATHING_PATTERNS[activeMode];
+      const prevDurationMs = phaseDurationMs(phase, pattern, speedMultiplier);
+      phaseStartRef.current = remapPhaseStartMs(
+        now,
+        phaseStartRef.current,
+        prevDurationMs,
+        clamped,
+        phase,
+        pattern,
+      );
+    }
+    setSpeedMultiplier(clamped);
+  }, [activeMode, isProtocolMode, isRunning, phase, speedMultiplier]);
+
+  const handleCalibrateApply = useCallback((result: CalibrationResult) => {
+    handleSpeedChange(result.multiplier);
+    trackEvent('breath_pace_calibrated', {
+      mode: activeMode,
+      exhale_seconds: result.exhaleSeconds,
+      multiplier: result.multiplier,
+    });
+  }, [activeMode, handleSpeedChange]);
 
   useEffect(() => {
     if (!isRunning) return;
     const audio = getAudioService();
-    if (eyesClosed && !soundGuideEnabled) {
+    if (eyesClosed && !soundGuideEnabled && (soundPreset === 'ambient' || soundPreset === 'deep')) {
       void audio.startPhaseEnvelope(themeColor);
     } else {
       audio.stopPhaseEnvelope();
     }
-  }, [eyesClosed, isRunning, getAudioService, themeColor, soundGuideEnabled]);
+  }, [eyesClosed, isRunning, getAudioService, themeColor, soundGuideEnabled, soundPreset]);
 
   // End the in-progress session. `hard` resets seconds + sessionId so a
   // future togglePlay starts fresh; soft (pause) keeps seconds + id so
@@ -833,11 +936,16 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const audio = getAudioService();
     if (!isRunning) {
       setAuthenticatedReceipt(null);
-      // Resume audio context first (critical for mobile)
-      const resumed = await audio.resume();
-      if (!resumed) {
-        setInstructionKey('session.tap_enable_sound');
-        return;
+      if (soundPreset === 'off') {
+        audio.toggleMute(true);
+      } else {
+        audio.toggleMute(false);
+        // Resume audio context first (critical for mobile)
+        const resumed = await audio.resume();
+        if (!resumed) {
+          setInstructionKey('session.tap_enable_sound');
+          return;
+        }
       }
 
       setIsRunning(true);
@@ -873,63 +981,34 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         protocolPhaseStartRef.current = performance.now();
         setInstructionKey('protocol.power_breathe');
 
-        await audio.startDrone(themeColor);
-        await audio.startSubBass(themeColor);
-        if (binauralEnabled) {
-          await audio.startBinaural(15);
+        if (soundPreset === 'ambient' || soundPreset === 'deep') {
+          await startAmbientLayers(audio, soundPreset);
         }
-        if (eyesClosed) {
-          await audio.startPhaseEnvelope(themeColor);
+        if (soundPreset !== 'off') {
+          audio.playCue('inhale', themeColor);
         }
-        audio.playCue('inhale', themeColor);
       } else {
         setIsProtocolMode(false);
         setPhase(BreathingPhase.Inhale);
         phaseStartRef.current = performance.now();
 
-        if (soundGuideEnabled) {
-          // Sound guide: the voice carries every phase. It starts first so the
-          // beds below ramp in at their under-the-guide level.
+        if (soundPreset === 'ambient' || soundPreset === 'deep') {
           const pattern = BREATHING_PATTERNS[activeMode];
-          await audio.startSoundGuide(themeColor);
-          if (soundGuideBed) {
-            const noiseBed = activeMode === ModeName.Relax || activeMode === ModeName.Coherent;
-            if (noiseBed) await audio.startPinkNoise();
-            else await audio.startDrone(themeColor);
-            if (binauralEnabled) {
-              const hz = activeMode === ModeName.Relax ? 2 : 10;
-              await audio.startBinaural(hz, audio.inKeyBinauralCarrierHz(themeColor));
-            }
-            await audio.startSubBass(themeColor);
-          }
-          // The awaits above take a few frames. Restart the phase clock so the
-          // first inhale's sound and its orb begin together.
-          phaseStartRef.current = performance.now();
-          audio.playGuidePhase('inhale', pattern.inhale * speedMultiplier, {
-            topUpFollows: (pattern.inhale2 ?? 0) > 0,
-          });
-          setInstructionKey('instruction.inhale_slowly');
-        } else {
-          if (activeMode === ModeName.Relax || activeMode === ModeName.Coherent) {
-            await audio.startPinkNoise();
-            if (binauralEnabled) {
-              const hz = activeMode === ModeName.Relax ? 2 : 10;
-              await audio.startBinaural(hz);
-            }
+          await startAmbientLayers(audio, soundPreset);
+          if (soundGuideEnabled) {
+            // The awaits above take a few frames. Restart the phase clock so the
+            // first inhale's sound and its orb begin together.
+            phaseStartRef.current = performance.now();
+            audio.playGuidePhase('inhale', pattern.inhale * speedMultiplier, {
+              topUpFollows: (pattern.inhale2 ?? 0) > 0,
+            });
           } else {
-            await audio.startDrone(themeColor);
-            if (binauralEnabled) {
-              await audio.startBinaural(10);
-            }
+            audio.playCue('inhale', themeColor);
           }
-          await audio.startSubBass(themeColor);
-          if (eyesClosed) {
-            await audio.startPhaseEnvelope(themeColor);
-          }
-
+        } else if (soundPreset === 'chimes') {
           audio.playCue('inhale', themeColor);
-          setInstructionKey('instruction.inhale_slowly');
         }
+        setInstructionKey('instruction.inhale_slowly');
       }
 
       if (isIOS && soundStatus !== 'confirmed') {
@@ -956,7 +1035,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopSoundGuide();
       setScale(0);
     }
-  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, binauralEnabled, eyesClosed, soundGuideEnabled, soundGuideBed, speedMultiplier]);
+  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, speedMultiplier]);
 
   const handleStop = () => {
     const audio = getAudioService();
@@ -1017,12 +1096,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     setSpeedMultiplier(rec.suggestedSpeedMultiplier);
     setAiReasoning(rec.explanation);
     handleStop();
-  };
-
-  const toggleMute = () => {
-    const newMute = !muted;
-    setMuted(newMute);
-    getAudioService().toggleMute(newMute);
   };
 
   const animate = useCallback((time: number) => {
@@ -1120,7 +1193,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setPhase(nextPhase);
       phaseStartRef.current = time;
 
-      const guideKind = soundGuideEnabled ? guidePhaseKind(nextPhase) : null;
+      const useGuide = soundGuideEnabled && (soundPreset === 'ambient' || soundPreset === 'deep');
+      const guideKind = useGuide ? guidePhaseKind(nextPhase) : null;
       if (guideKind) {
         const guideSeconds: Record<GuidePhaseKind, number> = {
           inhale: inhaleDur,
@@ -1132,13 +1206,15 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         audio.playGuidePhase(guideKind, guideSeconds[guideKind] / 1000, {
           topUpFollows: guideKind === 'inhale' && inhale2Dur > 0,
         });
-      } else if (nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2) audio.playCue('inhale', themeColor);
-      else if (nextPhase === BreathingPhase.Exhale) audio.playCue('exhale', themeColor);
-      else audio.playCue('hold', themeColor);
+      } else if (soundPreset !== 'off') {
+        if (nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2) audio.playCue('inhale', themeColor);
+        else if (nextPhase === BreathingPhase.Exhale) audio.playCue('exhale', themeColor);
+        else audio.playCue('hold', themeColor);
+      }
     }
 
     requestRef.current = requestAnimationFrame(animate);
-  }, [activeMode, getAudioService, getSafePhrase, isRunning, phase, setInstructionKey, soundGuideEnabled, speedMultiplier, themeColor]);
+  }, [activeMode, getAudioService, getSafePhrase, isRunning, phase, setInstructionKey, soundGuideEnabled, soundPreset, speedMultiplier, themeColor]);
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode) return;
@@ -1339,9 +1415,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopPhaseEnvelope();
       audio.stopPinkNoise();
       audio.stopBinaural();
-      audio.stopSoundGuide({ seconds: 1.6, closing: true });
+      if (soundPreset === 'chimes') {
+        audio.playCompletionCue();
+      } else {
+        audio.stopSoundGuide({ seconds: 1.6, closing: soundPreset !== 'off' });
+      }
     }
-  }, [selectedDuration, isRunning, sessionSeconds, getAudioService, setInstructionKey, endSession]);
+  }, [selectedDuration, isRunning, sessionSeconds, getAudioService, setInstructionKey, endSession, soundPreset]);
 
   useEffect(() => {
     if (!isRunning && !aiReasoning) {
@@ -1485,90 +1565,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
     return getSafePhrase('ui.duration_sec', { n: selectedDuration });
   }, [selectedDuration, getSafePhrase]);
-
-  const renderStats = () => {
-    const p = BREATHING_PATTERNS[activeMode];
-    const isRelax = activeMode === ModeName.Relax;
-    const isWimHof = activeMode === ModeName.WimHof;
-
-    if (isWimHof) {
-      return (
-        <div className="mt-4 rounded-lg bg-card/70 p-3 text-xs text-muted-foreground shadow-inner backdrop-blur supports-[backdrop-filter]:bg-card/60 dark:bg-card/30">
-          <div className="grid grid-cols-3 gap-2 text-center divide-x divide-border/60">
-            <div>
-              <span className="block font-bold text-card-foreground">{WIM_HOF_PROTOCOL.rounds}</span>
-              <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('ui.rounds')}</span>
-            </div>
-            <div>
-              <span className="block font-bold text-card-foreground">{WIM_HOF_PROTOCOL.powerBreathCount}</span>
-              <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('ui.breaths')}</span>
-            </div>
-            <div>
-              <span className="block font-bold text-card-foreground">{getSafePhrase('ui.duration_min', { n: '~15' })}</span>
-              <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('ui.duration')}</span>
-            </div>
-          </div>
-          <div className="border-t border-border/60 pt-2 space-y-1">
-            <div className="flex items-center gap-2">
-              <Activity size={12} className="text-primary" />
-              <span className="font-semibold text-card-foreground">{getSafePhrase('ui.beta_waves', { n: 15 })}</span>
-              <span className="ml-auto text-muted-foreground">{getSafePhrase('ui.alertness')}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Waves size={12} className="text-primary" />
-              <span className="font-medium text-card-foreground">{getSafePhrase('ui.drone_synth')}</span>
-              <span className="ml-auto text-muted-foreground">{getSafePhrase('ui.audio_8d')}</span>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    const waveType = isRelax ? getSafePhrase('ui.delta_waves', { n: 2 }) : getSafePhrase('ui.alpha_waves');
-    const waveDesc = isRelax ? getSafePhrase('ui.deep_sleep') : getSafePhrase('ui.flow_state');
-    const isRainBed = activeMode === ModeName.Relax || activeMode === ModeName.Coherent;
-    const ambienceType = isRainBed ? getSafePhrase('ui.pink_noise_rain') : getSafePhrase('ui.drone_synth');
-
-    return (
-      <div className="mt-4 rounded-lg bg-card/70 p-3 text-xs text-muted-foreground shadow-inner backdrop-blur supports-[backdrop-filter]:bg-card/60 dark:bg-card/30">
-        <div className="grid grid-cols-4 gap-2 text-center divide-x divide-border/60">
-          <div>
-            <span className="block font-bold text-card-foreground">{(p.inhale * speedMultiplier).toFixed(1)}s</span>
-            <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('phase.inhale')}</span>
-          </div>
-          {p.holdIn > 0 && (
-            <div>
-              <span className="block font-bold text-card-foreground">{(p.holdIn * speedMultiplier).toFixed(1)}s</span>
-              <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('phase.hold')}</span>
-            </div>
-          )}
-          <div>
-            <span className="block font-bold text-card-foreground">{(p.exhale * speedMultiplier).toFixed(1)}s</span>
-            <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('phase.exhale')}</span>
-          </div>
-          {p.holdOut > 0 && (
-            <div>
-              <span className="block font-bold text-card-foreground">{(p.holdOut * speedMultiplier).toFixed(1)}s</span>
-              <span className="text-[10px] uppercase tracking-wide">{getSafePhrase('phase.hold')}</span>
-            </div>
-          )}
-        </div>
-
-        <div className="border-t border-border/60 pt-2 space-y-1">
-          <div className="flex items-center gap-2">
-            <Activity size={12} className="text-primary" />
-            <span className="font-semibold text-card-foreground">{waveType}</span>
-            <span className="ml-auto text-muted-foreground">{waveDesc}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            {isRainBed ? <Wind size={12} className="text-primary" /> : <Waves size={12} className="text-primary" />}
-            <span className="font-medium text-card-foreground">{ambienceType}</span>
-            <span className="ml-auto text-muted-foreground">{getSafePhrase('ui.audio_8d')}</span>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   if (!mounted) return null;
 
@@ -1804,205 +1800,35 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         </div>
       )}
 
-      <Sheet open={controlsOpen} onOpenChange={setControlsOpen}>
-        <SheetContent side="right" className="bg-transparent shadow-none outline-none border-0 p-0">
-          <div className="fixed right-4 top-4 z-50 w-[360px] max-h-[calc(100vh-2rem)] max-w-[calc(100vw-2rem)] rounded-[32px] border border-border/70 bg-background/95 p-7 text-foreground shadow-[0_35px_90px_rgba(15,23,42,0.25)] backdrop-blur-2xl flex flex-col overflow-hidden sm:right-6 sm:top-20 sm:max-h-[calc(100vh-5rem)]">
-            <SheetHeader className="mb-6 text-left">
-              <div className="flex items-start justify-between">
-                <div>
-                  <SheetTitle className="text-xl font-semibold text-card-foreground">{getSafePhrase('ui.settings')}</SheetTitle>
-                  <p className="text-sm text-muted-foreground">{getSafePhrase('ui.settings_description')}</p>
-                </div>
-                <SheetClose asChild>
-                  <button aria-label={getSafePhrase('ui.close')} className="rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors">
-                    <X size={20} />
-                  </button>
-                </SheetClose>
-              </div>
-            </SheetHeader>
-            <div className="flex-1 space-y-6 overflow-y-auto pb-12 min-h-0">
-              <div className="flex flex-col gap-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{getSafePhrase('ui.session')}</p>
-                  <p className="text-3xl font-semibold text-card-foreground tabular-nums">
-                    {Math.floor(sessionSeconds / 60)}:{String(sessionSeconds % 60).padStart(2, '0')}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={toggleMute}
-                    className={`flex flex-1 items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition ${muted ? 'bg-foreground text-background' : 'bg-card text-card-foreground'
-                      }`}
-                  >
-                    {muted ? getSafePhrase('ui.sound_off') : getSafePhrase('ui.sound_on')}
-                  </button>
-                </div>
-                {/*
-                  Eyes-closed toggle parked — feature needs voice narration in
-                  each locale to be useful on its own (visual cues are removed,
-                  so users need an audio guide). Code paths (URL param, state,
-                  phase envelope, mid-session toggle) are intentionally kept so
-                  ?eyesClosed=1 still works for internal testing.
-                */}
-
-                <div className="rounded-2xl bg-background/50 p-3 text-sm text-muted-foreground shadow-inner dark:bg-background/20">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{getSafePhrase('ui.binaural_beats')}</p>
-                      <p className="text-base font-semibold text-card-foreground">{getSafePhrase(binauralEnabled ? 'ui.on' : 'ui.off')}</p>
-                    </div>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={binauralEnabled}
-                      onClick={handleBinauralToggle}
-                      className={`relative inline-flex h-9 w-16 items-center rounded-full border border-border/60 px-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 ${binauralEnabled ? 'bg-primary/80 text-primary-foreground' : 'bg-muted'}`}
-                    >
-                      <span
-                        className={`flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground shadow-sm transition-transform ${binauralEnabled ? 'translate-x-6' : 'translate-x-0'}`}
-                      >
-                        <Activity size={16} />
-                      </span>
-                    </button>
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {getSafePhrase('ui.binaural_help')}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-background/50 p-3 text-sm text-muted-foreground shadow-inner dark:bg-background/20">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{getSafePhrase('ui.appearance')}</p>
-                      <p className="text-base font-semibold text-card-foreground">{appearanceLabel}</p>
-                    </div>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={isDarkTheme}
-                      onClick={handleThemeToggle}
-                      className={`relative inline-flex h-9 w-16 items-center rounded-full border border-border/60 px-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border/40 ${isDarkTheme ? 'bg-primary/80 text-primary-foreground' : 'bg-muted'}`}
-                    >
-                      <span
-                        className={`flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground shadow-sm transition-transform ${isDarkTheme ? 'translate-x-6' : 'translate-x-0'}`}
-                      >
-                        {isDarkTheme ? <Moon size={16} /> : <Sun size={16} />}
-                      </span>
-                    </button>
-                  </div>
-                  {themePreference !== 'system' ? (
-                    <button
-                      type="button"
-                      onClick={handleThemeReset}
-                      className="mt-2 text-left text-xs font-medium text-muted-foreground underline decoration-dotted underline-offset-2 transition hover:text-card-foreground"
-                    >
-                      {getSafePhrase('ui.match_system_default')}
-                    </button>
-                  ) : (
-                    <p className="mt-2 text-xs text-muted-foreground">{getSafePhrase('ui.following_device')}</p>
-                  )}
-                </div>
-
-              </div>
-              {aiReasoning && (
-                <div className="rounded-xl border border-border/70 bg-card/70 p-4 text-sm text-card-foreground shadow-sm dark:bg-card/30">
-                  <div className="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-primary">
-                    {getSafePhrase('ui.ai_suggestion')}
-                    <button onClick={() => setAiReasoning(null)} className="text-muted-foreground underline hover:text-primary">
-                      {getSafePhrase('ui.dismiss')}
-                    </button>
-                  </div>
-                  {aiReasoning}
-                </div>
-              )}
-
-              {!isRunning ? (
-                <>
-                  {!locale && <div className="glass-panel flex flex-wrap justify-between gap-1 rounded-2xl p-2">
-                    {Object.values(BREATHING_PATTERNS)
-                      .filter(m => {
-                        const hideUnlessActive = [
-                          ModeName.WimHof,
-                          ModeName.Tummo,
-                          ModeName.BreathOfFire,
-                          ModeName.NadiShodhana,
-                          ModeName.Ujjayi,
-                          ModeName.Buteyko,
-                        ];
-                        if (hideUnlessActive.includes(m.name)) {
-                          return activeMode === m.name || defaultMode === m.name;
-                        }
-                        return true;
-                      })
-                      .map((m) => {
-                        const label = resolveRuntimeModeLabel(runtimePhrases.locale, m.name);
-
-                        return (
-                          <button
-                            key={m.name}
-                            onClick={() => handleModeSelect(m.name)}
-                            className={`flex-1 py-2 px-3 text-xs font-medium rounded-xl transition-all whitespace-nowrap ${activeMode === m.name
-                              ? 'bg-card text-card-foreground shadow-sm'
-                              : 'text-muted-foreground hover:bg-card/60 dark:hover:bg-card/30'
-                              }`}
-                          >
-                            {label}
-                          </button>
-                        );
-                      })}
-                  </div>}
-
-                  <div className="space-y-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
-                    <div className="space-y-1">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{getSafePhrase('ui.pattern')}</p>
-                      <p className="text-base text-card-foreground">{locale ? (modeDisplayName ?? currentPattern.name) : currentPattern.description}</p>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        <span>{getSafePhrase('ui.speed')}</span>
-                        <span className="text-sm text-card-foreground">{getSafePhrase('ui.speed_multiplier', { n: speedOf(speedMultiplier).toFixed(1) })}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <Turtle className="h-4 w-4 text-muted-foreground" aria-hidden />
-                        <input
-                          type="range"
-                          min="0.5"
-                          max="2.0"
-                          step="0.05"
-                          value={multiplierToSlider(speedMultiplier)}
-                          onChange={(e) => setSpeedMultiplier(sliderToMultiplier(parseFloat(e.target.value)))}
-                          className="h-2 w-full cursor-pointer appearance-none rounded-full bg-muted accent-primary"
-                          aria-label={getSafePhrase('ui.breath_speed')}
-                        />
-                        <Rabbit className="h-4 w-4 text-muted-foreground" aria-hidden />
-                      </div>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <div className="rounded-2xl bg-muted/60 p-4 text-sm text-muted-foreground dark:bg-muted/30">
-                  {getSafePhrase('ui.pause_session_to_switch')}
-                </div>
-              )}
-
-              {showSettingsNudge && !isAuthenticated && (
-                <ConversionNudge
-                  dismissLabel={getSafePhrase('ui.dismiss')}
-                  onSignIn={() => {
-                    dismissSettings();
-                    setShowSignInSheet(true);
-                  }}
-                  onDismiss={dismissSettings}
-                  signInLabel={getSafePhrase('auth.sign_in_to_save')}
-                  title={getSafePhrase('auth.save_settings')}
-                />
-              )}
-
-              {renderStats()}
-            </div>
-          </div>
-        </SheetContent>
-      </Sheet>
+      <QuickControlsSheet
+        open={controlsOpen}
+        onOpenChange={setControlsOpen}
+        isRunning={isRunning}
+        sessionSeconds={sessionSeconds}
+        activeMode={activeMode}
+        defaultMode={defaultMode}
+        locale={locale}
+        runtimeLocale={runtimePhrases.locale}
+        themeColor={themeColor}
+        soundPreset={soundPreset}
+        onSoundPresetChange={handleSoundPresetChange}
+        speedMultiplier={speedMultiplier}
+        onSpeedChange={handleSpeedChange}
+        onCalibrateApply={handleCalibrateApply}
+        onModeSelect={handleModeSelect}
+        themePreference={themePreference}
+        onThemePreferenceChange={setThemePreference}
+        aiReasoning={aiReasoning}
+        onDismissAiReasoning={() => setAiReasoning(null)}
+        showSettingsNudge={showSettingsNudge}
+        isAuthenticated={isAuthenticated}
+        onSignInFromNudge={() => {
+          dismissSettings();
+          setShowSignInSheet(true);
+        }}
+        onDismissNudge={dismissSettings}
+        getSafePhrase={getSafePhrase}
+      />
 
       {!embedMode && (
         <SessionCompletePrompt
