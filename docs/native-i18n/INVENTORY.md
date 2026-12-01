@@ -314,7 +314,7 @@ The groups below separate live coupling from migration provenance and historical
 | `docs/runbooks/tools-and-data-sources.md:71` | Primary live runbook for proxy cache, signed-webhook bypass, URL semantics, and remaining GSC/Bing fallbacks. |
 | `docs/runbooks/weekly-funnel-refresh.md:78` | Still contains MassTranslate GSC/Bing synchronization commands and OAuth recovery steps. |
 | `docs/indexing-queue.md:52` | Contains operational and historical references to MassTranslate URL-submission tools. |
-| `docs/FUNNEL-DASHBOARD.md:260` | A dated dashboard snapshot names MassTranslate as a prior GSC data source. |
+| `docs/FUNNEL-DASHBOARD.md:250` | A dated dashboard snapshot names MassTranslate as a prior GSC data source. |
 
 ### App Store submission notes (active)
 
@@ -326,7 +326,7 @@ The groups below separate live coupling from migration provenance and historical
 
 | Evidence | Dependency / cutover implication |
 |---|---|
-| `docs/SEO-EXPERIMENTS.md:294` | Permanent experiment history for proxy defects, mitigations, and indexing outcomes. |
+| `docs/SEO-EXPERIMENTS.md:314` | Permanent experiment history for proxy defects, mitigations, and indexing outcomes. |
 | `docs/UX-BACKLOG.md:102` | Historical ownership and translation-coverage findings. |
 | `docs/qa-reports/traction-pages-2026-06-06.md:9` | Production evidence for delayed translation, partial coverage, and hydration failures. |
 | `docs/research/eeat-citations-2026-05.md:16` | A dated content-research decision record. |

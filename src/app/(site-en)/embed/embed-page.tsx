@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { BREATHING_PATTERNS } from "@/components/resonance/constants";
 import { breathingPageMap } from "@/data/breathing-pages";
 import { LOCALES, type LocaleCode } from "@/i18n";
@@ -49,16 +50,16 @@ export function createEmbedMetadataFromContent(
   content: EmbedContent,
   canonicalPath = sourceRoute,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const alternates = buildNativeAlternates(siteUrl, canonicalPath);
   return {
     metadataBase: new URL(siteUrl),
     title: content.metadata.title,
     description: content.metadata.description,
     robots: { index: true, follow: true },
-    alternates: { canonical: canonicalUrl },
+    alternates,
     openGraph: {
       type: "website",
-      url: canonicalUrl,
+      url: alternates.canonical,
       title: content.metadata.socialTitle,
       description: content.metadata.socialDescription,
       images: [

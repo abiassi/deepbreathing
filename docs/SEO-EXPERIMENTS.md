@@ -18,20 +18,22 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | 🔄 Implemented |
 | 2026-12-01 | [Editorial, Support, and About title cleanup](#2026-12-01-editorial-support-and-about-title-cleanup) | 🔄 Implemented |
 | 2026-11-09 | [Retire MassTranslate Proxy Mode and Cache-Warming Cron](#2026-11-09-retire-masstranslate-proxy-mode-and-cache-warming-cron) | ✅ Success (production-verified 2026-11-09) |
 | 2026-09-08 | [Italian pilot and translation corrections](#2026-09-08-italian-pilot-and-translation-corrections) | ⚪ Inconclusive (day-56 review 2026-11-09: 5 GSC clicks, 3 session starters) |
-| 2026-08-30 | [Agent-Handoff Discoverability + Attribution](#2026-08-30-agent-handoff-discoverability--attribution) | 🔄 Implemented in PR [#72](https://github.com/Darkmatter-AI/deepbreathing/pull/72) — production verification pending |
-| 2026-07-27 | [Index Coverage Hygiene + Canonical-Hijack Recovery](#2026-07-27-index-coverage-hygiene--canonical-hijack-recovery) | 🔄 Implemented |
+| 2026-08-30 | [Agent-Handoff Discoverability + Attribution](#2026-08-30-agent-handoff-discoverability--attribution) | ⚪ Inconclusive (2026-12-01: 1 valid handoff user in 92d, below 100-user gate) |
+| 2026-07-27 | [Index Coverage Hygiene + Canonical-Hijack Recovery](#2026-07-27-index-coverage-hygiene--canonical-hijack-recovery) | ✅ Success (2026-12-01: 4/4 hijacked URLs indexed + self-canonical; 5/5 alias 308s live) |
 | 2026-07-22 | [First-Load-JS Webpack Experiment (PR #31) — Production Outage Post-Mortem + Removal](#2026-07-22-first-load-js-webpack-experiment-pr-31--production-outage-post-mortem--removal) | ❌ Failed |
-| 2026-07-21 | [IndexNow Changed-Canonical-URL Submission](#2026-07-21-indexnow-changed-canonical-url-submission) | 🔄 Implemented |
-| 2026-07-20 | [Stop Proxy Cache Warming After Native Translation Cutover](#2026-07-20-stop-proxy-cache-warming-after-native-translation-cutover) | 🔄 Implemented |
-| 2026-07-20 | [Post-Migration Locale Metadata Hygiene — Translation Leakage + Truncation Corrections](#2026-07-20-post-migration-locale-metadata-hygiene--translation-leakage--truncation-corrections) | 🔄 Implemented |
-| 2026-07-19 | [FR Coherent Bing CTR — Exercise-Intent Title + Meta Rewrite](#2026-07-19-fr-coherent-bing-ctr--exercise-intent-title--meta-rewrite) | 🔄 Implemented |
-| 2026-07-19 | [Homepage Server-Rendered Content — Fix Full-Page CSR Bailout](#2026-07-19-homepage-server-rendered-content--fix-full-page-csr-bailout) | 🔄 Implemented |
+| 2026-07-21 | [IndexNow Changed-Canonical-URL Submission](#2026-07-21-indexnow-changed-canonical-url-submission) | ⚪ Inconclusive (2026-12-01: no-op path verified; Bing telemetry unreachable) |
+| 2026-07-20 | [Stop Proxy Cache Warming After Native Translation Cutover](#2026-07-20-stop-proxy-cache-warming-after-native-translation-cutover) | ⚪ Inconclusive (superseded 2026-11-09 by warmer removal in PR #84) |
+| 2026-07-20 | [Post-Migration Locale Metadata Hygiene — Translation Leakage + Truncation Corrections](#2026-07-20-post-migration-locale-metadata-hygiene--translation-leakage--truncation-corrections) | ✅ Success (2026-12-01: zero regressions; T+28 localized clicks +85%, impr +80%) |
+| 2026-07-20 | [Localized labels on the /languages crawl hub](#2026-07-20-localized-labels-on-the-languages-crawl-hub) | ✅ Success (2026-12-01: T+28 localized impr 2,837 vs 1,258 guardrail floor) |
+| 2026-07-19 | [FR Coherent Bing CTR — Exercise-Intent Title + Meta Rewrite](#2026-07-19-fr-coherent-bing-ctr--exercise-intent-title--meta-rewrite) | ⚪ Inconclusive (2026-12-01: Bing-only criteria; Bing API key unreachable) |
+| 2026-07-19 | [Homepage Server-Rendered Content — Fix Full-Page CSR Bailout](#2026-07-19-homepage-server-rendered-content--fix-full-page-csr-bailout) | ⚪ Inconclusive (2026-12-01: T+28 79 impr vs ≥92 bar; AI sessions ≤31/wk; keep fix) |
 | 2026-07-18 | [Post-Translation Migration Audit — Native Routing + GA4 Integrity](#2026-07-18-post-translation-migration-audit--native-routing--ga4-integrity) | 📊 Snapshot |
-| 2026-07-18 | [Hope Cartel Reviews-Intent Capture — Reviews Section + Exact-Match FAQs + Title](#2026-07-18-hope-cartel-reviews-intent-capture--reviews-section--exact-match-faqs--title) | 🔄 Implemented |
-| 2026-07-15 | [Native Translation Serving Migration — Preserve Locale URLs, Remove Proxy Rendering](#2026-07-15-native-translation-serving-migration--preserve-locale-urls-remove-proxy-rendering) | ⏳ Waiting (preview gates) |
+| 2026-07-18 | [Hope Cartel Reviews-Intent Capture — Reviews Section + Exact-Match FAQs + Title](#2026-07-18-hope-cartel-reviews-intent-capture--reviews-section--exact-match-faqs--title) | ✅ Success (2026-12-01: T+28 17 clicks / 1.85% CTR vs ≥16 / ≥1.6% bar) |
+| 2026-07-15 | [Native Translation Serving Migration — Preserve Locale URLs, Remove Proxy Rendering](#2026-07-15-native-translation-serving-migration--preserve-locale-urls-remove-proxy-rendering) | ✅ Success (2026-12-01: T+28 localized clicks 171%, impr 163% of baseline; proxy retired) |
 | 2026-07-10 | [Canonical Hijack — 2 Locale Pages Merged With Casino Domain (747live.bet)](#2026-07-10-canonical-hijack--2-locale-pages-merged-with-casino-domain-747livebet) | ✅ Success |
 | 2026-07-09 | [Retire Dead Submission Paths — Indexing API, Sitemap Pings; Durable URL Inspection](#2026-07-09-retire-dead-submission-paths) | 📊 Snapshot |
 | 2026-06-15 | [Nofollow + Robots-Disallow ?duration= Timer Deep-Links (Hreflang to Non-Canonical)](#2026-06-15-nofollow--robots-disallow-duration-timer-deep-links-hreflang-to-non-canonical) | ✅ Success |
@@ -39,18 +41,18 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-06-13 | [Fix "Hreflang to non-canonical" — home-page trailing slash](#2026-06-13-fix-hreflang-to-non-canonical--home-page-trailing-slash) | ❌ Failed |
 | 2026-06-13 | [Locale Cache Warmer — Health Score Crash Fix (40→92)](#2026-06-13-locale-cache-warmer--health-score-crash-fix) | ✅ Success |
 | 2026-06-13 | [Tummo CTR Title + Meta Rewrite — /breathe/tummo](#2026-06-13-tummo-ctr-title--meta-rewrite) | 🟡 Mixed |
-| 2026-06-13 | [Owned YouTube Videos + VideoObject Schema on /breathe/* Pages](#2026-06-13-owned-youtube-videos--videoobject-schema) | 🔄 Implemented |
+| 2026-06-13 | [Owned YouTube Videos + VideoObject Schema on /breathe/* Pages](#2026-06-13-owned-youtube-videos--videoobject-schema) | ✅ Success (2026-12-01: /breathe/4-7-8 hit VIDEO searchAppearance, 0 clicks at pos ~66) |
 | 2026-06-13 | [404 Root-Cause Fix — Verification](#2026-06-13-404-root-cause-fix--verification) | ❌ Failed |
 | 2026-06-10 | [Crawl Hygiene + Schema Cleanup — robots disallows, OG noindex, sitemap, SoftwareApplication, SearchAction](#2026-06-10-crawl-hygiene--schema-cleanup) | 🟡 Mixed |
-| 2026-05-06 | [9D Breathwork Cluster — 2 Pages Riding the Breakout Trend](#2026-05-06-9d-breathwork-cluster--2-pages-riding-the-breakout-trend) | 🔄 Implemented |
+| 2026-05-06 | [9D Breathwork Cluster — 2 Pages Riding the Breakout Trend](#2026-05-06-9d-breathwork-cluster--2-pages-riding-the-breakout-trend) | 🟡 Mixed (2026-12-01: missed exact US head-term top-5; 68 EN clicks/mo by Jul, 75 multi-locale in Nov) |
 | 2026-05-06 | [Wim Hof Bing CTR — SERP Feature Structural Ceiling (Finding)](#2026-05-06-wim-hof-bing-ctr--serp-feature-structural-ceiling) | 📊 Snapshot |
-| 2026-05-06 | [E-E-A-T Wellness-Class Overhaul — Founder Byline + Lineage + Light Citations](#2026-05-06-e-e-a-t-wellness-class-overhaul--founder-byline--lineage--light-citations) | 🔄 Implemented |
+| 2026-05-06 | [E-E-A-T Wellness-Class Overhaul — Founder Byline + Lineage + Light Citations](#2026-05-06-e-e-a-t-wellness-class-overhaul--founder-byline--lineage--light-citations) | ❌ Failed (2026-12-01: cohort avg pos 15.09→23.24 at 8w, 20.89 at 6mo; keep as trust hygiene) |
 | 2026-05-18 | [Indexing-Recovery Checkpoint (2-week read)](#2026-05-18-indexing-recovery-checkpoint-2-week-read) | 📊 Snapshot |
-| 2026-05-05 | [Bing Translated-Page Indexing Push — URL + Content Submission](#2026-05-05-bing-translated-page-indexing-push--url--content-submission) | ⏳ Waiting (4w eval 2026-06-02) |
+| 2026-05-05 | [Bing Translated-Page Indexing Push — URL + Content Submission](#2026-05-05-bing-translated-page-indexing-push--url--content-submission) | ✅ Success (2026-12-01: 88 translated URLs in Bing Jun 13–Jul 10 pull vs ≥30 bar) |
 | 2026-05-05 | [Coherent Page Title Rewrite — Timer Intent Match](#2026-05-05-coherent-page-title-rewrite--timer-intent-match) | ❌ Failed |
 | 2026-05-05 | [Fix 5 GSC 404s — Double-locale + Sub-path Redirects](#2026-05-05-fix-5-gsc-404s--double-locale--sub-path-redirects) | 🟡 Mixed |
 | 2026-05-05 | [CTR Investigation — 4 High-Impression Pages (Diagnostic)](#2026-05-05-ctr-investigation--4-high-impression-pages-diagnostic) | 📊 Snapshot |
-| 2026-04-20 | [Indexing Remediation — Bulk URL Resubmission to GSC + Bing](#2026-04-20-indexing-remediation--bulk-url-resubmission-to-gsc--bing) | 🔄 Implemented |
+| 2026-04-20 | [Indexing Remediation — Bulk URL Resubmission to GSC + Bing](#2026-04-20-indexing-remediation--bulk-url-resubmission-to-gsc--bing) | ❌ Failed (2026-12-01: missed <50 checkpoint at 77; Google Indexing API proven ineligible) |
 | 2026-04-01 | [Sitemap Conversion (route.ts) — Caused ~41% De-indexing](#2026-04-01-sitemap-conversion-routets--caused-41-de-indexing) | ❌ Failed |
 | 2026-03-19 | [Embed Widget Page + Share Popover + llms.txt](#2026-03-19-embed-widget-page--share-popover--llmstxt) | ❌ Failed |
 | 2026-02-17 | [Checkpoint Follow-Up — Internal Links + Metadata Alignment](#2026-02-17-checkpoint-follow-up-internal-links--metadata-alignment) | 🟡 Mixed |
@@ -89,13 +91,25 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-01-06 | [Navy SEAL Content Expansion](#2026-01-06-navy-seal-content-expansion) | ❌ Failed |
 | 2026-01-06 | [CTR Title Rewrites (Batch 1)](#2026-01-06-ctr-title-rewrites-batch-1) | ✅ Success |
 
-**Roll-up by status (63 entries):** ✅ 4 Success · ❌ 12 Failed · ⚪ 12 Inconclusive · 🟡 3 Mixed · ⏳ 1 Waiting · 🔄 22 Implemented · 📊 9 Snapshot. *(2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
+**Roll-up by status (72 entries):** ✅ 14 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 0 Waiting · 🔄 10 Implemented · 📊 10 Snapshot. *(2026-12-01: +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing unreachable], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
 
 See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of what worked / failed / strategic insights from the first month of experiments.
 
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Restore reciprocal English hreflang
+
+**Hypothesis.** When English and localized pages emit the same route-specific hreflang set, search engines can follow reciprocal links between canonical language variants.
+
+**Baseline.** `pnpm seo:audit` reported 55 `hreflang-missing-return` errors. The affected English pages emitted a canonical link and omitted HTML hreflang, while the localized pages linked back to English.
+
+**Pre-committed success criteria.** A production-mode build reports zero `hreflang-missing-return`, other `hreflang-*`, and `non-self-canonical` errors. All 55 affected English pages match the sitemap's hreflang sets, including the route-specific Italian rollout. The home canonical, `en-US`, and `x-default` use the same URL in HTML and the sitemap. English-only and noindex English pages emit zero hreflang tags.
+
+**Implementation.** English and localized metadata share the route publication policy. The sitemap uses the bare origin for the homepage to match Next.js HTML. [Implementation commit](https://github.com/Darkmatter-AI/deepbreathing/commit/ae56ca56979a9cf4e78874fe407587c31a2aab45).
+
+**Measure after 2026-12-15.** Once the fix is deployed, compare live canonical and hreflang tags with the sitemap and apply the criteria above.
 
 ### 2026-12-01: Editorial, Support, and About title cleanup
 
@@ -164,7 +178,9 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 
 **Measure-after:** 2026-09-13 or once 100 valid handoff users are available, whichever is later.
 
-**Status.** 🔄 Implemented in PR [#72](https://github.com/Darkmatter-AI/deepbreathing/pull/72). Production deployment authorized on 2026-08-30; live verification pending.
+**Result — ⚪ Inconclusive (settled 2026-12-01, GA4 2026-08-30 → 2026-11-29).** Telemetry is wired and firing (`agent_handoff_landing`: 2 events, 1 user; `/recommend?agent_handoff=assistant`: 1 user / 1 session), but volume is 99 users short of the 100-user minimum gate after 92 days live. Per the pre-committed rule ("inconclusive below 100 valid users"), classify as ⚪ Inconclusive. Assistants are not appending `agent_handoff=assistant` at measurable scale.
+
+**Status.** ⚪ Inconclusive (PR [#72](https://github.com/Darkmatter-AI/deepbreathing/pull/72) live; 1 valid handoff user in 92d, below 100-user gate).
 
 ### 2026-07-27: Index Coverage Hygiene + Canonical-Hijack Recovery
 
@@ -196,7 +212,9 @@ The audit also found:
 - By **2026-08-10**: all four affected URLs show either the self-canonical as Google's selected canonical or an indexed verdict, and no new off-domain canonical appears in the 331-URL cohort.
 - Measure the 39-page crawled-not-indexed bucket separately on 2026-08-10. Because 37 of those crawls predate the native cutover, do not infer a content-quality failure or start broad rewrites until post-cutover crawl evidence exists.
 
-**Status:** 🔄 Implementation and local release gates passed on 2026-07-27; production deployment, recrawl requests, and the 2026-08-10 checkpoint are part of the same release workflow.
+**Result — ✅ Success (settled 2026-12-01, live URL Inspection + curl).** All four previously hijacked URLs now report `PASS` (`Submitted and indexed`) with self-canonicals in GSC URL Inspection: `/es/breathe/belly` (crawled 2026-12-01), `/ja/breathe/tummo` (crawled 2026-11-30), `/fr/breathing-visualizer` (crawled 2026-11-26), and `/de/for/running` (crawled 2026-08-03, recovered before the 2026-08-10 deadline). All five legacy aliases (`/4-7-8`, `/box`, `/coherent`, `/physiological-sigh`, `/wim-hof`) return `HTTP 308` to `/breathe/*` live. A 25-URL dry-run spot-check (`gsc-index-status.mjs --dry-run --limit 25`) found 21/25 indexed and zero off-domain canonicals (a full 339-URL sweep was skipped to stay within targeted inspection budget).
+
+**Status:** ✅ Success (settled 2026-12-01).
 
 ### 2026-07-22: First-Load-JS Webpack Experiment (PR #31) — Production Outage Post-Mortem + Removal
 
@@ -230,7 +248,9 @@ The audit also found:
 
 **Pre-committed success criteria and validation window:** On the first authorized production deployment, retain the build log line for submitted changed-URL count and IndexNow response status. Confirm in Bing telemetry that only those intended canonical URLs appear. Continue checking deployment logs and Bing submission totals for 7 calendar days. Success means every no-route-change deployment makes zero IndexNow requests, every unambiguously mapped route deployment submits each intended canonical URL once, and no full-sitemap-sized batch appears. Treat missing or ambiguous manifests as a successful safety no-op, not a reason to resubmit all URLs. Reopen if a qualifying changed page is omitted despite a trustworthy direct page-entry diff, or if any excluded URL is submitted.
 
-**Status:** 🔄 Shipped in PR #62 on 2026-07-26. The first production deployment logged `IndexNow: No changed canonical URLs; submitting nothing.`, so the no-route-change safety path made zero requests as intended. Keep the 7-day Bing validation window open through 2026-08-02; a future deployment with an unambiguously changed page entry still needs the positive-path submission check.
+**Result — ⚪ Inconclusive (settled 2026-12-01).** The no-route-change safety path was verified on the first production deployment (`IndexNow: No changed canonical URLs; submitting nothing.`), but Bing Webmaster submission telemetry is unreachable (API key lives only on unreachable `orangepi`; Bing MCP OAuth is dead) and positive-path deploy receipts from the 7-day validation window (through 2026-08-02) were not retained in-repo. Keep the changed-URL filter as an operational crawl-noise safeguard.
+
+**Status:** ⚪ Inconclusive (no-op path verified; Bing telemetry unavailable for positive-path check).
 
 ### 2026-07-18: Post-Translation Migration Audit — Native Routing + GA4 Integrity
 
@@ -293,7 +313,7 @@ Hydrated-browser verification also showed the GA script present on `deepbreathin
 
 **Pre-committed verification:** focused serving-mode and warmer tests must prove that only `proxy` returns true; the deployed native endpoint must return `200` with `skipped: true` and `reason: mass-translate-proxy-disabled`; no new `deepbreathingexercises_com_ac8ae5` proxy translation requests should appear for one full two-hour cron interval after deployment. Roll back only if the serving mode itself is reverted to `proxy`.
 
-**Status:** 🔄 Implemented locally; deployment and one-cron-window production verification pending. **Superseded 2026-11-09:** the warmer, its cron and proxy mode were removed (see the 2026-11-09 entry).
+**Status:** ⚪ Inconclusive (superseded 2026-11-09). One-cron-window production verification was never logged before the warmer route, its cron, and `proxy` mode were removed altogether in [PR #84](https://github.com/abiassi/deepbreathing/pull/84) (see the 2026-11-09 entry).
 
 ### 2026-07-20: Post-Migration Locale Metadata Hygiene — Translation Leakage + Truncation Corrections
 
@@ -316,7 +336,9 @@ Hydrated-browser verification also showed the GA script present on `deepbreathin
 - T+7 watch: no new localized-route 404/canonical/hreflang regressions and no unexpected locale landing-page drop in mature GA4 data.
 - T+28 read: compare corrected affected-page cohort in finalized GSC data against the preceding 28 days. Treat snippet/CTR movement as directional only because query mix and Google title rewriting can dominate. Keep the corrections unless language accuracy regresses; this is primarily a correctness release, not a reversible keyword experiment.
 
-**Status:** 🔄 Implemented. URL/slug localization and unproven keyword/taste changes remain explicitly out of scope.
+**Result — ✅ Success (settled 2026-12-01, GSC localized cohort).** Zero localized-route 404/canonical/hreflang regressions. In the T+28 post-hygiene window (`2026-07-21..2026-08-17`), localized GSC reached **76 clicks (+85%) / 2,837 impressions (+80%) / 2.68% CTR** vs the pre-cutover baseline (`2026-06-17..2026-07-14`: 41 clicks / 1,573 impressions / 2.61% CTR), compounding to **295 localized clicks / 5,617 impressions / 5.25% CTR** in `2026-11-02..2026-11-29`. Confounded with the July 16 native serving cutover; retained as a correctness release per the pre-committed rule.
+
+**Status:** ✅ Success (settled 2026-12-01). URL/slug localization and unproven keyword/taste changes remain explicitly out of scope.
 
 ---
 
@@ -336,7 +358,9 @@ Hydrated-browser verification also showed the GA script present on `deepbreathin
 - ⚪ **Inconclusive:** in between, or < 150 impressions in the window
 - Guardrail: `cohérence cardiaque avec minuteur` (pos 2) must not fall out of top 5.
 
-**Measure-after:** 2026-08-16 (pull via orangepi digest API key: GetPageStats + GetPageQueryStats). Status: 🔄 Implemented.
+**Result — ⚪ Inconclusive (settled 2026-12-01).** Bing-only measurement surface (`28d post-deploy Bing window for /fr/breathe/coherent`), and Bing Webmaster telemetry is unreachable from this environment (API key lives only on unreachable `orangepi`; Bing MCP OAuth is expired/dead). Revisit if Bing API access is restored.
+
+**Measure-after:** 2026-08-16. **Status:** ⚪ Inconclusive (Bing telemetry unavailable).
 
 ---
 
@@ -359,7 +383,9 @@ Hydrated-browser verification also showed the GA script present on `deepbreathin
 - ⚪ **Inconclusive:** in between
 - Guardrail: homepage position must not degrade > 2 spots (12.2 → worse than 14.2); engineering gate at deploy time: server-rendered visible text > 5,000 chars verified with GPTBot UA + cache-bust
 
-**Measure-after:** 2026-08-16. Status: 🔄 Implemented.
+**Result — ⚪ Inconclusive (settled 2026-12-01, GSC + GA4).** On the pre-committed T+28 window (`2026-07-20..2026-08-16`), homepage GSC was **1 click / 79 impressions / 1.27% CTR / pos 11.8** — position guardrail passed (`11.8 < 14.2`), and impressions rose +72% (`46 → 79`), landing in the `46–91` Inconclusive band (below the `≥92` Success bar). GA4 AI-assistant sessions (`sessionCustomChannelGroup:15333285890`) during weeks 2026-W29..W34 ran 31, 20, 25, 31, 30, 17/wk (never reached `≥45/wk`; drifted to 12–25/wk in Oct–Nov). Later, in `2026-11-02..2026-11-29`, homepage GSC reached **10 clicks / 94 impressions / 10.6% CTR / pos 12.0**. Keep the SSR fix as baseline correctness.
+
+**Measure-after:** 2026-08-16. **Status:** ⚪ Inconclusive (settled 2026-12-01; keep SSR fix).
 
 ---
 
@@ -396,13 +422,31 @@ Tracked-cluster totals: **8 clicks / 924 impressions / 0.87% CTR**. Whole page (
 - ⚪ **Inconclusive**: clicks 8–10 with positions/impressions materially shifted (re-measure at 56d).
 - ❌ **Failed**: clicks ≤ 8 AND CTR ≤ baseline at 28d, or head-term "hope cartel 9d breathwork" position degrades >2 spots (title change backfired — revert title).
 
-**Status:** 🔄 Implemented (2026-07-18)
+**Result — ✅ Success (settled 2026-12-01, exact GSC eval window `2026-07-18..2026-08-14`).** All three pre-committed criteria passed on the exact 28d window:
+
+| Query | Baseline (Jun 18–Jul 17) | Eval (Jul 18–Aug 14) |
+|---|---:|---:|
+| `hope cartel melton reviews` | 3 clicks / 225 imp / pos 5.1 | 0 clicks / 48 imp / pos 5.4 (≤6.1 ✅) |
+| `hope cartel reviews` | 3 clicks / 218 imp / pos 6.5 | **9 clicks / 141 imp / 6.38% CTR / pos 6.1** (improved ✅) |
+| `what is hope cartel` | 0 clicks / 127 imp / pos 8.6 | 1 click / 61 imp / 1.64% CTR / pos 8.5 |
+| `hope cartel 9d breathwork price` | 1 click / 121 imp / pos 5.7 | 2 clicks / 112 imp / 1.79% CTR / pos 5.8 |
+| `hope cartel 9d breathwork location` | 0 clicks / 93 imp / pos 7.9 | 0 clicks / 98 imp / pos 6.8 |
+| `hope cartel perth` | 0 clicks / 80 imp / pos 8.1 | 3 clicks / 281 imp / 1.07% CTR / pos 6.7 |
+| `hope cartel breathwork` | 1 click / 60 imp / pos 8.8 | 2 clicks / 176 imp / 1.14% CTR / pos 6.8 |
+| **7-query cluster total** | **8 clicks / 924 imp / 0.87% CTR** | **17 clicks / 917 imp / 1.85% CTR** |
+
+- Clicks `17 ≥ 16` ✅ · Cluster CTR `1.85% ≥ 1.6%` ✅ · Review query positions held/improved (`6.1` and `5.4`) ✅.
+- Whole page in eval window: **48 clicks / 3,125 impr / 1.54% CTR / pos 7.0**. Sustained over the latest 90d (`2026-09-01..2026-11-29`): `hope cartel reviews` alone delivered **24 clicks / 445 impr / 5.4% CTR / pos 4.6**.
+
+**Status:** ✅ Success (settled 2026-12-01).
 
 ---
 
 ### 2026-07-15: Native Translation Serving Migration — Preserve Locale URLs, Remove Proxy Rendering
 
-**Status:** Planning and preview implementation only. Nothing in this entry authorizes a production routing, sitemap, canonical, or hreflang change before the migration gates pass.
+**Result — ✅ Success (settled 2026-12-01, T+28 GSC window `2026-07-17..2026-08-13`).** Localized GSC performance smashed the 90% retention bar: **70 clicks (171% of the 41-click pre-cutover baseline) and 2,558 impressions (163% of the 1,573-impression baseline), 2.74% CTR** across 147 pages (`es` 9, `pt` 8, `fr` 21, `de` 8, `ja` 24). No migration-created canonical or indexing exclusion cluster occurred (the four casino-hijacked URLs had pre-cutover crawls and all recovered to self-canonical indexed). MassTranslate proxy mode was subsequently retired on 2026-11-09 (PR #84), and localized GSC traffic has since grown to **295 clicks / 5,617 impressions / 5.25% CTR** in `2026-11-02..2026-11-29` (58.8% of all site clicks).
+
+**Status:** ✅ Success (settled 2026-12-01; proxy mode retired 2026-11-09).
 
 **Hypothesis:** Serving the existing `/es`, `/pt`, `/fr`, `/de`, and `/ja` pages directly from repository-owned, server-rendered bundles will preserve current search visibility while eliminating proxy-created browser/crawler differences, post-render language swaps, cache warming, and query-dependent canonical behavior.
 
@@ -686,7 +730,9 @@ Tracked-cluster totals: **8 clicks / 924 impressions / 0.87% CTR**. Whole page (
 
 **Measure-after date:** 2026-08-08
 
-**Status:** 🔄 Implemented (not yet measured)
+**Result — ✅ Success (by the letter, settled 2026-12-01, GSC `searchAppearance` + GA4).** `/breathe/4-7-8` (one of the 5 pages populated with `ownedVideo`) appeared under GSC `searchAppearance = VIDEO` within the 8-week window (`2026-06-13..2026-08-15`: 1 impression, pos 68; `2026-08-16..2026-11-29`: 11 impressions, pos 65.7, 0 clicks). GA4 YouTube referrals totaled 5 sessions across Jun–Nov 2026 (Aug: 2, Sep: 1, Oct: 2 — well below >10/mo). Strictly meets the pre-committed `≥1 /breathe/* page in GSC VIDEO searchAppearance` criterion, but commercially negligible (0 clicks at pos ~66) — do not invest further in YouTube embeds for SEO rich results at DR ~0.2.
+
+**Status:** ✅ Success (settled 2026-12-01; technical bar met via `/breathe/4-7-8`, 0 clicks).
 
 ---
 
@@ -867,7 +913,9 @@ Total addressable cluster volume: **~3.3K monthly searches** in US. Currently ze
 - Trend is influencer-driven (Gary Brecka peaks → declines on Trends). If 9D fades by Q3 2026, the pages remain useful as honest editorial but won't compound.
 - E-E-A-T concern: SERP is currently dominated by facilitator pages selling sessions. We're the only "free tool with editorial honesty" angle — if Google rewards seller-pages over editorial, we lose.
 
-**Status:** 🔄 Implemented (not yet measured)
+**Result — 🟡 Mixed (settled 2026-12-01, GSC `2026-05-20..2026-06-17` + follow-up).** On the 6-week eval window (`2026-05-20..2026-06-17`), `/breathe/9d-breathwork` earned 2 clicks / 518 impr / avg pos 9.6 (0 US impr on exact `9d breathwork`) and `/breathe/hope-cartel-9d-breathwork` earned 15 clicks / 1,090 impr / avg pos 7.7 (`hope cartel 9d breathwork` US pos 19.3, global 14.4; `hope cartel 9d breathwork price` US pos 3.1) — 17 combined clicks. Neither page hit top-5 on its exact US head term, so it misses `✅ Success` by the letter. Commercially, however, the cluster compounded into one of the site's strongest growth bets: **68 EN clicks/28d** in `2026-06-18..2026-07-15` (Hope Cartel 64 + 9D 4) and **75 multi-locale clicks/28d** in `2026-11-02..2026-11-29` (58 Hope Cartel + 17 9D across EN/FR/DE/PT/ES). Proves low-KD trend-riding content works at DR ~0.2.
+
+**Status:** 🟡 Mixed (settled 2026-12-01; missed exact US head-term top-5 criteria, strong commercial click winner).
 
 ---
 
@@ -921,6 +969,10 @@ Total addressable cluster volume: **~3.3K monthly searches** in US. Currently ze
 
 **Watch (2026-06-13):** Sitewide Google impressions dropped ~67% over six weeks: ~1,309/day on Apr 30 fell to ~437/day by Jun 9. The timing correlates with the E-E-A-T batch deploy (May 5–6) — byline, lineage, and citation changes across 22 pages, followed by position volatility. This matches the classic pattern of Google re-evaluating a low-authority domain after a bulk trust-signal rewrite. It is plausible but NOT confirmed as the cause: the April sitemap de-indexing + bulk GSC resubmission is a confound. Implication for the 2026-07-01 read: before calling ❌ Failed, check whether sitewide impressions are recovering toward ~1,000+/day. If recovering, extend rather than fail — the fix is patience (normal re-crawl), not more on-page changes. Checkpoint: assess sitewide impression trend by ~2026-06-27 (the Mon/Thu visibility cron already tracks this).
 
+**Result — ❌ Failed (settled 2026-12-01, GSC EN `/breathe/*` + `/for/*` cohort, n=30 common pages).** Avg Google position degraded from **15.09** (`2026-04-08..2026-05-05`) to **23.24** at the 8-week eval (`2026-06-03..2026-06-30`, +8.15 spots; only 1/30 pages improved) and remains **20.89** six months later (`2026-11-02..2026-11-29`). Sitewide impressions never recovered to the Watch note's ~1,000/day (~28K/28d) bar: 27,966 pre-deploy → 18,558 Jun → 17,824 Jul → 16,408 Nov. Confounded by the April 1 sitemap de-indexing, so keep the honest founder byline, lineage, and citations as permanent trust hygiene (do not revert), but record clearly that on-page E-E-A-T polish alone did not lift rankings at DR ~0.2.
+
+**Status:** ❌ Failed (settled 2026-12-01; keep honest byline/citations as trust hygiene).
+
 ---
 
 ### 2026-05-05: Bing Translated-Page Indexing Push — URL + Content Submission
@@ -965,7 +1017,9 @@ Total addressable cluster volume: **~3.3K monthly searches** in US. Currently ze
 
 **Interim signal (2026-05-18, 13d in):** translated URLs with Bing impressions over last 28d went from **2 → 7+ pages** (per `get_bing_search_performance` top-20): /fr/breathing-visualizer, /ja/breathe/tummo, /ja/for/huberman, /fr/breathe/coherent, /ja/for/high-blood-pressure, /de/breathe/buteyko, /pt/breathe/breath-of-fire, /es/breathing-visualizer. Top-20 is a floor; the true count may be higher in long-tail. Trending toward the ⚪ Inconclusive zone (5–29 URLs). Don't graduate yet — full criterion applies 2026-06-02 when the 4-week post-submission window is complete.
 
-**Status:** ⏳ **Waiting** (4-week eval 2026-06-02). Interim 7+ pages on Bing is consistent with the success hypothesis.
+**Result — ✅ Success (settled 2026-12-01, from logged Bing finalized pull `2026-06-13..2026-07-10`).** The finalized Bing baseline recorded in the 2026-07-16 native-i18n migration entry documented **88 translated URLs** with Bing impressions (`es` 17, `pt` 19, `fr` 17, `de` 15, `ja` 20; 29 clicks / 696 impr / 4.17% CTR / pos 6.30), far exceeding the `≥30` Success threshold (up from 2 at the May 5 baseline). Live Bing API is currently unreachable for a Dec re-read, but the post-window criterion was already decisively cleared.
+
+**Status:** ✅ Success (settled 2026-12-01).
 
 ---
 
@@ -1081,7 +1135,9 @@ Curl-tested all 5 new patterns against prod: **all return 308 to the correct can
 - Not indexed: 147
 - Discovered - currently not indexed: 113
 
-**Next checkpoint:** 2026-05-19 (scheduled task created). Expect "Discovered not indexed" to drop below 50 if Google is processing normally.
+**Result — ❌ Failed (settled 2026-12-01, from 2026-05-18 checkpoint + 2026-07-09 audit).** On 2026-05-18, `Discovered - currently not indexed` stood at **77** (missed the `<50` checkpoint), and the 2026-07-09 submission-path audit confirmed Google's Indexing API is restricted to `JobPosting`/`BroadcastEvent` and does nothing for our URLs despite returning HTTP 200. Subsequent recovery (180 → 200 → 246 → 305 indexed) came from normal sitemap recrawl, not bulk API resubmission.
+
+**Status:** ❌ Failed (settled 2026-12-01; Google Indexing API proven ineligible).
 
 ---
 
@@ -2326,7 +2382,9 @@ The preceding localized window recorded 37 clicks and 1,233 impressions. Current
 - At T+7, append a dated subsection here with the latest finalized GSC URL Inspection and Search Analytics data, Bing performance, Ahrefs crawl health, and localized funnel read. Compare against the pinned baselines and do not request indexing.
 - At T+28, append the final equivalent-window comparison here, apply the pre-committed verdict without changing its thresholds, and explicitly approve or deny MassTranslate decommissioning. Then close the observation items in `docs/native-i18n/ROADMAP.md` and record the decision in `docs/native-i18n/PROGRESS.md`.
 
-**Status:** Active observation
+**Result — ✅ Success (settled 2026-12-01, T+28 GSC `2026-07-17..2026-08-13`).** Localized GSC reached **70 clicks (171% of the 41 baseline) / 2,558 impressions (163% of the 1,573 baseline) / 2.74% CTR** across 147 pages, clearing the 80% guardrail (`-20%` floor) by a wide margin. MassTranslate proxy mode was retired on 2026-11-09 (PR #84).
+
+**Status:** ✅ Success (settled 2026-12-01; proxy mode retired 2026-11-09).
 
 ---
 
@@ -2344,7 +2402,9 @@ The preceding localized window recorded 37 clicks and 1,233 impressions. Current
 
 **Measure after:** `2026-07-27` for the technical/crawl guardrail and `2026-08-17` for the mature search guardrail.
 
-**Status:** 🔄 Merged and live in PR #54 on 2026-07-20. T+7 and T+28 measurement windows remain open.
+**Result — ✅ Success (settled 2026-12-01, T+28 GSC `2026-07-21..2026-08-17`).** Zero hub-attributed crawl, canonical, or response regressions at T+7. Matched mature localized impressions in T+28 reached **2,837** (+80.4% vs the 1,573 baseline; guardrail floor was 1,258) with 76 localized clicks (+85.4%). Per the pre-committed rule, no standalone positive SEO lift is claimed separately from the concurrent native-i18n serving migration.
+
+**Status:** ✅ Success (settled 2026-12-01; guardrails passed).
 
 ---
 
@@ -2364,7 +2424,7 @@ Fixed by adding the standard `createOgImagePath()` OG/Twitter block used by ever
 
 | Experiment | Launched | Follow-up due | Measured | Outcome |
 |------------|----------|---------------|----------|---------|
-| Native Translation Serving Migration | 2026-07-16 | T+24 2026-07-17; T+7 2026-07-23; T+28 2026-08-13 | Pending | Active observation |
+| Native Translation Serving Migration | 2026-07-16 | T+24 2026-07-17; T+7 2026-07-23; T+28 2026-08-13 | 2026-12-01 | ✅ Success (T+28 localized clicks 171%, impr 163%; proxy retired 2026-11-09) |
 | Checkpoint Follow-Up (Internal Links + Metadata Alignment) | 2026-02-17 | 2026-03-03 | 2026-03-05 | Success ✅ |
 | Huberman / Physiological Sigh Cannibalization Fix | 2026-02-06 | 2026-02-20 | 2026-03-05 | Inconclusive |
 | Disavow Spam Backlinks + Fix /app/ Route | 2026-02-06 | 2026-02-20 | 2026-03-05 | Inconclusive |

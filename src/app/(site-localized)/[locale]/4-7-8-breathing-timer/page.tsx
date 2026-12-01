@@ -5,19 +5,13 @@ import {
   TimerPage,
   createTimerMetadataFromContent,
 } from "@/app/(site-en)/4-7-8-breathing-timer/timer-page";
-import {
-  TRANSLATED_LOCALES,
-  buildHreflangAlternates,
-  getLocaleByPrefix,
-  localizePathname,
-} from "@/i18n";
+import { TRANSLATED_LOCALES, getLocaleByPrefix, localizePathname } from "@/i18n";
 import {
   loadTimerContent,
   type TimerContentLocale,
 } from "@/i18n/content/bespoke/timer-4-7-8/server/load-timer-content";
 import type { NativeRouteRenderContext } from "@/i18n/render-context";
 import {
-  getNativeAvailableLocales,
   getNativeLocalizedRoutePaths,
   isNativeRoutePreviewable,
   isNativeRoutePublished,
@@ -25,7 +19,6 @@ import {
 import { resolveNativeI18nMode } from "@/i18n/serving-mode";
 
 const sourceRoute = "/4-7-8-breathing-timer";
-const siteUrl = "https://deepbreathingexercises.com";
 
 export const dynamicParams = false;
 
@@ -65,19 +58,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const request = resolveTimerRequest(await params);
   const content = await loadTimerContent(request.contentLocale);
-  const metadata = createTimerMetadataFromContent(content, request.canonicalPath);
-
-  return {
-    ...metadata,
-    alternates: {
-      canonical: new URL(request.canonicalPath, siteUrl).toString(),
-      languages: buildHreflangAlternates(
-        siteUrl,
-        request.canonicalPath,
-        getNativeAvailableLocales(sourceRoute, request.linkMode),
-      ),
-    },
-  };
+  return createTimerMetadataFromContent(content, request.canonicalPath);
 }
 
 export default async function LocalizedTimerPage({
