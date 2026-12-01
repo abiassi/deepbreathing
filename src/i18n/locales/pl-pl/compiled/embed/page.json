@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "title": "Bezpłatny widget do ćwiczeń oddechowych na stronę",
+    "description": "Widget do ćwiczeń oddechowych na twoją stronę. Wybierz spośród 12 rytmów, np. oddychanie pudełkowe, 4-7-8 lub koherentne oddychanie, i wklej kod HTML.",
+    "socialTitle": "Umieść ćwiczenie oddechowe na swojej stronie internetowej — darmowy widget",
+    "socialDescription": "Dodaj bezpłatny widget do ćwiczeń oddechowych na swoją stronę. Wybierz spośród 12 rytmów, np. oddychanie pudełkowe, 4-7-8 lub koherentne oddychanie, i wklej kod HTML.",
+    "twitterTitle": "Umieść ćwiczenie oddechowe na swojej stronie internetowej — darmowy widget",
+    "twitterDescription": "Dodaj bezpłatny interaktywny widget ćwiczeń oddechowych do swojej witryny. Wybieraj spośród 12 wzorców, w tym oddychania pudełkowego, 4-7-8 i koherentnego oddychania. Skopiuj kod osadzania i wklej go do swojego kodu HTML.",
+    "imageAlt": "Darmowy widżet do umieszczenia ćwiczeń oddechowych"
+  },
+  "generator": {
+    "eyebrow": "Darmowy widget",
+    "title": "Widget do ćwiczeń oddechowych na twoją stronę",
+    "intro": "Dodaj interaktywny wizualizator oddechu do swojej witryny, bloga lub aplikacji. Wybierz wzór, skopiuj fragment i wklej do swojego kodu HTML. Za darmo na zawsze.",
+    "choosePattern": "Wybierz wzór",
+    "patterns": {
+      "box": {
+        "title": "Wizualizator Oddychanie pudełkowe (4-4-4-4).",
+        "description": "Koncentracja i wyciszenie (4-4-4-4)"
+      },
+      "4-7-8": {
+        "title": "Wizualizator oddychania 4-7-8",
+        "description": "Sen i głęboki relaks (4-7-8)"
+      },
+      "coherent": {
+        "title": "Trener Koherentnego oddychania",
+        "description": "Zmienność rytmu serca (5,5–5,5)"
+      },
+      "physiological-sigh": {
+        "title": "Westchnienie fizjologiczne w chwili stresu",
+        "description": "Na chwilę paniki (podwójny wdech)"
+      },
+      "wim-hof": {
+        "title": "Metoda Wima Hofa",
+        "description": "Pobudzenie (30 oddechów × 3 rundy)"
+      },
+      "pursed-lip": {
+        "title": "Technika oddychania zaciśniętymi ustami",
+        "description": "Wydłużony wydech (rytm 2–4)"
+      },
+      "belly": {
+        "title": "Oddychanie przeponowe: ćwiczenia oddechowe przeponowe",
+        "description": "Podstawy oddychania przeponowego (4-0-6-0)"
+      },
+      "9d-breathwork": {
+        "title": "Oddech 9D: na czym polega?",
+        "description": "Pobudzenie (30 oddechów × 3 rundy)"
+      },
+      "hope-cartel-9d-breathwork": {
+        "title": "Hope Cartel 9D Breathwork",
+        "description": "Pobudzenie (30 oddechów × 3 rundy)"
+      }
+    },
+    "appearance": {
+      "title": "Wygląd",
+      "auto": "Automatyczny",
+      "light": "Jasny",
+      "dark": "Ciemny"
+    },
+    "widgetLanguageAria": "Język widgetu",
+    "localeLabels": {
+      "en": "angielski",
+      "es": "hiszpański",
+      "pt": "portugalski",
+      "fr": "francuski",
+      "de": "niemiecki",
+      "ja": "日本語"
+    },
+    "durationAria": "Czas trwania sesji",
+    "durationLabels": {
+      "open": "Otwórz",
+      "seconds30": "lata 30",
+      "minute1": "1 minuta",
+      "minutes3": "3 minuty",
+      "minutes5": "5 minut",
+      "minutes10": "10 minut"
+    },
+    "sound": {
+      "title": "Dźwięk",
+      "binauralLabel": "Dudnienia różnicowe (zalecane słuchawki)"
+    },
+    "preview": {
+      "title": "Zapowiedź",
+      "iframeTitleTemplate": "{pattern} podgląd osadzania"
+    },
+    "snippet": {
+      "title": "Wstaw kod",
+      "copy": "Kopiuj fragment",
+      "copied": "Skopiowano!"
+    },
+    "info": {
+      "free": {
+        "title": "Za darmo na zawsze",
+        "description": "Bez klucza API, bez konta, bez ograniczeń użytkowania. Po prostu wklej fragment."
+      },
+      "responsive": {
+        "title": "Czuły",
+        "description": "Szerokość dostosowuje się do każdego pojemnika. Działa na komputerze stacjonarnym, tablecie i telefonie komórkowym."
+      },
+      "theme": {
+        "title": "Tryb jasny i ciemny",
+        "description": "Automatycznie wykrywa preferencje użytkownika lub dostosowuje jasność/ciemność do twojej witryny."
+      }
+    },
+    "footer": {
+      "techniques": "Techniki",
+      "guides": "Poradniki",
+      "app": "Aplikacja",
+      "about": "O serwisie"
+    }
+  },
+  "player": {
+    "loadingAriaLabel": "Ładowanie ćwiczeń oddechowych",
+    "embedLabel": "Osadź na stronie"
+  }
+}

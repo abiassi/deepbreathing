@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "title": "Widget di respirazione gratuito per il tuo sito web",
+    "description": "Aggiungi al tuo sito un widget di respirazione gratuito. Scegli tra 12 schemi, tra cui la respirazione quadrata, coerente e 4-7-8, e copia il codice HTML.",
+    "socialTitle": "Widget di respirazione gratuito per il tuo sito web",
+    "socialDescription": "Aggiungi al tuo sito un widget di respirazione gratuito. Scegli tra 12 schemi, tra cui la respirazione quadrata, coerente e 4-7-8, e copia il codice HTML.",
+    "twitterTitle": "Widget di respirazione gratuito per il tuo sito web",
+    "twitterDescription": "Aggiungi al tuo sito un widget di respirazione gratuito. Scegli tra 12 schemi, tra cui la respirazione quadrata, coerente e 4-7-8, e copia il codice HTML.",
+    "imageAlt": "Widget gratuito per inserire un esercizio di respirazione"
+  },
+  "generator": {
+    "eyebrow": "Widget gratuito",
+    "title": "Aggiungi un widget di respirazione al tuo sito",
+    "intro": "Aggiungi un visualizzatore interattivo di respirazione al tuo sito, blog o app. Scegli uno schema, copia il codice e incollalo nel tuo HTML. Gratis per sempre.",
+    "choosePattern": "Scegli uno schema",
+    "patterns": {
+      "box": {
+        "title": "Visualizzatore di respirazione quadrata (4-4-4-4)",
+        "description": "Concentrazione e riduzione dello stress (4-4-4-4)"
+      },
+      "4-7-8": {
+        "title": "Visualizzatore di respirazione 4-7-8",
+        "description": "Sonno e rilassamento profondo (4-7-8)"
+      },
+      "coherent": {
+        "title": "Guida alla respirazione coerente",
+        "description": "Variabilità della frequenza cardiaca (5,5-5,5)"
+      },
+      "physiological-sigh": {
+        "title": "Sospiro fisiologico per i momenti di stress",
+        "description": "Per i momenti di panico (doppia inspirazione)"
+      },
+      "wim-hof": {
+        "title": "Metodo di respirazione Wim Hof",
+        "description": "Energia e resilienza (30 respiri × 3 cicli)"
+      },
+      "pursed-lip": {
+        "title": "Tecnica di respirazione a labbra socchiuse",
+        "description": "Salute respiratoria (rapporto 2-4 con espirazione più lunga)"
+      },
+      "belly": {
+        "title": "Respirazione diaframmatica: esercizi di respirazione",
+        "description": "Basi della respirazione diaframmatica (4-0-6-0)"
+      },
+      "9d-breathwork": {
+        "title": "Guida al 9D Breathwork",
+        "description": "Energia e resilienza (30 respiri × 3 cicli)"
+      },
+      "hope-cartel-9d-breathwork": {
+        "title": "Il 9D Breathwork di Hope Cartel",
+        "description": "Energia e resilienza (30 respiri × 3 cicli)"
+      }
+    },
+    "appearance": {
+      "title": "Aspetto",
+      "auto": "Automatico",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
+    "widgetLanguageAria": "Lingua del widget",
+    "localeLabels": {
+      "en": "English",
+      "es": "Español",
+      "pt": "Português",
+      "fr": "Français",
+      "de": "Deutsch",
+      "ja": "日本語"
+    },
+    "durationAria": "Durata della sessione",
+    "durationLabels": {
+      "open": "Senza limite",
+      "seconds30": "30 s",
+      "minute1": "1 min",
+      "minutes3": "3 min",
+      "minutes5": "5 min",
+      "minutes10": "10 min"
+    },
+    "sound": {
+      "title": "Audio",
+      "binauralLabel": "Battiti binaurali (meglio con le cuffie)"
+    },
+    "preview": {
+      "title": "Anteprima",
+      "iframeTitleTemplate": "Anteprima del widget: {pattern}"
+    },
+    "snippet": {
+      "title": "Codice da incorporare",
+      "copy": "Copia il codice",
+      "copied": "Copiato!"
+    },
+    "info": {
+      "free": {
+        "title": "Gratis per sempre",
+        "description": "Non servono chiavi API o account e non ci sono limiti di utilizzo. Basta incollare il codice."
+      },
+      "responsive": {
+        "title": "Si adatta allo schermo",
+        "description": "La larghezza si adatta al contenitore. Funziona su computer, tablet e telefono."
+      },
+      "theme": {
+        "title": "Tema chiaro o scuro",
+        "description": "Segue le preferenze di chi visita il sito. Puoi anche impostare un tema fisso adatto al tuo sito."
+      }
+    },
+    "footer": {
+      "techniques": "Tecniche",
+      "guides": "Guide",
+      "app": "App",
+      "about": "Chi siamo"
+    }
+  },
+  "player": {
+    "loadingAriaLabel": "Caricamento dell'esercizio di respirazione",
+    "embedLabel": "Widget"
+  }
+}

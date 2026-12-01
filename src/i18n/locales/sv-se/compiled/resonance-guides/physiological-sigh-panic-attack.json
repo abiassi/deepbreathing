@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "title": "Fysiologisk suck vid panikattack | 30 sekunder",
+    "description": "Prova en fysiologisk suck vid panikattack om det känns bekvämt. Följ timern i 30 sekunder och ta 1–3 mjuka andetag.",
+    "socialTitle": "Fysiologisk suck vid panikattack – prova i 30 sekunder",
+    "socialDescription": "Prova en fysiologisk suck vid panikattack om det känns bekvämt. Följ timern i 30 sekunder och ta 1–3 mjuka andetag.",
+    "twitterTitle": "Fysiologisk suck vid panikattack – prova i 30 sekunder",
+    "twitterDescription": "Prova 1–3 fysiologiska suckar med en gratis timer. Läs hur övningen går till och när du bör söka vård.",
+    "imageAlt": "Fysiologisk suck vid panikattack, 30 sekunder"
+  },
+  "runtime": {
+    "modeDisplayName": "Fysiologisk suck"
+  },
+  "schema": {
+    "breadcrumbHome": "Hem",
+    "breadcrumbCurrent": "Fysiologisk suck vid panikattack",
+    "articleHeadline": "Fysiologisk suck vid panikattack – prova i 30 sekunder",
+    "articleDescription": "Läs om fysiologiska suckar vid stress och panik och vad Stanfordstudien undersökte. Prova 1–3 mjuka andetag om det känns bekvämt.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Vilken andningsteknik passar vid en panikattack?",
+        "answer": "Fysiologisk suck kan ge snabb lindring vid panik på bara 1-3 andetag (ungefär 30 sekunder). Andas snabbt in två gånger genom näsan. Låt den andra inandningen vara kort och fylla på med lite luft. Andas sedan långsamt ut genom munnen. Det stimulerar vagusnerven direkt och kan bryta panikreaktionen."
+      },
+      {
+        "question": "Varför hjälper fysiologisk suck vid panikattacker?",
+        "answer": "Vid en panikattack går nervsystemet upp i högvarv. Den dubbla inandningen kan hjälpa till att öppna små lungblåsor som fallit samman, så att syreutbytet förbättras. Den långa utandningen stimulerar vagusnerven och aktiverar det parasympatiska nervsystemet, som hjälper kroppen att varva ner. Tillsammans kan de här två stegen dämpa paniken snabbt."
+      },
+      {
+        "question": "Hur många fysiologiska suckar ska jag ta vid en panikattack?",
+        "answer": "Börja med 1-3 fysiologiska suckar (ungefär 30 sekunder). Många märker lindring redan efter en eller två. Om paniken fortsätter kan du prova 3-5 suckar till. Det är ett naturligt sätt för kroppen att dämpa stress. Fortsätt i lugn takt tills du märker att pulsen går ner och kroppen slappnar av."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Laddar andningsövningen"
+  },
+  "hero": {
+    "eyebrow": "VID PANIKATTACK",
+    "title": "Fysiologisk suck vid panikattack",
+    "intro": "Om du känner igen symtomen och vill fokusera på andningen kan du prova 1–3 fysiologiska suckar. Andas in mjukt genom näsan, fyll på med lite luft och andas ut långsamt. Tryck på Starta för att följa guiden. Vid nya eller svåra symtom, sök akut hjälp."
+  },
+  "updated": "Senast uppdaterad den 27 januari 2026",
+  "urgentProtocol": {
+    "title": "Om du känner panik just nu:",
+    "items": [
+      {
+        "title": "Andas in genom näsan",
+        "detail": "(ta ett mjukt andetag)"
+      },
+      {
+        "title": "Andas in igen",
+        "detail": "(ett kort andetag för att fylla på med luft)"
+      },
+      {
+        "title": "Andas långsamt ut genom munnen",
+        "detail": "(släpp ut luften så länge det känns bekvämt)"
+      },
+      {
+        "title": "Upprepa 1-3 gånger",
+        "detail": "om det känns bekvämt"
+      }
+    ],
+    "action": "Öppna den guidade timern →"
+  },
+  "prose": {
+    "title": "Vad händer när du tar en fysiologisk suck?",
+    "paragraphs": [
+      {
+        "before": "Vid en panikattack kan hjärtat rusa och det kan kännas svårt att få luft. Om du känner igen symtomen och vill följa en lugn rytm kan du börja",
+        "emphasis": "med en enda mjuk utandning",
+        "after": "."
+      },
+      {
+        "before": "För att förstå övningen kan det vara bra att känna till",
+        "strong": "två saker",
+        "after": "om andningen och kroppen."
+      },
+      {
+        "text": "Andrew Huberman vid Stanford har beskrivit övningen. I en studie jämfördes dagliga andningsövningar med meditation. Studien handlade om stress och sinnesstämning över tid och visar inte hur snabbt en enskild panikattack går över."
+      }
+    ],
+    "bullets": [
+      {
+        "label": "Lungblåsorna:",
+        "body": "En spontan suck hjälper till att hålla de små lungblåsorna öppna. Även en medveten suck börjar med en något djupare inandning."
+      },
+      {
+        "label": "Nervsystemet går på högvarv:",
+        "body": "Den långa utandningen stimulerar vagusnerven, som kan bromsa kroppens kamp- och flyktreaktion."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Så gör du vid en panikattack",
+    "steps": [
+      {
+        "title": "Pausa det du håller på med",
+        "body": "Sätt dig gärna bekvämt, särskilt om du känner dig yr."
+      },
+      {
+        "title": "Andas först in genom näsan",
+        "body": "Fyll lungorna till ungefär 80-90 %. Låt magen höjas."
+      },
+      {
+        "title": "Ta en kort inandning till",
+        "body": "Dra snabbt in lite mer luft genom näsan utan att andas ut emellan."
+      },
+      {
+        "title": "Andas ut långsamt genom munnen",
+        "body": "Låt luften strömma ut långsamt i ungefär 6-10 sekunder. Den långa utandningen hjälper kroppen att slappna av."
+      },
+      {
+        "title": "Upprepa 1-3 gånger",
+        "body": "Många märker lindring efter 1-2 suckar. Fortsätt i lugn takt om du behöver."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "items": [
+      {
+        "question": "Vilken andningsteknik passar vid en panikattack?",
+        "answer": "Fysiologisk suck kan ge snabb lindring vid panik på bara 1-3 andetag (ungefär 30 sekunder). Andas snabbt in två gånger genom näsan. Låt den andra inandningen vara kort och fylla på med lite luft. Andas sedan långsamt ut genom munnen. Det stimulerar vagusnerven direkt och kan bryta panikreaktionen."
+      },
+      {
+        "question": "Varför hjälper fysiologisk suck vid panikattacker?",
+        "answer": "Vid en panikattack går nervsystemet upp i högvarv. Den dubbla inandningen kan hjälpa till att öppna små lungblåsor som fallit samman, så att syreutbytet förbättras. Den långa utandningen stimulerar vagusnerven och aktiverar det parasympatiska nervsystemet, som hjälper kroppen att varva ner. Tillsammans kan de här två stegen dämpa paniken snabbt."
+      },
+      {
+        "question": "Hur många fysiologiska suckar ska jag ta vid en panikattack?",
+        "answer": "Börja med 1-3 fysiologiska suckar (ungefär 30 sekunder). Många märker lindring redan efter en eller två. Om paniken fortsätter kan du prova 3-5 suckar till. Det är ett naturligt sätt för kroppen att dämpa stress. Fortsätt i lugn takt tills du märker att pulsen går ner och kroppen slappnar av."
+      }
+    ]
+  },
+  "related": {
+    "label": "Relaterade guider",
+    "cards": [
+      {
+        "title": "Guide vid panikattacker",
+        "body": "En komplett guide till andning vid panikattacker",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Fysiologisk suck",
+        "body": "En komplett guide till tekniken med dubbel inandning",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Vid ångest",
+        "body": "Andningstekniker för ångest i vardagen",
+        "action": "Läs mer →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Kontakta vården om panikattackerna kommer ofta eller påverkar vardagen. Tekniken kan lindra symtom, men ersätter inte professionell vård.",
+    "links": [
+      "Andningstekniker",
+      "Guider",
+      "App",
+      "Om webbplatsen",
+      "Om Abi",
+      "Bädda in"
+    ]
+  }
+}

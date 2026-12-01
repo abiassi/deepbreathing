@@ -1,0 +1,273 @@
+{
+  "content": {
+    "slug": "huberman",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Hubermans andningsövningar",
+      "subtitle": "Hitta rätt andningsövning bland de tekniker Andrew Huberman tar upp.",
+      "intro": "Andrew Huberman beskriver sex andningstekniker för olika situationer. Han föreslår 1–3 fysiologiska suckar vid stress och fyrkantsandning i rytmen 4-4-4-4 inför krävande uppgifter. För regelbunden träning tar han upp koherent andning med 5–6 andetag per minut. Inför sömnen pekar han på mönster med längre utandning, som 4-7-8-andning. Han diskuterar också cyklisk hyperventilation, som liknar Wim Hof-andning, för vakenhet och rekommenderar näsandning till vardags. Guiden visar hur övningarna går till och när de kan passa."
+    },
+    "meta": {
+      "title": "Hubermans andningsövningar för 6 olika tillfällen",
+      "description": "Huberman: andningsövningar för olika behov. Prova 6 tekniker med gratis timer, bland annat fysiologisk suck, fyrkantsandning och koherent andning.",
+      "ogTitle": "Andningsövningar från Huberman Lab – 6 tekniker med timer",
+      "ogDescription": "Läs om andningstekniker som Andrew Huberman beskriver, från fysiologiska suckar till fyrkantsandning. Prova dem med en gratis timer.",
+      "twitterTitle": "Andningsövningar från Huberman Lab – 6 tekniker med timer",
+      "twitterDescription": "Prova 6 andningsövningar från Huberman Lab och välj en som passar när du vill varva ner, fokusera eller förbereda dig för sömn.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-06",
+      "dateModified": "2026-02-06"
+    },
+    "keywords": [
+      "Hubermans andningsövningar",
+      "andningsövningar från Huberman Lab",
+      "Andrew Hubermans andningsteknik",
+      "Hubermans fysiologiska suck",
+      "Hubermans suckteknik",
+      "Hubermans andningsteknik",
+      "fysiologisk suck från Huberman Lab",
+      "Huberman om upprepade fysiologiska suckar",
+      "Hubermans övningar vid stress",
+      "breathwork med Huberman",
+      "andningsteknik från Stanford",
+      "Hubermans andningsprotokoll",
+      "Huberman om fyrkantsandning",
+      "Huberman om koherent andning",
+      "Huberman om näsandning",
+      "Hubermans andningsövningar för sömn",
+      "Hubermans andningsövningar för fokus",
+      "vilken andning rekommenderar Huberman",
+      "Hubermans andningsövningar"
+    ],
+    "problem": {
+      "heading": "För många andningstekniker, ingen tydlig vägledning",
+      "content": "Dr Huberman har diskuterat andning i dussintals podcastavsnitt, YouTube-klipp och gästspel, som täcker allt från fysiologiska suckar till cyklisk hyperventilering till näsandning under sömnen. Den stora mängden information skapar en paradox: ju mer du tittar, desto mindre tydligt blir det vilken teknik du egentligen ska använda. Motstridiga YouTube-sammanfattningar och klipp utanför sammanhanget gör det värre. Den verkliga frågan är inte om andningstekniker fungerar, vetenskapen är klar med det. Frågan är vilken teknik du ska använda just nu, för ditt specifika mål, i detta specifika ögonblick.",
+      "symptoms": [
+        "Osäker på vilken av Hubermans övningar som passar dig?",
+        "Du har provat flera tekniker men vet inte när de passar.",
+        "Du undrar om det spelar någon roll vilken teknik du väljer.",
+        "Du vill förstå skillnaden mellan fysiologiska suckar, fyrkantsandning och koherent andning.",
+        "Vill ha evidensbaserade protokoll istället för att gissa vilken teknik man ska prova",
+        "Du har hört Huberman beskriva flera tekniker och vill veta var du kan börja."
+      ]
+    },
+    "solution": {
+      "heading": "Välj andningsövning efter vad du vill göra",
+      "content": "Dr. Huberman rekommenderar inte en andningsteknik. Han rekommenderar ett system. Olika fysiologiska tillstånd kräver olika protokoll, och nyckeln är att matcha rätt verktyg till rätt ögonblick. Den fysiologiska sucken är hans #1 för akut stress eftersom den fungerar på 1-3 andetag, vilket gör den till den snabbaste interventionen som finns. Men han är lika angelägen om fyrkantsandning för fokus före prestation, koherent andning för långvarig HRV-träning och stresstålighet, andningsdominerande mönster för sömn, cyklisk hyperventilering för avsiktlig energi och näsandning som grunden för daglig andningshälsa. Varje protokoll riktar sig mot en annan gren av ditt nervsystem, varför ingen enskild teknik täcker varje situation.",
+      "whyThisPattern": "Guiden börjar med en fysiologisk suck. Prova 1–3 andetag om det känns bra. Längre ner kan du läsa om de andra teknikerna och välja en övning utifrån vad du vill göra."
+    },
+    "science": {
+      "heading": "Forskningen bakom Hubermans protokoll",
+      "points": [
+        {
+          "mechanism": "Randomiserad studie från Stanford om upprepade fysiologiska suckar (2023)",
+          "explanation": "Balban et al., publicerad i Cell Reports Medicine, genomförde en randomiserad kontrollerad studie som jämförde cyklisk suckning med mindfulness-meditation. Fem minuters dagligt cykliskt suckande under 28 dagar överträffade meditation för humörförbättring och minskning av andningsfrekvensen, vilket etablerade den fysiologiska sucken som en evidensbaserad daglig praktik, inte bara ett nödverktyg."
+        },
+        {
+          "mechanism": "Fyrkantsandning och det autonoma nervsystemet",
+          "explanation": "Vid fyrkantsandning tar varje fas lika lång tid. Andas in i 4 sekunder, håll andan i 4 sekunder, andas ut i 4 sekunder och håll andan i 4 sekunder till. Det är en rytm som Navy SEALs använder inför krävande uppgifter. Huberman rekommenderar den när du vill behålla fokus under press."
+        },
+        {
+          "mechanism": "Koherent andning: HRV-optimering",
+          "explanation": "Vid koherent andning tar du ofta 5–6 andetag per minut, exempelvis 5 sekunder in och 5 sekunder ut. Den långsamma, jämna rytmen kan öka variationen mellan hjärtslagen under övningen."
+        },
+        {
+          "mechanism": "Näsandning: Kväveoxidproduktion",
+          "explanation": "När du andas genom näsan värms, fuktas och filtreras luften. Kväveoxid från bihålorna följer med inandningsluften. En siffra som 10–15 % säger inte hur mycket syre en enskild person tar upp. Halten CO₂ påverkas också av hur snabbt och djupt du andas."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "För omedelbar stresslindring → Fysiologisk suck",
+          "instruction": "Andas in genom näsan, ta en liten extra inandning och andas sedan ut långsamt genom munnen. Prova 1–3 andetag under cirka 30 sekunder. Det är Hubermans förstahandsval (nummer 1) när stressen stiger.",
+          "timing": "30 sekunder"
+        },
+        {
+          "name": "För fokus & lugn → Fyrkantsandning",
+          "instruction": "Andas in i 4 sekunder, pausa i 4, andas ut i 4 och pausa i 4. Prova rytmen inför ett möte eller när du behöver samla tankarna. Korta pauserna om det känns bättre.",
+          "timing": "2-5 minuter"
+        },
+        {
+          "name": "För HRV & Stresstålighet → Koherent andning",
+          "instruction": "Andas in i cirka 5 sekunder och ut i 5 sekunder. En takt på ungefär 5–6 andetag per minut kan påverka variationen mellan hjärtslagen under övningen. Anpassa rytmen efter vad som känns bekvämt.",
+          "timing": "5-20 minuter"
+        },
+        {
+          "name": "För sömn → Andningsdominant andning (4-7-8)",
+          "instruction": "Räkna till 4 medan du andas in, till 7 medan du håller andan och till 8 medan du andas ut. Låt utandningen vara mjuk. Huberman nämner övningar med längre utandning som ett sätt att varva ner före läggdags.",
+          "timing": "2-5 minuter före sänggåendet"
+        },
+        {
+          "name": "För energi och vakenhet → cyklisk hyperventilation",
+          "instruction": "I den här övningen följs 25–30 djupa andetag av en andningspaus. Den liknar Wim Hof-metoden och kan göra dig yr eller få dig att svimma. Öva endast sittande eller liggande på en säker plats på land, aldrig i eller nära vatten eller när du kör.",
+          "timing": "3-5 minuter"
+        },
+        {
+          "name": "Daglig standard → Näsandning",
+          "instruction": "Prova att andas genom näsan i vardagen när näsan är fri och det känns bekvämt. Näsan värmer, fuktar och filtrerar luften. Om du ofta behöver andas genom munnen på natten, ta upp det med vården.",
+          "timing": "Hela dagen"
+        }
+      ],
+      "tips": [
+        "Börja med den fysiologiska sucken. Det är det mest universella användbara och fungerar på några sekunder",
+        "Stapla protokoll: använd en suck för att bryta akut stress, övergå sedan till box eller koherent andning för varaktigt lugn",
+        "Matcha intensitet till behov: suck efter nödsituationer, box för måttlig stress, sammanhängande för daglig träning",
+        "Näsandning är standard, reserverad munandning för specifika tekniker som suckans utandning",
+        "Konsistens slår intensitet: 5 minuter dagligen av alla protokoll överträffar enstaka långa sessioner"
+      ]
+    },
+    "references": [
+      {
+        "title": "Korta strukturerade andningsövningar förbättrar humöret och minskar fysiologisk upphetsning",
+        "source": "Cell Reports Medicine (Balban et al., 2023)",
+        "url": "https://www.cell.com/cell-reports-medicine/fulltext/S2666-3791(22)00474-8",
+        "summary": "Stanford RCT som visar cyklisk suckning överträffar mindfulness-meditation för humörförbättring och ångestminskning."
+      },
+      {
+        "title": "Huberman Lab Podcast: Verktyg för att hantera stress och ångest",
+        "source": "Huberman Lab",
+        "url": "https://hubermanlab.com/tools-for-managing-stress-and-anxiety/",
+        "summary": "Dr. Hubermans omfattande avsnitt om andningstekniker för stress, med den fysiologiska sucken som hans bästa rekommendation."
+      },
+      {
+        "title": "Den fysiologiska sucken är det snabbaste sättet att lugna ner sig",
+        "source": "Huberman Lab Clips",
+        "url": "https://www.youtube.com/watch?v=kSZKIupBUuc",
+        "summary": "Kort video där Dr Huberman demonstrerar och förklarar den fysiologiska sucken."
+      },
+      {
+        "title": "Hur man andas korrekt för optimal hälsa, humör, inlärning och prestation",
+        "source": "Huberman Lab Podcast",
+        "url": "https://hubermanlab.com/how-to-breathe-correctly-for-optimal-health-mood-learning-and-performance/",
+        "summary": "Gör en djupdykning i andningsvetenskap som täcker nasal kontra munandning, CO₂-tolerans och breathwork."
+      }
+    ],
+    "disclaimer": "Sidan sammanfattar de andningsråd som Andrew Huberman har delat offentligt. Sidan har ingen koppling till Andrew Huberman, Stanford University eller podden Huberman Lab och har inget godkännande från dem. Vänd dig till vården för medicinska råd.",
+    "video": {
+      "youtubeId": "kSZKIupBUuc",
+      "title": "Dr Andrew Huberman förklarar den fysiologiska sucken",
+      "description": "Andrew Huberman, neuroforskare vid Stanford, visar hur en fysiologisk suck går till och berättar varför han brukar föreslå den vid stress."
+    },
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Öva hela den fysiologiska sucken med den visuella guiden"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "stress",
+        "teaser": "Använd den fysiologiska sucken och fyrkantsandningen för omfattande stresshantering"
+      },
+      {
+        "slug": "focus",
+        "teaser": "Fyrkantsandning och koherent andning för bibehållen kognitiv prestation"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Andningsdominerande andningsmönster Huberman rekommenderar för bättre sömn"
+      },
+      {
+        "slug": "anxiety",
+        "teaser": "Den fysiologiska sucken är Hubermans bästa rekommendation för ångestlindring"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Vilken andningsteknik rekommenderar Huberman?",
+        "answer": "Dr Huberman rekommenderar olika tekniker för olika mål. Hans nummer 1 för omedelbar stresslindring är den fysiologiska sucken (dubbel inandning, lång utandning). För fokus rekommenderar han fyrkantsandning (4-4-4-4). För långvarig stresstålighet, koherent andning med 5-6 andetag per minut. För sömn, andas dominerande mönster som 4-7-8. För energi, cyklisk hyperventilering. Och för daglig hälsa, näsandning som standard."
+      },
+      {
+        "question": "Vad är Hubermans andningsprotokoll?",
+        "answer": "\"Hubermans andningsprotokoll\" är inte en enda teknik. Det är ett system med matchade protokoll. Huberman lär ut att olika fysiologiska tillstånd kräver olika andningsmönster. Nyckeln är att matcha rätt verktyg till rätt ögonblick: fysiologisk suck för akut stress, fyrkantsandning för fokus, koherent andning för HRV-träning och näsandning som din dagliga baslinje."
+      },
+      {
+        "question": "Vad är skillnaden mellan fysiologisk suck och upprepade fysiologiska suckar?",
+        "answer": "De är samma teknik vid olika varaktigheter. En fysiologisk suck är en enkel dubbelinandning följt av en lång utandning, som används för omedelbar lindring i 1-3 andetag. Cyklisk suckning upprepar det mönstret kontinuerligt i 2-5 minuter som en daglig övning. Stanford-studien från 2023 använde 5 minuters cyklisk suckning och fann att den överträffade meditation för att förbättra humöret."
+      },
+      {
+        "question": "Andas Huberman samma sak som Wim Hof?",
+        "answer": "Wim Hof-andning är en form av cyklisk hyperventilation. Huberman tar upp den som en av 6 eller fler tekniker och diskuterar den framför allt i samband med vakenhet. När du vill varva ner lyfter han i stället fram den fysiologiska sucken."
+      },
+      {
+        "question": "Vad säger Huberman om fyrkantsandning?",
+        "answer": "Huberman rekommenderar fyrkantsandning (4 sekunders inandning, håll, andas ut, håll) för fokus och lugn inför situationer med hög insats. Han noterar att det skapar ett unikt tillstånd av \"alert lugn\" eftersom de lika faserna balanserar sympatisk och parasympatisk aktivering. Det är protokollet Navy SEALs använder, och Huberman föreslår det som ett pre-performance-verktyg som varar 2-5 minuter."
+      },
+      {
+        "question": "Hur länge ska jag göra Huberman andningsövningar?",
+        "answer": "Det beror på tekniken. Den fysiologiska sucken fungerar på 1-3 andetag (30 sekunder). Fyrkantsandning är mest effektiv i 2-5 minuter. Koherent andning bygger HRV under 5-20 minuters sessioner. Stanford-studien fann att 5 minuter dagligen av cykliskt suckande var tillräckligt för betydande humörförbättringar. Börja med 5 minuter av valfritt protokoll och justera baserat på hur du svarar."
+      },
+      {
+        "question": "Rekommenderar Huberman andningsövningar för sömn?",
+        "answer": "Ja. För sömnen rekommenderar Huberman utandningsdominanta andningsmönster, tekniker där utandningen är längre än inandningen. 4-7-8-tekniken (andas in 4, håll 7, andas ut 8) är ett klassiskt exempel. Han förklarar att förlängda utandningar aktiverar det parasympatiska nervsystemet, saktar ner hjärtfrekvensen och signalerar din kropp att det är säkert att vila. Han betonar också näsandning under sömnen."
+      },
+      {
+        "question": "Varför säger Huberman att man ska andas genom näsan?",
+        "answer": "Huberman är angelägen om näsandning av flera skäl: (1) den producerar kväveoxid, en vasodilator som förbättrar syretillförseln med 10-15 %, (2) den filtrerar och fuktar luften, skyddar dina lungor, (3) den kopplar in diafragman mer effektivt och (4) den upprätthåller optimala CO₂-nivåer. Han kallar näsandning \"den enskilt viktigaste förändringen\" som de flesta människor kan göra för hälsan och rekommenderar det under dagen, träning och sömn."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Vilka andningstekniker rekommenderar Huberman?",
+        "answer": "Dr Huberman rekommenderar 6 viktiga andningstekniker: den fysiologiska sucken för omedelbar stresslindring, fyrkantsandning för fokus, koherent andning för HRV-träning, 4-7-8-andning för sömn, cyklisk hyperventilation för energi och näsandning som en daglig standard. Varje protokoll riktar sig mot ett annat mål."
+      },
+      {
+        "question": "Vad är Hubermans andningsmetod?",
+        "answer": "Hubermans andningsmetod är ett system med matchade protokoll, inte en enda teknik. Dr Huberman lär ut att matcha rätt andningsmönster till ditt nuvarande behov: fysiologisk suck för akut stress (1-3 andetag), fyrkantsandning för fokus (2-5 min), koherent andning för långsiktig motståndskraft (5-20 min) och näsandning som din dagliga grund."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.use-case.breadcrumb-use-cases": "Övningar för olika behov",
+    "chrome.use-case.share-with-someone": "Dela med någon",
+    "chrome.use-case.important": "Viktigt",
+    "chrome.use-case.problem": "Vad händer i kroppen?",
+    "chrome.use-case.common-symptoms": "Vanliga symtom",
+    "chrome.use-case.solution": "En övning att prova",
+    "chrome.use-case.why-this-technique": "Varför den här tekniken?",
+    "chrome.use-case.start-practicing": "Börja öva →",
+    "chrome.use-case.why-it-works": "Därför kan övningen hjälpa",
+    "chrome.use-case.step-by-step": "Steg för steg",
+    "chrome.use-case.how-to-practice": "Så gör du",
+    "chrome.use-case.pro-tips": "Praktiska tips",
+    "chrome.use-case.research-references": "Forskning och referenser",
+    "chrome.use-case.scientific-sources": "Vetenskapliga källor",
+    "chrome.use-case.faq": "Vanliga frågor",
+    "chrome.use-case.common-questions": "Frågor och svar",
+    "chrome.use-case.more-guides": "Fler andningsguider",
+    "chrome.use-case.learn-more-action": "Läs mer →",
+    "chrome.use-case.in-depth-guides": "Fördjupande guider",
+    "chrome.use-case.read-guide-action": "Läs guiden →",
+    "chrome.use-case.ready-to-practice": "Vill du prova övningen?",
+    "chrome.use-case.start-session": "Starta övningen",
+    "chrome.use-case.visualizer-description": "Följ animationen ovan för att hitta rytmen och låta kroppen slappna av.",
+    "chrome.use-case.go-to-visualizer": "Till den visuella guiden →",
+    "chrome.use-case.watch-learn": "Se hur det går till",
+    "chrome.use-case.hero-share-text": "Prova andningsövningarna som Andrew Huberman beskriver i Huberman Lab.",
+    "chrome.use-case.learn-box-breathing": "Läs mer om fysiologisk suck →",
+    "chrome.use-case.box-breathing-name": "Fysiologisk suck",
+    "chrome.use-case.related-stress-title": "Andningsövningar mot stress",
+    "chrome.use-case.related-focus-title": "Andningsövningar för fokus – vad vet vi om 40 % bättre koncentration?",
+    "chrome.use-case.related-sleep-title": "Andningsövningar för sömn med 4-7-8-andning",
+    "chrome.use-case.related-anxiety-title": "Andningsövningar vid ångest – prova fyrkantsandning i 60 sekunder"
+  }
+}

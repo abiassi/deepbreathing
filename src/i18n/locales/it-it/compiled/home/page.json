@@ -1,0 +1,473 @@
+{
+  "site": {
+    "baseUrl": "https://deepbreathingexercises.com"
+  },
+  "metadata": {
+    "twitter": {
+      "creator": "@abiassi_",
+      "title": "Visualizzatore gratuito di respirazione: calma l'ansia in 60 secondi",
+      "description": "Calma l'ansia in 60 secondi con il nostro visualizzatore gratuito di respirazione. Respirazione quadrata, 4-7-8 e sospiro fisiologico. Provalo ora, senza registrazione."
+    },
+    "openGraph": {
+      "type": "website",
+      "image": {
+        "width": 1200,
+        "height": 630
+      },
+      "title": "Visualizzatore gratuito di respirazione: calma l'ansia in 60 secondi",
+      "description": "Calma l'ansia in 60 secondi con il nostro visualizzatore gratuito di respirazione. Respirazione quadrata, 4-7-8 e sospiro fisiologico. Nessuna registrazione richiesta.",
+      "siteName": "Esercizi di respirazione profonda",
+      "imageAlt": "Sfera interattiva di respirazione che si espande su un gradiente corallo"
+    },
+    "title": "Esercizi di respirazione per calmare l'ansia in 60 secondi",
+    "description": "Esercizi di respirazione per calmare l'ansia in 60 secondi: quadrata, 4-7-8 e sospiro fisiologico. Gratis, senza registrarti. Già scelti da 10,000+ persone."
+  },
+  "schema": {
+    "website": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Esercizi di respirazione profonda",
+      "url": "https://deepbreathingexercises.com",
+      "description": "Visualizzatore guidato di respirazione con ritmo regolabile. Un ritmo visivo che aiuta il corpo a rallentare, ovunque e in qualsiasi momento."
+    },
+    "faq": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage"
+    }
+  },
+  "hero": {
+    "startButton": {
+      "color": "#e11d48",
+      "shadow": "0 12px 36px #e11d4860"
+    },
+    "headingLevel": 1,
+    "label": "Visualizzatore gratuito di respirazione",
+    "title": "Esercizi di respirazione profonda",
+    "subtitle": "Un ritmo visivo che aiuta il corpo a rallentare. Ritrova la calma quando vuoi, ovunque ti trovi.",
+    "actions": {
+      "startSession": "Inizia la sessione",
+      "pickMode": "Scegli una modalità"
+    }
+  },
+  "sections": {
+    "modePicker": {
+      "featured": {
+        "box": {
+          "slug": "box",
+          "displaySlug": "/box",
+          "mode": "Box Breathing",
+          "color": "#e11d48",
+          "pillLabel": "Respirazione quadrata",
+          "cardTitle": "Respirazione quadrata",
+          "description": "Concentrazione e riduzione dello stress (4-4-4-4)",
+          "startCta": "Inizia la sessione →",
+          "href": "/breathe/box"
+        },
+        "fourSevenEight": {
+          "slug": "4-7-8",
+          "displaySlug": "/4-7-8",
+          "mode": "4-7-8 Relax",
+          "color": "#4f46e5",
+          "pillLabel": "Rilassamento 4-7-8",
+          "cardTitle": "Rilassamento 4-7-8",
+          "description": "Sonno e rilassamento profondo (4-7-8)",
+          "startCta": "Inizia la sessione →",
+          "href": "/breathe/4-7-8"
+        },
+        "coherent": {
+          "slug": "coherent",
+          "displaySlug": "/coherent",
+          "mode": "Coherent Breathing",
+          "color": "#059669",
+          "pillLabel": "Respirazione coerente",
+          "cardTitle": "Respirazione coerente",
+          "description": "Variabilità della frequenza cardiaca (5.5-5.5)",
+          "startCta": "Inizia la sessione →",
+          "href": "/breathe/coherent"
+        },
+        "physiologicalSigh": {
+          "slug": "physiological-sigh",
+          "displaySlug": "/physiological-sigh",
+          "mode": "Physiological Sigh",
+          "color": "#0ea5e9",
+          "pillLabel": "Sospiro fisiologico (in inglese)",
+          "cardTitle": "Sospiro fisiologico (in inglese)",
+          "description": "Reset dal panico (doppia inspirazione)",
+          "startCta": "Inizia la sessione →",
+          "href": "/breathe/physiological-sigh"
+        },
+        "wimHof": {
+          "slug": "wim-hof",
+          "displaySlug": "/wim-hof",
+          "mode": "Wim Hof Breathing",
+          "color": "#f97316",
+          "pillLabel": "Respirazione Wim Hof (in inglese)",
+          "cardTitle": "Respirazione Wim Hof (in inglese)",
+          "description": "Energia e resilienza (30 respiri × 3 serie)",
+          "startCta": "Inizia la sessione →",
+          "href": "/breathe/wim-hof"
+        }
+      },
+      "title": "Scegli una modalità",
+      "allTechniquesLabel": "Tutte le tecniche →"
+    },
+    "infoCards": {
+      "howLong": {
+        "timerLinks": {
+          "oneMin": "1 min (in inglese)",
+          "twoMin": "2 min (in inglese)",
+          "fiveMin": "5 min (in inglese)"
+        },
+        "eyebrow": "Quanto tempo?",
+        "title": "Adatta il ritmo al momento",
+        "items": {
+          "quickReset": "• Reset rapido: 1–2 minuti (4–8 cicli).",
+          "deeperShift": "• Cambiamento più profondo: 3–5 minuti.",
+          "training": "• Effetto allenamento (focus sull'HRV): 5–10 minuti a un ritmo facile, con inspirazione ed espirazione della stessa durata."
+        }
+      },
+      "dialItIn": {
+        "eyebrow": "Regola il ritmo",
+        "title": "Fluidità prima della profondità",
+        "body": "Scorri tra 3 e 8 s per fase. Inizia piano. La fluidità conta più della profondità. Se le apnee ti mettono a disagio, saltale e mantieni regolari inspirazione ed espirazione."
+      },
+      "practiceCues": {
+        "eyebrow": "Indicazioni per la pratica",
+        "title": "Cosa notare",
+        "items": {
+          "nasal": "• Respira dal naso, in silenzio; senti sollevarsi il basso ventre.",
+          "exhale": "• L'espirazione termina dolcemente. Non forzare l'espirazione fino a svuotarti.",
+          "shoulders": "• Tieni le spalle abbassate e la mandibola rilassata."
+        }
+      },
+      "bestMoments": {
+        "eyebrow": "I momenti migliori",
+        "title": "Usalo quando vuoi",
+        "items": {
+          "beforeEvents": "Prima degli eventi",
+          "postConflict": "Dopo un conflitto",
+          "bedtime": "Prima di dormire",
+          "inFlight": "Durante il volo",
+          "holidayStress": "Stress delle feste"
+        }
+      },
+      "whyItWorks": {
+        "eyebrow": "Perché funziona",
+        "title": "Più calma in pochi minuti",
+        "items": {
+          "hrv": "• La respirazione lenta può aumentare l'HRV mediata dal nervo vago durante le sessioni.",
+          "exhale": "• Un ritmo con enfasi sull'espirazione o a 0.1 Hz spesso dà una sensazione di maggiore calma in pochi minuti.",
+          "consistency": "• La costanza conta: brevi sessioni quotidiane sono meglio di sessioni lunghe e rare."
+        }
+      }
+    },
+    "nextLinks": {
+      "links": {
+        "boxApp": "App per la respirazione quadrata (in inglese)",
+        "twoMinute": "Reset di 2 minuti (in inglese)",
+        "running": "Respirazione per la corsa (in inglese)",
+        "tummo": "Respirazione Tummo (in inglese)"
+      },
+      "title": "Dove andare ora",
+      "intro": "Inizia dalla pagina più adatta alla tua situazione: un reset rapido, un timer simile a un’app, una guida al recupero dopo la corsa o una tecnica di meditazione avanzata."
+    },
+    "precision": {
+      "title": "Respirazione di precisione.",
+      "body": "Premi Inizia e segui la sfera durante l'inspirazione, la pausa, l'espirazione e la pausa. Il ritmo è regolabile. Le sessioni sono brevi. Gli effetti si sentono."
+    },
+    "editorialCards": {
+      "calmByDesign": {
+        "eyebrow": "Calma per progettazione",
+        "body": "Una respirazione lenta e regolare spesso aumenta l'HRV mediata dal nervo vago e riduce lo stress percepito durante la pratica."
+      },
+      "builtForRealLife": {
+        "eyebrow": "Pensato per la vita reale",
+        "body": "Sessioni brevi (1–5 min) prima delle riunioni, tra un'attività e l'altra o al momento di spegnere la luce."
+      },
+      "yourPace": {
+        "eyebrow": "Il tuo ritmo",
+        "body": "Scegli da 3 a 8 secondi per fase. Respiri più piccoli e silenziosi sono meglio dei respiri \"grandi\"."
+      }
+    },
+    "quickAnchor": {
+      "eyebrow": "Ancoraggio rapido",
+      "title": "Un minuto per ritrovare stabilità",
+      "intro": "Siediti con la schiena dritta. Rilassa le spalle. Appoggia la lingua al palato. Inspira dolcemente dal naso; espira in silenzio dal naso o a labbra socchiuse.",
+      "bullets": {
+        "easy": "• Procedi con calma. Se avverti vertigini, accorcia le fasi o fai una pausa.",
+        "nasal": "• Respira dal naso, in silenzio; senti sollevarsi il basso ventre.",
+        "exhale": "• L'espirazione termina dolcemente. Non forzare l'espirazione fino a svuotarti."
+      },
+      "closing": "Regola un ritmo fluido e continua a respirare. Respiri piccoli e regolari sono meglio dei grandi respiri affannosi."
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": {
+        "howLong": {
+          "question": "Per quanto tempo dovrei praticare?",
+          "answer": "Inizia con 60–120 s. Se è ancora facile e utile, prolunga fino a 3–5 min. Per un allenamento mirato all'HRV, pratica 5–10 min quasi ogni giorno."
+        },
+        "bestTime": {
+          "question": "Qual è il momento migliore?",
+          "answer": "Prima di una riunione o di un allenamento, tra due blocchi di lavoro concentrato o prima di dormire. Usa i sospiri fisiologici per i picchi di stress improvvisi."
+        },
+        "timing": {
+          "question": "Posso modificare i tempi?",
+          "answer": "Sì. È proprio questo il punto. Usa 3–8 s per fase. Se le apnee sono scomode, eliminale e mantieni regolari inspirazione ed espirazione."
+        },
+        "lightHeaded": {
+          "question": "E se avverto stordimento?",
+          "answer": "Probabilmente stai respirando troppo. Rendi i respiri più piccoli e silenziosi, accorcia le fasi oppure fermati e respira normalmente."
+        },
+        "medical": {
+          "question": "È un trattamento medico?",
+          "answer": "No. È uno strumento di autoregolazione. Se hai una patologia cardiopolmonare, sei in gravidanza o hai una storia di svenimenti, evita le apnee lunghe e mantieni la pratica delicata."
+        }
+      }
+    }
+  },
+  "footer": {
+    "credits": {
+      "abiassi": "Abiassi",
+      "darkmatter": "Amorim Abiassi Ferreira",
+      "prefix": "Creato da"
+    },
+    "languagesLink": "Disponibile in Español, Português, Français, Deutsch, 日本語 e Italiano →",
+    "safetyNote": "Fermati se avverti vertigini, formicolio o tensione al petto. Riprendi più tardi con respiri più brevi e facili. Evita le apnee prolungate in gravidanza o se il medico ti ha consigliato di evitarle.",
+    "columns": {
+      "techniques": {
+        "title": "Tecniche",
+        "links": {
+          "box": {
+            "label": "Respirazione quadrata",
+            "href": "/breathe/box"
+          },
+          "four-seven-eight": {
+            "label": "Rilassamento 4-7-8",
+            "href": "/breathe/4-7-8"
+          },
+          "coherent": {
+            "label": "Respirazione coerente",
+            "href": "/breathe/coherent"
+          },
+          "physiological-sigh": {
+            "label": "Sospiro fisiologico (in inglese)",
+            "href": "/breathe/physiological-sigh"
+          },
+          "wim-hof": {
+            "label": "Respirazione Wim Hof (in inglese)",
+            "href": "/breathe/wim-hof"
+          },
+          "pursed-lip": {
+            "label": "Respirazione a labbra socchiuse (in inglese)",
+            "href": "/breathe/pursed-lip"
+          },
+          "nadi-shodhana": {
+            "label": "Nadi Shodhana (in inglese)",
+            "href": "/breathe/nadi-shodhana"
+          },
+          "ujjayi": {
+            "label": "Respirazione Ujjayi (in inglese)",
+            "href": "/breathe/ujjayi"
+          },
+          "belly": {
+            "label": "Respirazione diaframmatica",
+            "href": "/breathe/belly"
+          },
+          "buteyko": {
+            "label": "Respirazione Buteyko (in inglese)",
+            "href": "/breathe/buteyko"
+          },
+          "tummo": {
+            "label": "Respirazione Tummo (in inglese)",
+            "href": "/breathe/tummo"
+          },
+          "breath-of-fire": {
+            "label": "Respirazione del fuoco (in inglese)",
+            "href": "/breathe/breath-of-fire"
+          }
+        }
+      },
+      "guides": {
+        "title": "Guide",
+        "links": {
+          "public-speaking": {
+            "label": "Parlare in pubblico (in inglese)",
+            "href": "/for/public-speaking"
+          },
+          "high-blood-pressure": {
+            "label": "Abbassa naturalmente la pressione sanguigna con la respirazione 4-7-8 (in inglese)",
+            "href": "/for/high-blood-pressure"
+          },
+          "sleep": {
+            "label": "Respirazione 4-7-8 per dormire (in inglese)",
+            "href": "/for/sleep"
+          },
+          "running": {
+            "label": "Recupera più rapidamente e previeni le fitte al fianco (in inglese)",
+            "href": "/for/running"
+          },
+          "anxiety": {
+            "label": "Come fermare l'ansia in 60 secondi con la respirazione quadrata (in inglese)",
+            "href": "/for/anxiety"
+          },
+          "panic-attacks": {
+            "label": "Come fermare un attacco di panico in 30 secondi (in inglese)",
+            "href": "/for/panic-attacks"
+          },
+          "focus": {
+            "label": "Come aumentare la concentrazione del 40% con la respirazione coerente (in inglese)",
+            "href": "/for/focus"
+          },
+          "meditation": {
+            "label": "Non riesci a meditare? Inizia con la respirazione coerente (in inglese)",
+            "href": "/for/meditation"
+          },
+          "athletes": {
+            "label": "Recupera più rapidamente tra le serie: sospiro fisiologico per atleti (in inglese)",
+            "href": "/for/athletes"
+          },
+          "pregnancy": {
+            "label": "Respirazione per l'ansia in gravidanza e la preparazione al parto (in inglese)",
+            "href": "/for/pregnancy"
+          },
+          "holiday-stress": {
+            "label": "Come gestire lo stress delle feste in 30 secondi (in inglese)",
+            "href": "/for/holiday-stress"
+          },
+          "travel-anxiety": {
+            "label": "Ansia da viaggio (in inglese)",
+            "href": "/for/travel-anxiety"
+          },
+          "huberman": {
+            "label": "Protocolli di respirazione Huberman Lab (in inglese)",
+            "href": "/for/huberman"
+          },
+          "stress": {
+            "label": "Stress (in inglese)",
+            "href": "/for/stress"
+          },
+          "kids": {
+            "label": "Bambini (in inglese)",
+            "href": "/for/kids"
+          },
+          "pranayama": {
+            "label": "Respirazione pranayama: la guida completa alla respirazione yogica (in inglese)",
+            "href": "/for/pranayama"
+          },
+          "singing": {
+            "label": "Canto (in inglese)",
+            "href": "/for/singing"
+          },
+          "lung-capacity": {
+            "label": "Esercizi per la capacità polmonare (in inglese)",
+            "href": "/for/lung-capacity"
+          }
+        }
+      },
+      "timers": {
+        "title": "Timer",
+        "links": {
+          "one-minute": {
+            "label": "1 minuto (in inglese)",
+            "href": "/1-minute-breathing-exercise"
+          },
+          "two-minute": {
+            "label": "2 minuti (in inglese)",
+            "href": "/2-minute-breathing-exercise"
+          },
+          "five-minute": {
+            "label": "5 minuti (in inglese)",
+            "href": "/5-minute-breathing-exercise"
+          },
+          "four-seven-eight-timer": {
+            "label": "Timer 4-7-8",
+            "href": "/4-7-8-breathing-timer"
+          },
+          "coherent-app": {
+            "label": "App per la respirazione coerente (in inglese)",
+            "href": "/coherent-breathing-app"
+          },
+          "holiday": {
+            "label": "Esercizi per le feste (in inglese)",
+            "href": "/holiday-breathing-exercises"
+          },
+          "box-app": {
+            "label": "App per la respirazione quadrata (in inglese)",
+            "href": "/box-breathing-app"
+          }
+        }
+      },
+      "info": {
+        "title": "Informazioni",
+        "links": {
+          "all-techniques": {
+            "label": "Tutte le tecniche",
+            "href": "/breathe"
+          },
+          "all-guides": {
+            "label": "Tutte le guide (in inglese)",
+            "href": "/for"
+          },
+          "app": {
+            "label": "App (in inglese)",
+            "href": "/breathing-app"
+          },
+          "visualizer": {
+            "label": "Visualizzatore di respirazione (in inglese)",
+            "href": "/breathing-visualizer"
+          },
+          "embed": {
+            "label": "Widget incorporabile (in inglese)",
+            "href": "/embed"
+          },
+          "about": {
+            "label": "Informazioni (in inglese)",
+            "href": "/about"
+          },
+          "about-abi": {
+            "label": "Chi è Abi (in inglese)",
+            "href": "/about/abi"
+          },
+          "editorial-policy": {
+            "label": "Politica editoriale (in inglese)",
+            "href": "/about/editorial-policy"
+          },
+          "privacy": {
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          "my-stats": {
+            "label": "Le mie statistiche (in inglese)",
+            "href": "/stats"
+          }
+        }
+      },
+      "situations": {
+        "title": "Situazioni",
+        "links": {
+          "before-surgery": {
+            "label": "Prima di un intervento chirurgico (in inglese)",
+            "href": "/breathing-exercises-before-surgery"
+          },
+          "panic-attack": {
+            "label": "Attacco di panico (in inglese)",
+            "href": "/physiological-sigh-panic-attack"
+          },
+          "labor": {
+            "label": "Travaglio e parto (in inglese)",
+            "href": "/breathing-exercises-for-labor"
+          },
+          "insomnia": {
+            "label": "Insonnia (in inglese)",
+            "href": "/4-7-8-breathing-for-insomnia"
+          },
+          "before-presentation": {
+            "label": "Prima di una presentazione (in inglese)",
+            "href": "/box-breathing-before-presentation"
+          }
+        }
+      }
+    }
+  }
+}

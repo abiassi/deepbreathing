@@ -1,0 +1,473 @@
+{
+  "site": {
+    "baseUrl": "https://deepbreathingexercises.com"
+  },
+  "metadata": {
+    "twitter": {
+      "creator": "@abiassi_",
+      "title": "Gratis ademhalingsoefeningen | Rust in 60 seconden",
+      "description": "Kom in 60 seconden tot rust met box breathing, de 4-7-8-ademhaling of de fysiologische zucht. Begin gratis en zonder account."
+    },
+    "openGraph": {
+      "type": "website",
+      "image": {
+        "width": 1200,
+        "height": 630
+      },
+      "title": "Gratis ademhalingsoefeningen | Rust in 60 seconden",
+      "description": "Kom in 60 seconden tot rust met box breathing, de 4-7-8-ademhaling of de fysiologische zucht. Gratis en zonder account.",
+      "siteName": "Deep Breathing Exercises",
+      "imageAlt": "Interactieve ademhalingscirkel die groter wordt op een achtergrond in koraaltinten"
+    },
+    "title": "Gratis ademhalingsoefeningen | Rust in 60 seconden",
+    "description": "Probeer 60 seconden gratis ademhalingsoefeningen: box breathing, 4-7-8 of de fysiologische zucht. Al meer dan 10.000 deelnemers. Ook zonder account."
+  },
+  "schema": {
+    "website": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Deep Breathing Exercises",
+      "url": "https://deepbreathingexercises.com",
+      "description": "Volg ademhalingsoefeningen met visuele begeleiding en een instelbaar tempo. Kom tot rust, waar en wanneer je wilt."
+    },
+    "faq": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage"
+    }
+  },
+  "hero": {
+    "startButton": {
+      "color": "#e11d48",
+      "shadow": "0 12px 36px #e11d4860"
+    },
+    "headingLevel": 1,
+    "label": "Gratis visuele ademhalingstimer",
+    "title": "Gratis ademhalingsoefeningen",
+    "subtitle": "Volg het ritme op je scherm. Neem even de tijd om rustig te ademen, waar je ook bent.",
+    "actions": {
+      "startSession": "Start je sessie",
+      "pickMode": "Kies een oefening"
+    }
+  },
+  "sections": {
+    "modePicker": {
+      "featured": {
+        "box": {
+          "slug": "box",
+          "displaySlug": "/box",
+          "mode": "Box Breathing",
+          "color": "#e11d48",
+          "pillLabel": "Box breathing",
+          "cardTitle": "Box breathing",
+          "description": "Meer focus en minder stress (4-4-4-4)",
+          "startCta": "Start je sessie →",
+          "href": "/breathe/box"
+        },
+        "fourSevenEight": {
+          "slug": "4-7-8",
+          "displaySlug": "/4-7-8",
+          "mode": "4-7-8 Relax",
+          "color": "#4f46e5",
+          "pillLabel": "4-7-8-ademhaling",
+          "cardTitle": "4-7-8-ademhaling",
+          "description": "Slaap en diepe ontspanning (4-7-8)",
+          "startCta": "Start je sessie →",
+          "href": "/breathe/4-7-8"
+        },
+        "coherent": {
+          "slug": "coherent",
+          "displaySlug": "/coherent",
+          "mode": "Coherent Breathing",
+          "color": "#059669",
+          "pillLabel": "Coherente ademhaling",
+          "cardTitle": "Coherente ademhaling",
+          "description": "Hartslagvariabiliteit (5,5-5,5)",
+          "startCta": "Start je sessie →",
+          "href": "/breathe/coherent"
+        },
+        "physiologicalSigh": {
+          "slug": "physiological-sigh",
+          "displaySlug": "/physiological-sigh",
+          "mode": "Physiological Sigh",
+          "color": "#0ea5e9",
+          "pillLabel": "Fysiologische zucht",
+          "cardTitle": "Fysiologische zucht",
+          "description": "Tot rust komen bij paniek (dubbel inademen)",
+          "startCta": "Start je sessie →",
+          "href": "/breathe/physiological-sigh"
+        },
+        "wimHof": {
+          "slug": "wim-hof",
+          "displaySlug": "/wim-hof",
+          "mode": "Wim Hof Breathing",
+          "color": "#f97316",
+          "pillLabel": "Wim Hof-ademhaling",
+          "cardTitle": "Wim Hof-ademhaling",
+          "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)",
+          "startCta": "Start je sessie →",
+          "href": "/breathe/wim-hof"
+        }
+      },
+      "title": "Kies een oefening",
+      "allTechniquesLabel": "Alle technieken →"
+    },
+    "infoCards": {
+      "howLong": {
+        "timerLinks": {
+          "oneMin": "1 min",
+          "twoMin": "2 min",
+          "fiveMin": "5 min"
+        },
+        "eyebrow": "Hoe lang?",
+        "title": "Kies hoelang je wilt oefenen",
+        "items": {
+          "quickReset": "• Even tot rust komen: 1–2 minuten (4–8 cycli).",
+          "deeperShift": "• Dieper ontspannen: 3–5 minuten.",
+          "training": "• HRV trainen: 5–10 minuten rustig en even lang in- en uitademen."
+        }
+      },
+      "dialItIn": {
+        "eyebrow": "Stel je tempo in",
+        "title": "Adem liever rustig dan diep",
+        "body": "Stel 3–8 s per fase in. Begin met korte fasen en adem rustig. Vind je het onprettig om je adem vast te houden? Sla de pauzes over en adem even lang in en uit."
+      },
+      "practiceCues": {
+        "eyebrow": "Oefentips",
+        "title": "Let hierop",
+        "items": {
+          "nasal": "• Adem rustig door je neus en voel je onderbuik omhoogkomen.",
+          "exhale": "• Laat je uitademing zacht eindigen. Pers de lucht er niet uit.",
+          "shoulders": "• Laat je schouders zakken en ontspan je kaak."
+        }
+      },
+      "bestMoments": {
+        "eyebrow": "Beste momenten",
+        "title": "Pas het in je dag in",
+        "items": {
+          "beforeEvents": "Vóór een afspraak of optreden",
+          "postConflict": "Na een conflict",
+          "bedtime": "Voor het slapengaan",
+          "inFlight": "Tijdens een vlucht",
+          "holidayStress": "Stress tijdens de feestdagen"
+        }
+      },
+      "whyItWorks": {
+        "eyebrow": "Waarom het werkt",
+        "title": "Binnen enkele minuten rustiger",
+        "items": {
+          "hrv": "• Langzaam ademen kan tijdens de oefening je hartslagvariabiliteit (HRV) via de nervus vagus verhogen.",
+          "exhale": "• Langer uitademen of ademen op een tempo van 0,1 Hz geeft vaak binnen enkele minuten een rustiger gevoel.",
+          "consistency": "• Oefen regelmatig. Elke dag kort oefenen werkt beter dan af en toe lang."
+        }
+      }
+    },
+    "nextLinks": {
+      "links": {
+        "boxApp": "App voor box breathing",
+        "twoMinute": "2 minuten op adem komen",
+        "running": "Ademhalen bij het hardlopen",
+        "tummo": "Tummo-ademhaling"
+      },
+      "title": "Ontdek meer oefeningen",
+      "intro": "Kies wat past bij je situatie: een korte pauze, een timer die werkt als een app, tips voor herstel na het hardlopen of een gevorderde meditatietechniek."
+    },
+    "precision": {
+      "title": "Breathwork op jouw ritme",
+      "body": "Druk op Start en volg de cirkel: inademen, pauzeren, uitademen, pauzeren. Je kunt het tempo aanpassen. Ook na een korte sessie kun je al verschil merken."
+    },
+    "editorialCards": {
+      "calmByDesign": {
+        "eyebrow": "Hoe rustig ademen helpt",
+        "body": "Langzaam en gelijkmatig ademen verhoogt tijdens de oefening vaak je hartslagvariabiliteit via de nervus vagus en vermindert het gevoel van stress."
+      },
+      "builtForRealLife": {
+        "eyebrow": "Makkelijk in te passen",
+        "body": "Oefen kort (1–5 min) voor een vergadering, tussen twee taken of vlak voor het slapengaan."
+      },
+      "yourPace": {
+        "eyebrow": "In jouw tempo",
+        "body": "Kies 3–8 seconden per fase en adem liever licht en rustig dan diep."
+      }
+    },
+    "quickAnchor": {
+      "eyebrow": "Even op adem komen",
+      "title": "Een minuut tot rust",
+      "intro": "Ga rechtop zitten. Ontspan je schouders en laat je tong tegen je gehemelte rusten. Adem rustig in door je neus. Adem zacht uit door je neus of met getuite lippen.",
+      "bullets": {
+        "easy": "• Houd het ontspannen. Word je duizelig? Maak de fasen korter of neem pauze.",
+        "nasal": "• Adem rustig door je neus en voel je onderbuik omhoogkomen.",
+        "exhale": "• Laat je uitademing zacht eindigen. Pers de lucht er niet uit."
+      },
+      "closing": "Stel een gelijkmatig ritme in en blijf ademen. Adem liever rustig en licht dan diep naar lucht te happen."
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "items": {
+        "howLong": {
+          "question": "Hoelang moet ik oefenen?",
+          "answer": "Begin met 60–120 s. Lukt dat makkelijk en heb je er baat bij? Bouw op naar 3–5 min. Wil je je HRV trainen, oefen dan op de meeste dagen 5–10 min."
+        },
+        "bestTime": {
+          "question": "Wanneer is het beste moment?",
+          "answer": "Bijvoorbeeld voor een vergadering of training, tussen taken die concentratie vragen of voor het slapengaan. Probeer de fysiologische zucht als de stress plotseling oploopt."
+        },
+        "timing": {
+          "question": "Kan ik het tempo aanpassen?",
+          "answer": "Ja. Kies 3–8 s per fase. Vind je het onprettig om je adem vast te houden? Laat de pauzes weg en adem even lang in en uit."
+        },
+        "lightHeaded": {
+          "question": "Wat als ik duizelig word?",
+          "answer": "Waarschijnlijk adem je sneller of dieper dan nodig. Adem lichter en rustiger, maak de fasen korter of pauzeer en adem zoals gewoonlijk."
+        },
+        "medical": {
+          "question": "Is dit een medische behandeling?",
+          "answer": "Nee. Het helpt je om zelf tot rust te komen. Heb je een hart- of longaandoening, ben je zwanger of ben je eerder flauwgevallen? Houd je adem dan niet lang vast en oefen rustig."
+        }
+      }
+    }
+  },
+  "footer": {
+    "credits": {
+      "abiassi": "De oprichter",
+      "darkmatter": "Darkmatter",
+      "prefix": "Gemaakt door"
+    },
+    "languagesLink": "Beschikbaar in Español, Português, Français, Deutsch, 日本語 →",
+    "safetyNote": "Stop als je duizelig wordt, tintelingen voelt of druk op je borst krijgt. Adem later korter en rustiger. Houd je adem niet lang vast als je zwanger bent of als je arts dit afraadt.",
+    "columns": {
+      "techniques": {
+        "title": "Technieken",
+        "links": {
+          "box": {
+            "label": "Box breathing",
+            "href": "/breathe/box"
+          },
+          "four-seven-eight": {
+            "label": "4-7-8-ademhaling",
+            "href": "/breathe/4-7-8"
+          },
+          "coherent": {
+            "label": "Coherente ademhaling",
+            "href": "/breathe/coherent"
+          },
+          "physiological-sigh": {
+            "label": "Fysiologische zucht",
+            "href": "/breathe/physiological-sigh"
+          },
+          "wim-hof": {
+            "label": "Wim Hof-ademhaling",
+            "href": "/breathe/wim-hof"
+          },
+          "pursed-lip": {
+            "label": "Ademen met getuite lippen",
+            "href": "/breathe/pursed-lip"
+          },
+          "nadi-shodhana": {
+            "label": "Nadi shodhana",
+            "href": "/breathe/nadi-shodhana"
+          },
+          "ujjayi": {
+            "label": "Ujjayi-ademhaling",
+            "href": "/breathe/ujjayi"
+          },
+          "belly": {
+            "label": "Buikademhaling",
+            "href": "/breathe/belly"
+          },
+          "buteyko": {
+            "label": "Buteyko-methode",
+            "href": "/breathe/buteyko"
+          },
+          "tummo": {
+            "label": "Tummo-ademhaling",
+            "href": "/breathe/tummo"
+          },
+          "breath-of-fire": {
+            "label": "Vuurademhaling",
+            "href": "/breathe/breath-of-fire"
+          }
+        }
+      },
+      "guides": {
+        "title": "Gidsen",
+        "links": {
+          "public-speaking": {
+            "label": "Spreken voor een publiek",
+            "href": "/for/public-speaking"
+          },
+          "high-blood-pressure": {
+            "label": "Je bloeddruk verlagen met de 4-7-8-ademhaling",
+            "href": "/for/high-blood-pressure"
+          },
+          "sleep": {
+            "label": "4-7-8-ademhaling om beter te slapen",
+            "href": "/for/sleep"
+          },
+          "running": {
+            "label": "Ademhaling bij zijsteken en na het hardlopen",
+            "href": "/for/running"
+          },
+          "anxiety": {
+            "label": "Bij angst: probeer 60 seconden box breathing",
+            "href": "/for/anxiety"
+          },
+          "panic-attacks": {
+            "label": "Een ademhalingsoefening van 30 seconden bij paniek",
+            "href": "/for/panic-attacks"
+          },
+          "focus": {
+            "label": "Coherente ademhaling voor concentratie: waar komt die 40% vandaan?",
+            "href": "/for/focus"
+          },
+          "meditation": {
+            "label": "Kun je niet mediteren? Begin met coherente ademhaling",
+            "href": "/for/meditation"
+          },
+          "athletes": {
+            "label": "De fysiologische zucht tussen twee sets",
+            "href": "/for/athletes"
+          },
+          "pregnancy": {
+            "label": "Ademhalen bij angst tijdens je zwangerschap en als voorbereiding op de bevalling",
+            "href": "/for/pregnancy"
+          },
+          "holiday-stress": {
+            "label": "In 30 seconden omgaan met stress tijdens de feestdagen",
+            "href": "/for/holiday-stress"
+          },
+          "travel-anxiety": {
+            "label": "Reisangst",
+            "href": "/for/travel-anxiety"
+          },
+          "huberman": {
+            "label": "Ademhalingsprotocollen van Huberman Lab",
+            "href": "/for/huberman"
+          },
+          "stress": {
+            "label": "Stress",
+            "href": "/for/stress"
+          },
+          "kids": {
+            "label": "Kinderen",
+            "href": "/for/kids"
+          },
+          "pranayama": {
+            "label": "Pranayama: de volledige gids voor ademhaling bij yoga",
+            "href": "/for/pranayama"
+          },
+          "singing": {
+            "label": "Zingen",
+            "href": "/for/singing"
+          },
+          "lung-capacity": {
+            "label": "Oefeningen voor je longcapaciteit",
+            "href": "/for/lung-capacity"
+          }
+        }
+      },
+      "timers": {
+        "title": "Timers",
+        "links": {
+          "one-minute": {
+            "label": "1 minuut",
+            "href": "/1-minute-breathing-exercise"
+          },
+          "two-minute": {
+            "label": "2 minuten",
+            "href": "/2-minute-breathing-exercise"
+          },
+          "five-minute": {
+            "label": "5 minuten",
+            "href": "/5-minute-breathing-exercise"
+          },
+          "four-seven-eight-timer": {
+            "label": "4-7-8-timer",
+            "href": "/4-7-8-breathing-timer"
+          },
+          "coherent-app": {
+            "label": "App voor coherente ademhaling",
+            "href": "/coherent-breathing-app"
+          },
+          "holiday": {
+            "label": "Oefeningen voor de feestdagen",
+            "href": "/holiday-breathing-exercises"
+          },
+          "box-app": {
+            "label": "App voor box breathing",
+            "href": "/box-breathing-app"
+          }
+        }
+      },
+      "info": {
+        "title": "Info",
+        "links": {
+          "all-techniques": {
+            "label": "Alle technieken",
+            "href": "/breathe"
+          },
+          "all-guides": {
+            "label": "Alle gidsen",
+            "href": "/for"
+          },
+          "app": {
+            "label": "App",
+            "href": "/breathing-app"
+          },
+          "visualizer": {
+            "label": "Online ademhalingstimer",
+            "href": "/breathing-visualizer"
+          },
+          "embed": {
+            "label": "Widget op je site plaatsen",
+            "href": "/embed"
+          },
+          "about": {
+            "label": "Over deze site",
+            "href": "/about"
+          },
+          "about-abi": {
+            "label": "Over de oprichter",
+            "href": "/about/abi"
+          },
+          "editorial-policy": {
+            "label": "Redactioneel beleid",
+            "href": "/about/editorial-policy"
+          },
+          "privacy": {
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          "my-stats": {
+            "label": "Mijn statistieken",
+            "href": "/stats"
+          }
+        }
+      },
+      "situations": {
+        "title": "Situaties",
+        "links": {
+          "before-surgery": {
+            "label": "Voor de operatie",
+            "href": "/breathing-exercises-before-surgery"
+          },
+          "panic-attack": {
+            "label": "Paniekaanval",
+            "href": "/physiological-sigh-panic-attack"
+          },
+          "labor": {
+            "label": "Weeën en bevalling",
+            "href": "/breathing-exercises-for-labor"
+          },
+          "insomnia": {
+            "label": "Slapeloosheid",
+            "href": "/4-7-8-breathing-for-insomnia"
+          },
+          "before-presentation": {
+            "label": "Voor een presentatie",
+            "href": "/box-breathing-before-presentation"
+          }
+        }
+      }
+    }
+  }
+}

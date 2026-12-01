@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export const RW02_ROUTE_CLIENT_ROUTES = [
   "/box-breathing-before-presentation",
   "/physiological-sigh-panic-attack",
@@ -10,7 +12,7 @@ export type Rw02RouteClientLocale =
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 /**
  * Route-owned strings displayed by the post-session client banner.

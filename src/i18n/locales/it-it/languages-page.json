@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "locale": "it-it",
+  "families": {
+    "languages-page": {
+      "labels": {
+        "/~1": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Pagina iniziale"
+        },
+        "/~1breathe": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Tecniche"
+        },
+        "/~1for": {
+          "sourceHash": "ff27a991e8559d6a53024fb888d0b9f062f31154593bf4db2c6431ace2d7d05a",
+          "text": "Esercizi per obiettivo"
+        },
+        "/~1breathing-visualizer": {
+          "sourceHash": "4969a08dcdb31e574f9fde8cd018483da4392921277f061210a6cd706ff19a59",
+          "text": "Visualizzatore del respiro"
+        },
+        "/~1breathing-app": {
+          "sourceHash": "1b7a727d45f8c011a0de64f943a135eac02636667727c5ed6f1ec8ca18245f84",
+          "text": "App per esercizi di respirazione"
+        },
+        "/~14-7-8-breathing-timer": {
+          "sourceHash": "5cbad754c09c71b816a09d0f9eb8aa86b1affd253a4fbae0fb3a69e34dd261fa",
+          "text": "Timer per la respirazione 4-7-8"
+        },
+        "/~1box-breathing-app": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "App per la respirazione quadrata"
+        },
+        "/~1coherent-breathing-app": {
+          "sourceHash": "1230ed3dc5abc72aae7b8b60c4a23e4262b728573041d7c50ac5f299dd1c4635",
+          "text": "App per la respirazione coerente"
+        },
+        "/~1breathe~14-7-8": {
+          "sourceHash": "55c81f5fe442880820ede1dd2d421deeedb7ac8363ca42ce1c7bf89118f7d177",
+          "text": "Respirazione 4-7-8"
+        },
+        "/~1breathe~1box": {
+          "sourceHash": "5bf118e66f2e9854acbac7d5b417ef5e220d72bd60a05978302e692d5429b3fa",
+          "text": "Respirazione quadrata"
+        },
+        "/~1breathe~1buteyko": {
+          "sourceHash": "92b44e004b22db05c0156e4abdb094907f9435a038b1a2346269ac04466172f0",
+          "text": "Metodo Buteyko"
+        },
+        "/~1breathe~1coherent": {
+          "sourceHash": "b6db9a721099aba1656fb9e3955ce398eb1d576538c4b494199a587a5b4f5f26",
+          "text": "Respirazione coerente"
+        },
+        "/~1breathe~1tummo": {
+          "sourceHash": "a5c336dd358375539e062b18bf3f8f5a47bf3432519e6ae1fda1788e0bab0823",
+          "text": "Respirazione Tummo"
+        },
+        "/~1breathe~1ujjayi": {
+          "sourceHash": "ca1e9c6b175b16dc87c7b9b3f58bfe0a189962d2fbd65589b1e9cc94ddd941ad",
+          "text": "Respirazione Ujjayi"
+        },
+        "/~1breathe~1wim-hof": {
+          "sourceHash": "6768fe2c675dfad535663701af80d202536035be0f4bd70b840a2ba969382ff9",
+          "text": "Metodo Wim Hof"
+        },
+        "/~1breathe~1physiological-sigh": {
+          "sourceHash": "2b19c9c60b3f04181e98f2689fd35e98a5bc1c9cb624d1bad627ffa201776993",
+          "text": "Sospiro fisiologico"
+        },
+        "/~1breathe~1belly": {
+          "sourceHash": "f52ee1e88248ec4efdc504b317bd330059b0ade1e695624b2c8244ff40632f35",
+          "text": "Respirazione diaframmatica"
+        },
+        "/~1breathe~1breath-of-fire": {
+          "sourceHash": "f4fe4aca2d050ff0c10662dcc7c332fc13cb6c9fc31f75a38202826392a55336",
+          "text": "Respiro di fuoco"
+        },
+        "/~1breathe~1nadi-shodhana": {
+          "sourceHash": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420",
+          "text": "Respirazione a narici alternate (Nadi Shodhana)"
+        },
+        "/~1breathe~1pursed-lip": {
+          "sourceHash": "144312ccfb60de0a8aaebaaeb235458f30e886951ea794d33ada50a30d3a5bc4",
+          "text": "Respirazione a labbra socchiuse"
+        },
+        "/~1for~1anxiety": {
+          "sourceHash": "f22e44808c8b79d81a70dd9995714ce769af479b18feee2402e02abf9136d547",
+          "text": "Per l'ansia"
+        },
+        "/~1for~1panic-attacks": {
+          "sourceHash": "28bf27210432f109c025a1a15357eec0f959447428252dae7d168d4e11ca09de",
+          "text": "Per gli attacchi di panico"
+        },
+        "/~1for~1sleep": {
+          "sourceHash": "ee47822fbf9f2ccf69e22a5a3688840fb2fa4231981c660594e28592b837321d",
+          "text": "Per dormire"
+        },
+        "/~1for~1stress": {
+          "sourceHash": "3307d8514eecb5203f8ef5b1d0338bc37854f6ff60afffb75c1633bc94505dbe",
+          "text": "Per lo stress"
+        },
+        "/~1for~1huberman": {
+          "sourceHash": "15e6142b9210a83f199075f1371cb95e0aa67985905ab342394dd3e6b3123d6f",
+          "text": "Tecniche di respirazione di Huberman"
+        }
+      }
+    }
+  }
+}

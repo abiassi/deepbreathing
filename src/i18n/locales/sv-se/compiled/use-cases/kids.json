@@ -1,0 +1,237 @@
+{
+  "content": {
+    "slug": "kids",
+    "mode": "Box Breathing",
+    "breathingPageSlug": "box",
+    "hero": {
+      "title": "Andningsövningar för barn",
+      "subtitle": "Enkla övningar som barn kan göra när de behöver komma till ro.",
+      "intro": "Barn kan bli stressade och behöva hjälp med att förstå och hantera starka känslor. De här övningarna är lekfulla och lätta att komma ihåg. Prova dem tillsammans när ditt barn är oroligt, argt eller behöver hjälp att varva ner."
+    },
+    "meta": {
+      "title": "Andningsövningar för barn som behöver varva ner",
+      "description": "Andningsövningar för barn som behöver varva ner, hantera oro eller komma till ro inför sömnen. Gratis visuell guide för barn från 4 år.",
+      "ogTitle": "Andningsövningar för barn som vill varva ner",
+      "ogDescription": "Prova en lugn andningsövning tillsammans när barnet känner sig oroligt eller har svårt att komma till ro.",
+      "twitterTitle": "Andningsövningar för barn som vill varva ner",
+      "twitterDescription": "Prova en lugn andningsövning tillsammans när barnet känner sig oroligt eller har svårt att komma till ro.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-20",
+      "dateModified": "2026-02-25"
+    },
+    "keywords": [
+      "andningsövningar för barn",
+      "lugna ner andningen för barn",
+      "andningstekniker för barn",
+      "andning vid oro hos barn",
+      "andningsövningar för småbarn",
+      "lugnande tekniker för barn",
+      "djupandning för barn",
+      "avslappningsövningar för barn"
+    ],
+    "problem": {
+      "heading": "Stora känslor, begränsade verktyg",
+      "content": "Barns hjärnor utvecklar fortfarande prefrontala cortex, den del som ansvarar för känslomässig reglering. När de känner sig överväldigade, rädda eller arga, saknar de bokstavligen nervledningarna för att \"bara lugna ner sig.\" Detta är inte trots; det är utveckling. Men vi kan ge dem verktyg som arbetar med deras biologi för att hjälpa till att reglera deras känslor.",
+      "symptoms": [
+        "Tantrum eller härdsmälta över små frustrationer",
+        "Svårt att somna eller att sova",
+        "Oro för skolan, vänner eller nya situationer",
+        "Ilska utbrott som verkar oproportionerligt",
+        "Klagomål om magvärk eller huvudvärk (stresssymtom)",
+        "Problem med att växla mellan aktiviteter"
+      ]
+    },
+    "solution": {
+      "heading": "Andningsspel som faktiskt fungerar",
+      "content": "Nyckeln till att lära barn andningsövningar är att göra dem roliga och visuella. Abstrakta instruktioner som \"ta djupa andetag\" fungerar inte för barn. De behöver konkreta bilder. \"Lukta på blomman, blås ut ljuset\" ger deras hjärna något att haka fast vid. Dessa tekniker är designade för att vara minnesvärda, engagerande och effektiva för åldrarna 4 och uppåt.",
+      "whyThisPattern": "Prova fyrkantsandning (3-3-3-3) med barn som tycker om att räkna. Det jämna mönstret är lätt att följa och de korta faserna gör övningen överskådlig. Med yngre barn (4–5 år) räcker det att öva på att andas in och andas ut. Låt dem gärna föreställa sig något roligt medan de andas."
+    },
+    "science": {
+      "heading": "Varför andning hjälper barn",
+      "points": [
+        {
+          "mechanism": "Aktiverar lugnande systemet",
+          "explanation": "Långsam andning aktiverar vagusnerven, vilket utlöser det parasympatiska nervsystemet, kroppens naturliga \"bromspedal\" som motverkar kamp-eller-flykt-svar. [Detta fungerar på barn precis som det gör hos vuxna](https://doi.org/10.1111/jcpp.12980)."
+        },
+        {
+          "mechanism": "Ger fokus under överväldigande",
+          "explanation": "När känslor svämmar över ger hjärnan något specifikt att göra genom att räkna andetag. Detta avbryter den emotionella spiralen och engagerar den tänkande hjärnan istället för den reaktiva hjärnan."
+        },
+        {
+          "mechanism": "Skapar positiva associationer",
+          "explanation": "När andningsövningar lärs ut under lugna stunder (inte bara kriser) bygger barn positiva associationer. Tekniken blir ett välbekant, tröstande verktyg snarare än något som påtvingas under härdsmältningar."
+        },
+        {
+          "mechanism": "Bygger känslomässigt ordförråd",
+          "explanation": "Att lära ut andning som ett svar på känslor hjälper barn att känna igen och namnge sina känslor. \"Jag känner mig upprörd, så jag ska andas\" är ett stort utvecklingssteg."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Introducera det under lugna stunder",
+          "instruction": "Vänta inte på en härdsmälta. Träna andningsövningar när ditt barn är avslappnad, kanske efter badstunden eller innan en berättelse. Gör det till ett roligt spel, inte ett disciplinverktyg.",
+          "timing": "Regelbunden träning"
+        },
+        {
+          "name": "Använd barnvänliga bilder",
+          "instruction": "Istället för att \"andas in\", säg \"dofta på blomman.\" Istället för att \"andas ut\", säg \"blås ut ljuset\". För fyrkantsandning, försök \"andas in som om du luktar pizza, håll den som om du är under vattnet, andas ut som om du blåser bubblor, vänta som en staty.\"",
+          "timing": "Varje instruktion"
+        },
+        {
+          "name": "Håll räkningen kort för små barn",
+          "instruction": "Börja med 3-sekundersräkningar istället för 4. Mycket små barn (4-5) kan bara klara 2 sekunder. Det är bra, rytmen betyder mer än varaktigheten.",
+          "timing": "3 räkningar per fas"
+        },
+        {
+          "name": "Gör det visuellt",
+          "instruction": "Använd visuell guide på den här sidan, eller låt barnen se hur magen stiger och faller med ett gosedjur på. Nyckelhjul, bubblor och fjädrar gör utandningsövningen rolig.",
+          "timing": "Använd rekvisita"
+        },
+        {
+          "name": "Öva tillsammans",
+          "instruction": "Barn lär sig genom att titta. Gör andningen bredvid dem. Detta hjälper dig också att hålla dig lugn, vilket hjälper dem att hålla sig lugna, samreglering är kraftfull.",
+          "timing": "Varje session"
+        },
+        {
+          "name": "Fira insatsen",
+          "instruction": "Beröm försök, inte perfektion. 'Du andades. Det var modigt! hjälper till att bygga positiva associationer även om andningen var rörig.",
+          "timing": "Efter träning"
+        }
+      ],
+      "tips": [
+        "Öva när du är lugn för att bygga upp vanan innan det behövs i kris",
+        "Ha en pinwheel eller bubbelstav till hands för visuell feedback",
+        "Modellera andningen själv, barn lär sig genom att titta",
+        "Tvinga det inte under härdsmältningar; erbjuda det som ett alternativ, inte ett kommando",
+        "Använd 'magkompisar', ett gosedjur på magen som reser sig och faller med andan"
+      ]
+    },
+    "references": [
+      {
+        "title": "Djupa andning för barn: Hur man lär dem lugnande tekniker",
+        "source": "Children's Hospital Colorado",
+        "url": "https://www.childrenscolorado.org/conditions-and-advice/parenting/parenting-articles/deep-breathing-for-kids/",
+        "summary": "Översikt över åldersanpassade andningstekniker och varför de fungerar för barns utvecklande hjärnor."
+      },
+      {
+        "title": "Andningsövningar för barn",
+        "source": "Child Mind Institute",
+        "url": "https://childmind.org/article/breathing-exercises-for-kids/",
+        "summary": "Expertguide för att lära barn andningstekniker för ångest och känslomässig reglering."
+      },
+      {
+        "title": "Kan andningsövningar hjälpa barn med ångest?",
+        "source": "Yale Medicine",
+        "url": "https://www.yalemedicine.org/news/breathing-exercises-for-kids-anxiety",
+        "summary": "Forskningsstödd översikt över hur andningsövningar stödjer barns psykiska hälsa."
+      }
+    ],
+    "video": {
+      "youtubeId": "_mZbzDOpylA",
+      "title": "Sesamgatan: Belly Breathe med Elmo",
+      "description": "Elmo, Common och Colbie Caillat lär barnen hur de kan lugna sitt \"inre monster\" med magandning. Den här roliga, Emmy-nominerade låten gör det engagerande att lära sig andningskontroll för små barn."
+    },
+    "relatedTechnique": {
+      "slug": "box",
+      "callToAction": "Lär dig hela Fyrkantsandning-tekniken"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Fler andningstekniker för ångestlindring"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Andningsövningar för bättre sömn, fungerar även för barn"
+      },
+      {
+        "slug": "pranayama",
+        "teaser": "Föräldrar intresserade av yoga? Utforska pranayama-traditionen"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "I vilken ålder kan barn börja göra andningsövningar?",
+        "answer": "Barn så unga som 3-4 kan börja med mycket enkla andningslekar, \"dofta på blomman, blås ut ljuset.\" Vid 5-6 års ålder kan de flesta barn göra grundläggande räknad andning (3 sekunder per fas). Vid 7-8 kan de hantera standardtekniker som fyrkantsandning. Nyckeln är att göra det åldersanpassat och roligt, att inte tvinga vuxna tekniker på små barn."
+      },
+      {
+        "question": "Mitt barn kommer inte att göra andningsövningar under en härdsmälta. Vad ska jag göra?",
+        "answer": "Detta är helt normalt. Under en härdsmälta har den känslomässiga hjärnan tagit över och den tänkande hjärnan är offline. De kan bokstavligen inte följa instruktionerna. Istället: håll dig lugn själv (de samreglerar med dig), ge komfort utan att kräva något och vänta på att vågen ska gå över. Inför andning under lugna stunder så att det är bekant. Med tiden kan de börja använda det självständigt."
+      },
+      {
+        "question": "Hur gör jag andningsövningar roliga för barn?",
+        "answer": "Använd rekvisita och bilder! Blås i vindhjul, bubblor eller fjädrar. Placera ett gosedjur på magen för att se det stiga och falla ('bukkompis'). Använd visuell guide som den på den här sidan. Byt namn på övningarna: 'drakandad,' 'ballongmage', 'dofta på pizza.' Gör det till en lek, inte en syssla."
+      },
+      {
+        "question": "Kan andningsövningar hjälpa mot ADHD?",
+        "answer": "Andningsövningar kan hjälpa barn med ADHD att hantera impulsivitet och känslomässig reglering, även om de inte är en ersättning för andra interventioner. Strukturen och räkningen som är involverad i tekniker som fyrkantsandning kan vara särskilt hjälpsam. Håll sessionerna korta (1-2 minuter) eftersom fortsatt fokus är utmanande. Rådgör med ditt barns vårdgivare för personliga strategier."
+      },
+      {
+        "question": "Ska jag använda andningsövningar som en konsekvens eller straff?",
+        "answer": "Aldrig. Andningsövningar ska vara ett användbart verktyg, inte ett straff. Att säga \"gå andas!\" i ilska får det att kännas som timeout. Modellera det istället själv ('Jag känner mig frustrerad, jag ska andas lite') och erbjuda det som ett alternativ ('Vill du prova att andas tillsammans?'). Att bygga positiva associationer är nyckeln."
+      },
+      {
+        "question": "Hur ofta ska barn träna andningsövningar?",
+        "answer": "För att bygga upp vanan fungerar 1-2 minuter dagligen under lugna stunder, kanske som en del av läggdagsrutinen eller innan läxor. Målet är att göra det bekant så att det blir ett bra verktyg under stress. Du behöver inga långa sessioner; konsekvens är viktigare än varaktighet."
+      },
+      {
+        "question": "Vad är skillnaden mellan fyrkantsandning och ballongandning för barn?",
+        "answer": "Båda lugnar nervsystemet, men de fungerar olika. Fyrkantsandning använder räknade faser (4 sekunder vardera: andas in, håll, andas ut, håll), perfekt för äldre barn (7+) som kan räkna och följa strukturen. Ballongandning är mer visuell: föreställ dig att blåsa upp en ballong i magen (stora andetag in, magen expanderar) och långsamt släppa ut luften. Ballongandning är lättare för yngre barn (3-6) eftersom det använder fantasi snarare än att räkna. Börja med ballongandning för små, uppgradera till fyrkantsandning när de utvecklas."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.use-case.breadcrumb-use-cases": "Övningar för olika behov",
+    "chrome.use-case.share-with-someone": "Dela med någon",
+    "chrome.use-case.important": "Viktigt",
+    "chrome.use-case.problem": "Vad händer i kroppen?",
+    "chrome.use-case.common-symptoms": "Vanliga symtom",
+    "chrome.use-case.solution": "En övning att prova",
+    "chrome.use-case.why-this-technique": "Varför den här tekniken?",
+    "chrome.use-case.start-practicing": "Börja öva →",
+    "chrome.use-case.why-it-works": "Därför kan övningen hjälpa",
+    "chrome.use-case.step-by-step": "Steg för steg",
+    "chrome.use-case.how-to-practice": "Så gör du",
+    "chrome.use-case.pro-tips": "Praktiska tips",
+    "chrome.use-case.research-references": "Forskning och referenser",
+    "chrome.use-case.scientific-sources": "Vetenskapliga källor",
+    "chrome.use-case.faq": "Vanliga frågor",
+    "chrome.use-case.common-questions": "Frågor och svar",
+    "chrome.use-case.more-guides": "Fler andningsguider",
+    "chrome.use-case.learn-more-action": "Läs mer →",
+    "chrome.use-case.in-depth-guides": "Fördjupande guider",
+    "chrome.use-case.read-guide-action": "Läs guiden →",
+    "chrome.use-case.ready-to-practice": "Vill du prova övningen?",
+    "chrome.use-case.start-session": "Starta övningen",
+    "chrome.use-case.visualizer-description": "Följ animationen ovan för att hitta rytmen och låta kroppen slappna av.",
+    "chrome.use-case.go-to-visualizer": "Till den visuella guiden →",
+    "chrome.use-case.watch-learn": "Se hur det går till",
+    "chrome.use-case.try-box-app": "Prova appen för fyrkantsandning →",
+    "chrome.use-case.hero-share-text": "Prova en guidad andningsövning tillsammans med ditt barn.",
+    "chrome.use-case.learn-box-breathing": "Läs mer om fyrkantsandning →",
+    "chrome.use-case.box-breathing-name": "Fyrkantsandning",
+    "chrome.use-case.related-anxiety-title": "Andningsövningar vid ångest – prova fyrkantsandning i 60 sekunder",
+    "chrome.use-case.related-sleep-title": "Andningsövningar för sömn med 4-7-8-andning",
+    "chrome.use-case.related-pranayama-title": "Pranayama – en guide till yogans andningsövningar"
+  }
+}

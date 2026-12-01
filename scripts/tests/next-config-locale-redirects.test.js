@@ -161,7 +161,7 @@ async function runTests() {
   }
 
   console.log('\nTest Suite: Methodology redirects - exact destinations');
-  const locales = ['es', 'pt', 'fr', 'de', 'ja'];
+  const locales = ['es', 'pt', 'fr', 'de', 'ja', 'it', 'nl', 'pl', 'sv'];
 
   for (const locale of locales) {
     const testPath = `/${locale}/about/methodology`;
@@ -170,23 +170,6 @@ async function runTests() {
       result ? result.destination : null,
       `/${locale}/about/editorial-policy`,
       `/${locale}/about/methodology should redirect to /${locale}/about/editorial-policy`
-    );
-  }
-
-  const italianExactRule = nativePreviewRedirects.find(
-    (rule) => rule.source === '/it/about/methodology',
-  );
-  assertEquals(
-    italianExactRule ? italianExactRule.destination : null,
-    '/about/editorial-policy',
-    '/it/about/methodology should fall back to the English editorial policy until Italian trust content is published',
-  );
-  for (const testPath of ['/it/about/methodology/legacy']) {
-    const result = findRedirectDestination(nativePreviewRedirects, testPath);
-    assertEquals(
-      result ? result.destination : null,
-      '/about/editorial-policy',
-      `${testPath} should fall back to the English editorial policy until Italian trust content is published`,
     );
   }
 

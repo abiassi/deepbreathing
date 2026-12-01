@@ -1,0 +1,273 @@
+{
+  "content": {
+    "slug": "huberman",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Huberman: ademhaling voor stress, slaap en concentratie",
+      "subtitle": "De ademhalingstechnieken die Andrew Huberman bespreekt, met uitleg per doel.",
+      "intro": "Andrew Huberman bespreekt verschillende manieren om je ademhaling af te stemmen op wat je nodig hebt. Bij spanning noemt hij de fysiologische zucht, met 1-3 dubbele inademingen gevolgd door lange uitademingen. Box breathing volgt het ritme 4-4-4-4. Coherente ademhaling volgt een tempo van 5-6 ademhalingen per minuut. Voor het slapengaan noemt hij de 4-7-8-ademhaling. Verder bespreekt hij cyclische hyperventilatie, verwant aan de Wim Hof-ademhaling, en ademen door je neus in het dagelijks leven."
+    },
+    "meta": {
+      "title": "Huberman: ademhaling in 6 technieken met timer",
+      "description": "Huberman over ademhaling: 6 technieken, waaronder de fysiologische zucht, box breathing en coherente ademhaling. Kies een oefening met gratis timer.",
+      "ogTitle": "Huberman over ademhaling: 6 technieken per doel",
+      "ogDescription": "Ontdek welke technieken Huberman bespreekt, van de fysiologische zucht tot box breathing. Met een gratis timer voor elke oefening.",
+      "twitterTitle": "Huberman over ademhaling: 6 technieken met timer",
+      "twitterDescription": "Kies uit 6 technieken die Huberman bespreekt voor stress, slaap en concentratie. Met gratis timers.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-06",
+      "dateModified": "2026-02-06"
+    },
+    "keywords": [
+      "huberman ademhaling",
+      "huberman laboratoriumademhaling",
+      "Andrew Huberman ademt",
+      "huberman fysiologische zucht",
+      "huberman zucht",
+      "huberman ademhalingstechniek",
+      "huberman lab fysiologische zucht",
+      "cyclisch zuchten huberman",
+      "huberman stressverlichting",
+      "huberman breathwork",
+      "Stanford-ademhalingstechniek",
+      "huberman ademhalingsprotocol",
+      "huberman box breathing",
+      "huberman coherente ademhaling",
+      "huberman neusademhaling",
+      "huberman ademt om te slapen",
+      "huberman ademt voor focus",
+      "welke ademhaling raadt huberman aan",
+      "huberman ademhalingsoefeningen"
+    ],
+    "problem": {
+      "heading": "Te veel ademhalingstechnieken, geen duidelijke begeleiding",
+      "content": "Dr. Huberman heeft de ademhaling besproken in tientallen podcastafleveringen, YouTube-clips en gastoptredens, waarbij alles aan bod kwam, van fysiologische zuchten tot cyclische hyperventilatie en neusademhaling tijdens de slaap. De enorme hoeveelheid informatie zorgt voor een paradox: hoe meer je kijkt, hoe minder duidelijk wordt welke techniek je eigenlijk moet gebruiken. Tegenstrijdige YouTube-samenvattingen en clips die buiten hun context vallen, maken het nog erger. De echte vraag is niet of ademhalingstechnieken werken; de wetenschap is daar duidelijk over. De vraag is welke techniek je nu, voor jouw specifieke doel, op dit specifieke moment moet gebruiken.",
+      "symptoms": [
+        "Verwarring over welke Huberman-ademtechniek bij welk doel past",
+        "Willekeurig ademhalingsoefeningen proberen zonder ze aan een specifiek doel te koppelen",
+        "Ervan uitgaande dat alle ademhalingstechnieken in principe hetzelfde zijn",
+        "Niet weten of je de fysiologische zucht, box breathing of coherente ademhaling moet gebruiken",
+        "We willen wetenschappelijk onderbouwde protocollen in plaats van te raden welke techniek we moeten proberen",
+        "Huberman veel technieken horen noemen, maar niet weten waar te beginnen"
+      ]
+    },
+    "solution": {
+      "heading": "Hubermans ademhalingsprotocollen: afgestemd op je doel",
+      "content": "Huberman bespreekt verschillende ademritmes voor verschillende momenten. Zijn eerste keuze (#1) bij acute spanning is de fysiologische zucht: probeer 1–3 zuchten. Voor concentratie noemt hij box breathing, voor HRV-training coherente ademhaling en voor het slapengaan een langere uitademing. Ook bespreekt hij cyclische hyperventilatie en de rol van neusademhaling in het dagelijks leven.",
+      "whyThisPattern": "De timer begint met de fysiologische zucht. Probeer 1–3 rustige zuchten om te voelen hoe het ritme werkt. Wil je liever een gelijkmatig tempo volgen of oefenen voor het slapengaan? Hieronder vind je de andere technieken die Huberman bespreekt, elk met uitleg en een timer."
+    },
+    "science": {
+      "heading": "Het onderzoek achter de protocollen van Huberman",
+      "points": [
+        {
+          "mechanism": "Stanford RCT: Cyclisch zuchten (2023)",
+          "explanation": "In een gerandomiseerd onderzoek van Balban en collega's oefenden deelnemers 28 dagen lang elke dag vijf minuten. Bij cyclisch zuchten rapporteerden ze een grotere verbetering in positieve stemming dan bij mindfulnessmeditatie. Ook nam hun ademfrequentie sterker af."
+        },
+        {
+          "mechanism": "Box breathing: autonome balans",
+          "explanation": "Adem 4 seconden in, pauzeer 4 seconden, adem 4 seconden uit en wacht nog 4 seconden. Dit gelijkmatige ritme kan je helpen om je aandacht bij de oefening te houden."
+        },
+        {
+          "mechanism": "Coherente ademhaling: HRV-optimalisatie",
+          "explanation": "Bij ongeveer 5–6 ademhalingen per minuut (bijvoorbeeld 5 seconden in en 5 seconden uit) kan je hartslag sterker meebewegen met je adem. Het prettigste ritme verschilt per persoon."
+        },
+        {
+          "mechanism": "Neusademhaling: productie van stikstofoxide",
+          "explanation": "Je neus filtert, verwarmt en bevochtigt de lucht. Bij neusademhaling komt ook stikstofmonoxide uit de bijholten mee. Hoeveel invloed dit heeft op de zuurstofopname of het CO₂-gehalte hangt van de omstandigheden af. Een vaste verbetering van 10–15% kun je niet verwachten."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Bij plotselinge spanning → Fysiologische zucht",
+          "instruction": "Adem twee keer rustig in door je neus en daarna lang uit door je mond. Probeer 1–3 zuchten in ongeveer 30 seconden. Huberman noemt dit zijn eerste keuze (#1) bij acute spanning.",
+          "timing": "30 seconden"
+        },
+        {
+          "name": "Voor focus en kalmte → Box breathing",
+          "instruction": "Adem 4 seconden in, pauzeer 4 seconden, adem 4 seconden uit en pauzeer weer 4 seconden. Huberman noemt dit ritme om je voor een spannend moment te concentreren.",
+          "timing": "2-5 minuten"
+        },
+        {
+          "name": "Voor HRV en stressbestendigheid → Coherente ademhaling",
+          "instruction": "Probeer 5–6 ademhalingen per minuut, bijvoorbeeld 5 seconden in en 5 seconden uit. Je hartslag kan tijdens het oefenen sterker meebewegen met je ademhaling.",
+          "timing": "5-20 minuten"
+        },
+        {
+          "name": "Voor het slapengaan → Langer uitademen (4-7-8)",
+          "instruction": "Adem 4 tellen in, houd 7 tellen vast en adem 8 tellen uit. Huberman bespreekt de langere uitademing als manier om voor het slapengaan tot rust te komen. Sla de pauze over als die niet prettig voelt.",
+          "timing": "2-5 minuten voor het slapengaan"
+        },
+        {
+          "name": "Voor energie en alertheid → Cyclische hyperventilatie",
+          "instruction": "Bij deze oefening volgen na 25–30 diepe ademhalingen een adempauze en een herstelademhaling, net als bij de Wim Hof-methode. Je kunt flauwvallen. Oefen alleen zittend of liggend, nooit in of bij water of achter het stuur.",
+          "timing": "3-5 minuten"
+        },
+        {
+          "name": "Voor elke dag → Ademen door je neus",
+          "instruction": "Adem door je neus zolang dat prettig voelt. Bij zware inspanning is het normaal om ook door je mond te ademen.",
+          "timing": "De hele dag"
+        }
+      ],
+      "tips": [
+        "Begin met de fysiologische zucht. Het is het meest universeel bruikbare en werkt binnen enkele seconden",
+        "Stapelprotocollen: gebruik een zucht om acute stress te doorbreken en ga vervolgens over op boks- of samenhangende ademhaling voor aanhoudende kalmte",
+        "Stem de intensiteit af op de behoefte: zucht voor noodgevallen, boksen voor matige stress, coherent voor dagelijkse training",
+        "Neusademhaling is de standaard, reserveer mondademhaling voor specifieke technieken zoals het uitademen van de zucht",
+        "Consistentie gaat boven intensiteit: 5 minuten per dag van welk protocol dan ook presteert beter dan incidentele lange sessies"
+      ]
+    },
+    "references": [
+      {
+        "title": "Korte ademhalingsoefeningen, stemming en lichamelijke spanning",
+        "source": "Cell Reports Medicine (Balban et al., 2023)",
+        "url": "https://www.cell.com/cell-reports-medicine/fulltext/S2666-3791(22)00474-8",
+        "summary": "Stanford RCT waaruit blijkt dat cyclisch zuchten beter presteert dan mindfulness-meditatie voor stemmingsverbetering en angstvermindering."
+      },
+      {
+        "title": "Huberman Lab Podcast: Hulpmiddelen voor het omgaan met stress en angst",
+        "source": "Huberman Lab",
+        "url": "https://hubermanlab.com/tools-for-managing-stress-and-anxiety/",
+        "summary": "Dr. Hubermans uitgebreide aflevering over ademhalingstechnieken bij stress, met de fysiologische zucht als zijn belangrijkste aanbeveling."
+      },
+      {
+        "title": "Hoe werkt de fysiologische zucht?",
+        "source": "Huberman Lab Clips",
+        "url": "https://www.youtube.com/watch?v=kSZKIupBUuc",
+        "summary": "Korte video waarin Dr. Huberman de fysiologische zuchttechniek demonstreert en uitlegt."
+      },
+      {
+        "title": "Hoe je correct kunt ademen voor optimale gezondheid, stemming, leren en prestaties",
+        "source": "Huberman Lab Podcast",
+        "url": "https://hubermanlab.com/how-to-breathe-correctly-for-optimal-health-mood-learning-and-performance/",
+        "summary": "Diepe duik in de ademhalingswetenschap met betrekking tot neus- en mondademhaling, CO₂-tolerantie en ademwerkprotocollen."
+      }
+    ],
+    "disclaimer": "Op deze pagina lees je welke ademhalingstechnieken Andrew Huberman publiek bespreekt. De pagina is onafhankelijk van Huberman, Stanford University en de Huberman Lab-podcast. Vraag je eigen zorgverlener om medisch advies.",
+    "video": {
+      "youtubeId": "kSZKIupBUuc",
+      "title": "Dr. Andrew Huberman legt de fysiologische zucht uit",
+      "description": "Andrew Huberman laat zien hoe je de fysiologische zucht doet en op welke momenten je die kunt proberen."
+    },
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Oefen de volledige fysiologische zuchttechniek met onze begeleide ademhalingstimer"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "stress",
+        "teaser": "Gebruik de fysiologische zucht en box breathing voor uitgebreid stressmanagement"
+      },
+      {
+        "slug": "focus",
+        "teaser": "Box breathing en coherente ademhaling voor duurzame cognitieve prestaties"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Uitadem-dominante ademhalingspatronen die Huberman aanbeveelt voor een betere slaap"
+      },
+      {
+        "slug": "anxiety",
+        "teaser": "De fysiologische zucht is Hubermans belangrijkste aanbeveling voor angstverlichting"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Welke ademhalingstechniek adviseert Huberman?",
+        "answer": "Bij acute spanning noemt Huberman de fysiologische zucht zijn eerste keuze (#1). Voor concentratie bespreekt hij box breathing (4-4-4-4), voor HRV-training coherente ademhaling op 5–6 ademhalingen per minuut en voor het slapengaan de 4-7-8-ademhaling. Hij bespreekt ook cyclische hyperventilatie en ademen door je neus."
+      },
+      {
+        "question": "Wat is het Huberman-ademhalingsprotocol?",
+        "answer": "Huberman bespreekt verschillende technieken. Voor spanning noemt hij de fysiologische zucht, voor concentratie box breathing en voor HRV-training coherente ademhaling. Welke oefening je probeert, hangt af van wat je op dat moment prettig vindt."
+      },
+      {
+        "question": "Wat is het verschil tussen fysiologische zucht en cyclisch zuchten?",
+        "answer": "Bij een fysiologische zucht adem je twee keer in en daarna langzaam uit. Aan 1–3 zuchten kun je al voelen hoe het ritme werkt. Herhaal je dit gedurende bijvoorbeeld 2–5 minuten, dan heet het cyclisch zuchten. In een studie van Stanford uit 2023 oefenden deelnemers 5 minuten per dag."
+      },
+      {
+        "question": "Ademt Huberman hetzelfde als Wim Hof?",
+        "answer": "Nee. Huberman bespreekt 6 technieken of meer, waaronder cyclische hyperventilatie zoals bij de Wim Hof-methode. Daarbij adem je een tijd snel en diep. Dat verschilt van een fysiologische zucht, waarbij je kort twee keer inademt en de lucht langzaam laat ontsnappen."
+      },
+      {
+        "question": "Wat zegt Huberman over box breathing?",
+        "answer": "Huberman noemt box breathing voor momenten waarop je je wilt concentreren. Elke fase duurt bijvoorbeeld 4 seconden: inademen, pauzeren, uitademen en weer pauzeren. Probeer het 2–5 minuten voor een presentatie of optreden als je het prettig vindt."
+      },
+      {
+        "question": "Hoelang moet ik Huberman-ademhalingsoefeningen doen?",
+        "answer": "Probeer bijvoorbeeld 1–3 fysiologische zuchten (ongeveer 30 seconden), 2–5 minuten box breathing of 5–20 minuten coherente ademhaling. In het Stanford-onderzoek oefenden deelnemers dagelijks 5 minuten met cyclisch zuchten. Ook als een sessie op 5 minuten staat, kun je eerder stoppen."
+      },
+      {
+        "question": "Raadt Huberman ademhalingsoefeningen aan om te slapen?",
+        "answer": "Ja. Huberman bespreekt oefeningen waarbij je langer uitademt dan inademt. Een voorbeeld is 4-7-8: adem 4 tellen in, pauzeer 7 tellen en adem 8 tellen uit. Sla de pauze over als je dat prettiger vindt voor het slapengaan."
+      },
+      {
+        "question": "Waarom zegt Huberman dat je door je neus moet ademen?",
+        "answer": "Huberman bespreekt vier aspecten van neusademhaling: (1) de rol van stikstofmonoxide uit de bijholten; een vaste verbetering van de zuurstofopname van 10–15% is daarbij niet aangetoond voor iedereen, (2) het filteren en bevochtigen van de lucht, (3) de beweging van het middenrif en (4) het CO₂-gehalte. Adem op een manier die past bij je inspanning en prettig voelt."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Welke ademhalingstechnieken adviseert Huberman?",
+        "answer": "Huberman bespreekt onder meer 6 technieken: de fysiologische zucht bij spanning, box breathing voor concentratie, coherente ademhaling voor HRV-training, 4-7-8 voor het slapengaan, cyclische hyperventilatie en neusademhaling."
+      },
+      {
+        "question": "Wat is de Huberman-ademhalingsmethode?",
+        "answer": "Bij spanning noemt Huberman de fysiologische zucht (1–3 zuchten). Voor concentratie bespreekt hij box breathing (2–5 minuten) en voor HRV-training coherente ademhaling (5–20 minuten). Het gaat om verschillende oefeningen waaruit je kunt kiezen."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Laatst bijgewerkt",
+    "chrome.shared.date-reviewed-by": "Nagekeken door",
+    "chrome.shared.quick-sessions": "Korte oefeningen",
+    "chrome.shared.quick-sessions-description": "Weinig tijd? Probeer een korte oefening met timer.",
+    "chrome.shared.one-minute": "1 minuut",
+    "chrome.shared.two-minutes": "2 minuten",
+    "chrome.shared.five-minutes": "5 minuten",
+    "chrome.shared.share-exercise": "Deel deze oefening",
+    "chrome.shared.safety-warning": "Stop als je duizelig wordt, tintelingen voelt of druk op je borst krijgt. Probeer het later opnieuw met een kortere, rustigere ademhaling.",
+    "chrome.shared.footer-techniques": "Technieken",
+    "chrome.shared.footer-guides": "Gidsen",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Over",
+    "chrome.shared.footer-about-abi": "Over Abi",
+    "chrome.shared.footer-embed": "Insluiten",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Oefeningen per doel",
+    "chrome.use-case.share-with-someone": "Deel deze oefening met iemand",
+    "chrome.use-case.important": "Belangrijk",
+    "chrome.use-case.problem": "Het probleem",
+    "chrome.use-case.common-symptoms": "Veelvoorkomende klachten",
+    "chrome.use-case.solution": "De oplossing",
+    "chrome.use-case.why-this-technique": "Waarom deze techniek",
+    "chrome.use-case.start-practicing": "Begin nu met oefenen →",
+    "chrome.use-case.why-it-works": "Hoe het werkt",
+    "chrome.use-case.step-by-step": "Stap voor stap",
+    "chrome.use-case.how-to-practice": "Zo oefen je",
+    "chrome.use-case.pro-tips": "Tips voor het oefenen",
+    "chrome.use-case.research-references": "Onderzoek en bronnen",
+    "chrome.use-case.scientific-sources": "Wetenschappelijke bronnen",
+    "chrome.use-case.faq": "Veelgestelde vragen",
+    "chrome.use-case.common-questions": "Veelgestelde vragen",
+    "chrome.use-case.more-guides": "Meer ademhalingsgidsen",
+    "chrome.use-case.learn-more-action": "Meer lezen →",
+    "chrome.use-case.in-depth-guides": "Uitgebreide gidsen",
+    "chrome.use-case.read-guide-action": "Lees de gids →",
+    "chrome.use-case.ready-to-practice": "Klaar om te oefenen?",
+    "chrome.use-case.start-session": "Begin met oefenen",
+    "chrome.use-case.visualizer-description": "Volg de animatie hierboven om je ademhaling rustig op het ritme af te stemmen.",
+    "chrome.use-case.go-to-visualizer": "Ga naar de ademhalingstimer →",
+    "chrome.use-case.watch-learn": "Kijk en oefen mee",
+    "chrome.use-case.hero-share-text": "Probeer deze begeleide ademhalingsoefening voor ademhalingsprotocollen in het Huberman-laboratorium.",
+    "chrome.use-case.learn-box-breathing": "Meer over de fysiologische zucht →",
+    "chrome.use-case.box-breathing-name": "Fysiologische zucht",
+    "chrome.use-case.related-stress-title": "Ademhalingsoefeningen tegen stress",
+    "chrome.use-case.related-focus-title": "Coherente ademhaling voor concentratie: waar komt die 40% vandaan?",
+    "chrome.use-case.related-sleep-title": "4-7-8-ademhaling voor het slapengaan",
+    "chrome.use-case.related-anxiety-title": "Probeer bij angst 60 seconden box breathing"
+  }
+}

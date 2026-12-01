@@ -85,25 +85,25 @@ test('sitemap entries include hreflang alternates for all languages', () => {
   assert.ok(enHome.alternates.languages, 'English homepage missing alternates.languages');
 
   const langs = enHome.alternates.languages;
-  assert.equal(langs['en-US'], SITE_URL, 'en-US hreflang should point to root');
+  assert.equal(langs.en, SITE_URL, 'en hreflang should point to root');
   assert.equal(langs['x-default'], SITE_URL, 'x-default should point to root');
-  assert.equal(langs['es-ES'], `${SITE_URL}/es`, 'es-ES hreflang should point to /es');
-  assert.equal(langs['pt-BR'], `${SITE_URL}/pt`, 'pt-BR hreflang should point to /pt');
-  assert.equal(langs['fr-FR'], `${SITE_URL}/fr`, 'fr-FR hreflang should point to /fr');
-  assert.equal(langs['de-DE'], `${SITE_URL}/de`, 'de-DE hreflang should point to /de');
-  assert.equal(langs['ja-JP'], `${SITE_URL}/ja`, 'ja-JP hreflang should point to /ja');
+  assert.equal(langs.es, `${SITE_URL}/es`, 'es hreflang should point to /es');
+  assert.equal(langs.pt, `${SITE_URL}/pt`, 'pt hreflang should point to /pt');
+  assert.equal(langs.fr, `${SITE_URL}/fr`, 'fr hreflang should point to /fr');
+  assert.equal(langs.de, `${SITE_URL}/de`, 'de hreflang should point to /de');
+  assert.equal(langs.ja, `${SITE_URL}/ja`, 'ja hreflang should point to /ja');
 
   const esBox = entries.find((e) => e.url === `${SITE_URL}/es/breathe/box`);
   assert.ok(esBox.alternates, '/es/breathe/box missing alternates');
   assert.equal(
-    esBox.alternates.languages['en-US'],
+    esBox.alternates.languages.en,
     `${SITE_URL}/breathe/box`,
-    'es entry en-US alternate should point to English canonical'
+    'es entry en alternate should point to English canonical'
   );
   assert.equal(
-    esBox.alternates.languages['ja-JP'],
+    esBox.alternates.languages.ja,
     `${SITE_URL}/ja/breathe/box`,
-    'es entry ja-JP alternate should point to /ja/breathe/box'
+    'es entry ja alternate should point to /ja/breathe/box'
   );
 
   // Every entry should have alternates except explicit EN-only routes
@@ -116,7 +116,7 @@ test('sitemap entries include hreflang alternates for all languages', () => {
   assert.equal(withoutAlternates.length, 0, `${withoutAlternates.length} entries missing alternates`);
 });
 
-test('hreflang en-US and x-default targets are self-canonical: must match <loc> URL for home page entries', () => {
+test('hreflang en and x-default targets are self-canonical: must match <loc> URL for home page entries', () => {
   const entries = getEntries();
 
   const homeEntries = entries.filter((e) => {
@@ -130,9 +130,9 @@ test('hreflang en-US and x-default targets are self-canonical: must match <loc> 
   assert.ok(homeEntries.length >= 6, 'expected at least 6 home-page entries (en + 5 locales)');
 
   for (const entry of homeEntries) {
-    const enUs = entry.alternates.languages['en-US'];
+    const enHref = entry.alternates.languages.en;
     const xDefault = entry.alternates.languages['x-default'];
-    assert.equal(enUs, SITE_URL, `entry ${entry.url}: en-US hreflang must be ${SITE_URL}`);
+    assert.equal(enHref, SITE_URL, `entry ${entry.url}: en hreflang must be ${SITE_URL}`);
     assert.equal(
       xDefault,
       SITE_URL,

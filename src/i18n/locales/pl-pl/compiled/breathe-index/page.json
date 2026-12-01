@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Techniki oddechowe: pudełkowe, 4-7-8, koherentne i inne",
+    "description": "Techniki oddechowe online: oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne i metoda Wima Hofa. Zacznij bez konta.",
+    "socialTitle": "Techniki oddychania (bezpłatne wizualizatory z przewodnikiem)",
+    "socialDescription": "Oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne i metoda Wima Hofa. Bezpłatne wizualizatory, bez konta.",
+    "twitterDescription": "Bezpłatne wizualizatory: oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne i metoda Wima Hofa."
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "techniques": "Techniki oddychania"
+  },
+  "hero": {
+    "eyebrow": "ĆWICZENIA ODDECHOWE",
+    "title": "Techniki oddechowe",
+    "description": "Wybierz technikę, naciśnij Start i oddychaj w rytmie animacji. Każda sesja jest bezpłatna, a tempo możesz zmienić."
+  },
+  "cards": {
+    "box": {
+      "title": "Wizualizator oddychania pudełkowego (4-4-4-4)",
+      "subtitle": "Równe fazy oddechu pomagają się wyciszyć i skupić."
+    },
+    "4-7-8": {
+      "title": "Wizualizator oddychania 4-7-8",
+      "subtitle": "Spokojny rytm z długim wydechem pomaga się wyciszyć."
+    },
+    "coherent": {
+      "title": "Trening koherentnego oddychania",
+      "subtitle": "Wdech i wydech trwają tyle samo. Rytm bliski 0,1 Hz może zwiększać zmienność rytmu serca (HRV)."
+    },
+    "physiological-sigh": {
+      "title": "Westchnienie fizjologiczne w chwili stresu",
+      "subtitle": "Masz 30 sekund? Spróbuj podwójnego wdechu z długim wydechem."
+    },
+    "wim-hof": {
+      "title": "Metoda Wima Hofa",
+      "subtitle": "Intensywne ćwiczenie Wima Hofa łączy szybkie oddechy z zatrzymaniem oddechu."
+    },
+    "pursed-lip": {
+      "title": "Technika oddychania zaciśniętymi ustami",
+      "subtitle": "Wydłużony wydech może pomóc ci oddychać spokojniej przy duszności."
+    },
+    "nadi-shodhana": {
+      "title": "Naprzemienne oddychanie nozdrzami (Nadi Shodhana)",
+      "subtitle": "W tej technice jogi oddychasz na przemian lewym i prawym nozdrzem."
+    },
+    "ujjayi": {
+      "title": "Oddech Ujjayi: technika oddechu oceanu",
+      "subtitle": "Delikatny szum oddechu przypomina fale i pomaga skupić się podczas jogi."
+    },
+    "belly": {
+      "title": "Oddychanie przeponowe: ćwiczenia oddechowe przeponowe",
+      "subtitle": "Podstawa praktyki oddechowej. Naucz się oddychać przeponą."
+    },
+    "buteyko": {
+      "title": "Metoda Butejki: łagodne oddychanie przez nos",
+      "subtitle": "Ćwiczenie spokojnego oddychania nosem, stosowane m.in. jako uzupełnienie leczenia astmy."
+    },
+    "tummo": {
+      "title": "Oddech Tummo: jak ćwiczyć tybetańską technikę wewnętrznego ognia",
+      "subtitle": "Poznaj korzyści, zasady bezpieczeństwa i etapy tej zaawansowanej tybetańskiej praktyki oddechowej."
+    },
+    "breath-of-fire": {
+      "title": "Oddech Ognia: Ćwiczenia oddechowe Kundalini Jogi",
+      "subtitle": "Szybki, rytmiczny oddech z krótkim, aktywnym wydechem."
+    },
+    "9d-breathwork": {
+      "title": "Oddech 9D: na czym polega?",
+      "subtitle": "Samo ćwiczenie oddechowe jest bezpłatne. Spróbuj teraz, a potem sprawdź, czym wyróżnia się sesja 9D."
+    },
+    "hope-cartel-9d-breathwork": {
+      "title": "Hope Cartel 9D Breathwork",
+      "subtitle": "Jak wyglądają sesje oddechu 9D prowadzone przez australijski Hope Cartel i ile kosztują?"
+    }
+  },
+  "cardAction": "Rozpocznij sesję →",
+  "guides": {
+    "title": "Prowadzą według celu",
+    "description": "Szukasz ćwiczenia na konkretną sytuację? Zobacz poradniki o śnie, lęku, napadach paniki, koncentracji i wysiłku fizycznym.",
+    "action": "Przeglądaj wszystkie zastosowania →"
+  }
+}

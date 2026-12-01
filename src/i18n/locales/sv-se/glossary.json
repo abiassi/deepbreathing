@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "locale": "sv-se",
+  "terms": {
+    "Breathing exercise": {
+      "preferredTranslation": "andningsövning"
+    },
+    "Breathwork": {
+      "preferredTranslation": "breathwork"
+    },
+    "Inhale": {
+      "preferredTranslation": "andas in"
+    },
+    "Exhale": {
+      "preferredTranslation": "andas ut"
+    },
+    "Breath hold": {
+      "preferredTranslation": "andhållning"
+    },
+    "Box breathing": {
+      "preferredTranslation": "fyrkantsandning"
+    },
+    "4-7-8 breathing": {
+      "preferredTranslation": "4-7-8-andning"
+    },
+    "Coherent breathing": {
+      "preferredTranslation": "koherent andning"
+    },
+    "Physiological sigh": {
+      "preferredTranslation": "fysiologisk suck"
+    },
+    "Belly breathing": {
+      "preferredTranslation": "magandning"
+    },
+    "Pursed-lip breathing": {
+      "preferredTranslation": "sluten läppandning"
+    },
+    "Breath of fire": {
+      "preferredTranslation": "eldandning"
+    },
+    "Wim Hof breathing": {
+      "preferredTranslation": "Wim Hof-andning"
+    },
+    "Nadi Shodhana": {
+      "preferredTranslation": "växelandning"
+    },
+    "Ujjayi breathing": {
+      "preferredTranslation": "Ujjayi-andning"
+    },
+    "Buteyko breathing": {
+      "preferredTranslation": "Buteyko-metoden"
+    },
+    "Tummo breathing": {
+      "preferredTranslation": "Tummo-andning"
+    }
+  }
+}

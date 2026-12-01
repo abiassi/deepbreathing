@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Esercizi di respirazione durante il travaglio: timer gratis",
+    "description": "Esercizi di respirazione durante il travaglio per gestire le contrazioni. Fai pratica prima del parto con il timer gratuito e le tecniche delle ostetriche.",
+    "socialTitle": "Esercizi di respirazione durante il travaglio per le contrazioni",
+    "socialDescription": "Tecniche di respirazione per il travaglio consigliate dalle ostetriche. Respirare lentamente ti aiuta a gestire le contrazioni e mantenere la calma. Fai pratica con il timer gratuito.",
+    "twitterTitle": "Esercizi di respirazione durante il travaglio per le contrazioni",
+    "twitterDescription": "Respirazione per il travaglio consigliata dalle ostetriche. Gestisci le contrazioni e mantieni la calma. Prova il timer gratuito.",
+    "imageAlt": "Esercizi di respirazione per gestire le contrazioni durante il travaglio"
+  },
+  "runtime": {
+    "modeDisplayName": "Respirazione 4-7-8"
+  },
+  "schema": {
+    "breadcrumbHome": "Pagina iniziale",
+    "breadcrumbCurrent": "Esercizi di respirazione durante il travaglio",
+    "articleHeadline": "Esercizi di respirazione durante il travaglio per le contrazioni",
+    "articleDescription": "Tecniche consigliate dalle ostetriche per il travaglio e il parto. Respirare lentamente aiuta a gestire le contrazioni e a mantenere la calma.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Qual è la tecnica di respirazione migliore per il travaglio?",
+        "answer": "Durante il travaglio puoi provare un ritmo lento: inspira per 4-6 secondi ed espira per 6-8, solo se ti è comodo. Molte ostetriche suggeriscono di inspirare dal naso ed espirare dalla bocca. Segui il tuo bisogno di aria e le indicazioni di chi ti assiste."
+      },
+      {
+        "question": "Quando dovrei iniziare a esercitarmi per il travaglio?",
+        "answer": "Inizia almeno 4-6 settimane prima della data prevista del parto. Pratica per 5-10 minuti al giorno finché lo schema ti viene spontaneo. Quando inizierà il travaglio, non dovrai pensare a come respirare. Ti verrà naturale."
+      },
+      {
+        "question": "Come respiro durante le contrazioni?",
+        "answer": "All'inizio della contrazione, inspira lentamente dal naso per 4-6 secondi e poi espira piano dalla bocca per 6-8 secondi. Concentrati sull'espirare più a lungo di quanto inspiri. Continua per tutta la contrazione. Tra una contrazione e l'altra, torna a respirare normalmente e riposa."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Caricamento dell'esercizio di respirazione"
+  },
+  "hero": {
+    "eyebrow": "TRAVAGLIO E PARTO",
+    "title": "Esercizi di respirazione durante il travaglio",
+    "intro": "Respirare lentamente aiuta il corpo ad assecondare le contrazioni. Prova queste tecniche consigliate dalle ostetriche prima della data prevista del parto, così ti verranno spontanee durante il travaglio."
+  },
+  "updated": "Ultimo aggiornamento: 27 gennaio 2026",
+  "alert": {
+    "label": "Importante",
+    "body": "Questa guida ha finalità educative. Segui sempre le indicazioni dell'ostetrica o del personale sanitario per la tua situazione. Ogni travaglio è diverso e chi ti segue conosce meglio le tue esigenze."
+  },
+  "starterGrid": {
+    "starter": {
+      "title": "Fai pratica ora",
+      "body": "Per il travaglio è adatta una respirazione lenta con espirazione prolungata. Esercitati ogni giorno finché ti viene naturale.",
+      "primaryAction": "Prova la respirazione lenta",
+      "secondaryAction": "Guida alla respirazione in gravidanza"
+    },
+    "protocol": {
+      "title": "Schema di respirazione per il travaglio",
+      "items": [
+        {
+          "label": "Inspira:",
+          "body": "Dal naso, per 4-6 secondi"
+        },
+        {
+          "label": "Espira:",
+          "body": "Dalla bocca, per 6-8 secondi (più a lungo dell'inspirazione)"
+        },
+        {
+          "label": "Durante le contrazioni:",
+          "body": "Mantieni questo ritmo fino alla fine"
+        },
+        {
+          "label": "Tra le contrazioni:",
+          "body": "Torna a respirare normalmente e riposa"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Perché il respiro conta durante il travaglio",
+    "paragraphs": [
+      {
+        "text": "Durante il travaglio il corpo compie uno sforzo enorme. Le contrazioni sono intense e può venirti spontaneo irrigidirti, trattenere il respiro o respirare in fretta. La tensione rende il travaglio più difficile perché ostacola il lavoro naturale del corpo."
+      },
+      {
+        "before": "Se ti è comodo, rallentare il respiro può aiutarti a",
+        "strong": "rilassare i muscoli tra una contrazione e l’altra",
+        "after": ". Lascia uscire l’aria senza spingere e segui le indicazioni dell’ostetrica. Il ritmo può cambiare durante il travaglio, secondo quello che senti."
+      },
+      {
+        "text": "Gli studi mostrano che le donne che usano tecniche di respirazione durante il travaglio riferiscono meno dolore e un maggior senso di controllo, e spesso hanno travagli più brevi. Il respiro offre anche un punto su cui concentrarti, così puoi gestire l'ansia e restare presente."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Tecniche di respirazione per ogni fase",
+    "cards": [
+      {
+        "title": "Inizio del travaglio (contrazioni a 5 minuti o più di distanza)",
+        "body": "Respira lentamente, senza sforzo. Inspira dal naso per 4 secondi ed espira dalla bocca per 6-8. Tra una contrazione e l'altra, respira normalmente e riposa. Questa fase può durare ore: risparmia le energie."
+      },
+      {
+        "title": "Travaglio attivo (contrazioni a 3-5 minuti di distanza)",
+        "body": "Continua a respirare lentamente durante le contrazioni. Quando aumentano di intensità, può venirti spontaneo emettere un suono espirando, come un gemito o un mormorio. È normale e può aiutarti. Rilassa la mascella e abbassa le spalle."
+      },
+      {
+        "title": "Transizione (contrazioni più intense)",
+        "body": "È la fase più intensa e anche la più breve. Concentrati su un respiro alla volta. Chi ti accompagna o la doula può respirare con te per aiutarti a mantenere il ritmo. Due respiri brevi seguiti da un soffio possono aiutare se senti il bisogno di spingere troppo presto."
+      },
+      {
+        "title": "Fase espulsiva",
+        "body": "Segui le indicazioni dell'ostetrica o del medico. In molti casi si consiglia di espirare mentre spingi. Tra una spinta e l'altra, fai qualche respiro lento e profondo per riprendere fiato."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Come fare pratica prima del travaglio",
+    "steps": [
+      {
+        "title": "Inizia 4-6 settimane prima della data prevista del parto",
+        "body": "Esercitati per 5-10 minuti al giorno finché lo schema ti viene spontaneo."
+      },
+      {
+        "title": "Trova una posizione comoda",
+        "body": "Siediti, sdraiati su un fianco o usa una palla da parto. Scegli la posizione in cui stai meglio."
+      },
+      {
+        "title": "Inspira dal naso per 4-6 secondi",
+        "body": "Lascia che l'addome si espanda piano. Mantieni il respiro comodo, senza forzare."
+      },
+      {
+        "title": "Espira dalla bocca per 6-8 secondi",
+        "body": "Espira più a lungo di quanto inspiri. Puoi accompagnare il respiro con un leggero «haaaa»."
+      },
+      {
+        "title": "Ripeti per 5-10 minuti",
+        "body": "Continua finché il ritmo ti viene naturale. Se puoi, esercitati con chi ti accompagnerà al parto."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Qual è la tecnica di respirazione migliore per il travaglio?",
+        "answer": "Durante il travaglio puoi provare un ritmo lento: inspira per 4-6 secondi ed espira per 6-8, solo se ti è comodo. Un’espirazione tranquilla può aiutarti ad allentare la tensione tra una contrazione e l’altra. Segui le indicazioni dell’ostetrica."
+      },
+      {
+        "question": "Quando dovrei iniziare a esercitarmi?",
+        "answer": "Inizia almeno 4-6 settimane prima della data prevista del parto. Pratica per 5-10 minuti al giorno finché lo schema ti viene spontaneo. Quando inizierà il travaglio, saprai come respirare senza doverci pensare."
+      },
+      {
+        "question": "Come respiro durante le contrazioni?",
+        "answer": "All'inizio della contrazione, inspira dal naso per 4-6 secondi, poi espira lentamente dalla bocca per 6-8 secondi. Concentrati sull'espirare più a lungo di quanto inspiri. Continua per tutta la contrazione. Tra le contrazioni, riposa e torna a respirare normalmente."
+      }
+    ]
+  },
+  "related": {
+    "label": "Guide correlate",
+    "cards": [
+      {
+        "title": "Respirazione in gravidanza",
+        "body": "Esercizi di respirazione per tutte le fasi della gravidanza",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Respirazione 4-7-8",
+        "body": "Espira più a lungo per rilassarti",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Sollievo dall'ansia",
+        "body": "Mantieni la calma nei momenti di stress",
+        "action": "Scopri di più →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Questa guida ha finalità educative. Segui sempre le indicazioni dell'ostetrica o del personale sanitario per il tuo travaglio e il tuo parto.",
+    "links": [
+      "Tecniche",
+      "Guide",
+      "App",
+      "Chi siamo",
+      "Chi è Abi",
+      "Widget"
+    ]
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "content": {
+    "slug": "belly",
+    "mode": "Belly Breathing",
+    "lineage": "Det finns ingen enskild upphovsman. Diafragma-ledd andning lärs ut i klinisk andningsterapi, i pranayama (där det ligger till grund för de mest långsamma teknikerna) och i somatiska och kampsportstraditioner inklusive tai chi. Olika linjer konvergerar på samma fysiologi.",
+    "featured": false,
+    "hero": {
+      "title": "Magandning – så andas du med diafragman",
+      "subtitle": "Lär dig att andas med diafragman och låta magen röra sig naturligt.",
+      "intro": "Magandning kallas också diafragmaandning och är en grundläggande teknik inom breathwork. Diafragman är den kupolformade muskeln under lungorna. När den arbetar sjunker den vid inandningen och magen rör sig utåt. En lugn rytm kan hjälpa dig att slappna av."
+    },
+    "meta": {
+      "title": "Magandning med gratis visuell guide",
+      "description": "Magandning med gratis timer. Lär dig att andas med diafragman och prova en guidad övning när du vill varva ner.",
+      "ogTitle": "Magandning – så andas du med diafragman",
+      "ogDescription": "Känn hur magen rör sig när du andas. Vår visuella guide visar övningen steg för steg.",
+      "ogImage": "og/breathe-belly.png",
+      "twitterTitle": "Magandning – så andas du med diafragman",
+      "twitterDescription": "Känn hur magen rör sig när du andas. Vår visuella guide visar övningen steg för steg.",
+      "author": "Abi Abiassi",
+      "reviewer": "",
+      "datePublished": "2026-01-20",
+      "dateModified": "2026-02-25"
+    },
+    "body": [
+      {
+        "heading": "Vad det är",
+        "content": "Vid magandning låter du diafragman göra arbetet utan att lyfta axlarna. När du andas in drar diafragman ihop sig och rör sig nedåt. Då sugs luft in i lungorna och magen buktar ut. När du andas ut slappnar diafragman av och magen sjunker tillbaka. Andas in i 4 sekunder och ut i 6 sekunder utan andhållning."
+      },
+      {
+        "heading": "Är magandning och diafragmaandning samma sak?",
+        "content": "Ja. Magandning beskriver det du ser när magen rör sig utåt. Diafragmaandning syftar på muskeln som gör jobbet. Luften går till lungorna, även när det känns som om du andas med magen."
+      },
+      {
+        "heading": "Så arbetar diafragman",
+        "content": "När du är stressad kan du märka att du lyfter axlarna och att andetagen blir korta. Prova att låta axlarna vila och ge de nedre revbenen och magen plats att röra sig när du andas in."
+      },
+      {
+        "heading": "Fördelar",
+        "content": "Att rikta uppmärksamheten mot en mjuk rörelse i magen kan hjälpa dig att varva ner. [Forskare har studerat hur diafragmaandning påverkar uppmärksamhet, sinnesstämning och stress](https://doi.org/10.3389/fpsyg.2017.00874)."
+      },
+      {
+        "heading": "När du kan använda tekniken",
+        "content": "Prova när du vill komma till ro, till exempel före läggdags. Att känna hur magen och revbenen rör sig kan också vara en bra början när du lär dig andra andningsövningar."
+      },
+      {
+        "heading": "När du bör avstå",
+        "content": "Rådgör med vården om du har diafragmabråck, nyligen har opererats i buken eller har svåra andningsbesvär. Avbryt om övningen gör ont eller om du blir yr."
+      },
+      {
+        "heading": "Vad skiljer magandning från bröstandning?",
+        "content": "Bröstkorgen rör sig även när du andas med diafragman. Vid magandning lägger du märke till hur magen och de nedre revbenen rör sig, medan axlar och nacke får vila. Lägg gärna en hand på magen för att känna skillnaden."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "En stunds avkoppling",
+        "description": "En lugn rytm och mjuka andetag kan hjälpa dig att varva ner."
+      },
+      {
+        "title": "Effektivare andning",
+        "description": "Diafragman är den viktigaste inandningsmuskeln. När du låter den arbeta kan axlar och nacke slappna av."
+      },
+      {
+        "title": "En grund för andra andningsövningar",
+        "description": "När du känner igen rörelsen i magen kan det bli lättare att lära dig andra andningstekniker."
+      }
+    ],
+    "practiceTips": [
+      {
+        "title": "Handplacering hjälper",
+        "description": "Placera en hand på bröstet, en på magen. Endast bukhanden ska resa sig. Bröstet håller sig relativt stilla."
+      },
+      {
+        "title": "Börja ligga ner",
+        "description": "Det är lättast att känna ditt membran när du ligger på rygg. Tyngdkraften hjälper magen att stiga naturligt."
+      },
+      {
+        "title": "Andas mjukt",
+        "description": "Tvinga inte en stor magexpansion. Rörelsen ska vara smidig och bekväm, inte överdriven."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Vad är skillnaden mellan magandning och diafragmaandning?",
+        "answer": "Orden beskriver samma sätt att andas. Magandning syftar på magens synliga rörelse och diafragmaandning på muskeln som drar ihop sig när du andas in."
+      },
+      {
+        "question": "Hur känner jag att diafragman arbetar?",
+        "answer": "Placera en hand på bröstet och en på magen. När du andas in bör magen expandera utåt medan bröstkorgen står relativt stilla. Om dina axlar reser sig och bröstkorgen expanderar men magen inte rör sig mycket, andas du bröstet. De flesta människor behöver medvetet lära om magandningen efter år av ytliga vanor."
+      },
+      {
+        "question": "Vad är fördelen med att lägga märke till magens rörelse?",
+        "answer": "Diafragman är den viktigaste inandningsmuskeln. När du låter magen och de nedre revbenen röra sig kan du ofta slappna av mer i nacke och axlar. Bröstkorgen rör sig också vid normal andning."
+      },
+      {
+        "question": "Kan magandning hjälpa mot ångest?",
+        "answer": "Det kan hjälpa en del att följa en mjuk andningsrytm när oron stiger. Låt magen röra sig utan att försöka dra extra djupa andetag. Om det ökar oron att tänka på andningen kan du avbryta och rikta uppmärksamheten mot något i rummet."
+      },
+      {
+        "question": "Hur ofta ska jag träna magandning?",
+        "answer": "Du kan avsätta 5–10 minuter om dagen eller börja med 1–2 minuter när du har en lugn stund. Välj det som passar din vardag."
+      },
+      {
+        "question": "Kan magandning hjälpa mig att komma till ro inför sömnen?",
+        "answer": "Ja, en del tycker att magandning passar bra vid läggdags. Prova i 5–10 minuter om det känns bekvämt. Du kan till exempel andas in i 4 sekunder och ut i 6 sekunder, men välj en rytm som du inte behöver anstränga dig för att följa."
+      }
+    ],
+    "howTo": {
+      "totalTime": "5–10 minuter",
+      "difficulty": "lätt",
+      "tools": [
+        "Bekväm yta att ligga på (säng, yogamatta)",
+        "Timer på skärmen (valfritt)"
+      ],
+      "supplies": [],
+      "steps": [
+        {
+          "name": "Sätt dig bekvämt",
+          "instruction": "Ligg på rygg med böjda knän, eller sitt i en bekväm stol. Lossa eventuella åtsittande kläder runt midjan.",
+          "duration": "30 sekunder"
+        },
+        {
+          "name": "Placera händerna",
+          "instruction": "Lägg ena handen på bröstet och den andra på magen strax under revbenen. Känn vilken hand som rör sig när du andas.",
+          "duration": "10 sekunder"
+        },
+        {
+          "name": "Andas ut helt",
+          "instruction": "Börja med att andas ut genom munnen. Låt magen röra sig inåt utan att pressa ut luften.",
+          "duration": "3-4 sekunder"
+        },
+        {
+          "name": "Andas in och låt magen röra sig",
+          "instruction": "Andas in genom näsan medan du räknar till 4. Låt handen på magen följa rörelsen utåt. Axlarna kan vila och bröstkorgen får röra sig naturligt.",
+          "duration": "4 sekunder"
+        },
+        {
+          "name": "Andas ut långsamt",
+          "instruction": "Andas ut genom näsan eller genom lätt slutna läppar medan du räknar till 6. Känn hur magen sjunker tillbaka när diafragman slappnar av. Andas ut mjukt och jämnt.",
+          "duration": "6 sekunder"
+        },
+        {
+          "name": "Upprepa och slappna av",
+          "instruction": "Fortsätt i 5–10 minuter om det känns bekvämt. Om tankarna vandrar kan du återvända till känslan av hur magen rör sig.",
+          "duration": "5–10 minuter"
+        }
+      ]
+    },
+    "useCases": [
+      {
+        "name": "Stressavlastning",
+        "description": "Använd när du känner dig stressad eller överväldigad för att snabbt aktivera ditt avslappningssvar.",
+        "dose": "2-5 minuter, flera gånger dagligen"
+      },
+      {
+        "name": "Sömnförberedelser",
+        "description": "Öva i sängen för att lugna ditt nervsystem och förbereda dig för sömn.",
+        "dose": "5-10 minuter innan sömn"
+      },
+      {
+        "name": "Breathwork grund",
+        "description": "Bemästra magandningen innan du går över till andra tekniker: det är basen för allt.",
+        "dose": "Daglig träning tills det blir automatiskt"
+      }
+    ],
+    "research": {
+      "studies": [
+        {
+          "title": "Diafragmaandning minskar kortisol",
+          "summary": "En studie från 2017 fann 8 veckors diafragmaandningsträning signifikant minskade kortisolnivåer och självrapporterad stress hos friska vuxna.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28626434/"
+        },
+        {
+          "title": "Effekter på autonom funktion",
+          "summary": "Forskning visar diafragmaandning förskjuter den autonoma balansen mot parasympatisk dominans, förbättrar variationer i pulsen och sänker blodtrycket.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29923375/"
+        },
+        {
+          "title": "Diafragmaandning och ångest",
+          "summary": "Flera studier visar signifikant minskning av ångestsymtom med regelbunden diafragmaandning, ofta jämförbar med medicineffekter.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28506672/"
+        }
+      ],
+      "safety": [
+        "Magandning passar de flesta och bygger på diafragmans naturliga rörelse.",
+        "Om du nyligen har opererats i buken, rådfråga din läkare innan du gör djupa andningsövningar.",
+        "Avbryt om du får ont, blir yr eller känner ovanligt obehag.",
+        "Om du har svåra andningsbesvär bör du rådfråga vården."
+      ],
+      "quotes": [
+        {
+          "text": "För andning är liv, och om du andas bra kommer du att leva länge på jorden.",
+          "attribution": "Sanskrit Proverb"
+        }
+      ]
+    },
+    "related": [
+      {
+        "slug": "box",
+        "reason": "När du har lärt dig magandning kan du prova fyrkantsandning. Då följer du en bestämd rytm med andhållning mellan in- och utandning."
+      },
+      {
+        "slug": "4-7-8",
+        "reason": "4-7-8-tekniken bygger på diafragmaandning med en längre utandning för djupare avslappning."
+      },
+      {
+        "slug": "coherent",
+        "reason": "Koherent andning använder samma diafragmabas i en specifik takt för HRV-optimering."
+      },
+      {
+        "slug": "ujjayi",
+        "reason": "Gå vidare till ujjayi efter att ha bemästrat diafragma, lägg till havets ljud för yogaträning."
+      },
+      {
+        "slug": "pursed-lip",
+        "reason": "Lägger till andningsmotstånd ovanpå diafragmaandning - användbart för KOL och andnöd."
+      }
+    ],
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "title": "Andas för ångest",
+        "teaser": "Magandning är grunden för ångestlindring"
+      },
+      {
+        "slug": "sleep",
+        "title": "Andas för sömn",
+        "teaser": "Somna snabbare med diafragmaandning"
+      },
+      {
+        "slug": "stress",
+        "title": "Andas för stress",
+        "teaser": "Det enklaste sättet att aktivera din avslappningsrespons"
+      },
+      {
+        "slug": "kids",
+        "title": "Andning för barn",
+        "teaser": "Lär barn magandning. Det är den enklaste tekniken för unga"
+      }
+    ],
+    "keywords": [
+      "magandning",
+      "diafragmaandning",
+      "djup magandning",
+      "diafragmaandning",
+      "magandning",
+      "andas med magen",
+      "andas med diafragman",
+      "magandning"
+    ],
+    "synonyms": [
+      "diafragmaandning",
+      "magandning",
+      "djupa andetag",
+      "magandning"
+    ],
+    "frequency": "Dagligen, 5-10 minuter. Blir helst ditt standard andningsmönster.",
+    "ownedVideo": {
+      "youtubeId": "44gcMTQofjc",
+      "title": "Magenandningstimer: 5 minuter (diafragmaandning)",
+      "description": "En 5-minuters guidad magandningssession med vår interaktiva pacer. Låt magen stiga vid inandning och fall vid utandning, det grundläggande diafragmatiska andningsmönstret.",
+      "duration": "PT5M",
+      "uploadDate": "2026-06-09"
+    }
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.pattern.breadcrumb-techniques": "Andningstekniker",
+    "chrome.pattern.technique-overview": "Om tekniken",
+    "chrome.pattern.benefit": "Fördel",
+    "chrome.pattern.step-by-step": "Steg för steg",
+    "chrome.pattern.how-to-practice": "Så gör du",
+    "chrome.pattern.how-to-description": "Följ instruktionerna steg för steg.",
+    "chrome.pattern.total-time": "Total tid",
+    "chrome.pattern.difficulty": "Svårighetsgrad",
+    "chrome.pattern.tools": "Verktyg",
+    "chrome.pattern.supplies": "Det här behöver du",
+    "chrome.pattern.use-cases": "När passar övningen?",
+    "chrome.pattern.where-it-fits": "När du kan använda tekniken",
+    "chrome.pattern.use-cases-description": "Här är några tillfällen då andningsrytmen kan passa.",
+    "chrome.pattern.suggested-frequency": "Så ofta kan du öva",
+    "chrome.pattern.practice-notes": "Tips för övningen",
+    "chrome.pattern.keep-it-gentle": "Andas mjukt",
+    "chrome.pattern.practice-notes-description": "Så kan du anpassa övningen så att den känns bra dag efter dag.",
+    "chrome.pattern.faq": "Vanliga frågor",
+    "chrome.pattern.common-questions": "Frågor och svar",
+    "chrome.pattern.faq-description": "Svar på vanliga frågor med stöd i forskningen.",
+    "chrome.pattern.research-safety": "Forskning och säkerhet",
+    "chrome.pattern.what-evidence-says": "Vad säger forskningen?",
+    "chrome.pattern.research-description": "Resultat från granskade studier och råd om hur du övar säkert.",
+    "chrome.pattern.study-highlights": "Forskningsresultat",
+    "chrome.pattern.safety-notes": "Säkerhetsråd",
+    "chrome.pattern.related-techniques": "Liknande tekniker",
+    "chrome.pattern.related-use-cases": "Guider för olika behov",
+    "chrome.pattern.related-patterns": "Liknande andningsmönster",
+    "chrome.pattern.practice-action": "Prova övningen →",
+    "chrome.pattern.learn-more-action": "Läs mer →",
+    "chrome.pattern.share-technique": "Dela tekniken",
+    "chrome.pattern.guided-session": "Guidad övning",
+    "chrome.pattern.guided-session-description": "Följ samma guidade övning i videon och öva där du befinner dig.",
+    "chrome.pattern.og-alt": "Magandning – så andas du med diafragman – interaktiv andningsguide",
+    "chrome.pattern.hero-share-text": "Prova den guidade övningen. Magandning – så andas du med diafragman.",
+    "chrome.pattern.share-section-text": "Dela länken med någon som kan ha nytta av övningen. Magandning – så andas du med diafragman.",
+    "chrome.pattern.related-box-title": "Fyrkantsandning med visuell guide (4-4-4-4)",
+    "chrome.pattern.related-4-7-8-title": "4-7-8-andning med visuell guide",
+    "chrome.pattern.related-coherent-title": "Koherent andning med visuell guide",
+    "chrome.pattern.related-ujjayi-title": "Ujjayi-andning med ett mjukt havsljud",
+    "chrome.pattern.related-pursed-lip-title": "Sluten läppandning med visuell guide"
+  }
+}

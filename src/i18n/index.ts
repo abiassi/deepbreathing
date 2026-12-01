@@ -1,15 +1,13 @@
-export const SUPPORTED_LOCALES = [
-  "en-US",
-  "es-ES",
-  "pt-BR",
-  "fr-FR",
-  "de-DE",
-  "ja-JP",
-  "it-IT",
-] as const;
+import localesConfig from "./locales.json" with { type: "json" };
+import type { LocaleCode } from "./generated/locale-codes";
 
-export type LocaleCode = (typeof SUPPORTED_LOCALES)[number];
+const ENGLISH_LOCALE: LocaleCode = "en-US";
+const localeCodes: ReadonlySet<string> = new Set(localesConfig.locales.map((locale) => locale.code));
+
+export type { LocaleCode };
 export type LocaleDirection = "ltr" | "rtl";
+const localeSources = ["english", "legacy-catalog", "legacy-pilot", "pipeline"] as const;
+export type LocaleSource = (typeof localeSources)[number];
 
 export interface LocaleDefinition {
   readonly code: LocaleCode;
@@ -19,126 +17,92 @@ export interface LocaleDefinition {
   readonly label: string;
   readonly nativeLabel: string;
   readonly shortLabel: string;
-  readonly hreflang: LocaleCode;
+  readonly hreflang: string;
   readonly htmlLang: LocaleCode;
   readonly direction: LocaleDirection;
 }
 
-export const DEFAULT_LOCALE: LocaleCode = "en-US";
+function isLocaleCodeLiteral(code: string): code is LocaleCode {
+  return localeCodes.has(code);
+}
 
-const HOME_LABELS: Readonly<Record<LocaleCode, string>> = Object.freeze({
-  "en-US": "Home",
-  "es-ES": "Inicio",
-  "pt-BR": "Início",
-  "fr-FR": "Accueil",
-  "de-DE": "Startseite",
-  "ja-JP": "ホーム",
-  "it-IT": "Home",
+function isLocaleSource(source: string): source is LocaleSource {
+  return localeSources.some((candidate) => candidate === source);
+}
+
+const configuredLocales = localesConfig.locales.map((locale) => {
+  const { code, hreflang, htmlLang, direction, source } = locale;
+  if (
+    !isLocaleCodeLiteral(code) ||
+    !isLocaleCodeLiteral(htmlLang) ||
+    typeof hreflang !== "string" ||
+    !hreflang.trim()
+  ) {
+    throw new Error(`Invalid locale code or hreflang in locales.json: ${code}`);
+  }
+  if ((direction !== "ltr" && direction !== "rtl") || !isLocaleSource(source)) {
+    throw new Error(`Invalid direction or source in locales.json: ${code}`);
+  }
+  return Object.freeze({ ...locale, code, hreflang, htmlLang, direction, source });
 });
+const localeConfigByCode = new Map(configuredLocales.map((locale) => [locale.code, locale]));
+
+const { defaultLocale } = localesConfig;
+if (
+  defaultLocale !== ENGLISH_LOCALE ||
+  localeConfigByCode.size !== localeCodes.size ||
+  configuredLocales.length !== localeCodes.size
+) {
+  throw new Error("locales.json must define the supported locale codes and English default");
+}
+
+export const DEFAULT_LOCALE = defaultLocale;
+export const SUPPORTED_LOCALES = Object.freeze(configuredLocales.map(({ code }) => code));
+
+export function getLocaleConfig(code: LocaleCode) {
+  const locale = localeConfigByCode.get(code);
+  if (!locale) throw new RangeError(`Unsupported locale: ${code}`);
+  return locale;
+}
+
+export const PIPELINE_LOCALE_IDS = Object.freeze(
+  configuredLocales.filter(({ source }) => source === "pipeline").map(({ id }) => id)
+);
+
+export function isPipelineLocaleId(id: string): boolean {
+  return PIPELINE_LOCALE_IDS.includes(id);
+}
+
+const HOME_LABELS = Object.freeze(
+  Object.fromEntries(configuredLocales.map(({ code, homeLabel }) => [code, homeLabel]))
+);
 
 export function getLocalizedHomeLabel(locale: LocaleCode): string {
   return HOME_LABELS[locale];
 }
 
-/**
- * The single source of truth for languages the native app can serve.
- *
- * `routePrefix` deliberately omits the leading slash. English stays on the
- * canonical, unprefixed route while every translated locale uses a short URL
- * prefix. `code`, `hreflang`, and `htmlLang` remain full BCP 47 language tags.
- */
-export const LOCALES: readonly LocaleDefinition[] = Object.freeze([
-  Object.freeze({
-    code: "en-US",
-    language: "en",
-    routePrefix: "",
-    nativePublicationDefault: true,
-    label: "English",
-    nativeLabel: "English",
-    shortLabel: "EN",
-    hreflang: "en-US",
-    htmlLang: "en-US",
-    direction: "ltr",
-  }),
-  Object.freeze({
-    code: "es-ES",
-    language: "es",
-    routePrefix: "es",
-    nativePublicationDefault: true,
-    label: "Spanish",
-    nativeLabel: "Español",
-    shortLabel: "ES",
-    hreflang: "es-ES",
-    htmlLang: "es-ES",
-    direction: "ltr",
-  }),
-  Object.freeze({
-    code: "pt-BR",
-    language: "pt",
-    routePrefix: "pt",
-    nativePublicationDefault: true,
-    label: "Portuguese (Brazil)",
-    nativeLabel: "Português (Brasil)",
-    shortLabel: "PT",
-    hreflang: "pt-BR",
-    htmlLang: "pt-BR",
-    direction: "ltr",
-  }),
-  Object.freeze({
-    code: "fr-FR",
-    language: "fr",
-    routePrefix: "fr",
-    nativePublicationDefault: true,
-    label: "French",
-    nativeLabel: "Français",
-    shortLabel: "FR",
-    hreflang: "fr-FR",
-    htmlLang: "fr-FR",
-    direction: "ltr",
-  }),
-  Object.freeze({
-    code: "de-DE",
-    language: "de",
-    routePrefix: "de",
-    nativePublicationDefault: true,
-    label: "German",
-    nativeLabel: "Deutsch",
-    shortLabel: "DE",
-    hreflang: "de-DE",
-    htmlLang: "de-DE",
-    direction: "ltr",
-  }),
-  Object.freeze({
-    code: "ja-JP",
-    language: "ja",
-    routePrefix: "ja",
-    nativePublicationDefault: true,
-    label: "Japanese",
-    nativeLabel: "日本語",
-    shortLabel: "JA",
-    hreflang: "ja-JP",
-    htmlLang: "ja-JP",
-    direction: "ltr",
-  }),
-  Object.freeze({
-    code: "it-IT",
-    language: "it",
-    routePrefix: "it",
-    nativePublicationDefault: false,
-    label: "Italian",
-    nativeLabel: "Italiano",
-    shortLabel: "IT",
-    hreflang: "it-IT",
-    htmlLang: "it-IT",
-    direction: "ltr",
-  }),
-]);
-
-export const TRANSLATED_LOCALES = Object.freeze(
-  LOCALES.filter((locale) => locale.code !== DEFAULT_LOCALE)
+export const LOCALES: readonly LocaleDefinition[] = Object.freeze(
+  configuredLocales.map(({
+    code, language, routePrefix, nativePublicationDefault, label, nativeLabel,
+    shortLabel, hreflang, htmlLang, direction,
+  }) => Object.freeze({
+    code, language, routePrefix, nativePublicationDefault, label, nativeLabel,
+    shortLabel, hreflang, htmlLang, direction,
+  }))
 );
 
-const localeByCode = new Map<LocaleCode, LocaleDefinition>(
+type TranslatedLocaleDefinition = LocaleDefinition & {
+  readonly code: Exclude<LocaleCode, typeof DEFAULT_LOCALE>;
+};
+
+export const TRANSLATED_LOCALES = Object.freeze(
+  LOCALES.filter(
+    (locale): locale is TranslatedLocaleDefinition =>
+      locale.code !== DEFAULT_LOCALE
+  )
+);
+
+const localeByCode = new Map<string, LocaleDefinition>(
   LOCALES.map((locale) => [locale.code, locale])
 );
 const localeByPrefix = new Map(
@@ -166,7 +130,7 @@ function normalizeLocaleAlias(value: string): string {
 }
 
 export function isLocaleCode(value: unknown): value is LocaleCode {
-  return typeof value === "string" && localeByCode.has(value as LocaleCode);
+  return typeof value === "string" && localeByCode.has(value);
 }
 
 export function resolveLocaleCode(value: string | null | undefined): LocaleCode | null {

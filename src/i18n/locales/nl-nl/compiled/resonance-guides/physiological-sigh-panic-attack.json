@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "title": "Fysiologische zucht bij een paniekaanval | 30 seconden",
+    "description": "Probeer de fysiologische zucht bij een paniekaanval. Met deze door Stanford geteste techniek kun je in 1-3 ademhalingen (30 seconden) kalmeren. Gratis timer.",
+    "socialTitle": "Fysiologische zucht bij een paniekaanval | 30 seconden",
+    "socialDescription": "Probeer bij paniek de fysiologische zucht. Stanford testte de techniek: 1-3 ademhalingen in 30 seconden. Gebruik de gratis timer.",
+    "twitterTitle": "Fysiologische zucht bij paniek | 30 seconden",
+    "twitterDescription": "Probeer bij paniek 1-3 fysiologische zuchten. De techniek is getest door Stanford. Start de gratis timer.",
+    "imageAlt": "Fysiologische zucht bij een paniekaanval, in 30 seconden"
+  },
+  "runtime": {
+    "modeDisplayName": "Fysiologische zucht"
+  },
+  "schema": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Fysiologische zucht bij paniekaanval",
+    "articleHeadline": "Ademhalingstechniek bij paniekaanval: Stop paniek in 30 seconden",
+    "articleDescription": "Probeer bij herkenbare paniekklachten 1–3 fysiologische zuchten. Andrew Huberman legt uit hoe je twee keer rustig inademt en dan langzaam uitademt.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Wat is de beste ademhalingstechniek bij een paniekaanval?",
+        "answer": "Herken je de klachten van eerdere paniekaanvallen, probeer dan 1–3 fysiologische zuchten (ongeveer 30 seconden). Adem rustig in door je neus, adem nog een klein beetje in en laat de lucht langzaam ontsnappen. Stop als het benauwder voelt."
+      },
+      {
+        "question": "Waarom werkt de fysiologische zucht bij paniekaanvallen?",
+        "answer": "Tijdens een paniekaanval vallen longblaasjes samen en raakt je zenuwstelsel overactief. Door dubbel in te ademen zet je die longblaasjes weer uit, zodat je longen beter zuurstof kunnen opnemen. Lang uitademen prikkelt de nervus vagus en activeert het parasympathische zenuwstelsel, dat je helpt kalmeren. Deze combinatie doorbreekt paniek sneller dan andere ademhalingstechnieken."
+      },
+      {
+        "question": "Hoeveel fysiologische zuchten moet ik doen tijdens een paniekaanval?",
+        "answer": "Begin met 1–3 rustige zuchten (ongeveer 30 seconden). Wil je na een pauze nog eens oefenen, dan kun je 3–5 rustige zuchten proberen. Je hoeft geen aantal te halen. Stop als je duizelig wordt of de oefening je benauwder maakt."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Ademhalingsoefening wordt geladen"
+  },
+  "hero": {
+    "eyebrow": "PANIEKAANVAL VERLICHTING",
+    "title": "Fysiologische zucht bij een paniekaanval",
+    "intro": "Heb je nu een paniekaanval? Met de fysiologische zucht kun je in 1-3 ademhalingen tot rust komen. Adem twee keer kort in door je neus en daarna één keer lang uit. Druk op Start en volg de animatie."
+  },
+  "updated": "Laatst bijgewerkt: 27 januari 2026",
+  "urgentProtocol": {
+    "title": "Herken je de klachten van een eerdere paniekaanval?",
+    "items": [
+      {
+        "title": "Adem in door je neus",
+        "detail": "(rustig, zonder te forceren)"
+      },
+      {
+        "title": "Adem nog een beetje in",
+        "detail": "(een korte tweede inademing)"
+      },
+      {
+        "title": "Adem langzaam uit door je mond",
+        "detail": "(laat de lucht rustig ontsnappen)"
+      },
+      {
+        "title": "Herhaal 1-3 keer",
+        "detail": "als dat prettig voelt"
+      }
+    ],
+    "action": "Open begeleide timer →"
+  },
+  "prose": {
+    "title": "Hoe kan een fysiologische zucht helpen bij paniek?",
+    "paragraphs": [
+      {
+        "before": "Bij een paniekaanval kan je hart bonzen en kun je het benauwd krijgen. Herken je de klachten van een eerdere aanval? Richt je dan op iets eenvoudigs dat je",
+        "emphasis": "nu kunt doen",
+        "after": "."
+      },
+      {
+        "before": "Bij een fysiologische zucht kun je letten op",
+        "strong": "twee delen van de ademhaling",
+        "after": ": de tweede inademing en de lange uitademing."
+      },
+      {
+        "text": "Andrew Huberman bespreekt de fysiologische zucht als oefening bij spanning. In onderzoek aan Stanford werd het effect van dagelijks oefenen op stemming en ademfrequentie gemeten. Bij nieuwe, ernstige of aanhoudende klachten is medische beoordeling belangrijk."
+      }
+    ],
+    "bullets": [
+      {
+        "label": "Bij de inademing:",
+        "body": "Een kleine tweede inademing kan helpen om minder goed gevulde longblaasjes weer te openen. Je hoeft geen extra grote teug te nemen."
+      },
+      {
+        "label": "Bij de uitademing:",
+        "body": "Als je de lucht rustig laat ontsnappen, kan je hartslag wat dalen. Laat je uitademing vanzelf eindigen."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Stap voor stap oefenen bij herkenbare paniek",
+    "steps": [
+      {
+        "title": "Stop met wat je doet",
+        "body": "Ga op een plek zitten waar je je prettig voelt en laat je schouders ontspannen."
+      },
+      {
+        "title": "Eerste inademing door je neus",
+        "body": "Adem rustig in. Ook als de aanwijzing 80–90% noemt, hoef je je longen niet bewust tot een bepaald punt te vullen."
+      },
+      {
+        "title": "Adem nog een klein beetje in",
+        "body": "Haal door je neus nog een klein beetje lucht. Voelt dat niet prettig, sla de tweede inademing dan over."
+      },
+      {
+        "title": "Lange, langzame uitademing door je mond",
+        "body": "Laat de lucht rustig ontsnappen. Probeer 6–10 seconden als dat prettig voelt, of adem eerder weer in."
+      },
+      {
+        "title": "Herhaal 1-3 keer",
+        "body": "Probeer 1–2 zuchten en merk op hoe je je voelt. Stop en adem weer normaal als je duizelig wordt of als de paniek toeneemt."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Wat is de beste ademhalingstechniek bij een paniekaanval?",
+        "answer": "Herken je de klachten van eerdere paniekaanvallen, probeer dan 1–3 fysiologische zuchten (ongeveer 30 seconden). Adem rustig in door je neus, adem nog een klein beetje in en laat de lucht langzaam ontsnappen. Stop als het benauwder voelt."
+      },
+      {
+        "question": "Waarom werkt de fysiologische zucht bij paniekaanvallen?",
+        "answer": "Tijdens een paniekaanval vallen longblaasjes samen en raakt je zenuwstelsel overactief. Door dubbel in te ademen zet je die longblaasjes weer uit, zodat je longen beter zuurstof kunnen opnemen. Lang uitademen prikkelt de nervus vagus en activeert het parasympathische zenuwstelsel, dat je helpt kalmeren. Deze combinatie doorbreekt paniek sneller dan andere ademhalingstechnieken."
+      },
+      {
+        "question": "Hoeveel fysiologische zuchten moet ik doen tijdens een paniekaanval?",
+        "answer": "Begin met 1–3 rustige zuchten (ongeveer 30 seconden). Wil je na een pauze nog eens oefenen, dan kun je 3–5 rustige zuchten proberen. Je hoeft geen aantal te halen. Stop als je duizelig wordt of de oefening je benauwder maakt."
+      }
+    ]
+  },
+  "related": {
+    "label": "Gerelateerde gidsen",
+    "cards": [
+      {
+        "title": "Ademhaling bij paniekaanvallen",
+        "body": "Complete gids voor ademhaling bij paniekaanvallen",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Fysiologische zucht",
+        "body": "De complete gids voor de dubbele inademhalingstechniek",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Omgaan met angst",
+        "body": "Ademhalingstechnieken voor dagelijkse angst",
+        "action": "Meer leren →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Krijg je vaak paniekaanvallen of belemmeren ze je dagelijks leven? Overleg dan met een zorgverlener. Deze techniek kan helpen om met symptomen om te gaan en kan professionele zorg niet vervangen.",
+    "links": [
+      "Technieken",
+      "Gidsen",
+      "App",
+      "Over deze site",
+      "Over de oprichter",
+      "Insluiten"
+    ]
+  }
+}

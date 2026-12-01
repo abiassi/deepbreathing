@@ -1,0 +1,279 @@
+{
+  "content": {
+    "slug": "anxiety",
+    "mode": "Box Breathing",
+    "breathingPageSlug": "box",
+    "hero": {
+      "title": "Andningsövningar vid ångest – prova fyrkantsandning i 60 sekunder",
+      "subtitle": "Prova fyrkantsandning när tankarna rusar eller bröstet känns spänt.",
+      "intro": "När ångesten stiger kan bröstet kännas spänt, tankarna rusa och andningen bli ansträngd. Det är en stressreaktion som kan kännas överväldigande. Fyrkantsandning, en teknik som Navy SEALs använder inför krävande uppdrag, ger dig en jämn rytm att följa. Prova den i knappt en minut när du vill varva ner."
+    },
+    "meta": {
+      "title": "Andningsövningar vid ångest – fyrkantsandning i 60 sekunder",
+      "description": "Andningsövningar vid ångest när tankarna rusar eller bröstet känns spänt. Prova Navy SEALs fyrkantsandning i 60 sekunder med en gratis guide.",
+      "ogTitle": "Andningsövningar vid ångest – prova i 60 sekunder",
+      "ogDescription": "När tankarna rusar kan det hjälpa att ha en rytm att följa. Prova fyrkantsandning i 60 sekunder med vår gratis guide.",
+      "twitterTitle": "Andningsövningar vid ångest – prova i 60 sekunder",
+      "twitterDescription": "När tankarna rusar kan det hjälpa att ha en rytm att följa. Prova fyrkantsandning i 60 sekunder med vår gratis guide.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-07",
+      "dateModified": "2025-12-07"
+    },
+    "keywords": [
+      "andningsövningar för ångest",
+      "andningstekniker för ångest",
+      "andningsövningar vid ångest",
+      "bästa andningen för ångest",
+      "hur man kan lugna ångest med andning",
+      "andas för att minska ångest",
+      "fyrkantsandning för ångest",
+      "taktisk andning vid oro",
+      "fyrkantsandning enligt Navy SEALs",
+      "lugn andning när ångesten stiger",
+      "ångestlindrande andning",
+      "andning för att lugna ångestattack"
+    ],
+    "problem": {
+      "heading": "Varför ångest gör det svårt att andas",
+      "content": "När du blir orolig kan det sympatiska nervsystemet aktiveras, precis som vid fara. Om du börjar andas snabbt och ytligt kan du känna att du inte får tillräckligt med luft. Det kan bli en ond cirkel: ytlig andning → du andas ut mer CO₂ → kroppen uppfattar fara → oron ökar → andningen blir ännu ytligare.",
+      "symptoms": [
+        "Tryck över bröstet och svårigheter att ta djupa andetag",
+        "Tankar som rusar och är svåra att hejda",
+        "Oro för att det värsta ska hända",
+        "En känsla av att vara på helspänn hela dagen",
+        "Svårt att koncentrera dig eller en känsla av att det blir blankt i huvudet",
+        "Spända käkar eller uppdragna axlar",
+        "Snabba hjärtslag även vid vila",
+        "Känner att något dåligt är på väg att hända"
+      ]
+    },
+    "solution": {
+      "heading": "Fyrkantsandning vid ångest: prova rytmen 4-4-4-4",
+      "content": "Fyrkantsandning, som också kallas taktisk andning, har fyra lika långa faser. Andas in, håll andan, andas ut och håll andan igen. Prova 4 sekunder per fas om det känns bekvämt. Att följa en jämn rytm kan hjälpa dig att andas lugnare. Korta eller hoppa över pauserna om de ökar obehaget.",
+      "whyThisPattern": "De lika långa faserna ger dig något enkelt att följa när tankarna rusar. Under pausen stiger halten CO₂ något. Om du blir mer orolig när du håller andan kan du hoppa över pausen och bara följa in- och utandningen."
+    },
+    "science": {
+      "heading": "Varför fyrkantsandning fungerar mot ångest",
+      "points": [
+        {
+          "mechanism": "Aktiverar vagusnerven",
+          "explanation": "Långsam andning kan påverka det autonoma nervsystemet, bland annat genom vagusnerven. Forskare studerar detta genom att mäta hur tiden mellan hjärtslagen varierar, så kallad hjärtfrekvensvariabilitet (HRV)."
+        },
+        {
+          "mechanism": "Reglerar CO₂-nivåer",
+          "explanation": "Vid hyperventilation andas du ut mer CO₂ än kroppen producerar. Låg halt av CO₂ kan bidra till yrsel och stickningar. Låt andningen bli lugnare utan att dra extra djupa andetag, så kan halten CO₂ återgå mot det normala."
+        },
+        {
+          "mechanism": "Något att fokusera på när tankarna snurrar",
+          "explanation": "Rytmen 4-4-4-4 ger dig en enkel uppgift att återvända till när du fastnar i oroliga tankar."
+        },
+        {
+          "mechanism": "Puls och stressreaktion",
+          "explanation": "[Forskare har undersökt hur lugn andning påverkar stressreaktionen](https://doi.org/10.1016/j.cpr.2021.101980). I en studie från 2017 reagerade deltagarnas blodtryck mindre kraftigt på stress efter andning i resonanstakt. Den tekniken skiljer sig från fyrkantsandning."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Hitta en lugn plats",
+          "instruction": "Sitt bekvämt med ryggen stödd. Blunda eller mjuka upp blicken. Placera en hand på bröstet och en på magen för att känna ditt andetag.",
+          "timing": "15 sekunder"
+        },
+        {
+          "name": "Andas ut helt",
+          "instruction": "Börja med att andas ut genom munnen så att du kan starta nästa fas med en lugn inandning.",
+          "timing": "4 sekunder"
+        },
+        {
+          "name": "Andas in genom näsan (räkna till 4)",
+          "instruction": "Andas in lugnt genom näsan medan du räknar till 4. Låt magen röra sig utåt utan att dra in mer luft än du behöver.",
+          "timing": "4 sekunder"
+        },
+        {
+          "name": "Håll (räkna till 4)",
+          "instruction": "Gör en kort paus efter inandningen. Slappna av i halsen och andas vidare om det känns ansträngande.",
+          "timing": "4 sekunder"
+        },
+        {
+          "name": "Andas ut genom näsan eller munnen (räkna till 4)",
+          "instruction": "Andas ut långsamt och jämnt genom näsan eller genom lätt slutna läppar. Känn hur magen sjunker tillbaka och sedan bröstkorgen.",
+          "timing": "4 sekunder"
+        },
+        {
+          "name": "Pausa efter utandningen (räkna till 4)",
+          "instruction": "Vila en stund efter utandningen. Låt axlarna sjunka och slappna av i käken innan du andas in igen.",
+          "timing": "4 sekunder"
+        },
+        {
+          "name": "Upprepa i 5-10 cykler",
+          "instruction": "Fortsätt 4-4-4-4-mönstret i 1-3 minuter (cirka 5-10 hela cykler). Om du känner dig yr, förkorta pauserna till 2-3 sekunder eller hoppa över dem helt.",
+          "timing": "1-3 minuter"
+        }
+      ],
+      "tips": [
+        "Om 4 sekunder känns för långa, börja med 3-3-3-3 och arbeta upp gradvis",
+        "Låt andningen vara mjuk och jämn.",
+        "Avbryt övningen om du blir yr eller känner stickningar. Låt andningen återgå till sin vanliga rytm.",
+        "Träna dagligen även när du inte är orolig. Detta \"tränar\" ditt nervsystem att reagera snabbare när du behöver det",
+        "Följ cirkeln på skärmen om du vill slippa räkna själv."
+      ]
+    },
+    "references": [
+      {
+        "title": "Laborde et al., 2022 - Frivillig långsam andning ökar vagalt medierad HRV",
+        "source": "International Journal of Psychophysiology (Meta-analysis)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35623448/",
+        "summary": "Systematisk granskning/metaanalys fann att frivillig långsam andning ökar vagalt medierad hjärtfrekvensvariation under sessioner, akut efter sessioner och efter multi-session träning, vilket indikerar förbättrad stressreglering."
+      },
+      {
+        "title": "Steffen et al., 2017 – Resonansandning minskar stressreaktivitet",
+        "source": "Frontiers in Public Health (RCT)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28890890/",
+        "summary": "Ensessionsstudie visade att andning vid personlig resonansfrekvens minskade blodtrycksreaktiviteten under en stressuppgift och förbättrat humör jämfört med kontroll eller snabbare andning."
+      },
+      {
+        "title": "Fincham et al., 2023 - Breathwork minskar ångest och depression",
+        "source": "Scientific Reports (Meta-analysis)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36624160/",
+        "summary": "I randomiserade studier rapporterade deltagare som gjort andningsövningar något mindre stress, ångest och depressiva symtom än jämförelsegrupperna. Skillnaderna var små till måttliga."
+      },
+      {
+        "title": "Jerath et al., 2015 - Physiology of slow breathing",
+        "source": "Medical Hypotheses (Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25669897/",
+        "summary": "Review förklarar hur långsam andning förskjuter den autonoma balansen mot parasympatisk dominans genom vagal afferent signalering, förbättrad känslomässig reglering och minskad ångest."
+      },
+      {
+        "title": "Ma et al., 2017 – Andning minskar kortisol",
+        "source": "Frontiers in Psychology (Study)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28676790/",
+        "summary": "Enstaka session med långsam andning minskade signifikant salivkortisolnivåer och subjektiv ångest hos stressade vuxna jämfört med kontrollgruppen."
+      }
+    ],
+    "disclaimer": "Andningsövningen kan vara ett stöd. Sök vård om du har svår ångest eller återkommande panikattacker. Om du har självmordstankar kan du också ringa Mind Självmordslinjen på 90101. Vid akut fara för liv, sök hjälp omedelbart.",
+    "relatedTechnique": {
+      "slug": "box",
+      "callToAction": "Lär dig fyrkantsandning med praktiska tips, forskning och en guidad övning."
+    },
+    "relatedUseCases": [
+      {
+        "slug": "panic-attacks",
+        "teaser": "Känner du igen tecknen på en panikattack? Läs om en andningsövning du kan prova i 30 sekunder."
+      },
+      {
+        "slug": "public-speaking",
+        "teaser": "Nervös inför ett tal? Prova fyrkantsandning i 60 sekunder innan du börjar."
+      },
+      {
+        "slug": "holiday-stress",
+        "teaser": "Orolig inför julfirandet? Du kan prova en fysiologisk suck även när du sitter vid bordet."
+      },
+      {
+        "slug": "travel-anxiety",
+        "teaser": "Orolig inför resan? Prova koherent andning medan du väntar på att få åka."
+      },
+      {
+        "slug": "kids",
+        "teaser": "Lära barn att hantera ångest? Enkla andningsövningar de kan använda var som helst"
+      },
+      {
+        "slug": "huberman",
+        "teaser": "Dr Hubermans rekommenderade protokoll för ångest, från fysiologisk suck till upprepade fysiologiska suckar."
+      }
+    ],
+    "relatedGuides": [
+      {
+        "href": "/breathing-exercises-before-surgery",
+        "title": "Andningsövningar inför operation",
+        "teaser": "Andningsövningar när du känner oro inför en operation."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Skiljer sig andningsövningarna vid oro och vid en panikattack?",
+        "answer": "Ångest kan komma och gå eller dröja sig kvar. En panikattack kommer plötsligt och känns ofta intensiv. Om du brukar tycka om att räkna kan du prova fyrkantsandning i rytmen 4-4-4-4. Om du andas för snabbt kan halten CO₂ sjunka och ge yrsel eller stickningar. Välj en lugn rytm utan paus om det känns bättre."
+      },
+      {
+        "question": "Kan fyrkantsandning ersätta ångestdämpande medicin?",
+        "answer": "Fyrkantsandning är ett kraftfullt självreglerande verktyg, men det är inte en ersättning för medicinering eller terapi. Se det som en kompletterande färdighet, som träning eller sömnhygien. Studier visar att breathwork ger små till måttliga minskningar av ångestsymtom, meningsfulla men inte på mirakelnivå. Om du tar medicin, fortsätt med det och lägg till fyrkantsandning som en daglig övning. Om du vill minska medicineringen, arbeta med din läkare för att skapa en plan. Många människor tycker att breathwork är mest effektivt i kombination med kognitiv beteendeterapi (KBT) och livsstilsförändringar (träning, sömn, koffeinminskning)."
+      },
+      {
+        "question": "Hur många gånger per dag ska jag träna fyrkantsandning för ångest?",
+        "answer": "Om det känns hjälpsamt kan du prova 3–5 minuter (ungefär 10–15 varv) vid ett lugnt tillfälle. Du kan också välja ett kort pass på morgonen eller kvällen. Vissa övar i 5–10 minuter när tekniken blivit bekant. Se 4–8 veckor som ett tillfälle att känna efter hur vanan passar dig, inte som en tidsgräns för förbättring."
+      },
+      {
+        "question": "Varför ingår pauser i fyrkantsandning?",
+        "answer": "(1) När du håller andan stiger halten CO₂ något. Om pausen känns obehaglig kan du hoppa över den. (2) Pauserna ger övningen en tydlig rytm som kan vara lätt att följa när tankarna rusar. Föredrar du en rytm utan pauser kan du andas in i 4 sekunder och ut i 4 sekunder."
+      },
+      {
+        "question": "Jag kände mig mer orolig när jag provade detta. Vad gjorde jag för fel?",
+        "answer": "Du har inte gjort något fel. (1) Pausen kan ha känts för lång. Prova högst 2 sekunder eller hoppa över den. (2) Ta mjukare, mindre andetag. (3) Om det känns jobbigt att fokusera på andningen, öppna ögonen och rikta blicken mot något i rummet. (4) Avbryt om oron ökar och gör något som brukar hjälpa dig."
+      },
+      {
+        "question": "Hur lång tid tar det att känna sig mindre orolig?",
+        "answer": "Du kan märka en subtil förändring inom de första 1-3 minuterna av träningen (lägre hjärtfrekvens, mindre tryck över bröstet). De största fördelarna kommer dock från konsekvent daglig träning under veckor. Studier visar att 4-8 veckors regelbunden långsam andning ger mätbara minskningar av ångestsymtom, vilopuls och stresshormonnivåer. Se det som styrketräning, ett pass hjälper lite, men de verkliga förändringarna sker med ihållande träning. De flesta rapporterar en märkbar minskning av ångest efter 2-3 veckors träning två gånger om dagen."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Vilken är den bästa andningstekniken för ångest?",
+        "answer": "Fyrkantsandning kan passa vid oro. Andas in i 4 sekunder, pausa i 4, andas ut i 4 och pausa i 4 om det känns bekvämt. Prova i 1–3 minuter. Hoppa över pauserna eller avbryt om de gör dig mer orolig."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.use-case.breadcrumb-use-cases": "Övningar för olika behov",
+    "chrome.use-case.share-with-someone": "Dela med någon",
+    "chrome.use-case.important": "Viktigt",
+    "chrome.use-case.problem": "Vad händer i kroppen?",
+    "chrome.use-case.common-symptoms": "Vanliga symtom",
+    "chrome.use-case.solution": "En övning att prova",
+    "chrome.use-case.why-this-technique": "Varför den här tekniken?",
+    "chrome.use-case.start-practicing": "Börja öva →",
+    "chrome.use-case.why-it-works": "Därför kan övningen hjälpa",
+    "chrome.use-case.step-by-step": "Steg för steg",
+    "chrome.use-case.how-to-practice": "Så gör du",
+    "chrome.use-case.pro-tips": "Praktiska tips",
+    "chrome.use-case.research-references": "Forskning och referenser",
+    "chrome.use-case.scientific-sources": "Vetenskapliga källor",
+    "chrome.use-case.faq": "Vanliga frågor",
+    "chrome.use-case.common-questions": "Frågor och svar",
+    "chrome.use-case.more-guides": "Fler andningsguider",
+    "chrome.use-case.learn-more-action": "Läs mer →",
+    "chrome.use-case.in-depth-guides": "Fördjupande guider",
+    "chrome.use-case.read-guide-action": "Läs guiden →",
+    "chrome.use-case.ready-to-practice": "Vill du prova övningen?",
+    "chrome.use-case.start-session": "Starta övningen",
+    "chrome.use-case.visualizer-description": "Följ animationen ovan för att hitta rytmen och låta kroppen slappna av.",
+    "chrome.use-case.go-to-visualizer": "Till den visuella guiden →",
+    "chrome.use-case.try-box-app": "Prova appen för fyrkantsandning →",
+    "chrome.use-case.hero-share-text": "Prova fyrkantsandning i 60 sekunder när du känner oro.",
+    "chrome.use-case.learn-box-breathing": "Läs mer om fyrkantsandning →",
+    "chrome.use-case.box-breathing-name": "Fyrkantsandning",
+    "chrome.use-case.related-panic-title": "Andning vid panikattack – prova en fysiologisk suck i 30 sekunder",
+    "chrome.use-case.related-public-speaking-title": "Andningsövningar mot talängslan",
+    "chrome.use-case.related-holiday-title": "Andningsövningar vid julstress – en paus på 30 sekunder",
+    "chrome.use-case.related-travel-title": "Andningsövningar vid reseoro",
+    "chrome.use-case.related-kids-title": "Andningsövningar för barn",
+    "chrome.use-case.related-huberman-title": "Hubermans andningsövningar"
+  }
+}

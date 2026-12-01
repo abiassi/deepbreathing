@@ -45,16 +45,6 @@ const DYNAMIC_ROUTES = NATIVE_ROUTE_MANIFEST.filter((route) => route.dynamic);
 const COMPLETE_TRANSLATED_LOCALES = TRANSLATED_LOCALES.filter(
   ({ nativePublicationDefault }) => nativePublicationDefault,
 );
-const ITALIAN_PUBLISHED_PATHS = new Set([
-  "/",
-  "/4-7-8-breathing-timer",
-  "/breathe",
-  "/breathe/belly",
-  "/breathe/box",
-  "/breathe/coherent",
-  "/privacy",
-  "/support",
-]);
 
 test("manifest pins the 61 static routes and dynamic embed exception", () => {
   assert.equal(NATIVE_ROUTE_MANIFEST.length, 62);
@@ -98,7 +88,7 @@ test("publication intent preserves the complete public route matrix", () => {
     assert.equal(
       STATIC_ROUTES.filter((route) => route.publicationIntent[locale.code])
         .length,
-      locale.code === "it-IT" ? ITALIAN_PUBLISHED_PATHS.size : 56,
+      56,
       `${locale.code} publication intent`,
     );
   }
@@ -110,7 +100,7 @@ test("publication intent preserves the complete public route matrix", () => {
         .length,
     0,
   );
-  assert.equal(intendedUrlCount, 346);
+  assert.equal(intendedUrlCount, 58 + TRANSLATED_LOCALES.length * 56);
 
   assert.deepEqual(
     STATIC_ROUTES.filter((route) =>
@@ -154,13 +144,13 @@ test("manifest records indexability independently of public route availability",
       ({ code }) => stats.publicationIntent[code],
     ),
   );
-  assert.equal(stats.publicationIntent["it-IT"], false);
+  assert.equal(stats.publicationIntent["it-IT"], true);
 });
 
 test("catalog facts cover 59 static routes and every translated sitemap route", () => {
   const cataloged = STATIC_ROUTES.filter((route) => route.catalogAvailable);
   assert.equal(cataloged.length, 59);
-  assert.equal(cataloged.length * COMPLETE_TRANSLATED_LOCALES.length, 295);
+  assert.equal(cataloged.length * COMPLETE_TRANSLATED_LOCALES.length, 59 * COMPLETE_TRANSLATED_LOCALES.length);
 
   assert.deepEqual(
     STATIC_ROUTES.filter((route) => !route.catalogAvailable).map(
@@ -212,8 +202,7 @@ test("translated migration state admits the complete cutover candidate", () => {
     "/stats",
     "/support",
   ]);
-  const semanticReadyPathsForLocale = (locale) =>
-    locale === "it-IT" ? ITALIAN_PUBLISHED_PATHS : semanticReadyPaths;
+  const semanticReadyPathsForLocale = () => semanticReadyPaths;
 
   for (const route of NATIVE_ROUTE_MANIFEST) {
     assert.equal(route.nativeStatus["en-US"], "semantic-ready");
@@ -255,8 +244,14 @@ test("translated migration state admits the complete cutover candidate", () => {
   assert.ok(
     TRANSLATED_LOCALES.every(({ code }) => isNativeLocalePublished(code)),
   );
-  assert.equal(getLocalizedStaticParams().length, 272);
-  assert.equal(getPreviewLocalizedStaticParams().length, 272);
+  const catchAllTranslatedCount =
+    STATIC_ROUTES.filter(
+      (route) =>
+        route.localizedHandler === "catch-all" &&
+        semanticReadyPaths.has(route.path),
+    ).length * TRANSLATED_LOCALES.length;
+  assert.equal(getLocalizedStaticParams().length, catchAllTranslatedCount);
+  assert.equal(getPreviewLocalizedStaticParams().length, catchAllTranslatedCount);
   assert.equal(isNativeLocalePublished(DEFAULT_LOCALE), false);
 });
 
@@ -430,11 +425,9 @@ test("native publication requires cutover-ready, intent, and a static route", ()
   assert.ok(source);
   const isolatedTranslatedStatus = {
     ...source.nativeStatus,
-    "pt-BR": "mapping-required",
-    "fr-FR": "mapping-required",
-    "de-DE": "mapping-required",
-    "ja-JP": "mapping-required",
-    "it-IT": "mapping-required",
+    ...Object.fromEntries(
+      TRANSLATED_LOCALES.map(({ code }) => [code, "mapping-required"]),
+    ),
   };
 
   const preview = {
@@ -574,25 +567,15 @@ test("partial native links keep preview targets localized and fall back elsewher
   );
 });
 
-test("route availability keeps Italian alternates and links within publication", () => {
-  assert.deepEqual(getNativeAvailableLocales("/breathe/box", "native"), [
-    "en-US",
-    "es-ES",
-    "pt-BR",
-    "fr-FR",
-    "de-DE",
-    "ja-JP",
-    "it-IT",
-  ]);
-  assert.deepEqual(getNativeAvailableLocales("/support", "native"), [
-    "en-US",
-    "es-ES",
-    "pt-BR",
-    "fr-FR",
-    "de-DE",
-    "ja-JP",
-    "it-IT",
-  ]);
+test("route availability exposes all published locales for routes and links", () => {
+  assert.deepEqual(
+    getNativeAvailableLocales("/breathe/box", "native"),
+    [...SUPPORTED_LOCALES],
+  );
+  assert.deepEqual(
+    getNativeAvailableLocales("/support", "native"),
+    [...SUPPORTED_LOCALES],
+  );
   assert.deepEqual(getNativeAvailableLocales("/unknown", "native"), []);
   assert.equal(
     resolveNativeInternalHref("/support", "it-IT", "native"),
@@ -600,11 +583,11 @@ test("route availability keeps Italian alternates and links within publication",
   );
   assert.equal(
     resolveNativeInternalHref("/about/abi", "it-IT", "native"),
-    "/about/abi",
+    "/it/about/abi",
   );
   assert.equal(
-    resolveNativeInternalHref("/breathe/box", "it-IT", "native"),
-    "/it/breathe/box",
+    resolveNativeInternalHref("/breathe/box", "nl-NL", "native"),
+    "/nl/breathe/box",
   );
 });
 

@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "title": "Andningsövning på 1 minut för att snabbt varva ner",
+    "description": "Gör en gratis andningsövning på 1 minut var du än är. Prova fyrkantsandning (4-4-4-4) för att dämpa stress. Börja direkt utan konto eller nedladdning.",
+    "socialTitle": "Andningsövning på 1 minut för att snabbt varva ner",
+    "socialDescription": "Gör en gratis andningsövning på 1 minut när du är stressad. Prova fyrkantsandning var du än är. Inget att ladda ner.",
+    "twitterDescription": "Gör en gratis andningsövning på 1 minut när du är stressad. Prova fyrkantsandning var du än är.",
+    "imageAlt": "Andningsövning på 1 minut, varva ner snabbt"
+  },
+  "breadcrumb": {
+    "home": "Hem",
+    "current": "Andningsövning på 1 minut"
+  },
+  "hero": {
+    "eyebrow": "Kort andningsövning",
+    "title": "Andningsövning på 1 minut",
+    "intro": "En kort andningsövning du kan göra var som helst, utan att ladda ner en app. Fyra cykler av fyrkantsandning (4-4-4-4) tar runt 60 sekunder och kan hjälpa dig att samla dig inför ett möte, lugna nerverna eller återfå fokus."
+  },
+  "practiceCards": [
+    {
+      "title": "Börja direkt",
+      "body": "Tryck på Starta och följ animationen. Fyra cykler av fyrkantsandning tar ungefär 1 minut.",
+      "action": "Starta passet på 1 minut",
+      "shareTitle": "Andningsövning på 1 minut",
+      "shareText": "Prova den här andningsövningen på 1 minut för att snabbt varva ner.",
+      "shareButtonText": "Dela övningen"
+    }
+  ],
+  "pattern": {
+    "title": "Andningsmönstret",
+    "intro": "Fyrkantsandning: 4 sekunder per fas, totalt 4 cykler.",
+    "items": [
+      "Andas in i 4 sekunder",
+      "Håll andan i 4 sekunder",
+      "Andas ut i 4 sekunder",
+      "Håll andan i 4 sekunder",
+      "Gör 4 cykler (cirka 64 sekunder)"
+    ]
+  },
+  "primarySection": {
+    "title": "Så fungerar det",
+    "paragraphs": [
+      "En minuts kontrollerad andning kan räcka för att aktivera det parasympatiska nervsystemet, som hjälper kroppen att vila och matsmältning maten. Vid fyrkantsandning är alla faser lika långa. Den jämna rytmen kan bryta tankar som rusar och hjälpa kroppen att varva ner.",
+      "Korta andhållningar kan göra det lättare att varva ner snabbt. När du håller andan en kort stund stiger halten av CO₂ något. Pausen kan signalera till hjärnan att du är trygg och dämpa kamp- och flyktreaktionen.",
+      "På 60 sekunder kanske du inte hinner slappna av helt. Du kan ändå bryta stressreaktionen, få pulsen att gå ner några slag och hinna tänka innan du reagerar."
+    ]
+  },
+  "useCases": {
+    "title": "När passar övningen?",
+    "items": [
+      {
+        "label": "Inför ett möte:",
+        "body": "Gå undan i 60 sekunder för att samla tankarna innan du går in i rummet."
+      },
+      {
+        "label": "Efter ett stressande besked:",
+        "body": "Ta 4 andningscykler för att ta in beskedet innan du svarar."
+      },
+      {
+        "label": "När frustrationen stiger:",
+        "body": "När du känner att ilskan tar över kan en paus på 1 minut hjälpa dig att undvika svar du skulle ångra."
+      },
+      {
+        "label": "Mellan uppgifter:",
+        "body": "Ta en kort andningspaus för att släppa det du nyss gjorde och börja med nästa uppgift."
+      },
+      {
+        "label": "En kort paus på toaletten:",
+        "body": "Gå undan en stund och kom tillbaka med lugnare tankar."
+      }
+    ]
+  },
+  "schemaFaq": [
+    {
+      "question": "Går det verkligen att lugna sig på 1 minut?",
+      "answer": "Ja. Forskning visar att redan 60 sekunder med långsam, kontrollerad andning kan aktivera det parasympatiska nervsystemet och sänka pulsen. Du kanske inte hinner slappna av helt, men du kan bryta stressreaktionen och samla dig inför det som kommer."
+    },
+    {
+      "question": "Vilket andningsmönster passar bäst för 1 minut?",
+      "answer": "Fyrkantsandning (4-4-4-4) passar bra. Andas in i 4 sekunder, håll i 4 sekunder, andas ut i 4 sekunder och håll i 4 sekunder. Fyra cykler tar ungefär 64 sekunder. Mönstret är enkelt att minnas och Navy SEAL använder det för att snabbt hantera stress."
+    },
+    {
+      "question": "När passar en andningsövning på 1 minut?",
+      "answer": "Prova inför möten, presentationer eller svåra samtal, efter ett stressande besked eller när du känner att ilskan eller frustrationen stiger. Gå undan ett ögonblick om du behöver lugn. Övningen passar när du har 60 sekunder och behöver samla dig."
+    },
+    {
+      "question": "Räcker 1 minut med andning mot ångest?",
+      "answer": "En minut kan dämpa ångesten och hindra den från att växa. En kort paus kan bryta stressreaktionen så att du kan tänka klarare. Längre pass på 5-10 minuter ger ofta bättre lindring."
+    },
+    {
+      "question": "Kan jag öva vid skrivbordet utan att någon märker det?",
+      "answer": "Ja. Andas tyst genom näsan, slappna av och räkna i huvudet. Håll gärna ögonen öppna och titta på skärmen."
+    },
+    {
+      "question": "Vad gör jag om jag vill öva längre?",
+      "answer": "Prova övningen på 2 minuter eller 5 minuter för djupare avslappning. I appen kan du ställa in passets längd och välja andra tekniker, som 4-7-8-andning och koherent andning."
+    }
+  ],
+  "faq": {
+    "title": "Vanliga frågor",
+    "items": [
+      {
+        "question": "Går det verkligen att lugna sig på 1 minut?",
+        "answerFragments": [
+          "Ja. Forskning visar att redan 60 sekunder med långsam, kontrollerad andning kan aktivera det parasympatiska nervsystemet och sänka pulsen. Du kanske inte hinner slappna av helt, men du kan bryta stressreaktionen och samla dig inför det som kommer."
+        ]
+      },
+      {
+        "question": "Vilket andningsmönster passar bäst för 1 minut?",
+        "answerFragments": [
+          "Fyrkantsandning (4-4-4-4) passar bra. Andas in i 4 sekunder, håll i 4 sekunder, andas ut i 4 sekunder och håll i 4 sekunder. Fyra cykler tar ungefär 64 sekunder. Mönstret är enkelt att minnas och Navy SEAL använder det för att snabbt hantera stress."
+        ]
+      },
+      {
+        "question": "När passar en andningsövning på 1 minut?",
+        "answerFragments": [
+          "Prova inför möten, presentationer eller svåra samtal, efter ett stressande besked eller när du känner att ilskan eller frustrationen stiger. Gå undan ett ögonblick om du behöver lugn. Övningen passar när du har 60 sekunder och behöver samla dig."
+        ]
+      },
+      {
+        "question": "Räcker 1 minut med andning mot ångest?",
+        "answerFragments": [
+          "En minut kan dämpa ångesten och hindra den från att växa. En kort paus kan bryta stressreaktionen så att du kan tänka klarare. Längre pass på 5-10 minuter ger ofta bättre lindring."
+        ]
+      },
+      {
+        "question": "Kan jag öva vid skrivbordet utan att någon märker det?",
+        "answerFragments": [
+          "Ja. Andas tyst genom näsan, slappna av och räkna i huvudet. Håll gärna ögonen öppna och titta på skärmen."
+        ]
+      },
+      {
+        "question": "Vad gör jag om jag vill öva längre?",
+        "answerFragments": [
+          "För djupare avslappning kan du prova ",
+          "övningen på 2 minuter",
+          " eller ",
+          "övningen på 5 minuter",
+          ". Du kan också öppna ",
+          "appen för andningsövningar",
+          " och välja hur länge du vill öva."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "60 sekunder",
+      "body": "En kort paus som ryms inför ett möte eller ett annat viktigt ögonblick."
+    },
+    {
+      "title": "En teknik som Navy SEAL använder",
+      "body": "Specialförband använder fyrkantsandning för att hantera stress under press."
+    },
+    {
+      "title": "Ingen nedladdning",
+      "body": "Starta direkt i webbläsaren på valfri enhet."
+    }
+  ],
+  "moreOptions": {
+    "title": "Fler alternativ",
+    "intro": "Vill du öva längre eller prova en annan teknik?",
+    "labels": [
+      "Övning på 2 minuter",
+      "Övning på 5 minuter",
+      "Inför en presentation",
+      "Vid ångest",
+      "Se alla andningstekniker"
+    ]
+  },
+  "share": {
+    "title": "Dela med någon som behöver varva ner",
+    "body": "Känner du någon som behöver en paus på 1 minut? Skicka den här sidan.",
+    "shareTitle": "Andningsövning på 1 minut",
+    "shareText": "Prova den här andningsövningen på 1 minut för att snabbt varva ner.",
+    "buttonText": "Dela övningen"
+  },
+  "footer": {
+    "warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Sök akut hjälp vid kraftig bröstsmärta eller svår andnöd.",
+    "labels": [
+      "Andningstekniker",
+      "Guider",
+      "App",
+      "Om webbplatsen",
+      "Om Abi",
+      "Bädda in",
+      "Integritetspolicy"
+    ]
+  }
+}

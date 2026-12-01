@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Tecniche di respirazione: quadrata, 4-7-8, sospiro e altre",
+    "description": "Tecniche di respirazione guidate gratis: quadrata, 4-7-8, coerente, sospiro fisiologico e metodo Wim Hof. Scegli e inizia senza registrarti.",
+    "socialTitle": "Tecniche di respirazione (visualizzatori guidati gratuiti)",
+    "socialDescription": "Respirazione quadrata, 4-7-8, coerente, sospiro fisiologico e metodo Wim Hof: visualizzatori guidati gratuiti. Nessuna registrazione richiesta.",
+    "twitterDescription": "Respirazione quadrata, 4-7-8, coerente, sospiro fisiologico e Wim Hof: visualizzatori guidati gratuiti."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "techniques": "Tecniche di respirazione"
+  },
+  "hero": {
+    "eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "title": "Tecniche di respirazione",
+    "description": "Scegli una tecnica, premi Inizia e segui la guida visiva. Tutte le sessioni sono gratuite e personalizzabili."
+  },
+  "cards": {
+    "box": {
+      "title": "Visualizzatore di respirazione quadrata (4-4-4-4)",
+      "subtitle": "Conteggi uguali per stabilizzare l'attivazione e migliorare la concentrazione."
+    },
+    "4-7-8": {
+      "title": "Visualizzatore di respirazione 4-7-8",
+      "subtitle": "Un ritmo con espirazione lunga per rallentare rapidamente."
+    },
+    "coherent": {
+      "title": "Allenatore di respirazione coerente",
+      "subtitle": "Inspirazione ed espirazione uguali vicino a 0.1 Hz per aumentare l'HRV."
+    },
+    "physiological-sigh": {
+      "title": "Sospiro fisiologico: sollievo immediato dallo stress (in inglese)",
+      "subtitle": "Calmati in 30 secondi con la tecnica della doppia inspirazione."
+    },
+    "wim-hof": {
+      "title": "Metodo di respirazione Wim Hof (in inglese)",
+      "subtitle": "La tecnica dell'Iceman per energia, concentrazione e resilienza."
+    },
+    "pursed-lip": {
+      "title": "Tecnica di respirazione a labbra socchiuse (in inglese)",
+      "subtitle": "Rallenta il respiro e allevia la sensazione di fiato corto in pochi secondi."
+    },
+    "nadi-shodhana": {
+      "title": "Respirazione a narici alternate (Nadi Shodhana) (in inglese)",
+      "subtitle": "Equilibra il sistema nervoso con questa antica tecnica yoga."
+    },
+    "ujjayi": {
+      "title": "Respirazione Ujjayi: la tecnica del respiro dell'oceano (in inglese)",
+      "subtitle": "Il respiro yogico che ricorda le onde dell'oceano per concentrazione profonda e calma."
+    },
+    "belly": {
+      "title": "Respirazione diaframmatica: esercizi di respirazione",
+      "subtitle": "La base di ogni pratica respiratoria: impara a respirare con il diaframma."
+    },
+    "buteyko": {
+      "title": "Respirazione Buteyko: metodo di respirazione leggera dal naso (in inglese)",
+      "subtitle": "La tecnica di allenamento respiratorio sviluppata per l'asma e la salute respiratoria."
+    },
+    "tummo": {
+      "title": "Respirazione Tummo: come praticare la tecnica tibetana del fuoco interiore (in inglese)",
+      "subtitle": "Scopri benefici, principi di sicurezza e passaggi per praticare questa tecnica tibetana avanzata."
+    },
+    "breath-of-fire": {
+      "title": "Respirazione del fuoco: esercizio di respirazione Kundalini yoga (in inglese)",
+      "subtitle": "Respirazione ritmica e rapida per energia immediata e chiarezza mentale."
+    },
+    "9d-breathwork": {
+      "title": "La respirazione 9D spiegata (in inglese)",
+      "subtitle": "Il respiro è gratuito. Provalo ora, poi scopri cosa rende una sessione 9D."
+    },
+    "hope-cartel-9d-breathwork": {
+      "title": "Respirazione 9D Hope Cartel (in inglese)",
+      "subtitle": "Il più grande marchio australiano di sessioni 9D. Sessioni, prezzi e cosa aspettarsi."
+    }
+  },
+  "cardAction": "Inizia la sessione →",
+  "guides": {
+    "title": "Guide per obiettivo",
+    "description": "Cerchi qualcosa di più specifico? Esplora le guide di respirazione per sonno, ansia, panico, concentrazione e prestazioni.",
+    "action": "Esplora tutti i casi d’uso (in inglese) →"
+  }
+}

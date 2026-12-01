@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "title": "Esercizi di respirazione per obiettivo: sonno, ansia e attenzione",
+    "description": "Scegli gli esercizi di respirazione in base al tuo obiettivo: dormire, gestire l’ansia o concentrarti. Ogni guida include un esercizio visivo gratuito.",
+    "socialTitle": "Guide di respirazione per obiettivo",
+    "socialDescription": "Sonno, ansia, panico, concentrazione, sport, discorsi in pubblico e altro: guide di respirazione con visualizzatori interattivi gratuiti.",
+    "twitterDescription": "Sonno, ansia, panico, concentrazione, sport, discorsi in pubblico e altro: guide di respirazione con visualizzatori interattivi gratuiti."
+  },
+  "breadcrumb": {
+    "home": "Pagina iniziale",
+    "useCases": "Esercizi per obiettivo"
+  },
+  "hero": {
+    "eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "title": "Esercizi di respirazione per obiettivo",
+    "description": "Scegli la situazione che ti interessa. In ogni guida trovi le istruzioni e un visualizzatore con cui provare l’esercizio."
+  },
+  "cards": {
+    "public-speaking": {
+      "title": "Esercizi di respirazione per parlare in pubblico",
+      "subtitle": "Una pausa di 60 secondi con la respirazione quadrata prima di prendere la parola"
+    },
+    "high-blood-pressure": {
+      "title": "Respirazione 4-7-8 e pressione alta",
+      "subtitle": "Come affiancare la respirazione lenta alle cure concordate con il medico"
+    },
+    "sleep": {
+      "title": "Respirazione 4-7-8 per dormire",
+      "subtitle": "Un esercizio del dottor Weil da provare prima di dormire"
+    },
+    "running": {
+      "title": "Recupera più in fretta e allevia le fitte al fianco",
+      "subtitle": "La tecnica del sospiro fisiologico per chi corre"
+    },
+    "anxiety": {
+      "title": "Respirazione quadrata per l’ansia: una pausa di 60 secondi",
+      "subtitle": "Un ritmo regolare da seguire quando i pensieri si accavallano"
+    },
+    "panic-attacks": {
+      "title": "Un esercizio di 30 secondi per i momenti di panico",
+      "subtitle": "Il sospiro fisiologico: la tecnica di Stanford con doppia inspirazione per il panico acuto"
+    },
+    "focus": {
+      "title": "La respirazione coerente migliora davvero la concentrazione del 40%?",
+      "subtitle": "Un esercizio di 5 minuti per raccogliere l’attenzione prima di un lavoro impegnativo"
+    },
+    "meditation": {
+      "title": "Meditare ti riesce difficile? Inizia con la respirazione coerente",
+      "subtitle": "Uno schema di respirazione che rende la meditazione accessibile a chi è alle prime armi"
+    },
+    "athletes": {
+      "title": "Recupero più rapido tra le serie: il sospiro fisiologico per chi fa sport",
+      "subtitle": "Il sospiro fisiologico tra le serie: cosa sappiamo sull’ipotesi di un recupero 2 volte più rapido"
+    },
+    "pregnancy": {
+      "title": "Respirazione per l'ansia in gravidanza e la preparazione al parto",
+      "subtitle": "Come adattare il ritmo 4-7-8 alle esigenze della gravidanza"
+    },
+    "holiday-stress": {
+      "title": "Come gestire lo stress delle feste in 30 secondi",
+      "subtitle": "La tecnica del sospiro fisiologico per i ritrovi di famiglia e i momenti in cui stare in compagnia ti affatica"
+    },
+    "travel-anxiety": {
+      "title": "Esercizi di respirazione per l'ansia da viaggio",
+      "subtitle": "Affronta voli, ritardi e folla con più calma grazie alla respirazione coerente"
+    },
+    "huberman": {
+      "title": "Protocolli di respirazione di Huberman Lab",
+      "subtitle": "Tutte le tecniche consigliate dal dottor Huberman, divise per obiettivo"
+    },
+    "stress": {
+      "title": "Esercizi di respirazione per lo stress",
+      "subtitle": "Prenditi 30 secondi per provare il sospiro fisiologico"
+    },
+    "kids": {
+      "title": "Esercizi di respirazione profonda per bambini",
+      "subtitle": "Tecniche semplici per calmarsi che i bambini possono usare ovunque"
+    },
+    "pranayama": {
+      "title": "Respirazione pranayama: guida completa al respiro nello yoga",
+      "subtitle": "Antiche pratiche di respirazione per la vita di oggi"
+    },
+    "singing": {
+      "title": "Esercizi di respirazione per il canto",
+      "subtitle": "Allena il sostegno diaframmatico che dà forza alla voce"
+    },
+    "lung-capacity": {
+      "title": "Esercizi per la capacità polmonare",
+      "subtitle": "Rinforza il diaframma e migliora la capacità respiratoria"
+    }
+  },
+  "cardAction": "Leggi la guida →",
+  "techniques": {
+    "title": "Cerchi l'elenco delle tecniche?",
+    "description": "Esplora gli schemi di respirazione e avvia subito una sessione guidata.",
+    "action": "Sfoglia tutte le tecniche di respirazione →"
+  }
+}

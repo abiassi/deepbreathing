@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "title": "Esercizio di respirazione di 1 minuto, senza app",
+    "description": "Dedica 1 minuto alla respirazione quadrata: il timer gratuito ti guida nel ritmo 4-4-4-4. Puoi usarlo ovunque, senza scaricare nulla né registrarti.",
+    "socialTitle": "Esercizio di respirazione di 1 minuto per calmarti",
+    "socialDescription": "Un esercizio gratuito di 1 minuto per alleviare subito lo stress. Pratica la respirazione quadrata ovunque, senza download.",
+    "twitterDescription": "Un esercizio gratuito di 1 minuto per alleviare subito lo stress con la respirazione quadrata, ovunque tu sia.",
+    "imageAlt": "Esercizio di respirazione di 1 minuto per ritrovare la calma"
+  },
+  "breadcrumb": {
+    "home": "Pagina iniziale",
+    "current": "Esercizio di respirazione di 1 minuto"
+  },
+  "hero": {
+    "eyebrow": "Esercizio di respirazione breve",
+    "title": "Esercizio di respirazione di 1 minuto",
+    "intro": "Un esercizio veloce da fare ovunque, senza scaricare app. Quattro cicli di respirazione quadrata (4-4-4-4) richiedono circa 60 secondi. Puoi usarli per calmare i nervi, riprendere la concentrazione o prepararti a una riunione."
+  },
+  "practiceCards": [
+    {
+      "title": "Inizia ora",
+      "body": "Premi Avvia e segui l'animazione. Quattro cicli di respirazione quadrata durano circa 1 minuto.",
+      "action": "Avvia la sessione di 1 minuto",
+      "shareTitle": "Esercizio di respirazione di 1 minuto",
+      "shareText": "Prova questo esercizio di respirazione di 1 minuto. È il modo più rapido per calmarti.",
+      "shareButtonText": "Condividi l'esercizio"
+    }
+  ],
+  "pattern": {
+    "title": "Lo schema",
+    "intro": "Respirazione quadrata: 4 secondi per fase, per un totale di 4 cicli.",
+    "items": [
+      "Inspira per 4 secondi",
+      "Trattieni il respiro per 4 secondi",
+      "Espira per 4 secondi",
+      "Trattieni il respiro per 4 secondi",
+      "Ripeti 4 volte (circa 64 secondi)"
+    ]
+  },
+  "primarySection": {
+    "title": "Come funziona",
+    "paragraphs": [
+      "Un minuto ti dà il tempo di rallentare, lasciare scendere le spalle e accorgerti di come respiri. Puoi usare questa breve pausa prima di una riunione o tra due attività.",
+      "Le pause rendono la tecnica efficace per ritrovare la calma in fretta. Trattenere brevemente il respiro fa aumentare un po' la CO₂, un segnale di sicurezza per il cervello. In una situazione di pericolo reale non tratterresti il respiro. Questo interrompe la risposta di attacco o fuga.",
+      "In 60 secondi puoi interrompere la spirale di stress, rallentare un po' il battito e ritrovare abbastanza lucidità per scegliere come rispondere, anche senza raggiungere un rilassamento profondo."
+    ]
+  },
+  "useCases": {
+    "title": "Quando usarlo",
+    "items": [
+      {
+        "label": "Prima delle riunioni:",
+        "body": "Prenditi 60 secondi per schiarirti le idee ed entrare con calma."
+      },
+      {
+        "label": "Dopo una notizia stressante:",
+        "body": "Prima di reagire o rispondere, prenditi 4 cicli di respiro per assimilare la notizia."
+      },
+      {
+        "label": "Quando sale la frustrazione:",
+        "body": "Se senti crescere la rabbia, una pausa di 1 minuto può evitarti di dire qualcosa di cui ti pentiresti."
+      },
+      {
+        "label": "Tra un'attività e l'altra:",
+        "body": "Usa l'esercizio per lasciarti alle spalle l'attività precedente prima di iniziarne una nuova."
+      },
+      {
+        "label": "Per una pausa veloce in bagno:",
+        "body": "Quando hai bisogno di allontanarti un attimo e tornare con più calma."
+      }
+    ]
+  },
+  "schemaFaq": [
+    {
+      "question": "Ci si può davvero calmare in 1 minuto?",
+      "answer": "In 60 secondi puoi prendere confidenza con il ritmo e notare se la tensione diminuisce. Non devi riuscire a rilassarti entro la fine del timer: anche accorgerti di come respiri è un buon inizio."
+    },
+    {
+      "question": "Qual è lo schema migliore da fare in 1 minuto?",
+      "answer": "La respirazione quadrata (4-4-4-4) si adatta bene. Inspira per 4 secondi, trattieni per 4, espira per 4 e trattieni per 4. Quattro cicli durano circa 64 secondi. È semplice, facile da ricordare e viene usata dai Navy SEAL per gestire lo stress in fretta."
+    },
+    {
+      "question": "Quando provare un esercizio di respirazione di 1 minuto?",
+      "answer": "Prima di riunioni, presentazioni o conversazioni difficili. Dopo una notizia stressante o quando senti crescere rabbia o frustrazione. In bagno, se hai bisogno di una pausa. In qualunque momento in cui hai 60 secondi per ritrovare la calma."
+    },
+    {
+      "question": "Basta 1 minuto di respirazione per alleviare l'ansia?",
+      "answer": "Un minuto può darti una pausa quando l’ansia sale. Se il ritmo ti aiuta e hai più tempo, puoi continuare per 5-10 minuti. Se trattenere il respiro aumenta il disagio, accorcia le pause o saltale."
+    },
+    {
+      "question": "Posso farlo alla scrivania senza che se ne accorga nessuno?",
+      "answer": "Sì. Se ti è comodo, respira dal naso, rilassa le spalle e conta in silenzio. Puoi tenere il visualizzatore aperto sulla scrivania oppure usare i segnali a vibrazione."
+    },
+    {
+      "question": "E se volessi una sessione più lunga?",
+      "answer": "Per rilassarti più a fondo, prova i nostri esercizi di 2 o 5 minuti. Nell'app completa puoi impostare la durata e scegliere tecniche come la 4-7-8 o la respirazione coerente."
+    }
+  ],
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Ci si può davvero calmare in 1 minuto?",
+        "answerFragments": [
+          "In 60 secondi puoi prendere confidenza con il ritmo e notare se la tensione diminuisce. Non devi riuscire a rilassarti entro la fine del timer: anche accorgerti di come respiri è un buon inizio."
+        ]
+      },
+      {
+        "question": "Qual è lo schema migliore da fare in 1 minuto?",
+        "answerFragments": [
+          "La respirazione quadrata (4-4-4-4) si adatta bene. Inspira per 4 secondi, trattieni per 4, espira per 4 e trattieni per 4. Quattro cicli durano circa 64 secondi. È semplice, facile da ricordare e viene usata dai Navy SEAL per gestire lo stress in fretta."
+        ]
+      },
+      {
+        "question": "Quando provare un esercizio di respirazione di 1 minuto?",
+        "answerFragments": [
+          "Prima di riunioni, presentazioni o conversazioni difficili. Dopo una notizia stressante o quando senti crescere rabbia o frustrazione. In bagno, se hai bisogno di una pausa. In qualunque momento in cui hai 60 secondi per ritrovare la calma."
+        ]
+      },
+      {
+        "question": "Basta 1 minuto di respirazione per alleviare l'ansia?",
+        "answerFragments": [
+          "Un minuto può darti una pausa quando l’ansia sale. Se il ritmo ti aiuta e hai più tempo, puoi continuare per 5-10 minuti. Se trattenere il respiro aumenta il disagio, accorcia le pause o saltale."
+        ]
+      },
+      {
+        "question": "Posso farlo alla scrivania senza che se ne accorga nessuno?",
+        "answerFragments": [
+          "Sì. Se ti è comodo, respira dal naso, rilassa le spalle e conta in silenzio. Puoi tenere il visualizzatore aperto sulla scrivania oppure usare i segnali a vibrazione."
+        ]
+      },
+      {
+        "question": "E se volessi una sessione più lunga?",
+        "answerFragments": [
+          "Prova i nostri esercizi di ",
+          "2 minuti",
+          " o ",
+          "5 minuti",
+          " per rilassarti più a fondo. Oppure usa ",
+          "l'app di respirazione completa",
+          " per scegliere la durata della sessione."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "60 secondi",
+      "body": "Una pausa abbastanza breve da fare prima di una riunione o di un momento importante."
+    },
+    {
+      "title": "Metodo dei Navy SEAL",
+      "body": "Le forze speciali usano la respirazione quadrata per gestire lo stress sotto pressione."
+    },
+    {
+      "title": "Nessun download",
+      "body": "Funziona subito nel browser su qualsiasi dispositivo."
+    }
+  ],
+  "moreOptions": {
+    "title": "Altre opzioni",
+    "intro": "Vuoi una sessione più lunga o una tecnica diversa? Prova queste:",
+    "labels": [
+      "Esercizio di 2 minuti",
+      "Esercizio di 5 minuti",
+      "Prima di una presentazione",
+      "Per l'ansia",
+      "Sfoglia tutte le tecniche"
+    ]
+  },
+  "share": {
+    "title": "Condividilo con chi ha bisogno di una pausa",
+    "body": "Conosci qualcuno a cui farebbe bene una pausa di 1 minuto? Inviagli questa pagina.",
+    "shareTitle": "Esercizio di respirazione di 1 minuto",
+    "shareText": "Prova questo esercizio di respirazione di 1 minuto. È il modo più rapido per calmarti.",
+    "buttonText": "Condividi l'esercizio"
+  },
+  "footer": {
+    "warning": "Fermati se avverti capogiri, formicolio o oppressione al petto. Riprendi più tardi con respiri più brevi e naturali.",
+    "labels": [
+      "Tecniche",
+      "Guide",
+      "App",
+      "Chi siamo",
+      "Chi è Abi",
+      "Widget",
+      "Privacy"
+    ]
+  }
+}

@@ -1,26 +1,22 @@
+const { locales } = require('./src/i18n/locales.json');
+
 const nativeI18nMode = process.env.NATIVE_I18N_MODE || 'native';
 const supportedNativeI18nModes = new Set(['native-preview', 'native']);
-const nativeLocalePattern = 'es|pt|fr|de|ja|it';
+const translatedLocales = locales.filter(({ routePrefix }) => routePrefix);
+const nativeLocalePattern = translatedLocales.map(({ routePrefix }) => routePrefix).join('|');
 
 if (!supportedNativeI18nModes.has(nativeI18nMode)) {
   throw new Error(`Unsupported NATIVE_I18N_MODE: ${nativeI18nMode}`);
 }
 
-// Italian has no published trust-page translation yet. Keep legacy
-// links on the existing English destination until that content is
-// explicitly admitted to the publication manifest.
-const italianNativeFallbacks = [
-  {
-    source: '/it/about/methodology',
+// Keep legacy methodology links in English for locales with limited publication.
+const nativeMethodologyFallbacks = translatedLocales
+  .filter(({ nativePublicationDefault }) => !nativePublicationDefault)
+  .flatMap(({ routePrefix }) => ['', '/:path*'].map((suffix) => ({
+    source: `/${routePrefix}/about/methodology${suffix}`,
     destination: '/about/editorial-policy',
     permanent: true,
-  },
-  {
-    source: '/it/about/methodology/:path*',
-    destination: '/about/editorial-policy',
-    permanent: true,
-  },
-];
+  })));
 
 // Locale-aware redirects for legacy URLs and double-locale paths
 const nativeLocaleRedirects = [
@@ -105,7 +101,7 @@ const nextConfig = {
         destination: 'https://deepbreathingexercises.com/:path*',
         permanent: true,
       },
-      ...italianNativeFallbacks,
+      ...nativeMethodologyFallbacks,
       // Content redirects
       {
         source: '/about/methodology',

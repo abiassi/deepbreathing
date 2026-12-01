@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "title": "Grundaren av Deep Breathing Exercises | Abi Abiassi",
+    "description": "Fotografen Abi Abiassi grundade Deep Breathing Exercises för att dela med sig av andningsövningarna som blivit en del av vardagen.",
+    "socialTitle": "Grundaren av Deep Breathing Exercises | Abi Abiassi",
+    "socialDescription": "Jag tog fram webbplatsen som en gratis visuell guide till andningsteknikerna jag använder varje dag. Fotograf och grundare.",
+    "twitterTitle": "Om Abi Abiassi",
+    "twitterDescription": "Jag tog fram webbplatsen som en gratis visuell guide till andningsteknikerna jag använder varje dag."
+  },
+  "hero": {
+    "imageAlt": "Abi Abiassi",
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Grundaren av Deep Breathing Exercises",
+    "intro": "Grundare och fotograf. Jag tog fram webbplatsen för de andningstekniker jag själv använder varje dag."
+  },
+  "story": {
+    "family": "Jag växte upp i en familj där många mediterade. Först senare i livet började jag öva breathwork mer medvetet. Då märkte jag hur stor hjälp övningarna var i vardagen. De har också varit ovärderliga för mitt fotograferande.",
+    "visualizer": "Jag började läsa på och lägga upp övningarna för min egen del. Sedan tänkte jag att en visuell guide till varje övning skulle vara enklare att använda än att leta bland otaliga YouTube-videor och otydliga webbplatser.",
+    "hope": "Jag hoppas att du får lika stor nytta av webbplatsen som jag har haft."
+  },
+  "elsewhere": {
+    "title": "Här finns jag också",
+    "personalSite": "abiassi.com (min personliga webbplats, fristående från projektet) →",
+    "linkedin": "LinkedIn →",
+    "twitter": "X / Twitter (@abiassi_) →"
+  },
+  "methodology": {
+    "title": "Så tar vi fram guiderna",
+    "intro": "Vi undersöker alla tekniker på webbplatsen i samma ordning.",
+    "steps": {
+      "coverage": {
+        "title": "Vi väljer vilka tekniker vi ska täcka.",
+        "body": "Vi väljer tekniker som människor faktiskt söker efter och övar på. Det gäller fyrkantsandning, 4-7-8-andning, koherent andning, fysiologisk suck, Wim Hof-andning, olika former av pranayama och tekniker med koppling till KOL, som sluten läppandning och Buteyko-metoden. Vi tittar också på vad de används för, som ångest, sömn, koncentration och blodtryck."
+      },
+      "lineage": {
+        "title": "Vi tar reda på var tekniken kommer ifrån.",
+        "beforeBook": "Vem tog fram tekniken? Mark Divine för fyrkantsandning, Andrew Weil för 4-7-8-andning, Wim Hof för Wim Hof-metoden och Konstantin Buteyko för Buteyko-metoden. För äldre yogaövningar anger vi den tidigaste kända källan vi kan hänvisa till (från det 15:e århundradet, texten",
+        "bookTitle": "Hatha Yoga Pradipika",
+        "afterBook": "för växelandning och Kapalabhati). Vi anger om en teknik saknar en enskild upphovsperson, som sluten läppandning och magandning."
+      },
+      "research": {
+        "title": "Vi söker efter forskningen.",
+        "body": "Vi söker i PubMed, DOI-register och Cochrane. Vi väger systematiska översikter och randomiserade kontrollerade studier tyngre än enstaka studier. Vi anger när en studie undersöker mekanismer, särskilt i möss, så att den inte förväxlas med kliniska belägg."
+      },
+      "verification": {
+        "title": "Vi kontrollerar källorna.",
+        "body": "Vi öppnar och kontrollerar varje källänk före publicering. Om studien ligger bakom en betalvägg länkar vi till den fritt tillgängliga versionen i PubMed Central."
+      },
+      "evidence": {
+        "title": "Vi anpassar formuleringarna efter beläggen.",
+        "body": "När beläggen är starka skriver vi det. Vid mindre studier använder vi formuleringar som ”forskning tyder på”. Vi anger när beläggen är svaga eller omstridda eller när en studie inte hittar någon effekt. Wim Hof-metoden påverkar inte humöret mer än långsam andning. Den lätta sammandragningen i halsen vid Ujjayi-andning stärker inte baroreflexen mer än vanlig långsam andning."
+      },
+      "sources": {
+        "title": "Vi länkar där källan behövs.",
+        "body": "Varje sida har en till tre länkar till sakkunniggranskade studier, direkt i formuleringen som källan stöder. Vi använder varken numrerade fotnoter eller referenslistor längst ned. Klicka på en länk för att öppna studien."
+      }
+    },
+    "disclaimer": "Jag är inte vårdpersonal. Om du har en sjukdom eller ett hälsobesvär, prata med läkare innan du börjar med en ny andningsövning.",
+    "policyLink": "Läs de fullständiga redaktionella riktlinjerna →"
+  },
+  "contact": {
+    "title": "Kontakta mig",
+    "beforeEmail": "Har du hittat ett fel eller vill du föreslå en funktion? Skriv till",
+    "email": "hi@abiassi.com",
+    "afterEmail": ". Mejlet går direkt till mig."
+  },
+  "footer": {
+    "about": "Om webbplatsen",
+    "editorialPolicy": "Redaktionella riktlinjer",
+    "techniques": "Andningstekniker",
+    "guides": "Guider",
+    "embed": "Bädda in",
+    "privacy": "Integritetspolicy"
+  }
+}

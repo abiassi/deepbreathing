@@ -1,0 +1,1918 @@
+{
+  "schemaVersion": 1,
+  "locale": "nl-nl",
+  "families": {
+    "breathing-visualizer": {
+      "page": {
+        "/content/metadata/title": {
+          "sourceHash": "a844960b6682a79d53bb8036b0d71694b930350f1242388d1f417755a9d23a35",
+          "text": "Online ademhalingstimer (2026) | 10 gratis oefeningen"
+        },
+        "/content/metadata/description": {
+          "sourceHash": "7bb5f35b22af307cfc8e93b3ee5a69d9884cf4d994e3d72fc81220891a68ae8d",
+          "text": "Gratis online ademhalingstimer met 10 technieken, waaronder box breathing, 4-7-8 en de fysiologische zucht. Pas je tempo aan. Geen download of account nodig."
+        },
+        "/content/metadata/socialTitle": {
+          "sourceHash": "e625ed394e4e888f66a3b6f13ef7acd69c8c587c55607cd84fa6af6cdbd6e8a7",
+          "text": "Gratis online ademhalingstimer | 10 oefeningen"
+        },
+        "/content/metadata/socialDescription": {
+          "sourceHash": "8e06ea8720b796069dbcc59bced331f3b7f7bdefe0eda4c9481c93a601b58d6a",
+          "text": "Gratis ademhalingstimer met 10 begeleide technieken. Pas het tempo aan op elk apparaat. Zonder download of account."
+        },
+        "/content/metadata/twitterTitle": {
+          "sourceHash": "5369e4d123c65081b1a24d92d7894d54ee96450e09c66886985f5bc8779a1112",
+          "text": "Gratis online ademhalingstimer met 10 technieken"
+        },
+        "/content/metadata/twitterDescription": {
+          "sourceHash": "18dac1314e98f38ae63a5590b4fc40d0816804ff223882889bbf8093adb985be",
+          "text": "Probeer 10 gratis begeleide ademhalingstechnieken, waaronder box breathing, de 4-7-8-ademhaling en de fysiologische zucht."
+        },
+        "/content/metadata/imageAlt": {
+          "sourceHash": "bbf3da4af872c7d456f3f7211e290ecd997d87adb18feb55036ef778d9231f1a",
+          "text": "Gratis online ademhalingstimer met 10 technieken, zonder download"
+        },
+        "/content/runtime/modeDisplayName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Box breathing"
+        },
+        "/content/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Home"
+        },
+        "/content/breadcrumb/current": {
+          "sourceHash": "1d83ac6feff748f2a083060b645767d6809bf0bda19f6eee1a4888484fe3af6a",
+          "text": "Online ademhalingstimer"
+        },
+        "/content/hero/eyebrow": {
+          "sourceHash": "5cf5a342bb2d2be7537bd52cf55105ee4f3c10ae93c528822abac68cfd81fe84",
+          "text": "Ademhalingstimer"
+        },
+        "/content/hero/title": {
+          "sourceHash": "a0f1982a4525ce4a438ecd9c5f33e5aa93eb9961eb22d87ec740144edaa5aea4",
+          "text": "Online ademhalingstimer"
+        },
+        "/content/hero/intro": {
+          "sourceHash": "d4542db1eddf621c2aa03a3361bd60927177451712ce96cf88d19e49bf22dd93",
+          "text": "Kies uit 10 ademhalingstechnieken en volg het ritme van de animatie. Pas het tempo aan en begin meteen in je browser, zonder download of account."
+        },
+        "/content/hero/startAction": {
+          "sourceHash": "b1c52ee3677debeb3b2e7dc8b41d1da1b08c02241ec1cc1f35d28637afcecf5c",
+          "text": "Start je sessie"
+        },
+        "/content/hero/pickAction": {
+          "sourceHash": "99953fb72cdbd713cb23b75ab6af1bf4368cad5f6522cef2a08da03ae2ee112f",
+          "text": "Kies een techniek"
+        },
+        "/content/quickAnswer/title": {
+          "sourceHash": "56f3ba4957b7111f71b118e2bf84964c0cde766a98bebf237e830b3ce98e2812",
+          "text": "Wat is een ademhalingstimer?"
+        },
+        "/content/quickAnswer/body": {
+          "sourceHash": "b45b2793086cf6f98ee5ed4c74b5f1dab9527346afdb1773a97c6045b0ccfbb2",
+          "text": "Een ademhalingstimer begeleidt je ademhaling met een animatie. Adem in als de vorm groter wordt en uit als die kleiner wordt. Zo hoef je niet zelf te tellen, houd je een gelijkmatig ritme aan en activeer je je parasympathische zenuwstelsel om tot rust te komen, je te concentreren of te slapen."
+        },
+        "/content/benefits/title": {
+          "sourceHash": "fa1ec9efd50a58a1a226c89c27ada1c293b655d888caa7d7ee01b7871a536666",
+          "text": "Waarom een ademhalingstimer gebruiken?"
+        },
+        "/content/benefits/items/0/title": {
+          "sourceHash": "ad937c6d55d57e69f2d2422bf1af9dd23a5badf3164398784e31c27a37b45a23",
+          "text": "Het ritme volgen kost minder aandacht"
+        },
+        "/content/benefits/items/0/body": {
+          "sourceHash": "6a6b7d7f51646c96f48d9f176967fb89a80fa94c80a9880554f2ff6b087f18ad",
+          "text": "Volg de animatie in plaats van in je hoofd te tellen. De visuele gids houdt je ritme stabiel, zodat je je kunt concentreren op ontspanning."
+        },
+        "/content/benefits/items/1/title": {
+          "sourceHash": "c0f6145404b0ed07df13c5511cfb7b869445d4ada6aa187406854d076c1ffaeb",
+          "text": "10 wetenschappelijk onderbouwde technieken"
+        },
+        "/content/benefits/items/1/body": {
+          "sourceHash": "cbecde0119b05e2f408478b7f6f317c04920b81dbe27fb00c1952d636c12241d",
+          "text": "Box breathing, 4-7-8, fysiologische zucht, coherente ademhaling, Wim Hof en meer: elk met aanpasbare timing."
+        },
+        "/content/benefits/items/2/title": {
+          "sourceHash": "5ed094d04f13bb98d34150da4cf93c513857680c635a5e405facc7759c653488",
+          "text": "Aanpasbare snelheid en timing"
+        },
+        "/content/benefits/items/2/body": {
+          "sourceHash": "28fe32c73a71dc8cd74c305f9e0e9e28f2baa7bec179aa4a885f989bd9bdf41b",
+          "text": "Stel per fase 3-8 seconden in. Begin met korte fasen die prettig voelen. Vind je het onprettig om je adem vast te houden? Laat die pauzes dan weg."
+        },
+        "/content/benefits/items/3/title": {
+          "sourceHash": "6f1d1e89756398b5ffac0898283ea7188a181aee47eaba7da381cab2bfddfae5",
+          "text": "Geen download, geen aanmelding"
+        },
+        "/content/benefits/items/3/body": {
+          "sourceHash": "c6b7665b7024f5482bf72f244d10173adb4d446adb4fc5c7d3875a104d836075",
+          "text": "Open de pagina en begin. Geen app om te installeren, geen account om aan te maken, geen toestemmingen om te verlenen. Werkt direct."
+        },
+        "/content/benefits/items/4/title": {
+          "sourceHash": "f080c34020e6bee78e94c8f95be0fdd7a5d2dada2781a4cbc6618cbce8b3e557",
+          "text": "Werkt op elk apparaat"
+        },
+        "/content/benefits/items/4/body": {
+          "sourceHash": "4423b604e7165c79110e9a73b7089af6069edec65e3c252fd30505ab44dea7ee",
+          "text": "Desktop, tablet of telefoon. Voeg toe aan je startscherm voor een app-achtige ervaring zonder de App Store."
+        },
+        "/content/benefits/items/5/title": {
+          "sourceHash": "694aafa05bd678d32e861344fda7ab41628b38e7b64e2fa46057d216a97dd1d0",
+          "text": "Optionele audio + haptische signalen"
+        },
+        "/content/benefits/items/5/body": {
+          "sourceHash": "c72436d635bf4a0490151d3300c100e49cb68f584de8be5979629a23c7be2c91",
+          "text": "Gebruik geluid of trillingen als je met je ogen dicht wilt oefenen. Je kunt ook in stilte oefenen."
+        },
+        "/content/techniques/title": {
+          "sourceHash": "1124f9e0610f54c4a5032c2aabfcc635701b00bd4a4a9840b17c820fc1f26bc9",
+          "text": "10 ademhalingstechnieken"
+        },
+        "/content/techniques/items/box/name": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Box breathing"
+        },
+        "/content/techniques/items/box/description": {
+          "sourceHash": "ee391164f2071fff155d7c0940b42168ecd0f512199e4381a06a271806e713b0",
+          "text": "Meer focus en minder stress (4-4-4-4)"
+        },
+        "/content/techniques/items/box/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/4-7-8/name": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "4-7-8-ademhaling"
+        },
+        "/content/techniques/items/4-7-8/description": {
+          "sourceHash": "d0de1c617518543a41e0021755554800f494aeac2ffad3d056453c6726bec0a7",
+          "text": "Slaap en diepe ontspanning (4-7-8)"
+        },
+        "/content/techniques/items/4-7-8/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/coherent/name": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Coherente ademhaling"
+        },
+        "/content/techniques/items/coherent/description": {
+          "sourceHash": "464d74fe901b6f34df442e2d5cdacc64ee78b031858bb7b10dc9e267bdcef76f",
+          "text": "Hartslagvariabiliteit (5,5-5,5)"
+        },
+        "/content/techniques/items/coherent/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/physiological-sigh/name": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Fysiologische zucht"
+        },
+        "/content/techniques/items/physiological-sigh/description": {
+          "sourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "text": "Tot rust komen bij paniek (dubbel inademen)"
+        },
+        "/content/techniques/items/physiological-sigh/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/wim-hof/name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Wim Hof-ademhaling"
+        },
+        "/content/techniques/items/wim-hof/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+        },
+        "/content/techniques/items/wim-hof/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/pursed-lip/name": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Ademen met getuite lippen"
+        },
+        "/content/techniques/items/pursed-lip/description": {
+          "sourceHash": "cfc4972d7a50a08b4c0640992c37f5d13a3a9a2b0a97f23aefda08efc44aa955",
+          "text": "Voor je ademhaling (2-4 tellen in en uit)"
+        },
+        "/content/techniques/items/pursed-lip/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/nadi-shodhana/name": {
+          "sourceHash": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420",
+          "text": "Nadi shodhana"
+        },
+        "/content/techniques/items/nadi-shodhana/description": {
+          "sourceHash": "830d77894549b3f902630b003dfcd8dce2e04408b58f1307e8b2dc78606a08ab",
+          "text": "Balans en focus (wissel van neusgat)"
+        },
+        "/content/techniques/items/nadi-shodhana/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/ujjayi/name": {
+          "sourceHash": "d1e630b829cc12bd5818e66f2e5ca2691dba923e7fe7d48d2be6e4a4abf0be01",
+          "text": "Ujjayi-ademhaling"
+        },
+        "/content/techniques/items/ujjayi/description": {
+          "sourceHash": "23076f5f059a485b487c7efc82adc2bd1996672d216297766111c17e3233eda0",
+          "text": "Oceaanademhaling voor yoga en focus (4-0-6-0)"
+        },
+        "/content/techniques/items/ujjayi/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/belly/name": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Buikademhaling"
+        },
+        "/content/techniques/items/belly/description": {
+          "sourceHash": "4d7fcbb841e8d21479a1422efdc5a61b526064a6e4a486ca4a48b36c2804e22a",
+          "text": "Leer ademen vanuit je middenrif (4-0-6-0)"
+        },
+        "/content/techniques/items/belly/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/buteyko/name": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Buteyko-methode"
+        },
+        "/content/techniques/items/buteyko/description": {
+          "sourceHash": "06a3a698355a962d857697259569e2c611313b9772eb7ff9e027d09fa71e29dc",
+          "text": "Licht ademen door je neus (3-0-3-3)"
+        },
+        "/content/techniques/items/buteyko/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/tummo/name": {
+          "sourceHash": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a",
+          "text": "Tummo-ademhaling"
+        },
+        "/content/techniques/items/tummo/description": {
+          "sourceHash": "8c967ab44ae98bd82c5679c778f595e8aa5ae9287fa3e300f03c81bc4685781e",
+          "text": "Tibetaanse ademhaling voor innerlijke warmte (2-0-1-0)"
+        },
+        "/content/techniques/items/tummo/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/breath-of-fire/name": {
+          "sourceHash": "5fb28125b2b9c2ab47833de780c06b0765cc962559e09159f3349f3217383e47",
+          "text": "Vuurademhaling"
+        },
+        "/content/techniques/items/breath-of-fire/description": {
+          "sourceHash": "9dc6463fe1310ed7e92e8b0819ae9de3a771706f2598ffc8eb29a308b1c5e24b",
+          "text": "Snelle ritmische ademhaling (0,75-0-0,75-0)"
+        },
+        "/content/techniques/items/breath-of-fire/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/9d-breathwork/name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Wim Hof-ademhaling"
+        },
+        "/content/techniques/items/9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+        },
+        "/content/techniques/items/9d-breathwork/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/techniques/items/hope-cartel-9d-breathwork/name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Wim Hof-ademhaling"
+        },
+        "/content/techniques/items/hope-cartel-9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+        },
+        "/content/techniques/items/hope-cartel-9d-breathwork/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Start je sessie →"
+        },
+        "/content/howItWorks/title": {
+          "sourceHash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6",
+          "text": "Hoe het werkt"
+        },
+        "/content/howItWorks/steps/0/label": {
+          "sourceHash": "25a8d45469d1048cbe3a77607bf15ac12b02c4575823590df089ad8e7dcdd36d",
+          "text": "Stap 1"
+        },
+        "/content/howItWorks/steps/0/title": {
+          "sourceHash": "e41abde7c2ed09a76dfb5da6fd901af4ee3a168fe8eaa5be2056816fd7170a4b",
+          "text": "Kies een techniek"
+        },
+        "/content/howItWorks/steps/0/body": {
+          "sourceHash": "5ea9754bd648b2ed44252d8b294ac6272d15beb7bee96cb0c4ff6866a0d4eb8a",
+          "text": "Kies uit 10 ademhalingspatronen, zoals box breathing, de 4-7-8-ademhaling, de fysiologische zucht en coherente ademhaling. Elke techniek past bij een ander doel."
+        },
+        "/content/howItWorks/steps/1/label": {
+          "sourceHash": "649474af418cac5d8a42bd349856090ecd177c6cf970fbc0ca59b91ee20ff1d0",
+          "text": "Stap 2"
+        },
+        "/content/howItWorks/steps/1/title": {
+          "sourceHash": "db07d7f51b1c736f7888e5d75fe29085fca88172bc184045f86d8c4f16f91aaa",
+          "text": "Volg de visuele gids"
+        },
+        "/content/howItWorks/steps/1/body": {
+          "sourceHash": "5f0a633788a71516b23709849ecadc6c61abafa1e0a6b33ccd29a3d42113ffc9",
+          "text": "Druk op Start en adem mee met de animatie. Adem in als de vorm uitzet en adem uit als die krimpt. Je hoeft niet te tellen."
+        },
+        "/content/howItWorks/steps/2/label": {
+          "sourceHash": "394c36ddc82c482814ed987c2f85f4b610829cd7f5821bce3e7691a18710321f",
+          "text": "Stap 3"
+        },
+        "/content/howItWorks/steps/2/title": {
+          "sourceHash": "8a08c76a7d1a107557fd5155f5c596ee15584b6013504c81b02fc262c3a43877",
+          "text": "Pas op naar je comfort"
+        },
+        "/content/howItWorks/steps/2/body": {
+          "sourceHash": "ecfa96673f5f3dbf282485f0c3aec15de2d6b936854f8f9c125d18facafe9091",
+          "text": "Pas je tempo aan met de schuifregelaar. Vind je het onprettig om je adem vast te houden? Kies een patroon zonder pauzes. Begin met 1-2 minuten en verleng je sessie als je wilt."
+        },
+        "/content/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Veelgestelde vragen"
+        },
+        "/content/faq/items/0/question": {
+          "sourceHash": "ec253f03d84c75b921160de5ca443603971f1ec72f8894f703024fea765cf70f",
+          "text": "Is deze ademhalingstimer echt gratis?"
+        },
+        "/content/faq/items/0/answer": {
+          "sourceHash": "86858b2caf248d8974d084e9b80b7a426dfed1e019c8e5d2b9e8231a21483263",
+          "text": "Ja, helemaal gratis: geen account, geen download, geen verborgen kosten. Open de pagina en begin met ademen. Het hulpmiddel werkt in je browser op elk apparaat."
+        },
+        "/content/faq/items/1/question": {
+          "sourceHash": "0c474e63f74838237511b2776120061b365a7bfbbe8d544186ce37c3ec18aac8",
+          "text": "Met welke ademhalingstechniek moet ik beginnen?"
+        },
+        "/content/faq/items/1/answer": {
+          "sourceHash": "1a1344161fb0af900cbc7062c5ae7960693c5943305fb16e5dcb3d8868e6c634",
+          "text": "Box breathing (4-4-4-4) is het beste startpunt. Het is eenvoudig, geschikt voor beginners en effectief voor zowel stress als focus. Als je je er comfortabel bij voelt, probeer dan 4-7-8 voor slaap of coherente ademhaling voor HRV-training."
+        },
+        "/content/faq/items/2/question": {
+          "sourceHash": "597054fc8ec278f02f1fd1928470e88ffd4154ba797dee5a0ccedd1d5b43c7b8",
+          "text": "Hoelang kan ik het beste met de ademhalingstimer oefenen?"
+        },
+        "/content/faq/items/2/answer": {
+          "sourceHash": "67c964af04182e4c5cfbedbf14501b466b3c4fe3a69159124fc3cc52b4f120bf",
+          "text": "Begin met 1-2 minuten om even tot rust te komen. Oefen 3-5 minuten voor een sterker effect. Wil je je HRV trainen, oefen dan dagelijks 5-10 minuten. Zelfs 60 seconden begeleid ademen kan het gevoel van stress verminderen."
+        },
+        "/content/faq/items/3/question": {
+          "sourceHash": "d582f966373c2028403fef167301e2005ace6eabcbac1211325aa6e0c982b0d4",
+          "text": "Kan ik dit op mijn telefoon gebruiken?"
+        },
+        "/content/faq/items/3/answer": {
+          "sourceHash": "cd96ee11183fbb6b9aa6fa7e1b4556f33655538b1634a0b48a6056e4db5a5494",
+          "text": "Ja. De ademhalingstimer is volledig responsief en werkt op telefoons, tablets en desktops. Je kunt het toevoegen aan je startscherm voor een app-achtige ervaring, zonder App Store download."
+        },
+        "/content/faq/items/4/question": {
+          "sourceHash": "3cd039c4c57c0ab4a578cf37d321202ac52532106a2debf6f284f78e6c3f4148",
+          "text": "Hoe helpt een ademhalingstimer bij angst?"
+        },
+        "/content/faq/items/4/answer": {
+          "sourceHash": "3573d4bd498090d83a2d4f48a58388606dd5fdd848faf5e036b7a3485ae70e50",
+          "text": "De animatie geeft je iets om naar te kijken als je gedachten blijven malen. Je hoeft zelf niet te tellen. Volg het ritme zolang dat prettig voelt en pas het tempo aan als dat beter bij je past."
+        },
+        "/content/faq/items/5/question": {
+          "sourceHash": "917306f04386d301551ad94f6d409a2bc8a489bad152321086b7afc025b89c30",
+          "text": "Werkt een ademhalingstimer echt?"
+        },
+        "/content/faq/items/5/answer": {
+          "sourceHash": "9f5e7ae6c9dd537d65ac179b6728b440081156b3ddb1e2ed093534aaf97a1cda",
+          "text": "Ja. Onderzoek toont aan dat langzame, ritmische ademhaling de hartslagvariabiliteit (HRV) verhoogt en cortisol vermindert. Een visuele gids helpt je om het juiste ritme te behouden zonder te tellen, waardoor de oefening makkelijker vol te houden en effectiever dan onbegeleide ademhaling."
+        },
+        "/content/moreTools/title": {
+          "sourceHash": "46a6aec205b09db49365dc47616a006c69cc25104162a3a99449f6ab821bdbfc",
+          "text": "Meer ademhalingstools"
+        },
+        "/content/moreTools/body": {
+          "sourceHash": "17fd44746d1258368adbff4fda60b3b2c9c883f73161495572fd1f5298a5b909",
+          "text": "Zoek je een specifieke timer? Probeer een van deze speciale ademhalingstools."
+        },
+        "/content/moreTools/links/0": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "App voor box breathing"
+        },
+        "/content/moreTools/links/1": {
+          "sourceHash": "5cbad754c09c71b816a09d0f9eb8aa86b1affd253a4fbae0fb3a69e34dd261fa",
+          "text": "4-7-8-ademhalingstimer"
+        },
+        "/content/moreTools/links/2": {
+          "sourceHash": "1230ed3dc5abc72aae7b8b60c4a23e4262b728573041d7c50ac5f299dd1c4635",
+          "text": "App voor coherente ademhaling"
+        },
+        "/content/moreTools/links/3": {
+          "sourceHash": "feea8ea96500189e57b7943a3f495cf4d5008c94cf41500769cca984c8ecb7eb",
+          "text": "Alle ademhaling apps"
+        },
+        "/content/footer/warning": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Stop bij duizeligheid, tintelingen of druk op je borst. Zoek medische hulp als de druk op je borst aanhoudt."
+        },
+        "/content/footer/links/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Technieken"
+        },
+        "/content/footer/links/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Gidsen"
+        },
+        "/content/footer/links/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/content/footer/links/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Over deze site"
+        },
+        "/content/footer/links/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Over de oprichter"
+        },
+        "/content/footer/links/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Insluiten"
+        },
+        "/content/footer/links/6": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Privacy"
+        },
+        "/content/schema/howToName": {
+          "sourceHash": "5f2b7d29d64574b522ab44f86aefc15f7c9c5ae4a4cb2479c344d7c465b9ee62",
+          "text": "Zo gebruik je de ademhalingstimer"
+        },
+        "/content/schema/howToDescription": {
+          "sourceHash": "803afd1c41ccca5d1430d0b7a2138c235671f8a5e038a4fbab18fdc9ee3cc27c",
+          "text": "Start een begeleide ademhaling sessie in drie stappen."
+        },
+        "/routeClientMessages/saveSessionAria": {
+          "sourceHash": "4f338bb6f491836f59e6de2f3c49e8a402e9f646f223a280cb7627d8a5d9229d",
+          "text": "Sessie opslaan"
+        },
+        "/routeClientMessages/closeAria": {
+          "sourceHash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+          "text": "Sluiten"
+        },
+        "/routeClientMessages/title": {
+          "sourceHash": "dc6151531a9458f0fd1cd4f986e4205ca241f154d7069b4824d2feedbfb812c4",
+          "text": "Bewaar je eerdere oefeningen"
+        },
+        "/routeClientMessages/sessionComplete": {
+          "sourceHash": "91aa92ee57681bee4dc26ff99de5f27d024ecca4f583b99b46cc879b0f54cf8c",
+          "text": "✓ SESSIE VOLTOOID"
+        },
+        "/routeClientMessages/modeName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Box breathing"
+        },
+        "/routeClientMessages/justNow": {
+          "sourceHash": "7ddb44d8a533a7535d85cedddf35d7f3414632ad4e10a0d7ca697723e1d97993",
+          "text": "net nu"
+        },
+        "/routeClientMessages/continueWithGoogle": {
+          "sourceHash": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e",
+          "text": "Doorgaan met Google"
+        },
+        "/routeClientMessages/oneTapNoPassword": {
+          "sourceHash": "2d05edde2700731b408e66b88b0625ab0122322c3850062c075f16eb43b7d349",
+          "text": "Eén tik. Geen wachtwoord."
+        },
+        "/routeClientMessages/emailAddressAria": {
+          "sourceHash": "f2488fd4ef4adbc6ac61300083f2c33980e48bb4bbf3c540ad760d61fc36f420",
+          "text": "E-mailadres"
+        },
+        "/routeClientMessages/emailPlaceholder": {
+          "sourceHash": "2837f6fa1c84ecc9f4d745b5df455c27db84dba89d167eb2863ae293994736b5",
+          "text": "Voer je e-mail in"
+        },
+        "/routeClientMessages/sendLink": {
+          "sourceHash": "b386634c8b4382c837083126db57b819a9ec415563057903646df6121dd026d1",
+          "text": "Link sturen"
+        },
+        "/routeClientMessages/saveWithEmail": {
+          "sourceHash": "392502efc3a96ad2eeca901c39fcd6a82f02115ae5fe1018f0bb198d27a6438e",
+          "text": "of opslaan met e-mail"
+        }
+      }
+    },
+    "embed": {
+      "page": {
+        "/metadata/title": {
+          "sourceHash": "d5e19e881c1074b40d79b296bcd4e00c27d4e295b7669013dc15c8b6dd78d023",
+          "text": "Gratis widget voor een ademhalingsoefening op je website"
+        },
+        "/metadata/description": {
+          "sourceHash": "5106e6769672629de2b4757215a5e196846087e1e9d33a422cc66944a357c68e",
+          "text": "Plaats gratis een widget voor een ademhalingsoefening op je site. Kies uit 12 ritmes, zoals box breathing, 4-7-8 of coherente ademhaling. Kopieer de HTML-code."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "d5e19e881c1074b40d79b296bcd4e00c27d4e295b7669013dc15c8b6dd78d023",
+          "text": "Gratis widget voor een ademhalingsoefening op je website"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "5106e6769672629de2b4757215a5e196846087e1e9d33a422cc66944a357c68e",
+          "text": "Plaats gratis een widget voor een ademhalingsoefening op je site. Kies uit 12 ritmes, zoals box breathing, 4-7-8 of coherente ademhaling. Kopieer de HTML-code."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "d5e19e881c1074b40d79b296bcd4e00c27d4e295b7669013dc15c8b6dd78d023",
+          "text": "Gratis widget voor een ademhalingsoefening op je website"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "5106e6769672629de2b4757215a5e196846087e1e9d33a422cc66944a357c68e",
+          "text": "Plaats gratis een widget voor een ademhalingsoefening op je site. Kies uit 12 ritmes, zoals box breathing, 4-7-8 of coherente ademhaling. Kopieer de HTML-code."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "537a4ea025fe692ef92a047b72a2a51e18d5346fdb83b6ad4bcf39c0cd352ff5",
+          "text": "Gratis widget voor een ademhalingsoefening op je website"
+        },
+        "/generator/eyebrow": {
+          "sourceHash": "b5ed207dcb6cbacbaa90730df40ebbf857c6f6baca10dfb2570e217202f0ec9c",
+          "text": "Gratis widget"
+        },
+        "/generator/title": {
+          "sourceHash": "4001d84597cb16f1773e6c18a0168a093d5bbc049b545fe044e8a18960cf224a",
+          "text": "Widget voor een ademhalingsoefening op je website"
+        },
+        "/generator/intro": {
+          "sourceHash": "ab354662d49f4e2b3c840c24f90f44dc09d6b056b92bf0f123e0bfbb4c57682b",
+          "text": "Plaats een interactieve ademhalingstimer op je website, blog of in je app. Kies een patroon, kopieer de code en plak die in je HTML. De widget blijft gratis."
+        },
+        "/generator/choosePattern": {
+          "sourceHash": "1baa24b1132d5d9b3eb8f6f692cee9dd2c22c652f581ed3ed8f42227329a7c23",
+          "text": "Kies een patroon"
+        },
+        "/generator/patterns/box/title": {
+          "sourceHash": "1937b7673dddca18a5b80fa7c9532b1b9f55ef0e0b2cf55202470767d5af2de0",
+          "text": "Timer voor box breathing (4-4-4-4)"
+        },
+        "/generator/patterns/box/description": {
+          "sourceHash": "ee391164f2071fff155d7c0940b42168ecd0f512199e4381a06a271806e713b0",
+          "text": "Meer focus en minder stress (4-4-4-4)"
+        },
+        "/generator/patterns/4-7-8/title": {
+          "sourceHash": "61bc7df0643742b926fa603a5bb211bd432b1789c6e4bc4258e41a29826b436e",
+          "text": "Timer voor de 4-7-8-ademhaling"
+        },
+        "/generator/patterns/4-7-8/description": {
+          "sourceHash": "d0de1c617518543a41e0021755554800f494aeac2ffad3d056453c6726bec0a7",
+          "text": "Slaap en diepe ontspanning (4-7-8)"
+        },
+        "/generator/patterns/coherent/title": {
+          "sourceHash": "4c6e34da239e136a2b5d96c1bc328ff0f810abfb71f7047ad9027d548b509101",
+          "text": "Coherente ademhaling oefenen"
+        },
+        "/generator/patterns/coherent/description": {
+          "sourceHash": "464d74fe901b6f34df442e2d5cdacc64ee78b031858bb7b10dc9e267bdcef76f",
+          "text": "Hartslagvariabiliteit (5,5-5,5)"
+        },
+        "/generator/patterns/physiological-sigh/title": {
+          "sourceHash": "b328eabea77dd51370eb8e6ce397ac46cee3df995cd9515e8a1a7e9b35e9bdd7",
+          "text": "Fysiologische zucht: verlicht snel stress"
+        },
+        "/generator/patterns/physiological-sigh/description": {
+          "sourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "text": "Tot rust komen bij paniek (dubbel inademen)"
+        },
+        "/generator/patterns/wim-hof/title": {
+          "sourceHash": "0fc2745ef83bc7cefb27f9424a6b131460b3fd197f069edb7f3534db9987f059",
+          "text": "Wim Hof-ademhaling"
+        },
+        "/generator/patterns/wim-hof/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+        },
+        "/generator/patterns/pursed-lip/title": {
+          "sourceHash": "b44d6b2987526fe1ecca59bd20db1dfa5478a2ed3fd051905793342a73747bd2",
+          "text": "Ademen met getuite lippen"
+        },
+        "/generator/patterns/pursed-lip/description": {
+          "sourceHash": "cfc4972d7a50a08b4c0640992c37f5d13a3a9a2b0a97f23aefda08efc44aa955",
+          "text": "Voor je ademhaling (2-4 tellen in en uit)"
+        },
+        "/generator/patterns/belly/title": {
+          "sourceHash": "b0a5eb5ee5f57c475a7026cded2abb30698da9e3ccf7c5428a76b80d0d0bb6f1",
+          "text": "Buikademhaling: oefenen met je middenrif"
+        },
+        "/generator/patterns/belly/description": {
+          "sourceHash": "4d7fcbb841e8d21479a1422efdc5a61b526064a6e4a486ca4a48b36c2804e22a",
+          "text": "Leer ademen vanuit je middenrif (4-0-6-0)"
+        },
+        "/generator/patterns/9d-breathwork/title": {
+          "sourceHash": "32baa93231dbe1e8568e0abeb4e0e6c0853129574a0e2e644712b4f3bb4532aa",
+          "text": "Wat is 9D breathwork?"
+        },
+        "/generator/patterns/9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+        },
+        "/generator/patterns/hope-cartel-9d-breathwork/title": {
+          "sourceHash": "6e9e17540b182c9b37846d496562211a7bd33d821317dd7e27468058f93c1309",
+          "text": "Hope Cartel 9D breathwork"
+        },
+        "/generator/patterns/hope-cartel-9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+        },
+        "/generator/appearance/title": {
+          "sourceHash": "3907fa7f80722a6fc58cd8c1bd30abf7638095d6774f183b6e831b7093957d1b",
+          "text": "Weergave"
+        },
+        "/generator/appearance/auto": {
+          "sourceHash": "0286249762f7c94349cdc0ba3bb2255baf9a80036e2193ead1d77696f888582f",
+          "text": "Automatisch"
+        },
+        "/generator/appearance/light": {
+          "sourceHash": "dbcd5e7bb7a0f538810de44c3efbd813037ee3fa358747bb71fa58e157af45f7",
+          "text": "Licht"
+        },
+        "/generator/appearance/dark": {
+          "sourceHash": "60acc53f13a5d1bf115878c4a785e9a43e8286c4139a8402a6ac7d23966f9153",
+          "text": "Donker"
+        },
+        "/generator/widgetLanguageAria": {
+          "sourceHash": "6d8d3049ec19090afe7c25652a89f22b5da47a05dfb5653ded71c8003dd96f9c",
+          "text": "Taal van de widget"
+        },
+        "/generator/localeLabels/en": {
+          "sourceHash": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "text": "English"
+        },
+        "/generator/localeLabels/es": {
+          "sourceHash": "94b382b61b9dde0ff8d45a44a34b61971d98df5bd810c803a3f33ce5b115eae8",
+          "text": "Español"
+        },
+        "/generator/localeLabels/pt": {
+          "sourceHash": "d4ada8ec276411a1d73428117ea0d7d8ea48789e9f07ce6bb6908cb851b52441",
+          "text": "Português"
+        },
+        "/generator/localeLabels/fr": {
+          "sourceHash": "e495d53b967a7b049c8a2c25baa519fe124b49c1d0cf9cd8bdffa00d2f9d8ed6",
+          "text": "Français"
+        },
+        "/generator/localeLabels/de": {
+          "sourceHash": "801cfe0fa1182664d16f4aaf7856cc73412f79ef508a866eebc2e5ccf125ff0a",
+          "text": "Deutsch"
+        },
+        "/generator/localeLabels/ja": {
+          "sourceHash": "77710aedc74ecfa33685e33a6c7df5cc83004da1bdcef7fb280f5c2b2e97e0a5",
+          "text": "日本語"
+        },
+        "/generator/durationAria": {
+          "sourceHash": "f2e5520652c715a0b562779b4d8f015858c755ad8758b347e47a3846e83ebdab",
+          "text": "Sessieduur"
+        },
+        "/generator/durationLabels/open": {
+          "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+          "text": "Onbeperkt"
+        },
+        "/generator/durationLabels/seconds30": {
+          "sourceHash": "d3382a4f0e03f8b14cf99424376886c236f1503d4b332137667484fc96d58fc4",
+          "text": "30 s"
+        },
+        "/generator/durationLabels/minute1": {
+          "sourceHash": "75adbad9edb8aa869115a62ed8ce9c32c7a58fe7c265de3976036494d778d030",
+          "text": "1 min"
+        },
+        "/generator/durationLabels/minutes3": {
+          "sourceHash": "00164fb89ba4fc94304d107f4c41fbdb41fdb4084dfc83258d23437191fd0a28",
+          "text": "3 min"
+        },
+        "/generator/durationLabels/minutes5": {
+          "sourceHash": "53bc57cdb69279bbfe2fc05f6964a89862ff636724f5c3c2016e8894c2be609c",
+          "text": "5 min"
+        },
+        "/generator/durationLabels/minutes10": {
+          "sourceHash": "8361323b37e45147c930ae3111f3d639e815c20972f0c2adb6c9aa3ebf1a3bce",
+          "text": "10 min"
+        },
+        "/generator/sound/title": {
+          "sourceHash": "46124e023603420f8670526e3eb9a603935e8916cb8e0428ea84bbe42d85d297",
+          "text": "Geluid"
+        },
+        "/generator/sound/binauralLabel": {
+          "sourceHash": "ae88a52a9450ea61b45b1a07df9a4849b749d01beef9a611caf0d7fab0c204ff",
+          "text": "Binaurale beats (gebruik liefst een koptelefoon)"
+        },
+        "/generator/preview/title": {
+          "sourceHash": "324b134f57c70c729ae3dc4d298bb451656717d70523e942c1ce667b8024ea07",
+          "text": "Voorbeeld"
+        },
+        "/generator/preview/iframeTitleTemplate": {
+          "sourceHash": "66570500ed4350c14a7974c884e312c5bd095f5a2d8e1826c342a37ae44d83b5",
+          "text": "Voorbeeld van de widget: {pattern}"
+        },
+        "/generator/snippet/title": {
+          "sourceHash": "7cf09dee037b83a71262c68c47d3aedb5bc63fbd1651bc26246bfef2738be954",
+          "text": "Insluitcode"
+        },
+        "/generator/snippet/copy": {
+          "sourceHash": "968d0a9d24a6a69fcbd19a5ff374bc860eb842faf16426e3ef858bb5ba6538ff",
+          "text": "Code kopiëren"
+        },
+        "/generator/snippet/copied": {
+          "sourceHash": "ea61bc15688d1e482ae5335e8dc030d8300b1afc07ecc7c2e6af5c43728b1d25",
+          "text": "Gekopieerd!"
+        },
+        "/generator/info/free/title": {
+          "sourceHash": "56f9c1ca9d9aad5cae4cafb9c77fafc34e2eefe341d860fc14b517aa5f3b8055",
+          "text": "Blijvend gratis"
+        },
+        "/generator/info/free/description": {
+          "sourceHash": "55a6d1a58057ebc3e7c0ba4da0c904d698bf0d945c05ab6905d0d1924c346bf6",
+          "text": "Plak de code op je site. Je hebt geen API-sleutel of account nodig en er is geen gebruikslimiet."
+        },
+        "/generator/info/responsive/title": {
+          "sourceHash": "de77979400cde1315d7399c2340888dca1c00afea32802d505032452b1d7547f",
+          "text": "Past op elk scherm"
+        },
+        "/generator/info/responsive/description": {
+          "sourceHash": "c7a37a1a8af588a33fe878f4bbfa4bcd1d3a4ad42f841407db959de33e8c5e88",
+          "text": "De widget past zich aan de beschikbare ruimte aan. Werkt op computers, tablets en telefoons."
+        },
+        "/generator/info/theme/title": {
+          "sourceHash": "fe0320a5d8ab8f7e24a062c85bd21acfa422de20ab1e06568926ef3c107f4a52",
+          "text": "Lichte en donkere weergave"
+        },
+        "/generator/info/theme/description": {
+          "sourceHash": "aeef76c660271b67794a801d6d1135ffe7986ea5132bc9e1132c1818f85cdd49",
+          "text": "De widget volgt automatisch de voorkeur van je bezoeker. Je kunt ook zelf licht of donker kiezen, passend bij je website."
+        },
+        "/generator/footer/techniques": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Technieken"
+        },
+        "/generator/footer/guides": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Gidsen"
+        },
+        "/generator/footer/app": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/generator/footer/about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Over deze site"
+        },
+        "/player/loadingAriaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Ademhalingsoefening wordt geladen"
+        },
+        "/player/embedLabel": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Insluiten"
+        }
+      }
+    },
+    "rw03-app-pages": {
+      "box-breathing-app": {
+        "/metadata.title": {
+          "sourceHash": "e13543f175f28fd86970f7e5ceb2bba098c9ab780cfb73095da46e8b80e0eab7",
+          "text": "Gratis app voor box breathing | Online 4-4-4-4-timer"
+        },
+        "/metadata.description": {
+          "sourceHash": "4d5f237119c5e00201198771836304105d4f7faf0006351ef49c5f4b5d7ac811",
+          "text": "Gebruik de gratis app voor box breathing met een 4-4-4-4-timer bij stress of angst, voor meer focus of voor een korte pauze. Zonder download of account."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "e13543f175f28fd86970f7e5ceb2bba098c9ab780cfb73095da46e8b80e0eab7",
+          "text": "Gratis app voor box breathing | Online 4-4-4-4-timer"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "9a3c549dbd868982223f9f52a62074ba44da2af0012e50bbb692ab6386b8753a",
+          "text": "Gratis app voor box breathing met een begeleide 4-4-4-4-timer. Gebruik hem online om tot rust te komen, te focussen of even te pauzeren."
+        },
+        "/metadata.twitterTitle": {
+          "sourceHash": "e13543f175f28fd86970f7e5ceb2bba098c9ab780cfb73095da46e8b80e0eab7",
+          "text": "Gratis app voor box breathing | Online 4-4-4-4-timer"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "bcc4a1f9ac11f183e8da91eaf88b8aaea9e725390e0bbc974e0ebb983c6bd503",
+          "text": "De ademhalingstechniek van de Navy SEALs helpt je rustig te blijven onder druk. Probeer de gratis 4-4-4-4-timer zonder download."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "0038e134ea8db8d07dba6ca61520a414ddc93274cb67a02857b0e176cba24954",
+          "text": "Gratis online timer voor box breathing"
+        },
+        "/runtime.modeDisplayName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Box breathing"
+        },
+        "/loading.ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Ademhalingsoefening wordt geladen"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Home"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "4087c608a137d397d4a84dc34d31f9ea3117cce4d932beb88bf015b739efe62b",
+          "text": "App voor box breathing"
+        },
+        "/faq.items.0.question": {
+          "sourceHash": "8cf58e996370a992d65e349cf3c5db284d4574ea99d6b3bf72c407460c3f91a5",
+          "text": "Wat is box breathing?"
+        },
+        "/faq.items.0.answer": {
+          "sourceHash": "6f3442966977abd885936ce06ae22d3d7c43593e80fc19ad210e342cdcf0be11",
+          "text": "Bij box breathing volg je een ritme van 4-4-4-4. Adem 4 tellen in, houd je adem 4 tellen vast, adem 4 tellen uit en wacht nog 4 tellen. Stel je elke fase voor als een zijde van een vierkant."
+        },
+        "/faq.items.1.question": {
+          "sourceHash": "4ad6cf84935a76d216f56609a95e8e79fbb4cc4f2d2732fee9454850a7ec40e8",
+          "text": "Kan box breathing helpen bij angst?"
+        },
+        "/faq.items.1.answer": {
+          "sourceHash": "38db112f0817f1817304757d1d51927cb55e5e7916822f19d4d47d83fdb8a65a",
+          "text": "Als je gedachten blijven malen, kan het vaste ritme je iets geven om op te letten. Sommige mensen vinden de adempauzes juist onprettig. Adem dan rustig door of stop met de oefening."
+        },
+        "/faq.items.2.question": {
+          "sourceHash": "660fb6b5bf7d0eb0a0d9e6be4dd6b7d73058aefa7bd336c50e0b737edaaededb",
+          "text": "Hoelang moet ik box breathing doen?"
+        },
+        "/faq.items.2.answer": {
+          "sourceHash": "dbba3eec0931d154a18331073fbc0dad088ae7a28498bcdae588b655376caf4e",
+          "text": "Begin met 2–3 minuten (ongeveer 6–9 rondes). Vind je het prettig, bouw dan op naar 5–10 minuten. Je kunt ook even 1 minuut oefenen als je gespannen bent. Voor een dagelijkse routine is 5 minuten een praktisch begin."
+        },
+        "/faq.items.3.question": {
+          "sourceHash": "16bbc077464d5039d06e6fdd366e95fa8525bce465a1142d9fc87b7958a453c4",
+          "text": "Kunnen beginners box breathing doen?"
+        },
+        "/faq.items.3.answer": {
+          "sourceHash": "ee3f03427b25f696aaba6052991c690ca15aec3cc90bd7c3266fe457a75cdf56",
+          "text": "Ja. Voelt 4-4-4-4 te lang, probeer dan 3-3-3-3. Je kunt de pauzes ook overslaan. Kies een tempo waarbij je rustig ademt en stop als je het benauwd krijgt."
+        },
+        "/faq.items.4.question": {
+          "sourceHash": "b995149fb45838ac4224702a9a42b66b76112011cb77e674e584b8b5d3f59459",
+          "text": "Is box breathing hetzelfde als tactische ademhaling?"
+        },
+        "/faq.items.4.answer": {
+          "sourceHash": "e7efb13f82c56f5041a2ae05a465e085d87cc1a104513085c3a34f4aa8c432d9",
+          "text": "Ja, tactische ademhaling en box breathing verwijzen naar dezelfde techniek. Het wordt tactische ademhaling genoemd wanneer het door militair personeel, handhavers en hulpverleners wordt gebruikt om kalmte en focus te behouden in stressvolle situaties."
+        },
+        "/faq.items.5.question": {
+          "sourceHash": "b51812961e59b6056cea613856d181f5adb4cb0b313097b2359010674fcec286",
+          "text": "Zou ik box breathing 's ochtends of 's avonds moeten doen?"
+        },
+        "/faq.items.5.answer": {
+          "sourceHash": "e07d32aa470ad7cdfb0b4611ea28f8b787bf39cfdb5fb39a9310d7921f654ae5",
+          "text": "Box breathing werkt op elk moment. Gebruik het 's ochtends om je dag gefocust te beginnen, voor belangrijke vergaderingen of evenementen, tijdens stressvolle momenten, of 's avonds om te ontspannen. Veel mensen vinden het nuttig vlak voor het slapengaan, hoewel sommigen technieken met langere uitademingen verkiezen voor slaap."
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "DEEP BREATHING EXERCISES"
+        },
+        "/hero.title": {
+          "sourceHash": "e0f359a34975ec56c8282812633524f22c679c0929fef2daf0e422421f6bb6ad",
+          "text": "Gratis app voor box breathing met 4-4-4-4-timer"
+        },
+        "/hero.intro": {
+          "sourceHash": "07dfdd7f829039f5922b74111daee640357c236890693350a1578d87e9899660",
+          "text": "Probeer box breathing met het 4-4-4-4-ritme in je browser. Volg de animatie of stel je eigen tempo in. Je hoeft niets te downloaden en kunt zonder account beginnen."
+        },
+        "/quickAnswer.title": {
+          "sourceHash": "50a40fe2ea6f8d2a6facd771408d3520bc6fdee178908b735421f678ccc2cf0c",
+          "text": "Korte antwoord"
+        },
+        "/quickAnswer.body": {
+          "sourceHash": "732cf39ba74cebf71026d5938dae1946ea0ca7c5dbd00a06984938b4c319845e",
+          "text": "Met deze gratis 4-4-4-4-timer kun je 1–3 minuten box breathing oefenen in je browser. Adem 4 tellen in, pauzeer 4 tellen, adem 4 tellen uit en wacht nog 4 tellen. Je hoeft niets te downloaden."
+        },
+        "/starter.title": {
+          "sourceHash": "4e81c297f5e41f36540d1eb4747418875b63e34e813c1ff3bb835b3d89a89304",
+          "text": "Timer starten"
+        },
+        "/starter.body": {
+          "sourceHash": "20846a5c03b836f797a954e308a60531e873d39f6dea208a885b791b5cddece3",
+          "text": "Druk op Start en adem mee met de animatie. Je kunt het tempo, het geluid en de haptische feedback aanpassen."
+        },
+        "/starter.primaryAction": {
+          "sourceHash": "cb6e5d90e1957f339aea05d296106305ed736ce3cbbb2ac9206aa3714d7b5664",
+          "text": "Open de timer voor box breathing"
+        },
+        "/starter.secondaryAction": {
+          "sourceHash": "5073f7042008340bc8b18396f56f04cc8200ef423fbafb916f34a1ba7772cd0c",
+          "text": "Bekijk de volledige app"
+        },
+        "/settings.title": {
+          "sourceHash": "e968c53639ad0fd3a36af57be146c40f598db84ba917cd2e9ed63bb0dd9ceccc",
+          "text": "Voorgestelde instellingen"
+        },
+        "/settings.intro": {
+          "sourceHash": "f5338e270ca760be8455315c42f9fae0d995346b61819e69c483d0d0ae1db5bd",
+          "text": "Gebruik het klassieke patroon of pas de tellingen aan voor je comfort."
+        },
+        "/settings.items.0": {
+          "sourceHash": "97c258dbfb51e5988864b6d9dfa9c38ed3a886c5ec6e232e23d2348ac29d56b8",
+          "text": "Klassiek box: 4-4-4-4"
+        },
+        "/settings.items.1": {
+          "sourceHash": "cbf3a68e365a7255487ef91e79de2015e0831b06973114277a2987ef993b98f7",
+          "text": "Voor beginners: 3-3-3-3"
+        },
+        "/settings.items.2": {
+          "sourceHash": "a779eebbb5720691d3155dc615c903b3ea15a58446114cc474fc565e18d713b2",
+          "text": "Zonder vasthouden: houd een gelijkmatig inademen/uitademen (bijv. 4 in / 4 uit)"
+        },
+        "/settings.items.3": {
+          "sourceHash": "a9cb1087f8aeca5c6d5301e8c52e9ae3c99e1ce719e2d73c9d5a9ae00b77f234",
+          "text": "Voel je je licht in je hoofd? Adem lichter en rustiger of verlaag het tempo."
+        },
+        "/settings.action": {
+          "sourceHash": "7846f1a30ddf9ac26df32dc88ccfeb58697cf61f3b4cd585aba618deab38b91a",
+          "text": "Bekijk de stappen →"
+        },
+        "/definition.paragraphs.0": {
+          "sourceHash": "738e280add979300b13f14326de6e54138ff1816d2471ebe393f5c70a82a8696",
+          "text": "Box breathing is een gestructureerde ademhalingstechniek die een eenvoudig vierstappenpatroon volgt: inademen, vasthouden, uitademen, vasthouden. Elke fase duurt even lang, meestal 4 seconden per fase, wat een gebalanceerde 'box' of 'vierkant' vormt wanneer je het visualiseert."
+        },
+        "/definition.paragraphs.1": {
+          "sourceHash": "7d84f6c24705a4c901ae57e6fdbce986a45cd071f140b681962dea7476160cc0",
+          "text": "Ook bekend als vierkante ademhaling of vierkante ademhaling, wordt deze methode breed gebruikt door Navy SEALs, hulpverleners en atleten om hun kalmte te bewaren onder druk. De techniek kreeg veel aandacht vanwege de effectiviteit in stressvolle situaties, maar is even waardevol voor dagelijkse stressmanagement."
+        },
+        "/definition.paragraphs.2": {
+          "sourceHash": "60ea8032a632e20cee61ab0002c4126abf8987cbec873415dc4f95641de289c3",
+          "text": "Het klassieke patroon is 4-4-4-4 (4 seconden inademen, 4 seconden vasthouden, 4 seconden uitademen, 4 seconden vasthouden), maar je kunt de tellingen aanpassen aan je comfortniveau. Beginners beginnen vaak met 3-3-3-3, terwijl meer ervaren beoefenaars kunnen uitbreiden naar 5-5-5-5 of langer."
+        },
+        "/benefits.title": {
+          "sourceHash": "cf841967ea1c848bf5596a167369f0393fb117ce5e86a5b8cd95bef10d8485e3",
+          "text": "Voordelen van box breathing"
+        },
+        "/benefits.intro": {
+          "sourceHash": "34628019277c8dcffae3bfdf70bfeed673511ce9f81d41155419ae606b8984f3",
+          "text": "Het vaste ritme geeft je iets eenvoudigs om te doen wanneer je gespannen bent of je wilt concentreren."
+        },
+        "/benefits.items.0.label": {
+          "sourceHash": "8d1a6c0b5fd4e1ac39c10fb6772514f2dbf585c0fd19a6873a1e76f58b3836e3",
+          "text": "Bij spanning:"
+        },
+        "/benefits.items.0.body": {
+          "sourceHash": "98c616de9f9b4ea50e95d2ba7ae73e76f96c69745058660307ebcbc807cd2f1b",
+          "text": "Als je langzaam en gelijkmatig ademt, kun je merken dat je lichaam wat tot rust komt."
+        },
+        "/benefits.items.1.label": {
+          "sourceHash": "45b94cc288843daa80fe6c74bf5d56ae54334fea7f9abbc896f3776391865ca1",
+          "text": "Voor je concentratie:"
+        },
+        "/benefits.items.1.body": {
+          "sourceHash": "9e440b7206595f3df6c538a5ffd1fd801ebb6def5126497f5c6063480bcfa2f4",
+          "text": "Het tellen geeft je één ding om op te letten, bijvoorbeeld vlak voor een lastig gesprek."
+        },
+        "/benefits.items.2.label": {
+          "sourceHash": "af4f42ade3e9c184c009f0794f425e44ecce57990887d9fc4658b9295de3b905",
+          "text": "Ademhaling en bloeddruk:"
+        },
+        "/benefits.items.2.body": {
+          "sourceHash": "8850ab1ac7dd0857dac5df746f6eb854691db6c2a486b3201bf966148374d5b3",
+          "text": "Langzaam ademen kan invloed hebben op je bloeddruk. Bespreek het met je arts als je bij hoge bloeddruk ademhalingsoefeningen wilt gebruiken naast je behandeling."
+        },
+        "/benefits.items.3.label": {
+          "sourceHash": "5490a165a342424ae468daec050ccef1a623f6e1aaf9b111d2a1d29f89ca914f",
+          "text": "Helpt bij het beheersen van pijn:"
+        },
+        "/benefits.items.3.body": {
+          "sourceHash": "13f17e2bb0338ca4cd36e781cc95734d1a29124bc44d4653b57cfaef3246d26d",
+          "text": "De adempauzes en de gefocuste aandacht kunnen helpen bij het moduleren van pijnperceptie en het opbouwen van stressbestendigheid."
+        },
+        "/benefits.items.4.label": {
+          "sourceHash": "2797e701b6fa3606a94f9d6dc9ac6be33b45cbddc2ab7802b259dc0b81a0e2c5",
+          "text": "Verbetert emotionele regulatie:"
+        },
+        "/benefits.items.4.body": {
+          "sourceHash": "e795f9926e1ade0ad6a0eae1d8e91c8afc04e03372034f1a654f531c7e904bc8",
+          "text": "Door je een hulpmiddel te geven om te pauzeren en te resetten tijdens emotionele momenten, helpt box breathing om ruimte te creëren tussen prikkel en reactie."
+        },
+        "/benefits.items.5.label": {
+          "sourceHash": "02bab062502035cbd9cef6badb1cde81f388f6d0733683e40d40acb6ec59483a",
+          "text": "Ondersteunt betere slaap:"
+        },
+        "/benefits.items.5.body": {
+          "sourceHash": "6f66f5db724da9ef1bddbba8e7fb5d80744800d22661d64389853ea949476ec1",
+          "text": "Wanneer geoefend voor het slapengaan, kan box breathing helpen een overactief hoofd te kalmeren en je lichaam voorbereiden op rust."
+        },
+        "/mechanism.title": {
+          "sourceHash": "1afc2fb739926d9303b483ef2a45703847959224363ac70cf19b8b600ef2d8b4",
+          "text": "Hoe box breathing werkt"
+        },
+        "/mechanism.paragraphs.0": {
+          "sourceHash": "ea3079b3ba4de513a3207366e8a42c62142fc81f7a027549b106266277a37b94",
+          "text": "Box breathing werkt door je autonome zenuwstelsel te betrekken, het onbewuste systeem dat functies zoals hartslag, spijsvertering en stressreactie reguleert. Wanneer je angstig of gestrest bent, domineert je sympathische zenuwstelsel (vecht-of-vlucht). Box breathing activeert het tegenovergestelde parasympathische zenuwstelsel (rust-en-verteer)."
+        },
+        "/mechanism.paragraphs.1": {
+          "sourceHash": "38faba4a0273db5485b7f1cd7cfa064d52e82f00a806f8be8ac684d0135cc9b5",
+          "text": "De adempauzes zijn bijzonder belangrijk. Wanneer je je adem inhoudt na inademen, verhoog je de zuurstofsaturatie en laat je je lichaam zuurstof efficiënter gebruiken. De inhouding na uitademen veroorzaakt een milde opbouw van CO₂, wat je zenuwstelsel juist kan kalmeren en de zuurstofvoorziening naar de weefsels verbetert."
+        },
+        "/mechanism.paragraphs.2": {
+          "sourceHash": "2a2ccdfafd25337a23c303f8dca8c333086ad046c387e19b2879c9d1cce82911",
+          "text": "Onderzoek heeft aangetoond dat langzame, gecontroleerde ademhalingen zoals box breathing het cortisolniveau (het stresshormoon) kunnen verlagen, de hartslagvariabiliteit (een indicator van de flexibiliteit van het zenuwstelsel) kunnen verhogen en de functie van de prefrontale cortex kunnen verbeteren (het hersengebied dat verantwoordelijk is voor besluitvorming en emotionele controle)."
+        },
+        "/mechanism.paragraphs.3": {
+          "sourceHash": "9631b7c8f4e6f8fb8b006f0de3c204e53d14be827d9d7b3b83ec7e3168ee0133",
+          "text": "De gelijke intervallen creëren een gevoel van balans en voorspelbaarheid, wat op zichzelf al een kalmerend effect heeft. Je brein houdt van patronen, en het regelmatige 4-tel ritme geeft het iets stabiels om zich aan te hechten wanneer alles anders chaotisch voelt."
+        },
+        "/useCases.title": {
+          "sourceHash": "e08a6dfa63c8b0a30b1bc6f638712ab4646cbbd161e93a05898dee312f03032a",
+          "text": "Wanneer je box breathing moet gebruiken"
+        },
+        "/useCases.intro": {
+          "sourceHash": "f8a70340c3edde4b27e2aa411be37b31a9350562df5d5ae2f8d0a9956f1e2edb",
+          "text": "Je kunt kort oefenen op een moment dat bij je past, bijvoorbeeld:"
+        },
+        "/useCases.items.0.label": {
+          "sourceHash": "7cc16ed5da179e79c64b22ca0c68e424dad864b31836b189b8e1a4c4c9b77545",
+          "text": "Voor belangrijke vergaderingen of presentaties:"
+        },
+        "/useCases.items.0.body": {
+          "sourceHash": "05cfecc196d9d3ad171f43754210806358e0984e0028b317570b1b2eae4aec4b",
+          "text": "Gebruik 2-3 minuten box breathing om je te centreren en prestatieangst te verminderen."
+        },
+        "/useCases.items.1.label": {
+          "sourceHash": "5107ce5501a9c03db9537efe50394e777c1035ed9c484cb81475a7af5dfc4604",
+          "text": "Tijdens momenten van acute stress:"
+        },
+        "/useCases.items.1.body": {
+          "sourceHash": "d6b3ce8cee13b996fb24c51ae616dbb2605b0136743323e37096641efcd182f9",
+          "text": "Als je je overweldigd voelt, kan al 1 minuut box breathing de stresscyclus doorbreken en je helpen helderheid te herwinnen."
+        },
+        "/useCases.items.2.label": {
+          "sourceHash": "fbe078ea03dfabf18c91c8b88cf42e8e37bafee24f4c9dc958c7a8bd915b6e5b",
+          "text": "Als eerste de ochtend:"
+        },
+        "/useCases.items.2.body": {
+          "sourceHash": "ecb936e1baed1b08cba9b39ed9154bd753afab5d5ae99cb8ea1b953ce2ad9108",
+          "text": "Begin je dag met 5 minuten om een kalme, gefocuste toon te zetten."
+        },
+        "/useCases.items.3.label": {
+          "sourceHash": "9ea50234664cd88c1d09b86a6321fd19d1227e78ad577c970ebd21b9bbbdcea3",
+          "text": "Voor het slapengaan:"
+        },
+        "/useCases.items.3.body": {
+          "sourceHash": "1f555721bc5da35c541c17948182d266960516757a1b1797a36a5bd6e1438abb",
+          "text": "Oefen box breathing uit als onderdeel van je ontspanningsroutine om je geest te kalmeren en je voor te bereiden op slaap."
+        },
+        "/useCases.items.4.label": {
+          "sourceHash": "b5fced7d15d4249b657298799e9e7dd54c21f8bd028311a4ba12e2379bc8ae01",
+          "text": "Energiedip midden op de dag:"
+        },
+        "/useCases.items.4.body": {
+          "sourceHash": "77420fffa408e180031335031de4a2f6b4bab758f25afa23ecfbfd2cf264d97b",
+          "text": "In plaats van naar cafeïne te grijpen, probeer 3-5 minuten box breathing om je alertheid en focus te verhogen."
+        },
+        "/useCases.items.5.label": {
+          "sourceHash": "23da00a7c1ae1fe5fc2030519a7fe40d1e7d55ab3d0891ef7beb90c408c164b6",
+          "text": "Voor het sporten:"
+        },
+        "/useCases.items.5.body": {
+          "sourceHash": "78ba36c9280e457dddcb687a53c19850c875b2ebd6f3fe5495e23a0d49e719e3",
+          "text": "Neem even de tijd om rustig te ademen en je aandacht bij je training te brengen."
+        },
+        "/useCases.items.6.label": {
+          "sourceHash": "37bff04910f568052e716a4ae767c3b52f5f354a4c97958aef12d0043802f8bc",
+          "text": "Tijdens medische ingrepen:"
+        },
+        "/useCases.items.6.body": {
+          "sourceHash": "a391412762028581e60c142a744e161764495e507061ef7fc644c504c1b6ca68",
+          "text": "Veel mensen gebruiken box breathing om kalm te blijven tijdens injecties, tandartsbezoeken of andere ongemakkelijke medische situaties."
+        },
+        "/faq.title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Veelgestelde vragen"
+        },
+        "/features.items.0.title": {
+          "sourceHash": "39c7785835d3c040de600c521e12997cce53887a0305e3ca0e5142e31a288c76",
+          "text": "Geen download"
+        },
+        "/features.items.0.body": {
+          "sourceHash": "64a5f4c46b6eae7815f13f971357cb03aa8f40d641e873fe00eab9b99e4ffa12",
+          "text": "Werkt op desktop en mobiel. Begin zonder iets te installeren."
+        },
+        "/features.items.1.title": {
+          "sourceHash": "ed28c08eefa8387e6b7e75492f27c7172b772e45cfe0cd4eb19f4af739fb521a",
+          "text": "Aanpasbaar tempo"
+        },
+        "/features.items.1.body": {
+          "sourceHash": "f66cc0e3fa583064b4573d76b5575fd802e429691eab50e7ff3070cc86dfb94c",
+          "text": "Maak de adempauzes korter of sla ze over als je dat prettiger vindt."
+        },
+        "/features.items.2.title": {
+          "sourceHash": "6d3e8836717770ce72eafe70e3616421f78d65dec6eee1ea83671839a10b9eae",
+          "text": "Ontworpen voor focus"
+        },
+        "/features.items.2.body": {
+          "sourceHash": "f7b4f8f23f6fc2508158ae3337eae1571ddf5882a0e8e46d1057c9691803f17b",
+          "text": "Een eenvoudig ritme dat je kunt gebruiken voor vergaderingen, workouts of stressvolle momenten."
+        },
+        "/moreTimers.title": {
+          "sourceHash": "cee584069005f5f963a5fb711c4133a39bc0880d8890d81eefea20e3873ba6cb",
+          "text": "Meer ademhalingstimers"
+        },
+        "/moreTimers.intro": {
+          "sourceHash": "dc04a7550f3561e4a7212d450887d243f054fa084b0b0a5f34cdb479f1eb56a9",
+          "text": "Op zoek naar een ander ritme? Probeer 4-7-8 voor slaap of coherente ademhaling voor training gericht op HRV."
+        },
+        "/moreTimers.links.0.label": {
+          "sourceHash": "4843f7b941d95d1a84d615151bda00ff709390fa281e14db8bbb12379297b283",
+          "text": "4-7-8-timer"
+        },
+        "/moreTimers.links.1.label": {
+          "sourceHash": "699f0a1a14f6b056bc2dfa44210fe7664924f17632ddf579efc748da6cfb4614",
+          "text": "Coherente ademhaling (HRV)"
+        },
+        "/moreTimers.links.2.label": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "Ademhalingsoefening van 2 minuten"
+        },
+        "/moreTimers.links.3.label": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "Ademhalen bij het hardlopen"
+        },
+        "/moreTimers.links.4.label": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Bekijk technieken"
+        },
+        "/footer.safety": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Stop bij duizeligheid, tintelingen of druk op je borst. Zoek medische hulp als de druk op je borst aanhoudt."
+        },
+        "/footer.links.0.label": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Technieken"
+        },
+        "/footer.links.1.label": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Gidsen"
+        },
+        "/footer.links.2.label": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer.links.3.label": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Over deze site"
+        },
+        "/footer.links.4.label": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Over de oprichter"
+        },
+        "/footer.links.5.label": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Insluiten"
+        },
+        "/footer.links.6.label": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Privacy"
+        }
+      },
+      "breathing-app": {
+        "/metadata.title": {
+          "sourceHash": "9ef442469b1610157e9378e946abadf99801abf550fb7e16163db65732896232",
+          "text": "Gratis app voor ademhalingsoefeningen | Slaap, angst en focus"
+        },
+        "/metadata.description": {
+          "sourceHash": "e96b6f40270ec325fbca9ab5d46fb8c7b62c88bd8d5e56ad733a8af00c2835d8",
+          "text": "Gratis app voor ademhalingsoefeningen met box breathing, 4-7-8, coherente ademhaling en de fysiologische zucht. Begin zonder download of account."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "570904bfe473188455fc14a4cea13d93d3091b8038ea03d6dd8aca8281875601",
+          "text": "Gratis app voor ademhalingsoefeningen zonder download"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "3bb8368bc8d724748c1f9050b9ef2f6d2708e210b74176eeb9a978072dc37099",
+          "text": "Doe gratis box breathing, de 4-7-8-ademhaling, coherente ademhaling (HRV) en de fysiologische zucht in je browser. Zonder account."
+        },
+        "/metadata.twitterTitle": {
+          "sourceHash": "570904bfe473188455fc14a4cea13d93d3091b8038ea03d6dd8aca8281875601",
+          "text": "Gratis app voor ademhalingsoefeningen zonder download"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "64e83e6dcb6306995448bd50d9abe34157c7748b70f7880ab156a337c24ba79f",
+          "text": "Doe gratis box breathing, de 4-7-8-ademhaling, coherente ademhaling (HRV) en de fysiologische zucht in je browser."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "570904bfe473188455fc14a4cea13d93d3091b8038ea03d6dd8aca8281875601",
+          "text": "Gratis app voor ademhalingsoefeningen zonder download"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Home"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "494a4a5d83a60ce0f439a4e87a7a98bded0ed9941dc1f17aa51a34aa616710b2",
+          "text": "Ademhalings-app"
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "DEEP BREATHING EXERCISES"
+        },
+        "/hero.title": {
+          "sourceHash": "a938630ed2d99c3b426f59388184c51ca407362bfb086ad43598333ef9bbc243",
+          "text": "Gratis app voor ademhalingsoefeningen"
+        },
+        "/hero.intro": {
+          "sourceHash": "b116704d8f057c8cab01948f5abcd4ac777b9ba5f53885697ae539f639e527c5",
+          "text": "Een eenvoudige ademhalings-app die in je browser draait, zonder downloaden en zonder account aanmaken. Gebruik het voor kalmte, focus, slaap of een snelle stressreset."
+        },
+        "/starter.title": {
+          "sourceHash": "b7a2eb97cb86641731eef282d562efa8239ac34aac0f5c28048cfdf3d5c060bf",
+          "text": "Start een sessie"
+        },
+        "/starter.body": {
+          "sourceHash": "6456ef6209d152122f0ec29b7c33140a2c0704ebd388a79c358404f39b399427",
+          "text": "Kies een ademhalingstechniek en druk op Start. Je kunt het tempo, geluid en haptische feedback aanpassen."
+        },
+        "/starter.primaryAction": {
+          "sourceHash": "dfb5718487322a54779c2e825b3068662f9f9da53c62c48e909bed37ce1fbb9f",
+          "text": "De ademhalingstimer openen"
+        },
+        "/starter.secondaryAction": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Bekijk technieken"
+        },
+        "/included.title": {
+          "sourceHash": "a441e0502556e206d117d44b4e8ca6bfb533cfe17a2f23706c5fbfd0da0dc525",
+          "text": "Wat zit erbij"
+        },
+        "/included.items.0": {
+          "sourceHash": "58c5ee20d462163d4b7bce745c7a95b5a105ecd252859623266b96c3f1c28e29",
+          "text": "Box breathing (4-4-4-4) voor stress + focus"
+        },
+        "/included.items.1": {
+          "sourceHash": "6b806a44af046130a9950fb14ad28714c3de9ed57416ce49f5f931529c7813ff",
+          "text": "4-7-8-ademhaling voor slaap + ontspanning"
+        },
+        "/included.items.2": {
+          "sourceHash": "5f352a9f30378ecbd00f1827c8b30d456a064c0c3251e6e860c48b27ae40ecbe",
+          "text": "Coherente ademhaling (~5–6 ademhalingen per minuut) voor HRV-training"
+        },
+        "/included.items.3.linkLabel": {
+          "sourceHash": "2b19c9c60b3f04181e98f2689fd35e98a5bc1c9cb624d1bad627ffa201776993",
+          "text": "Fysiologische zucht"
+        },
+        "/included.items.3.suffix": {
+          "sourceHash": "e87c271c51605a977e6f007e54ea3ef7270020e70d9f789fb6b4287b71075160",
+          "text": "om bij spanning even rustig te ademen"
+        },
+        "/included.action": {
+          "sourceHash": "98b18f5ff97f705b34253ecc8d4dc445e2467b1a97f20b0efc7af3a565477ec3",
+          "text": "Ontdek gidsen per doel →"
+        },
+        "/features.items.0.title": {
+          "sourceHash": "6c582b62e0e5aa05647388bd045f2e3e5e7f51f479d00d9df592634c8088a22b",
+          "text": "Snel"
+        },
+        "/features.items.0.body": {
+          "sourceHash": "50173a999bc3f9a808bf73fc05961372fae312e56bf6eb83ae5abbf17eff1f7e",
+          "text": "Open de timer en begin meteen met je oefening."
+        },
+        "/features.items.1.title": {
+          "sourceHash": "2e5c49b6c0020e667dd0c1a8b9380d5df09603e85eec3e8bc4ce0cd6086540af",
+          "text": "Aanpasbaar"
+        },
+        "/features.items.1.body": {
+          "sourceHash": "2b0639ff5819a430d46a4868a519347c465c0a5a282ca7cf464d32cd57c023fc",
+          "text": "Kies het tempo en de instellingen die prettig voelen."
+        },
+        "/features.items.2.title": {
+          "sourceHash": "abf121bd7e8a59d3e0a8254dcb902d66aa2e00945f0407c69acce80aefb87cfd",
+          "text": "Onderbouwd met bronnen"
+        },
+        "/features.items.2.body": {
+          "sourceHash": "170857406209e592c76388e82a6378050c541322748e676867555c93fc45116b",
+          "text": "In elke gids vind je de stappen, wanneer je beter kunt overslaan en verwijzingen naar onderzoek."
+        },
+        "/popularTimers.title": {
+          "sourceHash": "074bc85cc9c5298b5b77fa3da17046ea9178f44d0bd46ff9df9c04e4ceacdaff",
+          "text": "Populaire ademhalingstimers"
+        },
+        "/popularTimers.intro": {
+          "sourceHash": "750d53ec9352fedfcddd4eba2facbe14ca05dd7532884bbce1fa8f4caff12f9d",
+          "text": "Kies een timer en begin meteen in je browser."
+        },
+        "/popularTimers.links.0.label": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "App voor box breathing"
+        },
+        "/popularTimers.links.1.label": {
+          "sourceHash": "5cbad754c09c71b816a09d0f9eb8aa86b1affd253a4fbae0fb3a69e34dd261fa",
+          "text": "4-7-8-ademhalingstimer"
+        },
+        "/popularTimers.links.2.label": {
+          "sourceHash": "699f0a1a14f6b056bc2dfa44210fe7664924f17632ddf579efc748da6cfb4614",
+          "text": "Coherente ademhaling (HRV)"
+        },
+        "/popularTimers.links.3.label": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "Ademhalingsoefening van 2 minuten"
+        },
+        "/goals.title": {
+          "sourceHash": "6d107805128f9fabcd2a4fed53e0c09428ff559dd6f19d12f8a9393d2329044a",
+          "text": "Ontdek per doel"
+        },
+        "/goals.intro": {
+          "sourceHash": "0c00c0cb19c9e00673d374f21f0f28ffacbf70ebf20b73ee2555c80295e71dc8",
+          "text": "Kies een korte oefening om op adem te komen, een gids voor herstel na het hardlopen of een gevorderde techniek."
+        },
+        "/goals.links.0.label": {
+          "sourceHash": "72db1f032fe0ae0c252f16170360cb32824dd0b0f59c3328e664774867dae9a6",
+          "text": "2 minuten op adem komen"
+        },
+        "/goals.links.1.label": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "Ademhalen bij het hardlopen"
+        },
+        "/goals.links.2.label": {
+          "sourceHash": "a5c336dd358375539e062b18bf3f8f5a47bf3432519e6ae1fda1788e0bab0823",
+          "text": "Tummo-ademhaling"
+        },
+        "/visualizer.title": {
+          "sourceHash": "4969a08dcdb31e574f9fde8cd018483da4392921277f061210a6cd706ff19a59",
+          "text": "Ademhalingstimer"
+        },
+        "/visualizer.body": {
+          "sourceHash": "f9f8794207b0a1011a246c9eb28ada73bcfe6dff0dcd16a99420ba2ca21a6ebb",
+          "text": "Wil je alle 10 technieken zien met een interactieve visuele gids? Probeer de volledige ademhalingstimer."
+        },
+        "/visualizer.action": {
+          "sourceHash": "5377fa11d65190cb948b49c2ac36b34938f9e70f1f261e2bf78fadb76f3962c1",
+          "text": "Ademhalingstimer openen"
+        },
+        "/install.title": {
+          "sourceHash": "57bf2d8520617c65ea9db0ece8e194ab0c3c5c893536ccea7122f37622d31650",
+          "text": "Kan ik de timer als app gebruiken?"
+        },
+        "/install.body": {
+          "sourceHash": "ff67d478f39889f528ccd6ff317d9bc7cd93431de9a5e0cb37f441369b84bea8",
+          "text": "Open het menu van je browser en kies de optie om de timer aan je beginscherm toe te voegen. Tik daarna op het pictogram om de timer in een eigen venster te openen."
+        },
+        "/install.action": {
+          "sourceHash": "efc0b9cac29557611737fc20fbd9c2ed47da6d66f8dcf3cee85f1c7f262644fc",
+          "text": "Privacybeleid →"
+        }
+      },
+      "coherent-breathing-app": {
+        "/metadata.title": {
+          "sourceHash": "99520d41423c2de568ce6e18b804186e0f6fc3e36c80959322160d8b1d2a8cdd",
+          "text": "Gratis app voor hartcoherentie (2026) | Begin meteen"
+        },
+        "/metadata.description": {
+          "sourceHash": "7f371af231a2e1ce50eb13bb52cb0b53ac0f7337603d3352bbb03d5c23761ec9",
+          "text": "Train je HRV met de gratis app voor hartcoherentie. De timer begeleidt je bij 5-6 ademhalingen per minuut. Begin zonder download of account."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "8feb9150c8384e425fc6716bc131390261f3363a49d197ff0138b7fd3ae0cfe8",
+          "text": "App voor hartcoherentie | Gratis online ademhalingstimer"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "865890ddda624d8c76da7c513769287efe0c2629253448f3a4d5407d4282da9d",
+          "text": "Train je HRV met een gratis timer voor coherente ademhaling, op 5-6 ademhalingen per minuut. Begin zonder download of account."
+        },
+        "/metadata.twitterTitle": {
+          "sourceHash": "4e7308b62294d2592e72d72ae393980ba6f6250c05bdf93cb20c561cc6e1cd85",
+          "text": "Gratis app voor hartcoherentie, zonder download"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "8d0bf6180b6a5e0082d16c3aae7c3cabe1031ec5499e8f2e40f2da433a48b753",
+          "text": "Train je HRV meteen met de gratis timer voor coherente ademhaling in je browser. Geen account nodig."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "7ce6533f9950c4aa151ca1c78f026c2c476dd5ca8de569b8583c89bda9264b9e",
+          "text": "App voor coherente ademhaling met gratis online timer"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Home"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "1117807f6e7505676f935575afa395db672835edea3bbc7059f1abca19f073e0",
+          "text": "App voor coherente ademhaling"
+        },
+        "/faq.items.0.question": {
+          "sourceHash": "3ee57189ca794bc5dd99b36673c4bf674832acae7ea9e06845e4c07a131611cb",
+          "text": "Wat is coherente ademhaling?"
+        },
+        "/faq.items.0.answer": {
+          "sourceHash": "d0a0420594eae47ba5cdb58b4065e6f4ea74a5f75206e053b13d0af23eb4d63b",
+          "text": "Coherente ademhaling is een techniek waarbij je ademt met een specifiek ritme (meestal rond de 5-6 ademhalingen per minuut) met gelijke inademings- en uitademingstijden. Dit ritme, vaak de resonantiefrequentie genoemd, maximaliseert de hartslagvariabiliteit (HRV) en bevordert een optimale balans in het autonome zenuwstelsel."
+        },
+        "/faq.items.1.question": {
+          "sourceHash": "a0ff813bc2594a34d841dce429e422903053d51bb8973d5c8eadb73705e48562",
+          "text": "Wat is HRV-ademhaling?"
+        },
+        "/faq.items.1.answer": {
+          "sourceHash": "7dfdd6c6c418f920412a6b481452c1f1cda527c75eb1388ac029fef5108569b7",
+          "text": "HRV-ademhaling verwijst naar ademhalingstechnieken die zijn ontworpen om de hartslagvariabiliteit te verhogen, de variatie in tijd tussen hartslagen. Een hogere HRV duidt op een flexibel, veerkrachtig zenuwstelsel en wordt in verband gebracht met een betere stressbestendigheid, cardiovasculaire gezondheid en emotionele regulatie. Coherente ademhaling is een van de meest effectieve methoden voor HRV-training."
+        },
+        "/faq.items.2.question": {
+          "sourceHash": "d44860a1a30289cfa390cb2cd5a78f5dcac284113316948e89404f0339b9dd4b",
+          "text": "Hoe vaak moet ik coherente ademhaling doen?"
+        },
+        "/faq.items.2.answer": {
+          "sourceHash": "7764f97d52a5e6203d8e6b4ecc147318ac91a19c1a92047b9311949a79f2dc1d",
+          "text": "Probeer dagelijks 5 minuten te oefenen. Vind je een langere sessie prettig, neem dan 10–20 minuten. Kies vooral een duur die je makkelijk in je dag kunt inpassen."
+        },
+        "/faq.items.3.question": {
+          "sourceHash": "4f909a1252c679a0be232829a14032e08af8a481eb84e9d6cbc908de1199fce8",
+          "text": "Wat is de beste ademhalingsfrequentie voor HRV?"
+        },
+        "/faq.items.3.answer": {
+          "sourceHash": "d0acd1aa2703e7ccc9f170368f0e2bfeca26412cb6ffbfc67d078b69c554b09c",
+          "text": "Bij de meeste mensen ligt de resonantiefrequentie tussen 4,5 en 6,5 ademhalingen per minuut. Een tempo van 5,5 ademhalingen per minuut komt vaak voor: ongeveer 5,5 seconden in en 5,5 seconden uit. Jouw resonantiefrequentie is het tempo waarbij je HRV-amplitude het grootst is. Begin met 5-6 ademhalingen per minuut en kijk welk tempo je prettig kunt volhouden."
+        },
+        "/faq.items.4.question": {
+          "sourceHash": "b8abd6faaa497c26eeaed09093b09d405e94d98eb846b69f35684cde31f587ab",
+          "text": "Is coherente ademhaling beter dan box breathing?"
+        },
+        "/faq.items.4.answer": {
+          "sourceHash": "3c7e89d7b428fb3db17863b66fa5b6e918c893a21662405676195f7a2d7b83f7",
+          "text": "Bij coherente ademhaling adem je even lang in als uit, zonder pauzes. Sommige mensen houden dat prettig 10 minuten of langer vol. Bij box breathing wissel je in- en uitademen af met adempauzes. Probeer welk ritme bij je past."
+        },
+        "/faq.items.5.question": {
+          "sourceHash": "ea666974f631dd14e05fc76fbffd67dc27cf5fc7e7884d58b3f5776050d25a0e",
+          "text": "Kan coherente ademhaling helpen bij angst?"
+        },
+        "/faq.items.5.answer": {
+          "sourceHash": "200a169e5b9c850a208355ed42630843eea404dd3f348bddbf4c9f3e0e7faf22",
+          "text": "Rustig en gelijkmatig ademen kan prettig zijn bij spanning. Geef het tijd en forceer het ritme niet. Wil je iets korts proberen, dan is er ook de 4-7-8-ademhaling."
+        },
+        "/schemaFaq.items.6.question": {
+          "sourceHash": "a5f1a510dd00b3d20780b46b48b6e2eeb1584a2b7efe9eb862b313a21836cafc",
+          "text": "Is er verschil tussen coherente ademhaling en hartcoherentie?"
+        },
+        "/schemaFaq.items.6.answer": {
+          "sourceHash": "2b0eb57959d8b9a09e87b288a9bcd8e52d0ba7deae12c04cc4df0adfe6a592fc",
+          "text": "Beide termen verwijzen naar dezelfde techniek. ‘Coherente ademhaling’ benoemt de samenhang die tijdens de oefening ontstaat. ‘Hartcoherentie’ legt de nadruk op de afstemming tussen hart en hersenen. Je komt ook ‘resonantieademhaling’ en ‘HRV-ademhaling’ tegen. Al deze termen slaan op dezelfde techniek met 5-6 ademhalingen per minuut."
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "DEEP BREATHING EXERCISES"
+        },
+        "/hero.updated": {
+          "sourceHash": "4db0123914ddbd6724201a14f5298b84edefaa125903a6be47868c79bd2f09d0",
+          "text": "Bijgewerkt in februari 2026"
+        },
+        "/hero.title": {
+          "sourceHash": "360292935b28c7184d0ed0221f3c8f1c431fd73401e77e50da0240e10853bcb6",
+          "text": "App voor hartcoherentie en HRV"
+        },
+        "/hero.intro": {
+          "sourceHash": "b3bc3775a5adbee10d546e5a025e48db5ddc8ee99cdf68ed41b6be4ad2401c07",
+          "text": "Train je HRV met een gratis timer voor coherente ademhaling. Adem even lang in als uit. Mik op ongeveer 5–6 ademhalingen per minuut: 5–6 seconden in en 5–6 seconden uit. Geen download of account nodig."
+        },
+        "/starter.title": {
+          "sourceHash": "e4c119e5334d407bf89b94de88ca2308746aaafa4eeda94d5cfb49301b4c2173",
+          "text": "Start de trainer"
+        },
+        "/starter.body": {
+          "sourceHash": "447379228d9ad36421c860fb649feeb525004a85997a9e7f4358e3fc9494b4d9",
+          "text": "Tik op Start en volg de animatie. Adem rustig en licht. Kies een tempo dat prettig voelt."
+        },
+        "/starter.primaryAction": {
+          "sourceHash": "20b7be85cc1a9fb51b8965990ff201a95ecad4ae86eb3ee217e89acc6f423f26",
+          "text": "Start de oefening"
+        },
+        "/starter.secondaryAction": {
+          "sourceHash": "5073f7042008340bc8b18396f56f04cc8200ef423fbafb916f34a1ba7772cd0c",
+          "text": "Bekijk de volledige app"
+        },
+        "/settings.title": {
+          "sourceHash": "e968c53639ad0fd3a36af57be146c40f598db84ba917cd2e9ed63bb0dd9ceccc",
+          "text": "Voorgestelde instellingen"
+        },
+        "/settings.intro": {
+          "sourceHash": "bbf0c738c5e2e081098302e4204dca0252816e9db61dbd42a57a042602909183",
+          "text": "Gebruik deze tijden als uitgangspunt. Pas ze aan tot je prettig kunt doorademen."
+        },
+        "/settings.items.0": {
+          "sourceHash": "62e6bf1994474da253166c3b2317a7d0211bf9fe5bac7a7643eff2f810c31327",
+          "text": "Om te beginnen: 5 s in, 5 s uit (6 ademhalingen per minuut)"
+        },
+        "/settings.items.1": {
+          "sourceHash": "2625c5c886d205121a8530d43227ddab19d4c7669ba9d1e7e868d063e28e76f9",
+          "text": "Gebruikelijk: 5,5 s in, 5,5 s uit (~5,5 ademhalingen per minuut)"
+        },
+        "/settings.items.2": {
+          "sourceHash": "f250ddc22ec09dfb39bb7d2971a527935f2b9d198df686c9c0ea60c8c2fdf4a9",
+          "text": "Iets lichter: 4,5 s in, 4,5 s uit (~6,7 ademhalingen per minuut)"
+        },
+        "/settings.items.3": {
+          "sourceHash": "b4d91c32440f8175686eea3cacc5e834407186ff9f55ff7c6a9828e67a102c7e",
+          "text": "Word je duizelig of krijg je tintelingen? Adem lichter en rustiger, maak je sessie korter of oefen met een iets hoger tempo."
+        },
+        "/settings.action": {
+          "sourceHash": "7846f1a30ddf9ac26df32dc88ccfeb58697cf61f3b4cd585aba618deab38b91a",
+          "text": "Bekijk de stappen →"
+        },
+        "/definition.paragraphs.0": {
+          "sourceHash": "85c7bf38d30f91bc624555266fcf529822668650998a17c64605d263132646da",
+          "text": "Coherente ademhaling is een gestructureerde ademhalingstechniek waarbij je ademt met een tempo van ongeveer 5-6 ademhalingen per minuut, met gelijke duur voor inademen en uitademen. Dit specifieke ademhalingsritme (ongeveer 10-12 seconden per ademhalingscyclus) stelt je ademhaling in lijn met je cardiovasculaire ritmes, wat een staat van “coherentie” in je autonome zenuwstelsel creëert."
+        },
+        "/definition.paragraphs.1": {
+          "sourceHash": "adf173d9bd59fbc6fa0d61f9b1e08c4ec16111f2785168988778f28153f17763",
+          "text": "De techniek werd ontwikkeld door onderzoekers die bestudeerden hoe de hartslagvariabiliteit (HRV) en de resonantiefrequentie van het cardiovasculaire systeem werken. Wanneer je ademt op je resonantiefrequentie (wat voor de meeste mensen tussen 4,5-6,5 ademhalingen per minuut valt), bereikt je hartslagvariabiliteit zijn maximale amplitude. Dit creëert optimale omstandigheden voor flexibiliteit en veerkracht van het zenuwstelsel."
+        },
+        "/definition.paragraphs.2": {
+          "sourceHash": "321766758d1b82edc449bf66d054b918e875ffba8c56de9842bfad5c327bfcd5",
+          "text": "In tegenstelling tot technieken met adempauzes (zoals box breathing of 4-7-8), gebruikt coherente ademhaling continue, vloeiende ademhaling zonder pauzes. Dit maakt het ideaal voor langere oefensessies van 10-20 minuten, waar de meest significante voordelen naar voren komen. De eenvoud van het patroon (gewoon gelijke in- en uitademing) stelt je in staat de oefening vol te houden zonder spanning of ongemak."
+        },
+        "/definition.paragraphs.3": {
+          "sourceHash": "f5f6f3e3c22e0aaf983c12d78c23adb38d2cafff380c2beca44148b20df41005",
+          "text": "Coherente ademhaling wordt ook 'resonantiefrequentie ademhaling', 'HRV-ademhaling' of '0,1 Hz ademhaling' genoemd (omdat 6 ademhalingen per minuut overeenkomt met een frequentie van 0,1 Hz). Het wordt breed gebruikt in biofeedbacktherapie, sportpsychologie en stressmanagementprogramma's."
+        },
+        "/benefits.title": {
+          "sourceHash": "35bc48dfbd27a8e48a62142d195f95231a4fb54ce44bfaa860f8462a7e68c7e2",
+          "text": "Voordelen van coherente ademhaling"
+        },
+        "/benefits.intro": {
+          "sourceHash": "228c16007ba0eaad3a9c1e879634ebb3869e2d25339e7acd6cefa373ffffe266",
+          "text": "Coherente ademhaling biedt verschillende wetenschappelijk onderbouwde voordelen, met name voor de gezondheid van het autonome zenuwstelsel:"
+        },
+        "/benefits.items.0.label": {
+          "sourceHash": "c8772dfd10de6a0ab066fb07df12dd32fbf51983fd3c3a90d0602387cd656537",
+          "text": "Verhoogt de hartslagvariabiliteit (HRV):"
+        },
+        "/benefits.items.0.body": {
+          "sourceHash": "80f0fd56c082d92e316bf90b99870a5c79133439e0d6102ce6d22e941eb585a9",
+          "text": "Regelmatige oefening verbetert de HRV aanzienlijk, een belangrijke indicator van stressveerkracht, cardiovasculaire gezondheid en zenuwstelselflexibiliteit. Een hogere HRV wordt geassocieerd met betere gezondheidsuitkomsten in vrijwel alle systemen."
+        },
+        "/benefits.items.1.label": {
+          "sourceHash": "c91fa33a3a36a340fefc967781a52c500bd6cb915bd36bb3c04fc1f86f1f5974",
+          "text": "Verbetert de stressveerkracht:"
+        },
+        "/benefits.items.1.body": {
+          "sourceHash": "03c66d7c24de227f3da1e057dcb4036b8c334b8472776096f69adf6b3b824f93",
+          "text": "Door je autonome zenuwstelsel te trainen om soepel te schakelen tussen activatie en ontspanning, bouwt coherente ademhaling je vermogen op om met stress om te gaan zonder overweldigd te raken."
+        },
+        "/benefits.items.2.label": {
+          "sourceHash": "97dff78b33be66e0827d7b134bbaf3359252b57bb45257ee40be7ab38c236e01",
+          "text": "Vermindert angst en depressie:"
+        },
+        "/benefits.items.2.body": {
+          "sourceHash": "c349a105acb7639d42576d731f4b66e079a1a45d66b20940e04937fe5c4d01a6",
+          "text": "Meerdere studies hebben aangetoond dat regelmatige resonantiefrequentie ademhaling de symptomen van angst en depressie significant kan verminderen, vaak net effectief als medicatie, maar zonder bijwerkingen."
+        },
+        "/benefits.items.3.label": {
+          "sourceHash": "af4f42ade3e9c184c009f0794f425e44ecce57990887d9fc4658b9295de3b905",
+          "text": "Ademhaling en bloeddruk:"
+        },
+        "/benefits.items.3.body": {
+          "sourceHash": "5181c4277caef00d5fee46aa0a1c26fd4703b658a60625743b08e8aabdea9a96",
+          "text": "Regelmatige oefening kan de bloeddruk, zowel systolisch als diastolisch, verlagen bij mensen met hypertensie, soms zelfs de noodzaak voor medicatie wegnemen (onder medisch toezicht)."
+        },
+        "/benefits.items.4.label": {
+          "sourceHash": "2797e701b6fa3606a94f9d6dc9ac6be33b45cbddc2ab7802b259dc0b81a0e2c5",
+          "text": "Verbetert emotionele regulatie:"
+        },
+        "/benefits.items.4.body": {
+          "sourceHash": "f8b3f460f7b0e5a6938824d02a176a78ff23f9f1fff9a9d17e292aafecb0bbad",
+          "text": "Door de verbinding tussen je hart en brein (de 'hart-brein-as') te versterken, verbetert coherente ademhaling je vermogen om emotioneel in balans te blijven tijdens uitdagende situaties."
+        },
+        "/benefits.items.5.label": {
+          "sourceHash": "75becada84afdd3ba4501514b6814fffc1183c3f571848491ef14b81ea91bb1f",
+          "text": "Verbetert atletisch herstel:"
+        },
+        "/benefits.items.5.body": {
+          "sourceHash": "dca92502ff7f854c4c86dbad0ad8619bcf3f8c2eb5a7e8e3be2b89a86100170f",
+          "text": "Atleten gebruiken coherente ademhaling om het herstel tussen trainingssessies en wedstrijden te verbeteren. Een hogere HRV wordt in verband gebracht met beter herstel en paraatheid om te presteren."
+        },
+        "/benefits.items.6.label": {
+          "sourceHash": "02bab062502035cbd9cef6badb1cde81f388f6d0733683e40d40acb6ec59483a",
+          "text": "Ondersteunt betere slaap:"
+        },
+        "/benefits.items.6.body": {
+          "sourceHash": "8cea80431d2d09d68e948dc9313949cd68a70e87a377d1ba23dce91e2c48b830",
+          "text": "Regelmatige oefening verbetert de slaapkwaliteit door het autonome zenuwstelsel in balans te brengen en nachtelijk ontwaken te verminderen. Veel beoefenaars melden makkelijker in slaap vallen en minder wakker worden gedurende de nacht."
+        },
+        "/mechanism.title": {
+          "sourceHash": "c52cad2b2a042756ddb36eafbfc77789e6b92b007ed8f4f4f0eb988854abcdc3",
+          "text": "Hoe coherente ademhaling werkt"
+        },
+        "/mechanism.paragraphs.0": {
+          "sourceHash": "b06c592471e3f215dc33f409cfe6fc06394716b04b2dd43bba276c18e943ffc2",
+          "text": "Coherente ademhaling werkt door meerdere fysiologische ritmes in je lichaam te synchroniseren: voornamelijk je ademhaling, hartslag en bloeddruk. Deze synchronisatie vindt plaats op wat de 'resonantiefrequentie' wordt genoemd, meestal rond de 5-6 ademhalingen per minuut voor de meeste volwassenen."
+        },
+        "/mechanism.paragraphs.1": {
+          "sourceHash": "d5de142e42ba172922893fe11db2a8dac1a70d2e0efc09bd52cd32d8b7806269",
+          "text": "Wanneer je ademt, versnelt je hartslag van nature licht tijdens de inademing en vertraagt deze tijdens de uitademing. Dit wordt ademhalingssinusritmische arytmie (RSA) genoemd en is een teken van een gezonde autonome functie. Op je resonantiefrequentie bereikt deze hartslagoscilatie zijn maximale amplitude. Je HRV staat op zijn hoogtepunt."
+        },
+        "/mechanism.paragraphs.2": {
+          "sourceHash": "e7e253cf41fc741a586e91c87d165ae96a92b74a0ca6782f3469cceb9a8036a0",
+          "text": "Tijdens de oefening kan je hartslag sterker meebewegen met je ademhaling. Daardoor stijgt je gemeten HRV. Zo'n meting tijdens een sessie zegt iets anders dan je HRV in rust."
+        },
+        "/mechanism.paragraphs.3": {
+          "sourceHash": "b25e92e955c86aecd08276125bc2b5274d39f1548ccb07c0650e4a21aaa4b5fd",
+          "text": "Bij coherente ademhaling duren in- en uitademen even lang. Bij 4-7-8 is de uitademing juist langer. Onderzoekers gebruiken HRV-biofeedback om te kijken hoe regelmatig oefenen op de persoonlijke resonantiefrequentie doorwerkt in de regulatie van de hartslag."
+        },
+        "/mechanism.paragraphs.4": {
+          "sourceHash": "ce9d07707f813ace5e0679bb1ef059a332dbb8c4aebe7d05d9b707d6763c45d1",
+          "text": "De oefening stimuleert ook je nervus vagus, de hoofdzenuw van het parasympathische systeem, die van je hersenstam door je borstkas en buik loopt. Een goed getrainde nervus vagus wordt in verband gebracht met betere emotionele regulatie, minder ontsteking, verbeterde spijsvertering en zelfs betere sociale verbinding."
+        },
+        "/mechanism.paragraphs.5": {
+          "sourceHash": "a8cb26070ee6086097ff96ed00c7326f75af42897ac6c1ba1407b94db36670be",
+          "text": "Misschien wel het belangrijkste: het trainingseffect is cumulatief. Hoewel één sessie kalmerend aanvoelt, gebeurt de echte magie met consistente dagelijkse oefening. Studies tonen aan dat 10-20 minuten per dag gedurende 4-8 weken significante, meetbare verbeteringen in HRV en veerkracht tegen stress oplevert die zelfs blijven bestaan als je niet actief oefent."
+        },
+        "/practice.title": {
+          "sourceHash": "02928fec2168df5a58957e34d6967b2107421ba8ef8bb0834226f81ae4110c04",
+          "text": "Wanneer coherente ademhaling oefenen"
+        },
+        "/practice.intro": {
+          "sourceHash": "0a4cd9aedaee9f949edac491558de3778f423fa47f627b4a55a5862ca06c538f",
+          "text": "Coherente ademhaling is het beste te gebruiken als dagelijkse trainingsoefening in plaats van als acute interventie:"
+        },
+        "/practice.items.0.label": {
+          "sourceHash": "c0486670cdffb5afd6c3bc8b11effd8cd9234f6df430aaabea72d0c182ff6b2a",
+          "text": "Dagelijkse HRV-training:"
+        },
+        "/practice.items.0.body": {
+          "sourceHash": "3f75ea1aebf880196e97b327f8d1b35c17f54b90e1a85ea2ccd1c33efe6f2999",
+          "text": "Dit is het primaire gebruik. Oefen 10-20 minuten per dag om langdurige veerkracht tegen stress en de gezondheid van het autonome zenuwstelsel op te bouwen. 's Ochtends is ideaal voor veel mensen, omdat het een gebalanceerde toon voor de dag zet."
+        },
+        "/practice.items.1.label": {
+          "sourceHash": "f90b69c93880ef3b182f7be10cf94df16d989c7ac7b75b45f320a6edd20d9b53",
+          "text": "Voor meditatie:"
+        },
+        "/practice.items.1.body": {
+          "sourceHash": "52831f6b317bb1d74e3170280967bbc687f2928075dce2f3f23668e0196f31b2",
+          "text": "Gebruik 5-10 minuten coherente ademhaling als warming-up voor meditatie. De oefening kalmeert de mentale ruis en maakt het makkelijker om in stilte te komen."
+        },
+        "/practice.items.2.label": {
+          "sourceHash": "3046b52a4573bef748f9d076cc509571dbd6b1a537b26fddae2115f721985475",
+          "text": "Tijdens werkpauzes:"
+        },
+        "/practice.items.2.body": {
+          "sourceHash": "c71079d0f764963317112223d86fc2d12d3c34f39c63cf64844820de8a1a953b",
+          "text": "Neem 5 minuten durende pauzes met coherente ademhaling tussen taken of vergaderingen om je zenuwstelsel te resetten en je focus gedurende de dag te behouden."
+        },
+        "/practice.items.3.label": {
+          "sourceHash": "b67d211a469304e244e1a6aacab85bb92a7a024624db9beeae4af86ae09d9ea5",
+          "text": "Na sporten:"
+        },
+        "/practice.items.3.body": {
+          "sourceHash": "d5ae8bf901d3915616dd79ada7509382a02d8e339b27c88a672132ce2f46efe3",
+          "text": "Gebruik coherente ademhaling na training of een wedstrijd om het herstel te versnellen. Atleten volgen vaak hun HRV om de herstelfase te monitoren."
+        },
+        "/practice.items.4.label": {
+          "sourceHash": "a0e30b85e6bcd8871b03070baa688937a1d5484dab78866401d399b68fa8f603",
+          "text": "Avondlijke ontspanning:"
+        },
+        "/practice.items.4.body": {
+          "sourceHash": "33cf70c342cd093d8861edfaf2827a514cc120bc7b465edc1eb1a111b0d8faf2",
+          "text": "Oefen 's avonds 10-15 minuten om van werkmodus naar rustmodus te schakelen. Dit kan de slaapkwaliteit verbeteren zonder dat het specifiek een slaaptechniek is."
+        },
+        "/practice.items.5.label": {
+          "sourceHash": "2d480206dfda200d5e5126a02aa3e189f301a7c981ac410fbb3f641f48255f8e",
+          "text": "Omgaan met chronische stress:"
+        },
+        "/practice.items.5.body": {
+          "sourceHash": "0f77ace122193871bc403ccafa6a820614650bcae7649b9cc39052a0d904c993",
+          "text": "Als je te maken hebt met aanhoudende stress, angst of burn-out, is coherente ademhaling een van de meest wetenschappelijk onderbouwde oefeningen om veerkracht op te bouwen over tijd."
+        },
+        "/practice.items.6.label": {
+          "sourceHash": "9fd87d65fef1411cb522812cc968ed5122638039e73470507a93a591b7bf310b",
+          "text": "Met HRV-tracking:"
+        },
+        "/practice.items.6.body": {
+          "sourceHash": "cf6790dc62d83cce6ece17db871dfce4f1a2ceacab527a11533a65bc6b209dbf",
+          "text": "Als je een HRV-tracker of -app gebruikt, kun je coherente ademhaling oefenen terwijl je je HRV in real-time monitort om je persoonlijke resonantiefrequentie te vinden."
+        },
+        "/practice.note.label": {
+          "sourceHash": "2088e41830a5c1d4cb4f0f0d03113b45fadf8451f85b25f8d94a99242abed47e",
+          "text": "Als vasthouden niet prettig voelt:"
+        },
+        "/practice.note.body": {
+          "sourceHash": "f74672ee59e4f9ac8d82e8ce00553dd62bc2e72f4a9c5eca2a082e2ddbe8e33b",
+          "text": "Coherente ademhaling is een trainingsoefening die veerkracht opbouwt over tijd. Voor acute stress- of angstige verlichting kunnen technieken met nadruk op uitademen (zoals 4-7-8) of gestructureerde patronen (zoals box breathing) onmiddellijk effectiever zijn."
+        },
+        "/faq.title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Veelgestelde vragen"
+        },
+        "/faq.items.6.question": {
+          "sourceHash": "e198854202fcdcd9ffae36896e67ad0fe9253b8c1bd15f339a0a3674f7c7f93b",
+          "text": "Is het 'coherente' of 'coherentie' ademhaling?"
+        },
+        "/faq.items.6.answer": {
+          "sourceHash": "9d174e56ed3bff01382931b37becd92602d4e95f608ee1d1a690b298abe89736",
+          "text": "Beide termen verwijzen naar dezelfde techniek. 'Coherente ademhaling' is de meest gangbare naam en beschrijft de coherente staat die je bereikt. 'Coherentie ademhaling' of 'cardiale coherentie ademhaling' benadrukt de hart-hersenen coherentie die voortkomt uit de oefening. Je ziet het ook 'resonantie frequentie ademhaling' of 'HRV-ademhaling' genoemd. Alle beschrijven dezelfde techniek van 5-6 ademhalingen per minuut."
+        },
+        "/features.items.0.title": {
+          "sourceHash": "c334697b1b4abccad262ff5bde3d4ae865a940cf0dd53663a08eec542799cd7b",
+          "text": "HRV-gericht"
+        },
+        "/features.items.0.body": {
+          "sourceHash": "e47a7a9c8d2be5ab5aaa330ccf1488eee412be0334afd9b791fb68ed3038c968",
+          "text": "Coherente ademhaling richt zich op een langzame, gelijkmatige cadans die vaak de HRV tijdens sessies maximaliseert."
+        },
+        "/features.items.1.title": {
+          "sourceHash": "49962cd8bd31c1b9473f904948bde6d0fac83486449e4fd8782fd1e734e0036e",
+          "text": "Geen adempauzes"
+        },
+        "/features.items.1.body": {
+          "sourceHash": "0676eddeb4f4c5381de2d61b608ec51c038cc11c7f50ff407e084b0a59ef2388",
+          "text": "Gelijke inademing/uitademing cadans zonder vasthouden, eenvoudig en duurzaam."
+        },
+        "/features.items.2.title": {
+          "sourceHash": "a7fce452f998e6e2ca8bf644a1d2b654d7a78ba5f5f11f2b7ce65e348a511224",
+          "text": "Geschikt voor training"
+        },
+        "/features.items.2.body": {
+          "sourceHash": "d2b1a7b7c2d74432c38270bd3ae97dd394e0fcf07db58615b37a41243aeb9702",
+          "text": "Perfect voor dagelijkse sessies van 5–10 minuten. Korte sets werken ook tussen taken door."
+        },
+        "/comparison.title": {
+          "sourceHash": "ebc5341c54fa4229a51436ea54d6c37bbe92f0011d87a3ecbe86b7d488eccadf",
+          "text": "Coherente ademhaling vergeleken met andere technieken"
+        },
+        "/comparison.intro": {
+          "sourceHash": "ad64618eeeb4ffb4f28b0e0b51a2f1a2fcd905b899014540db604b56dbdad5a6",
+          "text": "Vergelijk ademhalingpatronen om het juiste voor je doelen te kiezen."
+        },
+        "/comparison.headers.technique": {
+          "sourceHash": "bf4043a9b3dff077edfe02f1f6addb18d8e03e9a73c4c04bd4579deeef375b77",
+          "text": "Techniek"
+        },
+        "/comparison.headers.pattern": {
+          "sourceHash": "4288ade73ff9d32824e931c858f11acab4e0a323e6b1da9bfbe124473a13ac5a",
+          "text": "Patroon"
+        },
+        "/comparison.headers.bestFor": {
+          "sourceHash": "22967648691b0b8c54e7b4023e8c08ea02f97e33063042966f0a4b9fe36d76f8",
+          "text": "Geschikt voor"
+        },
+        "/comparison.headers.duration": {
+          "sourceHash": "4fc52a3c4c558b517c463b22d86d0e3b9cfd4255c98fe3510f9075b37ab419c9",
+          "text": "Duur"
+        },
+        "/comparison.rows.0.technique": {
+          "sourceHash": "6a24540ac06a7d5db2055b38e27fc024c1f11aaeb4f9347ebeb7f0d560538671",
+          "text": "Coherent"
+        },
+        "/comparison.rows.0.pattern": {
+          "sourceHash": "cf3e08b8e0aecc85c05a53863cd46dca87168808bd9116ecfb112aaff55ef8e6",
+          "text": "5.5s inademen / 5.5s uitademen"
+        },
+        "/comparison.rows.0.bestFor": {
+          "sourceHash": "ccd5f33deec8fddd318040d2819da511c87108983513f06bf42519c386c680ae",
+          "text": "HRV-training, langdurige veerkracht"
+        },
+        "/comparison.rows.0.duration": {
+          "sourceHash": "d44e5bca393fb949b2e8fc7503028045a9aa4c6de0f437234882c928995015f5",
+          "text": "10-20 min per dag"
+        },
+        "/comparison.rows.1.technique": {
+          "sourceHash": "512fd3c6042cd1d9150d46fa59b5911a1f97b8275d73eb0a841daa31e93bd349",
+          "text": "Box"
+        },
+        "/comparison.rows.1.pattern": {
+          "sourceHash": "8aaf429cd85503b6e09121063c358327b7970bc8320fb530bd540a4aadde2eb5",
+          "text": "4-4-4-4"
+        },
+        "/comparison.rows.1.bestFor": {
+          "sourceHash": "a8d3bd144df9df89b891d01c800909eef0992cafb0089bdf75b6ec186b072ffd",
+          "text": "Acute stress, focus, structuur"
+        },
+        "/comparison.rows.1.duration": {
+          "sourceHash": "02c36ba975f4f8dfa28f3c38db415347151a71cccb16d4d8087b2e1c952c5d03",
+          "text": "2-5 min naar behoefte"
+        },
+        "/comparison.rows.2.technique": {
+          "sourceHash": "b7828a394d01e8b7596df9f2cca26428e28a14fb0a675c39834ff118c2eb0abb",
+          "text": "4-7-8"
+        },
+        "/comparison.rows.2.pattern": {
+          "sourceHash": "f49ccf3379b62d2ce3f0f2e2e791bb1a642cb85af182d6ae5c858168df0c0934",
+          "text": "4s inademen / 7s vasthouden / 8s uitademen"
+        },
+        "/comparison.rows.2.bestFor": {
+          "sourceHash": "8d75dc7b4c284ef41ab65e4b1acacb4773cb66e32d491586d6dc7c1662ec7d31",
+          "text": "Slaap, ontspanning, angst"
+        },
+        "/comparison.rows.2.duration": {
+          "sourceHash": "b72b2100eddd7db623fba13c2acf86d270ced11863629fce8b2572149f5dd573",
+          "text": "3-4 cycli voor het slapengaan"
+        },
+        "/comparison.rows.3.technique": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Fysiologische zucht"
+        },
+        "/comparison.rows.3.pattern": {
+          "sourceHash": "7f6d274ee3d15ffd4d6b52f23dcc5907d1635e8b236c973be7a7eebfbf09f049",
+          "text": "Dubbel inademen + lange uitademing"
+        },
+        "/comparison.rows.3.bestFor": {
+          "sourceHash": "9dac49e6528952e2ee530e0cc25ac12c25588ecb6d54716c6eac48e68bfac28b",
+          "text": "Directe stressverlichting, paniek"
+        },
+        "/comparison.rows.3.duration": {
+          "sourceHash": "2d06bb24869a69f63edad9957c98863f96b9b63c09ecd248aa4f23f6664f8dc3",
+          "text": "1-3 ademhalingen (30 sec)"
+        },
+        "/related.label": {
+          "sourceHash": "793086ec30e1fe4916451c47a0c9ecc76b1d63d8d65b709b03d70e60148b99a6",
+          "text": "Ontdek meer technieken"
+        },
+        "/related.cards.0.title": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Ademen met getuite lippen"
+        },
+        "/related.cards.0.body": {
+          "sourceHash": "2d8b3710c9bf185d7bf0b7b90fcddeb4ca3c44a7a5233105adf9579a1b1d1a85",
+          "text": "Uitademing-georiënteerd tempo om kortademigheid te verlichten en het lichaam te kalmeren."
+        },
+        "/related.action": {
+          "sourceHash": "aaefeb15dba1049f9e232401aa1729aa5582328b239ed15f7bdec1bd5cdf3c26",
+          "text": "Oefenen →"
+        },
+        "/related.cards.1.title": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Buikademhaling"
+        },
+        "/related.cards.1.body": {
+          "sourceHash": "5e758d186403efe6287b9e420fe579fa856a3cbdab906a4bc7223040b558feb5",
+          "text": "Basis diafragmatische ademhaling voor beginners."
+        },
+        "/related.cards.2.title": {
+          "sourceHash": "2b091f864c5ac2e61e584394ff747e4887567076def4301ddb2b7c8f7c05bda9",
+          "text": "Ujjayi (Ocean Ademhaling)"
+        },
+        "/related.cards.2.body": {
+          "sourceHash": "8f62f9910495d3daf9e81773139a679e519d870dc1900879ed5900466b428959",
+          "text": "Yoga-vriendelijke ademhaling voor vaste focus en kalmte."
+        },
+        "/related.cards.3.title": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Buteyko-methode"
+        },
+        "/related.cards.3.body": {
+          "sourceHash": "d0a935e71e833f526e228a43d0e38097f1c54a6f6f3e2c1871ab3457e9d81fa1",
+          "text": "Lichte neusademhaling om overmatig ademen te verminderen."
+        },
+        "/moreTools.title": {
+          "sourceHash": "46a6aec205b09db49365dc47616a006c69cc25104162a3a99449f6ab821bdbfc",
+          "text": "Meer ademhalingstools"
+        },
+        "/moreTools.intro": {
+          "sourceHash": "0b9cd941c0212bdc88a7619743643e5eba9d47280f42667051df7810d1903d35",
+          "text": "Wil je iets gestructureerder, korter, slaapgerelateerd of gericht op herstel? Probeer deze:"
+        },
+        "/moreTools.links.0.label": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "App voor box breathing"
+        },
+        "/moreTools.links.1.label": {
+          "sourceHash": "4843f7b941d95d1a84d615151bda00ff709390fa281e14db8bbb12379297b283",
+          "text": "4-7-8-timer"
+        },
+        "/moreTools.links.2.label": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "Ademhalingsoefening van 2 minuten"
+        },
+        "/moreTools.links.3.label": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "Ademhalen bij het hardlopen"
+        },
+        "/moreTools.links.4.label": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Bekijk technieken"
+        },
+        "/footer.safety": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Stop bij duizeligheid, tintelingen of druk op je borst. Zoek medische hulp als de druk op je borst aanhoudt."
+        },
+        "/footer.links.0.label": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Technieken"
+        },
+        "/footer.links.1.label": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Gidsen"
+        },
+        "/footer.links.2.label": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer.links.3.label": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Over deze site"
+        },
+        "/footer.links.4.label": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Over de oprichter"
+        },
+        "/footer.links.5.label": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Insluiten"
+        },
+        "/footer.links.6.label": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Privacy"
+        }
+      }
+    }
+  }
+}

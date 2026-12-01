@@ -1,9 +1,11 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export type BreathingVisualizerLocale =
   | "de-de"
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 export const VISUALIZER_TECHNIQUE_SLUGS = [
   "box",

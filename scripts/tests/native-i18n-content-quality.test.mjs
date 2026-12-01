@@ -84,15 +84,22 @@ test("confirmed migration defects stay corrected in generated bundles", async ()
 });
 
 test("trust-page structured data uses localized descriptions and breadcrumb labels", async () => {
-  const [abiPage, editorialPage, i18n] = await Promise.all([
+  const [abiPage, editorialPage, { getLocalizedHomeLabel }] = await Promise.all([
     readFile(join(repoRoot, "src/app/(site-en)/about/abi/abi-page.tsx"), "utf8"),
     readFile(join(repoRoot, "src/app/(site-en)/about/editorial-policy/editorial-policy-page.tsx"), "utf8"),
-    readFile(join(repoRoot, "src/i18n/index.ts"), "utf8"),
+    import("../../src/i18n/index.ts"),
   ]);
   assert.match(abiPage, /description: content\.metadata\.description/);
   assert.match(abiPage, /getLocalizedHomeLabel\(renderContext\.locale\)/);
   assert.match(editorialPage, /getLocalizedHomeLabel\(renderContext\.locale\)/);
-  for (const label of ["Inicio", "Início", "Accueil", "Startseite", "ホーム"]) {
-    assert.ok(i18n.includes(label), `missing localized Home label ${label}`);
+  const expectedLabels = [
+    ["es-ES", "Inicio"],
+    ["pt-BR", "Início"],
+    ["fr-FR", "Accueil"],
+    ["de-DE", "Startseite"],
+    ["ja-JP", "ホーム"],
+  ];
+  for (const [locale, label] of expectedLabels) {
+    assert.equal(getLocalizedHomeLabel(locale), label, `missing localized Home label ${label}`);
   }
 });

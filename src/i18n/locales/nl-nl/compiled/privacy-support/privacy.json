@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "title": "Privacybeleid van Deep Breathing Exercises",
+    "description": "Lees het privacybeleid van Deep Breathing Exercises over optionele accounts, het synchroniseren van je oefeningen, gebruiksanalyse en gegevensverwijdering.",
+    "socialTitle": "Privacybeleid van Deep Breathing Exercises",
+    "socialDescription": "Privacybeleid van Deep Breathing Exercises.",
+    "twitterTitle": "Privacybeleid van Deep Breathing Exercises",
+    "twitterDescription": "Privacybeleid van Deep Breathing Exercises.",
+    "imageAlt": "Privacybeleid"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "current": "Privacy"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Privacybeleid van Deep Breathing Exercises",
+    "intro": "Je kunt ademhalingsoefeningen doen zonder account. Als je inlogt, gebruiken we je gegevens alleen om de dienst aan te bieden en te verbeteren.",
+    "lastUpdated": "Laatst bijgewerkt op 11 juli 2026."
+  },
+  "sections": {
+    "collection": {
+      "title": "Welke gegevens verzamelen we?",
+      "body": "Je kunt als gast oefenen zonder je naam of e-mailadres op te geven. De mobiele app vraagt bij de eerste keer openen toestemming voor gebruiksanalyse. Zolang je geen toestemming geeft, verstuurt de app geen analysegebeurtenissen en maakt die geen analyse-ID aan. Geef je toestemming, dan stuurt de app via onze server basisgegevens over je gebruik naar GA4. Het gaat bijvoorbeeld om het begin en einde van sessies, de duur, de ademhalingsoefening en het platform. De app gebruikt hiervoor een willekeurige ID per installatie. Via Privacy in de app kun je de toestemming intrekken. Daarna stopt de gebruiksanalyse en verwijdert de app die ID. De app gebruikt geen advertentie-ID en vraagt geen toestemming om je te volgen."
+    },
+    "accounts": {
+      "title": "Optionele accounts en synchronisatie",
+      "body": "Als je inlogt met Apple of Google, ontvangen we je account-ID, je e-mailadres en de naam als de aanbieder die deelt. We bewaren je sessiegeschiedenis, totalen, je reeks aaneengesloten oefendagen en voorkeuren, zodat de gegevens op de website en op je telefoon gelijk blijven. Oefeningen die je doet terwijl je uitgelogd bent, blijven op je apparaat tot je inlogt."
+    },
+    "useAndShare": {
+      "title": "Hoe gebruiken en delen we gegevens?",
+      "body": "We gebruiken deze gegevens om de app te laten werken, je met je account te helpen, gebruik en prestaties te meten en fouten te herstellen. In de mobiele app meten we je gebruik pas als je toestemming geeft. Trek je die in, dan stopt de gebruiksanalyse en verwijdert de app de ID van je installatie. Dienstverleners helpen ons met inloggen, e-mail, gebruiksanalyse, hosting en gegevensopslag. We verkopen geen persoonsgegevens en gebruiken je ademhalingsgegevens niet voor advertenties."
+    },
+    "deletion": {
+      "title": "Je keuzes en het verwijderen van gegevens",
+      "beforeAction": "Je kunt de ademhalingsoefeningen als gast doen. Ben je ingelogd, open dan het accountmenu in de app of de pagina Jouw oefeningen op de website en kies",
+      "action": "Account verwijderen.",
+      "afterAction": "Na je bevestiging verwijderen we je account en de gesynchroniseerde oefengegevens definitief. Je kunt lokale gegevens verwijderen door de app te wissen of de sitegegevens in je browser te wissen."
+    },
+    "device": {
+      "title": "Functies van je apparaat",
+      "body": "Je apparaat maakt of speelt de geluiden en trillingen af. We gebruiken je microfoon, HealthKit, precieze locatie, contacten, foto's en advertentie-ID niet."
+    },
+    "thirdParty": {
+      "title": "Links naar andere websites",
+      "body": "Sommige pagina’s verwijzen naar extern onderzoek of andere bronnen. Die websites hebben een eigen privacybeleid."
+    },
+    "contact": {
+      "title": "Contact",
+      "intro": "Heb je vragen over privacy? Je kunt de makers bereiken via:",
+      "abiassiLabel": "De oprichter",
+      "darkmatterLabel": "Darkmatter",
+      "backLink": "Terug naar de ademhalingstimer →"
+    }
+  }
+}

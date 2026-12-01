@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type {
   Rw03AppContentByRoute,
   Rw03AppContentLocale,
@@ -88,7 +90,7 @@ type Publication = {
   coverage: Record<
     Rw03AppRoute,
     Record<
-      Rw03AppContentLocale,
+      Exclude<Rw03AppContentLocale, PipelineLocaleId>,
       {
         expectedMessages: number;
         resolvedMessages: number;
@@ -103,6 +105,8 @@ export async function loadRw03AppContent<R extends Rw03AppRoute>(
   route: R,
   locale: Rw03AppContentLocale,
 ): Promise<Rw03AppContentByRoute[R]> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "rw03-app-pages", route);
+
   const coverage = (publication as Publication).coverage[route][locale];
   if (
     !coverage.publishable ||

@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "title": "Ademhalingsoefeningen per doel | Slaap, angst en focus",
+    "description": "Zoek je een oefening om beter te slapen, bij angst of voor meer concentratie? Kies wat bij je past en volg het ritme van de gratis ademhalingstimer.",
+    "socialTitle": "Ademhalingsoefeningen per doel",
+    "socialDescription": "Gratis interactieve ademhalingsoefeningen voor slaap, angst, paniek, focus, sportprestaties, spreken voor een groep en meer.",
+    "twitterDescription": "Gratis interactieve ademhalingsoefeningen voor slaap, angst, paniek, focus, sportprestaties, spreken voor een groep en meer."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "useCases": "Toepassingen"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Ademhalingsoefeningen per doel",
+    "description": "Kies een situatie en volg een gids met uitleg per stap. Elke gids verwijst naar een passende ademhalingstimer."
+  },
+  "cards": {
+    "public-speaking": {
+      "title": "Ademhalingsoefeningen voor spreken in het openbaar",
+      "subtitle": "Bedwing plankenkoorts in 60 seconden met de techniek van de Navy SEALs"
+    },
+    "high-blood-pressure": {
+      "title": "Je bloeddruk verlagen met de 4-7-8-ademhaling",
+      "subtitle": "Een onderzochte ademhalingstechniek die bij regelmatig oefenen een gezondere bloeddruk kan helpen ondersteunen"
+    },
+    "sleep": {
+      "title": "4-7-8-ademhaling om beter te slapen",
+      "subtitle": "Het ‘natuurlijke kalmeermiddel’ van dr. Weil voor je zenuwstelsel"
+    },
+    "running": {
+      "title": "Ademhaling bij zijsteken en na het hardlopen",
+      "subtitle": "De fysiologische zucht voor hardlopers"
+    },
+    "anxiety": {
+      "title": "Bij angst: probeer 60 seconden box breathing",
+      "subtitle": "Het vaste ritme geeft je iets om op te letten als je gedachten blijven malen"
+    },
+    "panic-attacks": {
+      "title": "Een ademhalingsoefening van 30 seconden bij paniek",
+      "subtitle": "Probeer de fysiologische zucht als je de klachten van een eerdere paniekaanval herkent"
+    },
+    "focus": {
+      "title": "Coherente ademhaling voor concentratie: waar komt die 40% vandaan?",
+      "subtitle": "Adem 5 minuten rustig voor je aan een taak begint die concentratie vraagt"
+    },
+    "meditation": {
+      "title": "Kun je niet mediteren? Begin met coherente ademhaling",
+      "subtitle": "Een vast ademritme dat mediteren makkelijker maakt voor beginners"
+    },
+    "athletes": {
+      "title": "De fysiologische zucht tussen twee sets",
+      "subtitle": "Daalt je hartslag 2 keer zo snel? Lees wat bekend is over ademhaling tussen sets"
+    },
+    "pregnancy": {
+      "title": "Ademhalen bij angst tijdens je zwangerschap en als voorbereiding op de bevalling",
+      "subtitle": "Een aangepaste 4-7-8-oefening zonder je adem vast te houden"
+    },
+    "holiday-stress": {
+      "title": "In 30 seconden omgaan met stress tijdens de feestdagen",
+      "subtitle": "De fysiologische zucht voor drukke familiebijeenkomsten of als alle aandacht en prikkels je te veel worden"
+    },
+    "travel-anxiety": {
+      "title": "Ademhalingsoefeningen bij reisangst",
+      "subtitle": "Blijf kalm tijdens vluchten, vertragingen en drukte met coherente ademhaling"
+    },
+    "huberman": {
+      "title": "Ademhalingsprotocollen van Huberman Lab",
+      "subtitle": "De ademhalingstechnieken die dr. Huberman aanraadt, per doel"
+    },
+    "stress": {
+      "title": "Ademhalingsoefeningen bij stress",
+      "subtitle": "Kalmeer in 30 seconden met de fysiologische zucht"
+    },
+    "kids": {
+      "title": "Diepe ademhalingsoefeningen voor kinderen",
+      "subtitle": "Eenvoudige kalmerende technieken die kinderen overal kunnen gebruiken"
+    },
+    "pranayama": {
+      "title": "Pranayama: de volledige gids voor ademhaling bij yoga",
+      "subtitle": "Oeroude ademhalingsoefeningen voor het moderne leven"
+    },
+    "singing": {
+      "title": "Ademhalingsoefeningen om te zingen",
+      "subtitle": "Oefen ademsteun vanuit je middenrif, de basis van een krachtige zangstem"
+    },
+    "lung-capacity": {
+      "title": "Oefeningen voor je longcapaciteit",
+      "subtitle": "Maak je middenrif sterker en vergroot je ademkracht"
+    }
+  },
+  "cardAction": "Lees de gids →",
+  "techniques": {
+    "title": "Liever een techniek kiezen?",
+    "description": "Bekijk de ademhalingstechnieken en begin meteen met een begeleide sessie.",
+    "action": "Bekijk alle ademhalingstechnieken →"
+  }
+}

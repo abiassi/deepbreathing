@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent } from "@/i18n/generated/pipeline-loaders";
 import type { UseCasePageContent } from "@/data/use-case-pages";
 import publication from "../publication.json";
 import type { UseCaseChromeMessages, ForContentLocale, ForContentSlug, UseCaseRouteBundle } from "../types";
@@ -197,18 +198,21 @@ function assertPublishable(slug: ForContentSlug, locale: ForContentLocale) {
 }
 
 export async function loadUseCaseContent(slug: ForContentSlug, locale: ForContentLocale): Promise<UseCasePageContent> {
+  if (isPipelineLocale(locale)) return (await loadPipelineContent(locale, "use-cases", slug)).content;
   assertPublishable(slug, locale);
   const contentModule = await contentLoaders[`${locale}:${slug}`]();
   return contentModule.default as UseCasePageContent;
 }
 
 export async function loadUseCaseChrome(slug: ForContentSlug, locale: ForContentLocale): Promise<UseCaseChromeMessages> {
+  if (isPipelineLocale(locale)) return (await loadPipelineContent(locale, "use-cases", slug)).chrome;
   assertPublishable(slug, locale);
   const chromeModule = await chromeLoaders[`${locale}:${slug}`]();
   return chromeModule.default as UseCaseChromeMessages;
 }
 
 export async function loadUseCaseRoute(slug: ForContentSlug, locale: ForContentLocale): Promise<UseCaseRouteBundle> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "use-cases", slug);
   const [content, chrome] = await Promise.all([loadUseCaseContent(slug, locale), loadUseCaseChrome(slug, locale)]);
   return { chrome, content };
 }

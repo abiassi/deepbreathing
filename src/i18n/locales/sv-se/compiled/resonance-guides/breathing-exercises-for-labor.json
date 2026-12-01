@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Andning under förlossning | Gratis timer för värkar",
+    "description": "Öva på andning under förlossning med en gratis timer. Långsam andning kan hjälpa dig genom värkarna. Prova teknikerna som barnmorskor rekommenderar.",
+    "socialTitle": "Andning under förlossning för att hantera värkar",
+    "socialDescription": "Öva på andningstekniker som barnmorskor rekommenderar. Långsam andning kan hjälpa dig att behålla lugnet under värkar. Prova den kostnadsfria timern.",
+    "twitterTitle": "Andning under förlossning för att hantera värkar",
+    "twitterDescription": "Prova andningstekniker som barnmorskor rekommenderar. Behåll lugnet under värkarna med vår kostnadsfria timer.",
+    "imageAlt": "Andning under förlossning, hantera värkarna"
+  },
+  "runtime": {
+    "modeDisplayName": "4-7-8-andning"
+  },
+  "schema": {
+    "breadcrumbHome": "Hem",
+    "breadcrumbCurrent": "Andning under förlossning",
+    "articleHeadline": "Andning under förlossning för att hantera värkar",
+    "articleDescription": "Andningstekniker för värkar och förlossning som barnmorskor rekommenderar. Långsam andning kan hjälpa dig att hantera värkarna och behålla lugnet.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Vilken andningsteknik passar bäst under förlossningen?",
+        "answer": "Långsam, djup andning (4-6 sekunder in, 6-8 sekunder ut) kan hjälpa under förlossningen. En längre utandning aktiverar det parasympatiska nervsystemet, får kroppen att slappna av och gör det lättare att följa med i värken. Många barnmorskor rekommenderar att du andas in genom näsan och ut genom munnen under värkarna."
+      },
+      {
+        "question": "När ska jag börja öva inför förlossningen?",
+        "answer": "Börja öva minst 4-6 veckor före beräknad förlossning. Öva i 5-10 minuter om dagen tills rytmen känns naturlig. När förlossningen börjar kan du då följa rytmen utan att behöva tänka på tekniken."
+      },
+      {
+        "question": "Hur ska jag andas genom värkarna?",
+        "answer": "När en värk börjar, andas långsamt in genom näsan i 4-6 sekunder och andas sedan långsamt ut genom munnen i 6-8 sekunder. Låt utandningen vara längre än inandningen. Fortsätt i samma takt genom hela värken. Mellan värkarna andas du som vanligt och vilar."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Laddar andningsövningen"
+  },
+  "hero": {
+    "eyebrow": "VÄRKAR OCH FÖRLOSSNING",
+    "title": "Andning under förlossning",
+    "intro": "Långsam andning hjälper dig att slappna av när en värk kommer. Öva teknikerna som barnmorskor rekommenderar före beräknad förlossning, så att de känns naturliga när det är dags."
+  },
+  "updated": "Senast uppdaterad den 27 januari 2026",
+  "alert": {
+    "label": "Viktigt",
+    "body": "Guiden är till för information. Följ alltid råden från din barnmorska eller annan vårdpersonal utifrån din situation. Varje förlossning är olika, och ditt vårdteam vet vad som passar dig."
+  },
+  "starterGrid": {
+    "starter": {
+      "title": "Öva på andningen redan nu",
+      "body": "Långsam andning med längre utandning passar bra under förlossningen. Öva varje dag tills rytmen känns naturlig.",
+      "primaryAction": "Öva långsam andning",
+      "secondaryAction": "Andningsövningar under graviditeten"
+    },
+    "protocol": {
+      "title": "Andningsmönster under förlossningen",
+      "items": [
+        {
+          "label": "Andas in:",
+          "body": "Genom näsan i 4-6 sekunder"
+        },
+        {
+          "label": "Andas ut:",
+          "body": "Genom munnen i 6-8 sekunder, längre än inandningen"
+        },
+        {
+          "label": "Under en värk:",
+          "body": "Fortsätt i samma takt hela värken"
+        },
+        {
+          "label": "Mellan värkarna:",
+          "body": "Andas som vanligt och vila"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Därför spelar andningen roll under förlossningen",
+    "paragraphs": [
+      {
+        "text": "Kroppen arbetar hårt under förlossningen. Värkarna kan vara intensiva och det är lätt att spänna sig, hålla andan eller börja andas snabbt. Spänningen kan göra det svårare att följa med i värkarna."
+      },
+      {
+        "before": "Långsam, kontrollerad andning",
+        "strong": "aktiverar det parasympatiska nervsystemet",
+        "after": ", vilket hjälper musklerna att slappna av, sänker halterna av stresshormoner och gör det lättare att följa med i värkarna. Den längre utandningen är särskilt viktig. Den stimulerar vagusnerven, som kan lugna kroppen och dämpa smärtupplevelsen."
+      },
+      {
+        "text": "Studier visar att kvinnor som använder andningstekniker under förlossningen uppger mindre smärta, känner mer kontroll och ofta har kortare förlossningar. Andningen ger dig också något att fokusera på, vilket kan dämpa oro och hjälpa dig att vara närvarande."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Andningstekniker för förlossningens olika faser",
+    "cards": [
+      {
+        "title": "Latensfasen (5 minuter eller mer mellan värkarna)",
+        "body": "Andas lugnt. Andas in genom näsan i 4 sekunder och ut genom munnen i 6-8 sekunder. Mellan värkarna andas du som vanligt och vilar. Fasen kan ta flera timmar, så spara på krafterna."
+      },
+      {
+        "title": "Aktiv fas (3-5 minuter mellan värkarna)",
+        "body": "Fortsätt att andas långsamt under värkarna. När de blir starkare kan det kännas naturligt att stöna eller nynna på utandningen. Det är vanligt och kan hjälpa. Slappna av i käken och sänk axlarna."
+      },
+      {
+        "title": "Övergångsfasen (de starkaste värkarna)",
+        "body": "Det här är den mest intensiva och samtidigt kortaste fasen. Ta ett andetag i taget. Din partner eller doula kan andas med dig för att hjälpa dig hålla rytmen. Två korta flämtningar följda av en utblåsning kan hjälpa om du får krystimpulser innan det är dags."
+      },
+      {
+        "title": "Krystfasen",
+        "body": "Följ barnmorskans eller läkarens råd. Många rekommenderar att du andas ut när du krystar. Ta några långsamma, djupa andetag mellan krystningarna för att återhämta dig."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Så övar du inför förlossningen",
+    "steps": [
+      {
+        "title": "Börja 4-6 veckor före beräknad förlossning",
+        "body": "Öva 5-10 minuter om dagen tills mönstret känns naturligt."
+      },
+      {
+        "title": "Hitta en bekväm ställning",
+        "body": "Sitt, ligg på sidan eller använd en förlossningsboll. Välj det som känns bra för dig."
+      },
+      {
+        "title": "Andas in genom näsan i 4-6 sekunder",
+        "body": "Låt magen höjas mjukt. Andas utan att pressa."
+      },
+      {
+        "title": "Andas ut genom munnen i 6-8 sekunder",
+        "body": "Låt utandningen vara längre än inandningen. Du kan göra ett mjukt ”haaaa”-ljud."
+      },
+      {
+        "title": "Upprepa i 5-10 minuter",
+        "body": "Fortsätt tills rytmen känns naturlig. Öva gärna med din partner."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "items": [
+      {
+        "question": "Vilken andningsteknik passar bäst under förlossningen?",
+        "answer": "Långsam, djup andning (4-6 sekunder in, 6-8 sekunder ut) kan hjälpa under förlossningen. En längre utandning aktiverar det parasympatiska nervsystemet, får kroppen att slappna av och gör det lättare att följa med i värkarna."
+      },
+      {
+        "question": "När ska jag börja öva?",
+        "answer": "Börja öva minst 4-6 veckor före beräknad förlossning. Öva i 5-10 minuter om dagen tills rytmen känns naturlig. När förlossningen börjar kan du då följa rytmen utan att behöva tänka på tekniken."
+      },
+      {
+        "question": "Hur ska jag andas genom värkarna?",
+        "answer": "När en värk börjar, andas långsamt in genom näsan i 4-6 sekunder och andas sedan långsamt ut genom munnen i 6-8 sekunder. Låt utandningen vara längre än inandningen. Fortsätt i samma takt genom hela värken. Mellan värkarna andas du som vanligt och vilar."
+      }
+    ]
+  },
+  "related": {
+    "label": "Relaterade guider",
+    "cards": [
+      {
+        "title": "Andningsövningar för gravida",
+        "body": "Andningsövningar för hela graviditeten",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "4-7-8-andning",
+        "body": "Längre utandning för avslappning",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Vid ångest",
+        "body": "Behåll lugnet när du blir stressad",
+        "action": "Läs mer →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Guiden är till för information. Följ alltid råden från din barnmorska eller övriga vårdpersonal utifrån vad som gäller för din förlossning.",
+    "links": [
+      "Andningstekniker",
+      "Guider",
+      "App",
+      "Om webbplatsen",
+      "Om Abi",
+      "Bädda in"
+    ]
+  }
+}

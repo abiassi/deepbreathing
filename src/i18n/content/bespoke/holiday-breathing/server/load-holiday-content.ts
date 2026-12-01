@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type { HolidayBreathingContent, HolidayContentLocale } from "../types";
 
 import publication from "../publication.json";
@@ -20,7 +22,7 @@ const contentLoaders = {
 type Coverage = {
   expectedMessages: number;
   locales: Record<
-    HolidayContentLocale,
+    Exclude<HolidayContentLocale, PipelineLocaleId>,
     {
       publishable: boolean;
       resolvedMessages: number;
@@ -32,6 +34,8 @@ type Coverage = {
 export async function loadHolidayContent(
   locale: HolidayContentLocale,
 ): Promise<HolidayBreathingContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "holiday-breathing", "page");
+
   const coverage = publication as Coverage;
   const localeCoverage = coverage.locales[locale];
   if (

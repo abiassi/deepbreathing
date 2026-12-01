@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "locale": "pl-pl",
+  "terms": {
+    "Breathing exercise": {
+      "preferredTranslation": "ćwiczenie oddechowe"
+    },
+    "Breathwork": {
+      "preferredTranslation": "praktyka oddechowa"
+    },
+    "Inhale": {
+      "preferredTranslation": "wdech"
+    },
+    "Exhale": {
+      "preferredTranslation": "wydech"
+    },
+    "Breath hold": {
+      "preferredTranslation": "wstrzymanie oddechu"
+    },
+    "Box breathing": {
+      "preferredTranslation": "oddychanie pudełkowe"
+    },
+    "4-7-8 breathing": {
+      "preferredTranslation": "oddychanie 4-7-8"
+    },
+    "Coherent breathing": {
+      "preferredTranslation": "koherentne oddychanie"
+    },
+    "Physiological sigh": {
+      "preferredTranslation": "westchnienie fizjologiczne"
+    },
+    "Belly breathing": {
+      "preferredTranslation": "oddychanie przeponowe"
+    },
+    "Pursed-lip breathing": {
+      "preferredTranslation": "oddychanie przez zaciśnięte usta"
+    },
+    "Breath of fire": {
+      "preferredTranslation": "oddech ognia"
+    },
+    "Wim Hof breathing": {
+      "preferredTranslation": "metoda Wima Hofa"
+    },
+    "Nadi Shodhana": {
+      "preferredTranslation": "Nadi Shodhana"
+    },
+    "Ujjayi breathing": {
+      "preferredTranslation": "oddech Ujjayi"
+    },
+    "Buteyko breathing": {
+      "preferredTranslation": "metoda Butejki"
+    },
+    "Tummo breathing": {
+      "preferredTranslation": "oddech Tummo"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "title": "Zasady redakcyjne Deep Breathing Exercises",
+    "description": "Zasady redakcyjne Deep Breathing Exercises opisują, jak tworzymy i aktualizujemy poradniki, wskazujemy pochodzenie technik i oceniamy badania.",
+    "socialTitle": "Nasza polityka redakcyjna",
+    "socialDescription": "Jak badamy, piszemy i aktualizujemy nasze przewodniki po technikach oddechowych. Podawanie pochodzenia, recenzowane cytaty i uczciwe kadrowanie.",
+    "twitterTitle": "Nasza polityka redakcyjna",
+    "twitterDescription": "Jak badamy, piszemy i aktualizujemy nasze przewodniki po technikach oddechowych."
+  },
+  "hero": {
+    "eyebrow": "O serwisie",
+    "title": "Zasady redakcyjne Deep Breathing Exercises",
+    "intro": "Jak badamy, piszemy i aktualizujemy nasze przewodniki po technikach oddechowych.",
+    "lastUpdated": "Ostatnia aktualizacja: 6 maja 2026 r."
+  },
+  "content": {
+    "whatSiteIs": {
+      "title": "Czym jest ta strona",
+      "beforeAbi": "Deep Breathing Exercises to bezpłatny, interaktywny wizualizator technik oddechowych. Za jego powstaniem stoi",
+      "abiName": "Abi Abiassi",
+      "afterAbi": "jako sposób na ćwiczenie technik, których używa na co dzień. Jest to produkt wellness i oddechowy, a nie strona medyczna. Nie jesteśmy klinicystami. Nie ma tutaj mowy o diagnozie ani planie leczenia."
+    },
+    "attribution": {
+      "title": "Jak przypisujemy techniki",
+      "originators": "Przy każdej technice wskazujemy osobę, która ją opracowała lub spopularyzowała, albo tradycję, z której się wywodzi. Przy oddychaniu pudełkowym opisujemy rolę Marka Divine’a, przy 4-7-8 dr. Andrew Weila, a przy metodzie Wima Hofa samego Wima Hofa. Nadi Shodhana i Kapalabhati wywodzą się z hatha jogi. Jeśli technika nie ma jednego twórcy, jak oddychanie przez zaciśnięte usta czy oddychanie przeponowe, piszemy o tym wprost.",
+      "longerLineage": "Tam, gdzie popularne sformułowanie jest zbyt uproszczone (np. Oddychanie pudełkowe jest starsze niż stowarzyszenie Navy SEAL), zamiast powtarzać legendę, ujawniamy dłuższy rodowód."
+    },
+    "citations": {
+      "title": "Jak powołujemy się na badania",
+      "intro": "Tam, gdzie twierdzenie jest mocne, łączymy się z nim. Stosujemy lekki styl hiperłączy: od jednego do trzech recenzowanych cytatów na stronę, zakotwiczonych w konkretnym wyrażeniu wspieranym przez badanie. Nie używamy gęsto ponumerowanych przypisów ani list referencyjnych na końcach artykułów.",
+      "priorityIntro": "Źródła, które traktujemy priorytetowo, w kolejności:",
+      "priorities": {
+        "reviews": {
+          "title": "Przeglądy systematyczne i metaanalizy",
+          "body": "z czasopism indeksowanych w PubMed (Cochrane, Frontiers, JAMA, Nature, Science)."
+        },
+        "trials": {
+          "title": "Randomizowane badania kontrolowane",
+          "body": "z odpowiednią wielkością próby i aktywnymi kontrolami."
+        },
+        "mechanisms": {
+          "title": "Badania mechanizmu",
+          "body": "wyjaśniające, dlaczego dana technika działa fizjologicznie, wyraźnie oznaczone, jeśli pochodzą z modeli zwierzęcych."
+        },
+        "practitioners": {
+          "title": "Źródła praktyków",
+          "body": "(własny tekst twórcy) w celu uznania, a nie jako dowód skuteczności."
+        }
+      }
+    },
+    "claims": {
+      "title": "Jak formułujemy roszczenia",
+      "evidence": "Staramy się dopasować siłę języka do siły dowodów. Jeśli metaanaliza potwierdza to twierdzenie, mówimy to. Jeśli tylko jedno małe badanie RCT to potwierdza, zabezpieczamy się za pomocą „badań sugeruje” lub „może pomóc”.",
+      "scrutiny": "Niektóre popularne twierdzenia o praktyce oddechowej nie znajdują potwierdzenia w badaniach. Jeśli dowody są słabe lub budzą spory, piszemy o tym nawet w przypadku powszechnie polecanych technik."
+    },
+    "exclusions": {
+      "title": "Czego nie robimy",
+      "diagnoses": "Nie przedstawiamy diagnoz medycznych ani zaleceń dotyczących leczenia.",
+      "cures": "Nie twierdzimy, że techniki oddechowe leczą choroby lub zastępują leczenie.",
+      "credentials": "Nie fałszujemy danych uwierzytelniających ani nie wyświetlamy informacji „przebadany przez lekarza”, których kopii zapasowej nie możemy wykonać.",
+      "overstatement": "Nie zawyżamy wyników badań ani nie przedstawiamy wstępnych badań jako ustalonego faktu."
+    },
+    "updates": {
+      "title": "Aktualizacje i poprawki",
+      "beforeEmail": "Na każdej stronie techniki wyświetlana jest data „ostatniej aktualizacji”. Ponownie przeglądamy strony, gdy pojawią się nowe badania lub gdy czytelnicy zgłoszą problem. Jeśli zauważysz błąd, wyślij wiadomość na adres",
+      "email": "hi@abiassi.com",
+      "afterEmail": ". Poprawki trafiają bezpośrednio do Abi."
+    },
+    "whoBuilt": {
+      "title": "Kto to zbudował",
+      "beforeAbi": "Za Deep Breathing Exercises stoi",
+      "abiName": "Abi Abiassi",
+      "beforeDarkmatter": "z",
+      "darkmatterName": "Amorima Abiassi Ferreiry",
+      "disclaimer": "Nie jesteśmy profesjonalistami medycznymi. Niniejsza strona służy celom edukacyjnym i powinna uzupełniać porady specjalistów w zakresie opieki zdrowotnej, a nie je zastępować."
+    }
+  },
+  "footer": {
+    "about": "O serwisie",
+    "aboutAbi": "O Abi",
+    "techniques": "Techniki",
+    "guides": "Poradniki",
+    "embed": "Osadź na stronie",
+    "privacy": "Prywatność"
+  }
+}

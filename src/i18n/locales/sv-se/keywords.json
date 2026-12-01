@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "locale": "sv-se",
+  "routes": {
+    "/": {
+      "primaryKeyword": "andningsövningar",
+      "secondaryKeywords": [
+        "djupandning",
+        "djupandningsövningar"
+      ],
+      "notes": "Startsida för guidade övningar och direkt övningsstart."
+    },
+    "/1-minute-breathing-exercise": {
+      "primaryKeyword": "andningsövning på 1 minut",
+      "secondaryKeywords": [
+        "en minuts andningsövning"
+      ],
+      "notes": "Kort paus med guidad övning på en minut."
+    },
+    "/2-minute-breathing-exercise": {
+      "primaryKeyword": "andningsövning på 2 minuter",
+      "secondaryKeywords": [
+        "två minuters andningsövning"
+      ],
+      "notes": "Guidad tvåminuterspaus för återhämtning."
+    },
+    "/4-7-8-breathing-for-insomnia": {
+      "primaryKeyword": "4-7-8-andning vid sömnsvårigheter",
+      "secondaryKeywords": [
+        "4-7-8-andning vid insomni"
+      ],
+      "notes": "Rikta in på insomningsbesvär och den guidade 4-7-8-övningen."
+    },
+    "/4-7-8-breathing-timer": {
+      "primaryKeyword": "4-7-8 timer",
+      "secondaryKeywords": [
+        "timer för 4-7-8-andning",
+        "4 7 8 timer online"
+      ],
+      "notes": "Prioritera timer och direktstart för Dr. Weils metod."
+    },
+    "/5-minute-breathing-exercise": {
+      "primaryKeyword": "andningsövning 5 min",
+      "secondaryKeywords": [
+        "andningsövning på 5 minuter"
+      ],
+      "notes": "Längre övning för avslappning och HRV-träning."
+    },
+    "/about": {
+      "primaryKeyword": "om Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "om webbplatsen Deep Breathing Exercises"
+      ],
+      "notes": "Navigationssökning om tjänsten."
+    },
+    "/about/abi": {
+      "primaryKeyword": "grundaren av Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "vem skapade Deep Breathing Exercises"
+      ],
+      "notes": "Navigationssökning om webbplatsens grundare."
+    },
+    "/about/editorial-policy": {
+      "primaryKeyword": "redaktionella riktlinjer Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "redaktionell policy Deep Breathing Exercises"
+      ],
+      "notes": "Navigationssökning om källor och redaktionell metod."
+    },
+    "/box-breathing-app": {
+      "primaryKeyword": "app för fyrkantsandning",
+      "secondaryKeywords": [
+        "andas i fyrkant app",
+        "box breathing app gratis"
+      ],
+      "notes": "Gratis 4-4-4-övning i webbläsaren. Sökförslagen omfattade både ”andas i fyrkant app” och ”box breathing app gratis”."
+    },
+    "/box-breathing-before-presentation": {
+      "primaryKeyword": "fyrkantsandning inför presentation",
+      "secondaryKeywords": [
+        "andas i fyrkant före ett föredrag"
+      ],
+      "notes": "En specifik guidad övning för minuterna före ett framträdande."
+    },
+    "/breathe": {
+      "primaryKeyword": "andningstekniker",
+      "secondaryKeywords": [
+        "olika andningstekniker"
+      ],
+      "notes": "Översikt över tekniker och val av övning."
+    },
+    "/breathe/4-7-8": {
+      "primaryKeyword": "4-7-8 andning",
+      "secondaryKeywords": [
+        "4-7-8-metoden",
+        "4 7 8 andningsövning"
+      ],
+      "notes": "Använd 4-7-8-andning i löptext. Sökförslagen använder även mellanslag i siffrorna."
+    },
+    "/breathe/9d-breathwork": {
+      "primaryKeyword": "9D breathwork",
+      "secondaryKeywords": [
+        "vad är 9D breathwork",
+        "vad kostar 9D breathwork"
+      ],
+      "notes": "Översikt över upplägg, ljud och kostnad."
+    },
+    "/breathe/belly": {
+      "primaryKeyword": "magandning",
+      "secondaryKeywords": [
+        "diafragmaandning",
+        "träna magandning"
+      ],
+      "notes": "Tekniken att andas med diafragman och en guidad övning."
+    },
+    "/breathe/box": {
+      "primaryKeyword": "fyrkantsandning",
+      "secondaryKeywords": [
+        "andas i fyrkant",
+        "box breathing"
+      ],
+      "notes": "Förklara fyrkantsandning som att andas i fyrkant. Båda uttrycken gav svenska sökförslag."
+    },
+    "/breathe/breath-of-fire": {
+      "primaryKeyword": "eldandning",
+      "secondaryKeywords": [
+        "eldandning kundaliniyoga",
+        "breath of fire yoga"
+      ],
+      "notes": "Kundaliniövningen och dess guidade andningsrytm."
+    },
+    "/breathe/buteyko": {
+      "primaryKeyword": "Buteyko-metoden",
+      "secondaryKeywords": [
+        "Buteyko-andning",
+        "Buteyko breathing"
+      ],
+      "notes": "Metodguide om lugn näsandning."
+    },
+    "/breathe/coherent": {
+      "primaryKeyword": "koherent andning",
+      "secondaryKeywords": [
+        "coherent breathing svenska",
+        "resonansandning"
+      ],
+      "notes": "Teknik och andningstakt för HRV-träning."
+    },
+    "/breathe/hope-cartel-9d-breathwork": {
+      "primaryKeyword": "Hope Cartel 9D breathwork",
+      "secondaryKeywords": [
+        "Hope Cartel 9D breathwork omdömen",
+        "Hope Cartel 9D breathwork pris",
+        "Hope Cartel 9D breathwork reviews"
+      ],
+      "notes": "Varumärkessökning om omdömen, pris och upplägg."
+    },
+    "/breathe/nadi-shodhana": {
+      "primaryKeyword": "växelandning",
+      "secondaryKeywords": [
+        "Nadi Shodhana",
+        "växelvis näsandning"
+      ],
+      "notes": "Yogaövning där man växlar näsborre."
+    },
+    "/breathe/physiological-sigh": {
+      "primaryKeyword": "fysiologisk suck",
+      "secondaryKeywords": [
+        "physiological sigh på svenska",
+        "dubbel inandning"
+      ],
+      "notes": "Svenskt tekniknamn i texten. Autocomplete gav träffar på den engelska termen med tillägget ”på svenska”."
+    },
+    "/breathe/pursed-lip": {
+      "primaryKeyword": "sluten läppandning",
+      "secondaryKeywords": [
+        "läppandning",
+        "pursed lip breathing"
+      ],
+      "notes": "Sluten läppandning är den specifika tekniken. Beskriv utandningen genom lätt slutna läppar."
+    },
+    "/breathe/tummo": {
+      "primaryKeyword": "Tummo-andning",
+      "secondaryKeywords": [
+        "tummo andning",
+        "tummo breathing"
+      ],
+      "notes": "Tibetansk teknik med guide och timer."
+    },
+    "/breathe/ujjayi": {
+      "primaryKeyword": "Ujjayi-andning",
+      "secondaryKeywords": [
+        "ujjayi andning",
+        "vad är ujjayi andning"
+      ],
+      "notes": "Yogaandning med mjukt havsliknande ljud."
+    },
+    "/breathe/wim-hof": {
+      "primaryKeyword": "Wim Hof-andning",
+      "secondaryKeywords": [
+        "Wim Hof andning",
+        "Wim Hof andningsövningar"
+      ],
+      "notes": "Guidad andning i tre omgångar."
+    },
+    "/breathing-app": {
+      "primaryKeyword": "app för andningsövningar",
+      "secondaryKeywords": [
+        "andningsapp",
+        "gratis andningsapp"
+      ],
+      "notes": "App för andningsövningar avser webbappen. Sökningen andningsapp gav även många förslag om andningsapparater."
+    },
+    "/breathing-exercises-before-surgery": {
+      "primaryKeyword": "andningsövningar inför operation",
+      "secondaryKeywords": [
+        "andningsövning före operation"
+      ],
+      "notes": "Avser oro före operation, med en guidad övning."
+    },
+    "/breathing-exercises-for-labor": {
+      "primaryKeyword": "andning under förlossning",
+      "secondaryKeywords": [
+        "andas genom värkar",
+        "andningsteknik vid förlossning"
+      ],
+      "notes": "Avser andning under pågående värkar."
+    },
+    "/breathing-visualizer": {
+      "primaryKeyword": "andningsövningar online",
+      "secondaryKeywords": [
+        "visuell andningsguide",
+        "guidad andning online"
+      ],
+      "notes": "Verktyg med visuell guidning och flera tekniker."
+    },
+    "/coherent-breathing-app": {
+      "primaryKeyword": "app för koherent andning",
+      "secondaryKeywords": [
+        "app för HRV-träning",
+        "coherent breathing app"
+      ],
+      "notes": "Webbapp för guidad koherent andning och HRV-träning."
+    },
+    "/embed": {
+      "primaryKeyword": "bädda in andningsövning",
+      "secondaryKeywords": [
+        "inbäddningsbar andningsövning"
+      ],
+      "notes": "Verktyg för att lägga en övning på en egen webbplats."
+    },
+    "/for": {
+      "primaryKeyword": "andningsövningar för olika behov",
+      "secondaryKeywords": [
+        "andningsguide"
+      ],
+      "notes": "Översikt där besökaren väljer övning efter mål."
+    },
+    "/for/anxiety": {
+      "primaryKeyword": "andningsövningar vid ångest",
+      "secondaryKeywords": [
+        "andning vid ångest",
+        "fyrkantsandning vid ångest"
+      ],
+      "notes": "Guidad fyrkantsandning för ångest."
+    },
+    "/for/athletes": {
+      "primaryKeyword": "andning för återhämtning mellan set",
+      "secondaryKeywords": [
+        "fysiologisk suck vid träning"
+      ],
+      "notes": "Inriktning på pausen mellan träningsset."
+    },
+    "/for/focus": {
+      "primaryKeyword": "andningsövningar för fokus",
+      "secondaryKeywords": [
+        "koherent andning för koncentration"
+      ],
+      "notes": "Andningsövning för koncentration."
+    },
+    "/for/high-blood-pressure": {
+      "primaryKeyword": "andningsövningar vid högt blodtryck",
+      "secondaryKeywords": [
+        "andningsövningar högt blodtryck",
+        "4-7-8-andning vid högt blodtryck"
+      ],
+      "notes": "Guide till 4-7-8-andning med högt blodtryck som sökintention."
+    },
+    "/for/holiday-stress": {
+      "primaryKeyword": "andningsövningar vid julstress",
+      "secondaryKeywords": [
+        "fysiologisk suck vid julstress"
+      ],
+      "notes": "En kort övning för akut stress under julhelgen."
+    },
+    "/for/huberman": {
+      "primaryKeyword": "Huberman andningsövningar",
+      "secondaryKeywords": [
+        "Huberman andningstekniker",
+        "physiological sigh huberman"
+      ],
+      "notes": "Översikt över andningstekniker från Huberman Lab."
+    },
+    "/for/kids": {
+      "primaryKeyword": "andningsövningar för barn",
+      "secondaryKeywords": [
+        "andning för barn",
+        "lugn andning för barn"
+      ],
+      "notes": "Enkla lugnande övningar anpassade för barn."
+    },
+    "/for/lung-capacity": {
+      "primaryKeyword": "träna lungkapacitet",
+      "secondaryKeywords": [
+        "träna upp lungkapacitet",
+        "övningar för lungkapacitet"
+      ],
+      "notes": "Övningar för att träna andningen och lungkapaciteten."
+    },
+    "/for/meditation": {
+      "primaryKeyword": "andningsmeditation för nybörjare",
+      "secondaryKeywords": [
+        "koherent andning för meditation"
+      ],
+      "notes": "Koherent andning som ingång till meditation."
+    },
+    "/for/panic-attacks": {
+      "primaryKeyword": "andning vid panikattack",
+      "secondaryKeywords": [
+        "andningsövningar vid panikattack",
+        "andningsövningar panikångest"
+      ],
+      "notes": "Bred guide om andning vid panikattack med en guidad övning."
+    },
+    "/for/pranayama": {
+      "primaryKeyword": "pranayama",
+      "secondaryKeywords": [
+        "pranayama övningar",
+        "andningsövningar yoga"
+      ],
+      "notes": "Översikt över yogans andningstekniker."
+    },
+    "/for/pregnancy": {
+      "primaryKeyword": "andningsövningar för gravida",
+      "secondaryKeywords": [
+        "lugn andning under graviditeten",
+        "andningsövningar inför förlossning"
+      ],
+      "notes": "Avser oro under graviditeten och förberedelse inför förlossning."
+    },
+    "/for/public-speaking": {
+      "primaryKeyword": "andningsövningar mot talängslan",
+      "secondaryKeywords": [
+        "andningsövningar vid scenskräck"
+      ],
+      "notes": "Guiden omfattar andning vid talängslan och scenskräck."
+    },
+    "/for/running": {
+      "primaryKeyword": "andas vid löpning",
+      "secondaryKeywords": [
+        "håll vid löpning",
+        "motverka håll vid löpning"
+      ],
+      "notes": "Avser återhämtning och håll i sidan vid löpning."
+    },
+    "/for/singing": {
+      "primaryKeyword": "andningsövningar för sång",
+      "secondaryKeywords": [
+        "andningsövningar sång",
+        "andningsstöd för sång"
+      ],
+      "notes": "Tränar andningsstöd för sång."
+    },
+    "/for/sleep": {
+      "primaryKeyword": "andningsövningar för sömn",
+      "secondaryKeywords": [
+        "andningsövningar för bättre sömn",
+        "4-7-8-andning för att somna"
+      ],
+      "notes": "Avser kvällsandning och insomning."
+    },
+    "/for/stress": {
+      "primaryKeyword": "andningsövningar mot stress",
+      "secondaryKeywords": [
+        "andning vid stress",
+        "andningsteknik vid stress"
+      ],
+      "notes": "Guidad andning för att varva ner vid stress."
+    },
+    "/for/travel-anxiety": {
+      "primaryKeyword": "andningsövningar vid reseoro",
+      "secondaryKeywords": [
+        "andningsövningar vid flygrädsla"
+      ],
+      "notes": "Avser oro vid resor, särskilt vid flyg och i trängsel."
+    },
+    "/holiday-breathing-exercises": {
+      "primaryKeyword": "andningsövningar inför jul",
+      "secondaryKeywords": [
+        "varva ner under julhelgen"
+      ],
+      "notes": "Samling av övningar och guider för julhelgen."
+    },
+    "/physiological-sigh-panic-attack": {
+      "primaryKeyword": "fysiologisk suck vid panikattack",
+      "secondaryKeywords": [
+        "dubbel inandning vid panikattack",
+        "andningsteknik vid panikattack"
+      ],
+      "notes": "Avgränsa till den guidade timern för fysiologisk suck och dess dubbla inandning."
+    },
+    "/privacy": {
+      "primaryKeyword": "integritetspolicy Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "personuppgifter Deep Breathing Exercises"
+      ],
+      "notes": "Navigationssökning om hur webbplatsen hanterar personuppgifter."
+    },
+    "/stats": {
+      "primaryKeyword": "min andningsstatistik",
+      "secondaryKeywords": [
+        "historik för andningsövningar"
+      ],
+      "notes": "Navigationssökning för den egna övningshistoriken."
+    },
+    "/support": {
+      "primaryKeyword": "support Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "hjälp med Deep Breathing Exercises"
+      ],
+      "notes": "Navigationssökning för hjälp med webbplatsen."
+    }
+  }
+}

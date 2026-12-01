@@ -1,0 +1,3518 @@
+{
+  "schemaVersion": 1,
+  "locale": "sv-se",
+  "families": {
+    "duration-exercises": {
+      "1-minute-breathing-exercise": {
+        "/metadata/title": {
+          "sourceHash": "e2380a5f0b44b19b6873d44befcc403a79a9e145fc8c4a351be787017adc6033",
+          "text": "Andningsövning på 1 minut för att snabbt varva ner"
+        },
+        "/metadata/description": {
+          "sourceHash": "bf7dcc473c4c38bb8a4196722597efc250f579dd6de896afc130ce2f1b2ef1f7",
+          "text": "Gör en gratis andningsövning på 1 minut var du än är. Prova fyrkantsandning (4-4-4-4) för att dämpa stress. Börja direkt utan konto eller nedladdning."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "270db153a668adbbc31fd000fb8ee401b409bc0988cdf6a6e50d65b01d723ffe",
+          "text": "Andningsövning på 1 minut för att snabbt varva ner"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "94ad3fe3dc4e01bdc64df25fe95fddc9a95abf3cc7cc3be4d5fa006c98a20775",
+          "text": "Gör en gratis andningsövning på 1 minut när du är stressad. Prova fyrkantsandning var du än är. Inget att ladda ner."
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "16bfbb7012f15d644078f3329282a71c9d3838426e5e99468fd860ed943a9995",
+          "text": "Gör en gratis andningsövning på 1 minut när du är stressad. Prova fyrkantsandning var du än är."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "687609b3ad3c95a6a04b83d005c66bd0050c4bc327aaac7e76f01cefde34fe56",
+          "text": "Andningsövning på 1 minut, varva ner snabbt"
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/breadcrumb/current": {
+          "sourceHash": "537d50c6799b19bb0fd5bc316326481c9c59ee39d9c77b2f62ffd474e2cc9ffc",
+          "text": "Andningsövning på 1 minut"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "7e8a2040c854b4ec4cd0364cdb69a63a1d972fa4fa7c8cc1b8d3ae4a81a09b73",
+          "text": "Kort andningsövning"
+        },
+        "/hero/title": {
+          "sourceHash": "2a84d63bef8a6cc50a5b6064025313261ad78a3bbe4234e39e2c9ab66152ba51",
+          "text": "Andningsövning på 1 minut"
+        },
+        "/hero/intro": {
+          "sourceHash": "78ae14a04b48baf264d271eac7fcb739b7a69b7c85bd0f2d5dd7f9f9eea28eff",
+          "text": "En kort andningsövning du kan göra var som helst, utan att ladda ner en app. Fyra cykler av fyrkantsandning (4-4-4-4) tar runt 60 sekunder och kan hjälpa dig att samla dig inför ett möte, lugna nerverna eller återfå fokus."
+        },
+        "/practiceCards/0/title": {
+          "sourceHash": "9ff3a615582ec81ce015f9a25b29a643596ba137811360538d6234795bcfc049",
+          "text": "Börja direkt"
+        },
+        "/practiceCards/0/body": {
+          "sourceHash": "316d86acb0a3d0e512e74500f5725856b11ae2779fa10c4db4b2018864585817",
+          "text": "Tryck på Starta och följ animationen. Fyra cykler av fyrkantsandning tar ungefär 1 minut."
+        },
+        "/practiceCards/0/action": {
+          "sourceHash": "d8822a45dcb71b39d779eb3e6e0da9d79a4692344e0a26b011ffb3a13a2cf970",
+          "text": "Starta passet på 1 minut"
+        },
+        "/practiceCards/0/shareTitle": {
+          "sourceHash": "537d50c6799b19bb0fd5bc316326481c9c59ee39d9c77b2f62ffd474e2cc9ffc",
+          "text": "Andningsövning på 1 minut"
+        },
+        "/practiceCards/0/shareText": {
+          "sourceHash": "9c848507f9333112e90cdf08a7b0bcbed775b903e8daa2c85f56f70f7f70986b",
+          "text": "Prova den här andningsövningen på 1 minut för att snabbt varva ner."
+        },
+        "/practiceCards/0/shareButtonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/pattern/title": {
+          "sourceHash": "d432876c625d0a0de7da322322035ebad09d113c8a6a6bd6a814e423dd76b979",
+          "text": "Andningsmönstret"
+        },
+        "/pattern/intro": {
+          "sourceHash": "a5bf5322c19e2859e568437254c71ca45cca7d1b51ca57ef3f750e6a96c7901c",
+          "text": "Fyrkantsandning: 4 sekunder per fas, totalt 4 cykler."
+        },
+        "/pattern/items/0": {
+          "sourceHash": "85c37b37f0344c9811056684ddf73ea13eca5bc09f106b05dae2af501cfab7d4",
+          "text": "Andas in i 4 sekunder"
+        },
+        "/pattern/items/1": {
+          "sourceHash": "1ee0ca64cf307bc7d7e2101470553762e77a6bbe031cb09cf900afc1df1c8f9b",
+          "text": "Håll andan i 4 sekunder"
+        },
+        "/pattern/items/2": {
+          "sourceHash": "2c890c6d8d8e659c9a78f38d11ac16227ef0e282aaecce197ab42a15fdc4d9f4",
+          "text": "Andas ut i 4 sekunder"
+        },
+        "/pattern/items/3": {
+          "sourceHash": "1ee0ca64cf307bc7d7e2101470553762e77a6bbe031cb09cf900afc1df1c8f9b",
+          "text": "Håll andan i 4 sekunder"
+        },
+        "/pattern/items/4": {
+          "sourceHash": "5f99cf56cd7228dc757fbb3eb1a27d652a0ef5d59b54654a64fedef6bd8b1df6",
+          "text": "Gör 4 cykler (cirka 64 sekunder)"
+        },
+        "/primarySection/title": {
+          "sourceHash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6",
+          "text": "Så fungerar det"
+        },
+        "/primarySection/paragraphs/0": {
+          "sourceHash": "408d98d1de2d86cc552390b80f2858d6f0ae1984f1c4b226fcfcafb60d0667a0",
+          "text": "En minuts kontrollerad andning kan räcka för att aktivera det parasympatiska nervsystemet, som hjälper kroppen att vila och matsmältning maten. Vid fyrkantsandning är alla faser lika långa. Den jämna rytmen kan bryta tankar som rusar och hjälpa kroppen att varva ner."
+        },
+        "/primarySection/paragraphs/1": {
+          "sourceHash": "52705142bb6b5bbbf9a0e0f5cb53d048f5dcead5826584bbbe8a1793b7331997",
+          "text": "Korta andhållningar kan göra det lättare att varva ner snabbt. När du håller andan en kort stund stiger halten av CO₂ något. Pausen kan signalera till hjärnan att du är trygg och dämpa kamp- och flyktreaktionen."
+        },
+        "/primarySection/paragraphs/2": {
+          "sourceHash": "81f429b90bd639bd3413510b193d96a7d7662c5b0bab28e2f6e3e31a010a05bf",
+          "text": "På 60 sekunder kanske du inte hinner slappna av helt. Du kan ändå bryta stressreaktionen, få pulsen att gå ner några slag och hinna tänka innan du reagerar."
+        },
+        "/useCases/title": {
+          "sourceHash": "13de039dea77ccae8e89c6fca57100f7140011443917c4f78d9ea8061ab6b56d",
+          "text": "När passar övningen?"
+        },
+        "/useCases/items/0/label": {
+          "sourceHash": "a30519eb2b93a35fe7d8ecae98a1be8adb53c4ef1af2949217c48c9f240c1c76",
+          "text": "Inför ett möte:"
+        },
+        "/useCases/items/0/body": {
+          "sourceHash": "33bf6d25742438809a68edde45be74174e923c899b74c98088d30f9dc06746df",
+          "text": "Gå undan i 60 sekunder för att samla tankarna innan du går in i rummet."
+        },
+        "/useCases/items/1/label": {
+          "sourceHash": "28045095b3ccd22fadaf4d671265cae36a67303beb418bbf3028dc09bb0f2d3b",
+          "text": "Efter ett stressande besked:"
+        },
+        "/useCases/items/1/body": {
+          "sourceHash": "dff5323bd104c4da4c78ccf645cb90da4578db13bfb01f68f73bf9cf702117c6",
+          "text": "Ta 4 andningscykler för att ta in beskedet innan du svarar."
+        },
+        "/useCases/items/2/label": {
+          "sourceHash": "f889df09643c72cfe3de3ea417da0df2dadc39eea38f7b5d1e8b570c84167706",
+          "text": "När frustrationen stiger:"
+        },
+        "/useCases/items/2/body": {
+          "sourceHash": "00b138f2abde43d12e781fee095be8c5cf37d5457350cbc7d00a993e7462c033",
+          "text": "När du känner att ilskan tar över kan en paus på 1 minut hjälpa dig att undvika svar du skulle ångra."
+        },
+        "/useCases/items/3/label": {
+          "sourceHash": "f3f9ec2a0b2cd73465c996bc76f4b74dcde5b603c28b70a687a56a263f935636",
+          "text": "Mellan uppgifter:"
+        },
+        "/useCases/items/3/body": {
+          "sourceHash": "db6e592aaa0781d0d7e1fa881cbf6d058564269858e05fb8104e9daf484853d4",
+          "text": "Ta en kort andningspaus för att släppa det du nyss gjorde och börja med nästa uppgift."
+        },
+        "/useCases/items/4/label": {
+          "sourceHash": "b097ef97cba50ad178da55bd31bf3eeefa7186560a0d4de9f46566152e8db737",
+          "text": "En kort paus på toaletten:"
+        },
+        "/useCases/items/4/body": {
+          "sourceHash": "bc71588ed9470c04b9740dff1224002944f955666311a930e64a0fff382a81da",
+          "text": "Gå undan en stund och kom tillbaka med lugnare tankar."
+        },
+        "/schemaFaq/0/question": {
+          "sourceHash": "ebc764ad4bb0f6813f3713da6261823714b5b9d250559d9a371e6d0fbfa2cd3f",
+          "text": "Går det verkligen att lugna sig på 1 minut?"
+        },
+        "/schemaFaq/0/answer": {
+          "sourceHash": "fa86ffd4aa12b53e2a1f562db57e8c3d5bf47cd703ed2dd85710290efea025b0",
+          "text": "Ja. Forskning visar att redan 60 sekunder med långsam, kontrollerad andning kan aktivera det parasympatiska nervsystemet och sänka pulsen. Du kanske inte hinner slappna av helt, men du kan bryta stressreaktionen och samla dig inför det som kommer."
+        },
+        "/schemaFaq/1/question": {
+          "sourceHash": "d4f3a95fb412fc52599718b099043289178055d736dbbbdd83478f5c30bea1c4",
+          "text": "Vilket andningsmönster passar bäst för 1 minut?"
+        },
+        "/schemaFaq/1/answer": {
+          "sourceHash": "94e210ac71d56f038fc4affc05f88534208b8abeb5a9db328a0e1ea0f0f8cc00",
+          "text": "Fyrkantsandning (4-4-4-4) passar bra. Andas in i 4 sekunder, håll i 4 sekunder, andas ut i 4 sekunder och håll i 4 sekunder. Fyra cykler tar ungefär 64 sekunder. Mönstret är enkelt att minnas och Navy SEAL använder det för att snabbt hantera stress."
+        },
+        "/schemaFaq/2/question": {
+          "sourceHash": "46612765afe123727eba6b9f5a0a9b3bc1472e7a6a341fc1e3ebc59ae60412e0",
+          "text": "När passar en andningsövning på 1 minut?"
+        },
+        "/schemaFaq/2/answer": {
+          "sourceHash": "6294c7b850bc2a23a4503e2ffe3a86eb00eb266246c51b1cafa6bf26f41c73c2",
+          "text": "Prova inför möten, presentationer eller svåra samtal, efter ett stressande besked eller när du känner att ilskan eller frustrationen stiger. Gå undan ett ögonblick om du behöver lugn. Övningen passar när du har 60 sekunder och behöver samla dig."
+        },
+        "/schemaFaq/3/question": {
+          "sourceHash": "6a3f89ec51eb3af553963cf64f4af850332007d79c750625c61a5fed89cb6231",
+          "text": "Räcker 1 minut med andning mot ångest?"
+        },
+        "/schemaFaq/3/answer": {
+          "sourceHash": "5f4c0b8c6c2cb09b9e1ce4c36755fc44bc6ce30c35502c4173f4e1065af0697f",
+          "text": "En minut kan dämpa ångesten och hindra den från att växa. En kort paus kan bryta stressreaktionen så att du kan tänka klarare. Längre pass på 5-10 minuter ger ofta bättre lindring."
+        },
+        "/schemaFaq/4/question": {
+          "sourceHash": "e886827a521d663bbf35c0643c5628d73ddd8bda3eb26f628743d58667a510b2",
+          "text": "Kan jag öva vid skrivbordet utan att någon märker det?"
+        },
+        "/schemaFaq/4/answer": {
+          "sourceHash": "52114127931c3dca1f16888d298e461d8c15ed10728cc5632617de6003410ac9",
+          "text": "Ja. Andas tyst genom näsan, slappna av och räkna i huvudet. Håll gärna ögonen öppna och titta på skärmen."
+        },
+        "/schemaFaq/5/question": {
+          "sourceHash": "704814da0c8645e5cb2343bba3153a949f85cdd28532c99f6fe245714fe3ed4b",
+          "text": "Vad gör jag om jag vill öva längre?"
+        },
+        "/schemaFaq/5/answer": {
+          "sourceHash": "182fc289dd3f2ab55034ef20c13cbb507cd23972f3a29772baf8932e029c1290",
+          "text": "Prova övningen på 2 minuter eller 5 minuter för djupare avslappning. I appen kan du ställa in passets längd och välja andra tekniker, som 4-7-8-andning och koherent andning."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "ebc764ad4bb0f6813f3713da6261823714b5b9d250559d9a371e6d0fbfa2cd3f",
+          "text": "Går det verkligen att lugna sig på 1 minut?"
+        },
+        "/faq/items/0/answerFragments/0": {
+          "sourceHash": "fa86ffd4aa12b53e2a1f562db57e8c3d5bf47cd703ed2dd85710290efea025b0",
+          "text": "Ja. Forskning visar att redan 60 sekunder med långsam, kontrollerad andning kan aktivera det parasympatiska nervsystemet och sänka pulsen. Du kanske inte hinner slappna av helt, men du kan bryta stressreaktionen och samla dig inför det som kommer."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "d4f3a95fb412fc52599718b099043289178055d736dbbbdd83478f5c30bea1c4",
+          "text": "Vilket andningsmönster passar bäst för 1 minut?"
+        },
+        "/faq/items/1/answerFragments/0": {
+          "sourceHash": "94e210ac71d56f038fc4affc05f88534208b8abeb5a9db328a0e1ea0f0f8cc00",
+          "text": "Fyrkantsandning (4-4-4-4) passar bra. Andas in i 4 sekunder, håll i 4 sekunder, andas ut i 4 sekunder och håll i 4 sekunder. Fyra cykler tar ungefär 64 sekunder. Mönstret är enkelt att minnas och Navy SEAL använder det för att snabbt hantera stress."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "46612765afe123727eba6b9f5a0a9b3bc1472e7a6a341fc1e3ebc59ae60412e0",
+          "text": "När passar en andningsövning på 1 minut?"
+        },
+        "/faq/items/2/answerFragments/0": {
+          "sourceHash": "6294c7b850bc2a23a4503e2ffe3a86eb00eb266246c51b1cafa6bf26f41c73c2",
+          "text": "Prova inför möten, presentationer eller svåra samtal, efter ett stressande besked eller när du känner att ilskan eller frustrationen stiger. Gå undan ett ögonblick om du behöver lugn. Övningen passar när du har 60 sekunder och behöver samla dig."
+        },
+        "/faq/items/3/question": {
+          "sourceHash": "6a3f89ec51eb3af553963cf64f4af850332007d79c750625c61a5fed89cb6231",
+          "text": "Räcker 1 minut med andning mot ångest?"
+        },
+        "/faq/items/3/answerFragments/0": {
+          "sourceHash": "5f4c0b8c6c2cb09b9e1ce4c36755fc44bc6ce30c35502c4173f4e1065af0697f",
+          "text": "En minut kan dämpa ångesten och hindra den från att växa. En kort paus kan bryta stressreaktionen så att du kan tänka klarare. Längre pass på 5-10 minuter ger ofta bättre lindring."
+        },
+        "/faq/items/4/question": {
+          "sourceHash": "e886827a521d663bbf35c0643c5628d73ddd8bda3eb26f628743d58667a510b2",
+          "text": "Kan jag öva vid skrivbordet utan att någon märker det?"
+        },
+        "/faq/items/4/answerFragments/0": {
+          "sourceHash": "52114127931c3dca1f16888d298e461d8c15ed10728cc5632617de6003410ac9",
+          "text": "Ja. Andas tyst genom näsan, slappna av och räkna i huvudet. Håll gärna ögonen öppna och titta på skärmen."
+        },
+        "/faq/items/5/question": {
+          "sourceHash": "704814da0c8645e5cb2343bba3153a949f85cdd28532c99f6fe245714fe3ed4b",
+          "text": "Vad gör jag om jag vill öva längre?"
+        },
+        "/faq/items/5/answerFragments/0": {
+          "sourceHash": "c61eaf35396afcf09b50fc0fa2505c26ff440781f01cfadab3885e80d44c1fed",
+          "text": "För djupare avslappning kan du prova "
+        },
+        "/faq/items/5/answerFragments/1": {
+          "sourceHash": "8d32a37d509920f086615292ad83a5135364728cb460d1d6578aee25531bf512",
+          "text": "övningen på 2 minuter"
+        },
+        "/faq/items/5/answerFragments/2": {
+          "sourceHash": "e1a3e78cb5c8858631bf81f94369a0be3fd2aebb9e852e66368b381c8feef91f",
+          "text": " eller "
+        },
+        "/faq/items/5/answerFragments/3": {
+          "sourceHash": "b2d1db01fcf9b81ae41240f5b099f5c884a4ba387a5b1aeaf5ffd1cc867051d8",
+          "text": "övningen på 5 minuter"
+        },
+        "/faq/items/5/answerFragments/4": {
+          "sourceHash": "e230811bb0d631ee7b651cc5a1eea611fa8895c0db5d6d8b6092b824dd5ef329",
+          "text": ". Du kan också öppna "
+        },
+        "/faq/items/5/answerFragments/5": {
+          "sourceHash": "714f6ffa0d8e078e3d92b4a52d35f64174a7adc418aa3e65de423ecf5b57b222",
+          "text": "appen för andningsövningar"
+        },
+        "/faq/items/5/answerFragments/6": {
+          "sourceHash": "7c2ae0c0e7287f2eee3b97343a485101deb838b57de15937006e8b0a76278b4b",
+          "text": " och välja hur länge du vill öva."
+        },
+        "/features/0/title": {
+          "sourceHash": "03d25c33b3ef2fc97e857c9e10902c337aedd7b55e3555d48b4d269fbe662747",
+          "text": "60 sekunder"
+        },
+        "/features/0/body": {
+          "sourceHash": "75743eb0b57da8301cae80a4275af4a7a7b117c33ad59e00e6214ad7a9486eb1",
+          "text": "En kort paus som ryms inför ett möte eller ett annat viktigt ögonblick."
+        },
+        "/features/1/title": {
+          "sourceHash": "d65cbdf47a9f7063e863186b91b5567c3780e18e4779a6243f675a5ac620a6eb",
+          "text": "En teknik som Navy SEAL använder"
+        },
+        "/features/1/body": {
+          "sourceHash": "d70db897b9566d35ba0bdf8c19dddcd37d5149c216cf4ba4e6204839195ac0c8",
+          "text": "Specialförband använder fyrkantsandning för att hantera stress under press."
+        },
+        "/features/2/title": {
+          "sourceHash": "39c7785835d3c040de600c521e12997cce53887a0305e3ca0e5142e31a288c76",
+          "text": "Ingen nedladdning"
+        },
+        "/features/2/body": {
+          "sourceHash": "8484f0172a97daa1f4f909ea5fce9c5aee895a1830acd565bf6ddc76c0261c67",
+          "text": "Starta direkt i webbläsaren på valfri enhet."
+        },
+        "/moreOptions/title": {
+          "sourceHash": "bc79cdffbaa8df096f0ea0dbdf03575b6d4fa3f90f783d3795d01aa9a7a1c926",
+          "text": "Fler alternativ"
+        },
+        "/moreOptions/intro": {
+          "sourceHash": "8af5f611a437b421f410d270169c1e6c2dd44291b6ba38e38a1f84b9c2b0a2d5",
+          "text": "Vill du öva längre eller prova en annan teknik?"
+        },
+        "/moreOptions/labels/0": {
+          "sourceHash": "d20cc06d6c17d5779bf948f6d9047c31e985ca0055bb31d6d529be27af474eab",
+          "text": "Övning på 2 minuter"
+        },
+        "/moreOptions/labels/1": {
+          "sourceHash": "4b666fc8698fa12454e52c4001e52865eaefea5547c980a1af2505653b8ab50f",
+          "text": "Övning på 5 minuter"
+        },
+        "/moreOptions/labels/2": {
+          "sourceHash": "2275505846be1fb95320d5dea751f7f4e1ddc5a2738e6854c08f52709cdf81bc",
+          "text": "Inför en presentation"
+        },
+        "/moreOptions/labels/3": {
+          "sourceHash": "f22e44808c8b79d81a70dd9995714ce769af479b18feee2402e02abf9136d547",
+          "text": "Vid ångest"
+        },
+        "/moreOptions/labels/4": {
+          "sourceHash": "8db47002e901ffcf16e6480902032286036875772a636b91f6c99c6906f14f7f",
+          "text": "Se alla andningstekniker"
+        },
+        "/share/title": {
+          "sourceHash": "faa8979da6d567dee13d6f5ef16259ed335e19333820fd0a4a54dcda795738c8",
+          "text": "Dela med någon som behöver varva ner"
+        },
+        "/share/body": {
+          "sourceHash": "f481abc6638ea9de281cdabd982cbc7d28a901c19e2478da829b052f98f7f38d",
+          "text": "Känner du någon som behöver en paus på 1 minut? Skicka den här sidan."
+        },
+        "/share/shareTitle": {
+          "sourceHash": "537d50c6799b19bb0fd5bc316326481c9c59ee39d9c77b2f62ffd474e2cc9ffc",
+          "text": "Andningsövning på 1 minut"
+        },
+        "/share/shareText": {
+          "sourceHash": "9c848507f9333112e90cdf08a7b0bcbed775b903e8daa2c85f56f70f7f70986b",
+          "text": "Prova den här andningsövningen på 1 minut för att snabbt varva ner."
+        },
+        "/share/buttonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/footer/warning": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Sök akut hjälp vid kraftig bröstsmärta eller svår andnöd."
+        },
+        "/footer/labels/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/labels/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/labels/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/labels/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/labels/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/labels/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        },
+        "/footer/labels/6": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Integritetspolicy"
+        }
+      },
+      "2-minute-breathing-exercise": {
+        "/metadata/title": {
+          "sourceHash": "05ec41472432c74985cedce5a4f13b702bca1141c4078a23a25b69c5693c17dd",
+          "text": "Andningsövning på 2 minuter för lugn och fokus"
+        },
+        "/metadata/description": {
+          "sourceHash": "2add65954581c32834e1c964c8aafb6183ba3c769cb8f05ae56fce545821d4d0",
+          "text": "Gör en gratis andningsövning på 2 minuter för att dämpa stress och hitta fokus. Välj fyrkantsandning eller koherent andning direkt i webbläsaren."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "bf0872bd7386e048743387c5e465c3a19c66c837a8c83bd1dd2d5be5d6fe3727",
+          "text": "Andningsövning på 2 minuter för att varva ner"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "cedea59b8b88c84a83cf7c95522e147a1824f35a5774bc856daeff03875baa74",
+          "text": "Följ en gratis andningsövning på 2 minuter online. Välj fyrkantsandning eller koherent andning och börja direkt i webbläsaren."
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "d7fa40108da72d26c6b376452eb93e5d2e286c468638a0dd2e47c2da9d7eeea5",
+          "text": "Gör en guidad andningsövning på 2 minuter för mindre stress och bättre fokus. Starta direkt i webbläsaren."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "a1759ded0f17e01d8ae5eab070618f506723bcb14d8dc10777536295752ec74e",
+          "text": "Andningsövning på 2 minuter, varva ner snabbt"
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/breadcrumb/current": {
+          "sourceHash": "7076d869679614abf054be51853b397abd6cae1135657c7da4effe4da1437d05",
+          "text": "Andningsövning på 2 minuter"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "7e8a2040c854b4ec4cd0364cdb69a63a1d972fa4fa7c8cc1b8d3ae4a81a09b73",
+          "text": "Kort andningsövning"
+        },
+        "/hero/title": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "Andningsövning på 2 minuter"
+        },
+        "/hero/intro": {
+          "sourceHash": "a00cfe59b69c527c57982b54f221492d7bf170c253a9f45b4ddf9dea32d6e3a0",
+          "text": "En andningsövning på 2 minuter som ryms mellan möten eller uppgifter, eller när du behöver en paus. Ett par minuter kan räcka för att kroppen ska gå från stress till vila. Välj fyrkantsandning eller koherent andning beroende på vad du behöver."
+        },
+        "/quickAnswer/title": {
+          "sourceHash": "50a40fe2ea6f8d2a6facd771408d3520bc6fdee178908b735421f678ccc2cf0c",
+          "text": "Kort svar"
+        },
+        "/quickAnswer/body": {
+          "sourceHash": "776a030e25d84fecf80dc9c91e3e4337060cbc72006d656af7724d92109cce70",
+          "text": "En guidad andningsövning på 2 minuter ger dig en snabb paus. Gör 8 cykler av 4-4-4-4 med fyrkantsandning eller ta 10-12 lugna andetag med 5 sekunder in och 5 sekunder ut med koherent andning. På ett par minuter kan du sänka andningstakten, lugna nervsystemet och hitta fokus."
+        },
+        "/practiceCards/0/title": {
+          "sourceHash": "172c32f9c44fd3ef01a78e475f416610aa712135864a821ac57024ad84491233",
+          "text": "Fyrkantsandning med tydlig rytm"
+        },
+        "/practiceCards/0/body": {
+          "sourceHash": "27958fa6cf24e9b130ca38f67e771be97deec269f68fae716256d5407d407b73",
+          "text": "8 cykler av 4-4-4-4. Andhållningen kan bryta tankar som rusar. Passar vid akut stress."
+        },
+        "/practiceCards/0/action": {
+          "sourceHash": "08e5482958f67680cd4c51a2502a3280effa6690153931683f972a6306ff0eae",
+          "text": "Starta fyrkantsandning"
+        },
+        "/practiceCards/0/shareTitle": {
+          "sourceHash": "7076d869679614abf054be51853b397abd6cae1135657c7da4effe4da1437d05",
+          "text": "Andningsövning på 2 minuter"
+        },
+        "/practiceCards/0/shareText": {
+          "sourceHash": "78d0d2b443cbacb544123e130ecc64baf3cd3b4f0951b2fad2c85763546bdd86",
+          "text": "Prova fyrkantsandning i 2 minuter när du behöver varva ner snabbt."
+        },
+        "/practiceCards/0/shareButtonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/practiceCards/1/title": {
+          "sourceHash": "7e514ae57d6e79662ab5f6afdbd76eb6f07ec97b222a5dc73ba10594af2e92ec",
+          "text": "Mjuk koherent andning"
+        },
+        "/practiceCards/1/body": {
+          "sourceHash": "fb440827c97b64908dcc2bf969eb592400db34c4024cccaa98604a244bf5d064",
+          "text": "10-12 andetag med 5 sekunder in och 5 sekunder ut. Ingen andhållning, så rytmen är lättare att hålla. Passar när du vill varva ner mjukt."
+        },
+        "/practiceCards/1/action": {
+          "sourceHash": "e9e6e69e8b9ae7f4d202e2f268cb9cef460c29ea595dacbf4daba8d1b25b95d1",
+          "text": "Starta koherent andning"
+        },
+        "/practiceCards/1/shareTitle": {
+          "sourceHash": "7076d869679614abf054be51853b397abd6cae1135657c7da4effe4da1437d05",
+          "text": "Andningsövning på 2 minuter"
+        },
+        "/practiceCards/1/shareText": {
+          "sourceHash": "ff46e255de77ac19fc528c754d067b3b6bd3e872c6f819f807e6550ae665a874",
+          "text": "Prova koherent andning i 2 minuter för att varva ner i lugn takt."
+        },
+        "/practiceCards/1/shareButtonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/primarySection/title": {
+          "sourceHash": "2d4e8db954cd39a6e14908ed0fb35c9c1d5a512385636692589a6184b49671d0",
+          "text": "Därför räcker 2 minuter"
+        },
+        "/primarySection/paragraphs/0": {
+          "sourceHash": "e97031a598c550561483bd16d0d79039113c22fc8f6599b4505a6183f8dd750b",
+          "text": "Ett par minuter med kontrollerad andning räcker ofta för att kroppen ska hinna reagera. Pulsen börjar sjunka, blodtrycket går ner och kroppen börjar bryta ner stresshormonet kortisol."
+        },
+        "/primarySection/paragraphs/1": {
+          "sourceHash": "aab2eea3f05e4f7ae5f23eed8f2a081139d57719895dcd00ebd5ee5d275e679e",
+          "text": "Forskning om hjärtfrekvensvariabilitet (HRV) visar att balansen i det autonoma nervsystemet kan förändras inom 90-120 sekunder med långsam andning. Det går alltså att mäta förändringar i kroppen, samtidigt som du känner dig lugnare."
+        },
+        "/primarySection/paragraphs/2": {
+          "sourceHash": "a931dd81ebb5547e5c82156826d94cdddb342c0042269f68d04cf8892f42e03a",
+          "text": "Regelbundenhet spelar roll. Flera pass på 2 minuter under en stressig dag kan ge mer än ett enda långt pass. Öva gärna innan stressen hinner byggas upp."
+        },
+        "/useCases/title": {
+          "sourceHash": "482ecab78a4bef54de5653ddaa82913e8c49cad2f1c62b0d63218d134a6f7895",
+          "text": "När passar en paus på 2 minuter?"
+        },
+        "/useCases/items/0/label": {
+          "sourceHash": "608970e03b1c5b5847a25794f94dd28839369fdbffdbe8751a811066edc4bbb5",
+          "text": "Mellan möten:"
+        },
+        "/useCases/items/0/body": {
+          "sourceHash": "bb07a438f402c0fd2719aebe00314baaea04368916c054d490ba8185359aeaa9",
+          "text": "Släpp tankarna på det förra samtalet innan du går in i nästa."
+        },
+        "/useCases/items/1/label": {
+          "sourceHash": "6ff19d01495b139f30656253f4b60003ba905638e68f03d25e443b9f57558495",
+          "text": "Inför viktiga samtal:"
+        },
+        "/useCases/items/1/body": {
+          "sourceHash": "b29faab215b535bde3450147bb2ee322ac9fdf67364dd67d3f2a86946f0bfa95",
+          "text": "Samla tankarna innan du ringer eller svarar."
+        },
+        "/useCases/items/2/label": {
+          "sourceHash": "6138e5a3bd812c30f6d0a60cb749f2aa58490b3e6c8dd33515c38f310c92ef8f",
+          "text": "Efter lunchen:"
+        },
+        "/useCases/items/2/body": {
+          "sourceHash": "f584861528d4d19f12a3095ef984e92b1c29b9d429048731a826b196469543bf",
+          "text": "Hitta tillbaka till koncentrationen när du blir trött på eftermiddagen."
+        },
+        "/useCases/items/3/label": {
+          "sourceHash": "156c0662ffea7f854eae81151242bceaee451f3d1f6f084e24753987d79bd6e2",
+          "text": "Efter ett svårt samtal:"
+        },
+        "/useCases/items/3/body": {
+          "sourceHash": "6bd91e3084783bd7681860422ecd4fabbe8cd02fef41146162a0b7f74fd9e70b",
+          "text": "Ge dig själv en stund att landa så att stressen inte byggs på."
+        },
+        "/useCases/items/4/label": {
+          "sourceHash": "5c42ce5c1f199bad03e51906ac7d62d4a4fd78c5906c0d880294d8debb3aa2bf",
+          "text": "När arbetsdagen är slut:"
+        },
+        "/useCases/items/4/body": {
+          "sourceHash": "e1cb62c97b8f2a1f69e6123b8caa88e984cd34924a509e879b6db5695835ad28",
+          "text": "Använd andningspausen för att lättare koppla bort jobbet."
+        },
+        "/schemaFaq/0/question": {
+          "sourceHash": "de7acc3a6c729bec113afd24e14c3606f79a076d8775266cd99751a81058bea7",
+          "text": "Vad är en bra andningsövning på 2 minuter?"
+        },
+        "/schemaFaq/0/answer": {
+          "sourceHash": "5f9119759f7ed3ee25f9410426dc400922c043869b1648ec03bc5e4c2df0ff0c",
+          "text": "Välj fyrkantsandning för att snabbt dämpa stress med en tydlig rytm. Det tar ungefär 2 minuter att göra 8 cykler av 4-4-4-4. För ett mjukare pass utan andhållning, prova koherent andning: 10-12 andetag med 5 sekunder in och 5 sekunder ut. Båda kan lugna, och fyrkantsandning passar särskilt bra vid akut stress."
+        },
+        "/schemaFaq/1/question": {
+          "sourceHash": "6164ef3e427b79edd354ad55546a4966981850e927a39cb39693d277a34483e4",
+          "text": "Gör det skillnad att djupandas i 2 minuter?"
+        },
+        "/schemaFaq/1/answer": {
+          "sourceHash": "074701083d17788992364ef43b8d94ef4d4a17d6aab0336986d38d09126652c9",
+          "text": "Ja. Ett par minuter kan räcka för att aktiviteten i det autonoma nervsystemet ska skifta från den sympatiska stressreaktionen till det parasympatiska viloläget. Forskning visar mätbara förändringar i hjärtfrekvensvariabilitet, blodtryck och upplevd stress inom 2 minuter."
+        },
+        "/schemaFaq/2/question": {
+          "sourceHash": "cbb49c680748ae88a24423abbb4e0dbae65bde05a84e08d5e202361389f94827",
+          "text": "När ska jag göra en andningsövning på 2 minuter?"
+        },
+        "/schemaFaq/2/answer": {
+          "sourceHash": "36db310fb7601f688a664f0c628b52c278dd5db3f7ea9f256e95b3caa3c7a493",
+          "text": "Prova mellan möten eller uppgifter, före viktiga samtal eller presentationer, efter ett stressigt möte, som passagerare på väg till jobbet eller på lunchrasten. Övningen passar när du har 2 minuter och vill samla dig."
+        },
+        "/schemaFaq/3/question": {
+          "sourceHash": "a50befa5f56c6ce3bb78fdd307cee166b922b176e94fe38ac7c14fbe968a8e80",
+          "text": "Ska jag välja fyrkantsandning eller koherent andning i 2 minuter?"
+        },
+        "/schemaFaq/3/answer": {
+          "sourceHash": "b285493bda7ebd48f81001a9c543241f527545999955c41fa1426b7836b5718b",
+          "text": "Använd fyrkantsandning om du vill lugna dig vid stress eller ångest. Andhållningen kan hjälpa dig att bryta tankar som rusar. Välj koherent andning om du vill ha en mjukare rytm som är lättare att hålla, eller om andhållning känns obehagligt. Båda hjälper dig att varva ner."
+        },
+        "/schemaFaq/4/question": {
+          "sourceHash": "a27ad34b9bfbfd4054036d8425bea8e9b219bbeb4eb889b97e2ebb09d3d27a8e",
+          "text": "Kan jag göra andningsövningar på 2 minuter flera gånger om dagen?"
+        },
+        "/schemaFaq/4/answer": {
+          "sourceHash": "9b52cf77d99598fc9a7ded8726121b9fbf0568fe676389d4e79bbd6a197f3b45",
+          "text": "Ja. Flera korta pass kan hjälpa dig att hålla dig lugn under en stressig dag. Prova andningspauser på 2 minuter mellan möten, efter lunch eller innan du går hem. Det spelar större roll att du övar regelbundet än hur länge varje pass varar."
+        },
+        "/schemaFaq/5/question": {
+          "sourceHash": "bd5a5f203a741d542c295465fd45bcf745d2b7f96d482e2f43ad58cc3ccd1859",
+          "text": "Vad gör jag om jag behöver mer tid?"
+        },
+        "/schemaFaq/5/answer": {
+          "sourceHash": "0b4c2f7632241dab970dada50b4714c4944ca643c58138955ab111c92736c706",
+          "text": "Prova övningen på 5 minuter för djupare avslappning eller HRV-träning. Om du har ont om tid passar övningen på 1 minut. I appen kan du själv ställa in hur länge du vill öva."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "de7acc3a6c729bec113afd24e14c3606f79a076d8775266cd99751a81058bea7",
+          "text": "Vad är en bra andningsövning på 2 minuter?"
+        },
+        "/faq/items/0/answerFragments/0": {
+          "sourceHash": "5f9119759f7ed3ee25f9410426dc400922c043869b1648ec03bc5e4c2df0ff0c",
+          "text": "Välj fyrkantsandning för att snabbt dämpa stress med en tydlig rytm. Det tar ungefär 2 minuter att göra 8 cykler av 4-4-4-4. För ett mjukare pass utan andhållning, prova koherent andning: 10-12 andetag med 5 sekunder in och 5 sekunder ut. Båda kan lugna, och fyrkantsandning passar särskilt bra vid akut stress."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "6164ef3e427b79edd354ad55546a4966981850e927a39cb39693d277a34483e4",
+          "text": "Gör det skillnad att djupandas i 2 minuter?"
+        },
+        "/faq/items/1/answerFragments/0": {
+          "sourceHash": "074701083d17788992364ef43b8d94ef4d4a17d6aab0336986d38d09126652c9",
+          "text": "Ja. Ett par minuter kan räcka för att aktiviteten i det autonoma nervsystemet ska skifta från den sympatiska stressreaktionen till det parasympatiska viloläget. Forskning visar mätbara förändringar i hjärtfrekvensvariabilitet, blodtryck och upplevd stress inom 2 minuter."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "a74779d659c03902d773af0ffce4de990ba14841b5ab91f71db0569f9ffc8f04",
+          "text": "Ska jag välja fyrkantsandning eller koherent andning?"
+        },
+        "/faq/items/2/answerFragments/0": {
+          "sourceHash": "b285493bda7ebd48f81001a9c543241f527545999955c41fa1426b7836b5718b",
+          "text": "Använd fyrkantsandning om du vill lugna dig vid stress eller ångest. Andhållningen kan hjälpa dig att bryta tankar som rusar. Välj koherent andning om du vill ha en mjukare rytm som är lättare att hålla, eller om andhållning känns obehagligt. Båda hjälper dig att varva ner."
+        },
+        "/faq/items/3/question": {
+          "sourceHash": "b2ba63f915a97d913b5956dee797496c4719d6722edb63ef6f82d57ff04f607c",
+          "text": "Kan jag göra övningar på 2 minuter flera gånger om dagen?"
+        },
+        "/faq/items/3/answerFragments/0": {
+          "sourceHash": "9b52cf77d99598fc9a7ded8726121b9fbf0568fe676389d4e79bbd6a197f3b45",
+          "text": "Ja. Flera korta pass kan hjälpa dig att hålla dig lugn under en stressig dag. Prova andningspauser på 2 minuter mellan möten, efter lunch eller innan du går hem. Det spelar större roll att du övar regelbundet än hur länge varje pass varar."
+        },
+        "/faq/items/4/question": {
+          "sourceHash": "fd52da805cc62aa4d2460f721e7589b48007dc7edaec3c69731e59aa3e9b7154",
+          "text": "Vad gör jag om jag har mer eller mindre tid?"
+        },
+        "/faq/items/4/answerFragments/0": {
+          "sourceHash": "16eba361eff9fe027a2ee80c2f87a59d9540b80d4ec9ce5873deedd3c4b114e0",
+          "text": "För djupare avslappning, prova "
+        },
+        "/faq/items/4/answerFragments/1": {
+          "sourceHash": "9473c911fa921e2eb25b66e59e569b1cf1db8ad4e11ad637c92c13bfa1099236",
+          "text": "övningen på 5 minuter"
+        },
+        "/faq/items/4/answerFragments/2": {
+          "sourceHash": "7cd1d4482f7a4e9af99c4922cdf5ce1c9a28632f1c0875b03dda55e747a99323",
+          "text": ". Om du vill varva ner snabbare kan du prova "
+        },
+        "/faq/items/4/answerFragments/3": {
+          "sourceHash": "468b3af0254805d3bc164c7170711735d03b4b11c610abe2b65b05c4e08bd56f",
+          "text": "övningen på 1 minut"
+        },
+        "/faq/items/4/answerFragments/4": {
+          "sourceHash": "7a9dd6c4f38eccc187d88e5a6aa15e17790270abe5fa8695f5d3a2ee3ebbeb2e",
+          "text": ". I "
+        },
+        "/faq/items/4/answerFragments/5": {
+          "sourceHash": "b53defbeda439e0635f4453db0f854fbd180ec2cc7492e74647913dfe29ce99e",
+          "text": "appen för andningsövningar"
+        },
+        "/faq/items/4/answerFragments/6": {
+          "sourceHash": "74206a9a02e78ff6bb6ed1984b50b23c932a682f5c41948538523b34044605e9",
+          "text": " kan du själv välja längden på passet."
+        },
+        "/features/0/title": {
+          "sourceHash": "7c63deff5ad2d6fcc6968767b46d6f55f68e5c745f59280faaeffec9e2193c3e",
+          "text": "Precis 2 minuter"
+        },
+        "/features/0/body": {
+          "sourceHash": "5cfcc8dc321993bd7b3b39b455b2be6330f19cf626e595bda5860891355f2be3",
+          "text": "Tillräckligt länge för att kroppen ska hinna reagera, tillräckligt kort för att passa i vardagen."
+        },
+        "/features/1/title": {
+          "sourceHash": "387aa7e55f65bdfa31aafc023f67ca4757c03d2e1387fa7d3e2173c4c968a37c",
+          "text": "Två alternativ"
+        },
+        "/features/1/body": {
+          "sourceHash": "4d71654923e60ea6d509b2e0f1a02e26c35629268139553739f2f78971247bfe",
+          "text": "Fyrkantsandning för en tydlig rytm och koherent andning för en mjukare paus."
+        },
+        "/features/2/title": {
+          "sourceHash": "29681e4027ff18d3fef02c72b9b8a02965ab281818e35d633b09dc07455b386f",
+          "text": "Öva flera gånger om dagen"
+        },
+        "/features/2/body": {
+          "sourceHash": "4aaef3c008fd3327817e6c2932213c75f85a7603030dd255dd01beddfc6014f5",
+          "text": "Flera korta pass under dagen kan hindra stressen från att byggas upp."
+        },
+        "/moreOptions/title": {
+          "sourceHash": "bc79cdffbaa8df096f0ea0dbdf03575b6d4fa3f90f783d3795d01aa9a7a1c926",
+          "text": "Fler alternativ"
+        },
+        "/moreOptions/intro": {
+          "sourceHash": "294f3ead1998dceb6bc636662340438ec77be327c389c4f84a06d51deb4bf41b",
+          "text": "Vill du öva en annan stund eller har du ett annat mål?"
+        },
+        "/moreOptions/labels/0": {
+          "sourceHash": "b4c1849b0017d611a972c9cfbe7fb421bbdbef54ac1abae1deb4e5e382b2a295",
+          "text": "Övning på 1 minut"
+        },
+        "/moreOptions/labels/1": {
+          "sourceHash": "4b666fc8698fa12454e52c4001e52865eaefea5547c980a1af2505653b8ab50f",
+          "text": "Övning på 5 minuter"
+        },
+        "/moreOptions/labels/2": {
+          "sourceHash": "4843f7b941d95d1a84d615151bda00ff709390fa281e14db8bbb12379297b283",
+          "text": "4-7-8-timer"
+        },
+        "/moreOptions/labels/3": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "App för fyrkantsandning"
+        },
+        "/moreOptions/labels/4": {
+          "sourceHash": "f22e44808c8b79d81a70dd9995714ce769af479b18feee2402e02abf9136d547",
+          "text": "Vid ångest"
+        },
+        "/moreOptions/labels/5": {
+          "sourceHash": "4cfb94745dbc6a8e93764a62819a93fd4e0e69dba023df7b39a3f9ff6c238e38",
+          "text": "För återhämtning vid löpning"
+        },
+        "/moreOptions/labels/6": {
+          "sourceHash": "ad8f934d2b09cdffa5d52aee2704a1f4e2617d56f1dad446b04ce28a90e0c8b7",
+          "text": "För fokus"
+        },
+        "/moreOptions/labels/7": {
+          "sourceHash": "8db47002e901ffcf16e6480902032286036875772a636b91f6c99c6906f14f7f",
+          "text": "Se alla andningstekniker"
+        },
+        "/share/title": {
+          "sourceHash": "8ccd433fc25d1d3e028d47658d9c0a180e72ba12c007d4c08d2933d846742364",
+          "text": "Dela med någon som behöver en paus"
+        },
+        "/share/body": {
+          "sourceHash": "599e2c63806a7170108574c111da421c6ea56bead8b89ae29ea5782b171002af",
+          "text": "Känner du någon som behöver en andningspaus på 2 minuter? Skicka den här sidan."
+        },
+        "/share/shareTitle": {
+          "sourceHash": "7076d869679614abf054be51853b397abd6cae1135657c7da4effe4da1437d05",
+          "text": "Andningsövning på 2 minuter"
+        },
+        "/share/shareText": {
+          "sourceHash": "c225ce9ff71747222db30519ef09181613793b952f8d932ce9214b00a60d137c",
+          "text": "Prova den här andningsövningen på 2 minuter för att snabbt varva ner."
+        },
+        "/share/buttonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/footer/warning": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Sök akut hjälp vid kraftig bröstsmärta eller svår andnöd."
+        },
+        "/footer/labels/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/labels/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/labels/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/labels/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/labels/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/labels/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        },
+        "/footer/labels/6": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Integritetspolicy"
+        }
+      },
+      "5-minute-breathing-exercise": {
+        "/metadata/title": {
+          "sourceHash": "fcf0c6d7200382a9c9955c02f6d6c0277c3ffd6e808202d024cf95e0b7e97635",
+          "text": "Andningsövning på 5 minuter för avslappning och HRV-träning"
+        },
+        "/metadata/description": {
+          "sourceHash": "083a257a9dece8f98a2d02ad6a124d7bcc2d1bba674b2cfd88c58202cf536c8e",
+          "text": "Följ en guidad andningsövning på 5 minuter. Prova koherent andning i en jämn takt som känns bekväm. Gratis i webbläsaren, utan konto."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "76607ec1cd487dc88d10e9c95035cbeef39e61309d37d0beb4b089c1bb290ad7",
+          "text": "Andningsövning 5 min för djup avslappning"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "9b89d3e4055b8afc8dd70d5fbd03b7b5e2b6cbb68a3a5b907586f3d315d5fee4",
+          "text": "Prova koherent andning i en gratis andningsövning på 5 minuter för djup avslappning och HRV-träning. Inget att ladda ner."
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "40a5ec22509d5fa4dc1a557edb590f8829a973a5dc1cbb9cef7b2fd22d310d7f",
+          "text": "Prova koherent andning i en gratis andningsövning på 5 minuter för djup avslappning och HRV-träning."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "1f2b3557b766cd356bedf19e0de0e9c330458bae8b344b0a17499e53a612dc3c",
+          "text": "Andningsövning 5 min, djup avslappning"
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/breadcrumb/current": {
+          "sourceHash": "82ae12b9dc70b1f146046640f48ecfbd29f465db0726529a728deda94767b3b9",
+          "text": "Andningsövning på 5 minuter"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1232012b70b7b819e23eb1754d484f3eb8c3c78cda8270805c6667fa9f07efef",
+          "text": "Djupandningsövning"
+        },
+        "/hero/title": {
+          "sourceHash": "82784a1d68c82a0f2f165b47725d1341daf3ed2774cdb681c32a50411b440817",
+          "text": "Andningsövning på 5 minuter"
+        },
+        "/hero/intro": {
+          "sourceHash": "0b6583a34e45392b56613492cf3c6e4e75a82a1842d68743053e730bca1497a7",
+          "text": "Ett pass på fem minuter kan ge djupare, mer varaktig effekt. Koherent andning med 5-6 andetag per minut kan öka hjärtfrekvensvariabiliteten (HRV), sänka nivåerna av stresshormoner och göra kroppen märkbart lugnare."
+        },
+        "/practiceCards/0/title": {
+          "sourceHash": "9ff3a615582ec81ce015f9a25b29a643596ba137811360538d6234795bcfc049",
+          "text": "Börja direkt"
+        },
+        "/practiceCards/0/body": {
+          "sourceHash": "aa119282e0c8895ae5cf9629c5dd9ec6559dcb24676ff4dcd18dbc02ce34cdbb",
+          "text": "Koherent andning: 5 sekunder in, 5 sekunder ut, utan andhållning. Ungefär 30 cykler på 5 minuter."
+        },
+        "/practiceCards/0/action": {
+          "sourceHash": "228e7fd861eb161a8f9f89434737c810381549b320ec362b8e85cde7ff525fb0",
+          "text": "Starta passet på 5 minuter"
+        },
+        "/practiceCards/0/shareTitle": {
+          "sourceHash": "82ae12b9dc70b1f146046640f48ecfbd29f465db0726529a728deda94767b3b9",
+          "text": "Andningsövning på 5 minuter"
+        },
+        "/practiceCards/0/shareText": {
+          "sourceHash": "a7cccbdd740bbe6f9eeca9a073c44113215af81f8fe8c7378ea558e143b01828",
+          "text": "Prova den här övningen på 5 minuter för djup avslappning och HRV-träning."
+        },
+        "/practiceCards/0/shareButtonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/pattern/title": {
+          "sourceHash": "d432876c625d0a0de7da322322035ebad09d113c8a6a6bd6a814e423dd76b979",
+          "text": "Andningsmönstret"
+        },
+        "/pattern/intro": {
+          "sourceHash": "0f661ac194253a65b12fc6a7e9330e82b0e58bd021f6ddeeca3059d986b52abf",
+          "text": "Koherent andning för att träna hjärtfrekvensvariabiliteten (HRV)."
+        },
+        "/pattern/items/0": {
+          "sourceHash": "d9ebb96b99ee6d733f32e70dea987fa08f20c958483989cf3fee92e1e67ef4fd",
+          "text": "Andas in i 5 sekunder genom näsan"
+        },
+        "/pattern/items/1": {
+          "sourceHash": "f53f234aff0fee787fcd1e83a8ccb4f6a346f7e736507d721a8e99e5f941830e",
+          "text": "Andas ut i 5 sekunder genom näsan eller munnen"
+        },
+        "/pattern/items/2": {
+          "sourceHash": "9c9da4426ca92894f227c54e643ed1dfb7fc6cd0797541ce2c95ce41acf41d58",
+          "text": "Andas i samma rytm utan att hålla andan"
+        },
+        "/pattern/items/3": {
+          "sourceHash": "86c3e6c9db41deb3480b7900b44f47a16313861ef126096917927dc9d33c112b",
+          "text": "6 andetag per minut ger ungefär 30 andetag på 5 minuter"
+        },
+        "/pattern/items/4": {
+          "sourceHash": "22299becf034a7e422a37ee05b0357798e8d0c7a164e1c05b0ea4ba6b54a06bd",
+          "text": "Välj 4-6 sekunder om 5 känns för långt eller kort"
+        },
+        "/primarySection/title": {
+          "sourceHash": "1a5859ea79cd7aba43b7e362f7996f7879a713339db78aff3697822a599d860b",
+          "text": "Det här händer på 5 minuter"
+        },
+        "/primarySection/intro": {
+          "sourceHash": "0c19a606d82439d6de31fca5a7961aa28733797eaf98d08db29ed3b5b5147838",
+          "text": "Fem minuters koherent andning kan ge mätbara förändringar i kroppen och hjärnan:"
+        },
+        "/primarySection/items/0/label": {
+          "sourceHash": "b669ef56e8237dacf2f6238fcbe905a5a03d007121f951dc8f80531f6141a9ec",
+          "text": "Hjärtfrekvensvariabiliteten ökar:"
+        },
+        "/primarySection/items/0/body": {
+          "sourceHash": "035bdb59aad91cf311c8095f8363f140ae73105fc201a563eac648d85968db80",
+          "text": "Variationen i tiden mellan hjärtslagen (HRV) ökar. Högre HRV visar att nervsystemet lättare kan anpassa sig till påfrestningar."
+        },
+        "/primarySection/items/1/label": {
+          "sourceHash": "f67804c29465edd794e485884b8a618ce114aa1da725a818852e0f3969bf35a2",
+          "text": "Nivåerna av stresshormoner sjunker:"
+        },
+        "/primarySection/items/1/body": {
+          "sourceHash": "c73b9d116e30a3df5d1fdf18dde008c9f40b66cabc85adbc2a31655e3ffa4ed0",
+          "text": "Kortisol och adrenalin börjar sjunka under de första minuterna med långsam andning."
+        },
+        "/primarySection/items/2/label": {
+          "sourceHash": "6917f5934a0afaa2a9829c3aaf0544065903c8995222aa571658c42edba83270",
+          "text": "Blodtrycket sjunker:"
+        },
+        "/primarySection/items/2/body": {
+          "sourceHash": "c3cf2cdb7e3d4980ce8590b62010cf3faf1092dcfbad02ccf468420309777b31",
+          "text": "När vagusnerven aktiveras slappnar blodkärlen av och blodtrycket sjunker."
+        },
+        "/primarySection/items/3/label": {
+          "sourceHash": "7b3a977cc25c0962beb0751e0ab1e0a1342a753181bd11bf9b8c4e311c8925a5",
+          "text": "Hjärnans aktivitet förändras:"
+        },
+        "/primarySection/items/3/body": {
+          "sourceHash": "6d3b44dfc345f792c3d6e16cd42d0e3d1fa37ef02acb32aa488326df45d66ca8",
+          "text": "Hjärnan kan övergå till alfavågor, som förknippas med lugn vakenhet och kreativitet."
+        },
+        "/primarySection/items/4/label": {
+          "sourceHash": "45ad6020d21aac264e585b0e236d9183b14968a9033671ef466ae3529ef3057d",
+          "text": "Muskelspänningar släpper:"
+        },
+        "/primarySection/items/4/body": {
+          "sourceHash": "17d4f6403db6b810cc74a8a733cffc472d6257825d9c2b3c688463bd7f831777",
+          "text": "När nervsystemet lugnar sig kan långvariga spänningar i axlar, käke och rygg börja släppa."
+        },
+        "/secondarySection/title": {
+          "sourceHash": "8c76cddcee3ce873c97835e6ac9f66105b2f50ebac92ecae627f9ca70d3cc105",
+          "text": "Därför passar koherent andning i 5 minuter"
+        },
+        "/secondarySection/paragraphs/0": {
+          "sourceHash": "022d0f72d7d4d30644332adb7a207647f25bff7f4fcb168395741b2a8fe57b57",
+          "text": "Koherent andning med 5-6 andetag per minut och lika lång in- och utandning passar för längre pass. Utan andhållning kan du fortsätta i 5, 10 eller till och med 20 minuter utan att bli trött eller känna obehag."
+        },
+        "/secondarySection/paragraphs/1": {
+          "sourceHash": "f0ebba3db742d6e4c244c2e7dcd503fb9475b43e88837f0356139eaf0362a7ff",
+          "text": "Den här takten, runt 0,1 Hz, ligger nära hjärt-kärlsystemets naturliga resonansfrekvens. När du andas i den takten samordnas rytmen i puls, blodtryck och andning. Det kallas koherens och gör att du får ut mer av övningen."
+        },
+        "/secondarySection/paragraphs/2": {
+          "sourceHash": "5a593e422d347a4f2377078bdd5a6b2e8b7ace7d3a7e3c29127ed3161b7c09b6",
+          "text": "Efter ungefär fem minuter blir träningseffekten på HRV tydligare. Korta övningar på 1-2 minuter kan lugna snabbt, och pass på 5 minuter eller mer kan på sikt göra nervsystemet mer motståndskraftigt."
+        },
+        "/useCases/title": {
+          "sourceHash": "b5c332ff8e564e1b19f50fe14a0fc8161315cc7a5bd8ada9a8bcf8337d7b6861",
+          "text": "När passar ett pass på 5 minuter?"
+        },
+        "/useCases/items/0/label": {
+          "sourceHash": "b47465ccfdc9168376eb537c543e15948446cc7c7c822f10298839516dc5ff3f",
+          "text": "På morgonen:"
+        },
+        "/useCases/items/0/body": {
+          "sourceHash": "7d6b1d201c4ebbe895044f4147a902dddb43e42c50fec1cb8bb03eb686577697",
+          "text": "Börja dagen med 5 minuters koherent andning för att hitta lugn och fokus innan dagens uppgifter tar vid."
+        },
+        "/useCases/items/1/label": {
+          "sourceHash": "429658cbf8c6067eef4a60107dc448b394eff6ee93b37c695cfc48173cad5fd3",
+          "text": "Inför något viktigt:"
+        },
+        "/useCases/items/1/body": {
+          "sourceHash": "afbb6cc37f33fba8af199214d1675e39327c74a1fef778a43c995be2c4292d98",
+          "text": "Ta 5 minuter för att samla dig före ett viktigt möte, en presentation eller ett svårt samtal."
+        },
+        "/useCases/items/2/label": {
+          "sourceHash": "02bf0798164a9b020a891fc830d31211a787f494e3ecb92dc24ade5b743a78d0",
+          "text": "Efter träning:"
+        },
+        "/useCases/items/2/body": {
+          "sourceHash": "29e5b4ce8ffe2afa08c3ba4322ee654b40e28bb43bf619a1e0d587769a24facb",
+          "text": "Gör 5 minuters koherent andning efter träning för att återhämta dig och hjälpa nervsystemet tillbaka till viloläge."
+        },
+        "/useCases/items/3/label": {
+          "sourceHash": "317dee3a9133d307d374d4a453be1ea36321e27b4b195551a92a7b964be1a94c",
+          "text": "På lunchrasten:"
+        },
+        "/useCases/items/3/body": {
+          "sourceHash": "552c8b5596b028ff86463987eefa07f3803d125f0047e5dfafae67a4e0c8dc43",
+          "text": "Ta en andningspaus mitt på dagen så att stressen inte hinner byggas upp under eftermiddagen."
+        },
+        "/useCases/items/4/label": {
+          "sourceHash": "a0e30b85e6bcd8871b03070baa688937a1d5484dab78866401d399b68fa8f603",
+          "text": "När du varvar ner för kvällen:"
+        },
+        "/useCases/items/4/body": {
+          "sourceHash": "8a5fe923efa2ab603a13885e22e12fb828415c336d1532bf085d8ce6f07c66c5",
+          "text": "Gör övningen i 5 minuter före läggdags för att hjälpa kroppen att komma till ro och sova bättre."
+        },
+        "/schemaFaq/0/question": {
+          "sourceHash": "3eac41aba1502ce94a791b3dfc3a430bfb40c1b5fe228a3ccb4db08a2512b759",
+          "text": "Vad är en bra andningsövning på 5 minuter?"
+        },
+        "/schemaFaq/0/answer": {
+          "sourceHash": "728958d4c133ef53110117617d5d0f9fd2e19eb6b3e09fb4865e235cd780133a",
+          "text": "Koherent andning med 5-6 andetag per minut passar bra för pass på 5 minuter. Andas in i 5 sekunder och ut i 5 sekunder utan att hålla andan. Tempot kan öka hjärtfrekvensvariabiliteten (HRV) och hjälpa dig att slappna av på djupet. Du hinner ungefär 30 andningscykler på 5 minuter."
+        },
+        "/schemaFaq/1/question": {
+          "sourceHash": "bbbb1eca150450e4c0a0efe0294b9a0f37a1ab4371499380907eba8285a6301d",
+          "text": "Vad händer i kroppen när jag andas lugnt i 5 minuter?"
+        },
+        "/schemaFaq/1/answer": {
+          "sourceHash": "77318d18b7e8a92cf6a3ad7fc02a34686ccc221dd5de33cc23fefa9fa7909fc0",
+          "text": "Under 5 minuters långsam andning kan pulsen och blodtrycket sjunka, kortisolhalten börja minska och hjärtfrekvensvariabiliteten öka. Hjärnaktiviteten kan övergå i lugnare alfavågor. Du kan också märka att tankarna lugnar sig och musklerna slappnar av."
+        },
+        "/schemaFaq/2/question": {
+          "sourceHash": "c48021d332220545a879825425f7c912274e0353f9d399f3ce339424993a9779",
+          "text": "Räcker 5 minuter med andningsövningar för att minska stress?"
+        },
+        "/schemaFaq/2/answer": {
+          "sourceHash": "ac272a8fae5f079da6532f7557bd7f8596b56772d543c075729cc28e9f648253",
+          "text": "Ja. Pass på 5 minuter kan ge märkbar stresslindring och träna HRV. Studier visar att 5 minuters koherent andning kan förbättra balansen i det autonoma nervsystemet. Sikta på 10-20 minuter för större effekt, men 5 minuter om dagen ger mer än längre pass som blir av då och då."
+        },
+        "/schemaFaq/3/question": {
+          "sourceHash": "b90b6569620edc920509ff8c38e4e4ee7f50322d812e2b9f667a5a329e2813ff",
+          "text": "När passar ett andningspass på 5 minuter bäst?"
+        },
+        "/schemaFaq/3/answer": {
+          "sourceHash": "c6ac5615b4f390e86a29597d9b2c15c1474c9ec076b16a58b49ef6ab0479a798",
+          "text": "Prova på morgonen för en lugn start, före en intervju, presentation eller ett svårt samtal, efter träning för att återhämta dig, före läggdags för att sova bättre eller på lunchen för att förebygga stress på eftermiddagen."
+        },
+        "/schemaFaq/4/question": {
+          "sourceHash": "123f4e9d468b057d10ac10400e7103fc6cfa38fb6c8316d4e2b65eb5c1007741",
+          "text": "Ska jag välja koherent andning eller 4-7-8-andning i 5 minuter?"
+        },
+        "/schemaFaq/4/answer": {
+          "sourceHash": "a12f9e3f3167e84b8461459d8acf2d84e5e0a00a9448ae2a44ebb949919f19d2",
+          "text": "Koherent andning passar bättre för pass på 5 minuter eftersom andningen är lättare att hålla i gång utan andhållning. 4-7-8-andning är mer intensiv och passar bättre för kortare pass på 1-2 minuter eller inför sömn. Välj koherent andning för att dämpa vardagsstress och träna HRV."
+        },
+        "/schemaFaq/5/question": {
+          "sourceHash": "adeb2c7e69b304874233fda4f6a7ae1cf015431dd59c861a94ed5279839970e2",
+          "text": "Kan jag göra en andningsövning på 5 minuter varje dag?"
+        },
+        "/schemaFaq/5/answer": {
+          "sourceHash": "340d656d43a056f8fc8da051ebc8fa27da2bfe73d0ae634bf28b71d747a9a09c",
+          "text": "Ja. Regelbunden övning ger bäst effekt. Forskning visar att daglig koherent andning över tid kan stärka stresståligheten, göra det lättare att reglera känslor och förbättra HRV även mellan passen."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "3eac41aba1502ce94a791b3dfc3a430bfb40c1b5fe228a3ccb4db08a2512b759",
+          "text": "Vad är en bra andningsövning på 5 minuter?"
+        },
+        "/faq/items/0/answerFragments/0": {
+          "sourceHash": "728958d4c133ef53110117617d5d0f9fd2e19eb6b3e09fb4865e235cd780133a",
+          "text": "Koherent andning med 5-6 andetag per minut passar bra för pass på 5 minuter. Andas in i 5 sekunder och ut i 5 sekunder utan att hålla andan. Tempot kan öka hjärtfrekvensvariabiliteten (HRV) och hjälpa dig att slappna av på djupet. Du hinner ungefär 30 andningscykler på 5 minuter."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "bbbb1eca150450e4c0a0efe0294b9a0f37a1ab4371499380907eba8285a6301d",
+          "text": "Vad händer i kroppen när jag andas lugnt i 5 minuter?"
+        },
+        "/faq/items/1/answerFragments/0": {
+          "sourceHash": "77318d18b7e8a92cf6a3ad7fc02a34686ccc221dd5de33cc23fefa9fa7909fc0",
+          "text": "Under 5 minuters långsam andning kan pulsen och blodtrycket sjunka, kortisolhalten börja minska och hjärtfrekvensvariabiliteten öka. Hjärnaktiviteten kan övergå i lugnare alfavågor. Du kan också märka att tankarna lugnar sig och musklerna slappnar av."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "c48021d332220545a879825425f7c912274e0353f9d399f3ce339424993a9779",
+          "text": "Räcker 5 minuter med andningsövningar för att minska stress?"
+        },
+        "/faq/items/2/answerFragments/0": {
+          "sourceHash": "ac272a8fae5f079da6532f7557bd7f8596b56772d543c075729cc28e9f648253",
+          "text": "Ja. Pass på 5 minuter kan ge märkbar stresslindring och träna HRV. Studier visar att 5 minuters koherent andning kan förbättra balansen i det autonoma nervsystemet. Sikta på 10-20 minuter för större effekt, men 5 minuter om dagen ger mer än längre pass som blir av då och då."
+        },
+        "/faq/items/3/question": {
+          "sourceHash": "1d49cfea0979dc190c294fe7c9bdce8255e051e2682e1b998d84b088c2cdf5ce",
+          "text": "Ska jag välja koherent andning eller 4-7-8-andning?"
+        },
+        "/faq/items/3/answerFragments/0": {
+          "sourceHash": "a12f9e3f3167e84b8461459d8acf2d84e5e0a00a9448ae2a44ebb949919f19d2",
+          "text": "Koherent andning passar bättre för pass på 5 minuter eftersom andningen är lättare att hålla i gång utan andhållning. 4-7-8-andning är mer intensiv och passar bättre för kortare pass på 1-2 minuter eller inför sömn. Välj koherent andning för att dämpa vardagsstress och träna HRV."
+        },
+        "/faq/items/4/question": {
+          "sourceHash": "adeb2c7e69b304874233fda4f6a7ae1cf015431dd59c861a94ed5279839970e2",
+          "text": "Kan jag göra en andningsövning på 5 minuter varje dag?"
+        },
+        "/faq/items/4/answerFragments/0": {
+          "sourceHash": "340d656d43a056f8fc8da051ebc8fa27da2bfe73d0ae634bf28b71d747a9a09c",
+          "text": "Ja. Regelbunden övning ger bäst effekt. Forskning visar att daglig koherent andning över tid kan stärka stresståligheten, göra det lättare att reglera känslor och förbättra HRV även mellan passen."
+        },
+        "/faq/items/5/question": {
+          "sourceHash": "71e1f52dd6379a7619a244429554346b93cb83b7a7a21df40086ca29cbb15343",
+          "text": "Vad gör jag om jag vill ha kortare eller längre pass?"
+        },
+        "/faq/items/5/answerFragments/0": {
+          "sourceHash": "b41b2f176974773eb14c82c99458b0fcc2c5c986c06e9f43409da47afa14ec91",
+          "text": "För en snabb paus, prova "
+        },
+        "/faq/items/5/answerFragments/1": {
+          "sourceHash": "57f8f344eab7f8ac9f95ee3e45db88561880f75df48ea9994d23592e0641421a",
+          "text": "övningen på 1 minut"
+        },
+        "/faq/items/5/answerFragments/2": {
+          "sourceHash": "e1a3e78cb5c8858631bf81f94369a0be3fd2aebb9e852e66368b381c8feef91f",
+          "text": " eller "
+        },
+        "/faq/items/5/answerFragments/3": {
+          "sourceHash": "8d32a37d509920f086615292ad83a5135364728cb460d1d6578aee25531bf512",
+          "text": "övningen på 2 minuter"
+        },
+        "/faq/items/5/answerFragments/4": {
+          "sourceHash": "5987a759f44299670526173f0f95e901c6ab4ef8ec99e3962dada12d435c3df0",
+          "text": ". För mer HRV-träning kan du förlänga passet till 10-20 minuter i "
+        },
+        "/faq/items/5/answerFragments/5": {
+          "sourceHash": "67bb68dd589337428affe64b4c18b3e8c89c551ffe73021b89352ff99bf31539",
+          "text": "appen för koherent andning"
+        },
+        "/faq/items/5/answerFragments/6": {
+          "sourceHash": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+          "text": "."
+        },
+        "/features/0/title": {
+          "sourceHash": "45d2eeeb0403c4ca45be55f02c3e5ad847c0cf8bd5f38b673dd4f867bd03e8f9",
+          "text": "HRV-träning"
+        },
+        "/features/0/body": {
+          "sourceHash": "8f0dc6ca72fd641199c78759acc421e0610ec40509ee8e4e6db8fc672ce37de3",
+          "text": "Öva i 5 minuter vid din resonansfrekvens för att förbättra stresståligheten över tid."
+        },
+        "/features/1/title": {
+          "sourceHash": "601577e3698c1cc09b7196addc76b4ce474b5af7108ac145619031b379043da5",
+          "text": "Lätt att hålla rytmen"
+        },
+        "/features/1/body": {
+          "sourceHash": "c405a7141753f2f923704680bbd9b9095fdf71a8cd21c3fcc7d8f1719ad97dee",
+          "text": "Koherent andning utan andhållning är lätt att hålla i gång i 5 minuter eller mer."
+        },
+        "/features/2/title": {
+          "sourceHash": "d14e0629f0c67b17f1018a78d42847f070f367d8f9426feade067fd8bb9aebb9",
+          "text": "Öva varje dag"
+        },
+        "/features/2/body": {
+          "sourceHash": "9ceb24e70e8517e765711eb1f8a870dcbd8ddd6f70878e58da6646adc32e8147",
+          "text": "5 minuter om dagen ger mer än 30 minuter en gång i veckan."
+        },
+        "/moreOptions/title": {
+          "sourceHash": "bc79cdffbaa8df096f0ea0dbdf03575b6d4fa3f90f783d3795d01aa9a7a1c926",
+          "text": "Fler alternativ"
+        },
+        "/moreOptions/intro": {
+          "sourceHash": "10afa1712fa145ad7b97112f04a9103c5584750213c9c2cb594abcb9b09405a1",
+          "text": "Vill du öva en annan stund eller har du ett annat mål?"
+        },
+        "/moreOptions/labels/0": {
+          "sourceHash": "b4c1849b0017d611a972c9cfbe7fb421bbdbef54ac1abae1deb4e5e382b2a295",
+          "text": "Övning på 1 minut"
+        },
+        "/moreOptions/labels/1": {
+          "sourceHash": "d20cc06d6c17d5779bf948f6d9047c31e985ca0055bb31d6d529be27af474eab",
+          "text": "Övning på 2 minuter"
+        },
+        "/moreOptions/labels/2": {
+          "sourceHash": "205f156c1db0fc23f0ea2dd21a67230ccfe725af968063a4350ac7839c537d72",
+          "text": "App för HRV-träning"
+        },
+        "/moreOptions/labels/3": {
+          "sourceHash": "ad8f934d2b09cdffa5d52aee2704a1f4e2617d56f1dad446b04ce28a90e0c8b7",
+          "text": "För fokus"
+        },
+        "/moreOptions/labels/4": {
+          "sourceHash": "ee47822fbf9f2ccf69e22a5a3688840fb2fa4231981c660594e28592b837321d",
+          "text": "För sömn"
+        },
+        "/moreOptions/labels/5": {
+          "sourceHash": "8db47002e901ffcf16e6480902032286036875772a636b91f6c99c6906f14f7f",
+          "text": "Se alla andningstekniker"
+        },
+        "/share/title": {
+          "sourceHash": "20ec3abce2f5a41736d1083a78391537870d911cba1eb683124735841f519a56",
+          "text": "Dela med någon som behöver slappna av"
+        },
+        "/share/body": {
+          "sourceHash": "dde221f263501373af205fd81d48d8b7bf43c2a6c8bed9f471c8cb86a6e1c550",
+          "text": "Känner du någon som skulle må bra av 5 minuters lugn? Skicka den här sidan."
+        },
+        "/share/shareTitle": {
+          "sourceHash": "82ae12b9dc70b1f146046640f48ecfbd29f465db0726529a728deda94767b3b9",
+          "text": "Andningsövning på 5 minuter"
+        },
+        "/share/shareText": {
+          "sourceHash": "1443650fea916eb385dac2e9d2525755e68cceb0443c0fc2e410ce313c554c8e",
+          "text": "Prova den här övningen på 5 minuter för djup avslappning och HRV-träning."
+        },
+        "/share/buttonText": {
+          "sourceHash": "3f071e8bbb46bbaa7c79afcba06361e3382ac0bb8a8bc3cefcde6b5a1c4b8f9e",
+          "text": "Dela övningen"
+        },
+        "/footer/warning": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Sök akut hjälp vid kraftig bröstsmärta eller svår andnöd."
+        },
+        "/footer/labels/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/labels/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/labels/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/labels/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/labels/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/labels/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        },
+        "/footer/labels/6": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Integritetspolicy"
+        }
+      }
+    },
+    "insomnia-4-7-8": {
+      "page": {
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/footer.about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer.aboutAbi": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer.app": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer.embed": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        },
+        "/footer.guides": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer.safety": {
+          "sourceHash": "dbd9c240b2d41239e69de338bc871690ee28f129d2c205c37c42cf547e70850f",
+          "text": "Avbryt om du blir yr eller känner obehag. Kontakta vården om sömnproblemen fortsätter i mer än 2 veckor."
+        },
+        "/footer.techniques": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "0a800218f62d328f392fabe6ded3b64bbaec53675d663ebcd9f1fb2bb7b3fef9",
+          "text": "VID SÖMNSVÅRIGHETER"
+        },
+        "/hero.intro": {
+          "sourceHash": "9b57f2c79f8aab69fcd619a1cbf2fbc4a05becca0d7423a2b96f03130ccba95a",
+          "text": "Svårt att somna? Den här tekniken brukar kallas ett naturligt lugnande medel eftersom den kan hjälpa dig att somna inom 2-5 minuter. Tryck på Starta, följ animationen och låt kroppen slappna av."
+        },
+        "/hero.title": {
+          "sourceHash": "2968b43d5ce063e7950bcf536fe634d9daf65d7da4e0157e7b2717a1c7114b6a",
+          "text": "4-7-8-andning vid sömnsvårigheter"
+        },
+        "/loading.ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Laddar andningsövningen"
+        },
+        "/metadata.description": {
+          "sourceHash": "ffec7532f10aea0fcfa2a43f6f801deeef183cb1f551fef7327bc85317504ecf",
+          "text": "Prova 4-7-8-andning vid sömnsvårigheter. Följ Andrew Weils övning i 2–5 minuter med en gratis timer när du vill komma till ro inför natten."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "d0dcf064df5e399d3353910e92783f8dc43d7ada697c5811d2849ee559a1295f",
+          "text": "4-7-8-andning vid sömnsvårigheter, för att somna lättare"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "58580a66bc7e465b1190c6dc69507682628a17cee9ba547e3eff4a672af9a66e",
+          "text": "Följ Andrew Weils andningsövning i 2–5 minuter när du vill varva ner inför natten. Starta den kostnadsfria timern direkt i webbläsaren."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "f285db0fb808a3dc2f63d87db81acb5b93d7ec47ea34a656f3bb69075ae0429c",
+          "text": "4-7-8-andning vid sömnsvårigheter"
+        },
+        "/metadata.title": {
+          "sourceHash": "d5f77f74824e126eb6c97da65da3b6db66d456a9cd226d4351bbbde4eb7560d9",
+          "text": "4-7-8-andning vid sömnsvårigheter | Gratis timer"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "01648c9aaa6d4c12a8c643555dd5fe0f642b8fdaf215606f08a274988badc389",
+          "text": "Följ Andrew Weils andningsövning i 2–5 minuter när du vill varva ner inför natten. Starta den kostnadsfria timern direkt i webbläsaren."
+        },
+        "/related.cards.anxiety.body": {
+          "sourceHash": "45feac2d3800d7659d3fd25a180ab77d9c87e192e779c873fcee48dc6843d58b",
+          "text": "Andningstekniker vid ångest och tankar som snurrar"
+        },
+        "/related.cards.anxiety.title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Vid ångest"
+        },
+        "/related.cards.sleep.body": {
+          "sourceHash": "11ad70ac6a55893f8e225bec5e7864c5cdb289a878c00c1b448d456a513b81df",
+          "text": "En guide till andningstekniker för bättre sömn"
+        },
+        "/related.cards.sleep.title": {
+          "sourceHash": "48cb1d3ed1c4af0663146c1a7f710e0a3a536302de60133e9521112200aafc29",
+          "text": "Andningsövningar för sömn"
+        },
+        "/related.cards.timer.body": {
+          "sourceHash": "07a46417f0ca181377df167c43a59c9575b7164b1905bd1c67c860938b1b94c5",
+          "text": "En komplett guide till Andrew Weils avslappningsteknik"
+        },
+        "/related.cards.timer.title": {
+          "sourceHash": "6248ec0e2cbb0cdd706174ef7ca2bb9cdbe571f3bc2dd17d16296832527e1bf5",
+          "text": "Guide till 4-7-8-andning"
+        },
+        "/related.label": {
+          "sourceHash": "1e5b36078e376cd4606154d914ba9eba7c5cb5aa0c5d35f1c86e4749c54d3279",
+          "text": "Relaterade guider"
+        },
+        "/related.learnMore": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/schema.articleDescription": {
+          "sourceHash": "15e162d00bd38a20c1bab4ef3efac40909ee3930b2a90e52a50d1884474ebcf7",
+          "text": "Så kan du använda 4-7-8-andning om du har svårt att somna. Andrew Weils teknik kan hjälpa inom 2-5 minuter."
+        },
+        "/schema.faq.items.0.answer": {
+          "sourceHash": "37ccd03bb7fc79fc833213b7e84e8c2d6eb77816163b9f6f0d85674f3ec31383",
+          "text": "Ja, 4-7-8-andning är en av de mest effektiva andningsteknikerna vid sömnsvårigheter. När du förlänger utandningen och räknar till 8 aktiveras det parasympatiska nervsystemet. Pulsen saktar ner och kroppen förbereder sig för sömn. Andrew Weil, som gjorde tekniken känd, kallar den ett naturligt lugnande medel som får större effekt när du övar regelbundet."
+        },
+        "/schema.faq.items.0.question": {
+          "sourceHash": "45e68998638dd3adc87097243d311174bd2d38de80ac2e848117b9bc3813e2df",
+          "text": "Hjälper 4-7-8-andning vid sömnsvårigheter?"
+        },
+        "/schema.faq.items.1.answer": {
+          "sourceHash": "42b1f2e8361b1b3852d3d23f584402d74555635f964aa993a74e538250a7f636",
+          "text": "Börja med 4 cykler (ungefär 1 minut) när du lägger dig. Många känner sig sömniga efter 2-4 cykler. Om du fortfarande är vaken efter 4 cykler, vila i 30 sekunder och gör 4 cykler till. Dr Weil rekommenderar högst 8 cykler per pass när du är nybörjare."
+        },
+        "/schema.faq.items.1.question": {
+          "sourceHash": "6aac07bd3f00e4f6562411d8a0d7b89ffdebc3a923dea8ec8f63c1dc302d18b0",
+          "text": "Hur många cykler av 4-7-8-andning ska jag göra för att somna?"
+        },
+        "/schema.faq.items.2.answer": {
+          "sourceHash": "0b24624bdfeb8766b79c3bddaa1466b0b616fd4fc4c0068398263c9b083748c0",
+          "text": "4-7-8-andning kan underlätta sömn på tre sätt. (1) Den långa utandningen stimulerar vagusnerven och hjälper kroppen att slappna av. (2) När du håller andan stiger halten CO2 något, vilket kan lugna kroppen. (3) När du räknar får du något att fokusera på, så att tankarna som håller dig vaken kan lägga sig."
+        },
+        "/schema.faq.items.2.question": {
+          "sourceHash": "2a551a6f7b1905a3c4f233f082bbaa4f56d2d3c37728bc8c9f216643ab2ed2a4",
+          "text": "Varför kan 4-7-8-andning hjälpa mig att somna?"
+        },
+        "/sections.faq.items.0.answer": {
+          "sourceHash": "188b55ed9f6d77f857bc5ba7d5b877337e2a0c17f9d7b805866672a27371fb00",
+          "text": "Ja, 4-7-8-andning är en av de mest effektiva andningsteknikerna vid sömnsvårigheter. När du förlänger utandningen och räknar till 8 aktiveras det parasympatiska nervsystemet. Pulsen saktar ner och kroppen förbereder sig för sömn. Andrew Weil, som gjorde tekniken känd, kallar den ett naturligt lugnande medel som får större effekt när du övar regelbundet."
+        },
+        "/sections.faq.items.0.question": {
+          "sourceHash": "45e68998638dd3adc87097243d311174bd2d38de80ac2e848117b9bc3813e2df",
+          "text": "Hjälper 4-7-8-andning vid sömnsvårigheter?"
+        },
+        "/sections.faq.items.1.answer": {
+          "sourceHash": "230cc755699dff83eb2b475e9481a6459a0268a06aaf50fe8e66c50310ed12b9",
+          "text": "Börja med 4 cykler (ungefär 1 minut) när du lägger dig. Många känner sig sömniga efter 2-4 cykler. Om du fortfarande är vaken efter 4 cykler, vila i 30 sekunder och gör 4 cykler till. Gör högst 8 cykler per pass när du är nybörjare."
+        },
+        "/sections.faq.items.1.question": {
+          "sourceHash": "c4254b408f57a8d7db5e9be8350ad8b2ea44bf6685fcf5091b35fafa06d30e5f",
+          "text": "Hur många cykler ska jag göra för att somna?"
+        },
+        "/sections.faq.items.2.answer": {
+          "sourceHash": "a21c83fdff930686e617cf4b7ed0a20bef6d1f0349f299eb10687d7dcd040b2d",
+          "text": "4-7-8-andning kan underlätta sömn på tre sätt. (1) Den långa utandningen stimulerar vagusnerven och hjälper kroppen att slappna av. (2) När du håller andan stiger halten CO2 något, vilket kan lugna kroppen. (3) När du räknar får du något att fokusera på, så att tankarna som håller dig vaken kan lägga sig."
+        },
+        "/sections.faq.items.2.question": {
+          "sourceHash": "2a551a6f7b1905a3c4f233f082bbaa4f56d2d3c37728bc8c9f216643ab2ed2a4",
+          "text": "Varför kan 4-7-8-andning hjälpa mig att somna?"
+        },
+        "/sections.faq.title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/sections.settings.items.cycles.body": {
+          "sourceHash": "50cf2b4bd54e21d47e51cca1b0110e70cd97397fbbac602761b214c7a1bc7cab",
+          "text": "4-8 cykler (ungefär 2-3 minuter totalt)"
+        },
+        "/sections.settings.items.cycles.label": {
+          "sourceHash": "523ca4f53e6353844c2891abf77671efda83c3411d312e64cd243d5fd9833541",
+          "text": "Cykler:"
+        },
+        "/sections.settings.items.pattern.body": {
+          "sourceHash": "6f40fb690d1553a1b7ab45b398a8632cf39b644c429b23bd2826693632aa144c",
+          "text": "Klassisk 4-7-8-andning (andas in i 4 s, håll i 7 s, andas ut i 8 s)"
+        },
+        "/sections.settings.items.pattern.label": {
+          "sourceHash": "50625632208924ee56cc6c606015026eb05a2e8622ed49599f0e212a366cfc68",
+          "text": "Mönster:"
+        },
+        "/sections.settings.items.position.body": {
+          "sourceHash": "f1417614e1061fb2a9189225bd6de0948e04325b9d938af549bae7c2155cf470",
+          "text": "Ligg ner med lamporna släckta"
+        },
+        "/sections.settings.items.position.label": {
+          "sourceHash": "64b368ff80764ee44f495b88f5ab1cf26a9292f06056ef71c2657e911c02fda9",
+          "text": "Ställning:"
+        },
+        "/sections.settings.items.restless.body": {
+          "sourceHash": "2f72af88ee6a7bfe76007ed6a65fdcffeac46d09bc497320bbf8f99e7958b884",
+          "text": "Vila i 30 sekunder och gör 4 cykler till"
+        },
+        "/sections.settings.items.restless.label": {
+          "sourceHash": "220fa135b218eb4f1b07afe5ff851b05cc9565dce04e85fc16e7ba41a2385050",
+          "text": "Om du känner dig rastlös:"
+        },
+        "/sections.settings.title": {
+          "sourceHash": "93c4b4d3c71356288ae35f724479873d955d9cf652c4eff58dffd3c83f8bbb4d",
+          "text": "Inställningar vid sömnsvårigheter"
+        },
+        "/sections.start.body": {
+          "sourceHash": "291140bed0480bdf2bbc7a70c943c339fb963af80d0d46f59179fbbe181b2984",
+          "text": "Gör 4-8 cykler i sängen med lamporna släckta. Många börjar bli sömniga kring cykel 3-4."
+        },
+        "/sections.start.guideLink": {
+          "sourceHash": "bd7adbcbe06f92231e84a189ef7ce059849f47ec60e367b5d78dbb2aad820187",
+          "text": "Komplett guide till 4-7-8-andning"
+        },
+        "/sections.start.timerLink": {
+          "sourceHash": "a637054d5be5b61b82a316894455530bf2da87447eb4c806c8db0f9331381f32",
+          "text": "Öppna 4-7-8-timern"
+        },
+        "/sections.start.title": {
+          "sourceHash": "b79601b77bb6ceb70ccb61bcf77d40d08ed7f51b7b97cde7456421fd284a03f1",
+          "text": "Starta timern för sömn"
+        },
+        "/sections.steps.items.0.body": {
+          "sourceHash": "fea17e41f7250a71066a8468c40c2b371e29f6f1584f8b91f4bc83a22fde4431",
+          "text": "Ligg på rygg med armarna vilande längs sidorna."
+        },
+        "/sections.steps.items.0.title": {
+          "sourceHash": "1a0b64563a0be80f1c4ed63e5b5b1e14b9f35e5dbf2877716d4f97a8cb961a26",
+          "text": "Lägg dig och släck lampan"
+        },
+        "/sections.steps.items.1.body": {
+          "sourceHash": "06c99b63f9725b66f0be49adc5d784b2faec1b4a40542e2c53cef732f2fe5e65",
+          "text": "Andas ut helt med ett mjukt sus innan du börjar."
+        },
+        "/sections.steps.items.1.title": {
+          "sourceHash": "5c99e17bf15a4fe259c5842df4c0307948fe72c76c960b1a5185e77aa31e5aa3",
+          "text": "Andas ut helt genom munnen"
+        },
+        "/sections.steps.items.2.body": {
+          "sourceHash": "a497295ae49ea27155c1e88c39daedc772bb781598f01763f327a6f2805e9a26",
+          "text": "Låt magen höjas mjukt. Håll axlarna avslappnade."
+        },
+        "/sections.steps.items.2.title": {
+          "sourceHash": "3dfc41a70f1884119c1a50b50a795f441181a04d1ea62b9b07b38c1a4a51a446",
+          "text": "Andas in genom näsan medan du räknar till 4"
+        },
+        "/sections.steps.items.3.body": {
+          "sourceHash": "d959e7dcb9ae108719d14cffaef0045f293e7891bf39bbb629877ef3c5370aef",
+          "text": "Håll kroppen avslappnad. Du ska inte behöva anstränga dig."
+        },
+        "/sections.steps.items.3.title": {
+          "sourceHash": "bd7fd29c32545766f25e5bfed3b7ee7bbd9597889305b9a9c928880b2b23a3d3",
+          "text": "Håll andan medan du räknar till 7"
+        },
+        "/sections.steps.items.4.body": {
+          "sourceHash": "f7b1d25c2c106927cbfde9b20a82ffd197df621b3d572a06b01bb106251deab3",
+          "text": "Låt luften strömma ut med ett svagt sus. Det är den långa utandningen som hjälper dig att slappna av."
+        },
+        "/sections.steps.items.4.title": {
+          "sourceHash": "a5503e5694a3decf73f24521350cacb83fe933f41441660f6bb4fc67eb122b73",
+          "text": "Andas ut genom munnen medan du räknar till 8"
+        },
+        "/sections.steps.items.5.body": {
+          "sourceHash": "9fd7a45d0937cb1eb2102fc096b7db5c9d89732ad85a3c6da608425b7d82aa08",
+          "text": "Många börjar bli sömniga kring cykel 3-4. Låt dig själv somna när det känns naturligt."
+        },
+        "/sections.steps.items.5.title": {
+          "sourceHash": "8ce5113eccf651e4b396de946e69c5071bce30adf4c96bc956cc4716308c7527",
+          "text": "Gör 4-8 cykler"
+        },
+        "/sections.steps.title": {
+          "sourceHash": "987fabba9bea93a5b03460c00bf3ca9ad57caa2c14ae5079144b46ec7ce8a76f",
+          "text": "Så använder du 4-7-8-andning för att somna i kväll"
+        },
+        "/sections.why.paragraph1": {
+          "sourceHash": "a1e84b0255a306f035a04818a9244e023428f909a659eaecc35ff4e6847d3957",
+          "text": "Om du har legat vaken klockan 2 på natten med tankar som snurrar vet du hur frustrerande sömnsvårigheter kan vara. Kroppen är trött, men nervsystemet är kvar i beredskap. Det är samma kamp- och flyktreaktion som en gång hjälpte våra förfäder att undkomma rovdjur."
+        },
+        "/sections.why.paragraph2.afterEmphasis": {
+          "sourceHash": "f3dc516665a8bcd2eeb08b4c1fbed828d864dd8e9149499ccd6bafa1135ad72a",
+          "text": ". När du räknar till 8 på utandningen och till 4 på inandningen blir utandningen dubbelt så lång. Det stimulerar vagusnerven, som bromsar nervsystemets stressreaktion. Pulsen saktar ner, blodtrycket sjunker och kroppen får en signal om att den kan vila."
+        },
+        "/sections.why.paragraph2.beforeEmphasis": {
+          "sourceHash": "3ab42877cdf8eedef549216619a6c750677cd92fe3205b9f579779a2024d8f7f",
+          "text": "4-7-8-andning passar särskilt bra vid sömnsvårigheter tack vare"
+        },
+        "/sections.why.paragraph2.emphasis": {
+          "sourceHash": "b1de456666f2a0800aed2fbaf415d6c7bf19000e445635b3032022ad6663196c",
+          "text": "den långa utandningen"
+        },
+        "/sections.why.paragraph3.afterEmphasis": {
+          "sourceHash": "5002ba2045b1a463b2be143f08ad21ad915ea8f7e712b2776e22d1d2e6fd81fe",
+          "text": "effektiv när du övar regelbundet. Många märker skillnad redan efter de första kvällarna."
+        },
+        "/sections.why.paragraph3.beforeEmphasis": {
+          "sourceHash": "e231410216be044a05558e9d9dc6e845c6926f8889af6b733ee68d801c377cd5",
+          "text": "Andrew Weil, som gjorde tekniken känd, beskriver den som ett naturligt lugnande medel för nervsystemet. Effekten av sömnmedel kan avta över tid, medan 4-7-8-andning enligt Weil blir"
+        },
+        "/sections.why.paragraph3.emphasis": {
+          "sourceHash": "187897ce0afcf20b50ba2b37dca84a951b7046f29ed5ab94f010619f69d6e189",
+          "text": "mer"
+        },
+        "/sections.why.title": {
+          "sourceHash": "146661bfd83743656ccc83b0f53cac49bf74292a0460c67ed5a86ee708af3da7",
+          "text": "Därför kan 4-7-8-andning hjälpa vid sömnsvårigheter"
+        },
+        "/updated": {
+          "sourceHash": "8a80edacaf3fe3da0db188b93764e5ebe881b5fe2432eee4ef1949f16a80f323",
+          "text": "Senast uppdaterad den 27 januari 2026"
+        }
+      }
+    },
+    "resonance-guides": {
+      "box-breathing-before-presentation": {
+        "/metadata/title": {
+          "sourceHash": "3b4f503e23c0baf107334c062195b833d94ba13605072c414d84c0383b7060f3",
+          "text": "Fyrkantsandning inför en presentation – öva i 60 sekunder"
+        },
+        "/metadata/description": {
+          "sourceHash": "18b8bf4f1ddf6b1bf4248d3475f61a815f9a6bdd47c72a2ff31f7416a285f742",
+          "text": "Nervös inför en presentation? Följ timern i 60 sekunder och prova fyrkantsandning, en teknik som också används inom Navy SEALs."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "3fd1bb8d853968b48db609be2c882f29c3f8f675975557de4c73e66bdf2673b5",
+          "text": "Fyrkantsandning inför en presentation – öva i 60 sekunder"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "f7110dc96500dc283c11b6df7de08b00a033a19f5e870fd190e9dea00a3cc48c",
+          "text": "Nervös inför en presentation? Följ timern i 60 sekunder och prova fyrkantsandning, en teknik som också används inom Navy SEALs."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "daa3fa06e8d44e3ff3d1f733e1e0a9b253d4ddcf0a57e07abf2c1ec7e5b22b38",
+          "text": "Fyrkantsandning inför presentation"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "e176f4a3a3f1d069067f637302d07929fb11efb95bdeaf63fd24d012dc727afe",
+          "text": "Nervös inför en presentation? Följ timern i 60 sekunder och prova fyrkantsandning, en teknik som också används inom Navy SEALs."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "c5884ad9790ad7941befad562ed898beb3f38da0c7082a21d4f346304649bc8f",
+          "text": "Fyrkantsandning inför presentation, varva ner på 60 sekunder"
+        },
+        "/runtime/modeDisplayName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Fyrkantsandning"
+        },
+        "/schema/breadcrumbHome": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/schema/breadcrumbCurrent": {
+          "sourceHash": "423ab23ac47534c2739965f89da009357f1876e1d2b42b3d4118a625542f55b4",
+          "text": "Fyrkantsandning inför presentation"
+        },
+        "/schema/articleHeadline": {
+          "sourceHash": "3fd1bb8d853968b48db609be2c882f29c3f8f675975557de4c73e66bdf2673b5",
+          "text": "Fyrkantsandning inför en presentation – öva i 60 sekunder"
+        },
+        "/schema/articleDescription": {
+          "sourceHash": "a627c2f564f302d2ecb0e87cd6fc33971b867071c07960efea37ee8aa5f22163",
+          "text": "Så använder Navy SEAL fyrkantsandning för att behålla lugnet under press. Prova själv före nästa presentation."
+        },
+        "/schema/faq/0/question": {
+          "sourceHash": "b2c574115c90101821dc3bc985efe19dde14a6449ca250e9036abd49308d5d56",
+          "text": "Hur långt före en presentation ska jag öva fyrkantsandning?"
+        },
+        "/schema/faq/0/answer": {
+          "sourceHash": "d0eb718f07d164bf7a55fedc33edd8b0924ff5ea8af23c6baeb6bbc07aeccf52",
+          "text": "Börja 5-10 minuter före presentationen. Gör 4-6 cykler (ungefär 90 sekunder) på en lugn plats, till exempel på toaletten, i bilen eller i en korridor. Om nervositeten stiger igen medan du väntar kan du göra 2-3 cykler till. Effekten varar i 15-30 minuter."
+        },
+        "/schema/faq/1/question": {
+          "sourceHash": "3bec29fc65f003e11c5bb50671fafffe85787c83432cb9c433cb079bcc1beeaf",
+          "text": "Varför använder Navy SEAL fyrkantsandning?"
+        },
+        "/schema/faq/1/answer": {
+          "sourceHash": "3827d3fa96cdb54793107d9693e70108a99e29a64ac83c332a94c84c253512be",
+          "text": "Fyrkantsandning aktiverar det parasympatiska nervsystemet inom 60-90 sekunder. Mark Divine, tidigare befälhavare i Navy SEAL, införde tekniken i deras BUD/S-utbildning. När du räknar till 4 i varje fas får du något konkret att fokusera på. Den lugna takten kan samtidigt sänka pulsen och kortisolhalten inför en pressad situation."
+        },
+        "/schema/faq/2/question": {
+          "sourceHash": "5918a6481c146f503e659afdb2654cae1e64f2842cc30c7fc7d901cc0ebbe61f",
+          "text": "Kan jag göra övningen precis innan jag börjar tala?"
+        },
+        "/schema/faq/2/answer": {
+          "sourceHash": "618cdef7416b0d41d4256e8ac59a1d8a8da693ea5b1524264bbe1f7d7a1aee80",
+          "text": "Ja. Medan du blir presenterad eller väntar på att gå upp på scenen kan du göra 2-3 tysta cykler. Andas genom näsan, räkna i huvudet och slappna av i axlarna. Det syns knappt, och du kan känna dig lugnare när du börjar tala."
+        },
+        "/loading/ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Laddar andningsövningen"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "23676a8e7392d013cd01df61484b95b3e903149143aad47defbe48a284b5d640",
+          "text": "NERVER INFÖR EN PRESENTATION"
+        },
+        "/hero/title": {
+          "sourceHash": "cfcb63ef22f82e7dc7faa8c4030fa7e6aa26fadb4a15e0dd0ad3e77a18cf1bed",
+          "text": "Fyrkantsandning inför presentation"
+        },
+        "/hero/intro": {
+          "sourceHash": "cb32973e31bdd425e1024c70681fbdde63af42f44314e4d9aee2a4783e4e98fa",
+          "text": "Slår hjärtat snabbt inför presentationen? Navy SEAL använder den här tekniken inför pressade uppdrag. Gör 4-6 cykler (ungefär 90 sekunder) för att dämpa nervositeten så att du kan tala tydligt och med självförtroende."
+        },
+        "/updated": {
+          "sourceHash": "8a80edacaf3fe3da0db188b93764e5ebe881b5fe2432eee4ef1949f16a80f323",
+          "text": "Senast uppdaterad den 27 januari 2026"
+        },
+        "/starterGrid/starter/title": {
+          "sourceHash": "a4ce43adbae1546409a9fb9b885c0ed601b18374192e994f4ac2624dfc1ab7cb",
+          "text": "Varva ner före presentationen"
+        },
+        "/starterGrid/starter/body": {
+          "sourceHash": "7f00d00874caec06e503a09a7b093c952aa1ab3a4ff7ac08fa516ae4a280288d",
+          "text": "Gör 4-6 cykler 5-10 minuter innan du ska tala. Hitta en lugn plats, till exempel på toaletten, i en korridor eller i bilen."
+        },
+        "/starterGrid/starter/primaryAction": {
+          "sourceHash": "93cf91cb5ed2b42b2ac001a9034d7018057a881beedba7b06d872ff332902eaf",
+          "text": "Öppna timern för fyrkantsandning"
+        },
+        "/starterGrid/starter/secondaryAction": {
+          "sourceHash": "3a3a899f11fce5099d1d084d534d62b4acd7cacac319b93906bb0dbcc9e23109",
+          "text": "Guide till att tala inför publik"
+        },
+        "/starterGrid/protocol/title": {
+          "sourceHash": "2e5179826db47828d984ecf4abdfb3d566f3fda030d06de59cebd70bb87ed43c",
+          "text": "Övning inför presentationen"
+        },
+        "/starterGrid/protocol/items/0/label": {
+          "sourceHash": "aa52c213c6bac98c52ad4909209e8faae74e77b51b7e5e0a9153b936e98d80c2",
+          "text": "5-10 min före:"
+        },
+        "/starterGrid/protocol/items/0/body": {
+          "sourceHash": "aa2dcc0c51bb15ff9a98eb47ef02b7e6eb365d5b42203c17890544a169f5b8aa",
+          "text": "Gör 4-6 hela cykler (90 sekunder)"
+        },
+        "/starterGrid/protocol/items/1/label": {
+          "sourceHash": "06e34f140bc2e963b3f3716724cc13b7c850e94fc7a940bf520c5bac74e12b5c",
+          "text": "Medan du väntar:"
+        },
+        "/starterGrid/protocol/items/1/body": {
+          "sourceHash": "890c551ef0afd7ece50ed2b069d33a56e836b6eb3a1e3f06d37aca947f778f20",
+          "text": "Gör 2-3 tysta cykler för att behålla lugnet"
+        },
+        "/starterGrid/protocol/items/2/label": {
+          "sourceHash": "50625632208924ee56cc6c606015026eb05a2e8622ed49599f0e212a366cfc68",
+          "text": "Mönster:"
+        },
+        "/starterGrid/protocol/items/2/body": {
+          "sourceHash": "88c8483901d502d41570cd2e14d1fe5bb55339ee11d99aa6c521995de15f6cb8",
+          "text": "Andas in i 4 s, håll i 4 s, andas ut i 4 s och håll i 4 s"
+        },
+        "/starterGrid/protocol/items/3/label": {
+          "sourceHash": "e1c35123fd02deb714b44847c91365a815bc8b9220d8a32693ac0670c28a3182",
+          "text": "Om du blir nervös när du talar:"
+        },
+        "/starterGrid/protocol/items/3/body": {
+          "sourceHash": "64cfab690d0d14b8885cc71916ed7056478add93bb52b28b4a6ddbf95272e4e1",
+          "text": "Ta ett långsamt andetag genom näsan"
+        },
+        "/prose/title": {
+          "sourceHash": "cd627b32a3ae1d9fe47e7d3acd8b7e62903ba14c9a4a3db10c3d012d5185bc8e",
+          "text": "Därför kan fyrkantsandning lugna nerverna inför presentationen"
+        },
+        "/prose/paragraphs/0/text": {
+          "sourceHash": "4cb1ae1943805f457fc7ee9898558d365c6a1e33f5682874421b983b5f371000",
+          "text": "Inför en presentation kan hjärnan reagera som om du befann dig i livsfara. Adrenalinet stiger, hjärtat slår snabbare och mer blod går till musklerna. Reaktionen var användbar när våra förfäder behövde springa från rovdjur, men hjälper mindre när du ska förklara siffrorna för Q3."
+        },
+        "/prose/paragraphs/1/before": {
+          "sourceHash": "05331b52f8c18fef069553d2b638b2cc751c159ba82a80bbdf960d3cb6a6ce44",
+          "text": "Fyrkantsandning kan"
+        },
+        "/prose/paragraphs/1/strong": {
+          "sourceHash": "d32dcd8f9c287adc625d739cc6ddf0ff69a6e9a27c22571766903495c7725769",
+          "text": "bryta panikreaktionen"
+        },
+        "/prose/paragraphs/1/after": {
+          "sourceHash": "10e2665c0c143924ac7ab91de78e198d6a1d8561bda9cab8a446e9ea61728a1c",
+          "text": "på två sätt. När du räknar 4-4-4-4 får den tänkande delen av hjärnan, prefrontala cortex, något annat att göra än att föreställa sig det värsta. Den långsamma, jämna rytmen aktiverar också det parasympatiska nervsystemet, som hjälper kroppen att gå tillbaka till vila när hotet är över."
+        },
+        "/prose/paragraphs/2/text": {
+          "sourceHash": "1c5172cf45d89e461fe72218ddd4234cd8d8723cf571ef71137bfc3d12d32a68",
+          "text": "Mark Divine, tidigare befälhavare i Navy SEAL, tog in fyrkantsandning i BUD/S-utbildningen för att rekryterna behövde en teknik som fungerade under extrem press. Samma övning kan hjälpa dig att hålla dig lugn inför en presentation."
+        },
+        "/numberedSteps/title": {
+          "sourceHash": "48d5024f89df2ddca890877fc266875ecc8174074b1d06b676322ade670731c9",
+          "text": "Fyrkantsandning steg för steg"
+        },
+        "/numberedSteps/steps/0/title": {
+          "sourceHash": "cac94420ff4cbe147315336f1330dd3c9d88af360d4f0220467783ba295382c9",
+          "text": "Hitta en lugn plats (5-10 minuter före)"
+        },
+        "/numberedSteps/steps/0/body": {
+          "sourceHash": "c4b62a4276d0ffd45d658546e13caddded3065b03a7b513c3b71f312b2a48c57",
+          "text": "Gå till toaletten, en korridor, bilen eller någon annan plats där du kan vara i fred."
+        },
+        "/numberedSteps/steps/1/title": {
+          "sourceHash": "67e1e9ea4ec9c67177b03d0513740e06d9a51c00e65c9d573ba3f3421e5dcd68",
+          "text": "Stå upprätt eller sitt bekvämt"
+        },
+        "/numberedSteps/steps/1/body": {
+          "sourceHash": "6b0e32a149a70436b46f48fc35428bf12489cf55647337655e3d489394243bdb",
+          "text": "Sänk axlarna och slappna av i käken och händerna."
+        },
+        "/numberedSteps/steps/2/title": {
+          "sourceHash": "3dfc41a70f1884119c1a50b50a795f441181a04d1ea62b9b07b38c1a4a51a446",
+          "text": "Andas in genom näsan medan du räknar till 4"
+        },
+        "/numberedSteps/steps/2/body": {
+          "sourceHash": "7687d63262ad4630c1cd21e715264c04d84a09ac187eb59d76e9d9b5f27d6444",
+          "text": "Låt magen höjas. Andas tyst och jämnt."
+        },
+        "/numberedSteps/steps/3/title": {
+          "sourceHash": "5d242aad0b18e0459dd911150adb82961a321d284390d91194f24b04be41e139",
+          "text": "Håll andan medan du räknar till 4"
+        },
+        "/numberedSteps/steps/3/body": {
+          "sourceHash": "d959e7dcb9ae108719d14cffaef0045f293e7891bf39bbb629877ef3c5370aef",
+          "text": "Håll kroppen avslappnad. Du ska inte behöva anstränga dig."
+        },
+        "/numberedSteps/steps/4/title": {
+          "sourceHash": "fb7e1d65d7205a0ca352017f8966c36262aae7d98a3263c60918a693070fe483",
+          "text": "Andas ut långsamt medan du räknar till 4"
+        },
+        "/numberedSteps/steps/4/body": {
+          "sourceHash": "c5d141454177c5b50f267c141f9e2fcef1f2ae3a3c207c58e25b7bdc797d0706",
+          "text": "Andas ut genom näsan eller genom lätt slutna läppar. Låt spänningen släppa."
+        },
+        "/numberedSteps/steps/5/title": {
+          "sourceHash": "8dba2ad0d6c9053d4d5ead4c3749a8aa4a186b01ed0c75cc7d35932c1f50dc7a",
+          "text": "Pausa efter utandningen och räkna till 4. Upprepa sedan."
+        },
+        "/numberedSteps/steps/5/body": {
+          "sourceHash": "ba0cfd6aabf5f569173decba628621978aea9bc5c07e4ca4d25841393c881a1b",
+          "text": "Gör sammanlagt 4-6 cykler. Du bör märka att du känner dig lugnare."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "b2c574115c90101821dc3bc985efe19dde14a6449ca250e9036abd49308d5d56",
+          "text": "Hur långt före en presentation ska jag öva fyrkantsandning?"
+        },
+        "/faq/items/0/answer": {
+          "sourceHash": "85b5a6aae352295d865f056394b0746d1a4186ea0a20e88ff231e64c1d4f83e8",
+          "text": "Börja 5-10 minuter före presentationen. Gör 4-6 cykler (ungefär 90 sekunder) på en lugn plats. Om nervositeten stiger igen medan du väntar kan du göra 2-3 cykler till. Effekten varar i 15-30 minuter."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "3bec29fc65f003e11c5bb50671fafffe85787c83432cb9c433cb079bcc1beeaf",
+          "text": "Varför använder Navy SEAL fyrkantsandning?"
+        },
+        "/faq/items/1/answer": {
+          "sourceHash": "e21a759473d3b2db08b7a73089ef2bd26869d5414b05862a5f9881817789ba5a",
+          "text": "Fyrkantsandning aktiverar det parasympatiska nervsystemet inom 60-90 sekunder. När du räknar till 4 i varje fas får du något konkret att fokusera på. Den lugna takten kan samtidigt sänka pulsen och kortisolhalten inför en pressad situation."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "5918a6481c146f503e659afdb2654cae1e64f2842cc30c7fc7d901cc0ebbe61f",
+          "text": "Kan jag göra övningen precis innan jag börjar tala?"
+        },
+        "/faq/items/2/answer": {
+          "sourceHash": "618cdef7416b0d41d4256e8ac59a1d8a8da693ea5b1524264bbe1f7d7a1aee80",
+          "text": "Ja. Medan du blir presenterad eller väntar på att gå upp på scenen kan du göra 2-3 tysta cykler. Andas genom näsan, räkna i huvudet och slappna av i axlarna. Det syns knappt, och du kan känna dig lugnare när du börjar tala."
+        },
+        "/related/label": {
+          "sourceHash": "1e5b36078e376cd4606154d914ba9eba7c5cb5aa0c5d35f1c86e4749c54d3279",
+          "text": "Relaterade guider"
+        },
+        "/related/cards/0/title": {
+          "sourceHash": "5cd3e3537683cb320bad7450292264bec2a4f717dbd8c558cc00c27e29ca3c77",
+          "text": "Tala inför publik"
+        },
+        "/related/cards/0/body": {
+          "sourceHash": "c028e51388b1841822fd326511aa6b5f05e9d4d3b15dde60d3aa6ed83edd936b",
+          "text": "En komplett guide till andning inför tal och presentationer"
+        },
+        "/related/cards/0/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/1/title": {
+          "sourceHash": "81b77134f23f2f6165b670577d3a9f0b45bc37b6592de96bc9da47923df8f847",
+          "text": "Guide till fyrkantsandning"
+        },
+        "/related/cards/1/body": {
+          "sourceHash": "d305d582e5832875773ab7ecdb014539f4e83a506c46c870d7eae861b2d280aa",
+          "text": "En komplett guide till andningstekniken som Navy SEAL använder"
+        },
+        "/related/cards/1/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/2/title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Vid ångest"
+        },
+        "/related/cards/2/body": {
+          "sourceHash": "c7291e80b0c5480c2f73099a2e49b92aee9a815e7f5e09b8ce279e01bc81fb94",
+          "text": "Andningstekniker vid ångest i olika situationer"
+        },
+        "/related/cards/2/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/footer/safety": {
+          "sourceHash": "68a8721be074c06f7c6e7e8df448bd6d0cf9d1aae71be3bad678ce341ce0f268",
+          "text": "Avbryt om du blir yr eller känner obehag. Korta faserna om du vill fortsätta."
+        },
+        "/footer/links/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/links/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/links/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/links/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/links/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/links/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        }
+      },
+      "breathing-exercises-before-surgery": {
+        "/metadata/title": {
+          "sourceHash": "8b9dd9735d71423f69a9dc6327f4af0dd04309b62dcbde2de2bfda498afedef9",
+          "text": "Andningsövningar inför operation | Gratis timer"
+        },
+        "/metadata/description": {
+          "sourceHash": "d83a4b9bbb08e14a40c8bda309ff5a24df9637e7fa73d1f0f8517e06ee065786",
+          "text": "Prova andningsövningar inför operationen. Följ vår gratis timer för fyrkantsandning i 2 minuter för att lugna nerverna före ingreppet."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "093f144ab88052809bdc7ec09d52404fcfe34e6cc69b0679d7e9082b04a444f0",
+          "text": "Andningsövningar inför operation för att dämpa oro"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "5cbf1d0fa8a7b8aba9ee6005891beb0c4dbcac88eba576155f3f03f30dcd0dc4",
+          "text": "Dämpa oro inför operation med andningsövningar som används på sjukhus världen över. Förbered dig med den kostnadsfria timern."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "093f144ab88052809bdc7ec09d52404fcfe34e6cc69b0679d7e9082b04a444f0",
+          "text": "Andningsövningar inför operation för att dämpa oro"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "e53e3222ab5ac976dc5d15da1fc34363d398234b61f44a9255ef8ae1ee16d8ce",
+          "text": "Prova andningsövningar som rekommenderas på sjukhus för att lugna nerverna före operation. Använd den kostnadsfria timern i väntrummet."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "678bef4362f70847024483831410dffc420ea8a4f78830670abc9ddfe1b2b2af",
+          "text": "Andningsövningar inför operation, lugna nerverna"
+        },
+        "/runtime/modeDisplayName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Fyrkantsandning"
+        },
+        "/schema/breadcrumbHome": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/schema/breadcrumbCurrent": {
+          "sourceHash": "c3eae05e1a246a92f492e3b5cafa01fb508983dd778f3ceba96b08edfd446c07",
+          "text": "Andningsövningar inför operation"
+        },
+        "/schema/articleHeadline": {
+          "sourceHash": "093f144ab88052809bdc7ec09d52404fcfe34e6cc69b0679d7e9082b04a444f0",
+          "text": "Andningsövningar inför operation för att dämpa oro"
+        },
+        "/schema/articleDescription": {
+          "sourceHash": "509a1cfe4490092ce8ff37700b3e4d1e587562c019db242a7ccf28cdbfa5441b",
+          "text": "De här andningsövningarna används på sjukhus för att lindra oro inför operation. Fyrkantsandning kan hjälpa dig att känna dig lugnare och mer förberedd inför ingreppet."
+        },
+        "/schema/faq/0/question": {
+          "sourceHash": "a1a7be125f02b74bf0a75fdaf0cf01dfbdb910476d1beec9cf3d12d3103c05f2",
+          "text": "Vilka andningsövningar hjälper inför en operation?"
+        },
+        "/schema/faq/0/answer": {
+          "sourceHash": "56f0e8d8d8236dc3d74056eb37da6def701dd918eaacf8fb647d40b21610e201",
+          "text": "Fyrkantsandning (4-4-4-4) passar bra före en operation eftersom den kan dämpa oro utan att göra dig dåsig. Andas in och räkna till 4, håll andan till 4, andas ut till 4 och håll andan igen till 4. Gör det i 5-10 minuter i väntrummet eller på den förberedande avdelningen. Många sjukhus visar patienter den här tekniken inför ingrepp."
+        },
+        "/schema/faq/1/question": {
+          "sourceHash": "a51afd339363ed7603bf6c38c315a3f1b84021e38b1844e643bc9c80c24aab0c",
+          "text": "När ska jag börja med andningsövningar inför operationen?"
+        },
+        "/schema/faq/1/answer": {
+          "sourceHash": "5f0d0868b6a38461e4dd9c2315c9ce0c0e4be3a82d67b73a13fa6ed62c76e9bd",
+          "text": "Börja öva 2-3 dagar före operationen, så känns tekniken mer naturlig. På operationsdagen kan du göra övningen i 5-10 minuter hemma innan du går och sedan igen i väntrummet. Fortsätt tills personalen tar med dig till den förberedande avdelningen. Den lugnande effekten varar i 15-30 minuter."
+        },
+        "/schema/faq/2/question": {
+          "sourceHash": "c06a3b94695b467cbbec05787e31b1bb8f40cc1d122ce80999c37db93b3f64df",
+          "text": "Kan jag göra andningsövningar när personalen förbereder mig?"
+        },
+        "/schema/faq/2/answer": {
+          "sourceHash": "679020661c6e97f184be7d33ac177b6260ecd6aafd6dfc5ecd3b280b96c7d79d",
+          "text": "Ja. Berätta för sjuksköterskan att du gärna vill göra en andningsövning. Öva lugnt och tyst när du ligger på britsen eller sitter på en stol. Om du har dropp, håll den armen stilla och fokusera på magandning."
+        },
+        "/loading/ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Laddar andningsövningen"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "c0ee4a2a214bc5c1a661bf89e90d59689ea0ef83fa9c4589edb57c2955859bbe",
+          "text": "LUGN INFÖR OPERATION"
+        },
+        "/hero/title": {
+          "sourceHash": "c3eae05e1a246a92f492e3b5cafa01fb508983dd778f3ceba96b08edfd446c07",
+          "text": "Andningsövningar inför operation"
+        },
+        "/hero/intro": {
+          "sourceHash": "20979cfdcde9c0bdcd066c18e6076286d74646b6601db458f9b1a3579d1736ca",
+          "text": "Nervös inför ett ingrepp? De här andningsövningarna används på sjukhus och kan dämpa oro inför operation på 2-5 minuter. Öva nu och använd dem i väntrummet på operationsdagen."
+        },
+        "/updated": {
+          "sourceHash": "8a80edacaf3fe3da0db188b93764e5ebe881b5fe2432eee4ef1949f16a80f323",
+          "text": "Senast uppdaterad den 27 januari 2026"
+        },
+        "/starterGrid/starter/title": {
+          "sourceHash": "1d7a266313e852086a251507f45e58b3812e55e6ae00499aac9b79482caf878f",
+          "text": "Andningstimer inför operation"
+        },
+        "/starterGrid/starter/body": {
+          "sourceHash": "4167043d2b2547b5e98936faec9aa24bebf22431d5af91d0f5a49d78ab5064e6",
+          "text": "Fyrkantsandning kan dämpa oro utan att göra dig dåsig, vilket passar bra före ett ingrepp."
+        },
+        "/starterGrid/starter/primaryAction": {
+          "sourceHash": "93cf91cb5ed2b42b2ac001a9034d7018057a881beedba7b06d872ff332902eaf",
+          "text": "Öppna timern för fyrkantsandning"
+        },
+        "/starterGrid/starter/secondaryAction": {
+          "sourceHash": "578cc0adb4b8b1d3e56fb5dd7ef0fb62d28edfff12bc631248dbdef1c38baed0",
+          "text": "Varva ner snabbt (30 s)"
+        },
+        "/starterGrid/protocol/title": {
+          "sourceHash": "5d857d3a041fa4631319e89f664fed94af0ce2a8e48831d71339e95aefebeb08",
+          "text": "Övning på operationsdagen"
+        },
+        "/starterGrid/protocol/items/0/label": {
+          "sourceHash": "75bdb09bcf69f13dcf6903729dbbc51f2519c8c71d1b73fc3ffad09c17aac973",
+          "text": "Hemma:"
+        },
+        "/starterGrid/protocol/items/0/body": {
+          "sourceHash": "fb0790bd97c6421f063a3d91b1a003aa4815215c330f54dda1b683efb607b2fd",
+          "text": "5-10 minuter innan du går"
+        },
+        "/starterGrid/protocol/items/1/label": {
+          "sourceHash": "d3b4d24f222f76e3275a14fab28f1f35a9d76370ac9fe55ffdba10da4285e896",
+          "text": "I väntrummet:"
+        },
+        "/starterGrid/protocol/items/1/body": {
+          "sourceHash": "6922b3be539f021eb6a28318e7fb32d8691d5e200f5c8c220ffe3f861adf33cf",
+          "text": "5-10 minuter medan du väntar"
+        },
+        "/starterGrid/protocol/items/2/label": {
+          "sourceHash": "a8a737cd7dfae04504975b814a9b566d1bef2a2a5406882b935ef1538cbf1ca5",
+          "text": "Medan personalen förbereder dig:"
+        },
+        "/starterGrid/protocol/items/2/body": {
+          "sourceHash": "0609a26069222aff13290abdebd5d0e7185ecf161bb97d5be23321f96957eccb",
+          "text": "Andas lugnt tills personalen är redo"
+        },
+        "/starterGrid/protocol/items/3/label": {
+          "sourceHash": "50625632208924ee56cc6c606015026eb05a2e8622ed49599f0e212a366cfc68",
+          "text": "Mönster:"
+        },
+        "/starterGrid/protocol/items/3/body": {
+          "sourceHash": "ec9cfcdf4e975a89895b12c60f8f00dc2026d048c7fab5a58c08355d7a9c844e",
+          "text": "Fyrkantsandning (4 s in, 4 s håll, 4 s ut, 4 s håll)"
+        },
+        "/prose/title": {
+          "sourceHash": "80b800ec3e0dfed75856eec55388781d3788adc82890386ccbb1747246f4a238",
+          "text": "Därför kan andningsövningar hjälpa inför operation"
+        },
+        "/prose/paragraphs/0/text": {
+          "sourceHash": "27abccb08165567953dc650206c4b7f5e58a05012b16234c41537b7fd5ebf491",
+          "text": "Att känna oro inför en operation är vanligt. Studier visar att 60-80 % av patienterna känner stark oro före ett ingrepp. Nervsystemet uppfattar operationen som ett hot. Då kan samma kamp- och flyktreaktion som hjälpte våra förfäder att överleva faror sätta i gång."
+        },
+        "/prose/paragraphs/1/before": {
+          "sourceHash": "d7d0c60871ff4a1a4c7538df3b718999d598a9bc1fbc342f5fb3164648154a0c",
+          "text": "Andningsövningar kan hjälpa eftersom de"
+        },
+        "/prose/paragraphs/1/strong": {
+          "sourceHash": "aee89bf8d346f8f3819c9beeefa2d315d5b95ea1cea1a463bd934d2744ff9789",
+          "text": "dämpar stressreaktionen"
+        },
+        "/prose/paragraphs/1/after": {
+          "sourceHash": "ab36d9969a8fb8bf8a67ab49a3154bbc6aa45abf768fa55ac24c791619611988",
+          "text": ". Långsam, kontrollerad andning aktiverar det parasympatiska nervsystemet, som hjälper kroppen att vila och matsmältning maten. Pulsen och blodtrycket sjunker och nivåerna av stresshormoner som kortisol och adrenalin minskar."
+        },
+        "/prose/paragraphs/2/text": {
+          "sourceHash": "c1320670803f831f0bfa9f6b3ddb9834dbc9b21ef37b2f925a5908f9a6ac0253",
+          "text": "Studier visar att patienter som gör andningsövningar före operation uppger mindre oro, behöver mindre lugnande läkemedel och ofta beskriver en bättre upplevelse. Många sjukhus använder nu andningsövningar som en del av förberedelserna."
+        },
+        "/timelineCards/title": {
+          "sourceHash": "97ec46f03b7b571030e5421074877760af559d89767b2e826ef6b72cecbc4772",
+          "text": "Andningsövningar före operationen"
+        },
+        "/timelineCards/cards/0/title": {
+          "sourceHash": "29ba878de96b2f76a3d5fba3b5f63163fae19cb8c4cb1926cbbe9e3fcea3182c",
+          "text": "2-3 dagar före operationen"
+        },
+        "/timelineCards/cards/0/body": {
+          "sourceHash": "8f7c5d7cfcd02358964419cf2fa1fa5e4f3dbb6d04363f54de91e1b9229d5f40",
+          "text": "Öva fyrkantsandning i 5 minuter två gånger om dagen. Då känns rytmen mer naturlig på operationsdagen."
+        },
+        "/timelineCards/cards/1/title": {
+          "sourceHash": "2205bd8893477a82460bf9d49e3896596c353b16824915a9ecfbedf4dd3d6791",
+          "text": "På operationsdagens morgon"
+        },
+        "/timelineCards/cards/1/body": {
+          "sourceHash": "aeda5d3e9d71609003ddb1f961b74b5d4600fccc88fe051eb0856255f3343496",
+          "text": "Gör 5-10 minuters fyrkantsandning hemma innan du går. Ge dig tid att göra dig i ordning. Stressa inte iväg."
+        },
+        "/timelineCards/cards/2/title": {
+          "sourceHash": "3a8b5544a3bc24e6dc9a45e1024f562e09b3191ec766bf0a9aabda28ba2979d5",
+          "text": "I väntrummet"
+        },
+        "/timelineCards/cards/2/body": {
+          "sourceHash": "bd20afab07e3f57f51d72982cd481bc4bd8031025f54a496496b18250e889607",
+          "text": "Använd timern i mobilen med hörlurar om du vill, eller räkna tyst i huvudet. Andas lugnt i 5-10 minuter medan du väntar."
+        },
+        "/timelineCards/cards/3/title": {
+          "sourceHash": "d16a7c0b2e4ec944a8896f7d1fb0a6367fe9c081e150a009307f7b8896de1d72",
+          "text": "Medan personalen förbereder dig"
+        },
+        "/timelineCards/cards/3/body": {
+          "sourceHash": "e5098d2f13c8dded073876c46504a924a707d30d1c1daf92d2857587000744fd",
+          "text": "Berätta för sjuksköterskan att du vill göra andningsövningar. Fortsätt att andas försiktigt tills personalen är redo."
+        },
+        "/numberedSteps/title": {
+          "sourceHash": "98bbabf5cc7674be5a691f9ce91b10b2b1a60634c2f2a367bd0838cf8217b1fc",
+          "text": "Fyrkantsandning på operationsdagen"
+        },
+        "/numberedSteps/steps/0/title": {
+          "sourceHash": "0d0651e07bb65785ca881e1fd4cef3ae0fc8d5e7dc3efdf37ab97bb69cb56f0f",
+          "text": "Sätt eller lägg dig bekvämt"
+        },
+        "/numberedSteps/steps/0/body": {
+          "sourceHash": "3bb466d7d936efafe1765e70138fca99e91a012cce8f98fcf8ccdf4189d047cb",
+          "text": "Sitt på en stol eller lägg dig ner. Sänk axlarna och slappna av i käken."
+        },
+        "/numberedSteps/steps/1/title": {
+          "sourceHash": "324e1f2f7da81a6ab0f2de5f094a40f2bef1304b18ac1112fb7ed6c8db7991d4",
+          "text": "Andas in långsamt medan du räknar till 4"
+        },
+        "/numberedSteps/steps/1/body": {
+          "sourceHash": "0eab2ced9b067d423314f76225c2a4513c4c1c8c5908cac88e4ddec2130ff20d",
+          "text": "Andas genom näsan och låt magen höjas mjukt."
+        },
+        "/numberedSteps/steps/2/title": {
+          "sourceHash": "5d242aad0b18e0459dd911150adb82961a321d284390d91194f24b04be41e139",
+          "text": "Håll andan medan du räknar till 4"
+        },
+        "/numberedSteps/steps/2/body": {
+          "sourceHash": "4e47c2a45182dcb27ab3c464bc29bcdb9eaae3c058be486d2e142edcc1e42857",
+          "text": "Slappna av i kroppen. Om det känns länge att räkna till 4 kan du prova 3."
+        },
+        "/numberedSteps/steps/3/title": {
+          "sourceHash": "fb7e1d65d7205a0ca352017f8966c36262aae7d98a3263c60918a693070fe483",
+          "text": "Andas ut långsamt medan du räknar till 4"
+        },
+        "/numberedSteps/steps/3/body": {
+          "sourceHash": "35bd9681cca328e7cfc13bed9b52ce4edb4256878559be0dfabcdbddcd11e3ca",
+          "text": "Andas ut genom näsan eller munnen och låt spänningen släppa."
+        },
+        "/numberedSteps/steps/4/title": {
+          "sourceHash": "a234c1d375fded357a301344b38f753cbceb5b5584f58b858e90562456d09d76",
+          "text": "Pausa efter utandningen och räkna till 4"
+        },
+        "/numberedSteps/steps/4/body": {
+          "sourceHash": "165aeb914bdccbb0165e0949657147a9aa782101412384aa9b1eb27d305352ff",
+          "text": "Gör en paus innan du andas in igen. Låt kroppen vara avslappnad."
+        },
+        "/numberedSteps/steps/5/title": {
+          "sourceHash": "c7ed517f5cfd4df9e1aacefecd78f22a782dd9470e0e3ab7ca36295010d96a8b",
+          "text": "Upprepa i 5-10 minuter"
+        },
+        "/numberedSteps/steps/5/body": {
+          "sourceHash": "b91e4989dc4cc6fbaa7ee0ce50bc46f764dda40e4853b195ff6f116389c969ea",
+          "text": "Fortsätt tills du märker att du blir lugnare. Du behöver inte skynda dig."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "a1a7be125f02b74bf0a75fdaf0cf01dfbdb910476d1beec9cf3d12d3103c05f2",
+          "text": "Vilka andningsövningar hjälper inför en operation?"
+        },
+        "/faq/items/0/answer": {
+          "sourceHash": "56f0e8d8d8236dc3d74056eb37da6def701dd918eaacf8fb647d40b21610e201",
+          "text": "Fyrkantsandning (4-4-4-4) passar bra före en operation eftersom den kan dämpa oro utan att göra dig dåsig. Andas in och räkna till 4, håll andan till 4, andas ut till 4 och håll andan igen till 4. Gör det i 5-10 minuter i väntrummet eller på den förberedande avdelningen. Många sjukhus visar patienter den här tekniken inför ingrepp."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "a51afd339363ed7603bf6c38c315a3f1b84021e38b1844e643bc9c80c24aab0c",
+          "text": "När ska jag börja med andningsövningar inför operationen?"
+        },
+        "/faq/items/1/answer": {
+          "sourceHash": "49e55d7d97af9562a5b31b119650bdef6d30493657bce80c3923d8154fd6b1df",
+          "text": "Börja öva 2-3 dagar före operationen, så känns tekniken mer naturlig. På operationsdagen kan du göra övningen i 5-10 minuter hemma innan du går och sedan igen i väntrummet. Fortsätt tills personalen tar med dig till den förberedande avdelningen."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "c06a3b94695b467cbbec05787e31b1bb8f40cc1d122ce80999c37db93b3f64df",
+          "text": "Kan jag göra andningsövningar när personalen förbereder mig?"
+        },
+        "/faq/items/2/answer": {
+          "sourceHash": "f9580655828d0727fd93460ce42de9eb7f51405398a08dd612712cac816addd2",
+          "text": "Ja. Berätta för sjuksköterskan att du gärna vill göra en andningsövning. Öva lugnt och tyst när du ligger på britsen eller sitter på en stol."
+        },
+        "/related/label": {
+          "sourceHash": "1e5b36078e376cd4606154d914ba9eba7c5cb5aa0c5d35f1c86e4749c54d3279",
+          "text": "Relaterade guider"
+        },
+        "/related/cards/0/title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Vid ångest"
+        },
+        "/related/cards/0/body": {
+          "sourceHash": "c7291e80b0c5480c2f73099a2e49b92aee9a815e7f5e09b8ce279e01bc81fb94",
+          "text": "Andningstekniker vid ångest i olika situationer"
+        },
+        "/related/cards/0/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/1/title": {
+          "sourceHash": "81b77134f23f2f6165b670577d3a9f0b45bc37b6592de96bc9da47923df8f847",
+          "text": "Guide till fyrkantsandning"
+        },
+        "/related/cards/1/body": {
+          "sourceHash": "52cb37fc57d390f127cfc79178639aa097193bf064c01d1c5b54798fa01c194a",
+          "text": "En komplett guide till tekniken 4-4-4-4"
+        },
+        "/related/cards/1/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/2/title": {
+          "sourceHash": "31840d6e7edca4ce713c102b9434cc296385436dd287501e053ab9156c11d0c8",
+          "text": "Varva ner snabbt (30 s)"
+        },
+        "/related/cards/2/body": {
+          "sourceHash": "b5d1d18af1506bd17a572f785cb6b081cb525166ba8e98555ef8bbfb2fc7287b",
+          "text": "En snabb teknik när oron plötsligt stiger"
+        },
+        "/related/cards/2/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/footer/safety": {
+          "sourceHash": "8399ecae7fd9151166840bba47a38fec73911664c21a062317fabe73c81d95d6",
+          "text": "Följ alltid vårdpersonalens instruktioner inför operationen. Andningsövningarna kan komplettera vården men ersätter den inte."
+        },
+        "/footer/links/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/links/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/links/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/links/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/links/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/links/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        }
+      },
+      "breathing-exercises-for-labor": {
+        "/metadata/title": {
+          "sourceHash": "685e9abcf08b918d2de3d066737b7265dc96f07510208050fc33b9e574c8be5c",
+          "text": "Andning under förlossning | Gratis timer för värkar"
+        },
+        "/metadata/description": {
+          "sourceHash": "ce7130ca64e733c18d9e59494309e31c43d9144bc7a1016fef5df8c2e1cdec1e",
+          "text": "Öva på andning under förlossning med en gratis timer. Långsam andning kan hjälpa dig genom värkarna. Prova teknikerna som barnmorskor rekommenderar."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "47cec12416a7eed250448ec93b77d4578c6a4289c975ddaeee446396140fcb89",
+          "text": "Andning under förlossning för att hantera värkar"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "f3d2b64793135bf4f57136112d694b47316c0121585af5e8516565e73b0bf546",
+          "text": "Öva på andningstekniker som barnmorskor rekommenderar. Långsam andning kan hjälpa dig att behålla lugnet under värkar. Prova den kostnadsfria timern."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "47cec12416a7eed250448ec93b77d4578c6a4289c975ddaeee446396140fcb89",
+          "text": "Andning under förlossning för att hantera värkar"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "c8e5167909157c5baa2849cfe4ccc735f49d6534fa8e3036a35ee84e83c79651",
+          "text": "Prova andningstekniker som barnmorskor rekommenderar. Behåll lugnet under värkarna med vår kostnadsfria timer."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "7b7f60a83b24662855aefd0c95374dc709f238a85f526898d7be0353ab8f0541",
+          "text": "Andning under förlossning, hantera värkarna"
+        },
+        "/runtime/modeDisplayName": {
+          "sourceHash": "7217648d10db92fcb6ed167ca0424d8cd198392c1d8d42f775c40e39270849fb",
+          "text": "4-7-8-andning"
+        },
+        "/schema/breadcrumbHome": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/schema/breadcrumbCurrent": {
+          "sourceHash": "23bc57fa9625fa7aa40f535478339ebd7726ce9fd7e644282cd4be5b12d3ed90",
+          "text": "Andning under förlossning"
+        },
+        "/schema/articleHeadline": {
+          "sourceHash": "47cec12416a7eed250448ec93b77d4578c6a4289c975ddaeee446396140fcb89",
+          "text": "Andning under förlossning för att hantera värkar"
+        },
+        "/schema/articleDescription": {
+          "sourceHash": "c2510b3fe2dbbf7d62a591c206526f13c091d7015bd30f01b64260312cf2f865",
+          "text": "Andningstekniker för värkar och förlossning som barnmorskor rekommenderar. Långsam andning kan hjälpa dig att hantera värkarna och behålla lugnet."
+        },
+        "/schema/faq/0/question": {
+          "sourceHash": "d79ce4dd2c5754133802a3d3a54be94f15897cb37f56ad1b656bfed40c6e61bd",
+          "text": "Vilken andningsteknik passar bäst under förlossningen?"
+        },
+        "/schema/faq/0/answer": {
+          "sourceHash": "7e12124e5ff94fc0d6fc9737f4ad63bd4225435fbb07cd7d4ecccfbd8a41235a",
+          "text": "Långsam, djup andning (4-6 sekunder in, 6-8 sekunder ut) kan hjälpa under förlossningen. En längre utandning aktiverar det parasympatiska nervsystemet, får kroppen att slappna av och gör det lättare att följa med i värken. Många barnmorskor rekommenderar att du andas in genom näsan och ut genom munnen under värkarna."
+        },
+        "/schema/faq/1/question": {
+          "sourceHash": "25cdae591e9de7d14a31b64a44035a88d7c4667bd6dba69b92a295457700f06c",
+          "text": "När ska jag börja öva inför förlossningen?"
+        },
+        "/schema/faq/1/answer": {
+          "sourceHash": "8548f2bda0d105f64f53a96c0c34248475c471bb0e83004b9630346a85298823",
+          "text": "Börja öva minst 4-6 veckor före beräknad förlossning. Öva i 5-10 minuter om dagen tills rytmen känns naturlig. När förlossningen börjar kan du då följa rytmen utan att behöva tänka på tekniken."
+        },
+        "/schema/faq/2/question": {
+          "sourceHash": "bf50c2c49719db021cac7e4191f405ca219eedcbb0cab9919b98f30ad2eeef44",
+          "text": "Hur ska jag andas genom värkarna?"
+        },
+        "/schema/faq/2/answer": {
+          "sourceHash": "6ce9e86defd862ff9920906995a7bfafba46f80932bece2e5c7226365685b5a2",
+          "text": "När en värk börjar, andas långsamt in genom näsan i 4-6 sekunder och andas sedan långsamt ut genom munnen i 6-8 sekunder. Låt utandningen vara längre än inandningen. Fortsätt i samma takt genom hela värken. Mellan värkarna andas du som vanligt och vilar."
+        },
+        "/loading/ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Laddar andningsövningen"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "d171499c9a2bfc6b94a94009c8cc52d442f3dad032cbc34e6ea39b2f668a3c6e",
+          "text": "VÄRKAR OCH FÖRLOSSNING"
+        },
+        "/hero/title": {
+          "sourceHash": "23bc57fa9625fa7aa40f535478339ebd7726ce9fd7e644282cd4be5b12d3ed90",
+          "text": "Andning under förlossning"
+        },
+        "/hero/intro": {
+          "sourceHash": "c037bc0c6bb2c0abaa206e4d72063967672ecd4d4babf3449e42015dcf8bef6a",
+          "text": "Långsam andning hjälper dig att slappna av när en värk kommer. Öva teknikerna som barnmorskor rekommenderar före beräknad förlossning, så att de känns naturliga när det är dags."
+        },
+        "/updated": {
+          "sourceHash": "8a80edacaf3fe3da0db188b93764e5ebe881b5fe2432eee4ef1949f16a80f323",
+          "text": "Senast uppdaterad den 27 januari 2026"
+        },
+        "/alert/label": {
+          "sourceHash": "ddca9a57e6760d266f27063c26072c168671f416b9b11762895fce04be4d98b5",
+          "text": "Viktigt"
+        },
+        "/alert/body": {
+          "sourceHash": "5ab9b5bcc00b021026f07eb570ae48df6865790d0a9ca26b844922ce5317c5d9",
+          "text": "Guiden är till för information. Följ alltid råden från din barnmorska eller annan vårdpersonal utifrån din situation. Varje förlossning är olika, och ditt vårdteam vet vad som passar dig."
+        },
+        "/starterGrid/starter/title": {
+          "sourceHash": "ec35fad965ba7b3aa7d6907e705095bd60f6cbd771ee2cbdd660ea725a7d21d1",
+          "text": "Öva på andningen redan nu"
+        },
+        "/starterGrid/starter/body": {
+          "sourceHash": "af4ac2de93edefcec9d6c32e317b69138dfa4b21e065e9a0859cf8af55370172",
+          "text": "Långsam andning med längre utandning passar bra under förlossningen. Öva varje dag tills rytmen känns naturlig."
+        },
+        "/starterGrid/starter/primaryAction": {
+          "sourceHash": "8c009a49ecdd647b6a3def06666839fd530d11c14a05b78cb051b106101d4801",
+          "text": "Öva långsam andning"
+        },
+        "/starterGrid/starter/secondaryAction": {
+          "sourceHash": "f6b8b592904f11a202d7a6f4261f3bf73ba1531ba659a404602df3b3a22a6598",
+          "text": "Andningsövningar under graviditeten"
+        },
+        "/starterGrid/protocol/title": {
+          "sourceHash": "f8b0d5206d54ad0309ee415a760386e0be2f158bda12fa207e9b8e0d8e97c795",
+          "text": "Andningsmönster under förlossningen"
+        },
+        "/starterGrid/protocol/items/0/label": {
+          "sourceHash": "8de9c92c2456122b7e804e13aa6b46d1811613af25bf34af66218001755a03af",
+          "text": "Andas in:"
+        },
+        "/starterGrid/protocol/items/0/body": {
+          "sourceHash": "986ede42695c89b5871fbb5c7e02c52875335d87d1ddb68d6124cdeadeb744e9",
+          "text": "Genom näsan i 4-6 sekunder"
+        },
+        "/starterGrid/protocol/items/1/label": {
+          "sourceHash": "56b5b601f1fe39e30fbe85c9212313f0ed8c551cc1e30c98fba045fde9797508",
+          "text": "Andas ut:"
+        },
+        "/starterGrid/protocol/items/1/body": {
+          "sourceHash": "a2f04edefc1927c55316a55343b2f644be12fcc5e8af158b21281abf03e04f1b",
+          "text": "Genom munnen i 6-8 sekunder, längre än inandningen"
+        },
+        "/starterGrid/protocol/items/2/label": {
+          "sourceHash": "57bdab9a40e69b1337ee32f233e7d70f8d2ec03e5bb61ca085f303a96aee0fbe",
+          "text": "Under en värk:"
+        },
+        "/starterGrid/protocol/items/2/body": {
+          "sourceHash": "f0b538e039b95d07741c8b854c042d706de44ed1199809a29f90f2ee69ddb830",
+          "text": "Fortsätt i samma takt hela värken"
+        },
+        "/starterGrid/protocol/items/3/label": {
+          "sourceHash": "0fd96d98a4d25c3d51501fba28f7bc24eab95fa20dfb233fe9815c2c59c29344",
+          "text": "Mellan värkarna:"
+        },
+        "/starterGrid/protocol/items/3/body": {
+          "sourceHash": "240828316cc3013222513f9879cebe03575e572d0ddee14cb726e0f100ffe911",
+          "text": "Andas som vanligt och vila"
+        },
+        "/prose/title": {
+          "sourceHash": "104a302927ee1d85b159822e526a2c68521f06ebb3d76436fce486ca32f660f4",
+          "text": "Därför spelar andningen roll under förlossningen"
+        },
+        "/prose/paragraphs/0/text": {
+          "sourceHash": "85babf638185bbd8cdb528ec6d32e665fcc401fafe4cf23ef22fd59d1bd232cf",
+          "text": "Kroppen arbetar hårt under förlossningen. Värkarna kan vara intensiva och det är lätt att spänna sig, hålla andan eller börja andas snabbt. Spänningen kan göra det svårare att följa med i värkarna."
+        },
+        "/prose/paragraphs/1/before": {
+          "sourceHash": "9ae162507d5689aa0316332706ec4f51333c2525ea87e05352bcc1476c789e71",
+          "text": "Långsam, kontrollerad andning"
+        },
+        "/prose/paragraphs/1/strong": {
+          "sourceHash": "70730007712328ca4f64b6c0cc16ecff61e66417043bdfdc037426765f47e9f9",
+          "text": "aktiverar det parasympatiska nervsystemet"
+        },
+        "/prose/paragraphs/1/after": {
+          "sourceHash": "c0b85065d76d36efef8d917f44104c94c3aca840d1e206a1b691bec897d31598",
+          "text": ", vilket hjälper musklerna att slappna av, sänker halterna av stresshormoner och gör det lättare att följa med i värkarna. Den längre utandningen är särskilt viktig. Den stimulerar vagusnerven, som kan lugna kroppen och dämpa smärtupplevelsen."
+        },
+        "/prose/paragraphs/2/text": {
+          "sourceHash": "1e95893de24615957ed56180eb2e3afb822d6a342c7b6e71b92e5f76965d021d",
+          "text": "Studier visar att kvinnor som använder andningstekniker under förlossningen uppger mindre smärta, känner mer kontroll och ofta har kortare förlossningar. Andningen ger dig också något att fokusera på, vilket kan dämpa oro och hjälpa dig att vara närvarande."
+        },
+        "/timelineCards/title": {
+          "sourceHash": "424b90e7827d52f0505b8989f6586df086969d5e7da70ace249be28e3f089918",
+          "text": "Andningstekniker för förlossningens olika faser"
+        },
+        "/timelineCards/cards/0/title": {
+          "sourceHash": "e3d69b9933176c69a9616b980088bce83ac0b7344d57da706e63e5a96bfdf65c",
+          "text": "Latensfasen (5 minuter eller mer mellan värkarna)"
+        },
+        "/timelineCards/cards/0/body": {
+          "sourceHash": "39d70cd082032cac3d198a349f64af6763cbc39f4da73ed36152a0cb03c9e35b",
+          "text": "Andas lugnt. Andas in genom näsan i 4 sekunder och ut genom munnen i 6-8 sekunder. Mellan värkarna andas du som vanligt och vilar. Fasen kan ta flera timmar, så spara på krafterna."
+        },
+        "/timelineCards/cards/1/title": {
+          "sourceHash": "d4d321f600107ac4ffd54a4336593b0011666b2836af0286916abb9e3057438f",
+          "text": "Aktiv fas (3-5 minuter mellan värkarna)"
+        },
+        "/timelineCards/cards/1/body": {
+          "sourceHash": "7c201316ad34e4a952ca996dd27a2b962bcc317c9d54c4ae064b57812e8324e8",
+          "text": "Fortsätt att andas långsamt under värkarna. När de blir starkare kan det kännas naturligt att stöna eller nynna på utandningen. Det är vanligt och kan hjälpa. Slappna av i käken och sänk axlarna."
+        },
+        "/timelineCards/cards/2/title": {
+          "sourceHash": "a39a60b6adbdb958215664e282903d3863f05f02bb5cc3d32c2087cb9fad7343",
+          "text": "Övergångsfasen (de starkaste värkarna)"
+        },
+        "/timelineCards/cards/2/body": {
+          "sourceHash": "47f05235cdb44df58409df801d020824762086c03c28694242bf09f196809a11",
+          "text": "Det här är den mest intensiva och samtidigt kortaste fasen. Ta ett andetag i taget. Din partner eller doula kan andas med dig för att hjälpa dig hålla rytmen. Två korta flämtningar följda av en utblåsning kan hjälpa om du får krystimpulser innan det är dags."
+        },
+        "/timelineCards/cards/3/title": {
+          "sourceHash": "3b5166771394a9f26ac3db807ff98119b6acb2d7205ddc71b3bb4ac52eba6705",
+          "text": "Krystfasen"
+        },
+        "/timelineCards/cards/3/body": {
+          "sourceHash": "19637c13908aa5cf4950503c870e7da877dd31c6d4c8c4deabc285994a7532c5",
+          "text": "Följ barnmorskans eller läkarens råd. Många rekommenderar att du andas ut när du krystar. Ta några långsamma, djupa andetag mellan krystningarna för att återhämta dig."
+        },
+        "/numberedSteps/title": {
+          "sourceHash": "1cd10bb2fa844ef05c55649250325800862cb60fd2e423222bfa8c4bc60c6f7b",
+          "text": "Så övar du inför förlossningen"
+        },
+        "/numberedSteps/steps/0/title": {
+          "sourceHash": "5550074cb72eec58b5870ae08ce2a3fb302b34326c7c6c7f6bdda58b6ce53705",
+          "text": "Börja 4-6 veckor före beräknad förlossning"
+        },
+        "/numberedSteps/steps/0/body": {
+          "sourceHash": "e6c56eb84e7a5f8b8e9457612a73c0393c4acef45a1be0371a95fbb23636e064",
+          "text": "Öva 5-10 minuter om dagen tills mönstret känns naturligt."
+        },
+        "/numberedSteps/steps/1/title": {
+          "sourceHash": "2892e6292baa99b9dd338edcfb79975105ae31d9309562df0786c97068cbfef9",
+          "text": "Hitta en bekväm ställning"
+        },
+        "/numberedSteps/steps/1/body": {
+          "sourceHash": "ee0068bc51980d48e53eefd4c0b425e912c7473ff8dd656c23b616afc0288283",
+          "text": "Sitt, ligg på sidan eller använd en förlossningsboll. Välj det som känns bra för dig."
+        },
+        "/numberedSteps/steps/2/title": {
+          "sourceHash": "bd831c91659a95b6b0e3ad07e8bc822ab1d0902c5362b74db8624b5ee4d6f141",
+          "text": "Andas in genom näsan i 4-6 sekunder"
+        },
+        "/numberedSteps/steps/2/body": {
+          "sourceHash": "64617f72cee12af346610f28e4a274285fe415ee17ff95dad9b3cd06c5024a40",
+          "text": "Låt magen höjas mjukt. Andas utan att pressa."
+        },
+        "/numberedSteps/steps/3/title": {
+          "sourceHash": "ba36f19577a76e3110adc4869a773f2eb716db098b800b257bf6d9f16aa9ea8e",
+          "text": "Andas ut genom munnen i 6-8 sekunder"
+        },
+        "/numberedSteps/steps/3/body": {
+          "sourceHash": "3847ac089c49a0fd0499461fee94252e8bfee77fac9aca88c720623fc65592dc",
+          "text": "Låt utandningen vara längre än inandningen. Du kan göra ett mjukt ”haaaa”-ljud."
+        },
+        "/numberedSteps/steps/4/title": {
+          "sourceHash": "c7ed517f5cfd4df9e1aacefecd78f22a782dd9470e0e3ab7ca36295010d96a8b",
+          "text": "Upprepa i 5-10 minuter"
+        },
+        "/numberedSteps/steps/4/body": {
+          "sourceHash": "c1493c7b91dd6c4010c0fb5f6d7f8aac83635de433de581e1a37d0bea5db9dab",
+          "text": "Fortsätt tills rytmen känns naturlig. Öva gärna med din partner."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "d79ce4dd2c5754133802a3d3a54be94f15897cb37f56ad1b656bfed40c6e61bd",
+          "text": "Vilken andningsteknik passar bäst under förlossningen?"
+        },
+        "/faq/items/0/answer": {
+          "sourceHash": "24ad2a496e430fbc65e6844ecd8d085c9de2caaba5362e23e069f9295882a549",
+          "text": "Långsam, djup andning (4-6 sekunder in, 6-8 sekunder ut) kan hjälpa under förlossningen. En längre utandning aktiverar det parasympatiska nervsystemet, får kroppen att slappna av och gör det lättare att följa med i värkarna."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "5db9e979a6b87597c242a475da94651deb243aff2cadeb29898822962ac5e755",
+          "text": "När ska jag börja öva?"
+        },
+        "/faq/items/1/answer": {
+          "sourceHash": "986c835f6e665c321c527032c432f593954c4164acf9e94b4abf9aa11ea2f530",
+          "text": "Börja öva minst 4-6 veckor före beräknad förlossning. Öva i 5-10 minuter om dagen tills rytmen känns naturlig. När förlossningen börjar kan du då följa rytmen utan att behöva tänka på tekniken."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "bf50c2c49719db021cac7e4191f405ca219eedcbb0cab9919b98f30ad2eeef44",
+          "text": "Hur ska jag andas genom värkarna?"
+        },
+        "/faq/items/2/answer": {
+          "sourceHash": "6efb488b3d46adef09a826eb078de453165e46490354448c23f9e8deac112423",
+          "text": "När en värk börjar, andas långsamt in genom näsan i 4-6 sekunder och andas sedan långsamt ut genom munnen i 6-8 sekunder. Låt utandningen vara längre än inandningen. Fortsätt i samma takt genom hela värken. Mellan värkarna andas du som vanligt och vilar."
+        },
+        "/related/label": {
+          "sourceHash": "1e5b36078e376cd4606154d914ba9eba7c5cb5aa0c5d35f1c86e4749c54d3279",
+          "text": "Relaterade guider"
+        },
+        "/related/cards/0/title": {
+          "sourceHash": "42829365df3050055bd1abb035df6a70230a3937a53ac19f58425fcf1b8998b3",
+          "text": "Andningsövningar för gravida"
+        },
+        "/related/cards/0/body": {
+          "sourceHash": "9ce0d9fd5412da193c2e775a8931ba1f6d6103076d6b3a70c8ef5c3a31592581",
+          "text": "Andningsövningar för hela graviditeten"
+        },
+        "/related/cards/0/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/1/title": {
+          "sourceHash": "7217648d10db92fcb6ed167ca0424d8cd198392c1d8d42f775c40e39270849fb",
+          "text": "4-7-8-andning"
+        },
+        "/related/cards/1/body": {
+          "sourceHash": "22e4249350559ec3174d006af87fc17a7f22852f6ebd2ac2169fd2dda1f7d28e",
+          "text": "Längre utandning för avslappning"
+        },
+        "/related/cards/1/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/2/title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Vid ångest"
+        },
+        "/related/cards/2/body": {
+          "sourceHash": "41bb96723f4d521c81ab6ddeb67ffcc481cdf9a8b99f09d3f19317eb24bb2166",
+          "text": "Behåll lugnet när du blir stressad"
+        },
+        "/related/cards/2/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/footer/safety": {
+          "sourceHash": "146bd225a5146232230a8425fea89b430eec94ee997f170b06b894a72f81c906",
+          "text": "Guiden är till för information. Följ alltid råden från din barnmorska eller övriga vårdpersonal utifrån vad som gäller för din förlossning."
+        },
+        "/footer/links/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/links/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/links/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/links/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/links/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/links/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        }
+      },
+      "physiological-sigh-panic-attack": {
+        "/metadata/title": {
+          "sourceHash": "6cedb9b533ecda451986e072be7baba197c59a3b09adec78b63698ed3d0e928b",
+          "text": "Fysiologisk suck vid panikattack | 30 sekunder"
+        },
+        "/metadata/description": {
+          "sourceHash": "70f97fcab2dcb86857e3a63ae3d46062202fa90713f36f76f3c7de92f14c0c26",
+          "text": "Prova en fysiologisk suck vid panikattack om det känns bekvämt. Följ timern i 30 sekunder och ta 1–3 mjuka andetag."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "c6e6e237edcd8425977b923d01398972e970240ae842552128a108d1bfbc31f2",
+          "text": "Fysiologisk suck vid panikattack – prova i 30 sekunder"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "868abde5a6712a9bdd0ddacfa378a6bddf2ed2ca53f2759d34cd38d4b5bc12c4",
+          "text": "Prova en fysiologisk suck vid panikattack om det känns bekvämt. Följ timern i 30 sekunder och ta 1–3 mjuka andetag."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "08b9a5eaea178f97af5007e56ecb967b3dd8e46c9e11ec1bcdddf22f4b1f01de",
+          "text": "Fysiologisk suck vid panikattack – prova i 30 sekunder"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "0d0a778e19811df08b556b4888505028e1c395ef59523a893622874993de828f",
+          "text": "Prova 1–3 fysiologiska suckar med en gratis timer. Läs hur övningen går till och när du bör söka vård."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "ad6965ed1b51c228d2f3d61356f64f2dd868319e78d445bfeb182fcf801fece1",
+          "text": "Fysiologisk suck vid panikattack, 30 sekunder"
+        },
+        "/runtime/modeDisplayName": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Fysiologisk suck"
+        },
+        "/schema/breadcrumbHome": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Hem"
+        },
+        "/schema/breadcrumbCurrent": {
+          "sourceHash": "35aca4e13882fc7d727bed4b1435d95ab7b3768fb841ee5f34b8426d08547a52",
+          "text": "Fysiologisk suck vid panikattack"
+        },
+        "/schema/articleHeadline": {
+          "sourceHash": "c6e6e237edcd8425977b923d01398972e970240ae842552128a108d1bfbc31f2",
+          "text": "Fysiologisk suck vid panikattack – prova i 30 sekunder"
+        },
+        "/schema/articleDescription": {
+          "sourceHash": "6248d1219d258ca5fa7b2af8b2ebbd9e58b5c74ae9fd64dbd6265fcc8206dce6",
+          "text": "Läs om fysiologiska suckar vid stress och panik och vad Stanfordstudien undersökte. Prova 1–3 mjuka andetag om det känns bekvämt."
+        },
+        "/schema/faq/0/question": {
+          "sourceHash": "f594d58f878644e8167d644fb91a356917c0e24899d717aa4a13a7b114342a15",
+          "text": "Vilken andningsteknik passar vid en panikattack?"
+        },
+        "/schema/faq/0/answer": {
+          "sourceHash": "12e3985fe0959f44989a61219885537686ee724da1f632ce2bbaa4c5cdcab69e",
+          "text": "Fysiologisk suck kan ge snabb lindring vid panik på bara 1-3 andetag (ungefär 30 sekunder). Andas snabbt in två gånger genom näsan. Låt den andra inandningen vara kort och fylla på med lite luft. Andas sedan långsamt ut genom munnen. Det stimulerar vagusnerven direkt och kan bryta panikreaktionen."
+        },
+        "/schema/faq/1/question": {
+          "sourceHash": "e6c4840765888bb437dc65c76c88eff20973bf8b0a703eb885aa1123b00bea82",
+          "text": "Varför hjälper fysiologisk suck vid panikattacker?"
+        },
+        "/schema/faq/1/answer": {
+          "sourceHash": "6a4954bbcf6cc7fe839201eb135f9f60eed0fb34cde44660d076f083ef3dfdcd",
+          "text": "Vid en panikattack går nervsystemet upp i högvarv. Den dubbla inandningen kan hjälpa till att öppna små lungblåsor som fallit samman, så att syreutbytet förbättras. Den långa utandningen stimulerar vagusnerven och aktiverar det parasympatiska nervsystemet, som hjälper kroppen att varva ner. Tillsammans kan de här två stegen dämpa paniken snabbt."
+        },
+        "/schema/faq/2/question": {
+          "sourceHash": "f076d10b7eeaf5207c1c62ad5ec124dcf7a61cb506b4459f425c433c41fbde82",
+          "text": "Hur många fysiologiska suckar ska jag ta vid en panikattack?"
+        },
+        "/schema/faq/2/answer": {
+          "sourceHash": "66652080b7029538534ddc8bc86df8c3b4fc6789754abadeda89b867a5cf06d9",
+          "text": "Börja med 1-3 fysiologiska suckar (ungefär 30 sekunder). Många märker lindring redan efter en eller två. Om paniken fortsätter kan du prova 3-5 suckar till. Det är ett naturligt sätt för kroppen att dämpa stress. Fortsätt i lugn takt tills du märker att pulsen går ner och kroppen slappnar av."
+        },
+        "/loading/ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Laddar andningsövningen"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "c25e33ec9207ebd6b2945853ab44cb0c73a81352d364810e5e5d603283b33125",
+          "text": "VID PANIKATTACK"
+        },
+        "/hero/title": {
+          "sourceHash": "fab2c35826fc9b25f96a448945afc4d69100d208df53d2bdddc5614b7ea36744",
+          "text": "Fysiologisk suck vid panikattack"
+        },
+        "/hero/intro": {
+          "sourceHash": "8a0600209d986ef25482c9523b13de5b53b2d89704e948008f1d87b57a959ba9",
+          "text": "Om du känner igen symtomen och vill fokusera på andningen kan du prova 1–3 fysiologiska suckar. Andas in mjukt genom näsan, fyll på med lite luft och andas ut långsamt. Tryck på Starta för att följa guiden. Vid nya eller svåra symtom, sök akut hjälp."
+        },
+        "/updated": {
+          "sourceHash": "8a80edacaf3fe3da0db188b93764e5ebe881b5fe2432eee4ef1949f16a80f323",
+          "text": "Senast uppdaterad den 27 januari 2026"
+        },
+        "/urgentProtocol/title": {
+          "sourceHash": "35a109b9b2b5cae2ed234db734ff3a8a0ad048c9d7757f66240f8724aa770f69",
+          "text": "Om du känner panik just nu:"
+        },
+        "/urgentProtocol/items/0/title": {
+          "sourceHash": "fccd357aadf2d07eee4db50f308aef9edf5802298b04cbbbd257de13a7d66a51",
+          "text": "Andas in genom näsan"
+        },
+        "/urgentProtocol/items/0/detail": {
+          "sourceHash": "aa8246ef18d7009226be9990b63620427e2cd1dd3650ca76393b1ad49a52cbad",
+          "text": "(ta ett mjukt andetag)"
+        },
+        "/urgentProtocol/items/1/title": {
+          "sourceHash": "be895d60cc49c2e5eb4c596f87c6db2c721f6b3dd9e49d6f1755da706c5eaf44",
+          "text": "Andas in igen"
+        },
+        "/urgentProtocol/items/1/detail": {
+          "sourceHash": "19eefceaeb1bdab675bef2e0bbee70ef74d947816e9edc575c0932ccbcdd0e8a",
+          "text": "(ett kort andetag för att fylla på med luft)"
+        },
+        "/urgentProtocol/items/2/title": {
+          "sourceHash": "ac622a4bfc6d0c24e2ea101ca34aeaabd299dab01d00ea87b4ca6650ef7d7e0f",
+          "text": "Andas långsamt ut genom munnen"
+        },
+        "/urgentProtocol/items/2/detail": {
+          "sourceHash": "759c1030c6136af705d94d01e2d8e339d8b090e1583937850c8cb6a86ec7cf60",
+          "text": "(släpp ut luften så länge det känns bekvämt)"
+        },
+        "/urgentProtocol/items/3/title": {
+          "sourceHash": "c24190d287e575f67201e84307201b4bd756932c3dc92966281f31479581f52a",
+          "text": "Upprepa 1-3 gånger"
+        },
+        "/urgentProtocol/items/3/detail": {
+          "sourceHash": "8e1fabf84e0030c86397b8026a70dac3401dc66ee21bedf0bf540c8bf07252d2",
+          "text": "om det känns bekvämt"
+        },
+        "/urgentProtocol/action": {
+          "sourceHash": "c67d70dbb19537ba5605ba15666a63ba9ffde4cf1b0d7419da7402a4c62b87f1",
+          "text": "Öppna den guidade timern →"
+        },
+        "/prose/title": {
+          "sourceHash": "d508b64715ea80a55610c990676cdd7782a0c511e0053967825628dd76ac4c54",
+          "text": "Vad händer när du tar en fysiologisk suck?"
+        },
+        "/prose/paragraphs/0/before": {
+          "sourceHash": "c31b9110baabd7bd417cb7ed66a04558fc6c37f4ce8f386b267104410fc6bdee",
+          "text": "Vid en panikattack kan hjärtat rusa och det kan kännas svårt att få luft. Om du känner igen symtomen och vill följa en lugn rytm kan du börja"
+        },
+        "/prose/paragraphs/0/emphasis": {
+          "sourceHash": "ed5eb9a37e2d8231af3388319b941995f6dc8755c56043d0cc52b5fe405a87de",
+          "text": "med en enda mjuk utandning"
+        },
+        "/prose/paragraphs/0/after": {
+          "sourceHash": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+          "text": "."
+        },
+        "/prose/paragraphs/1/before": {
+          "sourceHash": "ac40f75a2a385b2e20f67c9ad699bbf7550bb5db024b2bafe5a254a14bdebd53",
+          "text": "För att förstå övningen kan det vara bra att känna till"
+        },
+        "/prose/paragraphs/1/strong": {
+          "sourceHash": "ae0adb68c025173d1e8eaa3da8c18bb25811fe76602aaf64ea10dd1984a88954",
+          "text": "två saker"
+        },
+        "/prose/paragraphs/1/after": {
+          "sourceHash": "776906b19c3cfbf60abae32c537aa7ad629317d9a319b54a0bcee120ae2c5639",
+          "text": "om andningen och kroppen."
+        },
+        "/prose/paragraphs/2/text": {
+          "sourceHash": "8c05c432790561f0afba367e5982617e6010fb385fa124e431d19a0da24b9790",
+          "text": "Andrew Huberman vid Stanford har beskrivit övningen. I en studie jämfördes dagliga andningsövningar med meditation. Studien handlade om stress och sinnesstämning över tid och visar inte hur snabbt en enskild panikattack går över."
+        },
+        "/prose/bullets/0/label": {
+          "sourceHash": "984a4fbde65c0ccc8932985e95fbc6c2c8f35edc2274b8ea671e69d8f3595cef",
+          "text": "Lungblåsorna:"
+        },
+        "/prose/bullets/0/body": {
+          "sourceHash": "5de63e68afca4bde91c8e79c4f17d5f3d7ce96f1d7ab2dcf3785255d282b2268",
+          "text": "En spontan suck hjälper till att hålla de små lungblåsorna öppna. Även en medveten suck börjar med en något djupare inandning."
+        },
+        "/prose/bullets/1/label": {
+          "sourceHash": "f985e53a0d9f6ea12b2810900a5f78af3b758e61dcfe7d535dba20063e2e0246",
+          "text": "Nervsystemet går på högvarv:"
+        },
+        "/prose/bullets/1/body": {
+          "sourceHash": "dc5ed6a6de566411f6838271d9d135c780fe72988f1ef66d27ddbd3618de33f9",
+          "text": "Den långa utandningen stimulerar vagusnerven, som kan bromsa kroppens kamp- och flyktreaktion."
+        },
+        "/numberedSteps/title": {
+          "sourceHash": "f6f07dd21bb88557f3dae35f3bc534d0f15261626c72ebe33752dde45b63c155",
+          "text": "Så gör du vid en panikattack"
+        },
+        "/numberedSteps/steps/0/title": {
+          "sourceHash": "69d5f88de20c86540f7fc2dd0541be6db8d0329b9d16137809d4185bd2f82efe",
+          "text": "Pausa det du håller på med"
+        },
+        "/numberedSteps/steps/0/body": {
+          "sourceHash": "092457ebacd940f8891c0d5f9566eb9324eae75ff8a19272fdccd240f3e68361",
+          "text": "Sätt dig gärna bekvämt, särskilt om du känner dig yr."
+        },
+        "/numberedSteps/steps/1/title": {
+          "sourceHash": "f18bd91cd85160a6c6db94a517a014d742b98d66dff5a16480e870caa49186d1",
+          "text": "Andas först in genom näsan"
+        },
+        "/numberedSteps/steps/1/body": {
+          "sourceHash": "493e54b7c5811a7b0545674e92fd294868845926f15968373ab9619c39247aab",
+          "text": "Fyll lungorna till ungefär 80-90 %. Låt magen höjas."
+        },
+        "/numberedSteps/steps/2/title": {
+          "sourceHash": "29e88075798eeb7a783f33791e260607368294e8659b41b6c4885b995c01e9d0",
+          "text": "Ta en kort inandning till"
+        },
+        "/numberedSteps/steps/2/body": {
+          "sourceHash": "e16d8b47a9a767158b1d0b889a4b71c910a5fbff8759f69e0bb7ef924c616e55",
+          "text": "Dra snabbt in lite mer luft genom näsan utan att andas ut emellan."
+        },
+        "/numberedSteps/steps/3/title": {
+          "sourceHash": "0140159480ea21fa53542ecb44c6ccf3b4239681489345b11cec915b2178f28c",
+          "text": "Andas ut långsamt genom munnen"
+        },
+        "/numberedSteps/steps/3/body": {
+          "sourceHash": "93bb7ae160e16b94ab074d914ef5b0c3aa1cbb3df1895d8046bbad4b6025cb68",
+          "text": "Låt luften strömma ut långsamt i ungefär 6-10 sekunder. Den långa utandningen hjälper kroppen att slappna av."
+        },
+        "/numberedSteps/steps/4/title": {
+          "sourceHash": "c24190d287e575f67201e84307201b4bd756932c3dc92966281f31479581f52a",
+          "text": "Upprepa 1-3 gånger"
+        },
+        "/numberedSteps/steps/4/body": {
+          "sourceHash": "231e12f82b550f6a51b5b7be4e2a2cfc432f77674e65fc14167b67b07639954b",
+          "text": "Många märker lindring efter 1-2 suckar. Fortsätt i lugn takt om du behöver."
+        },
+        "/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "f594d58f878644e8167d644fb91a356917c0e24899d717aa4a13a7b114342a15",
+          "text": "Vilken andningsteknik passar vid en panikattack?"
+        },
+        "/faq/items/0/answer": {
+          "sourceHash": "b396821ed83a020ec11e62b32e639f47a13cae82da5168ce442ae3144bd0b73e",
+          "text": "Fysiologisk suck kan ge snabb lindring vid panik på bara 1-3 andetag (ungefär 30 sekunder). Andas snabbt in två gånger genom näsan. Låt den andra inandningen vara kort och fylla på med lite luft. Andas sedan långsamt ut genom munnen. Det stimulerar vagusnerven direkt och kan bryta panikreaktionen."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "e6c4840765888bb437dc65c76c88eff20973bf8b0a703eb885aa1123b00bea82",
+          "text": "Varför hjälper fysiologisk suck vid panikattacker?"
+        },
+        "/faq/items/1/answer": {
+          "sourceHash": "96ef1f4b569ab2d804e146dfb00e2a5cd0fd23a7fb946b77dbba1ee7c76cb530",
+          "text": "Vid en panikattack går nervsystemet upp i högvarv. Den dubbla inandningen kan hjälpa till att öppna små lungblåsor som fallit samman, så att syreutbytet förbättras. Den långa utandningen stimulerar vagusnerven och aktiverar det parasympatiska nervsystemet, som hjälper kroppen att varva ner. Tillsammans kan de här två stegen dämpa paniken snabbt."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "f076d10b7eeaf5207c1c62ad5ec124dcf7a61cb506b4459f425c433c41fbde82",
+          "text": "Hur många fysiologiska suckar ska jag ta vid en panikattack?"
+        },
+        "/faq/items/2/answer": {
+          "sourceHash": "66652080b7029538534ddc8bc86df8c3b4fc6789754abadeda89b867a5cf06d9",
+          "text": "Börja med 1-3 fysiologiska suckar (ungefär 30 sekunder). Många märker lindring redan efter en eller två. Om paniken fortsätter kan du prova 3-5 suckar till. Det är ett naturligt sätt för kroppen att dämpa stress. Fortsätt i lugn takt tills du märker att pulsen går ner och kroppen slappnar av."
+        },
+        "/related/label": {
+          "sourceHash": "1e5b36078e376cd4606154d914ba9eba7c5cb5aa0c5d35f1c86e4749c54d3279",
+          "text": "Relaterade guider"
+        },
+        "/related/cards/0/title": {
+          "sourceHash": "64ea45ab0c98fbc909f033e969f13a9a6545641755dac8bdb8b15206024e6ec2",
+          "text": "Guide vid panikattacker"
+        },
+        "/related/cards/0/body": {
+          "sourceHash": "2a4dd7e7da225859e4eb5088fd7be35c6ad7346d2ce48b313309cd2d42379d39",
+          "text": "En komplett guide till andning vid panikattacker"
+        },
+        "/related/cards/0/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/1/title": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Fysiologisk suck"
+        },
+        "/related/cards/1/body": {
+          "sourceHash": "c3a0b4ce7c55822eb2b087b66774e068b6904ff34008889b4d2170e89b178c4d",
+          "text": "En komplett guide till tekniken med dubbel inandning"
+        },
+        "/related/cards/1/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/related/cards/2/title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Vid ångest"
+        },
+        "/related/cards/2/body": {
+          "sourceHash": "75d336d44dc735996e219192e10af360f749b8e80cd2f3d9dcec77c229dd9022",
+          "text": "Andningstekniker för ångest i vardagen"
+        },
+        "/related/cards/2/action": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Läs mer →"
+        },
+        "/footer/safety": {
+          "sourceHash": "6242c094d2aa7edce4d7e4f5eea1c74a6cd89f9929bb0d9c19edf48a74af3aef",
+          "text": "Kontakta vården om panikattackerna kommer ofta eller påverkar vardagen. Tekniken kan lindra symtom, men ersätter inte professionell vård."
+        },
+        "/footer/links/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Andningstekniker"
+        },
+        "/footer/links/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Guider"
+        },
+        "/footer/links/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "App"
+        },
+        "/footer/links/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "Om webbplatsen"
+        },
+        "/footer/links/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Om Abi"
+        },
+        "/footer/links/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Bädda in"
+        }
+      }
+    },
+    "rw02-route-client": {
+      "box-breathing-before-presentation": {
+        "/saveSessionAria": {
+          "sourceHash": "4f338bb6f491836f59e6de2f3c49e8a402e9f646f223a280cb7627d8a5d9229d",
+          "text": "Spara ditt pass"
+        },
+        "/closeAria": {
+          "sourceHash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+          "text": "Stäng"
+        },
+        "/title": {
+          "sourceHash": "dc6151531a9458f0fd1cd4f986e4205ca241f154d7069b4824d2feedbfb812c4",
+          "text": "Spara dina andningspass"
+        },
+        "/sessionComplete": {
+          "sourceHash": "91aa92ee57681bee4dc26ff99de5f27d024ecca4f583b99b46cc879b0f54cf8c",
+          "text": "✓ PASS KLART"
+        },
+        "/modeName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Fyrkantsandning"
+        },
+        "/justNow": {
+          "sourceHash": "7ddb44d8a533a7535d85cedddf35d7f3414632ad4e10a0d7ca697723e1d97993",
+          "text": "nyss"
+        },
+        "/continueWithGoogle": {
+          "sourceHash": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e",
+          "text": "Fortsätt med Google"
+        },
+        "/oneTapNoPassword": {
+          "sourceHash": "2d05edde2700731b408e66b88b0625ab0122322c3850062c075f16eb43b7d349",
+          "text": "Ett tryck räcker. Inget lösenord behövs."
+        },
+        "/emailAddressAria": {
+          "sourceHash": "f2488fd4ef4adbc6ac61300083f2c33980e48bb4bbf3c540ad760d61fc36f420",
+          "text": "E-postadress"
+        },
+        "/emailPlaceholder": {
+          "sourceHash": "2837f6fa1c84ecc9f4d745b5df455c27db84dba89d167eb2863ae293994736b5",
+          "text": "Ange din e-postadress"
+        },
+        "/sendLink": {
+          "sourceHash": "b386634c8b4382c837083126db57b819a9ec415563057903646df6121dd026d1",
+          "text": "Skicka länk"
+        },
+        "/saveWithEmail": {
+          "sourceHash": "392502efc3a96ad2eeca901c39fcd6a82f02115ae5fe1018f0bb198d27a6438e",
+          "text": "eller spara med e-post"
+        }
+      },
+      "physiological-sigh-panic-attack": {
+        "/saveSessionAria": {
+          "sourceHash": "4f338bb6f491836f59e6de2f3c49e8a402e9f646f223a280cb7627d8a5d9229d",
+          "text": "Spara ditt pass"
+        },
+        "/closeAria": {
+          "sourceHash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+          "text": "Stäng"
+        },
+        "/title": {
+          "sourceHash": "dc6151531a9458f0fd1cd4f986e4205ca241f154d7069b4824d2feedbfb812c4",
+          "text": "Spara dina andningspass"
+        },
+        "/sessionComplete": {
+          "sourceHash": "91aa92ee57681bee4dc26ff99de5f27d024ecca4f583b99b46cc879b0f54cf8c",
+          "text": "✓ PASS KLART"
+        },
+        "/modeName": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Fysiologisk suck"
+        },
+        "/continueWithGoogle": {
+          "sourceHash": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e",
+          "text": "Fortsätt med Google"
+        },
+        "/oneTapNoPassword": {
+          "sourceHash": "2d05edde2700731b408e66b88b0625ab0122322c3850062c075f16eb43b7d349",
+          "text": "Ett tryck räcker. Inget lösenord behövs."
+        },
+        "/emailAddressAria": {
+          "sourceHash": "f2488fd4ef4adbc6ac61300083f2c33980e48bb4bbf3c540ad760d61fc36f420",
+          "text": "E-postadress"
+        },
+        "/emailPlaceholder": {
+          "sourceHash": "2837f6fa1c84ecc9f4d745b5df455c27db84dba89d167eb2863ae293994736b5",
+          "text": "Ange din e-postadress"
+        },
+        "/sendLink": {
+          "sourceHash": "b386634c8b4382c837083126db57b819a9ec415563057903646df6121dd026d1",
+          "text": "Skicka länk"
+        },
+        "/saveWithEmail": {
+          "sourceHash": "392502efc3a96ad2eeca901c39fcd6a82f02115ae5fe1018f0bb198d27a6438e",
+          "text": "eller spara med e-post"
+        }
+      }
+    },
+    "holiday-breathing": {
+      "page": {
+        "/metadata/title": {
+          "sourceHash": "12f6c86f9defcdeaaf80d762bb2957664ae63ec26524403b743d2501220ef4f5",
+          "text": "Andningsövningar inför jul för att varva ner"
+        },
+        "/metadata/description": {
+          "sourceHash": "c28a41de31cd6210f2abec922ba97fe8c9135607ebbceacf8d043040bc4089bc",
+          "text": "Prova andningsövningar inför jul och ta en paus på 60 sekunder till 3 minuter när resor och firande blir stressiga. Gratis andningsguide med snöeffekt."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "12f6c86f9defcdeaaf80d762bb2957664ae63ec26524403b743d2501220ef4f5",
+          "text": "Andningsövningar inför jul för att varva ner"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "42f289b222b88021c1ef87b2b3a13065cb5ad7e94d6ae1d92c55603064bde7c7",
+          "text": "Ta en andningspaus på 60 sekunder när julfirande, resor och trängsel blir överväldigande."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "12f6c86f9defcdeaaf80d762bb2957664ae63ec26524403b743d2501220ef4f5",
+          "text": "Andningsövningar inför jul för att varva ner"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "6959d44f08d98048ec5bd913a6fffe1fbed7c749b0eea9362cf94622bb7e6501",
+          "text": "Ta en kort andningspaus när julfirande och resor blir stressiga. Följ den kostnadsfria visuella guiden."
+        },
+        "/metadata/imageTitle": {
+          "sourceHash": "68f75e027ef6776f52e8ffdd903130cdc5d9f418c44ecae9519b06c0c4f7a2bd",
+          "text": "Andningsövningar inför jul, hitta lugnet under helgen"
+        },
+        "/metadata/imageSubtitle": {
+          "sourceHash": "a158e86e1c9b0e919cee5c9c65d4d6e83bc6b199386d2200b83b7ff6f3c65d55",
+          "text": "Korta pauser vid julfirande och resestress"
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "71c3dec273ed2f57203aae90d8d538735bafc18657c97be83085e1fd2767e23e",
+          "text": "Andningsövningar inför jul för att varva ner"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "731d61f8fa157a71db6c97e53131ac902c440c6aede77e48b8b8ad0050753554",
+          "text": "LUGN UNDER JULHELGEN"
+        },
+        "/hero/title": {
+          "sourceHash": "524bb2b2bbbf3208a3db460f8f2d64d8796f2614f03599991c1173b6896e4d93",
+          "text": "Andningsövningar inför jul"
+        },
+        "/hero/intro": {
+          "sourceHash": "5e80051232f37f1143c01c2c30b4adab5ae95b3c4f89ea5119ac2d3fbba0a9fc",
+          "text": "Hitta lugnet under julhelgen. Ta en kort andningspaus under en släktträff, vid en försening eller när du behöver gå undan en stund."
+        },
+        "/hero/action": {
+          "sourceHash": "64ae1c998b329b7acdda71b9d4cbd2069d4ed4ae58de43460806a0a5d11ea6c3",
+          "text": "Varva ner på 30 s →"
+        },
+        "/share/text": {
+          "sourceHash": "09bcb1f433f794947b8098b071cdd613fa69bc1f9c6a928081a8dc6b4c2dae43",
+          "text": "Stressad inför jul? Den här andningsövningen kan hjälpa på 30 sekunder."
+        },
+        "/share/buttonText": {
+          "sourceHash": "ff5b5b65d1d547a06c015dad05e243a4624e53ad23a43711cd4acd223b4161a3",
+          "text": "Dela med någon"
+        },
+        "/share/copiedText": {
+          "sourceHash": "360b780175b7831d2ea64d6754a2efce9935f09adae4b484cfbcdb4ff5e6b58a",
+          "text": "Länken kopierades!"
+        },
+        "/holidayGuides/title": {
+          "sourceHash": "563083dbd9a81b5c66bd538b98a9d397dd84ffce03d11fac335b17475c4fcbfa",
+          "text": "Guider inför jul"
+        },
+        "/holidayGuides/action": {
+          "sourceHash": "489b0bcba3e1a3e17c0016240c6cac970c9592e0a29467efb5950276ad4cb5cf",
+          "text": "Lär dig tekniken →"
+        },
+        "/holidayGuides/items/0/title": {
+          "sourceHash": "899aabf7735860528fd600607c9f2738e1cc1cee2fd2b29557de6d45757e22b9",
+          "text": "Vid julstress"
+        },
+        "/holidayGuides/items/0/description": {
+          "sourceHash": "ad4f4dd8839d8391d71e0d0609e56eec65d8a3cc1858ce206012f7cee9053f3a",
+          "text": "Prova fysiologisk suck när släktträffar, umgänge eller spända stunder blir för mycket."
+        },
+        "/holidayGuides/items/0/timing": {
+          "sourceHash": "f3d19541f3a5a842ce81be1a788750b3c7ae27c6328e6829ef0ab6e95ba1fae5",
+          "text": "30 sekunder"
+        },
+        "/holidayGuides/items/1/title": {
+          "sourceHash": "2ee8bc4f7304aaf05f26f369ca841f9f659bb2b27df102a03e273c5897bfd28b",
+          "text": "Vid reseoro"
+        },
+        "/holidayGuides/items/1/description": {
+          "sourceHash": "7b859617c24fe800057690228cb0ffe6910cc92a0a09305a72462d7019e10031",
+          "text": "Behåll lugnet på flyget, vid förseningar, i trängsel och på långa resor."
+        },
+        "/holidayGuides/items/1/timing": {
+          "sourceHash": "8f29fbcc89869bc9e63d04ee585f5f9c7d8720de08807021032f96f66e88f4d9",
+          "text": "5-10 minuter"
+        },
+        "/quickStart/title": {
+          "sourceHash": "328908a83269e0db2035621d0110a68fba3dad6330d66d58a7371cb377e0d5e4",
+          "text": "Börja direkt"
+        },
+        "/quickStart/action": {
+          "sourceHash": "5e0da4a0c7ea6f6f0761d809776da30422787ce1d4abc665ae674c6f45f5327d",
+          "text": "Starta →"
+        },
+        "/quickStart/items/0/title": {
+          "sourceHash": "2eede79d8c20dfa2709a27593ea1571b8c243865a2b427e7fc646787139f505a",
+          "text": "Vid akut stress"
+        },
+        "/quickStart/items/0/description": {
+          "sourceHash": "556d6582b4e0c2be8ce71ac6003054e85ffae3628aad21a8cdad1eebd5f46732",
+          "text": "Varva ner snabbt när spänningen stiger. Prova i 1-3 andetag."
+        },
+        "/quickStart/items/0/timing": {
+          "sourceHash": "f3d19541f3a5a842ce81be1a788750b3c7ae27c6328e6829ef0ab6e95ba1fae5",
+          "text": "30 sekunder"
+        },
+        "/quickStart/items/1/title": {
+          "sourceHash": "37f0fe1f69dbc093f851262e107f41f2403c200cb423ebadc946e88e265b8cbb",
+          "text": "Lugn inför julfirandet"
+        },
+        "/quickStart/items/1/description": {
+          "sourceHash": "7804e0473006012509236c34a2b72c04065301e4b8a4fd4994f1cbfafaec727e",
+          "text": "Samla dig innan du går in där allt händer."
+        },
+        "/quickStart/items/1/timing": {
+          "sourceHash": "e67b6f61f579060a649fa280b8697bc9bf5173a34f20570c25e603e1ed1a5905",
+          "text": "1 minut"
+        },
+        "/quickStart/items/2/title": {
+          "sourceHash": "d28795c2c92d83632eef5436c3d602bdfcb6fee9bec006c02ee8255de47b9250",
+          "text": "En paus för dig själv"
+        },
+        "/quickStart/items/2/description": {
+          "sourceHash": "5114f6d2ec2a3d99e28ed9b4e198e6157bb1ba8bfa9b602ec0a8ab11be2e14c9",
+          "text": "Samla tankarna genom att gå undan en stund till toaletten eller köket."
+        },
+        "/quickStart/items/2/timing": {
+          "sourceHash": "ec15347fb434a2a3aa6d99ef9ea7612453c8d860ceff5ecb5c15bcc15f8ac38b",
+          "text": "2 minuter"
+        },
+        "/quickStart/items/3/title": {
+          "sourceHash": "ee4283cbd8ae29911bd7ac96ec21fb352c667938b5fa049f7bd0aea3f17e79ca",
+          "text": "Varva ner inför sömnen"
+        },
+        "/quickStart/items/3/description": {
+          "sourceHash": "270091e8a12497df46fe4061f2a49a3480dc8ecadd3cac83be3c2750549da094",
+          "text": "Låt kroppen komma till ro efter en dag med mycket umgänge."
+        },
+        "/quickStart/items/3/timing": {
+          "sourceHash": "0ea6670e3c9a6a59d464cc8ac56e4cd19759285765760c1150abe52c953bc852",
+          "text": "3 minuter"
+        },
+        "/moments/title": {
+          "sourceHash": "bd6de3aa307173ee8cc72c3b4a3032ec664a88fe8d7a8381811eb89160b39af2",
+          "text": "Välj ett tillfälle"
+        },
+        "/moments/items/0/title": {
+          "sourceHash": "371438c3aad667a2d950796d8d570eaf86fc14ccb9a8fb49ea3d4e3e60c4d0c3",
+          "text": "Före julfirandet"
+        },
+        "/moments/items/0/description": {
+          "sourceHash": "2c1020cbd431d3ca1bdd44a43d06233f76ea38d49c91088d40117109915e53f7",
+          "text": "I bilen, utanför dörren eller medan du gör dig i ordning"
+        },
+        "/moments/items/0/technique": {
+          "sourceHash": "2b19c9c60b3f04181e98f2689fd35e98a5bc1c9cb624d1bad627ffa201776993",
+          "text": "Fysiologisk suck"
+        },
+        "/moments/items/1/title": {
+          "sourceHash": "ceb9ca4302237e100efc36f085df43ce6544acc5b45d1e507c9d8e291883e1cb",
+          "text": "Under julfirandet"
+        },
+        "/moments/items/1/description": {
+          "sourceHash": "a0ba136f7a70fb8ca490dedef14f03cee489ec5bda98659c17395a19fa7489b7",
+          "text": "En stund på toaletten, i köket eller i ett lugnt hörn"
+        },
+        "/moments/items/1/technique": {
+          "sourceHash": "2b19c9c60b3f04181e98f2689fd35e98a5bc1c9cb624d1bad627ffa201776993",
+          "text": "Fysiologisk suck"
+        },
+        "/moments/items/2/title": {
+          "sourceHash": "c7d33a70ccb56d3f5e6555a1180e6193751a0a94cc85b033f69fc80d862ad7b1",
+          "text": "Efter julfirandet"
+        },
+        "/moments/items/2/description": {
+          "sourceHash": "2c58426b7ecf3255743e72768ed81d40b74e7cf742a423be069d71659e92037d",
+          "text": "På vägen hem eller vid läggdags"
+        },
+        "/moments/items/2/technique": {
+          "sourceHash": "55c81f5fe442880820ede1dd2d421deeedb7ac8363ca42ce1c7bf89118f7d177",
+          "text": "4-7-8-andning"
+        },
+        "/moments/items/3/title": {
+          "sourceHash": "26be7a40017999cfda46ad71a7d176171ad172741010ab5268fe680c74a3af37",
+          "text": "Vid resestress"
+        },
+        "/moments/items/3/description": {
+          "sourceHash": "3ad079cc1d2e86886584227721d6e42a89873ce67b1f9debcce77ccec0b8832b",
+          "text": "På flygplatsen, i trafiken, vid turbulens eller i väntrummet"
+        },
+        "/moments/items/3/technique": {
+          "sourceHash": "b6db9a721099aba1656fb9e3955ce398eb1d576538c4b494199a587a5b4f5f26",
+          "text": "Koherent andning"
+        },
+        "/moments/items/4/title": {
+          "sourceHash": "b9abe9d29c841a7a50ce7a453b0ace9b40711b35712a725cda6dbbf7c50e4087",
+          "text": "När allt blir för mycket"
+        },
+        "/moments/items/4/description": {
+          "sourceHash": "40d8fdc5b69819a384aecb297aa917ad71088d90e7b6e1c053cdc44334f8d684",
+          "text": "När paniken stiger och du snabbt behöver lugna dig"
+        },
+        "/moments/items/4/technique": {
+          "sourceHash": "2b19c9c60b3f04181e98f2689fd35e98a5bc1c9cb624d1bad627ffa201776993",
+          "text": "Fysiologisk suck"
+        },
+        "/dayPlans/title": {
+          "sourceHash": "4029f5eea3116c5722f1df3579f9340d5b816918562117ec4091444a307f489d",
+          "text": "Planera andningspauser under julhelgen"
+        },
+        "/dayPlans/items/0/title": {
+          "sourceHash": "afc91a98c99a49f16c7065681084c23ac31b53b81d0418bf59b76ab245570a7f",
+          "text": "När du ska på julfirande"
+        },
+        "/dayPlans/items/0/steps/0/timing": {
+          "sourceHash": "e9376a281aac57bb78e2c769584e5eda9bb93699d299c3a42adc46b7b8e1ccd6",
+          "text": "På morgonen"
+        },
+        "/dayPlans/items/0/steps/0/action": {
+          "sourceHash": "1946fe8a49e3c67dcf14a58e5a091c3747372d8c9a2691684f7ffb66ba800197",
+          "text": "5 min koherent andning medan du gör dig i ordning"
+        },
+        "/dayPlans/items/0/steps/1/timing": {
+          "sourceHash": "cb6cb0499213089e7547fd26931fc737034d4c3cda8a9aabf19c357b5e75884d",
+          "text": "Precis före ankomst"
+        },
+        "/dayPlans/items/0/steps/1/action": {
+          "sourceHash": "e873309b12037e781e34abb651095d2cbe2984dee6aa458250157a0d8d123e5e",
+          "text": "3 fysiologiska suckar i bilen"
+        },
+        "/dayPlans/items/0/steps/2/timing": {
+          "sourceHash": "6259eafc62aa40d8df1a69e0fa5bf3ebe516fcc10c82dac04689ff36a8c001e7",
+          "text": "Under firandet"
+        },
+        "/dayPlans/items/0/steps/2/action": {
+          "sourceHash": "098577879a7d51d973daa20f6d4645c59582fa6e0f13c894e75d7e2dca40f584",
+          "text": "Ta några fysiologiska suckar när du går undan, om du behöver."
+        },
+        "/dayPlans/items/0/steps/3/timing": {
+          "sourceHash": "e2d2cbf0676142d4e851176001378d899f6d4d71c221782f426253741b055105",
+          "text": "Efter firandet"
+        },
+        "/dayPlans/items/0/steps/3/action": {
+          "sourceHash": "94a48c2625574775c301dc78b33e2801b5808f0059b1aa48309ed6300fe2ef02",
+          "text": "3 min 4-7-8-andning före läggdags"
+        },
+        "/dayPlans/items/1/title": {
+          "sourceHash": "832e83d5de2be235957339ce53690c36ab540c0494a0e6a64222213f37c6519b",
+          "text": "På resdagen"
+        },
+        "/dayPlans/items/1/steps/0/timing": {
+          "sourceHash": "0930ca88524aee00a2789624f335016d78fcb5a61f35cdf306e41dcae1e7baa7",
+          "text": "Före avfärd"
+        },
+        "/dayPlans/items/1/steps/0/action": {
+          "sourceHash": "3d0c5798fcdf08016acba26b5351625a39029a0452b71fa63b796d2b483154e4",
+          "text": "5 min koherent andning"
+        },
+        "/dayPlans/items/1/steps/1/timing": {
+          "sourceHash": "b87bb4cb4a980122d3af70c8bc4877bf2da0e15fa9a5a9b50607aac2f245a4ce",
+          "text": "Vid förseningar"
+        },
+        "/dayPlans/items/1/steps/1/action": {
+          "sourceHash": "c939d501dbd01a1dce24ccc95825777704ce2611668701b4b4a71be636661495",
+          "text": "2 min koherent andning medan du väntar"
+        },
+        "/dayPlans/items/1/steps/2/timing": {
+          "sourceHash": "72fec463215a5d833b7f920368ed2854dd044398d9f285e0cce7875dd46a6ee9",
+          "text": "På flyget"
+        },
+        "/dayPlans/items/1/steps/2/action": {
+          "sourceHash": "a329a4aaa5e936e9d73bc555161a6a44da50756c7c802289aecfaa9f34d1ea63",
+          "text": "Ta fysiologiska suckar vid turbulens."
+        },
+        "/dayPlans/items/1/steps/3/timing": {
+          "sourceHash": "794adbbc6c1c64c1d5eb77eec6ce85f75d519d14058e953e8b030f1272c1da19",
+          "text": "När du har kommit fram"
+        },
+        "/dayPlans/items/1/steps/3/action": {
+          "sourceHash": "324bdc70db67c8a938217aa4ac7522277ec3b348c6e4502c1b76eaafadd51719",
+          "text": "Varva ner med 60 s fyrkantsandning."
+        },
+        "/dayPlans/items/2/title": {
+          "sourceHash": "a829bd166de5b65e3cd7c121d17ff75b97105c4238f5c53837f64bea3328ac51",
+          "text": "När du är värd"
+        },
+        "/dayPlans/items/2/steps/0/timing": {
+          "sourceHash": "4de63f62aa3ca9a1b3a4c73bd1fbe5cec02bf9d08795904c1a870e544c6e2be8",
+          "text": "Under morgonens förberedelser"
+        },
+        "/dayPlans/items/2/steps/0/action": {
+          "sourceHash": "3d0c5798fcdf08016acba26b5351625a39029a0452b71fa63b796d2b483154e4",
+          "text": "5 min koherent andning"
+        },
+        "/dayPlans/items/2/steps/1/timing": {
+          "sourceHash": "01e7c944ec9d5e68e6e8e79fc1a94b74eef7a41484d0c7cd96a7c78104abae11",
+          "text": "När gästerna kommer"
+        },
+        "/dayPlans/items/2/steps/1/action": {
+          "sourceHash": "6d528e45f58629a6004ca1efe80cb56ade3773f18768b334fbdf70f9f970a059",
+          "text": "3 snabba fysiologiska suckar när du går undan till skafferiet"
+        },
+        "/dayPlans/items/2/steps/2/timing": {
+          "sourceHash": "b91952f7dd0db7609a6b26d06974bf781475e17e5ce8ca4958889580ee778bbf",
+          "text": "Mitt under firandet"
+        },
+        "/dayPlans/items/2/steps/2/action": {
+          "sourceHash": "0b1119978cf3147aebc68329507db3f4fffb70c1c131789ae946a77ca31e3f17",
+          "text": "Ta en paus på 2 min med koherent andning."
+        },
+        "/dayPlans/items/2/steps/3/timing": {
+          "sourceHash": "50a1f40a88c14561a47208fc1fd08613a8c128230c62d48e95dfe54ad33be503",
+          "text": "När du har plockat undan"
+        },
+        "/dayPlans/items/2/steps/3/action": {
+          "sourceHash": "558602dfb0b020458fbb3de9b8a9171af3a8b64a3bdb637b6474e33346493040",
+          "text": "3 min 4-7-8-andning före läggdags"
+        },
+        "/whyItWorks/title": {
+          "sourceHash": "52715e519721f31b5d6f86e7287a523673616c233acf454b2236a965bfdb5861",
+          "text": "Därför fungerar det"
+        },
+        "/whyItWorks/items/0/title": {
+          "sourceHash": "037123d56f6647eb89845115877b58c149fbb6e1b98231dc8bb1dcbdc33769d5",
+          "text": "Längre utandning"
+        },
+        "/whyItWorks/items/0/description": {
+          "sourceHash": "6b5b46b61ecba022d4519257424d4f2384bb3e400afc0cf48ee38dd8c219564b",
+          "text": "Långa utandningar aktiverar det parasympatiska nervsystemet, som hjälper kroppen att vila och matsmältning maten och motverkar stressreaktionen."
+        },
+        "/whyItWorks/items/1/title": {
+          "sourceHash": "908abc75cced30cc55375ed6273143f6d0861c57d2b3708ca854aef6108977c7",
+          "text": "Lugn andningstakt"
+        },
+        "/whyItWorks/items/1/description": {
+          "sourceHash": "5004ce4e3a2193aab5ab9631422116ba3e8b5b25be56c17a8a32919b990a05ae",
+          "text": "En rytm på 5-6 andetag per minut kan ge högre hjärtfrekvensvariabilitet (HRV), ett mått på kroppens förmåga att hantera stress."
+        },
+        "/whyItWorks/items/2/title": {
+          "sourceHash": "febb3ddeec963f59a558cc6d96f749d88e789f953f801649fc9bd95f7a87ab89",
+          "text": "Något att fokusera på"
+        },
+        "/whyItWorks/items/2/description": {
+          "sourceHash": "50bbb8d4fa044c1072d50af0998b6a385b39dfb66dfa2ae2684e4124bbba479b",
+          "text": "När du räknar andningens faser får du något att rikta uppmärksamheten mot, vilket kan bryta ältande och katastroftankar."
+        },
+        "/comfortTips/title": {
+          "sourceHash": "294d81e7d5bebe14fdccf21cf9711c44f1eb653d337ecf3a1e633705a65b2740",
+          "text": "Så gör du övningen bekväm"
+        },
+        "/comfortTips/items/0": {
+          "sourceHash": "23e5f8c7390dab5f5694ac3b2f29f527f8535dfd50d94c4f8b47ab1b8140ddaa",
+          "text": "Hitta en lugn plats om du kan. Även 30 sekunder för dig själv kan hjälpa."
+        },
+        "/comfortTips/items/1": {
+          "sourceHash": "1eeec2e7a52079595b314694a804f857b62bb3ba3dda5582300c6cf44294d1d9",
+          "text": "Andas mjukt och jämnt med små andetag. Du behöver inte ta i."
+        },
+        "/comfortTips/items/2": {
+          "sourceHash": "7208a38a9cae6c2cf7a587466daa5f77e6acd5432a6a84efbde2b660f0e0f5a7",
+          "text": "Börja med 1 minut. Det räcker ofta."
+        },
+        "/comfortTips/items/3": {
+          "sourceHash": "a8037a016e387894052048fa4155e52bb0e587f09003214f3eb0bf1e2d29d7e8",
+          "text": "Hoppa över andhållningen om den känns obehaglig."
+        },
+        "/comfortTips/items/4": {
+          "sourceHash": "c89f5189433d065977a2de6c5d6cca19522f63fff3ebeb26bda7416d4186a55a",
+          "text": "Andas som vanligt igen om du blir yr eller känner stickningar."
+        },
+        "/faq/title": {
+          "sourceHash": "dbc468a14b601d5d9240aeb72b9fcd2f8aed2f4e30932876edf8d16ec313846b",
+          "text": "Vanliga frågor"
+        },
+        "/faq/items/0/question": {
+          "sourceHash": "cc84f7791747f35458af633c9f242f54d9b4ef8af1a7da544f38559805f9c964",
+          "text": "Jag har bara 30 sekunder. Hjälper det?"
+        },
+        "/faq/items/0/answer/parts/0/text": {
+          "sourceHash": "69228bc7f837b0890921143c3eec72a77fd5a696ca0e1f4ac85e1bd1a37077fa",
+          "text": "Ja. Fysiologisk suck består av en dubbel inandning och en lång utandning och kan hjälpa på 1-3 andetag. Den passar vid akut stress när du inte kan gå undan."
+        },
+        "/faq/items/1/question": {
+          "sourceHash": "a95d2a6aea32475161bc56f7251a68b4d28341b9cab8eac65e449ec377fe3b27",
+          "text": "Kan jag göra övningen vid matbordet utan att det ser konstigt ut?"
+        },
+        "/faq/items/1/answer/parts/0/text": {
+          "sourceHash": "cf86f53226fb7693142533bcb58da2bead4c8eb396ab0c2ea663bb9ef043c647",
+          "text": "Ja. "
+        },
+        "/faq/items/1/answer/parts/1/linkText": {
+          "sourceHash": "7bf9d05a8c41e09160aa28199a8d80d04244def8fbe148d2d1510467c74c9c9b",
+          "text": "En fysiologisk suck"
+        },
+        "/faq/items/1/answer/parts/2/text": {
+          "sourceHash": "42dd298ecda77cb092695046ea9299acb8baa3d6775dbb2cd21964f1bf3efb7b",
+          "text": " kan låta som en vanlig trött suck. Folk suckar hela tiden. Om du vill öva längre kan du gå undan en stund."
+        },
+        "/faq/items/2/question": {
+          "sourceHash": "751617692e093368bfb994cc412097890c2b89f6079805c2a8a747892cd6dc1d",
+          "text": "Vad gör jag om jag är för stressad för att fokusera på andningen?"
+        },
+        "/faq/items/2/answer/parts/0/text": {
+          "sourceHash": "ed48087e16ae1d0db0f04e8f667783b57b8493c0ccddc7b50619854eb0e80ec7",
+          "text": "Använd den visuella guiden på mobilen. Det är lättare att följa animationen än att räkna. Börja med bara en fysiologisk suck för att dämpa den värsta stressen."
+        },
+        "/faq/items/3/question": {
+          "sourceHash": "859e94b1f5a9f901bbd2508f329c74b66f48edf2971aa6f1e3a88c8561f21ef1",
+          "text": "Vilken teknik passar bäst mot julstress?"
+        },
+        "/faq/items/3/answer/parts/0/text": {
+          "sourceHash": "7f246a8753ea24636f3be9b59c9a987f9f179722ac9d874bdf9a41529eab02e6",
+          "text": "Prova fysiologisk suck när spänningen eller paniken stiger. Koherent andning kan hjälpa dig att behålla lugnet på resor och under långa släktträffar. Välj 4-7-8-andning vid läggdags efter en ansträngande dag."
+        },
+        "/faq/items/4/question": {
+          "sourceHash": "350dc4a12c2e1d8b375c3a946f17c9655c389e721d5c4a9f82ad86c6371bc0f0",
+          "text": "Vad är skillnaden mot att bara ta djupa andetag?"
+        },
+        "/faq/items/4/answer/parts/0/text": {
+          "sourceHash": "362a7532ed5ba938f318e66eb0d32a83bd9eec62173f370b1d4e3ddcb04f30c1",
+          "text": "Om du tar djupa andetag utan någon rytm är det lätt att överandas och bli mer orolig. I de här teknikerna följer du en bestämd rytm som aktiverar det parasympatiska nervsystemet."
+        },
+        "/faq/items/5/question": {
+          "sourceHash": "c267d48c86a7947dff82477987e1c180de1461e3492a58060dc239b1167e7a82",
+          "text": "Hjälper det även mot oro på julresan?"
+        },
+        "/faq/items/5/answer/parts/0/text": {
+          "sourceHash": "3ef028724aff6876f3ea72bd283f6af3bbb5188cdf25307e354697f3e7f2b1b2",
+          "text": "Ja. Koherent andning kan ge ett lugn som håller i sig i flera timmar. Se vår guide om reseoro för hela övningen."
+        },
+        "/relatedGuides/title": {
+          "sourceHash": "3810f31704897f0c6d3ac0a9117ab29b8a1b30e9ec9999794bee4c6be7c2ec72",
+          "text": "Relaterade guider"
+        },
+        "/relatedGuides/items/0/title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Vid ångest"
+        },
+        "/relatedGuides/items/0/description": {
+          "sourceHash": "757c73dcd43254e74d152e36964374b7ab75f547bd156cb502dcefe38584d312",
+          "text": "Fyrkantsandning mot oro och ångest"
+        },
+        "/relatedGuides/items/1/title": {
+          "sourceHash": "2fe43cd396114300fde99b5b3ed7fb94c0daeda651af8faceeb9d3c5e24b642d",
+          "text": "Panikattacker"
+        },
+        "/relatedGuides/items/1/description": {
+          "sourceHash": "e4475e360ac037e03703d20273cfb0a3fd39fab1222ff5fe8517dbd0dfa4af36",
+          "text": "Dämpa paniken snabbt med fysiologisk suck."
+        },
+        "/relatedGuides/items/2/title": {
+          "sourceHash": "51260d7955bf85e8ef105f95e18488a281a112486c2db126dc8ef5796fff9a05",
+          "text": "Bättre sömn"
+        },
+        "/relatedGuides/items/2/description": {
+          "sourceHash": "7b9c0b5d8cdd61d09c9aa6dbd84562f3b8ab99e3a7815f8555840a3949ed4b68",
+          "text": "4-7-8-andning för lugnare nätter"
+        },
+        "/relatedGuides/items/3/title": {
+          "sourceHash": "e9276f816f22b88f0fd599597c9069fe1cd8d6e7b691bed361a3563eed78e54b",
+          "text": "Alla andningstekniker"
+        },
+        "/relatedGuides/items/3/description": {
+          "sourceHash": "e7cdfd6c0b916a1ac4f50e341a32c50359ddb24ec670cf46d3261dc06d9f9b9b",
+          "text": "Utforska alla andningsmetoder."
+        },
+        "/footer": {
+          "sourceHash": "68b03cbecf196386e7141605c7db775c0c460c692b7dd36e0d28a68fc1ed862b",
+          "text": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Övningarna kan hjälpa dig att reglera stress och ersätter inte medicinsk behandling. Kontakta vården om du har ihållande psykiska besvär."
+        },
+        "/schema/articleHeadline": {
+          "sourceHash": "68f75e027ef6776f52e8ffdd903130cdc5d9f418c44ecae9519b06c0c4f7a2bd",
+          "text": "Andningsövningar inför jul, hitta lugnet under helgen"
+        },
+        "/schema/articleDescription": {
+          "sourceHash": "c85adc9312580f326855cfd90b414d99ef2a29eb572809bf295b7d4370baa306",
+          "text": "Andningsövningar vid julstress. Ta en kort paus när firandet, resan eller intrycken blir för mycket."
+        },
+        "/schema/howToName": {
+          "sourceHash": "e3f0a193d9a68f3d0913e4a8670ac2e68c09cb546d0e6f064e948650299e8077",
+          "text": "Så kan du andas för att dämpa julstress"
+        },
+        "/schema/howToDescription": {
+          "sourceHash": "70f2c93d0b4187afcbb210ac5903eac5332b292f119e7001022100ff35230c65",
+          "text": "Prova fysiologisk suck för att varva ner på 30 sekunder när julen blir stressig."
+        },
+        "/schema/howToSteps/0/name": {
+          "sourceHash": "ceceb895f4111cc6f0354f271b6b4dba5abc4995abad3f9479badef73595f859",
+          "text": "Lägg märke till spänningen"
+        },
+        "/schema/howToSteps/0/text": {
+          "sourceHash": "52ce601e9a11ff1375bbc262f11815b6d87ef8a075e07598db8f17acdd3d2a7a",
+          "text": "Känn efter om du spänner käken eller axlarna, om tankarna rusar eller om du är nära att tappa tålamodet."
+        },
+        "/schema/howToSteps/1/name": {
+          "sourceHash": "50bb618e1a7b5c14718e09240a9af0993d156d57039bdff92ace08bfafc00f2c",
+          "text": "Andas in första gången"
+        },
+        "/schema/howToSteps/1/text": {
+          "sourceHash": "238668931edef349d29283d5ab2d832012d4cbf91de88ebfac8046886b90dae3",
+          "text": "Andas in djupt genom näsan så att lungorna fylls till ungefär 80-90 %. Låt magen höjas."
+        },
+        "/schema/howToSteps/2/name": {
+          "sourceHash": "fec9fa732e0c8d6f92080a533f67f25a374fe9b8225a767a7eb11d0804bfe70d",
+          "text": "Andas in en gång till"
+        },
+        "/schema/howToSteps/2/text": {
+          "sourceHash": "7e6d26865e0cf4192e314f2ab102440e40bd532a8aa299bb61e1964fa4820fbc",
+          "text": "Dra snabbt in lite mer luft genom näsan utan att andas ut emellan."
+        },
+        "/schema/howToSteps/3/name": {
+          "sourceHash": "3ab558748b3522079566ec2ab17431f59befdcff26215ae144167dd692ba52f5",
+          "text": "Andas ut länge"
+        },
+        "/schema/howToSteps/3/text": {
+          "sourceHash": "de8e42a112d336870fc5a55d4e24104b1ab21891b747d4c142b9bb1e9bd08b94",
+          "text": "Andas långsamt ut all luft genom munnen. Låt utandningen vara längre än de båda inandningarna tillsammans."
+        },
+        "/schema/howToSteps/4/name": {
+          "sourceHash": "7f9b46f6a99a29490f3aac9bb3819f871bd7019aaaea435cac45e1ec84f0318e",
+          "text": "Upprepa vid behov"
+        },
+        "/schema/howToSteps/4/text": {
+          "sourceHash": "61f219665e2595b419c54d3f7c1ef2382f026489da6a1164e91c9cfbf173bd78",
+          "text": "En fysiologisk suck räcker ofta för att känna lindring direkt. Prova 2-3 om du behöver mer tid att varva ner."
+        }
+      }
+    }
+  }
+}

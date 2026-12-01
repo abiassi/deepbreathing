@@ -1,0 +1,473 @@
+{
+  "site": {
+    "baseUrl": "https://deepbreathingexercises.com"
+  },
+  "metadata": {
+    "twitter": {
+      "creator": "@abiassi_",
+      "title": "Ćwiczenia oddechowe online: 60 sekund na wyciszenie",
+      "description": "Masz 60 sekund? Oddychaj w rytmie animacji. Wybierz oddech kwadratowy, technikę 4-7-8 lub westchnienie fizjologiczne. Zacznij bez rejestracji."
+    },
+    "openGraph": {
+      "type": "website",
+      "image": {
+        "width": 1200,
+        "height": 630
+      },
+      "title": "Ćwiczenia oddechowe online: 60 sekund na wyciszenie",
+      "description": "Masz 60 sekund? Oddychaj w rytmie animacji. Wybierz oddech kwadratowy, technikę 4-7-8 lub westchnienie fizjologiczne. Zacznij bez rejestracji.",
+      "siteName": "Deep Breathing Exercises",
+      "imageAlt": "Kula oddechowa powiększa się na koralowym tle."
+    },
+    "title": "Ćwiczenia oddechowe online: 60 sekund na wyciszenie",
+    "description": "Wypróbuj bezpłatne ćwiczenia oddechowe z animacją: oddech kwadratowy, 4-7-8 lub westchnienie fizjologiczne. Zacznij od 60 sekund. Skorzystało ponad 10.000 osób."
+  },
+  "schema": {
+    "website": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Deep Breathing Exercises",
+      "url": "https://deepbreathingexercises.com",
+      "description": "Wizualizator oddychania z przewodnikiem z regulowaną stymulacją. Wizualna stymulacja, która pomaga twojemu ciału redukować bieg, zawsze i wszędzie."
+    },
+    "faq": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage"
+    }
+  },
+  "hero": {
+    "startButton": {
+      "color": "#e11d48",
+      "shadow": "0 12px 36px #e11d4860"
+    },
+    "headingLevel": 1,
+    "label": "Bezpłatny wizualizator oddechu",
+    "title": "Ćwiczenia oddechowe",
+    "subtitle": "Oddychaj w rytmie animacji. Wróć do ćwiczenia, gdy potrzebujesz chwili spokoju.",
+    "actions": {
+      "startSession": "Rozpocznij sesję",
+      "pickMode": "Wybierz tryb"
+    }
+  },
+  "sections": {
+    "modePicker": {
+      "featured": {
+        "box": {
+          "slug": "box",
+          "displaySlug": "/box",
+          "mode": "Box Breathing",
+          "color": "#e11d48",
+          "pillLabel": "Oddychanie pudełkowe",
+          "cardTitle": "Oddychanie pudełkowe",
+          "description": "Koncentracja i wyciszenie (4-4-4-4)",
+          "startCta": "Rozpocznij sesję →",
+          "href": "/breathe/box"
+        },
+        "fourSevenEight": {
+          "slug": "4-7-8",
+          "displaySlug": "/4-7-8",
+          "mode": "4-7-8 Relax",
+          "color": "#4f46e5",
+          "pillLabel": "Relaks z oddechem 4-7-8",
+          "cardTitle": "Relaks z oddechem 4-7-8",
+          "description": "Sen i głęboki relaks (4-7-8)",
+          "startCta": "Rozpocznij sesję →",
+          "href": "/breathe/4-7-8"
+        },
+        "coherent": {
+          "slug": "coherent",
+          "displaySlug": "/coherent",
+          "mode": "Coherent Breathing",
+          "color": "#059669",
+          "pillLabel": "Koherentne oddychanie",
+          "cardTitle": "Koherentne oddychanie",
+          "description": "Zmienność rytmu serca (5,5–5,5)",
+          "startCta": "Rozpocznij sesję →",
+          "href": "/breathe/coherent"
+        },
+        "physiologicalSigh": {
+          "slug": "physiological-sigh",
+          "displaySlug": "/physiological-sigh",
+          "mode": "Physiological Sigh",
+          "color": "#0ea5e9",
+          "pillLabel": "Westchnienie fizjologiczne",
+          "cardTitle": "Westchnienie fizjologiczne",
+          "description": "Na chwilę paniki (podwójny wdech)",
+          "startCta": "Rozpocznij sesję →",
+          "href": "/breathe/physiological-sigh"
+        },
+        "wimHof": {
+          "slug": "wim-hof",
+          "displaySlug": "/wim-hof",
+          "mode": "Wim Hof Breathing",
+          "color": "#f97316",
+          "pillLabel": "Metoda Wima Hofa",
+          "cardTitle": "Metoda Wima Hofa",
+          "description": "Pobudzenie (30 oddechów × 3 rundy)",
+          "startCta": "Rozpocznij sesję →",
+          "href": "/breathe/wim-hof"
+        }
+      },
+      "title": "Wybierz tryb",
+      "allTechniquesLabel": "Wszystkie techniki →"
+    },
+    "infoCards": {
+      "howLong": {
+        "timerLinks": {
+          "oneMin": "1 minuta",
+          "twoMin": "2 minuty",
+          "fiveMin": "5 minut"
+        },
+        "eyebrow": "Jak długo?",
+        "title": "Dopasuj moment",
+        "items": {
+          "quickReset": "• Szybki reset: 1–2 minuty (4–8 cykli).",
+          "deeperShift": "• Głębsze przesunięcie: 3–5 minut.",
+          "training": "• Trening HRV: 5–10 minut spokojnych wdechów i wydechów o równej długości."
+        }
+      },
+      "dialItIn": {
+        "eyebrow": "Dopasuj intensywność",
+        "title": "Płynnie przechodź do głębi",
+        "body": "Ustaw od 3 do 8 sekund na fazę. Zacznij od krótszych faz i oddychaj swobodnie. Jeśli wstrzymywanie oddechu jest nieprzyjemne, pomiń pauzy."
+      },
+      "practiceCues": {
+        "eyebrow": "Wskazówki do praktyki",
+        "title": "Na co zwrócić uwagę",
+        "items": {
+          "nasal": "• Oddychaj cicho przez nos. Zauważ, jak przy wdechu lekko unosi się brzuch.",
+          "exhale": "• Wydech kończy się miękko. Nie ściskaj puste.",
+          "shoulders": "• Ramiona pozostają opuszczone; szczęka rozluźniona."
+        }
+      },
+      "bestMoments": {
+        "eyebrow": "Najlepsze momenty",
+        "title": "Włącz w dowolnym momencie",
+        "items": {
+          "beforeEvents": "Przed wydarzeniami",
+          "postConflict": "Po konflikcie",
+          "bedtime": "Zwijanie się przed snem",
+          "inFlight": "W locie",
+          "holidayStress": "Stres świąteczny"
+        }
+      },
+      "whyItWorks": {
+        "eyebrow": "Dlaczego to działa",
+        "title": "Spokojniej w minutę",
+        "items": {
+          "hrv": "• Przy spokojnym oddychaniu zmienność rytmu serca (HRV) może wzrosnąć podczas ćwiczenia.",
+          "exhale": "• Spokojny rytm oddechu, około 0,1 Hz, może pomóc ci się wyciszyć.",
+          "consistency": "• Spróbuj ćwiczyć krótko, ale regularnie. Łatwiej wtedy znaleźć na oddech chwilę każdego dnia."
+        }
+      }
+    },
+    "nextLinks": {
+      "links": {
+        "boxApp": "Aplikacja do oddychania pudełkowego",
+        "twoMinute": "2 minuty resetu",
+        "running": "„Ćwiczenie oddechowe dla biegaczy”",
+        "tummo": "Oddech Tummo"
+      },
+      "title": "Kam dalej",
+      "intro": "Wybierz, czego potrzebujesz: krótkiej przerwy, minutnika do ćwiczeń, wskazówek dla biegaczy czy bardziej zaawansowanej medytacji."
+    },
+    "precision": {
+      "title": "Precyzyjna praktyka oddechowa.",
+      "body": "Naciśnij Start. Kula pokaże ci, kiedy zrobić wdech, pauzę i wydech. Ustaw rytm, w którym oddychasz swobodnie."
+    },
+    "editorialCards": {
+      "calmByDesign": {
+        "eyebrow": "Spokój zaprojektowany",
+        "body": "Powolny, równy oddech może pomóc złagodzić napięcie. W trakcie sesji często rośnie też zmienność rytmu serca (HRV)."
+      },
+      "builtForRealLife": {
+        "eyebrow": "Stworzone do życia codziennego",
+        "body": "Krótkie serie (1–5 min) przed spotkaniami, pomiędzy zadaniami lub przy zgaszonym świetle."
+      },
+      "yourPace": {
+        "eyebrow": "Twój rytm",
+        "body": "Ustaw 3–8 sekund na fazę. Oddychaj spokojniej i ciszej, bez nabierania powietrza na siłę."
+      }
+    },
+    "quickAnchor": {
+      "eyebrow": "Szybki kotwiczkowy punkt",
+      "title": "Jeden minut do stabilizacji",
+      "intro": "Usiądź prosto, rozluźnij ramiona i oprzyj język o podniebienie. Weź łagodny wdech nosem. Powoli wypuść powietrze nosem lub przez usta ułożone jak do gwizdania.",
+      "bullets": {
+        "easy": "• Zachowaj lekkość. Jeśli czujesz zawroty głowy, skróć fazy lub zrób pauzę.",
+        "nasal": "• Oddychaj cicho przez nos. Przy wdechu pozwól brzuchowi lekko się unieść.",
+        "exhale": "• Wydech kończy się miękko. Nie ściskaj puste."
+      },
+      "closing": "Znajdź wygodny rytm i zostań przy nim przez chwilę. Nie musisz brać bardzo głębokich wdechów."
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": {
+        "howLong": {
+          "question": "Jak długo powinienem ćwiczyć?",
+          "answer": "Zacznij od 60–120 s. Jeśli nadal jest to łatwe i pomocne, wydłuż czas do 3–5 minut. W przypadku treningu skoncentrowanego na HRV, przez większość dni 5–10 minut."
+        },
+        "bestTime": {
+          "question": "Kiedy jest najlepszy czas?",
+          "answer": "Przed spotkaniem lub treningiem, pomiędzy blokami głębokiej pracy lub przed snem. W przypadku nagłych skoków stresu używaj westchnień fizjologicznych."
+        },
+        "timing": {
+          "question": "Czy mogę zmienić termin?",
+          "answer": "Tak, temu służą ustawienia. Ustaw 3–8 s na fazę. Jeśli wstrzymywanie oddechu jest niewygodne, pomiń je i nadaj wdechowi i wydechowi równą długość."
+        },
+        "lightHeaded": {
+          "question": "A co jeśli poczuję się oszołomiony?",
+          "answer": "Prawdopodobnie nadmiernie oddychasz. Staraj się, aby oddechy były mniejsze i cichsze, skróć fazy lub zatrzymaj się i oddychaj normalnie."
+        },
+        "medical": {
+          "question": "Czy to jest leczenie?",
+          "answer": "Nie. To narzędzie do samoregulacji. Jeśli masz chorobę układu krążenia lub oddechowego, jesteś w ciąży albo zdarza ci się mdleć, unikaj długiego wstrzymywania oddechu i oddychaj spokojnie."
+        }
+      }
+    }
+  },
+  "footer": {
+    "credits": {
+      "abiassi": "Abiassi",
+      "darkmatter": "Amorima Abiassi Ferreiry",
+      "prefix": "Stworzony przez"
+    },
+    "languagesLink": "Dostępne po hiszpańsku, portugalsku, francusku, niemiecku i japońsku →",
+    "safetyNote": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Wróć później do krótszych, swobodniejszych oddechów. Unikaj długiego wstrzymywania oddechu w ciąży lub gdy zaleci to lekarz.",
+    "columns": {
+      "techniques": {
+        "title": "Techniki",
+        "links": {
+          "box": {
+            "label": "Oddychanie pudełkowe",
+            "href": "/breathe/box"
+          },
+          "four-seven-eight": {
+            "label": "Relaks z oddechem 4-7-8",
+            "href": "/breathe/4-7-8"
+          },
+          "coherent": {
+            "label": "Koherentne oddychanie",
+            "href": "/breathe/coherent"
+          },
+          "physiological-sigh": {
+            "label": "Westchnienie fizjologiczne",
+            "href": "/breathe/physiological-sigh"
+          },
+          "wim-hof": {
+            "label": "Metoda Wima Hofa",
+            "href": "/breathe/wim-hof"
+          },
+          "pursed-lip": {
+            "label": "Oddychanie przez zaciśnięte usta",
+            "href": "/breathe/pursed-lip"
+          },
+          "nadi-shodhana": {
+            "label": "Nadi Shodhana",
+            "href": "/breathe/nadi-shodhana"
+          },
+          "ujjayi": {
+            "label": "\"Oddech Ujjayi\"",
+            "href": "/breathe/ujjayi"
+          },
+          "belly": {
+            "label": "Oddychanie przeponowe",
+            "href": "/breathe/belly"
+          },
+          "buteyko": {
+            "label": "Metoda Butejki",
+            "href": "/breathe/buteyko"
+          },
+          "tummo": {
+            "label": "Oddech Tummo",
+            "href": "/breathe/tummo"
+          },
+          "breath-of-fire": {
+            "label": "Oddech ognia",
+            "href": "/breathe/breath-of-fire"
+          }
+        }
+      },
+      "guides": {
+        "title": "Poradniki",
+        "links": {
+          "public-speaking": {
+            "label": "Wystąpienia publiczne",
+            "href": "/for/public-speaking"
+          },
+          "high-blood-pressure": {
+            "label": "Naturalnie obniż ciśnienie krwi dzięki oddychaniu 4-7-8",
+            "href": "/for/high-blood-pressure"
+          },
+          "sleep": {
+            "label": "4-7-8 Oddychanie podczas snu",
+            "href": "/for/sleep"
+          },
+          "running": {
+            "label": "Regeneruj się szybciej i zatrzymuj ściegi boczne",
+            "href": "/for/running"
+          },
+          "anxiety": {
+            "label": "Jak pozbyć się lęku w 60 sekund dzięki oddychaniu pudełkowemu",
+            "href": "/for/anxiety"
+          },
+          "panic-attacks": {
+            "label": "Jak zatrzymać atak paniki w 30 sekund",
+            "href": "/for/panic-attacks"
+          },
+          "focus": {
+            "label": "Oddech a koncentracja: co oznacza wynik 40%?",
+            "href": "/for/focus"
+          },
+          "meditation": {
+            "label": "Nie możesz medytować? Zacznij od koherentnego oddychania",
+            "href": "/for/meditation"
+          },
+          "athletes": {
+            "label": "Szybsza regeneracja między seriami: westchnienie fizjologiczne dla sportowców",
+            "href": "/for/athletes"
+          },
+          "pregnancy": {
+            "label": "Oddychanie w przypadku lęku ciążowego i przygotowania do porodu",
+            "href": "/for/pregnancy"
+          },
+          "holiday-stress": {
+            "label": "Jak poradzić sobie ze świątecznym stresem w 30 sekund",
+            "href": "/for/holiday-stress"
+          },
+          "travel-anxiety": {
+            "label": "Niepokój związany z podróżą",
+            "href": "/for/travel-anxiety"
+          },
+          "huberman": {
+            "label": "Protokoły oddechowe Huberman Lab",
+            "href": "/for/huberman"
+          },
+          "stress": {
+            "label": "Stres",
+            "href": "/for/stress"
+          },
+          "kids": {
+            "label": "Dzieci",
+            "href": "/for/kids"
+          },
+          "pranayama": {
+            "label": "Oddychanie pranajamą: kompletny przewodnik po oddychaniu jogicznym",
+            "href": "/for/pranayama"
+          },
+          "singing": {
+            "label": "Śpiew",
+            "href": "/for/singing"
+          },
+          "lung-capacity": {
+            "label": "Ćwiczenia dotyczące pojemności płuc",
+            "href": "/for/lung-capacity"
+          }
+        }
+      },
+      "timers": {
+        "title": "Timery",
+        "links": {
+          "one-minute": {
+            "label": "1 minuta",
+            "href": "/1-minute-breathing-exercise"
+          },
+          "two-minute": {
+            "label": "2 minuty",
+            "href": "/2-minute-breathing-exercise"
+          },
+          "five-minute": {
+            "label": "5 minut",
+            "href": "/5-minute-breathing-exercise"
+          },
+          "four-seven-eight-timer": {
+            "label": "Minutnik 4-7-8",
+            "href": "/4-7-8-breathing-timer"
+          },
+          "coherent-app": {
+            "label": "Aplikacja do oddechu koherentnego",
+            "href": "/coherent-breathing-app"
+          },
+          "holiday": {
+            "label": "Ćwiczenia wakacyjne",
+            "href": "/holiday-breathing-exercises"
+          },
+          "box-app": {
+            "label": "Aplikacja do oddychania pudełkowego",
+            "href": "/box-breathing-app"
+          }
+        }
+      },
+      "info": {
+        "title": "Informacje",
+        "links": {
+          "all-techniques": {
+            "label": "Wszystkie techniki",
+            "href": "/breathe"
+          },
+          "all-guides": {
+            "label": "Wszystkie przewodniki",
+            "href": "/for"
+          },
+          "app": {
+            "label": "Aplikacja",
+            "href": "/breathing-app"
+          },
+          "visualizer": {
+            "label": "Wizualizator oddechu",
+            "href": "/breathing-visualizer"
+          },
+          "embed": {
+            "label": "Osadź widget",
+            "href": "/embed"
+          },
+          "about": {
+            "label": "O serwisie",
+            "href": "/about"
+          },
+          "about-abi": {
+            "label": "O Abi",
+            "href": "/about/abi"
+          },
+          "editorial-policy": {
+            "label": "Zasady redakcyjne",
+            "href": "/about/editorial-policy"
+          },
+          "privacy": {
+            "label": "Prywatność",
+            "href": "/privacy"
+          },
+          "my-stats": {
+            "label": "Moje statystyki",
+            "href": "/stats"
+          }
+        }
+      },
+      "situations": {
+        "title": "Sytuacje",
+        "links": {
+          "before-surgery": {
+            "label": "Przed operacją",
+            "href": "/breathing-exercises-before-surgery"
+          },
+          "panic-attack": {
+            "label": "Atak paniki",
+            "href": "/physiological-sigh-panic-attack"
+          },
+          "labor": {
+            "label": "Praca i poród",
+            "href": "/breathing-exercises-for-labor"
+          },
+          "insomnia": {
+            "label": "Bezsenność",
+            "href": "/4-7-8-breathing-for-insomnia"
+          },
+          "before-presentation": {
+            "label": "Przed prezentacją",
+            "href": "/box-breathing-before-presentation"
+          }
+        }
+      }
+    }
+  }
+}

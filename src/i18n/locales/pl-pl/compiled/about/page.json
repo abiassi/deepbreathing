@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "O serwisie Deep Breathing Exercises",
+    "description": "Dowiedz się więcej o serwisie Deep Breathing Exercises. Znajdziesz tu bezpłatny wizualizator i poradniki o oddechu na wyciszenie, koncentrację i sen.",
+    "socialTitle": "O serwisie Deep Breathing Exercises",
+    "socialDescription": "Bezpłatny wizualizator oddechu i oparte na dowodach przewodniki dotyczące spokoju, skupienia i snu."
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "about": "O serwisie"
+  },
+  "hero": {
+    "eyebrow": "ĆWICZENIA ODDECHOWE",
+    "title": "O serwisie Deep Breathing Exercises",
+    "intro": "Deep Breathing Exercises to bezpłatny wizualizator oddechu i poradniki oparte na badaniach. Znajdziesz tu ćwiczenia na wyciszenie, koncentrację i sen."
+  },
+  "sections": {
+    "whatThisIs": {
+      "title": "Na czym polega ta technika?",
+      "beforeLink": "Na tej stronie znajdziesz proste sesje z prowadzeniem (oddychanie pudełkowe, 4-7-8, koherentne oddychanie na trening HRV i ",
+      "linkLabel": "westchnienie fizjologiczne",
+      "afterLink": ") oraz krótkie poradniki o tym, kiedy stosować każdą technikę."
+    },
+    "disclaimer": {
+      "title": "Ćwiczenia a opieka medyczna",
+      "body": "Ćwiczenia nie zastępują leczenia. Jeśli masz chorobę układu krążenia lub oddechowego, jesteś w ciąży albo zdarza ci się mdleć, oddychaj spokojnie, unikaj długiego wstrzymywania oddechu i poproś o indywidualną poradę medyczną."
+    },
+    "whoBuilt": {
+      "title": "Kto to zbudował",
+      "beforeLink": "Za Deep Breathing Exercises stoi ",
+      "linkLabel": "Abi Abiassi",
+      "afterLink": ", osoba zajmująca się fotografią i praktyką oddechową. Wizualizator jest bezpłatny i obejmuje techniki stosowane przez Abi na co dzień."
+    },
+    "editorial": {
+      "title": "Podejście redakcyjne",
+      "body": "Każda strona poświęcona technice zawiera nazwę praktyka lub tradycji, z której pochodzi, zawiera łącza do recenzowanych badań, na których opierają się twierdzenia, oraz datę ostatniej aktualizacji. Mówimy to tam, gdzie dowody są słabe.",
+      "linkLabel": "Przeczytaj naszą politykę redakcyjną →"
+    },
+    "links": {
+      "title": "Spinki do mankietów",
+      "breathingTechniques": "Techniki oddychania",
+      "guidesByGoal": "Prowadzą według celu",
+      "aboutAbi": "O Abi",
+      "editorialPolicy": "Polityka redakcyjna",
+      "privacy": "Prywatność"
+    },
+    "credits": {
+      "title": "Stworzony przez",
+      "abiassi": "Abiassi",
+      "darkmatter": "Amorima Abiassi Ferreiry"
+    }
+  }
+}

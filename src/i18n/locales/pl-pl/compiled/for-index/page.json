@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "title": "Ćwiczenia oddechowe według celu: sen, lęk i koncentracja",
+    "description": "Dobierz ćwiczenia oddechowe według celu. Przeczytaj poradniki oparte na badaniach i przećwicz techniki w bezpłatnych wizualizatorach.",
+    "socialTitle": "Przewodniki oddechowe według celu",
+    "socialDescription": "Sen, niepokój, panika, skupienie, wyniki sportowe, wystąpienia publiczne i nie tylko — wskazówki dotyczące oddychania w połączeniu z bezpłatnymi interaktywnymi wizualizatorami.",
+    "twitterDescription": "Sen, niepokój, panika, skupienie, wyniki sportowe, wystąpienia publiczne i nie tylko — wskazówki dotyczące oddychania w połączeniu z bezpłatnymi interaktywnymi wizualizatorami."
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "useCases": "Zastosowania"
+  },
+  "hero": {
+    "eyebrow": "ĆWICZENIA ODDECHOWE",
+    "title": "Ćwiczenia oddechowe według celu",
+    "description": "Wybierz sytuację, która cię dotyczy. W każdym poradniku znajdziesz instrukcję krok po kroku i animację do wspólnego ćwiczenia."
+  },
+  "cards": {
+    "public-speaking": {
+      "title": "Ćwiczenia oddechowe podczas wystąpień publicznych",
+      "subtitle": "Poświęć 60 sekund na spokojny oddech przed wystąpieniem"
+    },
+    "high-blood-pressure": {
+      "title": "Naturalnie obniż ciśnienie krwi dzięki oddychaniu 4-7-8",
+      "subtitle": "Jak regularne ćwiczenia oddechowe mogą uzupełniać leczenie nadciśnienia"
+    },
+    "sleep": {
+      "title": "4-7-8 Oddychanie podczas snu",
+      "subtitle": "Ćwiczenie doktora Weila na wyciszenie przed snem"
+    },
+    "running": {
+      "title": "Regeneruj się szybciej i zatrzymuj ściegi boczne",
+      "subtitle": "Technika westchnienia fizjologicznego dla biegaczy"
+    },
+    "anxiety": {
+      "title": "Jak pozbyć się lęku w 60 sekund dzięki oddychaniu pudełkowemu",
+      "subtitle": "Prosty rytm oddechu, na którym możesz skupić uwagę, gdy narasta lęk"
+    },
+    "panic-attacks": {
+      "title": "Jak zatrzymać atak paniki w 30 sekund",
+      "subtitle": "Podwójny wdech i długi wydech, gdy narasta panika"
+    },
+    "focus": {
+      "title": "Oddech a koncentracja: co oznacza wynik 40%?",
+      "subtitle": "5-minutowe ćwiczenie przed zadaniem wymagającym skupienia"
+    },
+    "meditation": {
+      "title": "Nie możesz medytować? Zacznij od koherentnego oddychania",
+      "subtitle": "Prosty rytm oddechu na początek medytacji"
+    },
+    "athletes": {
+      "title": "Szybsza regeneracja między seriami: westchnienie fizjologiczne dla sportowców",
+      "subtitle": "Oddech między seriami: co wiadomo o spadku tętna i skąd określenie „2 razy szybciej”?"
+    },
+    "pregnancy": {
+      "title": "Oddychanie w przypadku lęku ciążowego i przygotowania do porodu",
+      "subtitle": "Łagodny wariant oddechu 4-7-8 stosowany w szkołach rodzenia"
+    },
+    "holiday-stress": {
+      "title": "Jak poradzić sobie ze świątecznym stresem w 30 sekund",
+      "subtitle": "Westchnienie fizjologiczne, gdy świąteczny gwar zaczyna męczyć"
+    },
+    "travel-anxiety": {
+      "title": "Ćwiczenia oddechowe w przypadku lęku związanego z podróżą",
+      "subtitle": "Zachowaj spokój podczas lotów, opóźnień i tłumów dzięki koherentnemu oddychaniu"
+    },
+    "huberman": {
+      "title": "Protokoły oddechowe Huberman Lab",
+      "subtitle": "Każda technika oddychania zalecana przez dr. Hubermana, dostosowana do twojego celu"
+    },
+    "stress": {
+      "title": "Ćwiczenia oddechowe na stres",
+      "subtitle": "Uspokój się w 30 sekund westchnieniem fizjologicznym"
+    },
+    "kids": {
+      "title": "Ćwiczenia oddechowe dla dzieci",
+      "subtitle": "Proste techniki uspokajające, które dzieci mogą stosować w dowolnym miejscu"
+    },
+    "pranayama": {
+      "title": "Oddychanie pranajamą: kompletny przewodnik po oddychaniu jogicznym",
+      "subtitle": "Starożytne praktyki oddechowe dla współczesnego życia"
+    },
+    "singing": {
+      "title": "Ćwiczenia oddechowe do śpiewu",
+      "subtitle": "Jak ćwiczyć podparcie oddechowe podczas śpiewu"
+    },
+    "lung-capacity": {
+      "title": "Ćwiczenia dotyczące pojemności płuc",
+      "subtitle": "Ćwiczenia przepony i spokojnego, pełnego oddechu"
+    }
+  },
+  "cardAction": "Przeczytaj przewodnik →",
+  "techniques": {
+    "title": "Chcesz listę technik?",
+    "description": "Poznaj techniki oddechowe i wybierz ćwiczenie z animacją.",
+    "action": "Przeglądaj wszystkie techniki oddechowe →"
+  }
+}

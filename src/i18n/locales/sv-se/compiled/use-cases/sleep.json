@@ -1,0 +1,261 @@
+{
+  "content": {
+    "slug": "sleep",
+    "mode": "4-7-8 Relax",
+    "breathingPageSlug": "4-7-8",
+    "hero": {
+      "title": "Andningsövningar för sömn med 4-7-8-andning",
+      "subtitle": "Andrew Weils andningsrytm för att komma till ro inför sömnen.",
+      "intro": "Du är trött, men så fort huvudet landar på kudden börjar tankarna snurra. Du går igenom vad som hänt och allt du ska göra i morgon. 4-7-8-andning ger dig en lugn rytm att följa när du vill släppa tankarna och komma till ro."
+    },
+    "meta": {
+      "title": "Andningsövningar för sömn med 4-7-8-andning på 2 minuter",
+      "description": "Andningsövningar för sömn när tankarna snurrar. Följ Andrew Weils 4-7-8-andning i 2 minuter med en gratis visuell guide direkt i webbläsaren.",
+      "ogTitle": "4-7-8-andning inför sömnen – prova i 2 minuter",
+      "ogDescription": "Prova Andrew Weils 4-7-8-andning när du vill komma till ro inför natten. Följ rytmen med en gratis guide.",
+      "twitterTitle": "4-7-8-andning när du vill komma till ro",
+      "twitterDescription": "Prova Andrew Weils 4-7-8-andning när du vill komma till ro inför natten. Följ rytmen med en gratis guide.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-02",
+      "dateModified": "2025-12-07"
+    },
+    "keywords": [
+      "4-7-8-andning för sömn",
+      "andningsteknik för sömnlöshet",
+      "andning för att somna lättare",
+      "andningsövningar inför sömnen",
+      "Andrew Weils andningsteknik för sömn",
+      "avslappnande andning för sömn",
+      "svårt att sova när tankarna snurrar",
+      "andningsövningar före sänggåendet"
+    ],
+    "problem": {
+      "heading": "Varför är jag trött men ändå klarvaken?",
+      "content": "Stress på jobbet, koffein sent på dagen eller tankar som snurrar kan göra det svårt att somna trots att du är trött. Ju mer du försöker somna, desto svårare kan det kännas att koppla av.",
+      "symptoms": [
+        "Rusande tankar som inte tystnar",
+        "Fysisk rastlöshet trots utmattning",
+        "Du ligger vaken och tänker på dagen som gått eller oroar dig för morgondagen",
+        "Känner dig pigg när du försöker sova",
+        "Vaknar mitt i natten och kan inte somna om"
+      ]
+    },
+    "solution": {
+      "heading": "4-7-8-andning när du vill komma till ro",
+      "content": "Vid 4-7-8-andning får utandningen ta dubbelt så lång tid som inandningen. Rytmen och den lugna utandningen kan hjälpa dig att varva ner inför natten.",
+      "whyThisPattern": "När du följer cirkeln slipper du hålla reda på räkningen. Om tankarna vandrar kan du låta blicken återvända till cirkeln och följa nästa andetag."
+    },
+    "science": {
+      "heading": "Vad händer i kroppen?",
+      "points": [
+        {
+          "mechanism": "Respiratorisk sinusarytmi",
+          "explanation": "Pulsen sjunker ofta lite på utandningen. I den här övningen låter du luften strömma ut medan du räknar till 8, i en takt som känns bekväm."
+        },
+        {
+          "mechanism": "Parasympatisk aktivering",
+          "explanation": "En lugn utandning kan hjälpa kroppen att varva ner. Vagusnerven är en del av det parasympatiska nervsystemet, som bland annat påverkar pulsen."
+        },
+        {
+          "mechanism": "Något att rikta uppmärksamheten mot",
+          "explanation": "När du räknar eller följer cirkeln får du något enkelt att återvända till om du börjar grubbla."
+        },
+        {
+          "mechanism": "CO₂-toleransträning",
+          "explanation": "När du håller andan en kort stund stiger kroppens koldioxidhalt något. Om du känner obehag eller längtar efter luft kan du korta pausen eller hoppa över den."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Gör det bekvämt för dig",
+          "instruction": "Dämpa belysningen och lägg dig bekvämt. Använd nattläge om du följer cirkeln på skärmen. Lägg annars undan telefonen.",
+          "timing": "5–10 minuter före läggdags"
+        },
+        {
+          "name": "Låt tungan vila bakom framtänderna",
+          "instruction": "Låt tungspetsen vila lätt mot tandvallen precis bakom de övre framtänderna under övningen.",
+          "timing": "Under hela övningen"
+        },
+        {
+          "name": "Börja med en hel utandning",
+          "instruction": "Andas ut genom munnen med ett mjukt sus. Låt luften strömma ut utan att pressa.",
+          "timing": "Startposition"
+        },
+        {
+          "name": "Andas in medan du räknar till 4",
+          "instruction": "Stäng munnen. Andas in tyst och mjukt genom näsan medan du räknar till 4. Låt magen röra sig utåt.",
+          "timing": "4 sekunder"
+        },
+        {
+          "name": "Håll andan medan du räknar till 7",
+          "instruction": "Håll andan medan du räknar till 7. Slappna av i halsen och andas vidare tidigare om pausen känns för lång.",
+          "timing": "7 sekunder"
+        },
+        {
+          "name": "Andas ut medan du räknar till 8",
+          "instruction": "Andas ut långsamt genom munnen med ett mjukt sus medan du räknar till 8. Låt luften komma ut utan att pressa.",
+          "timing": "8 sekunder"
+        },
+        {
+          "name": "Upprepa i 3-4 cykler",
+          "instruction": "Gör 3–4 varv. Börja med högst 4 varv, lägg sedan undan telefonen och vila.",
+          "timing": "Totalt ca 2 minuter"
+        }
+      ],
+      "tips": [
+        "Använd mörkt läge på enheten om du följer visuell guide innan du lägger dig",
+        "Andas mjukt och stilla utan att ta i.",
+        "Känns pausen för lång? Räkna till 4–5 under pausen och till 8 när du andas ut, om det känns bekvämt.",
+        "Tekniken fungerar bättre med konsekvent övning. Prova det varje kväll i en vecka"
+      ]
+    },
+    "references": [
+      {
+        "title": "Bästa andningsövningar för sömn",
+        "source": "Sleep Foundation",
+        "url": "https://www.sleepfoundation.org/sleep-hygiene/best-breathing-exercises-for-sleep",
+        "summary": "Översikt över evidensbaserade andningstekniker för att förbättra sömnstart och kvalitet."
+      },
+      {
+        "title": "Avslappningsövningar för att somna",
+        "source": "Sleep Foundation",
+        "url": "https://www.sleepfoundation.org/sleep-hygiene/relaxation-exercises-to-help-fall-asleep",
+        "summary": "Hur avslappningstekniker aktiverar det parasympatiska nervsystemet för att möjliggöra sömn."
+      },
+      {
+        "title": "Video: Andrew Weils andningsövningar: 4-7-8-andning",
+        "source": "DrWeil.com",
+        "url": "https://www.drweil.com/videos-features/videos/breathing-exercises-4-7-8-breath/",
+        "summary": "Dr. Weil beskriver 4-7-8-tekniken som ett \"naturligt lugnande medel för nervsystemet.\""
+      },
+      {
+        "title": "4-7-8-andningmetod för sömn och avkoppling",
+        "source": "Cleveland Clinic",
+        "url": "https://health.clevelandclinic.org/4-7-8-breathing",
+        "summary": "Medicinsk översikt över 4-7-8-teknikens fördelar för sömn och stressreducering."
+      },
+      {
+        "title": "Självreglering av andning som en tilläggsbehandling av sömnlöshet",
+        "source": "PMC/NCBI",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6361823/",
+        "summary": "Forskningsöversikt om andningstekniker som komplementär behandling för sömnlöshet."
+      }
+    ],
+    "relatedTechnique": {
+      "slug": "4-7-8",
+      "callToAction": "Prova 4-7-8-andning med guiden i helskärm"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "public-speaking",
+        "teaser": "Prova fyrkantsandning när du känner dig stressad på jobbet."
+      },
+      {
+        "slug": "high-blood-pressure",
+        "teaser": "Högt blodtryck? Se hur samma 4-7-8-teknik kan hjälpa till att hantera hypertoni"
+      },
+      {
+        "slug": "holiday-stress",
+        "teaser": "Svårt att somna efter julfirandet? Prova en lugn andningsövning före läggdags."
+      },
+      {
+        "slug": "kids",
+        "teaser": "Har barn svårt att sova? Andningsrutiner vid sänggåendet för barn"
+      },
+      {
+        "slug": "huberman",
+        "teaser": "Andningsövningar som Huberman föreslår för att varva ner på kvällen."
+      }
+    ],
+    "relatedGuides": [
+      {
+        "href": "/4-7-8-breathing-for-insomnia",
+        "title": "4-7-8-andning för sömnlöshet",
+        "teaser": "Läs mer om 4-7-8-andning som en del av en lugn kvällsrutin vid sömnsvårigheter."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Hur lång tid tar det att somna med 4-7-8-andning?",
+        "answer": "Prova 2–3 varv, ungefär 1 minut, och känn efter. En del somnar inom 5 minuter, andra behöver längre tid. Forskning om [långsam andning och sömn](https://doi.org/10.3390/jcm8020193) ger ingen bestämd tid för när just du kommer att somna."
+      },
+      {
+        "question": "Vad händer om jag vaknar mitt i natten?",
+        "answer": "4-7-8-andning fungerar också bra för att vakna mitt i natten. Titta inte på din telefon eller klocka, bara ligg bekvämt och gör 3-4 cykler i mörkret. Nyckeln är inte att stimulera din hjärna med ljus eller tidskontroll."
+      },
+      {
+        "question": "Kan jag följa guiden på telefonen trots att skärmljus kan störa sömnen?",
+        "answer": "Ja, men använd dessa försiktighetsåtgärder: aktivera nattläge eller minska blått ljus, dämpa skärmen till ett minimum och lägg undan telefonen efter 3-4 cykler. Alternativt kan du lära dig tekniken genom att känna så att du kan träna med slutna ögon. Den långa utandningen är det som betyder mest, det visuella är bara ett träningshjälpmedel."
+      },
+      {
+        "question": "Jag kan inte hålla andan i 7 sekunder, är denna teknik fortfarande till hjälp?",
+        "answer": "Ja. Räkna i en takt som känns bekväm. Prova till exempel rytmen 2–3,5–4 eller 3–5–6. Hoppa över pausen om det känns bättre och låt luften strömma ut utan att pressa."
+      },
+      {
+        "question": "Ska jag använda detta istället för sömnmedicin?",
+        "answer": "Andningstekniker är komplementära till (inte en ersättning för) medicinsk behandling. Om du tar sömnmedicin, fortsätt enligt anvisningarna och prata med din läkare om dina mål. Många människor tycker att konsekvent andningsövning tillåter dem att minska sömnhjälpmedel över tiden, men detta bör alltid göras med medicinsk vägledning."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Vilka är de bästa andningsövningarna för sömn?",
+        "answer": "Vid läggdags kan du prova 4-7-8-andning. Andas in medan du räknar till 4, håll andan till 7 och andas ut till 8. Börja med 3–4 varv, ungefär 1–2 minuter. Anpassa rytmen så att du kan andas mjukt utan ansträngning."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.use-case.breadcrumb-use-cases": "Övningar för olika behov",
+    "chrome.use-case.share-with-someone": "Dela med någon",
+    "chrome.use-case.important": "Viktigt",
+    "chrome.use-case.problem": "Vad händer i kroppen?",
+    "chrome.use-case.common-symptoms": "Vanliga symtom",
+    "chrome.use-case.solution": "En övning att prova",
+    "chrome.use-case.why-this-technique": "Varför den här tekniken?",
+    "chrome.use-case.start-practicing": "Börja öva →",
+    "chrome.use-case.why-it-works": "Därför kan övningen hjälpa",
+    "chrome.use-case.step-by-step": "Steg för steg",
+    "chrome.use-case.how-to-practice": "Så gör du",
+    "chrome.use-case.pro-tips": "Praktiska tips",
+    "chrome.use-case.research-references": "Forskning och referenser",
+    "chrome.use-case.scientific-sources": "Vetenskapliga källor",
+    "chrome.use-case.faq": "Vanliga frågor",
+    "chrome.use-case.common-questions": "Frågor och svar",
+    "chrome.use-case.more-guides": "Fler andningsguider",
+    "chrome.use-case.learn-more-action": "Läs mer →",
+    "chrome.use-case.in-depth-guides": "Fördjupande guider",
+    "chrome.use-case.read-guide-action": "Läs guiden →",
+    "chrome.use-case.ready-to-practice": "Vill du prova övningen?",
+    "chrome.use-case.start-session": "Starta övningen",
+    "chrome.use-case.visualizer-description": "Följ animationen ovan för att hitta rytmen och låta kroppen slappna av.",
+    "chrome.use-case.go-to-visualizer": "Till den visuella guiden →",
+    "chrome.use-case.try-4-7-8-timer": "Prova timern för 4-7-8-andning →",
+    "chrome.use-case.hero-share-text": "Prova guidad 4-7-8-andning när du vill varva ner inför natten.",
+    "chrome.use-case.learn-box-breathing": "Läs mer om 4-7-8-andning →",
+    "chrome.use-case.box-breathing-name": "4-7-8-andning för avslappning",
+    "chrome.use-case.related-public-speaking-title": "Andningsövningar mot talängslan",
+    "chrome.use-case.related-high-blood-pressure-title": "Andningsövningar vid högt blodtryck med 4-7-8-andning",
+    "chrome.use-case.related-holiday-title": "Andningsövningar vid julstress – en paus på 30 sekunder",
+    "chrome.use-case.related-kids-title": "Andningsövningar för barn",
+    "chrome.use-case.related-huberman-title": "Hubermans andningsövningar"
+  }
+}

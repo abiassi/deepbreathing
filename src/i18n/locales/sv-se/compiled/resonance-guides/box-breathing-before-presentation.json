@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "title": "Fyrkantsandning inför en presentation – öva i 60 sekunder",
+    "description": "Nervös inför en presentation? Följ timern i 60 sekunder och prova fyrkantsandning, en teknik som också används inom Navy SEALs.",
+    "socialTitle": "Fyrkantsandning inför en presentation – öva i 60 sekunder",
+    "socialDescription": "Nervös inför en presentation? Följ timern i 60 sekunder och prova fyrkantsandning, en teknik som också används inom Navy SEALs.",
+    "twitterTitle": "Fyrkantsandning inför presentation",
+    "twitterDescription": "Nervös inför en presentation? Följ timern i 60 sekunder och prova fyrkantsandning, en teknik som också används inom Navy SEALs.",
+    "imageAlt": "Fyrkantsandning inför presentation, varva ner på 60 sekunder"
+  },
+  "runtime": {
+    "modeDisplayName": "Fyrkantsandning"
+  },
+  "schema": {
+    "breadcrumbHome": "Hem",
+    "breadcrumbCurrent": "Fyrkantsandning inför presentation",
+    "articleHeadline": "Fyrkantsandning inför en presentation – öva i 60 sekunder",
+    "articleDescription": "Så använder Navy SEAL fyrkantsandning för att behålla lugnet under press. Prova själv före nästa presentation.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Hur långt före en presentation ska jag öva fyrkantsandning?",
+        "answer": "Börja 5-10 minuter före presentationen. Gör 4-6 cykler (ungefär 90 sekunder) på en lugn plats, till exempel på toaletten, i bilen eller i en korridor. Om nervositeten stiger igen medan du väntar kan du göra 2-3 cykler till. Effekten varar i 15-30 minuter."
+      },
+      {
+        "question": "Varför använder Navy SEAL fyrkantsandning?",
+        "answer": "Fyrkantsandning aktiverar det parasympatiska nervsystemet inom 60-90 sekunder. Mark Divine, tidigare befälhavare i Navy SEAL, införde tekniken i deras BUD/S-utbildning. När du räknar till 4 i varje fas får du något konkret att fokusera på. Den lugna takten kan samtidigt sänka pulsen och kortisolhalten inför en pressad situation."
+      },
+      {
+        "question": "Kan jag göra övningen precis innan jag börjar tala?",
+        "answer": "Ja. Medan du blir presenterad eller väntar på att gå upp på scenen kan du göra 2-3 tysta cykler. Andas genom näsan, räkna i huvudet och slappna av i axlarna. Det syns knappt, och du kan känna dig lugnare när du börjar tala."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Laddar andningsövningen"
+  },
+  "hero": {
+    "eyebrow": "NERVER INFÖR EN PRESENTATION",
+    "title": "Fyrkantsandning inför presentation",
+    "intro": "Slår hjärtat snabbt inför presentationen? Navy SEAL använder den här tekniken inför pressade uppdrag. Gör 4-6 cykler (ungefär 90 sekunder) för att dämpa nervositeten så att du kan tala tydligt och med självförtroende."
+  },
+  "updated": "Senast uppdaterad den 27 januari 2026",
+  "starterGrid": {
+    "starter": {
+      "title": "Varva ner före presentationen",
+      "body": "Gör 4-6 cykler 5-10 minuter innan du ska tala. Hitta en lugn plats, till exempel på toaletten, i en korridor eller i bilen.",
+      "primaryAction": "Öppna timern för fyrkantsandning",
+      "secondaryAction": "Guide till att tala inför publik"
+    },
+    "protocol": {
+      "title": "Övning inför presentationen",
+      "items": [
+        {
+          "label": "5-10 min före:",
+          "body": "Gör 4-6 hela cykler (90 sekunder)"
+        },
+        {
+          "label": "Medan du väntar:",
+          "body": "Gör 2-3 tysta cykler för att behålla lugnet"
+        },
+        {
+          "label": "Mönster:",
+          "body": "Andas in i 4 s, håll i 4 s, andas ut i 4 s och håll i 4 s"
+        },
+        {
+          "label": "Om du blir nervös när du talar:",
+          "body": "Ta ett långsamt andetag genom näsan"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Därför kan fyrkantsandning lugna nerverna inför presentationen",
+    "paragraphs": [
+      {
+        "text": "Inför en presentation kan hjärnan reagera som om du befann dig i livsfara. Adrenalinet stiger, hjärtat slår snabbare och mer blod går till musklerna. Reaktionen var användbar när våra förfäder behövde springa från rovdjur, men hjälper mindre när du ska förklara siffrorna för Q3."
+      },
+      {
+        "before": "Fyrkantsandning kan",
+        "strong": "bryta panikreaktionen",
+        "after": "på två sätt. När du räknar 4-4-4-4 får den tänkande delen av hjärnan, prefrontala cortex, något annat att göra än att föreställa sig det värsta. Den långsamma, jämna rytmen aktiverar också det parasympatiska nervsystemet, som hjälper kroppen att gå tillbaka till vila när hotet är över."
+      },
+      {
+        "text": "Mark Divine, tidigare befälhavare i Navy SEAL, tog in fyrkantsandning i BUD/S-utbildningen för att rekryterna behövde en teknik som fungerade under extrem press. Samma övning kan hjälpa dig att hålla dig lugn inför en presentation."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Fyrkantsandning steg för steg",
+    "steps": [
+      {
+        "title": "Hitta en lugn plats (5-10 minuter före)",
+        "body": "Gå till toaletten, en korridor, bilen eller någon annan plats där du kan vara i fred."
+      },
+      {
+        "title": "Stå upprätt eller sitt bekvämt",
+        "body": "Sänk axlarna och slappna av i käken och händerna."
+      },
+      {
+        "title": "Andas in genom näsan medan du räknar till 4",
+        "body": "Låt magen höjas. Andas tyst och jämnt."
+      },
+      {
+        "title": "Håll andan medan du räknar till 4",
+        "body": "Håll kroppen avslappnad. Du ska inte behöva anstränga dig."
+      },
+      {
+        "title": "Andas ut långsamt medan du räknar till 4",
+        "body": "Andas ut genom näsan eller genom lätt slutna läppar. Låt spänningen släppa."
+      },
+      {
+        "title": "Pausa efter utandningen och räkna till 4. Upprepa sedan.",
+        "body": "Gör sammanlagt 4-6 cykler. Du bör märka att du känner dig lugnare."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "items": [
+      {
+        "question": "Hur långt före en presentation ska jag öva fyrkantsandning?",
+        "answer": "Börja 5-10 minuter före presentationen. Gör 4-6 cykler (ungefär 90 sekunder) på en lugn plats. Om nervositeten stiger igen medan du väntar kan du göra 2-3 cykler till. Effekten varar i 15-30 minuter."
+      },
+      {
+        "question": "Varför använder Navy SEAL fyrkantsandning?",
+        "answer": "Fyrkantsandning aktiverar det parasympatiska nervsystemet inom 60-90 sekunder. När du räknar till 4 i varje fas får du något konkret att fokusera på. Den lugna takten kan samtidigt sänka pulsen och kortisolhalten inför en pressad situation."
+      },
+      {
+        "question": "Kan jag göra övningen precis innan jag börjar tala?",
+        "answer": "Ja. Medan du blir presenterad eller väntar på att gå upp på scenen kan du göra 2-3 tysta cykler. Andas genom näsan, räkna i huvudet och slappna av i axlarna. Det syns knappt, och du kan känna dig lugnare när du börjar tala."
+      }
+    ]
+  },
+  "related": {
+    "label": "Relaterade guider",
+    "cards": [
+      {
+        "title": "Tala inför publik",
+        "body": "En komplett guide till andning inför tal och presentationer",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Guide till fyrkantsandning",
+        "body": "En komplett guide till andningstekniken som Navy SEAL använder",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Vid ångest",
+        "body": "Andningstekniker vid ångest i olika situationer",
+        "action": "Läs mer →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Avbryt om du blir yr eller känner obehag. Korta faserna om du vill fortsätta.",
+    "links": [
+      "Andningstekniker",
+      "Guider",
+      "App",
+      "Om webbplatsen",
+      "Om Abi",
+      "Bädda in"
+    ]
+  }
+}

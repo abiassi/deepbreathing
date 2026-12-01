@@ -1,0 +1,279 @@
+{
+  "content": {
+    "slug": "anxiety",
+    "mode": "Box Breathing",
+    "breathingPageSlug": "box",
+    "hero": {
+      "title": "Esercizi di respirazione per l’ansia: una pausa di 60 secondi",
+      "subtitle": "Un ritmo regolare da seguire quando i pensieri si accavallano o senti tensione al petto.",
+      "intro": "Quando i pensieri si accavallano, può capitare di respirare in fretta o sentire il petto contratto. La respirazione quadrata, usata anche dai Navy SEAL, propone quattro fasi regolari da seguire senza forzare. Se le pause aumentano il disagio, puoi saltarle."
+    },
+    "meta": {
+      "title": "Esercizi di respirazione per l’ansia: tecnica da 60 secondi",
+      "description": "Prenditi 60 secondi per provare la respirazione quadrata nei momenti d’ansia. Il timer visivo gratuito ti guida in ogni fase.",
+      "ogTitle": "Esercizi di respirazione per l’ansia: tecnica da 60 secondi",
+      "ogDescription": "Prenditi 60 secondi per provare la respirazione quadrata quando i pensieri si accavallano. Il visualizzatore gratuito scandisce le quattro fasi.",
+      "twitterTitle": "Esercizi di respirazione per l’ansia: tecnica da 60 secondi",
+      "twitterDescription": "Dedica 60 secondi alla respirazione quadrata nei momenti d’ansia. Segui le quattro fasi con il visualizzatore gratuito.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-07",
+      "dateModified": "2025-12-07"
+    },
+    "keywords": [
+      "Esercizi di respirazione per l’ansia",
+      "tecniche di respirazione per l’ansia",
+      "Esercizi di respirazione ansia",
+      "La migliore respirazione per l’ansia",
+      "Come calmare l’ansia con la respirazione",
+      "Respirare per ridurre l’ansia",
+      "respirazione quadrata per l’ansia",
+      "respirazione tattica per l’ansia",
+      "respirazione dei Navy SEAL per l’ansia",
+      "respirazione nei momenti d’ansia",
+      "gestire l’ansia con il respiro",
+      "come respirare durante una crisi d’ansia"
+    ],
+    "problem": {
+      "heading": "Perché l’ansia rende difficile respirare",
+      "content": "Quando sale l’ansia, il corpo attiva il sistema nervoso simpatico, lo stesso che entra in azione di fronte a un pericolo reale. Il respiro diventa rapido e superficiale (iperventilazione) e può darti la sensazione che ti manchi l’aria. Si crea un circolo vizioso: respiro superficiale → espulsione di più CO₂ → il cervello percepisce un pericolo → maggiore ansia → respiro ancora più superficiale.",
+      "symptoms": [
+        "Oppressione al petto e difficoltà a respirare a fondo",
+        "Pensieri che si accavallano",
+        "Costante preoccupazione per gli scenari peggiori",
+        "Sentirsi sempre sul chi vive",
+        "Difficoltà a concentrarsi o improvvisi vuoti di memoria",
+        "Tensione nella mandibola e nelle spalle",
+        "Battito accelerato anche a riposo",
+        "Sentirsi come se qualcosa di brutto stesse per accadere"
+      ]
+    },
+    "solution": {
+      "heading": "Respirazione quadrata: il ritmo 4-4-4-4 da seguire nei momenti d’ansia",
+      "content": "Inspira, fai una pausa, espira e fai un’altra pausa. Nella respirazione quadrata le quattro fasi hanno la stessa durata, di solito 4 secondi ciascuna. Il conteggio regolare può aiutarti a riportare l’attenzione al respiro.",
+      "whyThisPattern": "Durante la pausa dopo l’espirazione, la CO₂ nel sangue aumenta gradualmente. Non serve prolungare le pause per rilassarsi. Se trattenere il respiro accentua l’ansia, accorcia le pause o saltale."
+    },
+    "science": {
+      "heading": "Perché la respirazione quadrata può aiutare nei momenti d’ansia",
+      "points": [
+        {
+          "mechanism": "Attiva il nervo vago",
+          "explanation": "Respirare lentamente coinvolge il sistema nervoso parasimpatico, di cui fa parte il nervo vago. Il battito può rallentare e la tensione attenuarsi, con effetti diversi da persona a persona."
+        },
+        {
+          "mechanism": "Regola i livelli di CO₂",
+          "explanation": "Con l’ansia può capitare di respirare troppo in fretta o troppo a fondo. Questo può abbassare l’anidride carbonica (CO₂) nel sangue. Il calo di CO₂ può provocare capogiri o fame d’aria. Tornare a un ritmo più tranquillo aiuta la CO₂ a risalire. Salta le pause se aumentano il disagio."
+        },
+        {
+          "mechanism": "Riportare l’attenzione al presente",
+          "explanation": "Contare le fasi del ritmo 4-4-4-4 offre un compito semplice su cui portare l’attenzione quando i pensieri si accavallano. Se perdi il conto, riprendi dalla prossima inspirazione."
+        },
+        {
+          "mechanism": "Cortisolo e frequenza cardiaca",
+          "explanation": "[Gli studi sulla respirazione lenta hanno esaminato la frequenza cardiaca e i livelli di cortisolo](https://doi.org/10.1016/j.cpr.2021.101980). In uno studio del 2017, chi praticava regolarmente ha mostrato una riduzione del cortisolo rispetto al gruppo di confronto. Un risultato di gruppo non predice la risposta alla singola sessione."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Trova uno spazio tranquillo",
+          "instruction": "Siediti comodamente con la schiena appoggiata. Chiudi gli occhi o ammorbidisci lo sguardo. Metti una mano sul petto e una sulla pancia per sentire il tuo respiro.",
+          "timing": "15 secondi"
+        },
+        {
+          "name": "Espira lentamente",
+          "instruction": "Lascia uscire l’aria dalla bocca, senza spingerla fuori. Da qui comincia la sequenza.",
+          "timing": "4 secondi"
+        },
+        {
+          "name": "Inspira dal naso contando fino a 4",
+          "instruction": "Inspira lentamente dal naso contando fino a 4. Lascia che si espandano prima l’addome e poi il torace, senza prendere grandi boccate d’aria.",
+          "timing": "4 secondi"
+        },
+        {
+          "name": "Trattieni il respiro contando fino a 4",
+          "instruction": "Al termine dell’inspirazione fai una breve pausa. Rilassa la gola e la mandibola, senza stringere o spingere.",
+          "timing": "4 secondi"
+        },
+        {
+          "name": "Espira dal naso o dalla bocca contando fino a 4",
+          "instruction": "Lascia uscire l’aria piano, dal naso o dalle labbra socchiuse. Senti l’addome e il torace abbassarsi senza sforzo.",
+          "timing": "4 secondi"
+        },
+        {
+          "name": "Fai una pausa contando fino a 4",
+          "instruction": "Dopo l’espirazione, aspetta un istante prima di inspirare di nuovo. Tieni rilassate spalle e mandibola.",
+          "timing": "4 secondi"
+        },
+        {
+          "name": "Ripeti per 5-10 cicli",
+          "instruction": "Segui il ritmo 4-4-4-4 per 1-3 minuti (circa 5-10 cicli). Se ti gira la testa, fermati. Quando riprovi, limita le pause a 2-3 secondi o saltale.",
+          "timing": "1-3 minuti"
+        }
+      ],
+      "tips": [
+        "Se 4 secondi ti sembrano troppi, comincia con 3-3-3-3. Allunga le fasi solo quando ti senti a tuo agio.",
+        "Respira piano e in modo regolare, senza cercare di produrre alcun suono.",
+        "Se senti formicolii o ti gira la testa, fermati. Quando riprendi, prova a respirare meno a fondo.",
+        "Allena il tuo sistema nervoso a rispondere più velocemente quando ne hai bisogno.",
+        "Segui il visualizzatore per mantenere il ritmo senza dover contare."
+      ]
+    },
+    "references": [
+      {
+        "title": "Laborde e colleghi, 2022: respirazione lenta e variabilità cardiaca mediata dal nervo vago",
+        "source": "International Journal of Psychophysiology (Meta-analysis)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35623448/",
+        "summary": "La revisione sistematica / meta-analisi ha rilevato che la respirazione lenta volontaria aumenta la variabilità della frequenza cardiaca mediata vagamente durante le sessioni, acutamente dopo le sessioni e dopo l’allenamento multi-sessione, indicando una migliore regolazione dello stress."
+      },
+      {
+        "title": "Steffen et al., 2017 - La respirazione a risonanza riduce la reattività allo stress",
+        "source": "Frontiers in Public Health (RCT)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28890890/",
+        "summary": "Uno studio a singola sessione ha mostrato che la respirazione alla frequenza di risonanza personale riduce la reattività della pressione arteriosa durante un compito di stress e migliora l’umore rispetto al controllo o alla respirazione più veloce."
+      },
+      {
+        "title": "Fincham et al., 2023 - La respirazione riduce l’ansia e la depressione",
+        "source": "Scientific Reports (Meta-analysis)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36624160/",
+        "summary": "Attraverso studi randomizzati controllati, gli interventi di respirazione hanno prodotto riduzioni da piccole a moderate dello stress soggettivo, dell’ansia e dei sintomi depressivi rispetto ai controlli non respiratori."
+      },
+      {
+        "title": "Jerath et al., 2015 - Fisiologia della respirazione lenta",
+        "source": "Medical Hypotheses (Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25669897/",
+        "summary": "La revisione spiega come la respirazione lenta sposta l’equilibrio autonomo verso il dominio parasimpatico attraverso la segnalazione afferente vagale, migliorando la regolazione emotiva e riducendo l’ansia."
+      },
+      {
+        "title": "Ma et al., 2017 - La respirazione riduce il cortisolo",
+        "source": "Frontiers in Psychology (Study)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28676790/",
+        "summary": "Una singola sessione di respirazione lenta ha ridotto significativamente i livelli di cortisolo salivare e l’ansia soggettiva negli adulti stressati rispetto al gruppo di controllo."
+      }
+    ],
+    "disclaimer": "Questi esercizi possono affiancare le cure per l’ansia. Se l’ansia è intensa, hai attacchi di panico o pensieri suicidi, rivolgiti a un professionista della salute mentale. Se hai bisogno di ascolto, puoi chiamare Telefono Amico Italia (02 2327 2327). In caso di pericolo immediato, contatta i servizi di emergenza.",
+    "relatedTechnique": {
+      "slug": "box",
+      "callToAction": "Padroneggia la tecnica di respirazione completa con ricerca, suggerimenti e pratica guidata"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "panic-attacks",
+        "teaser": "L’ansia acuta si trasforma in panico completo? Prova il sospiro fisiologico per un rapido sollievo in 30 secondi"
+      },
+      {
+        "slug": "public-speaking",
+        "teaser": "Prima di parlare in pubblico, dedica 60 secondi alla respirazione quadrata."
+      },
+      {
+        "slug": "holiday-stress",
+        "teaser": "Riunioni di festa scatenando l’ansia? Il sospiro fisiologico funziona a tavola"
+      },
+      {
+        "slug": "travel-anxiety",
+        "teaser": "Ansia da viaggio prima dei viaggi di vacanza? La respirazione coerente ti mantiene calmo per ore"
+      },
+      {
+        "slug": "kids",
+        "teaser": "Insegnare ai bambini a gestire l’ansia? Semplici esercizi di respirazione che possono utilizzare ovunque"
+      },
+      {
+        "slug": "huberman",
+        "teaser": "I protocolli raccomandati dal dottor Huberman per l’ansia, dal sospiro fisiologico al sospiro ciclico."
+      }
+    ],
+    "relatedGuides": [
+      {
+        "href": "/breathing-exercises-before-surgery",
+        "title": "Esercizi di respirazione prima di un intervento",
+        "teaser": "Come utilizzare le tecniche di respirazione per ridurre l’ansia pre-chirurgica, abbassare il cortisolo e sostenere un recupero più veloce"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Si respira allo stesso modo quando si prova ansia e durante un attacco di panico?",
+        "answer": "L’ansia può protrarsi nel tempo. Il sistema nervoso rimane in uno stato di allerta che causa preoccupazione persistente, tensione muscolare e respiro superficiale durante il giorno. Un attacco di panico è acuto e intenso. La paura aumenta all’improvviso e può accompagnarsi a battito accelerato, iperventilazione e alla sensazione di morire o perdere il controllo. Per l’ansia cronica, il ritmo della respirazione quadrata (4-4-4-4) è sostenibile anche in sessioni più lunghe. Durante un attacco di panico, il sospiro fisiologico, con doppia inspirazione ed espirazione lunga, spesso agisce più in fretta perché elimina rapidamente CO₂ e interrompe il ciclo acuto di iperventilazione."
+      },
+      {
+        "question": "La respirazione quadrata può sostituire i farmaci per l’ansia?",
+        "answer": "La respirazione quadrata può aiutarti a gestire alcuni sintomi dell’ansia. Puoi usarla insieme alla psicoterapia e alle cure prescritte. Se vuoi ridurre o sospendere un farmaco, parlane con il medico e concorda un piano. Anche il sonno, l’attività fisica e la quantità di caffeina che assumi possono incidere su come ti senti."
+      },
+      {
+        "question": "Quante volte al giorno dovrei praticare la respirazione quadrata per l’ansia?",
+        "answer": "Per l’ansia cronica, pratica due volte al giorno, al mattino per iniziare la giornata con calma e prima di dormire per ridurre i rimuginii. Ogni sessione dovrebbe durare 3-5 minuti (10-15 cicli). Puoi praticare anche quando senti salire l’ansia, prima di una riunione, durante un compito stressante o quando ti accorgi che le preoccupazioni si accumulano. La costanza allena il sistema nervoso a rispondere più in fretta quando serve. La maggior parte degli studi che ha riscontrato benefici per l’ansia prevedeva 5-10 minuti di pratica quotidiana per 4-8 settimane."
+      },
+      {
+        "question": "A cosa servono le pause nella respirazione quadrata?",
+        "answer": "Le pause hanno due funzioni. (1) Interrompono brevemente il flusso dell’aria e possono aiutarti a rallentare se respiri troppo in fretta, una condizione che può abbassare la CO₂. (2) Danno al conteggio un ritmo prevedibile: dopo un’inspirazione di 4 tempi, aspetti altri 4 tempi. Accorciale o saltale se ti mettono a disagio."
+      },
+      {
+        "question": "Ho provato l’esercizio e l’ansia è aumentata. Come mai?",
+        "answer": "Può succedere anche se hai seguito bene l’esercizio. (1) Forse hai trattenuto il respiro con troppo sforzo. Prova con pause più brevi (2 secondi) o saltale. (2) Forse hai respirato troppo a fondo. L’ansia può farti prendere grandi boccate d’aria e accentuare il panico. Respira piano, senza forzare. (3) Forse ti sei concentrato troppo sull’esecuzione, aumentando l’ansia. Segui un visualizzatore come quello di questa pagina senza pensare al conteggio. (4) Se stai avendo un attacco di panico, prova il sospiro fisiologico, con doppia inspirazione ed espirazione lunga. La respirazione quadrata è più adatta all’ansia persistente."
+      },
+      {
+        "question": "Quanto tempo ci vuole per sentirsi meno ansiosi?",
+        "answer": "Si può notare un sottile cambiamento entro i primi 1-3 minuti di pratica (frequenza cardiaca più bassa, meno costrizione al petto). Tuttavia, i maggiori benefici derivano dalla pratica quotidiana costante nel corso delle settimane. Gli studi dimostrano che 4-8 settimane di respirazione lenta regolare producono riduzioni misurabili dei sintomi di ansia, della frequenza cardiaca a riposo e dei livelli di ormone dello stress. Pensate a come allenamento di forza, una sessione aiuta un po ', ma i veri cambiamenti accadono con la pratica sostenuta. La maggior parte delle persone segnalano una notevole riduzione dell’ansia dopo 2-3 settimane di pratica due volte al giorno."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Qual è la migliore tecnica di respirazione per l’ansia?",
+        "answer": "Puoi provare la respirazione quadrata: inspira per 4 secondi, fai una pausa di 4 secondi, espira per 4 secondi e aspetta altri 4 secondi. Se ti è comodo, prosegui per 1-3 minuti. Il conteggio offre qualcosa di semplice da seguire quando i pensieri si accavallano. Se le pause aumentano il disagio, accorciale o saltale."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Ultimo aggiornamento",
+    "chrome.shared.date-reviewed-by": "Revisionato da",
+    "chrome.shared.quick-sessions": "Sessioni rapide",
+    "chrome.shared.quick-sessions-description": "Hai poco tempo? Prova una sessione a tempo:",
+    "chrome.shared.one-minute": "1 minuto",
+    "chrome.shared.two-minutes": "2 minuti",
+    "chrome.shared.five-minutes": "5 minuti",
+    "chrome.shared.share-exercise": "Condividi questo esercizio",
+    "chrome.shared.safety-warning": "Fermati se avverti vertigini, formicolio o oppressione al petto. Riprendi più tardi con respiri più brevi e facili.",
+    "chrome.shared.footer-techniques": "Tecniche",
+    "chrome.shared.footer-guides": "Guide",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Informazioni",
+    "chrome.shared.footer-about-abi": "Informazioni su Abi",
+    "chrome.shared.footer-embed": "Incorpora",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Guide",
+    "chrome.use-case.share-with-someone": "Condividi con qualcuno",
+    "chrome.use-case.important": "Importante",
+    "chrome.use-case.problem": "Il problema",
+    "chrome.use-case.common-symptoms": "Sintomi comuni",
+    "chrome.use-case.solution": "La soluzione",
+    "chrome.use-case.why-this-technique": "Perché questa tecnica",
+    "chrome.use-case.start-practicing": "Inizia a praticare →",
+    "chrome.use-case.why-it-works": "Perché funziona",
+    "chrome.use-case.step-by-step": "Passo dopo passo",
+    "chrome.use-case.how-to-practice": "Come si pratica",
+    "chrome.use-case.pro-tips": "Consigli pratici",
+    "chrome.use-case.research-references": "Studi e riferimenti",
+    "chrome.use-case.scientific-sources": "Fonti scientifiche",
+    "chrome.use-case.faq": "FAQ",
+    "chrome.use-case.common-questions": "Domande frequenti",
+    "chrome.use-case.more-guides": "Altre guide alla respirazione",
+    "chrome.use-case.learn-more-action": "Scopri di più →",
+    "chrome.use-case.in-depth-guides": "Guide di approfondimento",
+    "chrome.use-case.read-guide-action": "Leggi la guida →",
+    "chrome.use-case.ready-to-practice": "Vuoi iniziare a praticare?",
+    "chrome.use-case.start-session": "Avvia la sessione",
+    "chrome.use-case.visualizer-description": "Usa il visualizzatore interattivo qui sopra per guidare la respirazione. Segui l’animazione e rilassa il corpo.",
+    "chrome.use-case.go-to-visualizer": "Vai al visualizzatore →",
+    "chrome.use-case.try-box-app": "Prova l’app per la respirazione quadrata →",
+    "chrome.use-case.hero-share-text": "Prova questo esercizio di respirazione guidato per calmare l’ansia in 60 secondi con la respirazione quadrata.",
+    "chrome.use-case.learn-box-breathing": "Scopri di più su Respirazione quadrata →",
+    "chrome.use-case.box-breathing-name": "Respirazione quadrata",
+    "chrome.use-case.related-panic-title": "Respirazione durante un attacco di panico: una pausa di 30 secondi",
+    "chrome.use-case.related-public-speaking-title": "Esercizi di respirazione per parlare in pubblico",
+    "chrome.use-case.related-holiday-title": "Come gestire lo stress delle feste in 30 secondi",
+    "chrome.use-case.related-travel-title": "Esercizi di respirazione per l’ansia da viaggio",
+    "chrome.use-case.related-kids-title": "Esercizi di respirazione profonda per bambini",
+    "chrome.use-case.related-huberman-title": "I protocolli di respirazione di Huberman Lab"
+  }
+}

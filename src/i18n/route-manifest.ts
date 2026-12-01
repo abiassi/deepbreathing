@@ -17,7 +17,7 @@ export const NATIVE_ROUTE_STATUSES = [
 ] as const;
 
 export type NativeRouteStatus = (typeof NATIVE_ROUTE_STATUSES)[number];
-export type TranslatedLocaleCode = Exclude<LocaleCode, "en-US">;
+export type TranslatedLocaleCode = Exclude<LocaleCode, typeof DEFAULT_LOCALE>;
 
 /**
  * Route kinds describe the migration path, not the visual page template.
@@ -121,40 +121,16 @@ function createNativeStatus(
       ? "mapping-required"
       : "catalog-only";
 
-  const nativeStatus: Record<LocaleCode, NativeRouteStatus> = {
-    "en-US": "semantic-ready",
-    "es-ES": translatedStatusForLocale(
-      input.translatedStatus,
-      "es-ES",
-      translatedFallback,
-    ),
-    "pt-BR": translatedStatusForLocale(
-      input.translatedStatus,
-      "pt-BR",
-      translatedFallback,
-    ),
-    "fr-FR": translatedStatusForLocale(
-      input.translatedStatus,
-      "fr-FR",
-      translatedFallback,
-    ),
-    "de-DE": translatedStatusForLocale(
-      input.translatedStatus,
-      "de-DE",
-      translatedFallback,
-    ),
-    "ja-JP": translatedStatusForLocale(
-      input.translatedStatus,
-      "ja-JP",
-      translatedFallback,
-    ),
-    "it-IT": translatedFallback,
-  };
-
-  for (const locale of SUPPORTED_LOCALES) {
-    const override = input.nativeStatusOverrides?.[locale];
-    if (override !== undefined) nativeStatus[locale] = override;
-  }
+  const nativeStatus = Object.fromEntries([
+    [DEFAULT_LOCALE, input.nativeStatusOverrides?.[DEFAULT_LOCALE] ?? "semantic-ready"],
+    ...TRANSLATED_LOCALES.map(({ code, nativePublicationDefault }) => [
+      code,
+      input.nativeStatusOverrides?.[code] ??
+        (nativePublicationDefault
+          ? translatedStatusForLocale(input.translatedStatus, code, translatedFallback)
+          : translatedFallback),
+    ]),
+  ]) as Record<LocaleCode, NativeRouteStatus>;
 
   return Object.freeze(nativeStatus);
 }
@@ -191,8 +167,6 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
   defineRoute({
     id: "home",
     path: "/",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
@@ -214,8 +188,6 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
     id: "4-7-8-breathing-timer",
     path: "/4-7-8-breathing-timer",
     localizedHandler: "explicit",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
@@ -258,8 +230,6 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
   defineRoute({
     id: "breathe",
     path: "/breathe",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
@@ -278,16 +248,12 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
     id: "breathe-belly",
     path: "/breathe/belly",
     kind: "structured-breathing",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
     id: "breathe-box",
     path: "/breathe/box",
     kind: "structured-breathing",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
@@ -306,8 +272,6 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
     id: "breathe-coherent",
     path: "/breathe/coherent",
     kind: "structured-breathing",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
@@ -515,8 +479,6 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
   defineRoute({
     id: "privacy",
     path: "/privacy",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
@@ -543,8 +505,6 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
   defineRoute({
     id: "support",
     path: "/support",
-    publicationOverrides: { "it-IT": true },
-    nativeStatusOverrides: { "it-IT": "cutover-ready" },
     translatedStatus: "cutover-ready",
   }),
   defineRoute({

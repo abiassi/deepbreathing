@@ -1,0 +1,307 @@
+{
+  "content": {
+    "slug": "coherent",
+    "mode": "Coherent Breathing",
+    "featured": true,
+    "lineage": "Opracowany przez Stephena Elliotta z COHERENCE LLC w 2005 roku na podstawie badań biofeedbacku dotyczących zmienności rytmu serca przeprowadzonych przez Paula Lehrera i Evgeny'ego Vaschillo, którzy zidentyfikowali „częstotliwość rezonansową” układu krążenia w pobliżu 0,1 Hz (około sześciu oddechów na minutę). Głównym nurtem jest książka dziennikarza naukowego Jamesa Nestora *Oddech* z 2020 r., która utrwaliła w powszechnej świadomości zaokrąglony rytm „5,5 oddechów na minutę”.",
+    "hero": {
+      "title": "Oddech koherentny z animacją",
+      "subtitle": "Wdech i wydech trwają tyle samo. Rytm bliski 0,1 Hz może zwiększyć zmienność rytmu serca (HRV).",
+      "intro": "Oddychaj około 5–6 razy na minutę. Wdech i wydech powinny trwać tyle samo, na przykład po 5–6 sekund. W tym tempie oddech i rytm serca mogą się lepiej zgrać, co zwiększa zmienność rytmu serca (HRV) podczas ćwiczenia. Oddychaj cicho i bez wysiłku. Jeśli masz zawroty głowy lub brakuje ci powietrza, oddychaj płycej albo przerwij ćwiczenie."
+    },
+    "meta": {
+      "title": "Oddech koherentny | 5–6 oddechów na minutę",
+      "description": "Oddech koherentny to spokojny rytm 5–6 oddechów na minutę. Wypróbuj bezpłatną sesję przez 5 minut i sprawdź, jak oddech wpływa na zmienność rytmu serca (HRV).",
+      "ogTitle": "Koherentne oddychanie w rytmie 5–6 oddechów na minutę",
+      "ogDescription": "Poświęć 5 minut na koherentne oddychanie w rytmie 5–6 oddechów na minutę. Bezpłatny minutnik otworzysz w przeglądarce.",
+      "ogImage": "og/breathe-coherent.png",
+      "twitterTitle": "Koherentne oddychanie w rytmie 5–6 oddechów na minutę",
+      "twitterDescription": "Poświęć 5 minut na koherentne oddychanie w rytmie 5–6 oddechów na minutę. Bezpłatny minutnik otworzysz w przeglądarce.",
+      "author": "Abi Abiassi",
+      "reviewer": "",
+      "datePublished": "2025-11-17",
+      "dateModified": "2026-05-05"
+    },
+    "body": [
+      {
+        "heading": "Na czym polega ta technika?",
+        "content": "W oddechu koherentnym wdech i wydech trwają tyle samo. Tempo wynosi około 5–6 oddechów na minutę, zwykle po 5 sekund na wdech i 5 sekund na wydech. Przy częstotliwości bliskiej 0,1 Hz wahania tętna i ciśnienia mogą się synchronizować, co sprzyja wzrostowi zmienności rytmu serca (HRV) podczas ćwiczenia.\n\nW odróżnieniu od oddechu kwadratowego czy 4-7-8 nie robisz pauz. Oddychaj cicho przez nos, pozwalając brzuchowi swobodnie się unosić i opadać."
+      },
+      {
+        "heading": "Oddech koherentny krok po kroku",
+        "content": "1. Usiądź prosto w wygodnej pozycji. Rozluźnij ramiona i szczękę. Zamknij usta i oddychaj przez nos.\n2. Wybierz swoje tempo: zacznij od 5 sekund wdechu i 5 sekund wydechu (6 oddechów na minutę). Dostosuj do 5,5:5,5 lub 6:6, jeśli jest to wygodne.\n3. Delikatnie wdychaj powietrze przez nos, unosząc dolny brzuch. Utrzymuj oddech cichy i mały.\n4. Wykonaj płynny wydech przez nos (lub zaciśnięte usta), pozwalając brzuchowi naturalnie opaść.\n5. Kontynuuj przez 5–10 minut, bez przerw między oddechami. Utrzymuj rytm stały i płynny.\n6. Jeśli odczuwasz zawroty głowy lub brak ci powietrza, rób mniejsze i bardziej miękkie oddechy – komfort zawsze przewyższa głębokość."
+      },
+      {
+        "heading": "Korzyści",
+        "content": "Spokojny, równy oddech może zwiększać zmienność rytmu serca (HRV) podczas ćwiczenia. Liczenie pomaga niektórym osobom skupić uwagę lub wyciszyć się po stresie."
+      },
+      {
+        "heading": "Kiedy warto ćwiczyć",
+        "content": "Wypróbuj przed pracą wymagającą skupienia albo między zadaniami. Możesz ćwiczyć regularnie przez 5–10 minut lub wybrać krótszą sesję, np. 2–3 minuty przed wystąpieniem."
+      },
+      {
+        "heading": "Kiedy zrezygnować z ćwiczenia",
+        "content": "Jeśli zakręci ci się w głowie lub poczujesz brak powietrza, wróć do naturalnego oddechu. W ciąży, przy chorobie serca lub płuc, nadciśnieniu albo skłonności do omdleń unikaj wysiłku. Jeśli duszność jest silna lub się utrzymuje, skorzystaj z pomocy medycznej."
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Maksymalna amplituda HRV",
+        "description": "Oddychanie często ~5–6 oddechów na minutę [maksymalizuje efekt RSA i odruchu barorefleksu podczas ćwiczeń](https://doi.org/10.3389/fpsyg.2014.00756)."
+      },
+      {
+        "title": "Stabilniejsza reakcja na stres",
+        "description": "Może zmniejszać reakcję ciśnienia krwi na stresory w warunkach laboratoryjnych."
+      },
+      {
+        "title": "Przyjazny dla skupienia",
+        "description": "Równe, spokojne tempo pomaga utrzymać uwagę bez senności."
+      }
+    ],
+    "practiceTips": [
+      {
+        "title": "Gładka, niezbyt głęboka",
+        "description": "Utrzymuj małe/ciche oddechy, aby uniknąć nadmiernego oddychania. Jeśli masz zawroty głowy, wykonaj delikatniejsze wdechy lub skróć sesję."
+      },
+      {
+        "title": "Wybierz tempo początkowe",
+        "description": "Spróbuj 5:5 s lub 5,5:5,5 s (≈5–6 oddechów na minutę). Dostosuj w zakresie 4,5–6,5 oddechów na minutę, aby znaleźć komfortową strefę."
+      },
+      {
+        "title": "Ramka czasowa",
+        "description": "Zacznij od 5 minut. Dodaj kolejne 5, jeśli nadal wydaje ci się to łatwe i spokojne."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Co sprawia, że koherentne oddychanie różni się od innych wzorców powolnego oddychania?",
+        "answer": "Koherentne oddychanie celowo jest ukierunkowane na ~0,1 Hz, gdzie rezonują oscylacje tętna i ciśnienia krwi. Często skutkuje to największą amplitudą HRV i silniejszym zaangażowaniem odruchu baroretycznego niż w przypadku innych współczynników. Przeglądy i badania laboratoryjne wykazują natychmiastowy wzrost wskaźników HRV i odruchów barorefleksyjnych przy ~5–6 oddechów/min. Indywidualne optymalne wartości są różne (około 4,5–6,5 oddechów/min), więc niewielkie korekty (np. 5,0 vs 5,5 s) mogą mieć znaczenie. Jeśli chcesz po prostu spokoju, pomocne będzie dowolne wygodne, wolne tempo; w przypadku maksymalnej amplitudy HRV, mocnym ustawieniem domyślnym jest spójność."
+      },
+      {
+        "question": "Czy koherentne oddychanie poprawia zdrowie psychiczne?",
+        "answer": "Duże, randomizowane, kontrolowane placebo badanie wykazało, że koherentne oddychanie (~5,5 oddechów/min, ~10 min/dzień przez 4 tygodnie) nie było lepsze od dobrze zaprojektowanego placebo z oddychaniem w rytmie (12 oddechów/min) pod względem zdrowia psychicznego i dobrostanu, chociaż w obu grupach nastąpiła poprawa w porównaniu z wartością wyjściową. Metaanalizy biofeedbacku HRV i praktyki oddechowej szerzej pokazują, że praktyka przynosi niewielkie do umiarkowanych korzyści w zakresie stresu, lęku i objawów depresyjnych. Spodziewaj się skromnych subiektywnych zysków; fizjologiczne zwiększenie HRV jest silne podczas sesji."
+      },
+      {
+        "question": "Jak znaleźć najlepszą stawkę?",
+        "answer": "Większość ludzi siedzi z częstotliwością 4,5–6,5 oddechów na minutę. Zacznij od 5:5 lub 5,5:5,5 sekundy. Jeśli czujesz, że jest napięty, obniż do 5:5 lub 4,5:4,5; jeśli wydaje ci się to zbyt łatwe, spróbuj 6:6. W klinikach lekarze oceniają rezonans, testując kilka częstości, monitorując jednocześnie HRV i synchronizację faz serca i oddechu. Rezonans może zmieniać się w ciągu dnia, więc traktuj tę liczbę jako zakres, a nie stałą wartość docelową."
+      },
+      {
+        "question": "Czy istnieje ryzyko nadmiernego oddychania lub niskiego poziomu CO₂?",
+        "answer": "Tak. Nowicjusze czasami wentylują zbyt intensywnie, oddychając powoli. Objawy: zawroty głowy, mrowienie, ucisk w klatce piersiowej. Poprawki: mniejsze, cichsze oddechy; utrzymuj rozluźnioną szczękę/ramiona; skrócić sesje. Krótka instrukcja zapobiegania hiperwentylacji lub kapnometria (jeśli jest dostępna) pomagają utrzymać prawidłowy poziom CO₂. Jeśli objawy nie ustąpią, przejdź na krótsze sesje lub inny schemat."
+      },
+      {
+        "question": "Jak długo i jak często ćwiczyć?",
+        "answer": "Jeśli chodzi o wydajność/koncentrację, dobrze sprawdza się 5 minut przed zadaniem. Aby uzyskać efekty treningu (HRV w spoczynku, markery odruchów barorefleksyjnych), należy dążyć do treningu przez 5–10 minut przez większość dni przez kilka tygodni. Dowody sugerują, że powtarzana praktyka daje lepsze rezultaty niż sporadyczne, bardzo krótkie sesje. Aby uzyskać najlepsze rezultaty, połącz koherentne oddychanie z dobrym snem, aktywnością i ekspozycją na światło."
+      }
+    ],
+    "howTo": {
+      "totalTime": "5–10 minut",
+      "difficulty": "łatwe",
+      "tools": [
+        "Krzesło lub wygodne siedzenie",
+        "Timer ekranowy lub elementy dotykowe",
+        "Opcjonalny czujnik tętna"
+      ],
+      "supplies": [],
+      "steps": [
+        {
+          "name": "Przyjmij wygodną pozycję",
+          "instruction": "Usiądź prosto, ramiona i szczęka rozluźnione. Nosowy, spokojny oddech.",
+          "duration": "10–15 sekund"
+        },
+        {
+          "name": "Wybierz tempo",
+          "instruction": "Wybierz 5:5 lub 5,5:5,5 sekundy (≈5–6 oddechów/min).",
+          "duration": "według potrzeb"
+        },
+        {
+          "name": "Wdech",
+          "instruction": "Wdychaj delikatnie przez nos; nisko uniesiony brzuch.",
+          "duration": "5–6 sekund"
+        },
+        {
+          "name": "Wydech",
+          "instruction": "Wykonaj cichy wydech przez nos (lub zaciśnięte usta); brzuch opada.",
+          "duration": "5–6 sekund"
+        },
+        {
+          "name": "Zachowaj gładkość",
+          "instruction": "Utrzymuj oddechy małe/ciche. W przypadku zawrotów głowy zmniejsz głośność lub tempo.",
+          "duration": "według potrzeb"
+        },
+        {
+          "name": "Powtórz",
+          "instruction": "Kontynuuj przez 5–10 minut. Dostosuj tempo w zakresie 4,5–6,5 oddechów na minutę na wyczucie.",
+          "duration": "5–10 minut"
+        }
+      ]
+    },
+    "useCases": [
+      {
+        "name": "Gruntowanie przed pracą w skupieniu",
+        "description": "Zsynchronizuj oddech i serce, aby uzyskać spokojny i czujny stan przed wymagającymi zadaniami.",
+        "dose": "5 minut przy 5–6 uderzeniach na minutę"
+      },
+      {
+        "name": "Reset między blokami",
+        "description": "Usuń stres resztkowy i stałą uwagę pomiędzy spotkaniami lub sprintami.",
+        "dose": "2–5 minut w komfortowym tempie"
+      },
+      {
+        "name": "Przed występem",
+        "description": "Zmniejsz tremę bez odczuwania senności przed rozmową, treningiem lub zawodami.",
+        "dose": "2–3 minuty przy 5–6 uderzeniach na minutę"
+      }
+    ],
+    "research": {
+      "studies": [
+        {
+          "title": "Lehrer i in., 2003 (Medycyna psychosomatyczna)",
+          "summary": "10 sesji biofeedbacku HRV zwiększyło spoczynkowe wzmocnienie odruchu baroreceptorowego i poprawiło czynność płuc w porównaniu z kontrolą u zdrowych dorosłych; zaobserwowano duże wzmocnienie barorefleksu w trakcie sesji.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14508023/"
+        },
+        {
+          "title": "Joseph i in., 2005 (Nadciśnienie)",
+          "summary": "Oddychanie z szybkością 6 oddechów na minutę zwiększa wrażliwość tętniczych barorefleksów i zmniejsza aktywność układu współczulnego u zdrowych dorosłych.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16129818/"
+        },
+        {
+          "title": "Steffen i in., 2017 (Frontiers in Public Health)",
+          "summary": "Pojedyncza sesja: oddychanie zgodnie z rezonansem osobistym obniżyło reaktywność ciśnienia krwi podczas zadania stresowego i poprawiło nastrój w porównaniu z kontrolą lub stanem o +1 oddechów na minutę.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28890890/"
+        },
+        {
+          "title": "Fincham i in., 2023 (raporty naukowe)",
+          "summary": "4-tygodniowe RCT: koherentne oddychanie (~5,5 oddechów na minutę, 10 min/dzień) nie było lepsze od placebo o częstotliwości 12 oddechów na minutę pod względem zdrowia psychicznego; w obu ramionach poprawa w porównaniu z wartością wyjściową.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38092805/"
+        }
+      ],
+      "safety": [
+        "Jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej, przerwij ćwiczenie. Gdy do niego wrócisz, oddychaj płycej i spokojniej lub skróć sesję.",
+        "W ciąży oddychaj łagodnie, bez przerw i bez wysiłku.",
+        "Jeśli masz chorobę serca lub płuc, niekontrolowane nadciśnienie albo zdarzały ci się omdlenia, ćwicz na siedząco i oddychaj płytko. Rozważ konsultację lekarską.",
+        "Aby uniknąć hiperwentylacji, oddychaj cicho i płytko. Unikaj dużych, gwałtownych wdechów."
+      ],
+      "quotes": []
+    },
+    "related": [
+      {
+        "slug": "box",
+        "reason": "Wybierz ten rytm, jeśli lubisz wyraźnie zaznaczone fazy i krótkie pauzy."
+      },
+      {
+        "slug": "4-7-8",
+        "reason": "Jeśli nacisk na wydech jest bardziej uspokajający w przypadku skoków snu lub niepokoju."
+      },
+      {
+        "slug": "belly",
+        "reason": "Zacznij tutaj, jeśli dopiero zaczynasz praktykę oddechową, oddychanie przeponowe jest podstawą."
+      }
+    ],
+    "relatedUseCases": [
+      {
+        "slug": "focus",
+        "title": "Koncentracja",
+        "teaser": "Koherentne oddychanie przed pracą wymagającą skupienia. Sprawdź, skąd bierze się wynik 40%."
+      },
+      {
+        "slug": "meditation",
+        "title": "Medytacja dla początkujących",
+        "teaser": "Nie możesz medytować? Zacznij od koherentnego oddychania, medytacji z kółkami treningowymi"
+      }
+    ],
+    "keywords": [
+      "koherentne oddychanie",
+      "oddychanie o częstotliwości rezonansowej",
+      "Oddychanie 0,1 Hz",
+      "Oddychanie 5,5 sekundy",
+      "Biofeedback HRV",
+      "trening baroreflexu",
+      "arytmia zatok oddechowych",
+      "zwiększyć HRV",
+      "Oddychanie redukujące stres",
+      "skoncentruj się na oddychaniu"
+    ],
+    "synonyms": [
+      "oddychanie rezonansowe",
+      "Oddychanie RF",
+      "Oddychanie 0,1 Hz",
+      "Oddychanie 5–6 oddechów na minutę",
+      "koherentne oddychanie"
+    ],
+    "frequency": "Codziennie, 5–10 minut; opcjonalne 2–3-minutowe resety między zadaniami",
+    "video": {
+      "youtubeId": "CMsFIEyITPc",
+      "title": "James Nestor o „Doskonałym oddechu”.",
+      "description": "Autor bestsellerów James Nestor (Oddech: nowa nauka o utraconej sztuce) wyjaśnia idealny wzorzec oddychania: 5,5 sekundy wdechu i 5,5 sekundy wydechu: podstawa koherentnego oddychania."
+    },
+    "ownedVideo": {
+      "youtubeId": "890OE-9Bwu0",
+      "title": "Zegar koherentnego oddychania: 5 minut (oddychanie rezonansowe)",
+      "description": "5-minutowa sesja koherentnego oddychania z przewodnikiem przy użyciu naszego interaktywnego stymulatora. Oddychaj z szybkością ~5–6 oddechów na minutę, wykonując równe wdechy i wydechy, aby zmaksymalizować HRV.",
+      "duration": "PT5M",
+      "uploadDate": "2026-06-08"
+    }
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ĆWICZENIA ODDECHOWE",
+    "chrome.shared.breadcrumb-home": "Strona główna",
+    "chrome.shared.date-last-updated": "Ostatnia aktualizacja",
+    "chrome.shared.date-reviewed-by": "Weryfikacja merytoryczna",
+    "chrome.shared.quick-sessions": "Krótkie sesje",
+    "chrome.shared.quick-sessions-description": "Masz chwilę? Wypróbuj sesję z minutnikiem.",
+    "chrome.shared.one-minute": "1 minuta",
+    "chrome.shared.two-minutes": "2 minuty",
+    "chrome.shared.five-minutes": "5 minut",
+    "chrome.shared.share-exercise": "Udostępnij ćwiczenie",
+    "chrome.shared.safety-warning": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Wróć do niego później i oddychaj krócej, bez wysiłku.",
+    "chrome.shared.footer-techniques": "Techniki",
+    "chrome.shared.footer-guides": "Poradniki",
+    "chrome.shared.footer-app": "Aplikacja",
+    "chrome.shared.footer-about": "O serwisie",
+    "chrome.shared.footer-about-abi": "O Abi",
+    "chrome.shared.footer-embed": "Osadź",
+    "chrome.shared.footer-privacy": "Prywatność",
+    "chrome.pattern.breadcrumb-techniques": "Techniki oddechowe",
+    "chrome.pattern.technique-overview": "O technice",
+    "chrome.pattern.benefit": "Korzyść",
+    "chrome.pattern.step-by-step": "Krok po kroku",
+    "chrome.pattern.how-to-practice": "Jak ćwiczyć",
+    "chrome.pattern.how-to-description": "Zobacz, jak wykonać to ćwiczenie krok po kroku.",
+    "chrome.pattern.total-time": "Całkowity czas",
+    "chrome.pattern.difficulty": "Poziom trudności",
+    "chrome.pattern.tools": "Narzędzia",
+    "chrome.pattern.supplies": "Co przygotować",
+    "chrome.pattern.use-cases": "Zastosowania",
+    "chrome.pattern.where-it-fits": "Kiedy warto spróbować",
+    "chrome.pattern.use-cases-description": "Sprawdź, w jakich sytuacjach sprawdza się ten rytm oddechu.",
+    "chrome.pattern.suggested-frequency": "Zalecana częstotliwość",
+    "chrome.pattern.practice-notes": "Wskazówki do ćwiczenia",
+    "chrome.pattern.keep-it-gentle": "Oddychaj bez wysiłku",
+    "chrome.pattern.practice-notes-description": "Te wskazówki pomogą ci ćwiczyć regularnie i bez nadmiernego wysiłku.",
+    "chrome.pattern.faq": "Najczęstsze pytania",
+    "chrome.pattern.common-questions": "O co pytają ćwiczący",
+    "chrome.pattern.faq-description": "Odpowiedzi na najczęstsze pytania, oparte na badaniach.",
+    "chrome.pattern.research-safety": "Badania i bezpieczeństwo",
+    "chrome.pattern.what-evidence-says": "Co mówią badania",
+    "chrome.pattern.research-description": "Najważniejsze wnioski z publikacji naukowych i zasady bezpiecznej praktyki.",
+    "chrome.pattern.study-highlights": "Najważniejsze wyniki badań",
+    "chrome.pattern.safety-notes": "Zasady bezpieczeństwa",
+    "chrome.pattern.related-techniques": "Podobne techniki",
+    "chrome.pattern.related-use-cases": "Poradniki według zastosowania",
+    "chrome.pattern.related-patterns": "Podobne rytmy oddechu",
+    "chrome.pattern.practice-action": "Ćwicz →",
+    "chrome.pattern.learn-more-action": "Dowiedz się więcej →",
+    "chrome.pattern.share-technique": "Udostępnij technikę",
+    "chrome.pattern.watch-learn": "Zobacz, jak ćwiczyć",
+    "chrome.pattern.guided-session": "Sesja z przewodnikiem",
+    "chrome.pattern.guided-session-description": "Obejrzyj nagranie tego samego ćwiczenia i oddychaj w rytm wskazówek, gdziekolwiek jesteś.",
+    "chrome.pattern.og-alt": "Interaktywna animacja oddechu. Koherentne oddychanie",
+    "chrome.pattern.hero-share-text": "Wypróbuj ćwiczenie z animacją. Pomoże ci utrzymać rytm podczas koherentnego oddychania.",
+    "chrome.pattern.share-section-text": "Znasz kogoś, komu może się przydać to ćwiczenie (koherentne oddychanie)? Podeślij link do sesji.",
+    "chrome.pattern.related-box-title": "Oddech kwadratowy (4-4-4-4)",
+    "chrome.pattern.related-4-7-8-title": "Oddychanie 4-7-8 z animacją",
+    "chrome.pattern.related-belly-title": "Oddychanie przeponowe krok po kroku",
+    "chrome.pattern.dedicated-coherent-app-action": "Wypróbuj dedykowaną aplikację Coherent Breathing →"
+  }
+}

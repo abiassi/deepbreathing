@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "title": "Pomoc Deep Breathing Exercises",
+    "description": "Pomoc Deep Breathing Exercises. Skontaktuj się z nami, jeśli masz pytania o aplikację, konto lub usunięcie danych.",
+    "socialTitle": "Pomoc Deep Breathing Exercises",
+    "socialDescription": "Potrzebujesz pomocy z Deep Breathing Exercises?",
+    "twitterTitle": "Wsparcie — ćwiczenia głębokiego oddychania",
+    "twitterDescription": "Uzyskaj pomoc w zakresie ćwiczeń głębokiego oddychania.",
+    "imageAlt": "Pomoc"
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "current": "Pomoc"
+  },
+  "hero": {
+    "eyebrow": "ĆWICZENIA ODDECHOWE",
+    "title": "Pomoc Deep Breathing Exercises",
+    "intro": "Chętnie pomożemy. Skontaktuj się z nami, jeśli masz jakiekolwiek pytania dotyczące aplikacji, konta lub danych."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "emailBefore": "Napisz do nas na adres",
+    "emailAddress": "support@deepbreathingexercises.com",
+    "emailAfter": "a my skontaktujemy się z Tobą w ciągu jednego dnia roboczego.",
+    "teamBefore": "Możesz także skontaktować się z zespołem poprzez",
+    "darkmatterLabel": "Amorima Abiassi Ferreiry"
+  },
+  "commonQuestions": {
+    "title": "Najczęstsze pytania",
+    "account": {
+      "question": "Czy potrzebuję konta?",
+      "answer": "Nie. Aplikacja działa bez konta. Sesje, statystyki i ustawienia są zapisywane lokalnie na twoim urządzeniu. Utwórz konto tylko wtedy, gdy chcesz synchronizować swoje dane na różnych urządzeniach."
+    },
+    "deletion": {
+      "question": "Jak usunąć swoje konto?",
+      "beforeAction": "W aplikacji otwórz menu konta. Na stronie otwórz swoją praktykę i przewiń w dół. Następnie wybierz",
+      "action": "Usuń konto.",
+      "afterAction": "Wyślemy ci e-mail z linkiem potwierdzającym. Twoje konto i zsynchronizowane dane dotyczące ćwiczeń zostaną trwale usunięte dopiero po potwierdzeniu użycia tego linku."
+    },
+    "data": {
+      "question": "Czy moje dane dotyczące oddychania są udostępniane?",
+      "bodyBeforeLink": "Nie. Dane sesji są przechowywane na twoim urządzeniu. Jeśli utworzysz konto, statystyki sesji zostaną zsynchronizowane z naszymi serwerami, aby zapewnić ciągłość działania na różnych urządzeniach. Nie sprzedajemy danych. Zobacz nasze",
+      "linkLabel": "Polityka prywatności",
+      "bodyAfterLink": "aby uzyskać szczegółowe informacje."
+    },
+    "audio": {
+      "question": "Dlaczego dźwięk jest nadal odtwarzany, gdy blokuję ekran?",
+      "answer": "To jest zamierzone. Aplikacja odtwarza sygnały dźwiękowe, dzięki czemu możesz oddychać z zamkniętymi oczami, mając telefon w kieszeni. Możesz wyciszyć dźwięk w ustawieniach aplikacji."
+    },
+    "medical": {
+      "question": "Czy to jest aplikacja medyczna?",
+      "answer": "Nie. Deep Breathing Exercises prowadzi cię przez sesje oparte na znanych technikach oddechowych. Serwis nie jest wyrobem medycznym. Nie służy do diagnozowania, leczenia ani zapobiegania chorobom. Jeśli masz problemy zdrowotne, skonsultuj się z lekarzem przed rozpoczęciem nowej praktyki oddechowej."
+    }
+  },
+  "safety": {
+    "title": "Metoda Wima Hofa: zasady bezpieczeństwa",
+    "body": "Metoda Wima Hofa obejmuje celową hiperwentylację i wstrzymanie oddechu. Nie ćwicz wstrzymywania oddechu w wodzie ani w jej pobliżu. Przerwij, jeśli poczujesz zawroty głowy lub oszołomienie. Jeśli masz chorobę układu krążenia lub oddechowego albo jesteś w ciąży, przed rozpoczęciem ćwiczeń skonsultuj się z lekarzem."
+  },
+  "backLink": "Powrót do wizualizatora →"
+}

@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "title": "Redaktionella riktlinjer | Deep Breathing Exercises",
+    "description": "Redaktionella riktlinjer för Deep Breathing Exercises. Så tar vi fram och uppdaterar guider, anger teknikernas ursprung och använder vetenskapliga källor.",
+    "socialTitle": "Våra redaktionella riktlinjer",
+    "socialDescription": "Så tar vi fram och uppdaterar guiderna till andningsteknikerna. Vi anger teknikernas ursprung, länkar till sakkunniggranskade studier och beskriver vad forskningen faktiskt visar.",
+    "twitterTitle": "Våra redaktionella riktlinjer",
+    "twitterDescription": "Så tar vi fram och uppdaterar våra guider till andningstekniker."
+  },
+  "hero": {
+    "eyebrow": "OM WEBBPLATSEN",
+    "title": "Redaktionella riktlinjer för Deep Breathing Exercises",
+    "intro": "Så tar vi fram och uppdaterar våra guider till andningstekniker.",
+    "lastUpdated": "Senast uppdaterad den 6 maj 2026"
+  },
+  "content": {
+    "whatSiteIs": {
+      "title": "Om webbplatsen",
+      "beforeAbi": "Deep Breathing Exercises är en gratis, interaktiv andningsguide som skapades av",
+      "abiName": "Abi Abiassi",
+      "afterAbi": "för att öva på de tekniker som Abi använder varje dag. Webbplatsen handlar om välbefinnande och breathwork. Vi arbetar inte inom vården och ställer inga diagnoser eller föreslår behandlingsplaner."
+    },
+    "attribution": {
+      "title": "Så anger vi teknikernas ursprung",
+      "originators": "Varje tekniksida anger vem som utvecklat eller spridit tekniken eller vilken tradition den kommer från. Mark Divine för fyrkantsandning. Andrew Weil för 4-7-8-andning. Wim Hof för Wim Hof-metoden. Hathayogans tradition för växelandning och Kapalabhati. Vi anger om en teknik saknar en enskild upphovsperson, som sluten läppandning och magandning.",
+      "longerLineage": "Ibland förenklas historien, till exempel när fyrkantsandning förknippas med Navy SEAL trots att tekniken är äldre. Då beskriver vi teknikens tidigare ursprung."
+    },
+    "citations": {
+      "title": "Så hänvisar vi till forskning",
+      "intro": "Vi länkar till källorna bakom våra starkaste påståenden. På varje sida länkar vi till en till tre sakkunniggranskade studier direkt i formuleringen de stöder. Vi undviker täta numrerade fotnoter och referenslistor i slutet.",
+      "priorityIntro": "Vi prioriterar källor i följande ordning:",
+      "priorities": {
+        "reviews": {
+          "title": "Systematiska översikter och metaanalyser",
+          "body": "från tidskrifter som finns i PubMed, som Cochrane, Frontiers, JAMA, Nature och Science."
+        },
+        "trials": {
+          "title": "Randomiserade kontrollerade studier",
+          "body": "med tillräckligt många deltagare och aktiva kontrollgrupper."
+        },
+        "mechanisms": {
+          "title": "Studier av mekanismer",
+          "body": "som förklarar teknikens fysiologiska effekter. Vi anger tydligt när studierna gjorts på djur."
+        },
+        "practitioners": {
+          "title": "Källor från dem som utvecklat teknikerna",
+          "body": ", som upphovspersonens egna texter, för att ange ursprung. De räknas inte som belägg för effekt."
+        }
+      }
+    },
+    "claims": {
+      "title": "Så formulerar vi påståenden",
+      "evidence": "Vi försöker anpassa formuleringarna efter hur starka beläggen är. Vi anger när en metaanalys stöder ett påstående. Om stödet bara kommer från en liten randomiserad kontrollerad studie skriver vi exempelvis ”forskning tyder på” eller ”kan hjälpa”.",
+      "scrutiny": "Vissa vanliga påståenden om breathwork håller inte för granskning. Vi säger till när beläggen är svaga eller omstridda, även om tekniken marknadsförs brett."
+    },
+    "exclusions": {
+      "title": "Begränsningar",
+      "diagnoses": "Vi ställer inga medicinska diagnoser och rekommenderar inga behandlingar.",
+      "cures": "Vi påstår inte att andningstekniker botar sjukdomar eller ersätter medicinsk behandling.",
+      "credentials": "Vi anger bara kvalifikationer och uppgifter om medicinsk granskning som vi själva kan styrka.",
+      "overstatement": "Vi återger forskningsresultat utan att överdriva och anger när ett resultat är preliminärt."
+    },
+    "updates": {
+      "title": "Uppdateringar och rättelser",
+      "beforeEmail": "På varje tekniksida står när sidan senast uppdaterades. Vi granskar sidan igen när ny forskning kommer eller när en läsare uppmärksammar oss på ett problem. Hör av dig om du hittar ett fel. Skriv till",
+      "email": "hi@abiassi.com",
+      "afterEmail": ". Rättelser går direkt till Abi."
+    },
+    "whoBuilt": {
+      "title": "Vem skapade webbplatsen?",
+      "beforeAbi": "Deep Breathing Exercises skapades av",
+      "abiName": "Abi Abiassi",
+      "beforeDarkmatter": "tillsammans med",
+      "darkmatterName": "Amorim Abiassi Ferreira",
+      "disclaimer": "Vi är inte vårdpersonal. Webbplatsen är till för information och utbildning och kan komplettera råd från vården."
+    }
+  },
+  "footer": {
+    "about": "Om webbplatsen",
+    "aboutAbi": "Om Abi",
+    "techniques": "Andningstekniker",
+    "guides": "Guider",
+    "embed": "Bädda in",
+    "privacy": "Integritetspolicy"
+  }
+}

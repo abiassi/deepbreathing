@@ -1,0 +1,248 @@
+{
+  "content": {
+    "slug": "stress",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Ademhalingsoefeningen tegen stress",
+      "subtitle": "Neem 30 seconden voor de fysiologische zucht.",
+      "intro": "Deadlines stapelen zich op, meldingen blijven binnenkomen en de spanning zakt maar niet. Neem 30 seconden pauze en probeer 1-3 fysiologische zuchten: twee keer kort achter elkaar inademen en daarna lang en ontspannen uitademen. Kijk of je adem in die 30 seconden wat rustiger wordt."
+    },
+    "meta": {
+      "title": "Ademhalingsoefeningen tegen stress: oefen 30 seconden",
+      "description": "Ademhalingsoefeningen tegen stress. Probeer de fysiologische zucht 30 seconden met een gratis timer en lees over de vergelijking met meditatie.",
+      "ogTitle": "Ademhalingsoefeningen tegen stress: oefen 30 seconden",
+      "ogDescription": "Probeer de fysiologische zucht 30 seconden en lees wat Stanford-onderzoekers zagen toen ze ademhalingsoefeningen met meditatie vergeleken.",
+      "twitterTitle": "Ademhalingsoefeningen tegen stress: 30 seconden pauze",
+      "twitterDescription": "Neem 30 seconden om met de gratis timer twee keer kort achter elkaar in te ademen en daarna lang uit te ademen.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-20",
+      "dateModified": "2026-02-03"
+    },
+    "keywords": [
+      "ademhalingsoefeningen bij stress",
+      "ademhalingstechnieken bij stress",
+      "stressverlichtende ademhaling",
+      "hoe je de ademhaling kunt kalmeren",
+      "ademen voor stressverlichting",
+      "stress-ademhalingsoefeningen",
+      "kalmeer de ademhalingstechniek",
+      "diep ademhalen bij stress",
+      "snelle stressverlichtende ademhaling",
+      "ademen om stress te verminderen"
+    ],
+    "problem": {
+      "heading": "Als spanning blijft hangen",
+      "content": "Ook na een druk moment kan je lichaam gespannen blijven. Misschien merk je dat je kaken nog op elkaar geklemd zitten of dat je adem hoog zit terwijl je alweer achter je bureau zit.",
+      "symptoms": [
+        "Je gespannen voelen en moeilijk kunnen ontspannen",
+        "Gespannen spieren in schouders, nek en kaak",
+        "Van de ene zorg naar de andere springen",
+        "Moeite om je op één ding te concentreren",
+        "Moe zijn en toch klaarwakker blijven",
+        "Ongemerkt snel of oppervlakkig ademen"
+      ]
+    },
+    "solution": {
+      "heading": "Bij spanning: 30 seconden voor een fysiologische zucht",
+      "content": "Bij een fysiologische zucht adem je twee keer kort achter elkaar in en daarna langzaam uit. Probeer bij spanning 1–3 rustige zuchten in ongeveer 30 seconden. [In een Stanford-studie uit 2023 rapporteerden mensen die elke dag 5 minuten cyclisch zuchtten een grotere verbetering van hun stemming dan de meditatiegroep](https://doi.org/10.1016/j.xcrm.2022.100895).",
+      "whyThisPattern": "De tweede inademing vult je longen iets verder. Daarna laat je de lucht langzaam ontsnappen. Het gelijkmatige ritme kan helpen om wat rustiger te worden."
+    },
+    "science": {
+      "heading": "De wetenschap van stressverlichting",
+      "points": [
+        {
+          "mechanism": "Vagale activering",
+          "explanation": "De lange uitademing stimuleert de nervus vagus, die van je hersenstam naar je darmen loopt. Dit activeert je parasympathische zenuwstelsel, het kalmerende tegenwicht tegen stress."
+        },
+        {
+          "mechanism": "Wat gebeurt er in je longblaasjes?",
+          "explanation": "Als je zucht, kunnen longblaasjes die minder goed gevuld waren weer opengaan."
+        },
+        {
+          "mechanism": "Ademhaling en CO2",
+          "explanation": "Als je bij stress te snel of te diep ademt, kan het CO2-gehalte in je bloed dalen en kun je tintelingen krijgen of duizelig worden. Als je weer rustig ademt, kan het CO2-gehalte zich herstellen."
+        },
+        {
+          "mechanism": "Onderzoek naar cortisol",
+          "explanation": "Onderzoekers kijken ook naar cortisol, een hormoon dat betrokken is bij de stressreactie. Het effect van een korte ademhalingsoefening verschilt per persoon."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Pauzeer waar je mee bezig bent",
+          "instruction": "Zit je aan je bureau of ben je in gesprek? Neem even een korte pauze als dat kan. Oefen op een plek waar je je aandacht veilig bij je ademhaling kunt houden.",
+          "timing": "2 seconden"
+        },
+        {
+          "name": "Adem eerst in door je neus",
+          "instruction": "Adem in door je neus totdat je longen vol aanvoelen. Laat je buik uitzetten in plaats van je borst.",
+          "timing": "3-4 seconden"
+        },
+        {
+          "name": "Adem nog een beetje in",
+          "instruction": "Adem direct na de eerste inademing nog een klein beetje in door je neus. Forceer niets.",
+          "timing": "1-2 seconden"
+        },
+        {
+          "name": "Lange, langzame uitademing",
+          "instruction": "Adem rustig uit door je mond of neus. Laat de uitademing wat langer duren dan de twee inademingen samen, zolang dat prettig voelt.",
+          "timing": "6-8 seconden"
+        },
+        {
+          "name": "Herhaal zo nodig nog 1–2 keer",
+          "instruction": "Probeer bij spanning 2–3 rustige zuchten. Wil je er dagelijks tijd voor maken, oefen dan bijvoorbeeld 2–5 minuten zolang het prettig voelt.",
+          "timing": "Zo nodig"
+        }
+      ],
+      "tips": [
+        "De tweede inademing is cruciaal. Het is wat dit tot een 'fysiologische' zucht maakt, en niet alleen maar diep ademhalen",
+        "Dit kun je onzichtbaar doen tijdens vergaderingen, adem gewoon uit door je neus",
+        "Bij chronische stress oefen je dagelijks 5 minuten cyclisch zuchten (meerdere zuchten achter elkaar)",
+        "Combineer met een fysieke 'shake off', laat je schouders zakken, ontspan je kaak"
+      ]
+    },
+    "references": [
+      {
+        "title": "Balban et al., 2023 - Cell Reports Medicine",
+        "source": "Stanford University",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+        "summary": "Uit RCT waarin ademwerkprotocollen werden vergeleken met mindfulness-meditatie, bleek dat cyclisch zuchten de grootste verbeteringen in stemming en ademhalingsfrequentie opleverde."
+      },
+      {
+        "title": "Fincham et al., 2023 - Scientific Reports",
+        "source": "Nature",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36624160/",
+        "summary": "Meta-analyse van RCT's met ademhalingsoefeningen vond een kleine tot matige vermindering van stress, angst en depressieve symptomen."
+      },
+      {
+        "title": "Laborde et al., 2022 - Psychofysiologie",
+        "source": "International Society for Psychophysiology",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35623448/",
+        "summary": "Uit systematisch onderzoek is gebleken dat langzame ademhaling op betrouwbare wijze de hartslagvariabiliteit verhoogt, een teken van stressbestendigheid."
+      }
+    ],
+    "video": {
+      "youtubeId": "kSZKIupBUuc",
+      "title": "Dr. Andrew Huberman legt de fysiologische zucht uit",
+      "description": "Andrew Huberman laat de fysiologische zucht zien: twee keer inademen en dan lang uitademen. Probeer 1–3 rustige zuchten als dat prettig voelt."
+    },
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Probeer de volledige fysiologische zuchttechniek met onze begeleide ademhalingstimer"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Bij klinische angst of paniek biedt box breathing gestructureerde verlichting"
+      },
+      {
+        "slug": "focus",
+        "teaser": "Zodra de stress is verdwenen, helpt een coherente ademhaling de kalme focus te behouden"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Gebruik de fysiologische zucht om tot rust te komen voordat je naar bed gaat, en schakel dan over naar 4-7-8 om te slapen"
+      },
+      {
+        "slug": "kids",
+        "teaser": "Kinderen leren omgaan met stress? Eenvoudige ademhalingsspelletjes die ze op school of thuis kunnen gebruiken"
+      },
+      {
+        "slug": "huberman",
+        "teaser": "Alle 6 Huberman Lab-ademhalingsprotocollen afgestemd op je stresstype."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Wat zijn de beste ademhalingsoefeningen bij stress?",
+        "answer": "Probeer 30–60 seconden rustig te ademen. Een fysiologische zucht kan prettig zijn bij oplopende spanning. Houd je liever een vast ritme aan, probeer dan 2–5 minuten box breathing of buikademhaling. Kies wat past en stop als je er onrustiger van wordt."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Wat is het verschil tussen stress en angst?",
+        "answer": "Stress is doorgaans een reactie op een externe trigger (deadlines, verkeer, conflict) en verdwijnt vaak als de trigger wordt weggenomen. Angst kan aanhouden zonder een duidelijke externe oorzaak en kan gepaard gaan met overmatige zorgen over toekomstige gebeurtenissen. De fysiologische zucht werkt voor beide, maar als je aanhoudende angst ervaart die je dagelijks leven verstoort, overweeg dan om met een professional in de geestelijke gezondheidszorg te praten."
+      },
+      {
+        "question": "Hoe vaak moet ik ademhalingsoefeningen doen bij stress?",
+        "answer": "Probeer de oefening als je merkt dat de spanning oploopt. Stop als je duizelig wordt. In het onderzoek van Stanford oefenden deelnemers dagelijks 5 minuten en rapporteerden ze een verbetering van hun stemming."
+      },
+      {
+        "question": "Waarom helpt gewoon diep inademen niet altijd?",
+        "answer": "Diep ademen kan onprettig zijn als je daardoor meer CO2 uitademt dan je lichaam aanmaakt. Je kunt dan duizelig worden of tintelingen krijgen. Bij een fysiologische zucht is de tweede inademing klein. Laat de lucht rustig ontsnappen en forceer niets."
+      },
+      {
+        "question": "Kunnen ademhalingsoefeningen medicijnen tegen stress vervangen?",
+        "answer": "Ademhalingsoefeningen kunnen je helpen een moment van rust te nemen. Als stress je dagelijks leven, werk of relaties beïnvloedt, bespreek dat dan met je huisarts. Blijf een eventuele behandeling volgen."
+      },
+      {
+        "question": "Ik probeerde ademhalingsoefeningen en ze maakten me angstiger. Waarom?",
+        "answer": "Dit kan gebeuren als je te veel ademhaalt (te diep ademhaalt) of je te intens concentreert op 'het goed doen'. Probeer je ademhaling kleiner en stiller te maken. De uitademing moet als een opluchting aanvoelen, niet als een spanning. Als het concentreren op de ademhaling angst oproept, begin dan met slechts één zucht en kijk hoe het voelt voordat je verdergaat."
+      },
+      {
+        "question": "Wat is de beste tijd van de dag om stressverlichtende ademhaling te oefenen?",
+        "answer": "Kies een herkenbaar moment, bijvoorbeeld na het opstaan, tijdens je lunchpauze of voor het slapengaan. Zo hoef je er niet telkens opnieuw aan te denken. Je kunt de oefening ook gebruiken als je na een lastig gesprek nog gespannen bent."
+      },
+      {
+        "question": "Hoe verhoudt de fysiologische zucht zich tot box breathing bij stress?",
+        "answer": "Een fysiologische zucht kun je in een kort moment proberen: 1–3 zuchten duren ongeveer 30 seconden. Bij box breathing volg je vier gelijke fasen. Neem daar bijvoorbeeld 2–5 minuten voor als je van een vast ritme houdt."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Laatst bijgewerkt",
+    "chrome.shared.date-reviewed-by": "Nagekeken door",
+    "chrome.shared.quick-sessions": "Korte oefeningen",
+    "chrome.shared.quick-sessions-description": "Weinig tijd? Probeer een korte oefening met timer.",
+    "chrome.shared.one-minute": "1 minuut",
+    "chrome.shared.two-minutes": "2 minuten",
+    "chrome.shared.five-minutes": "5 minuten",
+    "chrome.shared.share-exercise": "Deel deze oefening",
+    "chrome.shared.safety-warning": "Stop als je duizelig wordt, tintelingen voelt of druk op je borst krijgt. Probeer het later opnieuw met een kortere, rustigere ademhaling.",
+    "chrome.shared.footer-techniques": "Technieken",
+    "chrome.shared.footer-guides": "Gidsen",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Over",
+    "chrome.shared.footer-about-abi": "Over Abi",
+    "chrome.shared.footer-embed": "Insluiten",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Oefeningen per doel",
+    "chrome.use-case.share-with-someone": "Deel deze oefening met iemand",
+    "chrome.use-case.important": "Belangrijk",
+    "chrome.use-case.problem": "Het probleem",
+    "chrome.use-case.common-symptoms": "Veelvoorkomende klachten",
+    "chrome.use-case.solution": "De oplossing",
+    "chrome.use-case.why-this-technique": "Waarom deze techniek",
+    "chrome.use-case.start-practicing": "Begin nu met oefenen →",
+    "chrome.use-case.why-it-works": "Hoe het werkt",
+    "chrome.use-case.step-by-step": "Stap voor stap",
+    "chrome.use-case.how-to-practice": "Zo oefen je",
+    "chrome.use-case.pro-tips": "Tips voor het oefenen",
+    "chrome.use-case.research-references": "Onderzoek en bronnen",
+    "chrome.use-case.scientific-sources": "Wetenschappelijke bronnen",
+    "chrome.use-case.faq": "Veelgestelde vragen",
+    "chrome.use-case.common-questions": "Veelgestelde vragen",
+    "chrome.use-case.more-guides": "Meer ademhalingsgidsen",
+    "chrome.use-case.learn-more-action": "Meer lezen →",
+    "chrome.use-case.in-depth-guides": "Uitgebreide gidsen",
+    "chrome.use-case.read-guide-action": "Lees de gids →",
+    "chrome.use-case.ready-to-practice": "Klaar om te oefenen?",
+    "chrome.use-case.start-session": "Begin met oefenen",
+    "chrome.use-case.visualizer-description": "Volg de animatie hierboven om je ademhaling rustig op het ritme af te stemmen.",
+    "chrome.use-case.go-to-visualizer": "Ga naar de ademhalingstimer →",
+    "chrome.use-case.watch-learn": "Kijk en oefen mee",
+    "chrome.use-case.hero-share-text": "Probeer deze begeleide ademhalingsoefening tegen stress.",
+    "chrome.use-case.learn-box-breathing": "Meer over de fysiologische zucht →",
+    "chrome.use-case.box-breathing-name": "Fysiologische zucht",
+    "chrome.use-case.related-anxiety-title": "Probeer bij angst 60 seconden box breathing",
+    "chrome.use-case.related-focus-title": "Coherente ademhaling voor concentratie: waar komt die 40% vandaan?",
+    "chrome.use-case.related-sleep-title": "4-7-8-ademhaling voor het slapengaan",
+    "chrome.use-case.related-kids-title": "Diepe ademhalingsoefeningen voor kinderen",
+    "chrome.use-case.related-huberman-title": "Huberman Lab-ademhalingsprotocollen"
+  }
+}

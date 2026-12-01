@@ -1,0 +1,252 @@
+{
+  "content": {
+    "slug": "panic-attacks",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Respirazione durante un attacco di panico: una pausa di 30 secondi",
+      "subtitle": "Il sospiro fisiologico: due inspirazioni brevi e un’espirazione lenta",
+      "intro": "Il cuore batte forte, ti manca il fiato e senti formicolii alle mani. Se riconosci i sintomi di un attacco di panico già sperimentato, puoi provare un sospiro delicato. Se il dolore al petto o la difficoltà a respirare sono nuovi o intensi, chiedi subito assistenza medica."
+    },
+    "meta": {
+      "title": "Respirazione e attacchi di panico: un esercizio di 30 secondi",
+      "description": "Durante un attacco di panico puoi provare il sospiro fisiologico. Il timer gratuito ti guida per 30 secondi con una doppia inspirazione e un’espirazione lenta.",
+      "ogTitle": "Sospiro fisiologico per attacchi di panico in 30 secondi",
+      "ogDescription": "Il timer ti guida per 30 secondi nel sospiro fisiologico, una tecnica studiata a Stanford. Respira piano e fermati se il disagio aumenta.",
+      "twitterTitle": "Sospiro fisiologico per attacchi di panico in 30 secondi",
+      "twitterDescription": "Nei momenti di panico, puoi provare una doppia inspirazione seguita da una lunga espirazione. Il timer ti accompagna senza bisogno di contare.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-07",
+      "dateModified": "2025-12-07"
+    },
+    "keywords": [
+      "respirazione per attacchi di panico",
+      "cosa fare durante un attacco di panico",
+      "tecniche di respirazione per gli attacchi di panico",
+      "come affrontare un attacco di panico",
+      "respirazione durante un attacco di panico",
+      "respirare con calma durante il panico",
+      "sospiro fisiologico e panico",
+      "iperventilazione e attacchi di panico",
+      "come ritrovare il respiro durante il panico",
+      "respirazione nei momenti di panico acuto"
+    ],
+    "problem": {
+      "heading": "Cosa succede durante un attacco di panico",
+      "content": "Durante un attacco di panico, il sistema di allarme del corpo si attiva al massimo anche in assenza di un pericolo reale. L’amigdala, che elabora la paura, innesca il rilascio di adrenalina. [Il respiro diventa rapido e superficiale (iperventilazione) ed espelli troppa CO₂](https://doi.org/10.1037/a0019552). Quando la CO₂ si abbassa, i vasi sanguigni si restringono e puoi avvertire capogiri, formicolio e mancanza di fiato. Queste sensazioni possono intensificare il panico e alimentare il circolo vizioso.",
+      "symptoms": [
+        "Palpitazioni o battito accelerato (tachicardia)",
+        "Iperventilazione, respirazione rapida e superficiale",
+        "Sensazione che l’aria non basti",
+        "Formicolio o intorpidimento alle mani o al viso (parestesia)",
+        "Capogiri o sensazione di svenimento",
+        "Dolore toracico o oppressione",
+        "Paura di morire, perdere il controllo o \"diventare matti\"",
+        "Derealizzazione (sentirsi distaccati dalla realtà)",
+        "Sudorazione, tremori o brividi",
+        "Nausea o mal di stomaco"
+      ]
+    },
+    "solution": {
+      "heading": "Sospiro fisiologico: una doppia inspirazione nei momenti di panico",
+      "content": "Il sospiro fisiologico riprende un gesto spontaneo che puoi notare, per esempio, dopo aver pianto: due inspirazioni ravvicinate seguite da un’espirazione lunga. Se l’ansia ti porta a respirare troppo in fretta, la CO₂ nel sangue può diminuire. Prova a rallentare senza fare respiri più profondi del necessario.",
+      "whyThisPattern": "Fai una normale inspirazione e aggiungi un piccolo sorso d’aria prima di espirare. Lascia uscire l’aria con calma per 6-10 secondi solo se ti è comodo. Se senti la necessità di inspirare prima, assecondala."
+    },
+    "science": {
+      "heading": "Come usare il sospiro fisiologico nei momenti di panico",
+      "points": [
+        {
+          "mechanism": "Il ruolo della CO₂",
+          "explanation": "Se durante un attacco respiri più del necessario, la CO₂ nel sangue può diminuire. Una riduzione della CO₂ può contribuire ai formicolii e ai capogiri. Puoi provare un’espirazione lenta di 6-10 secondi se ti è comoda: quando torni a respirare normalmente, la CO₂ tende a risalire."
+        },
+        {
+          "mechanism": "Il ruolo del nervo vago",
+          "explanation": "Il nervo vago contribuisce alla regolazione della frequenza cardiaca durante il ciclo respiratorio. Uno studio del 2023 ha esaminato il sospiro ciclico praticato ogni giorno. Non stabilisce quanto rapidamente passerà un singolo attacco di panico."
+        },
+        {
+          "mechanism": "Come si espandono gli alveoli",
+          "explanation": "Gli alveoli sono minuscole sacche d’aria nei polmoni. Il sospiro spontaneo aiuta a riespandere quelli meno ventilati. Per provare l’esercizio è sufficiente una seconda inspirazione breve: non occorre riempire i polmoni al massimo."
+        },
+        {
+          "mechanism": "Un gesto semplice su cui concentrarsi",
+          "explanation": "Quando il panico dà la sensazione di perdere il controllo, avere un gesto semplice da seguire può aiutare. Se prestare attenzione al respiro aumenta la paura, puoi fermarti e concentrarti su qualcosa che vedi o senti intorno a te."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Riconosci che stai avendo un attacco di panico",
+          "instruction": "Se riconosci i sintomi di un attacco di panico che hai già avuto, prova a dirti: «Conosco questa sensazione. Posso aspettare che passi». Se i sintomi sono nuovi, insoliti o gravi, chiedi assistenza medica.",
+          "timing": "5 secondi"
+        },
+        {
+          "name": "Prima inspirazione (profonda, attraverso il naso)",
+          "instruction": "Inspira lentamente dal naso fino a sentire i polmoni pieni per circa l’80%. Fermati prima se senti che stai forzando.",
+          "timing": "3 secondi"
+        },
+        {
+          "name": "Seconda inspirazione breve",
+          "instruction": "Senza espirare, inspira di nuovo dal naso. Basta una piccola quantità d’aria: non cercare di riempire i polmoni a tutti i costi.",
+          "timing": "1-2 secondi"
+        },
+        {
+          "name": "Espirazione lunga e lenta (attraverso la bocca)",
+          "instruction": "Lascia uscire l’aria lentamente dalla bocca, anche a labbra socchiuse. Se ti è comodo, espira per 6-10 secondi, senza spingere.",
+          "timing": "6-10 secondi"
+        },
+        {
+          "name": "Ripeti 3-5 volte",
+          "instruction": "Se ti senti a tuo agio, fai 3-5 cicli e nota come cambiano il respiro e la tensione. Se i capogiri o il malessere aumentano, fermati e torna a respirare normalmente.",
+          "timing": "1-2 minuti totali"
+        },
+        {
+          "name": "Torna al tuo respiro abituale",
+          "instruction": "Quando il panico si attenua, respira piano e senza pause. Se ti gira la testa, siediti o sdraiati.",
+          "timing": "Se necessario"
+        }
+      ],
+      "tips": [
+        "L’espirazione dovrebbe essere più lunga dell’inspirazione. Questo è fondamentale per attivare il nervo vago",
+        "Se hai il naso chiuso o respirare dal naso ti mette a disagio, puoi usare la bocca.",
+        "Non forzare la doppia inspirazione se ti fa paura, una singola inspirazione profonda + espirazione lunga va bene",
+        "Pratica questo quando non sei nel panico, quindi è automatico quando ne hai bisogno",
+        "Per riportare l’attenzione a ciò che ti circonda, nomina 5 cose che vedi, 4 che puoi toccare e 3 suoni che senti."
+      ]
+    },
+    "references": [
+      {
+        "title": "Balban et al., 2023 - Il sospiro ciclico riduce l’ansia meglio della meditazione",
+        "source": "Cell Reports Medicine (RCT)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+        "summary": "Uno studio randomizzato di un mese che confronta il respiro con la consapevolezza ha rilevato che il sospiro ciclico (modello di sospiro fisiologico) ha prodotto i maggiori miglioramenti nell’umore e nella frequenza respiratoria, superando la respirazione e la meditazione delle scatole."
+      },
+      {
+        "title": "Li et al., 2016 - Cervello circuiti per sospirare",
+        "source": "Nature (Mechanism Study)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26855425/",
+        "summary": "Identificati i neuroni peptigrgici nel tronco cerebrale che controllano la generazione di sospiri. Sospiri rigonfiano gli alveoli collassati e mantengono la conformità polmonare, spiegando perché si sentono così alleviando durante lo stress."
+      },
+      {
+        "title": "Meuret et al., 2010 - Iperventilazione e disturbo di panico",
+        "source": "Depression and Anxiety (Clinical Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19798748/",
+        "summary": "L’iperventilazione è una caratteristica fondamentale degli attacchi di panico, riducendo la CO₂ e creando sintomi fisici (vertigini, formicolio). Rallentare la respirazione per normalizzare la CO₂ è un intervento comportamentale di prima linea."
+      },
+      {
+        "title": "Severs et al., 2022 - Fisiologia del sospiro",
+        "source": "Biological Psychology (Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35288214/",
+        "summary": "I sospiri prevengono il collasso alveolare e aumentano con lo stress / ipossia. Il complesso di preBötzinger nel tronco cerebrale controlla la frequenza dei sospiri, fornendo manutenzione polmonare automatica e regolazione emotiva."
+      },
+      {
+        "title": "Craske & Barlow, 2014 - Trattamento del disturbo di panico",
+        "source": "Annual Review of Clinical Psychology (Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24387234/",
+        "summary": "La terapia cognitivo-comportamentale per il disturbo di panico include l’esposizione interocettiva (imparare a tollerare le sensazioni fisiche) e la respirazione riqualificazione per ridurre la sensibilità all’iperventilazione."
+      }
+    ],
+    "disclaimer": "Un attacco di panico può dare sintomi simili a quelli di un infarto o di un’altra emergenza. Se hai dolore al petto, forte difficoltà a respirare o altri sintomi gravi o insoliti, chiama subito il 112. Se gli attacchi si ripetono, parlane con il medico o con uno psicoterapeuta esperto in terapia cognitivo-comportamentale per il disturbo di panico.",
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Impara la tecnica del sospiro fisiologico completo con ricerca, suggerimenti e timer guidato"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Ansia cronica invece di panico acuto? Prova la respirazione quadrata per la regolazione del sistema nervoso in corso"
+      },
+      {
+        "slug": "public-speaking",
+        "teaser": "Pre-parola panico? Utilizzare questa tecnica 60 secondi prima di salire sul palco"
+      },
+      {
+        "slug": "holiday-stress",
+        "teaser": "Riunioni di festa scatenando il panico? Questa stessa tecnica funziona discretamente a tavola"
+      }
+    ],
+    "relatedGuides": [
+      {
+        "href": "/physiological-sigh-panic-attack",
+        "title": "Sospiro fisiologico per attacchi di panico",
+        "teaser": "Un esercizio di 30 secondi da provare durante un episodio di panico: due inspirazioni brevi e un’espirazione più lunga."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Che differenza c’è tra ansia e attacco di panico?",
+        "answer": "L’ansia può durare ore o giorni e accompagnarsi a preoccupazioni, tensione muscolare e difficoltà a concentrarsi. L’attacco di panico è più improvviso: i sintomi possono raggiungere il picco in circa 10 minuti. Se hai sintomi nuovi, gravi o insoliti, chiedi assistenza medica."
+      },
+      {
+        "question": "Posso usarlo durante un attacco di panico, o lo peggiorerà?",
+        "answer": "Puoi provarlo se ti aiuta. Lascia uscire l’aria lentamente per 6-10 secondi solo se ti è comodo. Se la doppia inspirazione aumenta il disagio, saltala: inspira normalmente e allunga un poco l’espirazione. Se il malessere aumenta, fermati."
+      },
+      {
+        "question": "In che modo è diverso dalla respirazione quadrata per il panico?",
+        "answer": "La respirazione quadrata prevede quattro fasi (4-4-4-4). Durante un attacco di panico, trattenere il respiro può risultare sgradevole. Il sospiro fisiologico propone invece una doppia inspirazione e un’espirazione lenta, senza pause. Lo studio di Stanford del 2023 ha esaminato la pratica regolare, non il trattamento d’urgenza di un attacco."
+      },
+      {
+        "question": "È normale sentire formicolii alle mani o al viso?",
+        "answer": "Respirare troppo in fretta può abbassare la CO₂ nel sangue e provocare formicolii. Tornando a respirare normalmente, la CO₂ risale. Se 3-5 sospiri delicati non ti danno sollievo, evita di insistere. Il formicolio può avere anche altre cause: se è nuovo, persiste o si accompagna a sintomi gravi, chiedi assistenza medica."
+      },
+      {
+        "question": "Questa tecnica può prevenire futuri attacchi di panico?",
+        "answer": "Il sospiro fisiologico può aiutarti durante un episodio. Se gli attacchi si ripetono, parlane con un professionista. Tra le opzioni ci sono (1) esercizi quotidiani di respirazione, se li trovi utili, (2) terapia cognitivo-comportamentale, (3) esposizione graduale e guidata alle sensazioni temute e (4) attenzione a sonno, attività fisica e consumo di caffeina."
+      },
+      {
+        "question": "E se durante un attacco di panico non riesco a inspirare due volte?",
+        "answer": "Puoi saltare la seconda inspirazione. Inspira normalmente e lascia uscire l’aria piano. Se ti è comodo puoi prolungare l’espirazione fino a 8-10 secondi, ma senza cercare di svuotare del tutto i polmoni. Torna al respiro abituale se provi disagio."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Ultimo aggiornamento",
+    "chrome.shared.date-reviewed-by": "Revisionato da",
+    "chrome.shared.quick-sessions": "Sessioni rapide",
+    "chrome.shared.quick-sessions-description": "Hai poco tempo? Prova una sessione a tempo:",
+    "chrome.shared.one-minute": "1 minuto",
+    "chrome.shared.two-minutes": "2 minuti",
+    "chrome.shared.five-minutes": "5 minuti",
+    "chrome.shared.share-exercise": "Condividi questo esercizio",
+    "chrome.shared.safety-warning": "Fermati se avverti vertigini, formicolio o oppressione al petto. Riprendi più tardi con respiri più brevi e facili.",
+    "chrome.shared.footer-techniques": "Tecniche",
+    "chrome.shared.footer-guides": "Guide",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Informazioni",
+    "chrome.shared.footer-about-abi": "Informazioni su Abi",
+    "chrome.shared.footer-embed": "Incorpora",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Guide",
+    "chrome.use-case.share-with-someone": "Condividi con qualcuno",
+    "chrome.use-case.important": "Importante",
+    "chrome.use-case.problem": "Il problema",
+    "chrome.use-case.common-symptoms": "Sintomi comuni",
+    "chrome.use-case.solution": "La soluzione",
+    "chrome.use-case.why-this-technique": "Perché questa tecnica",
+    "chrome.use-case.start-practicing": "Inizia a praticare →",
+    "chrome.use-case.why-it-works": "Perché funziona",
+    "chrome.use-case.step-by-step": "Passo dopo passo",
+    "chrome.use-case.how-to-practice": "Come si pratica",
+    "chrome.use-case.pro-tips": "Consigli pratici",
+    "chrome.use-case.research-references": "Studi e riferimenti",
+    "chrome.use-case.scientific-sources": "Fonti scientifiche",
+    "chrome.use-case.faq": "FAQ",
+    "chrome.use-case.common-questions": "Domande frequenti",
+    "chrome.use-case.more-guides": "Altre guide alla respirazione",
+    "chrome.use-case.learn-more-action": "Scopri di più →",
+    "chrome.use-case.in-depth-guides": "Guide di approfondimento",
+    "chrome.use-case.read-guide-action": "Leggi la guida →",
+    "chrome.use-case.ready-to-practice": "Vuoi iniziare a praticare?",
+    "chrome.use-case.start-session": "Avvia la sessione",
+    "chrome.use-case.visualizer-description": "Usa il visualizzatore interattivo qui sopra per guidare la respirazione. Segui l’animazione e rilassa il corpo.",
+    "chrome.use-case.go-to-visualizer": "Vai al visualizzatore →",
+    "chrome.use-case.hero-share-text": "Prova questo esercizio di respirazione guidato per ritrovare la calma in 30 secondi durante un attacco di panico.",
+    "chrome.use-case.learn-box-breathing": "Scopri di più su Sospiro fisiologico →",
+    "chrome.use-case.box-breathing-name": "Sospiro fisiologico",
+    "chrome.use-case.related-anxiety-title": "Esercizi di respirazione per l’ansia: una pausa di 60 secondi",
+    "chrome.use-case.related-public-speaking-title": "Esercizi di respirazione per parlare in pubblico",
+    "chrome.use-case.related-holiday-title": "Come gestire lo stress delle feste in 30 secondi"
+  }
+}

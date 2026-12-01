@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "title": "Polityka prywatności Deep Breathing Exercises",
+    "description": "Polityka prywatności Deep Breathing Exercises dotyczy kont, synchronizacji historii ćwiczeń, narzędzi analitycznych i usuwania danych.",
+    "socialTitle": "Polityka prywatności",
+    "socialDescription": "Polityka prywatności Deep Breathing Exercises.",
+    "twitterTitle": "Polityka prywatności",
+    "twitterDescription": "Polityka prywatności dotycząca ćwiczeń głębokiego oddychania.",
+    "imageAlt": "Polityka prywatności"
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "current": "Prywatność"
+  },
+  "hero": {
+    "eyebrow": "ĆWICZENIA ODDECHOWE",
+    "title": "Polityka prywatności Deep Breathing Exercises",
+    "intro": "Z ćwiczeń możesz korzystać bez konta. Jeśli się zalogujesz, użyjemy twoich danych wyłącznie do świadczenia i ulepszania usługi.",
+    "lastUpdated": "Ostatnia aktualizacja: 11 lipca 2026 r."
+  },
+  "sections": {
+    "collection": {
+      "title": "Co zbieramy",
+      "body": "Goście mogą ćwiczyć bez podawania nam imienia i nazwiska ani adresu e-mail. Aplikacja mobilna prosi o zgodę analityczną przy pierwszym uruchomieniu; zanim na to zezwolisz, nie wysyła żadnego zdarzenia analitycznego i nie tworzy identyfikatora analitycznego. Jeśli się zgodzisz, aplikacja będzie wysyłać podstawowe zdarzenia użytkowania, takie jak rozpoczęcie i zakończenie sesji, czas trwania, tryb oddychania i platforma, przez nasz serwer do GA4, korzystając z losowego identyfikatora instalacji. Możesz wycofać zgodę w ramach kontroli prywatności w aplikacji; wycofanie zatrzymuje przyszłe analizy i usuwa ten identyfikator. Aplikacja nie korzysta z identyfikatora reklamowego i nie prosi o pozwolenie na śledzenie."
+    },
+    "accounts": {
+      "title": "Opcjonalne konta i synchronizacja",
+      "body": "Jeśli zalogujesz się za pomocą Apple lub Google, otrzymamy identyfikator konta, adres e-mail i dowolną nazwę udostępnioną przez dostawcę. Przechowujemy historię sesji oddechowych, sumy, dni serii i ustawienia, aby można je było synchronizować między witryną internetową a twoim telefonem. Ćwiczenia nagrane po wylogowaniu się pozostaną na twoim urządzeniu, dopóki się nie zalogujesz."
+    },
+    "useAndShare": {
+      "title": "Jak wykorzystujemy i udostępniamy dane",
+      "body": "Używamy tych informacji do obsługi aplikacji, obsługi konta, analiz, monitorowania wydajności i naprawiania błędów. Przetwarzanie analiz mobilnych odbywa się dopiero po wyrażeniu zgody; wycofanie zgody zatrzymuje przyszłe analizy i usuwa identyfikator instalacji. Dostawcy usług pomagają nam w przeprowadzaniu uwierzytelniania, poczty e-mail, analiz, hostingu i przechowywania baz danych. Nie sprzedajemy danych osobowych ani nie wykorzystujemy danych dotyczących oddychania do celów reklamowych."
+    },
+    "deletion": {
+      "title": "Twoje wybory i usuwanie",
+      "beforeAction": "Możesz skorzystać z doświadczenia oddychania rdzeniem jako gość. Zalogowani użytkownicy mogą otworzyć menu konta w aplikacji lub stronę twoja praktyka w witrynie internetowej i dokonać wyboru",
+      "action": "Usuń konto.",
+      "afterAction": "Po potwierdzeniu trwale usuwamy konto i synchronizujemy dane treningowe. Dane lokalne można usunąć, usuwając aplikację lub czyszcząc dane witryny w przeglądarce."
+    },
+    "device": {
+      "title": "Funkcje urządzenia",
+      "body": "Dźwięk i elementy dotykowe są generowane lub odtwarzane na twoim urządzeniu. Nie używamy mikrofonu, zestawu HealthKit, dokładnej lokalizacji, kontaktów, zdjęć ani identyfikatora reklamowego."
+    },
+    "thirdParty": {
+      "title": "Linki stron trzecich",
+      "body": "Niektóre strony zawierają łącza do zewnętrznych badań lub zasobów. Strony te posiadają własne polityki prywatności."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "intro": "Jeśli masz pytania dotyczące prywatności, możesz skontaktować się z twórcami za pośrednictwem:",
+      "abiassiLabel": "Abiassi",
+      "darkmatterLabel": "Amorima Abiassi Ferreiry",
+      "backLink": "Powrót do wizualizatora →"
+    }
+  }
+}

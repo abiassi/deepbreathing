@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type { StatsContent } from "../types";
 
 import publication from "../publication.json";
@@ -9,7 +11,7 @@ export type StatsContentLocale =
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 const contentLoaders = {
   "de-de": () =>
@@ -27,7 +29,7 @@ const contentLoaders = {
 type Coverage = {
   expectedMessages: number;
   coverage: Record<
-    StatsContentLocale,
+    Exclude<StatsContentLocale, PipelineLocaleId>,
     {
       publishable: boolean;
       resolvedMessages: number;
@@ -39,6 +41,8 @@ type Coverage = {
 export async function loadStatsContent(
   locale: StatsContentLocale,
 ): Promise<StatsContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "stats", "page");
+
   const coverage = publication as Coverage;
   const localeCoverage = coverage.coverage[locale];
   if (

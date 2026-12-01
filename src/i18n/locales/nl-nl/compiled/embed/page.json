@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "title": "Gratis widget voor een ademhalingsoefening op je website",
+    "description": "Plaats gratis een widget voor een ademhalingsoefening op je site. Kies uit 12 ritmes, zoals box breathing, 4-7-8 of coherente ademhaling. Kopieer de HTML-code.",
+    "socialTitle": "Gratis widget voor een ademhalingsoefening op je website",
+    "socialDescription": "Plaats gratis een widget voor een ademhalingsoefening op je site. Kies uit 12 ritmes, zoals box breathing, 4-7-8 of coherente ademhaling. Kopieer de HTML-code.",
+    "twitterTitle": "Gratis widget voor een ademhalingsoefening op je website",
+    "twitterDescription": "Plaats gratis een widget voor een ademhalingsoefening op je site. Kies uit 12 ritmes, zoals box breathing, 4-7-8 of coherente ademhaling. Kopieer de HTML-code.",
+    "imageAlt": "Gratis widget voor een ademhalingsoefening op je website"
+  },
+  "generator": {
+    "eyebrow": "Gratis widget",
+    "title": "Widget voor een ademhalingsoefening op je website",
+    "intro": "Plaats een interactieve ademhalingstimer op je website, blog of in je app. Kies een patroon, kopieer de code en plak die in je HTML. De widget blijft gratis.",
+    "choosePattern": "Kies een patroon",
+    "patterns": {
+      "box": {
+        "title": "Timer voor box breathing (4-4-4-4)",
+        "description": "Meer focus en minder stress (4-4-4-4)"
+      },
+      "4-7-8": {
+        "title": "Timer voor de 4-7-8-ademhaling",
+        "description": "Slaap en diepe ontspanning (4-7-8)"
+      },
+      "coherent": {
+        "title": "Coherente ademhaling oefenen",
+        "description": "Hartslagvariabiliteit (5,5-5,5)"
+      },
+      "physiological-sigh": {
+        "title": "Fysiologische zucht: verlicht snel stress",
+        "description": "Tot rust komen bij paniek (dubbel inademen)"
+      },
+      "wim-hof": {
+        "title": "Wim Hof-ademhaling",
+        "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+      },
+      "pursed-lip": {
+        "title": "Ademen met getuite lippen",
+        "description": "Voor je ademhaling (2-4 tellen in en uit)"
+      },
+      "belly": {
+        "title": "Buikademhaling: oefenen met je middenrif",
+        "description": "Leer ademen vanuit je middenrif (4-0-6-0)"
+      },
+      "9d-breathwork": {
+        "title": "Wat is 9D breathwork?",
+        "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+      },
+      "hope-cartel-9d-breathwork": {
+        "title": "Hope Cartel 9D breathwork",
+        "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)"
+      }
+    },
+    "appearance": {
+      "title": "Weergave",
+      "auto": "Automatisch",
+      "light": "Licht",
+      "dark": "Donker"
+    },
+    "widgetLanguageAria": "Taal van de widget",
+    "localeLabels": {
+      "en": "English",
+      "es": "Español",
+      "pt": "Português",
+      "fr": "Français",
+      "de": "Deutsch",
+      "ja": "日本語"
+    },
+    "durationAria": "Sessieduur",
+    "durationLabels": {
+      "open": "Onbeperkt",
+      "seconds30": "30 s",
+      "minute1": "1 min",
+      "minutes3": "3 min",
+      "minutes5": "5 min",
+      "minutes10": "10 min"
+    },
+    "sound": {
+      "title": "Geluid",
+      "binauralLabel": "Binaurale beats (gebruik liefst een koptelefoon)"
+    },
+    "preview": {
+      "title": "Voorbeeld",
+      "iframeTitleTemplate": "Voorbeeld van de widget: {pattern}"
+    },
+    "snippet": {
+      "title": "Insluitcode",
+      "copy": "Code kopiëren",
+      "copied": "Gekopieerd!"
+    },
+    "info": {
+      "free": {
+        "title": "Blijvend gratis",
+        "description": "Plak de code op je site. Je hebt geen API-sleutel of account nodig en er is geen gebruikslimiet."
+      },
+      "responsive": {
+        "title": "Past op elk scherm",
+        "description": "De widget past zich aan de beschikbare ruimte aan. Werkt op computers, tablets en telefoons."
+      },
+      "theme": {
+        "title": "Lichte en donkere weergave",
+        "description": "De widget volgt automatisch de voorkeur van je bezoeker. Je kunt ook zelf licht of donker kiezen, passend bij je website."
+      }
+    },
+    "footer": {
+      "techniques": "Technieken",
+      "guides": "Gidsen",
+      "app": "App",
+      "about": "Over deze site"
+    }
+  },
+  "player": {
+    "loadingAriaLabel": "Ademhalingsoefening wordt geladen",
+    "embedLabel": "Insluiten"
+  }
+}

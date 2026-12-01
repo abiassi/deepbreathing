@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "title": "Abi Abiassi, twórca Deep Breathing Exercises",
+    "description": "Abi Abiassi, twórca Deep Breathing Exercises, udostępnił bezpłatny wizualizator technik, z których korzysta na co dzień. Zajmuje się też fotografią.",
+    "socialTitle": "Abi Abiassi, twórca Deep Breathing Exercises",
+    "socialDescription": "Stworzyłem tę witrynę jako darmowy wizualizator technik oddechowych, których używam na co dzień. Fotograf, założyciel.",
+    "twitterTitle": "Abi Abiassi",
+    "twitterDescription": "Stworzyłem tę witrynę jako darmowy wizualizator technik oddechowych, których używam na co dzień."
+  },
+  "hero": {
+    "imageAlt": "Abi Abiassi",
+    "eyebrow": "ĆWICZENIA ODDECHOWE",
+    "title": "Abi Abiassi, twórca Deep Breathing Exercises",
+    "intro": "Zajmuję się fotografią. Ta strona powstała, by udostępnić techniki oddechowe, z których korzystam na co dzień."
+  },
+  "story": {
+    "family": "Medytacja była obecna w moim domu od dziecka. Świadoma praktyka oddechowa przyszła później. Z czasem okazało się, jak bardzo pomaga mi na co dzień. Z tych ćwiczeń korzystam też w pracy fotograficznej.",
+    "visualizer": "Zacząłem je szukać i opracowywać dla siebie strukturę, i pomyślałem, że wizualizator, który poprowadzi cię przez którykolwiek z nich, będzie bardziej przydatny niż przedzieranie się przez niekończące się filmy na YouTube i niezbyt przejrzyste strony internetowe.",
+    "hope": "Mam nadzieję, że ta strona będzie dla ciebie równie przydatna, jak dla mnie."
+  },
+  "elsewhere": {
+    "title": "Znajdź mnie gdzie indziej",
+    "personalSite": "abiassi.com (moja osobista strona, niezależna od tego projektu) →",
+    "linkedin": "LinkedIn →",
+    "twitter": "X / Twitter (@abiassi_) →"
+  },
+  "methodology": {
+    "title": "Metodologia",
+    "intro": "Każda technika w witrynie przechodzi ten sam proces badawczy, w tej kolejności.",
+    "steps": {
+      "coverage": {
+        "title": "Wybierz, co chcesz pokryć.",
+        "body": "Opisuję techniki, których ludzie szukają i używają: oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne, metodę Wima Hofa, odmiany pranajamy oraz techniki związane z POChP, takie jak oddychanie przez zaciśnięte usta i metoda Butejki. Piszę również o zastosowaniach, m.in. w kontekście lęku, snu, koncentracji i ciśnienia krwi."
+      },
+      "lineage": {
+        "title": "Źródło pochodzenia.",
+        "beforeBook": "Sprawdzam pochodzenie technik. Oddychanie pudełkowe spopularyzował Mark Divine, 4-7-8 Andrew Weil, a za metodą Wima Hofa i metodą Butejki stoją odpowiednio Wim Hof i Konstantin Butejko. W przypadku starszych praktyk jogi wskazuję najwcześniejsze znane źródło (pochodzący z 15. wieku tekst",
+        "bookTitle": "Hatha Joga Pradipika",
+        "afterBook": "opisujący Nadi Shodhana i Kapalabhati). Jeśli technika nie ma jednego twórcy, jak oddychanie przez zaciśnięte usta czy oddychanie przeponowe, piszę o tym wprost."
+      },
+      "research": {
+        "title": "Znajdź badania.",
+        "body": "PubMed, rejestry DOI, Cochrane. Przeglądy systematyczne i RCT przewyższają pojedyncze badania. Praca nad mechanizmami, zwłaszcza badania na myszach, jest określana jako taka, aby nie można jej było pomylić z dowodem klinicznym."
+      },
+      "verification": {
+        "title": "Zweryfikuj wszystko.",
+        "body": "Każdy adres URL cytatu jest pobierany i potwierdzany przed wysyłką. Jeżeli badanie jest płatne, link prowadzi do bezpłatnej wersji PubMed Central."
+      },
+      "evidence": {
+        "title": "Dopasuj język do dowodów.",
+        "body": "Mocne dowody są podawane bezpośrednio. Mniejsze badania otrzymują „sugestie badawcze”. Słabe, kwestionowane lub zerowe ustalenia są wypowiadane na głos. Metoda Wima Hofa nie działa lepiej niż powolne oddychanie dla poprawy nastroju. Zwężenie gardła Ujjayi w rzeczywistości nie jest lepsze niż zwykłe powolne oddychanie przy barorefleksie."
+      },
+      "sources": {
+        "title": "Umieść źródła tam, gdzie możesz z nich skorzystać.",
+        "body": "Od jednego do trzech recenzowanych linków na stronę, zawierających hiperłącza do konkretnego twierdzenia. Brak numerowanych przypisów. Brak list referencyjnych na końcu artykułu. Kliknij frazę i przejdź do badania."
+      }
+    },
+    "disclaimer": "Nie mam kwalifikacji medycznych. Jeśli masz problemy zdrowotne, skonsultuj się z lekarzem przed rozpoczęciem nowej praktyki oddechowej.",
+    "policyLink": "Przeczytaj pełną politykę redakcyjną →"
+  },
+  "contact": {
+    "title": "Skontaktuj się",
+    "beforeEmail": "Znalazłeś błąd? Masz prośbę o dodanie funkcji? Wyślij mi wiadomość na adres",
+    "email": "hi@abiassi.com",
+    "afterEmail": ". To idzie prosto do mnie."
+  },
+  "footer": {
+    "about": "O serwisie",
+    "editorialPolicy": "Polityka redakcyjna",
+    "techniques": "Techniki",
+    "guides": "Poradniki",
+    "embed": "Osadź na stronie",
+    "privacy": "Prywatność"
+  }
+}

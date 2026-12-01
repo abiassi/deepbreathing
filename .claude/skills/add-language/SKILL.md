@@ -1,95 +1,108 @@
 ---
 name: add-language
-description: Full language onboarding for deepbreathingexercises.com — keywords first, then translate, deploy, and verify.
-argument-hint: [locale] (e.g. pt-br, fr-fr, de-de)
+description: Native-i18n language onboarding and English-sync workflow for deepbreathingexercises.com — keywords first, regional safety checks, agent translation, Astra copy review, compile, OG registry, and local SEO audit.
+argument-hint: [locale-code] (e.g. nl-NL, pl-PL, sv-SE, ko-KR)
 disable-model-invocation: true
 ---
 
-# Add Language to deepbreathingexercises.com
+# Add or Sync a Language on deepbreathingexercises.com
 
-Onboard a new locale for the breathing exercises site. Tenant: deepbreathingexercises_com_ac8ae5.
+Repository-owned native-i18n workflow for adding a full 56-route language or syncing English copy changes across all locales. No external translation service or paid SEO suite is required.
 
-**CRITICAL ORDER: Keywords BEFORE translation.** Pinned keywords are injected into translation prompts for both body and metadata. Translating first wastes money on retranslation.
+**CRITICAL ORDER: Keywords + Glossary + Regional Safety Pack BEFORE translation.** Pinned keywords drive localized SEO titles, H1s, and meta descriptions; regional safety packs prevent US-only crisis/emergency numbers (`988`, `911`) from leaking into non-US pages.
 
-## Phase 1: Setup
+See [`docs/native-i18n/PIPELINE.md`](../../docs/native-i18n/PIPELINE.md) for the full architecture reference.
 
-1. `get_site_config()` — confirm current languages
-2. `get_site_status()` — baseline metrics
-3. `deploy_translations(action="add_languages", languages=["$ARGUMENTS"])` — add the locale
+---
 
-## Phase 2: Keyword Research (BEFORE translating)
+## Workflow A: Onboard a New Language (`$ARGUMENTS`)
 
-4. `get_page_dashboard(language="$ARGUMENTS", sort_by="impressions")` — get all pages
-5. For each page, read the H1/content to understand what the page is ACTUALLY about:
-   - `get_site_content(page_url=PAGE_URL)` — read primary_heading and first subheadings
-   - **Never guess keywords from URLs** — always verify against actual page content
-6. Write 3-4 seed keywords PER PAGE in the TARGET LANGUAGE based on H1/topic
-7. Use `get_keyword_volumes` first (batches 1000 keywords in one $0.075 call) — if results have volume > 0, pin them
-8. For pages where volume was null, use `research_keywords` with content-aware seeds (costs $0.075/call)
-9. Pin all keywords: `set_page_keyword(locale="$ARGUMENTS", keywords=[{page_url, keyword_id}, ...])`
+### Phase 1: Register Locale & Verify Safety Pack
 
-**Keyword selection rules:**
-- Pick the keyword that best describes the page's SPECIFIC topic, not just highest volume
-- Never pin keywords with search_volume = 0
-- Prefer keywords that match the H1's intent over generic category terms
-- After pinning, check `keyword_in_title` via optimize_metadata — if false, the keyword doesn't match the page
+1. Verify official country-specific **emergency** and **24/7 crisis/suicide helpline** numbers from authoritative local/government sources before adding the locale.
+2. Add one entry to `src/i18n/locales.json` with:
+   - `code` (BCP-47, e.g. `"nl-NL"`), `id` (`"nl-nl"`), `language` (`"nl"`), `routePrefix` (`"nl"`), `hreflang` (language-only `"nl"` unless maintaining distinct regional variants), `htmlLang` (`"nl-NL"`), `direction` (`"ltr"` or `"rtl"`), `label`, `nativeLabel`, `shortLabel`, `homeLabel`
+   - `nativePublicationDefault: true` (full 56-route rollout)
+   - `source: "pipeline"`
+   - `regionalSafety`: `{ country, emergencyNumber, emergencyLabel, crisisHotlineNumber, crisisHotlineName }`
+3. If the language uses a non-Latin script (e.g. Korean Hangul, Traditional Chinese, Arabic), bundle a subset TTF font in `assets/og-fonts/` and wire its script regex in `src/lib/og-fonts-static.ts`. (For `rtl`, audit Tailwind spacing/directional classes and the orb controls.)
+4. Scaffold locale files:
+   ```bash
+   pnpm i18n:extract
+   pnpm i18n:init <locale-id>
+   ```
+   This creates `src/i18n/locales/<locale-id>/`:
+   - `glossary.json`, `keywords.json`
+   - `core.json`, `breathe.json`, `use-cases.json`, `guides.json`, `tools.json`
+   - `runtime-phrases.json`, `languages-page.json`
 
-## Phase 2.5: Glossary
+### Phase 2: Keyword Research & Glossary (BEFORE translating)
 
-Before translating, add glossary terms for the new locale so translations use consistent terminology:
+5. Populate initial localized seed queries in `src/i18n/locales/<locale-id>/keywords.json` based on each route's actual English H1/intent in `src/i18n/source/en-us.json` (never guess from slugs).
+6. Run localized Google Autocomplete (+ optional DataForSEO volume check if `DATAFORSEO_LOGIN`/`DATAFORSEO_PASSWORD` are configured):
+   ```bash
+   pnpm i18n:keywords <locale-id> --out tmp/keywords-<locale-id>.json
+   # Optional PAYG exact volumes:
+   pnpm i18n:keywords <locale-id> --dataforseo --out tmp/keywords-<locale-id>.json
+   ```
+7. Inspect live SERP competition and finalize:
+   - `src/i18n/locales/<locale-id>/glossary.json` (lock consistent native terms for every breathing technique and UI concept)
+   - `src/i18n/locales/<locale-id>/keywords.json` (`primaryKeyword` + `secondaryKeywords` per route)
 
-10. `manage_glossary(action="list", lang_code="en-us")` — get existing concept_ids
-11. For each concept, add the new locale's term: `manage_glossary(action="add", concept_id=..., lang_code="$ARGUMENTS", term_text=...)`
+### Phase 3: Translate in Parallel Agent Batches
 
-Standard breathing terms to add:
-- physiological_sigh, box_breathing, coherent_breathing, belly_breathing, pursed_lip_breathing
-- breath_of_fire, alternate_nostril, ocean_breath, cardiac_coherence, guided_breathing
+8. Translate the 7 JSON files under `src/i18n/locales/<locale-id>/` (can be split cleanly across parallel Codex/agent workers by file: `core` + `tools` + `runtime-phrases` + `languages-page`, `breathe`, `use-cases`, `guides`).
+   - Preserve `sourceHash` verbatim from `src/i18n/source/en-us.json`.
+   - Inject each route's pinned `primaryKeyword` naturally into `meta.title` (≤65 chars, no doubled site name), `hero.title` / H1, and `meta.description` (≤160 chars).
+   - Keep all `{placeholders}`, markdown link URLs `[label](url)`, HTML tags, and protected symbols (`→`, `%`, numbers) intact.
+   - On `/for/anxiety` (`regionalSafety: "crisis"`) and `/for/panic-attacks` (`regionalSafety: "emergency"`), replace US `988`/`911` with the locale's verified `regionalSafety` numbers from `locales.json`.
 
-## Phase 3: Translate
+### Phase 4: Astra Final Copy Review
 
-12. Translate all pages in one call:
-    `translate_content(target_languages=["$ARGUMENTS"])`
-    No need to pass `page_urls` — the system auto-resolves all pages and uses page-batch mode.
-13. Poll `check_translation_status(session_id=...)` every 60-120s until complete
-14. Verify with `get_coverage_stats` — should be 90%+
-15. If some pages have gaps, run another `translate_content(target_languages=["$ARGUMENTS"])` — it only translates missing segments
+9. Run a dedicated copy-review pass (e.g. `gpt-6.2-astra`) across the new locale's files checking:
+   - SEO titles & meta descriptions (native phrasing, pinned keyword placement, truncation limits)
+   - Natural idiomatic copy (no literal calques, consistent register & glossary terms)
+   - Safety disclaimers, medical-claim boundaries, and local crisis/emergency hotline accuracy
+   - Interactive orb/player controls (`runtime-phrases.json`) for brevity and UI fit
 
-**Translation notes:**
-- Concurrent sessions are fine — no locking conflicts
-- All pages are chunked automatically to avoid LLM timeouts
-- Keywords are injected into prompts automatically for pages with pinned keywords
-- Coverage scores update automatically after each page completes
+### Phase 5: Compile, OG Registry, and Verification Gates
 
-## Phase 4: SEO Optimization
+10. Compile bundles and regenerate server loaders + locale types + mobile phrase tables:
+    ```bash
+    pnpm i18n:compile
+    pnpm run check:native-i18n
+    node scripts/i18n/build-native-i18n-inventory.mjs
+    ```
+11. Run tests, typecheck, build, OG registry regeneration, and local SEO audit:
+    ```bash
+    pnpm typecheck
+    pnpm test
+    pnpm exec next build
+    pnpm og:registry
+    pnpm exec next build
+    pnpm seo:audit --strict
+    ```
+12. Browser smoke test on top rendered localized routes (`/`, `/breathing-visualizer`, `/breathe/tummo`, `/for/anxiety`, `/languages` switcher) confirming localized HTML, `lang`, self-canonical, reciprocal hreflang, and working controls.
+13. Log the release in `docs/SEO-EXPERIMENTS.md` with pinned launch date, GSC/GA4 baselines, and Day-28 / Day-56 review criteria.
 
-16. `optimize_metadata(locale="$ARGUMENTS", max_pages=50, persist=true, force_refresh=true)`
-17. Check `keyword_in_title` counts — retranslate metadata for pages where keyword wasn't incorporated:
-    `translate_content(target_languages=["$ARGUMENTS"], metadata_only=true, force_retranslate=true)`
+---
 
-## Phase 5: Quality Check
+## Workflow B: Sync After English Copy Changes or New English Pages
 
-18. `run_audit(locale="$ARGUMENTS")`
-19. `get_audit_results(locale="$ARGUMENTS")`
-20. `fix_audit_issues(locale="$ARGUMENTS", severity="high")` if needed
+Whenever English pages or UI strings change:
 
-## Phase 6: Deploy & Verify
+```bash
+pnpm i18n:extract
+pnpm i18n:diff --write
+```
 
-21. `deploy_translations(action="deploy")`
-22. `get_coverage_stats(language="$ARGUMENTS", force_refresh=true)` — should be 90%+
-23. Submit sitemaps: `submit_sitemap_gsc(...)` and `submit_sitemap_bing(...)`
-24. Request indexing for top 5 pages
-25. **Verify in browser** using `agent-browser` — check 5 top pages for translated titles/H1s/body
-
-## Integration notes
-- **Bing**: If `get_pipeline_status` shows `bing.api_key: true`, URL submission works — no OAuth needed
-- **GSC**: If `gsc: "connected"`, sitemap submission and performance sync work
-
-## Cache Warning
-
-Cloudflare caches translated pages for ~5 minutes. After deploying, wait or hard-refresh before concluding content is untranslated.
-
-## Phase 7: Report
-
-Report: coverage %, pages translated, keywords pinned, keyword_in_title rate, audit issues, DataForSEO spend, glossary terms added, browser verification results.
+1. Review `tmp/i18n-diff/` for every added, modified, or removed message key across all locales.
+2. Translate ONLY the delta keys into each locale's source files under `src/i18n/locales/<locale-id>/` (preserving existing untouched/locked SEO winners).
+3. Run an Astra copy check on the changed strings, then compile and verify:
+   ```bash
+   pnpm i18n:compile
+   pnpm run check:native-i18n
+   pnpm typecheck && pnpm test && pnpm exec next build && pnpm seo:audit --strict
+   ```
 
 $ARGUMENTS

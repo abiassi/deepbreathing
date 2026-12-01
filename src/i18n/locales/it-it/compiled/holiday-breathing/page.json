@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "title": "Esercizi di respirazione per lo stress natalizio",
+    "description": "Esercizi di respirazione per lo stress natalizio, per ritrovi e viaggi. Da 60 secondi a 3 minuti con il visualizzatore gratuito e l'effetto neve.",
+    "socialTitle": "Esercizi di respirazione per lo stress natalizio",
+    "socialDescription": "Esercizi rapidi per lo stress delle feste, tra ritrovi e viaggi. Tecniche di 60 secondi per ritrovare la calma.",
+    "twitterTitle": "Esercizi di respirazione per lo stress natalizio",
+    "twitterDescription": "Esercizi rapidi per ritrovare la calma tra ritrovi e viaggi durante le feste. Visualizzatore gratuito.",
+    "imageTitle": "Esercizi di respirazione per ritrovare la calma durante le feste",
+    "imageSubtitle": "Pause veloci per lo stress di ritrovi e viaggi",
+    "imageAlt": "Esercizi di respirazione per stare più tranquilli durante le feste"
+  },
+  "hero": {
+    "eyebrow": "CALMA DURANTE LE FESTE",
+    "title": "Esercizi di respirazione per lo stress natalizio",
+    "intro": "Ritrova la calma durante le feste. Prenditi una pausa tra i ritrovi, quando il viaggio è in ritardo o quando hai bisogno di allontanarti e respirare.",
+    "action": "Pausa di 30 s durante le feste →"
+  },
+  "share": {
+    "text": "Stress da feste? Questo esercizio di respirazione aiuta in 30 secondi.",
+    "buttonText": "Condividi con qualcuno",
+    "copiedText": "Link copiato!"
+  },
+  "holidayGuides": {
+    "title": "Guide per le feste",
+    "action": "Scopri la tecnica →",
+    "items": [
+      {
+        "title": "Sollievo dallo stress delle feste",
+        "description": "Affronta i ritrovi di famiglia, il sovraccarico sociale e i momenti di tensione con il sospiro fisiologico",
+        "timing": "30 secondi"
+      },
+      {
+        "title": "Ansia da viaggio",
+        "description": "Mantieni la calma tra voli, ritardi, folla e lunghi viaggi",
+        "timing": "5-10 minuti"
+      }
+    ]
+  },
+  "quickStart": {
+    "title": "Inizia subito",
+    "action": "Inizia →",
+    "items": [
+      {
+        "title": "Quando lo stress sale",
+        "description": "Quando sale la tensione, prova 1-3 sospiri delicati",
+        "timing": "30 secondi"
+      },
+      {
+        "title": "Prima di un ritrovo",
+        "description": "Prenditi un momento per ritrovare la calma prima di entrare",
+        "timing": "1 minuto"
+      },
+      {
+        "title": "Pausa in un posto tranquillo",
+        "description": "Approfitta di un salto in bagno o in cucina per riprendere fiato",
+        "timing": "2 minuti"
+      },
+      {
+        "title": "Per rilassarti prima di dormire",
+        "description": "Distenditi dopo una giornata intensa passata in compagnia",
+        "timing": "3 minuti"
+      }
+    ]
+  },
+  "moments": {
+    "title": "Scegli il momento",
+    "items": [
+      {
+        "title": "Prima di un ritrovo",
+        "description": "In auto, sulla porta o mentre ti prepari",
+        "technique": "Sospiro fisiologico"
+      },
+      {
+        "title": "Durante un ritrovo",
+        "description": "In bagno, mentre dai una mano in cucina o in un angolo tranquillo",
+        "technique": "Sospiro fisiologico"
+      },
+      {
+        "title": "Dopo un ritrovo",
+        "description": "Durante il tragitto verso casa o prima di dormire",
+        "technique": "Respirazione 4-7-8"
+      },
+      {
+        "title": "Stress da viaggio",
+        "description": "In aeroporto, nel traffico, durante le turbolenze o in sala d'attesa",
+        "technique": "Respirazione coerente"
+      },
+      {
+        "title": "Quando ti senti sopraffatto",
+        "description": "Se il panico sale e hai bisogno di un sollievo immediato",
+        "technique": "Sospiro fisiologico"
+      }
+    ]
+  },
+  "dayPlans": {
+    "title": "Programmi per le giornate di festa",
+    "items": [
+      {
+        "title": "Se vai a un ritrovo",
+        "steps": [
+          {
+            "timing": "Al mattino",
+            "action": "5 min di respirazione coerente mentre ti prepari"
+          },
+          {
+            "timing": "Prima di arrivare",
+            "action": "3 sospiri fisiologici in auto"
+          },
+          {
+            "timing": "Durante il ritrovo",
+            "action": "Se serve, qualche sospiro durante una pausa in bagno"
+          },
+          {
+            "timing": "Dopo il ritrovo",
+            "action": "3 min di respirazione 4-7-8 prima di dormire"
+          }
+        ]
+      },
+      {
+        "title": "Se sei in viaggio",
+        "steps": [
+          {
+            "timing": "Prima di partire",
+            "action": "5 min di respirazione coerente"
+          },
+          {
+            "timing": "In caso di ritardi",
+            "action": "2 min di respirazione coerente durante l'attesa"
+          },
+          {
+            "timing": "Durante il volo",
+            "action": "Qualche sospiro fisiologico durante le turbolenze"
+          },
+          {
+            "timing": "All'arrivo",
+            "action": "60 s di respirazione quadrata per riprendere fiato"
+          }
+        ]
+      },
+      {
+        "title": "Se ricevi ospiti",
+        "steps": [
+          {
+            "timing": "Durante i preparativi del mattino",
+            "action": "5 min di respirazione coerente"
+          },
+          {
+            "timing": "All'arrivo degli ospiti",
+            "action": "3 sospiri veloci in dispensa"
+          },
+          {
+            "timing": "Durante la festa",
+            "action": "Pausa di 2 min di respirazione coerente"
+          },
+          {
+            "timing": "Dopo aver riordinato",
+            "action": "3 min di 4-7-8 prima di dormire"
+          }
+        ]
+      }
+    ]
+  },
+  "whyItWorks": {
+    "title": "Perché funziona",
+    "items": [
+      {
+        "title": "Espirazione prolungata",
+        "description": "Le espirazioni lunghe attivano il sistema nervoso parasimpatico, responsabile della risposta di riposo e digestione che contrasta lo stress."
+      },
+      {
+        "title": "Ritmo ottimale",
+        "description": "Respirare a 5-6 respiri al minuto massimizza la variabilità della frequenza cardiaca (HRV), un indicatore di come il corpo risponde allo stress."
+      },
+      {
+        "title": "Un punto su cui concentrarti",
+        "description": "Contare le fasi del respiro interrompe il rimuginio e i pensieri catastrofici. Ti è più facile distogliere l'attenzione dal panico mentre conti."
+      }
+    ]
+  },
+  "comfortTips": {
+    "title": "Come respirare senza sforzo",
+    "items": [
+      "Se puoi, trova un posto tranquillo. Anche 30 secondi per conto tuo aiutano",
+      "Non forzare i respiri profondi. Respiri più piccoli e regolari funzionano meglio",
+      "Inizia con 1 minuto. Spesso basta",
+      "Salta le pause se trattenere il respiro ti mette a disagio",
+      "Se avverti capogiri o formicolio, torna a respirare normalmente"
+    ]
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Ho solo 30 secondi. Può aiutarmi?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Sì. Il sospiro fisiologico (doppia inspirazione ed espirazione lunga) agisce in 1-3 respiri. È utile per alleviare lo stress acuto quando non puoi allontanarti."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Posso farlo a tavola senza sembrare strano?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Certo. "
+            },
+            {
+              "linkText": "Il sospiro fisiologico"
+            },
+            {
+              "text": " può passare per un normale sospiro di stanchezza. Capita a tutti di sospirare. Per le tecniche più lunghe, allontanati per un momento."
+            }
+          ]
+        }
+      },
+      {
+        "question": "E se lo stress mi impedisce di concentrarmi sul respiro?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Usa la guida visiva sul telefono. Seguire l'animazione è più facile che contare. Inizia con un solo sospiro fisiologico per allentare la tensione."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Quale tecnica è migliore per lo stress delle feste?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Usa il sospiro fisiologico quando salgono tensione o panico. Scegli la respirazione coerente per mantenere la calma in viaggio o durante ritrovi lunghi. Prova la 4-7-8 prima di dormire, dopo giornate stancanti."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Che differenza c'è rispetto a fare semplicemente dei respiri profondi?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Fare respiri profondi a caso spesso peggiora l'ansia perché ti porta a respirare troppo. Queste tecniche seguono ritmi precisi che attivano il sistema nervoso parasimpatico."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Può aiutarmi anche con l'ansia da viaggio durante le feste?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Sì. La respirazione coerente favorisce una calma che può durare ore. Per lo schema completo, leggi la guida all'ansia da viaggio."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Guide correlate",
+    "items": [
+      {
+        "title": "Sollievo dall'ansia",
+        "description": "Respirazione quadrata per l'ansia"
+      },
+      {
+        "title": "Attacchi di panico",
+        "description": "Calma il panico in fretta con il sospiro fisiologico"
+      },
+      {
+        "title": "Dormire meglio",
+        "description": "Respirazione 4-7-8 per dormire meglio"
+      },
+      {
+        "title": "Tutte le tecniche",
+        "description": "Esplora tutte le tecniche di respirazione"
+      }
+    ]
+  },
+  "footer": "Fermati se avverti capogiri, formicolio o oppressione al petto. Sono esercizi di autoregolazione e non sostituiscono le cure mediche. Se hai difficoltà persistenti legate alla salute mentale, consulta un professionista.",
+  "schema": {
+    "articleHeadline": "Esercizi di respirazione per ritrovare la calma durante le feste",
+    "articleDescription": "Esercizi di respirazione per lo stress delle feste. Pause brevi per affrontare ritrovi, viaggi e momenti in cui ti senti sopraffatto.",
+    "howToName": "Come calmare lo stress delle feste con il respiro",
+    "howToDescription": "Usa il sospiro fisiologico per alleviare lo stress delle feste in 30 secondi.",
+    "howToSteps": [
+      {
+        "name": "Riconosci lo stress",
+        "text": "Accorgiti di quando sale la tensione: stringi la mascella, irrigidisci le spalle, i pensieri corrono o ti viene da sbottare."
+      },
+      {
+        "name": "Prima inspirazione",
+        "text": "Inspira a fondo dal naso e riempi i polmoni all'80-90% circa. Lascia che l'addome si espanda."
+      },
+      {
+        "name": "Seconda inspirazione, più breve",
+        "text": "Senza espirare, inspira di nuovo dal naso, più brevemente, per riempire del tutto i polmoni."
+      },
+      {
+        "name": "Espirazione lunga",
+        "text": "Espira lentamente e completamente dalla bocca. Espira più a lungo di quanto durino le due inspirazioni insieme."
+      },
+      {
+        "name": "Ripeti se serve",
+        "text": "Spesso basta un sospiro per provare sollievo subito. Fanne 2-3 se hai bisogno di riprenderti del tutto."
+      }
+    ]
+  }
+}

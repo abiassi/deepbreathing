@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type { InsomniaPageContent } from "../types";
 
 import publication from "../publication.json";
@@ -9,7 +11,7 @@ export type InsomniaContentLocale =
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 const contentLoaders = {
   "de-de": () =>
@@ -27,7 +29,7 @@ const contentLoaders = {
 type Publication = {
   expectedMessages: number;
   locales: Record<
-    InsomniaContentLocale,
+    Exclude<InsomniaContentLocale, PipelineLocaleId>,
     {
       publishable: boolean;
       resolvedMessages: number;
@@ -39,6 +41,8 @@ type Publication = {
 export async function loadInsomniaContent(
   locale: InsomniaContentLocale,
 ): Promise<InsomniaPageContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "insomnia-4-7-8", "page");
+
   const coverage = (publication as Publication).locales[locale];
   if (
     !coverage.publishable ||

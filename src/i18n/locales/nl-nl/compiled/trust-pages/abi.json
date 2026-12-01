@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "title": "De oprichter van Deep Breathing Exercises",
+    "description": "Lees hoe een fotograaf vanuit de eigen dagelijkse ademhalingsoefeningen een gratis visuele timer bouwde en Deep Breathing Exercises begon.",
+    "socialTitle": "De oprichter van Deep Breathing Exercises",
+    "socialDescription": "Ik ben fotograaf en oprichter. Ik bouwde deze site om de ademhalingstechnieken die ik dagelijks gebruik gratis visueel te begeleiden.",
+    "twitterTitle": "Over de oprichter",
+    "twitterDescription": "Ik maakte deze site voor gratis visuele begeleiding bij de ademhalingstechnieken die ik dagelijks gebruik."
+  },
+  "hero": {
+    "imageAlt": "De oprichter van Deep Breathing Exercises",
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "De oprichter van Deep Breathing Exercises",
+    "intro": "Ik ben de oprichter en werk als fotograaf. Ik bouwde deze site voor de ademhalingstechnieken die ik elke dag gebruik."
+  },
+  "story": {
+    "family": "Ik groeide op in een familie die mediteerde. Pas later ging ik bewuster met breathwork aan de slag. Toen merkte ik hoe praktisch de oefeningen in het dagelijks leven zijn. Ze hebben me ook enorm geholpen in mijn werk als fotograaf.",
+    "visualizer": "Ik zocht de oefeningen uit en zette ze voor mezelf op een rij. Een hulpmiddel dat je door elke oefening loodst leek me praktischer dan eindeloos zoeken tussen YouTube-video's en onduidelijke websites.",
+    "hope": "Ik hoop dat je net zo veel aan deze site hebt als ik."
+  },
+  "elsewhere": {
+    "title": "Waar je me nog meer vindt",
+    "personalSite": "Mijn persoonlijke website (los van dit project) →",
+    "linkedin": "LinkedIn →",
+    "twitter": "X / Twitter →"
+  },
+  "methodology": {
+    "title": "Methodologie",
+    "intro": "Ik onderzoek elke techniek op deze site volgens dezelfde stappen.",
+    "steps": {
+      "coverage": {
+        "title": "Kiezen welke technieken we behandelen",
+        "body": "We kiezen technieken die mensen opzoeken en beoefenen: box breathing, de 4-7-8-ademhaling, coherente ademhaling, de fysiologische zucht, Wim Hof-ademhaling, pranayama en technieken uit de COPD-zorg zoals ademen met getuite lippen en de Buteyko-methode. Ook kijken we waarvoor mensen ze gebruiken, zoals bij angst, om te slapen, voor focus en voor hun bloeddruk."
+      },
+      "lineage": {
+        "title": "De oorsprong achterhalen",
+        "beforeBook": "We zoeken uit wie de techniek bedacht. Mark Divine bij box breathing, Andrew Weil bij de 4-7-8-ademhaling, Wim Hof bij zijn methode en Konstantin Buteyko bij de zijne. Bij oudere yogaoefeningen noemen we de vroegste bron die we kunnen vinden (de 15e-eeuwse",
+        "bookTitle": "Hatha Yoga Pradipika",
+        "afterBook": "voor nadi shodhana en kapalabhati). Als er geen aanwijsbare bedenker is, zoals bij ademen met getuite lippen of buikademhaling, zeggen we dat."
+      },
+      "research": {
+        "title": "Het onderzoek opzoeken",
+        "body": "We zoeken in PubMed, DOI-registers en Cochrane. We geven voorrang aan systematische reviews en gerandomiseerd gecontroleerd onderzoek. Onderzoek naar werkingsmechanismen, zoals onderzoek bij muizen, duiden we aan als zodanig, zodat het niet voor klinisch bewijs wordt aangezien."
+      },
+      "verification": {
+        "title": "Alle bronnen nalopen",
+        "body": "We openen en controleren elke bronlink voordat de pagina online gaat. Is een studie alleen betaald toegankelijk, dan linken we naar de gratis versie in PubMed Central."
+      },
+      "evidence": {
+        "title": "Onze formulering afstemmen op het bewijs",
+        "body": "Als het bewijs sterk is, schrijven we dat rechtstreeks. Bij kleine studies zeggen we bijvoorbeeld ‘onderzoek wijst erop’. We vermelden ook zwak of omstreden bewijs en studies die geen effect vonden. Voor je stemming werkt de Wim Hof-methode niet beter dan langzaam ademen. Ook levert de vernauwing van je keel bij ujjayi-ademhaling geen betere baroreflex op dan gewoon langzaam ademen."
+      },
+      "sources": {
+        "title": "Bronnen plaatsen waar je ze nodig hebt",
+        "body": "We verwijzen per pagina naar één tot drie collegiaal getoetste publicaties. De link staat in de zin waarop het onderzoek betrekking heeft. Je kunt rechtstreeks doorklikken naar de studie, zonder voetnoten of literatuurlijst."
+      }
+    },
+    "disclaimer": "Ik ben geen zorgverlener. Heb je een medische aandoening? Overleg met je arts voordat je aan een nieuwe ademhalingsoefening begint.",
+    "policyLink": "Lees het volledige redactionele beleid →"
+  },
+  "contact": {
+    "title": "Neem contact op",
+    "beforeEmail": "Een fout gevonden of een idee voor een functie? Stuur een bericht naar",
+    "email": "hi@abiassi.com",
+    "afterEmail": ". Je bericht komt rechtstreeks bij mij terecht."
+  },
+  "footer": {
+    "about": "Over deze site",
+    "editorialPolicy": "Redactioneel beleid",
+    "techniques": "Technieken",
+    "guides": "Gidsen",
+    "embed": "Insluiten",
+    "privacy": "Privacy"
+  }
+}

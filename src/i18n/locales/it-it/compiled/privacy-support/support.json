@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "title": "Assistenza | Esercizi di respirazione profonda",
+    "description": "Ricevi assistenza per Esercizi di respirazione profonda. Contattaci per domande sull'app, sul tuo account o sulla cancellazione dei dati.",
+    "socialTitle": "Assistenza — Esercizi di respirazione profonda",
+    "socialDescription": "Ricevi assistenza per Esercizi di respirazione profonda.",
+    "twitterTitle": "Assistenza — Esercizi di respirazione profonda",
+    "twitterDescription": "Ricevi assistenza per Esercizi di respirazione profonda.",
+    "imageAlt": "Assistenza"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "current": "Assistenza"
+  },
+  "hero": {
+    "eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "title": "Assistenza",
+    "intro": "Siamo felici di aiutarti. Scrivici per qualsiasi domanda sull'app, sul tuo account o sui tuoi dati."
+  },
+  "contact": {
+    "title": "Contatti",
+    "emailBefore": "Scrivici a",
+    "emailAddress": "support@deepbreathingexercises.com",
+    "emailAfter": "e ti risponderemo entro un giorno lavorativo.",
+    "teamBefore": "Puoi anche contattare il team tramite",
+    "darkmatterLabel": "Amorim Abiassi Ferreira"
+  },
+  "commonQuestions": {
+    "title": "Domande frequenti",
+    "account": {
+      "question": "Ho bisogno di un account?",
+      "answer": "No. L'app funziona senza account. Sessioni, statistiche e impostazioni vengono salvate localmente sul dispositivo. Crea un account solo se vuoi sincronizzare i dati tra più dispositivi."
+    },
+    "deletion": {
+      "question": "Come elimino il mio account?",
+      "beforeAction": "Nell'app, apri il menu dell'account. Sul sito web, apri «La tua pratica» e scorri fino in fondo. Poi scegli",
+      "action": "Elimina l'account.",
+      "afterAction": "Ti invieremo un link di conferma via email. Il tuo account e i dati della pratica sincronizzati saranno eliminati definitivamente solo dopo che avrai confermato l'eliminazione tramite quel link."
+    },
+    "data": {
+      "question": "I miei dati sulla respirazione vengono condivisi?",
+      "bodyBeforeLink": "No. I dati delle sessioni sono conservati sul dispositivo. Se crei un account, le statistiche delle sessioni vengono sincronizzate sui nostri server per mantenere la continuità tra dispositivi. Non vendiamo i dati. Consulta la nostra",
+      "linkLabel": "Informativa sulla privacy",
+      "bodyAfterLink": "per tutti i dettagli."
+    },
+    "audio": {
+      "question": "Perché l'audio continua a essere riprodotto quando blocco lo schermo?",
+      "answer": "È una scelta intenzionale. L'app mantiene attivi i segnali audio così puoi respirare a occhi chiusi con il telefono in tasca. Puoi disattivare l'audio dalle impostazioni dell'app."
+    },
+    "medical": {
+      "question": "È un'app medica?",
+      "answer": "No. Esercizi di respirazione profonda offre sessioni guidate basate su tecniche consolidate. Non è un dispositivo medico e non diagnostica, cura né previene alcuna condizione. Se hai problemi di salute, consulta un professionista sanitario prima di iniziare una nuova pratica di respirazione."
+    }
+  },
+  "safety": {
+    "title": "Respirazione Wim Hof — nota di sicurezza",
+    "body": "La sequenza di respirazione Wim Hof prevede iperventilazione intenzionale e trattenimento del respiro. Non trattenere il respiro in acqua o vicino all'acqua. Fermati se avverti vertigini o stordimento. Consulta un medico prima di iniziare se hai problemi cardiovascolari o respiratori oppure sei in gravidanza."
+  },
+  "backLink": "Torna al visualizzatore →"
+}

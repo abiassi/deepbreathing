@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "locale": "it-it",
+  "terms": {
+    "Breathing exercise": {
+      "preferredTranslation": "esercizio di respirazione"
+    },
+    "Breathwork": {
+      "preferredTranslation": "pratiche di respirazione"
+    },
+    "Inhale": {
+      "preferredTranslation": "inspirare"
+    },
+    "Exhale": {
+      "preferredTranslation": "espirare"
+    },
+    "Breath hold": {
+      "preferredTranslation": "trattenere il respiro"
+    },
+    "Box breathing": {
+      "preferredTranslation": "respirazione quadrata"
+    },
+    "4-7-8 breathing": {
+      "preferredTranslation": "respirazione 4-7-8"
+    },
+    "Coherent breathing": {
+      "preferredTranslation": "respirazione coerente"
+    },
+    "Physiological sigh": {
+      "preferredTranslation": "sospiro fisiologico"
+    },
+    "Belly breathing": {
+      "preferredTranslation": "respirazione diaframmatica"
+    },
+    "Pursed-lip breathing": {
+      "preferredTranslation": "respirazione a labbra socchiuse"
+    },
+    "Breath of fire": {
+      "preferredTranslation": "respiro di fuoco"
+    },
+    "Wim Hof breathing": {
+      "preferredTranslation": "metodo Wim Hof"
+    },
+    "Nadi Shodhana": {
+      "preferredTranslation": "respirazione a narici alternate (Nadi Shodhana)"
+    },
+    "Ujjayi breathing": {
+      "preferredTranslation": "respirazione Ujjayi"
+    },
+    "Buteyko breathing": {
+      "preferredTranslation": "metodo Buteyko"
+    },
+    "Tummo breathing": {
+      "preferredTranslation": "respirazione Tummo"
+    }
+  }
+}

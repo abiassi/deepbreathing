@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type {
   DurationContentLocale,
   DurationContentRoute,
@@ -81,7 +83,7 @@ type Coverage = {
   coverage: Record<
     DurationContentRoute,
     Record<
-      DurationContentLocale,
+      Exclude<DurationContentLocale, PipelineLocaleId>,
       {
         publishable: boolean;
         resolvedMessages: number;
@@ -96,6 +98,8 @@ export async function loadDurationContent(
   route: DurationContentRoute,
   locale: DurationContentLocale,
 ): Promise<DurationExercisePageContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "duration-exercises", route);
+
   const coverage = publication as Coverage;
   const localeCoverage = coverage.coverage[route]?.[locale];
   if (

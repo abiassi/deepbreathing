@@ -1,0 +1,252 @@
+{
+  "content": {
+    "slug": "focus",
+    "mode": "Coherent Breathing",
+    "breathingPageSlug": "coherent",
+    "hero": {
+      "title": "Andningsövningar för fokus – vad vet vi om 40 % bättre koncentration?",
+      "subtitle": "Prova koherent andning i 5 minuter innan du börjar med något som kräver koncentration.",
+      "intro": "Du sätter dig för att jobba, läser om samma stycke och tappar tråden när nästa notis dyker upp. Koherent andning ger dig en jämn rytm att följa en stund så att du kan rikta tillbaka uppmärksamheten mot det du ska göra."
+    },
+    "meta": {
+      "title": "Andningsövningar för fokus – 40 % bättre på 5 min om dagen?",
+      "description": "Andningsövningar för fokus när du tappar tråden var 30:e sekund. Prova koherent andning i 5 minuter och läs om påståendet om 40 % bättre fokus.",
+      "ogTitle": "Koherent andning – vad vet vi om 40 % bättre fokus?",
+      "ogDescription": "Prova koherent andning i 5 minuter före en uppgift som kräver koncentration. Hur välgrundat är påståendet om 40 % bättre fokus?",
+      "twitterTitle": "Koherent andning – vad vet vi om 40 % bättre fokus?",
+      "twitterDescription": "Prova koherent andning i 5 minuter inför en uppgift som kräver koncentration. Följ den visuella guiden och läs om forskningen.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-07",
+      "dateModified": "2025-12-07"
+    },
+    "keywords": [
+      "andas för fokus och koncentration",
+      "andningstekniker för ADHD",
+      "hur man fokuserar med andningen",
+      "andningsövningar för koncentration",
+      "koherent andning för fokus",
+      "andning inför koncentrerat arbete",
+      "förbättra fokus med andning",
+      "breathwork för koncentration",
+      "andas för mental klarhet",
+      "andning i en takt på 0,1 Hz",
+      "HRV-andning för fokus",
+      "vagal ton och koncentration"
+    ],
+    "problem": {
+      "heading": "Varför är det svårt att koncentrera sig?",
+      "content": "Du kan tappa tråden när du är stressad, har sovit dåligt eller blir avbruten gång på gång. Det kan vara svårt att växla direkt från ett högt tempo till en uppgift som kräver koncentration. En kort andningspaus ger dig tid att stanna upp inför nästa uppgift.",
+      "symptoms": [
+        "Läser om samma stycke flera gånger utan att förstå",
+        "Kan inte arbeta mer än 10-15 minuter innan du behöver en paus",
+        "Tanken vandrar ständigt, även under viktiga uppgifter",
+        "Fysisk rastlöshet, kan inte sitta still",
+        "Trött i huvudet men på helspänn i kroppen",
+        "Det tar timmar att utföra uppgifter som bör ta 30 minuter",
+        "Överväldigad av beslutströtthet och enkla val",
+        "Kontrollerar ständigt telefon, e-post eller aviseringar"
+      ]
+    },
+    "solution": {
+      "heading": "Koherent andning för fokus – en rytm kring 0,1 Hz",
+      "content": "Koherent andning innebär att du andas långsamt och jämnt, till exempel 5 andetag per minut. Inom forskning om andningsstyrd pulsvariation studeras ofta frekvenser kring 0,1 Hz. Läs mer om [långsam andning och koncentration](https://doi.org/10.1007/s41465-021-00218-3).",
+      "whyThisPattern": "Runt 0,1 Hz kan svängningar i puls och blodtryck samverka med andningen. Den rytm som passar bäst varierar. Prova till exempel 5 andetag per minut om du kan följa den takten utan att anstränga dig."
+    },
+    "science": {
+      "heading": "Varför koherent andning fungerar för fokus",
+      "points": [
+        {
+          "mechanism": "Variation i tid mellan hjärtslagen (HRV)",
+          "explanation": "HRV beskriver hur tiden mellan hjärtslagen varierar. Lugn andning, till exempel 5 andetag per minut, kan öka variationen under passet. En högre siffra betyder inte i sig att du koncentrerar dig bättre."
+        },
+        {
+          "mechanism": "Andningsrytm och uppmärksamhet",
+          "explanation": "När du följer en långsam rytm, till exempel 5 andetag per minut, får du något konkret att rikta uppmärksamheten mot. En upplevelse av bättre fokus visar inte i sig att hjärnan får mer syre."
+        },
+        {
+          "mechanism": "Alfavågor och avslappnad vakenhet",
+          "explanation": "Vid EEG-mätningar kallas aktivitet kring 8–12 Hz för alfavågor. Sådan aktivitet kan förekomma när man är vaken men avslappnad. Det finns ingen särskild hjärnrytm du behöver försöka uppnå under övningen."
+        },
+        {
+          "mechanism": "Balanserar det autonoma nervsystemet",
+          "explanation": "Puls och andning påverkas av det autonoma nervsystemet. En lugn rytm kan kännas behaglig inför en uppgift som kräver uppmärksamhet. Hur lätt det sedan är att fokusera beror på flera saker, bland annat sömn och stress."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Gör det bekvämt för dig",
+          "instruction": "Rensa din arbetsyta från distraktioner. Stäng webbläsarflikar, tysta telefonen, sätt på brusreducerande hörlurar om det behövs. Sitt upprätt i en stol med båda fötterna på golvet, hållningen har betydelse för andningsmekanik och vakenhet.",
+          "timing": "1 minut"
+        },
+        {
+          "name": "Starta visuell guide",
+          "instruction": "Ställ in guiden på 5 andetag per minut. Andas in i 6 sekunder och ut i 6 sekunder om det känns bekvämt. Följ cirkeln i din egen takt.",
+          "timing": "30 sekunder att ställa in"
+        },
+        {
+          "name": "Andas genom näsan",
+          "instruction": "Andas långsamt in genom näsan i 6 sekunder, låt magen expandera. Andas ut långsamt genom näsan i 6 sekunder, låt magen falla. Andningen ska vara avslappnad, inte tvingad. Fokusera på jämnt, kontinuerligt luftflöde, inga pauser mellan inandning och utandning.",
+          "timing": "6 sekunder in, 6 sekunder ut"
+        },
+        {
+          "name": "Hitta din rytm",
+          "instruction": "För den första minuten, följ bara den visuella guiden och hitta rytmen. Oroa dig inte för perfekt teknik, fokusera på konsistens. Din andning kommer naturligt att fördjupas och jämnas ut när du fortsätter.",
+          "timing": "Första 1-2 minuterna"
+        },
+        {
+          "name": "Ange koherens",
+          "instruction": "Efter 2-3 minuter kommer du att känna en förändring: andningen blir lätt, ditt sinne tystnar, du känner dig \"centrerad\". Detta är koherens. Ditt hjärta, hjärna och nervsystem är synkroniserade. Stanna med detta i minst 5 minuter totalt.",
+          "timing": "5-10 minuter totalt"
+        },
+        {
+          "name": "Övergång till arbete",
+          "instruction": "När du är klar, hoppa inte direkt till din uppgift. Ta 30 sekunder för att sätta en tydlig avsikt: \"Under de kommande 90 minuterna kommer jag bara fokusera på [specifik uppgift].\" Börja sedan. Koherenstillståndet kommer att fortsätta i 60-120 minuter.",
+          "timing": "30 sekunder"
+        },
+        {
+          "name": "Använd som en återställning mellan uppgifter",
+          "instruction": "Mellan djupa arbetsblock, använd 2-3 minuters koherent andning för att återställa. Detta förhindrar beslutströtthet och bibehåller hög prestanda över flera sessioner.",
+          "timing": "2-3 minuter mellan blocken"
+        }
+      ],
+      "tips": [
+        "Gör detta INNAN du behöver fokusera, inte efter att du redan har tappat det. Det är ett proaktivt verktyg, inte reaktivt",
+        "Minst 5 minuter för att nå koherens; 10 minuter är idealiskt för maximal effekt",
+        "Vissa människor föredrar 5,5 andetag/min (5,5 sekunders inandning, 5,5 sekunders utandning), experimentera för att hitta din resonansfrekvens",
+        "Näsandning är kritisk, munandning ger inte samma HRV-svar",
+        "Konsekvens betyder mer än varaktighet: 5 minuter dagligen slår 30 minuter en gång i veckan",
+        "Använd detta innan: skriva, koda, plugga, skapande, viktiga möten, svåra samtal"
+      ]
+    },
+    "references": [
+      {
+        "title": "Hjärtfrekvensvariabilitet Biofeedback och kognitiv prestation",
+        "source": "Applied Psychophysiology and Biofeedback (Lehrer et al., 2003)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14564906/",
+        "summary": "Grundläggande forskning som visar att HRV biofeedback-träning (koherent andning vid resonansfrekvens) förbättrar uppmärksamhet, arbetsminne och kognitiv flexibilitet."
+      },
+      {
+        "title": "Respiratorisk sinusarytmi och kognitiv prestation",
+        "source": "Biological Psychology (Joseph et al., 2005)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15922490/",
+        "summary": "Studie som visar att individer med högre respiratorisk sinusarytmi (RSA, en komponent av HRV) visar bättre prestationer på kognitiva uppgifter som kräver ihållande uppmärksamhet."
+      },
+      {
+        "title": "Effekten av diafragmaandning på uppmärksamhet, negativ påverkan och stress",
+        "source": "Frontiers in Psychology (Ma et al., 2017)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28626434/",
+        "summary": "8-veckors studie som visar att träning med långsam diafragmaandning förbättrade varaktig uppmärksamhet och minskade negativ påverkan hos unga vuxna."
+      },
+      {
+        "title": "Hjärtfrekvensvariabilitet och kognitiv funktion",
+        "source": "Cleveland Clinic Journal of Medicine",
+        "url": "https://www.ccjm.org/content/86/Suppl_1/S35",
+        "summary": "Medicinsk översikt som förklarar förhållandet mellan HRV och verkställande funktion, inklusive uppmärksamhet, beslutsfattande och känslomässig reglering."
+      },
+      {
+        "title": "Resonansfrekvensandning: En vetenskapsbaserad guide",
+        "source": "HRV4Training",
+        "url": "https://www.hrv4training.com/blog/resonance-frequency-breathing-a-science-based-guide",
+        "summary": "Praktisk översikt av resonansfrekvensandningsforskning och protokoll för att förbättra HRV och prestanda."
+      }
+    ],
+    "disclaimer": "Andningstekniken ersätter inte medicinsk behandling vid tillstånd som ADHD. Om du länge har haft svårt att koncentrera dig, lätt blir distraherad eller har svårt att planera och få saker gjorda, kontakta en läkare eller psykolog för bedömning. Koherent andning kan vara ett komplement till läkemedel eller terapi när sådan behandling behövs.",
+    "relatedTechnique": {
+      "slug": "coherent",
+      "callToAction": "Öva med den fullständiga koherenta visuell guide och lär dig det kompletta HRV-optimeringsprotokollet"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "meditation",
+        "teaser": "Vill du fördjupa din meditationsövning? Koherent andning är den perfekta ingången för nybörjare"
+      },
+      {
+        "slug": "anxiety",
+        "teaser": "Förstör ångest din koncentration? Prova fyrkantsandning för akut stressavlastning"
+      },
+      {
+        "slug": "huberman",
+        "teaser": "De exakta andningsprotokollen Huberman använder innan djupt arbete och ihållande fokussessioner."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Hur skiljer sig detta från fyrkantsandning för fokus?",
+        "answer": "Fyrkantsandning (4-4-4-4 med håll) är bra för akut stresslindring och lugnande ångest, men den är inte optimerad för ihållande fokus. Koherent andning (6-6 utan uppehåll) riktar sig specifikt mot 0,1 Hz resonansfrekvensen som maximerar HRV och kognitiva prestanda. Fyrkantsandning är som en snabb stressåterställning; koherent andning är som att trimma hela ditt nervsystem för djupt arbete. Använd fyrkantsandning när du är orolig; använd koherent andning när du behöver fokusera."
+      },
+      {
+        "question": "Kan koherent andning hjälpa till med ADHD?",
+        "answer": "Forskning tyder på ja, men med förbehåll. Studier visar att HRV-biofeedbackträning (som inkluderar koherent andning) förbättrar uppmärksamheten och minskar impulsiviteten hos personer med ADHD. Det är dock inte en ersättning för medicinering eller beteendeterapi. Det är ett kompletterande verktyg. Om du har ADHD behöver du sannolikt: (1) Daglig koherent andningsövning (10-20 min/dag). (2) Läkemedel om ordinerats. (3) Beteendestrategier (tidsblockering, extern struktur). (4) Motion och sömnoptimering. Enbart andning kommer inte att \"fixa\" ADHD, men det kan hjälpa."
+      },
+      {
+        "question": "Hur länge håller fokushöjningen efter att jag slutat andas?",
+        "answer": "Du kan prova 5–10 minuters koherent andning, till exempel före ett arbetsblock, efter lunch eller när du vill varva ner efter jobbet. Effekten kan variera. Uppgifter om 60–120 minuters effekt, eller upp till 2 timmar, gäller inte alla. Om du tycker att övningen hjälper kan du prova den 2–3 gånger om dagen."
+      },
+      {
+        "question": "Jag somnar när jag gör det här. Hur håller jag mig alert?",
+        "answer": "Tre lösningar: (1) Sitt upprätt i en stol, varken liggande eller tillbakalutad, hållningen signalerar ditt nervsystem för vakenhet. (2) Gör detta INNAN du är utmattad. Om du är sömnlös kommer ingen andningsteknik att kompensera; ta en tupplur istället. (3) Håll ögonen öppna och fokuserade på den visuella guiden. Detta engagerar din visuella cortex och förhindrar dåsighet. Om du konsekvent somnar är det ett tecken på att du behöver mer sömn, inte mer andningsförmåga."
+      },
+      {
+        "question": "Kan jag göra detta medan jag arbetar, eller måste det vara separat?",
+        "answer": "Gör det INNAN du arbetar, inte under. Koherent andning kräver din fulla uppmärksamhet i 5-10 minuter för att nå resonansfrekvensen och skapa koherens. Att försöka multitaska motverkar syftet. Tänk på det som att slipa en kniv innan du hackar grönsaker. Du stannar, slipar och hugger sedan med ett vasst blad. Du andas, når koherens och arbetar sedan med en fokuserad hjärna. Som sagt, när du är erfaren (månaders övning) kan du använda en modifierad version under lågintensivt arbete (e-post, administratörsuppgifter) för att behålla lugnet."
+      },
+      {
+        "question": "Vilken är den optimala tiden på dagen att göra detta för att fokusera?",
+        "answer": "Du kan öva vid tre tillfällen. (1) På morgonen (7–9 före middag), prova 10 minuter innan ditt mest koncentrationskrävande arbete. Kortisolnivån är naturligt högre på morgonen. En jämn andningsrytm kan hjälpa dig att samla tankarna. (2) Efter lunch (1–3 på eftermiddagen), ta en paus på 5 minuter när du känner dig trött. (3) Inför en krävande uppgift, prova 5–10 minuter före ett framträdande, ett svårt samtal eller ett kreativt arbete. Om övningen gör dig pigg kan du lägga den tidigare på dagen i stället för precis före läggdags."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.use-case.breadcrumb-use-cases": "Övningar för olika behov",
+    "chrome.use-case.share-with-someone": "Dela med någon",
+    "chrome.use-case.important": "Viktigt",
+    "chrome.use-case.problem": "Vad händer i kroppen?",
+    "chrome.use-case.common-symptoms": "Vanliga symtom",
+    "chrome.use-case.solution": "En övning att prova",
+    "chrome.use-case.why-this-technique": "Varför den här tekniken?",
+    "chrome.use-case.start-practicing": "Börja öva →",
+    "chrome.use-case.why-it-works": "Därför kan övningen hjälpa",
+    "chrome.use-case.step-by-step": "Steg för steg",
+    "chrome.use-case.how-to-practice": "Så gör du",
+    "chrome.use-case.pro-tips": "Praktiska tips",
+    "chrome.use-case.research-references": "Forskning och referenser",
+    "chrome.use-case.scientific-sources": "Vetenskapliga källor",
+    "chrome.use-case.faq": "Vanliga frågor",
+    "chrome.use-case.common-questions": "Frågor och svar",
+    "chrome.use-case.more-guides": "Fler andningsguider",
+    "chrome.use-case.learn-more-action": "Läs mer →",
+    "chrome.use-case.in-depth-guides": "Fördjupande guider",
+    "chrome.use-case.read-guide-action": "Läs guiden →",
+    "chrome.use-case.ready-to-practice": "Vill du prova övningen?",
+    "chrome.use-case.start-session": "Starta övningen",
+    "chrome.use-case.visualizer-description": "Följ animationen ovan för att hitta rytmen och låta kroppen slappna av.",
+    "chrome.use-case.go-to-visualizer": "Till den visuella guiden →",
+    "chrome.use-case.try-coherent-app": "Prova appen för koherent andning →",
+    "chrome.use-case.hero-share-text": "Prova övningen i koherent andning och läs om påståendet om 40 % bättre fokus.",
+    "chrome.use-case.learn-box-breathing": "Läs mer om koherent andning →",
+    "chrome.use-case.box-breathing-name": "Koherent andning",
+    "chrome.use-case.related-meditation-title": "Andningsmeditation för nybörjare med koherent andning",
+    "chrome.use-case.related-anxiety-title": "Andningsövningar vid ångest – prova fyrkantsandning i 60 sekunder",
+    "chrome.use-case.related-huberman-title": "Hubermans andningsövningar"
+  }
+}

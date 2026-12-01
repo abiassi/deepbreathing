@@ -1,10 +1,12 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export type PrivacySupportLocale =
   | "de-de"
   | "es-es"
   | "fr-fr"
   | "ja-jp"
   | "pt-br"
-  | "it-it";
+  | "it-it" | PipelineLocaleId;
 
 export interface PrivacyContent {
   readonly metadata: PageMetadataContent;

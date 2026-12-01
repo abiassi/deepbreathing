@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type {
   ResonanceRouteClientMessages,
   Rw02RouteClientLocale,
@@ -75,7 +77,7 @@ type Publication = {
     {
       messagesPerLocale: number;
       locales: Record<
-        Rw02RouteClientLocale,
+        Exclude<Rw02RouteClientLocale, PipelineLocaleId>,
         {
           publishable: boolean;
           resolvedMessages: number;
@@ -113,6 +115,8 @@ export async function loadRw02RouteClientMessages(
   route: Rw02RouteClientRoute,
   locale: Rw02RouteClientLocale,
 ): Promise<ResonanceRouteClientMessages> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "rw02-route-client", route);
+
   const manifest = publication as Publication;
   const routeCoverage = manifest.routes[route];
   const localeCoverage = routeCoverage?.locales[locale];
