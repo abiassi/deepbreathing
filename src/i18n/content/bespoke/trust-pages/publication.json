@@ -90,14 +90,14 @@
           "sha256": "931faf850f81f09b7403bbfc929a830ce96f6b02e1c012c51e95deac1c8255fd"
         },
         "ja-jp": {
-          "binding": 10,
-          "bytes": 6145,
+          "binding": 9,
+          "bytes": 6115,
           "catalog": 41,
           "path": "messages/ja-jp/editorialPolicy.json",
           "publishable": true,
-          "replacement": 1,
+          "replacement": 2,
           "resolvedMessages": 52,
-          "sha256": "00554404f5f920b431b10cea1e82f703c8d66230efe4b0db9b3cbcd7d0b2b665"
+          "sha256": "64d7d03880a611e049ca81e69ccd88330c78cb458690818692dd9ff2e33899e8"
         },
         "pt-br": {
           "binding": 10,

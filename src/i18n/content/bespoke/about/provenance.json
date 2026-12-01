@@ -508,14 +508,14 @@
         "status": "route-catalog-equivalent"
       },
       "metadata.socialTitle": {
-        "catalogRoute": "/about",
+        "reason": "Use the site's localized name in the Japanese About sharing title and image.",
         "sourceHash": "4e5bdc7a82d56e9d41f3322188b414d7d000d2c84dc590a2de5e34f903696b40",
-        "status": "route-catalog-equivalent"
+        "status": "repo-reviewed-replacement"
       },
       "metadata.title": {
-        "catalogRoute": "/about",
+        "reason": "Give the Japanese About page a complete title with the site's localized name.",
         "sourceHash": "4e5bdc7a82d56e9d41f3322188b414d7d000d2c84dc590a2de5e34f903696b40",
-        "status": "route-catalog-equivalent"
+        "status": "repo-reviewed-replacement"
       },
       "sections.credits.abiassi": {
         "catalogRoute": "/about",
