@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { BreatheIndexContent } from "@/i18n/content/bespoke/breathe-index/types";
 import type { NativeRouteRenderContext } from "@/i18n/render-context";
@@ -31,18 +32,18 @@ export function createBreatheIndexMetadataFromContent(
   content: BreatheIndexContent,
   canonicalPath = sourceRoute,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const alternates = buildNativeAlternates(siteUrl, canonicalPath);
   const ogImageUrl = createOgImagePath(content.metadata.socialTitle);
 
   return {
     metadataBase: new URL(siteUrl),
     title: content.metadata.title,
     description: content.metadata.description,
-    alternates: { canonical: canonicalUrl },
+    alternates,
     openGraph: {
       title: content.metadata.socialTitle,
       description: content.metadata.socialDescription,
-      url: canonicalUrl,
+      url: alternates.canonical,
       type: "website",
       images: [{
         url: ogImageUrl,

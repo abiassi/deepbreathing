@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import sourceContent from "@/i18n/content/bespoke/home/source.json";
 import type { HomePageContent } from "@/i18n/content/bespoke/home/types";
 import type { ModeName } from "@/components/resonance/types";
 import { ResonanceClient as Resonance } from "@/components/resonance/resonance-client";
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 
 import { HomePage } from "./home-page";
 
 const englishContent = sourceContent as unknown as HomePageContent;
+
+export const metadata: Metadata = {
+  alternates: buildNativeAlternates(englishContent.site.baseUrl, "/"),
+};
 
 export default function EnglishHomePage() {
   return (
