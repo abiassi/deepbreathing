@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | 🔄 Implemented |
 | 2026-11-09 | [Retire MassTranslate Proxy Mode and Cache-Warming Cron](#2026-11-09-retire-masstranslate-proxy-mode-and-cache-warming-cron) | ✅ Success (production-verified 2026-11-09) |
 | 2026-09-08 | [Italian pilot and translation corrections](#2026-09-08-italian-pilot-and-translation-corrections) | ⚪ Inconclusive (day-56 review 2026-11-09: 5 GSC clicks, 3 session starters) |
 | 2026-08-30 | [Agent-Handoff Discoverability + Attribution](#2026-08-30-agent-handoff-discoverability--attribution) | 🔄 Implemented in PR [#72](https://github.com/Darkmatter-AI/deepbreathing/pull/72) — production verification pending |
@@ -95,6 +96,18 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Restore reciprocal English hreflang
+
+**Hypothesis.** When English and localized pages emit the same route-specific hreflang set, search engines can follow reciprocal links between canonical language variants.
+
+**Baseline.** `pnpm seo:audit` reported 55 `hreflang-missing-return` errors. The affected English pages emitted a canonical link and omitted HTML hreflang, while the localized pages linked back to English.
+
+**Pre-committed success criteria.** A production-mode build reports zero `hreflang-missing-return`, other `hreflang-*`, and `non-self-canonical` errors. All 55 affected English pages match the sitemap's hreflang sets, including the route-specific Italian rollout. The home canonical, `en-US`, and `x-default` use the same URL in HTML and the sitemap. English-only and noindex English pages emit zero hreflang tags.
+
+**Implementation.** English and localized metadata share the route publication policy. The sitemap uses the bare origin for the homepage to match Next.js HTML. [Implementation commit](https://github.com/Darkmatter-AI/deepbreathing/commit/ae56ca56979a9cf4e78874fe407587c31a2aab45).
+
+**Measure after 2026-12-15.** Once the fix is deployed, compare live canonical and hreflang tags with the sitemap and apply the criteria above.
 
 ### 2026-11-09: Retire MassTranslate Proxy Mode and Cache-Warming Cron
 
