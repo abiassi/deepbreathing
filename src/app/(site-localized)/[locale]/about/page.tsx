@@ -5,19 +5,13 @@ import {
   AboutPage,
   createAboutMetadataFromContent,
 } from "@/app/(site-en)/about/about-page";
-import {
-  TRANSLATED_LOCALES,
-  buildHreflangAlternates,
-  getLocaleByPrefix,
-  localizePathname,
-} from "@/i18n";
+import { TRANSLATED_LOCALES, getLocaleByPrefix, localizePathname } from "@/i18n";
 import {
   loadAboutContent,
   type AboutContentLocale,
 } from "@/i18n/content/bespoke/about/server/load-about-content";
 import type { NativeRouteRenderContext } from "@/i18n/render-context";
 import {
-  getNativeAvailableLocales,
   getNativeLocalizedRoutePaths,
   isNativeRoutePreviewable,
   isNativeRoutePublished,
@@ -25,7 +19,6 @@ import {
 import { resolveNativeI18nMode } from "@/i18n/serving-mode";
 
 const sourceRoute = "/about";
-const siteUrl = "https://deepbreathingexercises.com";
 
 export const dynamicParams = false;
 
@@ -65,19 +58,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const request = resolveAboutRequest(await params);
   const content = await loadAboutContent(request.contentLocale);
-  const metadata = createAboutMetadataFromContent(content, request.canonicalPath);
-
-  return {
-    ...metadata,
-    alternates: {
-      canonical: new URL(request.canonicalPath, siteUrl).toString(),
-      languages: buildHreflangAlternates(
-        siteUrl,
-        request.canonicalPath,
-        getNativeAvailableLocales(sourceRoute, request.linkMode),
-      ),
-    },
-  };
+  return createAboutMetadataFromContent(content, request.canonicalPath);
 }
 
 export default async function LocalizedAboutPage({

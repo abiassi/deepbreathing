@@ -7,11 +7,6 @@
       "catalogSourceText": "Deep Breathing Exercises",
       "reason": "The current JSX applies uppercase source presentation while the approved catalog stores the same brand label in title case."
     },
-    "editorialPolicy.metadata.title": {
-      "occurrenceKey": "head:title",
-      "catalogSourceText": "Editorial Policy | Deep Breathing Exercises | Deep Breathing Exercises",
-      "reason": "The crawled title includes the shared layout suffix twice; bind the current route-owned metadata title to that approved head placement without changing English output."
-    },
     "editorialPolicy.metadata.socialTitle": {
       "occurrenceKey": "head:meta:property:og:title",
       "catalogSourceText": "Our Editorial Policy",
@@ -75,6 +70,28 @@
         "catalogSourceText": "About",
         "catalogTranslationText": "概要",
         "reason": "Use the approved Japanese visible About heading from the preserved /about catalog instead of the untranslated route-footer occurrence."
+      }
+    },
+    "editorialPolicy.metadata.title": {
+      "de-de": {
+        "occurrenceKey": "head:title",
+        "catalogSourceText": "Editorial Policy | Deep Breathing Exercises | Deep Breathing Exercises",
+        "reason": "Bind the complete title to the historical catalog placement, whose English crawl included the layout suffix twice."
+      },
+      "es-es": {
+        "occurrenceKey": "head:title",
+        "catalogSourceText": "Editorial Policy | Deep Breathing Exercises | Deep Breathing Exercises",
+        "reason": "Bind the complete title to the historical catalog placement, whose English crawl included the layout suffix twice."
+      },
+      "fr-fr": {
+        "occurrenceKey": "head:title",
+        "catalogSourceText": "Editorial Policy | Deep Breathing Exercises | Deep Breathing Exercises",
+        "reason": "Bind the complete title to the historical catalog placement, whose English crawl included the layout suffix twice."
+      },
+      "pt-br": {
+        "occurrenceKey": "head:title",
+        "catalogSourceText": "Editorial Policy | Deep Breathing Exercises | Deep Breathing Exercises",
+        "reason": "Bind the complete title to the historical catalog placement, whose English crawl included the layout suffix twice."
       }
     }
   }

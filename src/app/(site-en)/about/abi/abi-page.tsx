@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { AbiPageContent } from "@/i18n/content/bespoke/trust-pages/types";
 import { getLocalizedHomeLabel } from "@/i18n";
@@ -34,21 +35,19 @@ export function createAbiMetadataFromContent(
   content: AbiPageContent,
   canonicalPath = sourceRoute,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const alternates = buildNativeAlternates(siteUrl, canonicalPath);
   const ogImageUrl = createOgImagePath(content.metadata.twitterTitle);
 
   return {
     metadataBase: new URL(siteUrl),
     title: content.metadata.title,
     description: content.metadata.description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    authors: [{ name: "Abi Abiassi", url: canonicalUrl }],
+    alternates,
+    authors: [{ name: "Abi Abiassi", url: alternates.canonical }],
     openGraph: {
       title: content.metadata.socialTitle,
       description: content.metadata.socialDescription,
-      url: canonicalUrl,
+      url: alternates.canonical,
       type: "profile",
       images: [
         {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { AppStorePromotion } from "@/components/app-store-promotion";
 import { FadingHeroTitle } from "@/components/breathe/fading-hero-title";
 import { BREATHING_PATTERNS } from "@/components/resonance/constants";
@@ -25,7 +26,7 @@ export function createPatternMetadataFromContent(
   canonicalPath = `/breathe/${pageContent.slug}`,
   serverMessages?: ProofServerChromeMessages,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, baseUrl).toString();
+  const alternates = buildNativeAlternates(baseUrl, canonicalPath);
   const ogImageUrl = pageContent.meta.ogImage && !pageContent.meta.ogImage.startsWith('og/')
     ? new URL(pageContent.meta.ogImage, baseUrl).toString()
     : new URL(createBreathingOgImagePath(pageContent.slug), baseUrl).toString();
@@ -35,14 +36,12 @@ export function createPatternMetadataFromContent(
     title: pageContent.meta.title,
     description: pageContent.meta.description,
     keywords: pageContent.keywords,
-    alternates: {
-      canonical: canonicalUrl
-    },
+    alternates,
     openGraph: {
       type: "article",
       title: pageContent.meta.ogTitle || pageContent.meta.title,
       description: pageContent.meta.ogDescription || pageContent.meta.description,
-      url: canonicalUrl,
+      url: alternates.canonical,
       images: [
         {
           url: ogImageUrl,

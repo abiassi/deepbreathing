@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { AppStorePromotion } from "@/components/app-store-promotion";
 import { JsonLd } from "@/components/seo/json-ld";
 import sourceContent from "@/i18n/content/bespoke/rw03-app-pages/source/breathing-app.json";
@@ -20,17 +21,17 @@ export function createBreathingAppMetadataFromContent(
   content: BreathingAppContent,
   canonicalPath = sourceRoute,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const alternates = buildNativeAlternates(siteUrl, canonicalPath);
   const ogImageUrl = createOgImagePath(content["metadata.imageAlt"]);
   return {
     metadataBase: new URL(siteUrl),
     title: content["metadata.title"],
     description: content["metadata.description"],
-    alternates: { canonical: canonicalUrl },
+    alternates,
     openGraph: {
       title: content["metadata.socialTitle"],
       description: content["metadata.socialDescription"],
-      url: canonicalUrl,
+      url: alternates.canonical,
       type: "website",
       images: [
         {

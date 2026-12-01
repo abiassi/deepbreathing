@@ -126,6 +126,23 @@
           ]
         }
       }
+    },
+    "editorialPolicy.metadata.title": {
+      "reason": "Remove the repeated Japanese brand suffix inherited from the historical catalog title.",
+      "locales": {
+        "ja-jp": {
+          "translation": "編集方針 | 深呼吸エクササイズ",
+          "evidence": [
+            {
+              "occurrenceKey": "head:title",
+              "catalogRoute": "/about/editorial-policy",
+              "catalogSourceText": "Editorial Policy | Deep Breathing Exercises | Deep Breathing Exercises",
+              "catalogTranslationText": "編集方針 | 深呼吸エクササイズ | 深呼吸エクササイズ",
+              "reason": "Pin the correction to the catalog title containing the repeated brand."
+            }
+          ]
+        }
+      }
     }
   }
 }

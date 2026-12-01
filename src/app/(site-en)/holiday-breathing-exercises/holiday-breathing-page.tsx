@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { JsonLd } from "@/components/seo/json-ld";
 import type {
   HolidayBreathingContent,
@@ -74,7 +75,7 @@ export function createHolidayMetadataFromContent(
   content: HolidayBreathingContent,
   canonicalPath: string,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, baseUrl).toString();
+  const alternates = buildNativeAlternates(baseUrl, canonicalPath);
   const ogImageUrl = createOgImagePath(content.metadata.imageTitle, {
     subtitle: content.metadata.imageSubtitle,
     color: "#38bdf8",
@@ -87,7 +88,7 @@ export function createHolidayMetadataFromContent(
     openGraph: {
       title: content.metadata.socialTitle,
       description: content.metadata.socialDescription,
-      url: canonicalUrl,
+      url: alternates.canonical,
       type: "article",
       images: [
         {
@@ -104,7 +105,7 @@ export function createHolidayMetadataFromContent(
       description: content.metadata.twitterDescription,
       images: [ogImageUrl],
     },
-    alternates: { canonical: canonicalUrl },
+    alternates,
   };
 }
 
