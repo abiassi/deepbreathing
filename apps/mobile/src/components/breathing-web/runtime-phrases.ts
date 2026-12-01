@@ -1,3 +1,7 @@
+import type { ModeName } from "./types";
+
+import { PIPELINE_MODE_LABELS, PIPELINE_RUNTIME_LOCALE_ALIASES, PIPELINE_RUNTIME_PHRASES } from "./runtime-phrases-pipeline";
+
 export type RuntimePhraseKey =
   | 'session.ready_to_start'
   | 'session.paused'
@@ -413,6 +417,7 @@ const JA: LocaleTable = {
 };
 
 const CATALOG: Record<string, LocaleTable> = {
+  ...PIPELINE_RUNTIME_PHRASES,
   en: EN,
   es: ES,
   fr: FR,
@@ -488,15 +493,26 @@ function applyTemplate(template: string, vars?: Record<string, string | number>)
 
 function normalizeLocale(locale: string): string {
   const lower = locale.toLowerCase();
-  if (CATALOG[lower]) return lower;
+  if (Object.hasOwn(PIPELINE_RUNTIME_LOCALE_ALIASES, lower)) return PIPELINE_RUNTIME_LOCALE_ALIASES[lower];
+  if (Object.hasOwn(CATALOG, lower)) return lower;
   const base = lower.split('-')[0];
-  return CATALOG[base] ? base : 'en';
+  if (Object.hasOwn(CATALOG, base)) return base;
+  return Object.hasOwn(PIPELINE_RUNTIME_LOCALE_ALIASES, base) ? PIPELINE_RUNTIME_LOCALE_ALIASES[base] : 'en';
+}
+
+export function resolveRuntimeModeLabel(locale: string, mode: ModeName): string {
+  return PIPELINE_MODE_LABELS[normalizeLocale(locale)]?.[mode] ?? mode;
 }
 
 export function detectRuntimeLocale(): string {
   if (typeof window !== 'undefined') {
     const mtLang = (window as any).__MT_CONFIG__?.lang;
     if (mtLang) return normalizeLocale(mtLang);
+
+    const prefix = window.location.pathname.split('/')[1];
+    if (Object.hasOwn(PIPELINE_RUNTIME_LOCALE_ALIASES, prefix) || Object.hasOwn(PIPELINE_RUNTIME_PHRASES, prefix)) {
+      return normalizeLocale(prefix);
+    }
 
     const match = window.location.pathname.match(/^\/([a-z]{2})(?:\/|$)/);
     if (match) return normalizeLocale(match[1]);

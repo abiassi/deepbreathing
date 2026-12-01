@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type {
   TrustPageContentLocale,
   TrustPageContentMap,
@@ -47,7 +49,7 @@ type Coverage = {
     {
       expectedMessages: number;
       locales: Record<
-        TrustPageContentLocale,
+        Exclude<TrustPageContentLocale, PipelineLocaleId>,
         {
           publishable: boolean;
           resolvedMessages: number;
@@ -62,6 +64,8 @@ export async function loadTrustPageContent<K extends TrustPageKey>(
   routeKey: K,
   locale: TrustPageContentLocale,
 ): Promise<TrustPageContentMap[K]> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "trust-pages", routeKey);
+
   const coverage = publication as Coverage;
   const routeCoverage = coverage.routes[routeKey];
   const localeCoverage = routeCoverage?.locales[locale];

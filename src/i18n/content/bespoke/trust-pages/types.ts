@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export const TRUST_PAGE_CONTENT_LOCALES = [
   "de-de",
   "es-es",
@@ -9,7 +11,7 @@ export const TRUST_PAGE_CONTENT_LOCALES = [
 export const TRUST_PAGE_KEYS = ["abi", "editorialPolicy"] as const;
 
 export type TrustPageContentLocale =
-  (typeof TRUST_PAGE_CONTENT_LOCALES)[number];
+  (typeof TRUST_PAGE_CONTENT_LOCALES)[number] | PipelineLocaleId;
 export type TrustPageKey = (typeof TRUST_PAGE_KEYS)[number];
 
 interface TrustMetadataContent {

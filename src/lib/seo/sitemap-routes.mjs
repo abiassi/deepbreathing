@@ -1,5 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import bundledLocales from '../../i18n/locales.json' with { type: 'json' };
+
+// Next bundles this module into the sitemap route. Standalone scripts can read
+// the registry from its source location, independent of their working directory.
+const { locales } = process.env.NEXT_RUNTIME
+  ? bundledLocales
+  : JSON.parse(fs.readFileSync(
+      path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../i18n/locales.json'),
+      'utf8',
+    ));
+const translatedLocales = locales.filter(({ routePrefix }) => routePrefix);
 
 // Internal/branding pages are noindexed; listing them in the sitemap sends
 // contradictory signals (Ahrefs: "noindex page in sitemap").
@@ -11,20 +23,17 @@ export const DEFAULT_EXCLUDED_ROUTES = [
   '/recommend',
 ];
 export const DEFAULT_LOCALE_PREFIXES = [];
-export const EDGE_PROXY_LOCALE_PREFIXES = ['es', 'pt', 'fr', 'de', 'ja'];
+export const EDGE_PROXY_LOCALE_PREFIXES = translatedLocales
+  .filter(({ nativePublicationDefault }) => nativePublicationDefault)
+  .map(({ routePrefix }) => routePrefix);
 // Routes that should only exist in English. The mass-translate proxy
 // rewrites anchor hrefs on localized paths, which would mangle the
 // cross-locale anchors on /languages into broken /de/es/... paths.
 const EN_ONLY_ROUTES = new Set(['/languages']);
 
-const LOCALE_PREFIX_TO_HREFLANG = {
-  es: 'es-ES',
-  pt: 'pt-BR',
-  fr: 'fr-FR',
-  de: 'de-DE',
-  ja: 'ja-JP',
-  it: 'it-IT',
-};
+const LOCALE_PREFIX_TO_HREFLANG = Object.fromEntries(
+  translatedLocales.map(({ routePrefix, hreflang }) => [routePrefix, hreflang]),
+);
 
 function isRouteGroup(segment) {
   return segment.startsWith('(') && segment.endsWith(')');

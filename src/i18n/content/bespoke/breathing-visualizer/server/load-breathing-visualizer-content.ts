@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type { ResonanceRouteClientMessages } from "@/i18n/content/remaining-pages/rw02-route-client/types";
 
 import publication from "../publication.json";
@@ -36,7 +38,7 @@ type Publication = {
   staleCatalogOnlyCells: number;
   unresolvedCells: number;
   locales: Record<
-    BreathingVisualizerLocale,
+    Exclude<BreathingVisualizerLocale, PipelineLocaleId>,
     {
       contentSha256: string;
       publishable: boolean;
@@ -55,6 +57,8 @@ export interface LoadedBreathingVisualizerContent {
 export async function loadBreathingVisualizerContent(
   locale: BreathingVisualizerLocale,
 ): Promise<LoadedBreathingVisualizerContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "breathing-visualizer", "page");
+
   const report = publication as Publication;
   const coverage = report.locales[locale];
   if (

@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { createRuntimePhraseResolver } from "@/components/resonance/runtime-phrases";
 import {
   DEFAULT_LOCALE,
-  LOCALES,
+  TRANSLATED_LOCALES,
   getLocale,
   getLocaleFromPathname,
   localizePathname,
@@ -26,10 +26,6 @@ declare global {
     };
   }
 }
-
-const TRANSLATED_LOCALES = LOCALES.filter(
-  (locale) => locale.code !== DEFAULT_LOCALE,
-);
 
 type LocaleInfo = { currentLocale: LocaleCode; basePath: string };
 
@@ -171,7 +167,7 @@ export function LanguageSwitcherInline({ basePath, locale }: LanguageSwitcherPro
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
             }`}
           >
-            English
+            {getLocale(DEFAULT_LOCALE).nativeLabel}
           </a>
           {getDisplayedLocales(info.basePath).map((loc) => {
             const isActive = info.currentLocale === loc.code;
@@ -236,7 +232,7 @@ export function LanguageSwitcherFooter({ basePath, locale }: LanguageSwitcherPro
             : "underline underline-offset-2 hover:text-foreground"
         }`}
       >
-        English
+        {getLocale(DEFAULT_LOCALE).nativeLabel}
       </a>
       {locales.map((loc) => {
         const isActive = info.currentLocale === loc.code;

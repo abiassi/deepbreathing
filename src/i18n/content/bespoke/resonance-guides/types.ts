@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export const RESONANCE_GUIDE_ROUTES = [
   "box-breathing-before-presentation",
   "breathing-exercises-before-surgery",
@@ -12,7 +14,7 @@ export type ResonanceGuideContentLocale =
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 export interface ResonanceGuideContent {
   readonly metadata: {

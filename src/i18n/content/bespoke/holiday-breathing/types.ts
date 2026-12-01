@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export const HOLIDAY_CONTENT_LOCALES = [
   "de-de",
   "es-es",
@@ -6,7 +8,7 @@ export const HOLIDAY_CONTENT_LOCALES = [
   "pt-br",
 ] as const;
 
-export type HolidayContentLocale = (typeof HOLIDAY_CONTENT_LOCALES)[number];
+export type HolidayContentLocale = (typeof HOLIDAY_CONTENT_LOCALES)[number] | PipelineLocaleId;
 
 export type HolidayRichTextToken =
   | { readonly text: string }

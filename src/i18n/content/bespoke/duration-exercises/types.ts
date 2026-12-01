@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 export const DURATION_EXERCISE_ROUTES = [
   "1-minute-breathing-exercise",
   "2-minute-breathing-exercise",
@@ -13,7 +15,7 @@ export type DurationContentLocale =
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 export interface DurationExercisePageContent {
   readonly metadata: {

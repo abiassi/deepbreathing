@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "defaultLocale": "en-US",
+  "locales": [
+    {
+      "code": "en-US",
+      "id": "en-us",
+      "language": "en",
+      "routePrefix": "",
+      "nativePublicationDefault": true,
+      "source": "english",
+      "label": "English",
+      "nativeLabel": "English",
+      "shortLabel": "EN",
+      "homeLabel": "Home",
+      "hreflang": "en-US",
+      "htmlLang": "en-US",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "US",
+        "emergencyNumber": "911",
+        "emergencyLabel": "911",
+        "crisisHotlineNumber": "988",
+        "crisisHotlineName": "988 Suicide & Crisis Lifeline"
+      }
+    },
+    {
+      "code": "es-ES",
+      "id": "es-es",
+      "language": "es",
+      "routePrefix": "es",
+      "nativePublicationDefault": true,
+      "source": "legacy-catalog",
+      "label": "Spanish",
+      "nativeLabel": "Español",
+      "shortLabel": "ES",
+      "homeLabel": "Inicio",
+      "hreflang": "es-ES",
+      "htmlLang": "es-ES",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "ES",
+        "emergencyNumber": "112",
+        "emergencyLabel": "112",
+        "crisisHotlineNumber": "024",
+        "crisisHotlineName": "Línea 024"
+      }
+    },
+    {
+      "code": "pt-BR",
+      "id": "pt-br",
+      "language": "pt",
+      "routePrefix": "pt",
+      "nativePublicationDefault": true,
+      "source": "legacy-catalog",
+      "label": "Portuguese (Brazil)",
+      "nativeLabel": "Português (Brasil)",
+      "shortLabel": "PT",
+      "homeLabel": "Início",
+      "hreflang": "pt-BR",
+      "htmlLang": "pt-BR",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "BR",
+        "emergencyNumber": "192",
+        "emergencyLabel": "192 (SAMU)",
+        "crisisHotlineNumber": "188",
+        "crisisHotlineName": "CVV (188)"
+      }
+    },
+    {
+      "code": "fr-FR",
+      "id": "fr-fr",
+      "language": "fr",
+      "routePrefix": "fr",
+      "nativePublicationDefault": true,
+      "source": "legacy-catalog",
+      "label": "French",
+      "nativeLabel": "Français",
+      "shortLabel": "FR",
+      "homeLabel": "Accueil",
+      "hreflang": "fr-FR",
+      "htmlLang": "fr-FR",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "FR",
+        "emergencyNumber": "15",
+        "emergencyLabel": "15 ou 112",
+        "crisisHotlineNumber": "3114",
+        "crisisHotlineName": "3114"
+      }
+    },
+    {
+      "code": "de-DE",
+      "id": "de-de",
+      "language": "de",
+      "routePrefix": "de",
+      "nativePublicationDefault": true,
+      "source": "legacy-catalog",
+      "label": "German",
+      "nativeLabel": "Deutsch",
+      "shortLabel": "DE",
+      "homeLabel": "Startseite",
+      "hreflang": "de-DE",
+      "htmlLang": "de-DE",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "DE",
+        "emergencyNumber": "112",
+        "emergencyLabel": "112",
+        "crisisHotlineNumber": "116 123",
+        "crisisHotlineName": "TelefonSeelsorge (116 123)"
+      }
+    },
+    {
+      "code": "ja-JP",
+      "id": "ja-jp",
+      "language": "ja",
+      "routePrefix": "ja",
+      "nativePublicationDefault": true,
+      "source": "legacy-catalog",
+      "label": "Japanese",
+      "nativeLabel": "日本語",
+      "shortLabel": "JA",
+      "homeLabel": "ホーム",
+      "hreflang": "ja-JP",
+      "htmlLang": "ja-JP",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "JP",
+        "emergencyNumber": "119",
+        "emergencyLabel": "119",
+        "crisisHotlineNumber": "0570-064-556",
+        "crisisHotlineName": "こころの健康相談統一ダイヤル（0570-064-556）"
+      }
+    },
+    {
+      "code": "it-IT",
+      "id": "it-it",
+      "language": "it",
+      "routePrefix": "it",
+      "nativePublicationDefault": false,
+      "source": "legacy-pilot",
+      "label": "Italian",
+      "nativeLabel": "Italiano",
+      "shortLabel": "IT",
+      "homeLabel": "Home",
+      "hreflang": "it-IT",
+      "htmlLang": "it-IT",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "IT",
+        "emergencyNumber": "112",
+        "emergencyLabel": "112",
+        "crisisHotlineNumber": "02 2327 2327",
+        "crisisHotlineName": "Telefono Amico Italia (02 2327 2327)"
+      }
+    }
+  ]
+}

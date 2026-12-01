@@ -583,10 +583,11 @@ function unresolvedEntry(scope, messageId, sourceText, locales, reason) {
 }
 
 function renderTypes(slugs) {
-  return `import type { BreathingPageContent } from "@/data/breathing-pages";\n\n` +
+  return `import type { BreathingPageContent } from "@/data/breathing-pages";\n` +
+    `import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";\n\n` +
     `export const BREATHE_CONTENT_LOCALES = ${JSON.stringify(BREATHE_CONTENT_RUNTIME_LOCALES)} as const;\n` +
     `export const BREATHE_CONTENT_SLUGS = ${JSON.stringify(slugs)} as const;\n\n` +
-    `export type BreatheContentLocale = (typeof BREATHE_CONTENT_LOCALES)[number];\n` +
+    `export type BreatheContentLocale = (typeof BREATHE_CONTENT_LOCALES)[number] | PipelineLocaleId;\n` +
     `export type BreatheContentSlug = (typeof BREATHE_CONTENT_SLUGS)[number];\n` +
     `export type BreatheChromeMessages = Readonly<Record<\`chrome.\${string}\`, string>>;\n` +
     `export interface BreatheRouteBundle { readonly chrome: BreatheChromeMessages; readonly content: BreathingPageContent; }\n`;
@@ -605,6 +606,7 @@ function renderLoader(slugs) {
     `  "${locale}:${slug}": () => import("../chrome/${locale}/${slug}.json"),`
   ).join("\n");
   return `import "server-only";\n\n` +
+    `import { isPipelineLocale, loadPipelineContent } from "@/i18n/generated/pipeline-loaders";\n` +
     `import type { BreathingPageContent } from "@/data/breathing-pages";\n` +
     `import publication from "../publication.json";\n` +
     `import type { BreatheChromeMessages, BreatheContentLocale, BreatheContentSlug, BreatheRouteBundle } from "../types";\n\n` +
@@ -616,6 +618,7 @@ function renderLoader(slugs) {
     `  if (!localeState?.publishable) throw new Error(\`Breathe content is not publishable: \${locale}:\${slug}\`);\n` +
     `}\n\n` +
     `export async function loadBreatheContent(slug: BreatheContentSlug, locale: BreatheContentLocale): Promise<BreathingPageContent> {\n` +
+    `  if (isPipelineLocale(locale)) return (await loadPipelineContent(locale, "breathe", slug)).content;\n` +
     `  assertPublishable(slug, locale);\n` +
     `  const contentLoader = contentLoaders[\`\${locale}:\${slug}\`];\n` +
     `  if (!contentLoader) throw new Error(\`Breathe content loader is missing: \${locale}:\${slug}\`);\n` +
@@ -623,6 +626,7 @@ function renderLoader(slugs) {
     `  return contentModule.default as BreathingPageContent;\n` +
     `}\n\n` +
     `export async function loadBreatheChrome(slug: BreatheContentSlug, locale: BreatheContentLocale): Promise<BreatheChromeMessages> {\n` +
+    `  if (isPipelineLocale(locale)) return (await loadPipelineContent(locale, "breathe", slug)).chrome;\n` +
     `  assertPublishable(slug, locale);\n` +
     `  const chromeLoader = chromeLoaders[\`\${locale}:\${slug}\`];\n` +
     `  if (!chromeLoader) throw new Error(\`Breathe chrome loader is missing: \${locale}:\${slug}\`);\n` +
@@ -630,6 +634,7 @@ function renderLoader(slugs) {
     `  return chromeModule.default as BreatheChromeMessages;\n` +
     `}\n\n` +
     `export async function loadBreatheRoute(slug: BreatheContentSlug, locale: BreatheContentLocale): Promise<BreatheRouteBundle> {\n` +
+    `  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "breathe", slug);\n` +
     `  const [content, chrome] = await Promise.all([loadBreatheContent(slug, locale), loadBreatheChrome(slug, locale)]);\n` +
     `  return { chrome, content };\n` +
     `}\n`;

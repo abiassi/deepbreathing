@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent } from "@/i18n/generated/pipeline-loaders";
 import type { BreathingPageContent } from "@/data/breathing-pages";
 import publication from "../publication.json";
 import type { BreatheChromeMessages, BreatheContentLocale, BreatheContentSlug, BreatheRouteBundle } from "../types";
@@ -163,6 +164,7 @@ function assertPublishable(slug: BreatheContentSlug, locale: BreatheContentLocal
 }
 
 export async function loadBreatheContent(slug: BreatheContentSlug, locale: BreatheContentLocale): Promise<BreathingPageContent> {
+  if (isPipelineLocale(locale)) return (await loadPipelineContent(locale, "breathe", slug)).content;
   assertPublishable(slug, locale);
   const contentLoader = contentLoaders[`${locale}:${slug}`];
   if (!contentLoader) throw new Error(`Breathe content loader is missing: ${locale}:${slug}`);
@@ -171,6 +173,7 @@ export async function loadBreatheContent(slug: BreatheContentSlug, locale: Breat
 }
 
 export async function loadBreatheChrome(slug: BreatheContentSlug, locale: BreatheContentLocale): Promise<BreatheChromeMessages> {
+  if (isPipelineLocale(locale)) return (await loadPipelineContent(locale, "breathe", slug)).chrome;
   assertPublishable(slug, locale);
   const chromeLoader = chromeLoaders[`${locale}:${slug}`];
   if (!chromeLoader) throw new Error(`Breathe chrome loader is missing: ${locale}:${slug}`);
@@ -179,6 +182,7 @@ export async function loadBreatheChrome(slug: BreatheContentSlug, locale: Breath
 }
 
 export async function loadBreatheRoute(slug: BreatheContentSlug, locale: BreatheContentLocale): Promise<BreatheRouteBundle> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "breathe", slug);
   const [content, chrome] = await Promise.all([loadBreatheContent(slug, locale), loadBreatheChrome(slug, locale)]);
   return { chrome, content };
 }

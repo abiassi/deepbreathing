@@ -1,10 +1,12 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type { HomePageContent } from "../types";
 
 import publication from "../publication.json";
 
-export type HomeContentLocale = "de-de" | "es-es" | "fr-fr" | "ja-jp" | "pt-br" | "it-it";
+export type HomeContentLocale = "de-de" | "es-es" | "fr-fr" | "ja-jp" | "pt-br" | "it-it" | PipelineLocaleId;
 
 const contentLoaders = {
   "de-de": () => import("../messages/de-de.json").then((module) => module.default),
@@ -17,7 +19,7 @@ const contentLoaders = {
 
 type Coverage = {
   expectedMessages: number;
-  locales: Record<HomeContentLocale, {
+  locales: Record<Exclude<HomeContentLocale, PipelineLocaleId>, {
     publishable: boolean;
     resolvedMessages: number;
     sha256: string | null;
@@ -27,6 +29,8 @@ type Coverage = {
 export async function loadHomeContent(
   locale: HomeContentLocale,
 ): Promise<HomePageContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "home", "page");
+
   const coverage = publication as Coverage;
   const localeCoverage = coverage.locales[locale];
   if (

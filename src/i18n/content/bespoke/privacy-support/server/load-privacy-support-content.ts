@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import publication from "../publication.json";
 import type {
   PrivacyContent,
@@ -31,7 +33,7 @@ type RoutePublication = {
   renderedGapCells: number;
   staleGapCells: number;
   locales: Record<
-    PrivacySupportLocale,
+    Exclude<PrivacySupportLocale, PipelineLocaleId>,
     {
       publishable: boolean;
       resolvedMessages: number;
@@ -50,7 +52,7 @@ type Publication = {
 
 function assertComplete(
   route: "privacy" | "support",
-  locale: PrivacySupportLocale,
+  locale: Exclude<PrivacySupportLocale, PipelineLocaleId>,
 ) {
   const report = publication as Publication;
   const routeReport = report.routes[route];
@@ -73,6 +75,8 @@ function assertComplete(
 export async function loadPrivacyContent(
   locale: PrivacySupportLocale,
 ): Promise<PrivacyContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "privacy-support", "privacy");
+
   assertComplete("privacy", locale);
   return privacyLoaders[locale]() as Promise<PrivacyContent>;
 }
@@ -80,6 +84,8 @@ export async function loadPrivacyContent(
 export async function loadSupportContent(
   locale: PrivacySupportLocale,
 ): Promise<SupportContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "privacy-support", "support");
+
   assertComplete("support", locale);
   return supportLoaders[locale]() as Promise<SupportContent>;
 }

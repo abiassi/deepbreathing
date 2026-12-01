@@ -28,7 +28,11 @@ const SCOPES = [
   "https://www.googleapis.com/auth/analytics.readonly",
 ].join(" ");
 const REQUEST_TIMEOUT_MS = 60_000;
-const LOCALE_PREFIXES = ["es", "pt", "fr", "de", "ja", "it"];
+const { locales } = JSON.parse(readFileSync(
+  new URL("../src/i18n/locales.json", import.meta.url),
+  "utf8",
+));
+const LOCALE_PREFIXES = locales.map(({ routePrefix }) => routePrefix).filter(Boolean);
 const FUNNEL_EVENTS = [
   "page_viewed_breathing",
   "breathing_session_start",

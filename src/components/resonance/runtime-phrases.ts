@@ -1,3 +1,5 @@
+import { PIPELINE_MODE_LABELS, PIPELINE_RUNTIME_LOCALE_ALIASES, PIPELINE_RUNTIME_PHRASES } from "@/i18n/generated/runtime-phrases-pipeline";
+
 import type { ModeName } from '@resonance/audio';
 
 export type RuntimePhraseKey =
@@ -1241,6 +1243,7 @@ const IT: LocaleTable = {
 };
 
 const CATALOG: Record<string, LocaleTable> = {
+  ...PIPELINE_RUNTIME_PHRASES,
   en: EN,
   es: ES,
   fr: FR,
@@ -1437,6 +1440,7 @@ const ITALIAN_MODE_LABELS: Record<ModeName, string> = {
 };
 
 const MODE_LABELS: Readonly<Record<string, Record<ModeName, string>>> = {
+  ...PIPELINE_MODE_LABELS,
   en: DEFAULT_MODE_LABELS,
   es: {
     'Box Breathing': 'Caja',
@@ -1518,9 +1522,11 @@ function applyTemplate(template: string, vars?: Record<string, string | number>)
 
 function normalizeLocale(locale: string): string {
   const lower = locale.toLowerCase();
-  if (CATALOG[lower]) return lower;
+  if (Object.hasOwn(PIPELINE_RUNTIME_LOCALE_ALIASES, lower)) return PIPELINE_RUNTIME_LOCALE_ALIASES[lower];
+  if (Object.hasOwn(CATALOG, lower)) return lower;
   const base = lower.split('-')[0];
-  return CATALOG[base] ? base : 'en';
+  if (Object.hasOwn(CATALOG, base)) return base;
+  return Object.hasOwn(PIPELINE_RUNTIME_LOCALE_ALIASES, base) ? PIPELINE_RUNTIME_LOCALE_ALIASES[base] : 'en';
 }
 
 export function resolveRuntimeModeLabel(locale: string, mode: ModeName): string {
@@ -1531,6 +1537,11 @@ export function detectRuntimeLocale(): string {
   if (typeof window !== 'undefined') {
     const mtLang = window.__MT_CONFIG__?.lang;
     if (mtLang) return normalizeLocale(mtLang);
+
+    const prefix = window.location.pathname.split('/')[1];
+    if (Object.hasOwn(PIPELINE_RUNTIME_LOCALE_ALIASES, prefix) || Object.hasOwn(PIPELINE_RUNTIME_PHRASES, prefix)) {
+      return normalizeLocale(prefix);
+    }
 
     const match = window.location.pathname.match(/^\/([a-z]{2})(?:\/|$)/);
     if (match) return normalizeLocale(match[1]);

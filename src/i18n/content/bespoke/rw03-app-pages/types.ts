@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import boxBreathingAppSource from "./source/box-breathing-app.json";
 import breathingAppSource from "./source/breathing-app.json";
 import coherentBreathingAppSource from "./source/coherent-breathing-app.json";
@@ -15,7 +17,7 @@ export type Rw03AppContentLocale =
   | "es-es"
   | "fr-fr"
   | "ja-jp"
-  | "pt-br";
+  | "pt-br" | PipelineLocaleId;
 
 type StringContent<T> = Readonly<{ [K in keyof T]: string }>;
 

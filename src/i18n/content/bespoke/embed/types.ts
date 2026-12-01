@@ -1,3 +1,5 @@
+import type { PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type { LocaleCode } from "@/i18n";
 import { BREATHE_CONTENT_SLUGS } from "@/i18n/content/breathe/types";
 
@@ -32,7 +34,7 @@ export const EMBED_GENERATOR_LOCALES = [
   "ja",
 ] as const;
 
-export type EmbedContentLocale = (typeof EMBED_CONTENT_LOCALES)[number];
+export type EmbedContentLocale = (typeof EMBED_CONTENT_LOCALES)[number] | PipelineLocaleId;
 export type EmbedSlug = (typeof VALID_EMBED_SLUGS)[number];
 export type EmbedGeneratorSlug = (typeof EMBED_GENERATOR_SLUGS)[number];
 export type EmbedGeneratorLocaleCode = (typeof EMBED_GENERATOR_LOCALES)[number];

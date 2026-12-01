@@ -1,3 +1,5 @@
+import { PIPELINE_LANGUAGES_PAGE_LABELS } from "@/i18n/generated/languages-page-labels";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -398,7 +400,7 @@ export default function LanguagesPage() {
                     href={resolveHref(locale.code, path)}
                     className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                   >
-                    {labels[locale.language] ?? labels.en}
+                    {PIPELINE_LANGUAGES_PAGE_LABELS[locale.code.toLowerCase()]?.[path] ?? labels[locale.language] ?? labels.en}
                   </a>
                 </li>
               ))}

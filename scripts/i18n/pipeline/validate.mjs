@@ -1,0 +1,70 @@
+import { assert, exactKeys } from "./model.mjs";
+
+const forbiddenHtml = /<\s*\/?\s*(script|style|iframe|object|embed)\b/i;
+const protectedTokens = [
+  ["interpolation", /\{\{\s*[\w.:-]+\s*\}\}|\{[\w.:-]+\}|%(?:\d+\$)?s/g],
+  ["protected symbols", /[→←%₀-₉ₐ-ₜ]/gu],
+];
+
+function matchTokens(text, pattern) {
+  return [...text.matchAll(pattern)].map(([token]) => token).sort();
+}
+
+function markdownUrls(text) {
+  return [...text.matchAll(/\[[^\]\n]+\]\(<?((?:[^\s()<>]|\([^()]*\))+)?>?(?:\s+"[^"]*")?\)/g)]
+    .map(([, url]) => url)
+    .sort();
+}
+
+function numericTokens(text) {
+  return matchTokens(text, /\p{Decimal_Number}+(?:\.\p{Decimal_Number}+)*/gu);
+}
+
+function sameTokens(source, translation) {
+  return source.length === translation.length && source.every((token, index) => token === translation[index]);
+}
+
+function validateRegionalNumbers(source, translation, locale, label) {
+  const crisis = source.regionalSafety === "crisis";
+  const usNumber = crisis ? "988" : "911";
+  const localNumber = crisis ? locale.regionalSafety?.crisisHotlineNumber : locale.regionalSafety?.emergencyNumber;
+  assert(typeof localNumber === "string" && /^\d[\d ()-]*$/.test(localNumber),
+    `${label}: missing regional ${source.regionalSafety} number in locales.json`);
+  assert(!numericTokens(translation).includes(usNumber), `${label}: contains US number ${usNumber}`);
+
+  const escapedNumber = localNumber.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regionalPattern = new RegExp(`(?<!\\d)${escapedNumber}(?!\\d)`, "g");
+  assert(regionalPattern.test(translation), `${label}: expected regional number ${localNumber}`);
+  assert(sameTokens(
+    numericTokens(source.text.replace(new RegExp(`(?<!\\d)${usNumber}(?!\\d)`, "g"), " ")),
+    numericTokens(translation.replace(regionalPattern, " ")),
+  ), `${label}: numeric tokens differ outside the regional number`);
+}
+
+export function validateTranslation(source, entry, locale, label, warn) {
+  exactKeys(entry, ["sourceHash", "text"], label);
+  assert(entry.sourceHash === source.sha256, `${label}: stale sourceHash`);
+  const text = entry.text;
+  assert(typeof text === "string" && text.trim(), `${label}: translation is empty`);
+
+  assert(!forbiddenHtml.test(text), `${label}: forbidden HTML tag`);
+  for (const [name, pattern] of protectedTokens) {
+    assert(sameTokens(matchTokens(source.text, pattern), matchTokens(text, pattern)), `${label}: ${name} differ`);
+  }
+  assert(sameTokens(markdownUrls(source.text), markdownUrls(text)), `${label}: markdown link URLs differ`);
+
+  if (source.regionalSafety) {
+    validateRegionalNumbers(source, text, locale, label);
+  } else {
+    assert(sameTokens(numericTokens(source.text), numericTokens(text)), `${label}: numeric tokens differ`);
+  }
+
+  const length = [...text].length;
+  if (source.maxLength !== undefined) {
+    assert(length <= source.maxLength, `${label}: ${length} characters exceeds ${source.maxLength}`);
+  }
+  if (source.isSeoTitle) {
+    assert(text.split("|").length < 3, `${label}: title contains multiple brand separators`);
+    if (length > 65) warn(`${label}: SEO title is ${length} characters`);
+  }
+}

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { isPipelineLocale, loadPipelineContent, type PipelineLocaleId } from "@/i18n/generated/pipeline-loaders";
+
 import type {
   ResonanceGuideContent,
   ResonanceGuideContentLocale,
@@ -109,7 +111,7 @@ type Publication = {
   coverage: Record<
     ResonanceGuideRoute,
     Record<
-      ResonanceGuideContentLocale,
+      Exclude<ResonanceGuideContentLocale, PipelineLocaleId>,
       {
         expectedMessages: number;
         resolvedMessages: number;
@@ -124,6 +126,8 @@ export async function loadResonanceGuideContent(
   route: ResonanceGuideRoute,
   locale: ResonanceGuideContentLocale,
 ): Promise<ResonanceGuideContent> {
+  if (isPipelineLocale(locale)) return loadPipelineContent(locale, "resonance-guides", route);
+
   const coverage = (publication as Publication).coverage[route][locale];
   if (
     !coverage.publishable ||
