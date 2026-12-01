@@ -1,11 +1,11 @@
 ---
 name: seo-autoresearch
-description: Run one cycle of the SEO autoresearch loop for deepbreathingexercises.com — settle overdue experiment verdicts, harvest ranking/CTR/crawl signals, rank hypotheses against the experiment log, ship at most one small experiment, update the ledger. Use when Abi says "/seo-autoresearch", "run an SEO cycle", "iterate on SEO", or on a manual trigger to push SEO upward. Manual trigger only (mbp14) — not scheduled.
+description: Run one cycle of the SEO autoresearch loop for deepbreathingexercises.com — settle overdue experiment verdicts, harvest GSC/GA4/crawl/SERP signals, rank hypotheses against the experiment log, ship at most one small experiment, update the ledger. Use when Abi says "/seo-autoresearch", "run an SEO cycle", "iterate on SEO", or on a manual trigger to push SEO upward. Manual trigger only — not scheduled.
 ---
 
 # SEO Autoresearch Cycle
 
-One cycle of the research-and-ledger loop agreed 2026-07-18. SEO feedback is slow (2–8 weeks), so the loop does NOT modify-measure-keep in one sitting. Each cycle does instant-feedback work and ships at most ONE experiment; the ledger of measure-after dates carries the slow feedback across cycles.
+One cycle of the research-and-ledger loop agreed 2026-07-18 (refreshed 2026-12-01 to run headless without a paid Ahrefs subscription). SEO feedback is slow (2–8 weeks), so the loop does NOT modify-measure-keep in one sitting. Each cycle does instant-feedback work and ships at most ONE experiment; the ledger of measure-after dates carries the slow feedback across cycles.
 
 ## Autonomy contract (Abi, 2026-07-18)
 
@@ -16,18 +16,34 @@ One cycle of the research-and-ledger loop agreed 2026-07-18. SEO feedback is slo
 ## Cycle procedure
 
 1. **Read first (non-negotiable):** `docs/SEO-EXPERIMENTS.md` index + Key Learnings, `docs/FUNNEL-DASHBOARD.md`, `docs/runbooks/tools-and-data-sources.md`.
-2. **Settle verdicts.** Find entries whose measure-after date has passed. Apply the pre-committed criteria — do not relitigate. Data sources: `mcp__gsc__search_analytics` (durable SA), GSC Pages report + Ahrefs Site Audit project 9300406 via /chrome (mbp14 only), Bing via the orangepi digest. Update entry body + index row + roll-up counts.
-3. **Harvest.** `mcp__gsc__detect_quick_wins` (30d), WoW query deltas, Ahrefs Top Issues, latest orangepi digest. Optionally a trend scan for the next 9D-style breakout (Google Trends, TikTok-adjacent wellness terms with KD 0–5 on Ahrefs).
+2. **Settle verdicts.** Find entries whose measure-after date has passed. Apply the pre-committed criteria — do not relitigate. Data sources:
+   - `pnpm seo:opportunities --page /path` (or `mcp__gsc__search_analytics` via the durable `ga-visibility` SA) for exact page + query GSC metrics and GA4 funnel events.
+   - `GSC_SA_KEY_FILE=~/.config/dbe-ga-visibility-sa.json node scripts/gsc-index-status.mjs` for indexing/canonical checks.
+   - Bing Webmaster API (`GetRankAndTrafficStats`, when reachable) for Bing-scoped experiments.
+   - Update entry body + index row + roll-up counts.
+3. **Harvest opportunities (headless, zero paid subscriptions).**
+   - Run `pnpm seo:opportunities` (default 28d matured window vs previous 28d + 90d query matrix). Inspect:
+     - **Striking-distance SEO wins** (pos 3.5–20, real impressions, low CTR, real GSC queries).
+     - **High-traffic, low-start pages** (UX > SEO: pages earning visits whose `viewed -> start` lags site average).
+     - **Cross-locale replication gaps** (routes winning in one language where sibling locales trail).
+     - **Biggest risers & fallers** (catch regressions and emerging breakouts early).
+   - Run `pnpm exec next build && pnpm seo:audit` to catch pre-deploy technical SEO defects (canonicals, hreflang reciprocity, duplicate/truncated titles & metas, noindex-in-sitemap, JSON-LD errors, broken internal links, `?duration=` links missing `rel="nofollow"`). Optional external check: free **Ahrefs Webmaster Tools (AWT)** for your own domain's crawl + backlinks.
+   - **SERP reality check before picking a page edit:** for the top 2–3 candidate pages, inspect the actual SERP via `mcp__serpapi__search` (or live web search + fetching top-3 ranking pages) to check:
+     - Are CTR-killing features (AI Overview, Top Stories, Answer Box, Video pack) capping clicks?
+     - Are the top 5 interactive tools (winnable at DR ~0.2) or medical authorities (Healthline/Cleveland Clinic)?
+     - What subtopics/questions/FAQs do the top-3 winners answer that our page skips?
+   - **Optional breakout/volume check (new topics or locales only):** Google Trends + Reddit/X/TikTok (`grok-search`), Bing Webmaster Tools Keyword Research (free), or DataForSEO pay-as-you-go (~$0.075 per 1,000 keywords).
 4. **Rank hypotheses** against the log's learned rules:
-   - WORKS at DR ~0.2: low-KD trend-riding content bets (9D cluster = ~40% of Google clicks); "Free X Timer" tool-intent title patterns; intent-targeted sections; unserved-intent coverage on already-ranking pages.
-   - FAILS: content additions for competitive queries; metadata rewrites on click-killed SERPs (Coherent, Wim Hof/Bing); FAQ/schema tricks without top-5 position; synonym stuffing; any URL submission path to Google (all dead — see 2026-07-09 entry).
+   - WORKS at DR ~0.2: low-competition trend-riding content bets (9D cluster); "Free X Timer" tool-intent title patterns; intent-targeted sections matching real GSC queries; unserved-intent coverage on already-ranking pages; cross-locale fixes where one language already proved demand.
+   - FAILS: content additions for competitive medical/vocal queries; metadata rewrites on click-killed SERPs (Coherent, Wim Hof/Bing); FAQ/schema tricks without top-5 position; synonym stuffing; any URL submission path to Google (all dead — see 2026-07-09 entry).
    - Discard anything the log already failed.
-5. **Ship ≤1 experiment.** Branch from fresh `origin/main` in a worktree. Log the entry (hypothesis, baseline, pre-committed criteria, measure-after date) BEFORE deploying. Typecheck, PR, merge, deploy, cache-bust (`?cb=$(date +%s%N)`), verify SSR meta with a Googlebot UA (locale SEO tags only render for bot UAs).
+5. **Ship ≤1 experiment.** Branch from fresh `origin/main` in a worktree. Log the entry (hypothesis, baseline, pre-committed criteria, measure-after date) BEFORE deploying. Run `pnpm exec next build && pnpm seo:audit` (and `pnpm og:registry` if any page title changed — see gotcha #29), typecheck, test, PR, wait for CI, merge, deploy, cache-bust (`?cb=$(date +%s%N)`), and verify rendered HTML metadata directly (all locales render native SSR HTML).
 6. **Report:** verdicts settled, what shipped, next measure-after dates, candidate hypotheses left on the table.
 
 ## Gotchas
 
-- GSC drilldown deep-links 400 — navigate to the Pages report and click rows instead.
-- Ahrefs + GSC UI need Abi's Chrome (mbp14). The gsc MCP (ga-visibility SA) works headless and never expires.
+- Both `pnpm seo:opportunities` and `mcp__gsc__*` use `~/.config/dbe-ga-visibility-sa.json` (headless, never expires). Both clamp windows to `today - 2` so GSC and GA4 `engagedSessions` are matured.
+- Changing any page title changes its prerendered OG image hash: run `pnpm exec next build && pnpm og:registry` and commit `src/data/og-images.json` (CI `check:og-registry` enforces this).
+- GSC drilldown deep-links in the web UI 400 — prefer `pnpm seo:opportunities --page /path`, or navigate to the Pages report and click rows.
 - URL Inspection `coverageState` drifts between reads; don't treat one read as fact.
-- After any prod deploy, hit `/api/warm-cache` behavior is covered by the 2h cron, but verify locale pages respond warm before any crawl-sensitive measurement.
+- Every locale is a native Next.js route rendered server-side; verify rendered HTML directly without cache warming or bot UA spoofing.

@@ -126,6 +126,21 @@ Search Console's interactive **URL Inspection → Request indexing** action may 
 
 **Consequence:** the mass-translate GSC OAuth (which expired roughly every two weeks) is no longer needed for indexing. It remains only for translation work.
 
+### Find SEO & UX page improvement opportunities (replaces paid Ahrefs)
+
+The paid Ahrefs subscription ended (Dec 2026). Existing-page SEO and technical health now run headless from repo scripts + free first-party tools:
+
+- **GSC × GA4 opportunity engine:** `pnpm seo:opportunities` (`scripts/seo-opportunities.mjs`) uses `~/.config/dbe-ga-visibility-sa.json` (same durable SA as `gsc-index-status.mjs`, clamped to `today - 2` per gotcha #20). Outputs:
+  - Topline 28d vs previous 28d GSC + GA4 funnel health
+  - Striking-distance SEO wins (pos 3.5–20, ≥50 impressions) with top 90d GSC queries
+  - High-traffic, low-start pages (UX > SEO: below site `viewed -> start` average)
+  - Cross-locale replication gaps (`en`, `es`, `pt`, `fr`, `de`, `ja`, `it`)
+  - Biggest risers & fallers
+  - Single-page deep-dive: `pnpm seo:opportunities --page /breathe/hope-cartel-9d-breathwork` (also `--days N`, `--query-days N`, `--json`)
+- **Pre-deploy technical SEO audit:** `pnpm exec next build && pnpm seo:audit` (`scripts/seo-audit-local.mjs`) audits all prerendered HTML routes in `.next/server/app` for canonicals, hreflang reciprocity, duplicate/doubled/truncated titles & descriptions, H1s, noindex-in-sitemap, JSON-LD errors, broken internal links, and `?duration=` links missing `rel="nofollow"`. Pass `--strict` to fail on warnings or `--json` for machine output.
+- **Own-domain crawl & backlinks (free):** **Ahrefs Webmaster Tools (AWT)** remains free for verified owners (5,000 crawl credits/mo vs ~339 URLs + own referring domains).
+- **Keyword volumes & competitor backlinks (free / PAYG):** **Bing Webmaster Tools** includes free Keyword Research and Backlinks → Similar Sites; for batch multi-locale volume checks on new topics/locales, use **DataForSEO** pay-as-you-go (~$0.075 per 1,000 keywords).
+
 ### Run a SerpApi search to inspect SERP layout
 
 **Tool:** `mcp__serpapi__search`
@@ -304,7 +319,9 @@ These have all bitten us before. Document in this file the FIRST time they bite,
 | `mcp__Claude_in_Chrome__*` | GSC/GA4 navigation, prod browser checks |
 | `mcp__2dbd7705-...__*` | Vercel deploys |
 | `mcp__scheduled-tasks__*` | Recurring/one-off tasks |
-| `seo-audit` skill | Comprehensive Ahrefs + sitemap audit |
+| `seo-autoresearch` skill | Headless SEO cycle (`pnpm seo:opportunities` + `pnpm seo:audit` + SERP diff) |
+| `pnpm seo:opportunities` | GSC × GA4 page opportunities, locale gaps, single-page deep-dive |
+| `pnpm seo:audit` | Pre-deploy technical SEO audit over `.next/server/app` (replaces Ahrefs Site Audit) |
 | `qa-swarm` skill | Parallel browser regression after UI change |
 | `add-language` skill | Onboarding a new translated locale |
 | `seo-keywords` skill | Pinning keywords for a target locale |

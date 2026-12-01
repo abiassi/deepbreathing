@@ -12,6 +12,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "ping:sitemap": "node ./scripts/ping-sitemap.mjs",
+    "seo:opportunities": "node ./scripts/seo-opportunities.mjs",
+    "seo:audit": "node ./scripts/seo-audit-local.mjs",
     "build:og-translations": "node ./scripts/build-og-translations.mjs",
     "og:registry": "node ./scripts/build-og-registry.mjs",
     "check:og-registry": "node ./scripts/build-og-registry.mjs --check",
@@ -107,6 +109,7 @@
   },
   "pnpm": {
     "overrides": {
+      "cross-spawn": ">=7.1.0",
       "lightningcss": "1.30.2",
       "shell-quote": "1.11.0",
       "@isaacs/brace-expansion": "5.0.1",
