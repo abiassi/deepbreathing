@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Editorial, Support, and About title cleanup](#2026-12-01-editorial-support-and-about-title-cleanup) | 🔄 Implemented |
 | 2026-11-09 | [Retire MassTranslate Proxy Mode and Cache-Warming Cron](#2026-11-09-retire-masstranslate-proxy-mode-and-cache-warming-cron) | ✅ Success (production-verified 2026-11-09) |
 | 2026-09-08 | [Italian pilot and translation corrections](#2026-09-08-italian-pilot-and-translation-corrections) | ⚪ Inconclusive (day-56 review 2026-11-09: 5 GSC clicks, 3 session starters) |
 | 2026-08-30 | [Agent-Handoff Discoverability + Attribution](#2026-08-30-agent-handoff-discoverability--attribution) | 🔄 Implemented in PR [#72](https://github.com/Darkmatter-AI/deepbreathing/pull/72) — production verification pending |
@@ -95,6 +96,16 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Editorial, Support, and About title cleanup
+
+**Hypothesis.** Fixing the editorial title template and the affected translations will give each page a distinct, descriptive title in its own language.
+
+**Baseline.** The local SEO audit reported two repeated brand suffixes (`/about/editorial-policy` and `/ja/about/editorial-policy`), one duplicate title pair (`/support` and `/de/support`), and two short titles (`/it/support` at 10 characters and `/ja/about` at 9 characters).
+
+**Pre-committed success criteria.** The rebuilt site yields zero `doubled-title-brand`, `duplicate-title`, and `short-title` findings and passes `pnpm run check:og-registry`. From 2026-12-02, once deployed, confirm the five corrected titles in production HTML.
+
+**Status.** 🔄 Implemented in [`35e89ed4`](https://github.com/Darkmatter-AI/deepbreathing/commit/35e89ed45140ad8a112ddb9c40b49364f6cbddcb). The local build met the title and OG registry criteria. Production verification pending.
 
 ### 2026-11-09: Retire MassTranslate Proxy Mode and Cache-Warming Cron
 
