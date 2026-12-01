@@ -19,7 +19,7 @@ GA4 and Neon cover 2026-11-04 to 2026-11-10. Google Search Console covers 2026-1
 
 ### Overdue experiment checkpoints
 
-These entries have a dated checkpoint in the past and remain open in the experiment logs. Conditional gates are stated where the logs require them. No new verdicts were issued.
+These entries have a dated checkpoint in the past and remain open in `PRODUCT-EXPERIMENTS.md`. Overdue SEO experiment checkpoints were settled in [`docs/SEO-EXPERIMENTS.md`](SEO-EXPERIMENTS.md) on 2026-12-01 (15 verdicts, including Agent-Handoff ⚪ Inconclusive at 1 valid handoff user in 92d).
 
 | Experiment | Checkpoint |
 |---|---|
@@ -29,18 +29,8 @@ These entries have a dated checkpoint in the past and remain open in the experim
 | [Mobile homepage](PRODUCT-EXPERIMENTS.md#2026-05-11-mobile-homepage-pills-mode-picker--full-screen-orb--restore-hero-text) | 2026-06-05 |
 | [Unify session-end events](PRODUCT-EXPERIMENTS.md#2026-05-08-unify-session-end-events--commit-on-pause) | 2026-06-05 |
 | [Engaged-minutes tracking](PRODUCT-EXPERIMENTS.md#2026-05-05-engaged-minutes-tracking--fix-double-counting--stop-event-sync) | 2026-06-02 |
-| [Index coverage hygiene](SEO-EXPERIMENTS.md#2026-07-27-index-coverage-hygiene--canonical-hijack-recovery) | 2026-08-10; deployment and recrawls were pending in the log |
-| [IndexNow changed-URL submission](SEO-EXPERIMENTS.md#2026-07-21-indexnow-changed-canonical-url-submission) | 2026-08-02; positive-path submission still needs a qualifying deployment |
-| [FR coherent Bing CTR](SEO-EXPERIMENTS.md#2026-07-19-fr-coherent-bing-ctr--exercise-intent-title--meta-rewrite) | 2026-08-16 |
-| [Homepage server-rendered content](SEO-EXPERIMENTS.md#2026-07-19-homepage-server-rendered-content--fix-full-page-csr-bailout) | 2026-08-16 |
-| [Hope Cartel reviews intent](SEO-EXPERIMENTS.md#2026-07-18-hope-cartel-reviews-intent-capture--reviews-section--exact-match-faqs--title) | 2026-08-15 |
-| [Owned videos and VideoObject schema](SEO-EXPERIMENTS.md#2026-06-13-owned-youtube-videos--videoobject-schema) | 2026-08-08 |
-| [9D breathwork cluster](SEO-EXPERIMENTS.md#2026-05-06-9d-breathwork-cluster--2-pages-riding-the-breakout-trend) | 2026-06-17 |
-| [E-E-A-T wellness overhaul](SEO-EXPERIMENTS.md#2026-05-06-e-e-a-t-wellness-class-overhaul--founder-byline--lineage--light-citations) | 2026-07-01 |
-| [Indexing remediation checkpoint](SEO-EXPERIMENTS.md#2026-04-20-indexing-remediation--bulk-url-resubmission-to-gsc--bing) | 2026-05-19 |
-| [Localized /languages labels](SEO-EXPERIMENTS.md#2026-07-20-localized-labels-on-the-languages-crawl-hub) | 2026-07-27 and 2026-08-17 |
 
-The assistant handoff experiments in both logs use the later of 2026-09-13 or 100 valid users. Their live receipt and threshold are unconfirmed, so an overdue date cannot be established.
+The assistant handoff experiment in `PRODUCT-EXPERIMENTS.md` uses the later of 2026-09-13 or 100 valid users; the SEO counterpart was settled `⚪ Inconclusive` on 2026-12-01 (1 valid handoff user in 92 days).
 
 ---
 
@@ -417,9 +407,7 @@ Bing translated-page presence in top 20: /pt/breathing-app (1 click, pos 2), /fr
 | 2026-05-12 | [Direct +47% WoW investigation](PRODUCT-EXPERIMENTS.md#2026-05-12-direct-47-wow--hypothesis-organic-shares-from-ptde-translations) | 2026-06-05 | UTM evidence ties Direct lift to translated-page shares |
 | 2026-05-11 | [Mobile homepage: pills + full-screen orb + hero text](PRODUCT-EXPERIMENTS.md#2026-05-11-mobile-homepage-pills-mode-picker--full-screen-orb--restore-hero-text) | 2026-05-25 | Mobile abandonment moves; mobile complete-rate ≥ desktop |
 | 2026-05-08 | [Unify session-end events + commit-on-pause](PRODUCT-EXPERIMENTS.md#2026-05-08-unify-session-end-events--commit-on-pause) | 2026-05-22 | More engaged users with `total_min > 0` |
-| 2026-05-06 | [9D breathwork cluster — 2 pages](SEO-EXPERIMENTS.md#2026-05-06-9d-breathwork-cluster--2-pages-riding-the-breakout-trend) | 2026-06-03 | Top-3 on `9d breathwork`/`hope cartel`; ≥50 clicks/mo |
 | 2026-05-05 | [Engaged-minutes tracking fix](PRODUCT-EXPERIMENTS.md#2026-05-05-engaged-minutes-tracking--fix-double-counting--stop-event-sync) | 2026-06-02 verdict | `sessions_completed > 0` ✅ confirmed for post-deploy sessions; `total_min` dedupe still needs per-session ledger to verify |
-| 2026-05-05 | [Bing translated-page indexing push](SEO-EXPERIMENTS.md#2026-05-05-bing-translated-page-indexing-push--url--content-submission) | 2026-06-02 | ≥30 translated URLs in Bing perf (interim 7+ → trending ⚪ Inconclusive zone) |
 
 ---
 
