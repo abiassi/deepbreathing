@@ -157,5 +157,4 @@ test("timer renderer keeps long-form copy and structured data on the server", as
   assert.match(localizedPage, /loadTimerContent/);
   assert.match(localizedPage, /createTimerMetadataFromContent/);
   assert.match(localizedPage, /isNativeRoutePreviewable/);
-  assert.match(localizedPage, /buildHreflangAlternates/);
 });

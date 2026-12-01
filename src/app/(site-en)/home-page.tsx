@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { AppStorePromotion } from "@/components/app-store-promotion";
 import { FadingHeroTitle } from "@/components/breathe/fading-hero-title";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -147,7 +148,7 @@ export function createHomeMetadataFromContent(
   canonicalPath = "/",
 ): Metadata {
   const siteUrl = content.site.baseUrl;
-  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const alternates = buildNativeAlternates(siteUrl, canonicalPath);
   const ogImageUrl = new URL(
     createOgImagePath(content.metadata.openGraph.title),
     siteUrl,
@@ -157,13 +158,11 @@ export function createHomeMetadataFromContent(
     metadataBase: new URL(siteUrl),
     title: content.metadata.title,
     description: content.metadata.description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates,
     openGraph: {
       title: content.metadata.openGraph.title,
       description: content.metadata.openGraph.description,
-      url: canonicalUrl,
+      url: alternates.canonical,
       type: content.metadata.openGraph.type,
       siteName: content.metadata.openGraph.siteName,
       images: [

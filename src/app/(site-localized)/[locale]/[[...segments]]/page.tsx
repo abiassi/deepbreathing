@@ -141,14 +141,9 @@ import {
   type ForContentLocale,
   type ForContentSlug,
 } from "@/i18n/content/use-cases/types";
-import {
-  buildHreflangAlternates,
-  getLocaleByPrefix,
-  localizePathname,
-} from "@/i18n";
+import { getLocaleByPrefix, localizePathname } from "@/i18n";
 import {
   getLocalizedStaticParams,
-  getNativeAvailableLocales,
   getNativeRouteByPath,
   getNativeLocalizedRoutePaths,
   getPreviewLocalizedStaticParams,
@@ -160,7 +155,6 @@ import { resolveNativeI18nMode } from "@/i18n/serving-mode";
 
 import { LocalizedHomeResonance } from "./localized-home-resonance";
 
-const siteUrl = "https://deepbreathingexercises.com";
 const breatheContentSlugs = new Set<string>(BREATHE_CONTENT_SLUGS);
 const durationContentRoutes = new Set<string>(DURATION_CONTENT_ROUTES);
 const forContentSlugs = new Set<string>(FOR_CONTENT_SLUGS);
@@ -323,25 +317,6 @@ function resolveLocalizedRequest(params: {
   };
 }
 
-function withLocalizedAlternates(
-  metadata: Metadata,
-  canonicalPath: string,
-): Metadata {
-  const linkMode = resolveNativeI18nMode();
-
-  return {
-    ...metadata,
-    alternates: {
-      canonical: new URL(canonicalPath, siteUrl).toString(),
-      languages: buildHreflangAlternates(
-        siteUrl,
-        canonicalPath,
-        getNativeAvailableLocales(canonicalPath, linkMode),
-      ),
-    },
-  };
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -353,20 +328,14 @@ export async function generateMetadata({
     const content = await loadHomeContent(
       request.contentLocale as HomeContentLocale,
     );
-    return withLocalizedAlternates(
-      createHomeMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createHomeMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.sourceRoute === "/breathe") {
     const content = await loadBreatheIndexContent(
       request.contentLocale as BreatheIndexContentLocale,
     );
-    return withLocalizedAlternates(
-      createBreatheIndexMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createBreatheIndexMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.durationRoute) {
@@ -374,20 +343,14 @@ export async function generateMetadata({
       request.durationRoute,
       request.contentLocale as DurationContentLocale,
     );
-    return withLocalizedAlternates(
-      createDurationMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createDurationMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.isInsomniaRoute) {
     const content = await loadInsomniaContent(
       request.contentLocale as InsomniaContentLocale,
     );
-    return withLocalizedAlternates(
-      createInsomniaMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createInsomniaMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.resonanceGuideRoute) {
@@ -395,11 +358,8 @@ export async function generateMetadata({
       request.resonanceGuideRoute,
       request.contentLocale as ResonanceGuideContentLocale,
     );
-    return withLocalizedAlternates(
-      createResonanceGuideMetadataFromContent(
-        content,
-        request.canonicalPath,
-      ),
+    return createResonanceGuideMetadataFromContent(
+      content,
       request.canonicalPath,
     );
   }
@@ -408,31 +368,22 @@ export async function generateMetadata({
     const content = await loadHolidayContent(
       request.contentLocale as HolidayContentLocale,
     );
-    return withLocalizedAlternates(
-      createHolidayMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createHolidayMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.isEmbedRoute) {
     const content = await loadEmbedContent(
       request.contentLocale as EmbedContentLocale,
     );
-    return withLocalizedAlternates(
-      createEmbedMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createEmbedMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.isVisualizerRoute) {
     const { content } = await loadBreathingVisualizerContent(
       request.contentLocale as BreathingVisualizerLocale,
     );
-    return withLocalizedAlternates(
-      createBreathingVisualizerMetadataFromContent(
-        content,
-        request.canonicalPath,
-      ),
+    return createBreathingVisualizerMetadataFromContent(
+      content,
       request.canonicalPath,
     );
   }
@@ -442,11 +393,8 @@ export async function generateMetadata({
       "box-breathing-app",
       request.contentLocale as Rw03AppContentLocale,
     );
-    return withLocalizedAlternates(
-      createBoxBreathingAppMetadataFromContent(
-        content,
-        request.canonicalPath,
-      ),
+    return createBoxBreathingAppMetadataFromContent(
+      content,
       request.canonicalPath,
     );
   }
@@ -456,10 +404,7 @@ export async function generateMetadata({
       "breathing-app",
       request.contentLocale as Rw03AppContentLocale,
     );
-    return withLocalizedAlternates(
-      createBreathingAppMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createBreathingAppMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.rw03AppRoute === "coherent-breathing-app") {
@@ -467,11 +412,8 @@ export async function generateMetadata({
       "coherent-breathing-app",
       request.contentLocale as Rw03AppContentLocale,
     );
-    return withLocalizedAlternates(
-      createCoherentBreathingAppMetadataFromContent(
-        content,
-        request.canonicalPath,
-      ),
+    return createCoherentBreathingAppMetadataFromContent(
+      content,
       request.canonicalPath,
     );
   }
@@ -481,10 +423,7 @@ export async function generateMetadata({
       "abi",
       request.contentLocale as TrustPageContentLocale,
     );
-    return withLocalizedAlternates(
-      createAbiMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createAbiMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.trustPageKey === "editorialPolicy") {
@@ -492,11 +431,8 @@ export async function generateMetadata({
       "editorialPolicy",
       request.contentLocale as TrustPageContentLocale,
     );
-    return withLocalizedAlternates(
-      createEditorialPolicyMetadataFromContent(
-        content,
-        request.canonicalPath,
-      ),
+    return createEditorialPolicyMetadataFromContent(
+      content,
       request.canonicalPath,
     );
   }
@@ -505,20 +441,14 @@ export async function generateMetadata({
     const content = await loadPrivacyContent(
       request.contentLocale as PrivacySupportLocale,
     );
-    return withLocalizedAlternates(
-      createPrivacyMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createPrivacyMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.isSupportRoute) {
     const content = await loadSupportContent(
       request.contentLocale as PrivacySupportLocale,
     );
-    return withLocalizedAlternates(
-      createSupportMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createSupportMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.breatheSlug) {
@@ -526,20 +456,14 @@ export async function generateMetadata({
       request.breatheSlug,
       request.contentLocale as BreatheContentLocale,
     );
-    return withLocalizedAlternates(
-      createPatternMetadataFromContent(content, request.canonicalPath, chrome),
-      request.canonicalPath,
-    );
+    return createPatternMetadataFromContent(content, request.canonicalPath, chrome);
   }
 
   if (request.sourceRoute === "/for") {
     const content = await loadForIndexContent(
       request.contentLocale as ForIndexContentLocale,
     );
-    return withLocalizedAlternates(
-      createForIndexMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createForIndexMetadataFromContent(content, request.canonicalPath);
   }
 
   if (request.forSlug) {
@@ -547,10 +471,7 @@ export async function generateMetadata({
       request.forSlug,
       request.contentLocale as ForContentLocale,
     );
-    return withLocalizedAlternates(
-      createUseCaseMetadataFromContent(content, request.canonicalPath),
-      request.canonicalPath,
-    );
+    return createUseCaseMetadataFromContent(content, request.canonicalPath);
   }
 
   notFound();

@@ -179,7 +179,6 @@ test("the route groups keep English URLs stable and give localized pages their o
   assert.match(localizedPage, /\[\.\.\.getPreviewLocalizedStaticParams\(\)\]/);
   assert.match(localizedPage, /\[\.\.\.getLocalizedStaticParams\(\)\]/);
   assert.match(localizedPage, /isNativeRoutePublished/);
-  assert.match(localizedPage, /buildHreflangAlternates/);
   assert.match(localizedPage, /loadForIndexContent/);
   assert.match(localizedPage, /loadUseCaseRoute/);
   assert.match(localizedPage, /FOR_CONTENT_SLUGS/);
@@ -230,14 +229,12 @@ test("the route groups keep English URLs stable and give localized pages their o
   assert.match(localizedAboutPage, /isNativeRoutePublished/);
   assert.match(localizedAboutPage, /loadAboutContent/);
   assert.match(localizedAboutPage, /createAboutMetadataFromContent/);
-  assert.match(localizedAboutPage, /buildHreflangAlternates/);
 
   assert.match(localizedTimerPage, /export const dynamicParams = false/);
   assert.match(localizedTimerPage, /isNativeRoutePreviewable/);
   assert.match(localizedTimerPage, /isNativeRoutePublished/);
   assert.match(localizedTimerPage, /loadTimerContent/);
   assert.match(localizedTimerPage, /createTimerMetadataFromContent/);
-  assert.match(localizedTimerPage, /buildHreflangAlternates/);
 
   assert.match(localizedStatsPage, /dynamic = "force-dynamic"/);
   assert.match(localizedStatsPage, /resolveNativeI18nMode/);

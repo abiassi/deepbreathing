@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { EditorialPolicyPageContent } from "@/i18n/content/bespoke/trust-pages/types";
 import { getLocalizedHomeLabel } from "@/i18n";
@@ -19,20 +20,18 @@ export function createEditorialPolicyMetadataFromContent(
   content: EditorialPolicyPageContent,
   canonicalPath = sourceRoute,
 ): Metadata {
-  const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+  const alternates = buildNativeAlternates(siteUrl, canonicalPath);
   const ogImageUrl = createOgImagePath(content.metadata.socialTitle);
 
   return {
     metadataBase: new URL(siteUrl),
     title: { absolute: content.metadata.title },
     description: content.metadata.description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates,
     openGraph: {
       title: content.metadata.socialTitle,
       description: content.metadata.socialDescription,
-      url: canonicalUrl,
+      url: alternates.canonical,
       type: "website",
       images: [
         {
