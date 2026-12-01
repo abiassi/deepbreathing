@@ -25,6 +25,7 @@ import { ConversionNudge } from '@/components/auth/conversion-nudge';
 import { BREATHING_PATTERNS, WIM_HOF_PROTOCOL } from '../constants';
 import { ModeName } from '../types';
 import { resolveRuntimeModeLabel, type RuntimePhraseKey } from '../runtime-phrases';
+import { useRuntimePhraseBundle } from '../runtime-phrases-provider';
 import {
   BreathCalibrator,
   type CalibrationResult,
@@ -186,7 +187,8 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
   }, [open, isRunning]);
 
   const currentPattern = BREATHING_PATTERNS[activeMode];
-  const activeModeLabel = resolveRuntimeModeLabel(runtimeLocale, activeMode);
+  const runtimePhraseBundle = useRuntimePhraseBundle();
+  const activeModeLabel = resolveRuntimeModeLabel(runtimeLocale, activeMode, runtimePhraseBundle);
   const activeSoundMeta = SOUND_PRESETS.find((item) => item.id === soundPreset) ?? SOUND_PRESETS[2];
   const displayedVolume = soundPreset === 'off' ? 0 : Math.min(1, Math.max(0, volume));
   const displayedVolumePercent = Math.round(displayedVolume * 100);
@@ -476,7 +478,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {visibleModes.map((mode) => {
-                            const label = resolveRuntimeModeLabel(runtimeLocale, mode.name);
+                            const label = resolveRuntimeModeLabel(runtimeLocale, mode.name, runtimePhraseBundle);
                             const active = activeMode === mode.name;
                             return (
                               <button

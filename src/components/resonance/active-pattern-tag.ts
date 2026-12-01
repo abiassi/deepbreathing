@@ -1,5 +1,5 @@
 import { stripLocalePrefix } from '@/i18n';
-import { resolveRuntimeModeLabel } from './runtime-phrases';
+import { resolveRuntimeModeLabel, type RuntimePhraseBundle } from './runtime-phrases';
 import { ModeName } from './types';
 
 export const QUICK_CYCLE_MODES: readonly ModeName[] = [
@@ -57,12 +57,14 @@ export function getStepperModes(initialMode: ModeName, activeMode: ModeName): Mo
 export function formatActivePatternTag({
   mode,
   locale,
+  bundle,
 }: {
   mode: ModeName;
   locale: string;
+  bundle?: RuntimePhraseBundle;
 }): string {
   const baseLocale = locale.toLowerCase().split('-')[0];
   return baseLocale === 'en'
     ? CONCISE_EN_MODE_LABELS[mode]
-    : resolveRuntimeModeLabel(locale, mode);
+    : resolveRuntimeModeLabel(locale, mode, bundle);
 }

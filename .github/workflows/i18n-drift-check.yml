@@ -1,0 +1,56 @@
+name: English translation drift
+
+on:
+  pull_request:
+    paths:
+      - 'src/app/(site-en)/**'
+      - 'src/data/**'
+      - 'src/i18n/source/**'
+      - 'src/i18n/locales.json'
+      - 'src/components/resonance/runtime-phrases.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Report translation drift
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Summarize translation drift
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/i18n-drift.txt"
+          printf '## English translation drift\n\n' >> "$GITHUB_STEP_SUMMARY"
+          if ! node ./scripts/i18n/pipeline/diff-locales.mjs | tee "$report"; then
+            echo '::warning::The translation drift report failed. See the workflow log.'
+            echo 'The report failed. See the workflow log for details.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          if grep -Eq '^English manifest: stale$|^[^[:space:]].*(added|modified|removed|untranslated) [1-9][0-9]*(,|$)' "$report"; then
+            echo '::warning::Translation drift detected. See the workflow summary and run pnpm i18n:diff for affected keys.'
+            echo "Translation drift detected. Run \`pnpm i18n:diff\` to see the affected keys." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No translation drift detected.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            printf '\n'
+            awk '/^[^[:space:]]/ { print "- " $0 }' "$report"
+          } >> "$GITHUB_STEP_SUMMARY"

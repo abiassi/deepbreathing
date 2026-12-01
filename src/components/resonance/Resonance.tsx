@@ -20,6 +20,7 @@ import {
 } from './components/QuickControlsSheet';
 import type { CalibrationResult } from './components/BreathCalibrator';
 import { createRuntimePhraseResolver, detectRuntimeLocale, RuntimePhraseKey } from './runtime-phrases';
+import { useRuntimePhraseBundle } from './runtime-phrases-provider';
 import { LanguageSwitcherInline } from '@/components/language-switcher';
 import { localizePathname, stripLocalePrefix } from '@/i18n';
 import type { ResonanceRouteClientMessages } from '@/i18n/content/remaining-pages/rw02-route-client/types';
@@ -458,7 +459,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const [scale, setScale] = useState(0);
   const [runtimeLocale, setRuntimeLocale] = useState(() => locale ?? 'en');
-  const runtimePhrases = useMemo(() => createRuntimePhraseResolver(runtimeLocale), [runtimeLocale]);
+  const runtimePhraseBundle = useRuntimePhraseBundle();
+  const runtimePhrases = useMemo(
+    () => createRuntimePhraseResolver(runtimeLocale, runtimePhraseBundle),
+    [runtimeLocale, runtimePhraseBundle],
+  );
   const [instruction, setInstruction] = useState(() => runtimePhrases.resolve('session.ready_to_start').text);
   const [runtimeFallbackCount, setRuntimeFallbackCount] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
@@ -1848,8 +1853,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       formatActivePatternTag({
         mode: activeMode,
         locale: runtimePhrases.locale,
+        bundle: runtimePhraseBundle,
       }),
-    [activeMode, runtimePhrases.locale]
+    [activeMode, runtimePhrases.locale, runtimePhraseBundle]
   );
 
   const durationSummary = useMemo(() => {

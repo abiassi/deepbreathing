@@ -32,3 +32,38 @@ the old images.
 
 Both families are licensed under the SIL Open Font License 1.1; see
 `Inter-OFL.txt` and `NotoSansJP-OFL.txt`.
+
+## Wave 2 font selection
+
+Pass the full text to draw and the locale to the font loader. At build time,
+call `loadStaticOgFonts(text, locale)`. At request time, call
+`loadOgFonts({ text, locale })`. The legacy `{ jpSubset }` option still
+requests Noto Sans JP at weight 700.
+
+| Text | Noto fallback |
+|---|---|
+| Hangul, or Han with `ko` or `ko-KR` | Noto Sans KR |
+| Han with `zh-TW`, or Bopomofo without a Korean locale | Noto Sans TC |
+| Kana or Han without a Wave 2 locale | Noto Sans JP |
+| Text without CJK characters | Inter only |
+
+Use `zh-TW` for Traditional Chinese titles with Han characters such as
+`箱式呼吸`. The same characters can appear in Japanese, so without the
+locale the loader selects Noto Sans JP.
+
+The runtime loader requests a weight 700 TrueType subset from Google Fonts
+using `text=`. Static rendering uses weight 400. It reads
+`NotoSansKR-Regular-NoInter.ttf` or `NotoSansTC-Regular-NoInter.ttf` from this
+directory when available. If the selected file is absent, the build requests
+a weight 400 subset using the title. Builds that render Wave 2 titles need
+access to `fonts.googleapis.com` and `fonts.gstatic.com` for that fallback.
+
+For an offline Wave 2 build, instantiate the selected Noto Sans variable font
+at weight 400. Apply the Japanese subsetting recipe above to the instance,
+save it with the corresponding filename, and include the upstream SIL Open
+Font License 1.1. The regular subsets from the current upstream font files
+are about 5.5 MiB for KR and 6.6 MiB for TC. The repository uses on-demand
+subsets for Wave 2.
+
+Run the live Google Fonts and ImageResponse check with
+`CHECK_OG_FONTS_LIVE=1 node --test scripts/tests/og-fonts.test.mjs`.

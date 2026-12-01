@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fetchNotoOgFontSubset, selectNotoOgFont, type OgFont } from "./og-fonts";
 
 // Build-time fonts for the static OG images, read from assets/og-fonts.
 // Japanese titles fall back to a Noto Sans JP subset that matches what
@@ -8,7 +9,6 @@ import path from "node:path";
 // passed when a title needs it.
 
 const FONT_DIR = path.join(process.cwd(), "assets", "og-fonts");
-const JAPANESE_TEXT = /\p{scx=Hira}|\p{scx=Kana}|\p{scx=Han}|[\u3000]|[\uFF00-\uFFEF]/u;
 
 const cache = new Map<string, Promise<ArrayBuffer>>();
 
@@ -23,19 +23,23 @@ function readFont(file: string) {
   return font;
 }
 
-export async function loadStaticOgFonts(text: string) {
+export async function loadStaticOgFonts(text: string, locale?: string): Promise<OgFont[]> {
   const [regular, bold] = await Promise.all([readFont("Inter-Regular.ttf"), readFont("Inter-Bold.ttf")]);
-  const fonts = [
+  const fonts: OgFont[] = [
     { name: "Inter", data: regular, weight: 400, style: "normal" },
     { name: "Inter", data: bold, weight: 700, style: "normal" },
-  ] as Array<{ name: string; data: ArrayBuffer; weight: 400 | 700; style: "normal" }>;
-  if (JAPANESE_TEXT.test(text)) {
-    fonts.push({
-      name: "Noto Sans JP",
-      data: await readFont("NotoSansJP-Regular-NoInter.ttf"),
-      weight: 400,
-      style: "normal",
-    });
+  ];
+  const name = selectNotoOgFont(text, locale);
+  if (name) {
+    try {
+      const data = await readFont(`${name.replaceAll(" ", "")}-Regular-NoInter.ttf`);
+      fonts.push({ name, data, weight: 400, style: "normal" });
+    } catch (error) {
+      if (name === "Noto Sans JP" || !(error instanceof Error && "code" in error && error.code === "ENOENT")) {
+        throw error;
+      }
+      fonts.push(await fetchNotoOgFontSubset(name, text, 400));
+    }
   }
   return fonts;
 }
