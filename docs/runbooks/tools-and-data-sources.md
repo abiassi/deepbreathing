@@ -94,7 +94,7 @@ The `page=!URL` syntax means "exact URL match." Replace the page URL portion to 
 
 ### Pull Bing Webmaster Tools data
 
-**Tool (preferred):** the Bing Webmaster **API key** on orangepi — `~/automations/deepbreathing-visibility/task/.search-credentials` → `BING_WEBMASTER_API_KEY`, called via `GetRankAndTrafficStats` (see `task/search_pull.py`). Durable, no OAuth, returns ~6 months of daily clicks/impressions in one call. Date fields arrive as `/Date(1767168000000-0800)/` — parse with `re.search("Date[(](-?[0-9]+)", raw)`.
+**Tool (preferred):** the Bing Webmaster **API key** — stored locally at `~/.config/dbe-bing-api-key` (`chmod 600`) and in 1Password Agent Work (`Deep Breathing - Bing Webmaster API Key`, item `z7p7z52q3sfm22kjzjpx3nkrge`; also mirrored on orangepi at `~/automations/deepbreathing-visibility/task/.search-credentials` → `BING_WEBMASTER_API_KEY`). Durable, no OAuth. `pnpm seo:opportunities` reads `BING_WEBMASTER_API_KEY` or `~/.config/dbe-bing-api-key` automatically (`GetRankAndTrafficStats`, `GetPageStats`, and `GetPageQueryStats` in `--page` mode). Direct API calls return ~11 months of daily clicks/impressions; date fields arrive as `/Date(1767168000000)/` — parse with `re.search("Date[(](-?[0-9]+)", raw)`.
 **Gotcha:** `mcp__mass-translate-backend__get_bing_search_performance` **times out** (verified 2026-07-26, every range including a 26-day window). Don't burn calls retrying it; go straight to the API key above.
 **Gotcha:** Bing OAuth was bricked once (May 5) and re-authed. If 401 errors appear, `mcp__mass-translate-backend__start_bing_oauth`.
 

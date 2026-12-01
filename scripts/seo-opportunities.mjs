@@ -17,11 +17,17 @@ import { createSign } from "node:crypto";
 import path from "node:path";
 
 const SITE_URL = "sc-domain:deepbreathingexercises.com";
+const BING_SITE_URL = "https://deepbreathingexercises.com/";
 const GA4_PROPERTY_ID = "527524722";
 const DEFAULT_KEY_FILE = path.join(
   process.env.HOME ?? "",
   ".config",
   "dbe-ga-visibility-sa.json",
+);
+const DEFAULT_BING_KEY_FILE = path.join(
+  process.env.HOME ?? "",
+  ".config",
+  "dbe-bing-api-key",
 );
 const SCOPES = [
   "https://www.googleapis.com/auth/webmasters.readonly",
@@ -188,6 +194,102 @@ async function ga4RunReport(token, body) {
   return (await res.json()).rows ?? [];
 }
 
+function loadBingApiKey() {
+  if (process.env.BING_WEBMASTER_API_KEY?.trim()) {
+    return process.env.BING_WEBMASTER_API_KEY.trim();
+  }
+  const keyFile = (process.env.BING_API_KEY_FILE || DEFAULT_BING_KEY_FILE).replace(
+    /^~/,
+    process.env.HOME ?? "",
+  );
+  if (existsSync(keyFile)) {
+    const value = readFileSync(keyFile, "utf8").trim();
+    if (value) return value;
+  }
+  return null;
+}
+
+function parseBingDate(raw) {
+  const match = String(raw ?? "").match(/Date\((-?\d+)/);
+  if (!match) return null;
+  return new Date(Number(match[1])).toISOString().slice(0, 10);
+}
+
+async function bingQuery(apiKey, method, extraParams = {}) {
+  const params = new URLSearchParams({
+    siteUrl: BING_SITE_URL,
+    apikey: apiKey,
+    ...extraParams,
+  });
+  const res = await fetch(
+    `https://ssl.bing.com/webmaster/api.svc/json/${method}?${params.toString()}`,
+    { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) },
+  );
+  if (!res.ok) throw new Error(`Bing ${method} failed: ${res.status}`);
+  return (await res.json()).d ?? [];
+}
+
+function aggregateBingTraffic(rows, start, end) {
+  let clicks = 0;
+  let impressions = 0;
+  for (const row of rows) {
+    const d = parseBingDate(row.Date);
+    if (!d || d < start || d > end) continue;
+    clicks += row.Clicks ?? 0;
+    impressions += row.Impressions ?? 0;
+  }
+  return {
+    clicks,
+    impressions,
+    ctr: impressions > 0 ? clicks / impressions : 0,
+  };
+}
+
+function aggregateBingPages(rows, start, end) {
+  const map = new Map();
+  for (const row of rows) {
+    const d = parseBingDate(row.Date);
+    if (!d || d < start || d > end) continue;
+    const p = normalizePath(row.Query);
+    const prev = map.get(p) ?? { path: p, clicks: 0, impressions: 0, weightedPos: 0 };
+    const impr = row.Impressions ?? 0;
+    prev.clicks += row.Clicks ?? 0;
+    prev.impressions += impr;
+    prev.weightedPos += (row.AvgImpressionPosition ?? 0) * impr;
+    map.set(p, prev);
+  }
+  for (const entry of map.values()) {
+    entry.ctr = entry.impressions > 0 ? entry.clicks / entry.impressions : 0;
+    entry.position = entry.impressions > 0 ? entry.weightedPos / entry.impressions : 0;
+    delete entry.weightedPos;
+  }
+  return map;
+}
+
+function aggregateBingQueries(rows, start, end) {
+  const map = new Map();
+  for (const row of rows) {
+    const d = parseBingDate(row.Date);
+    if (!d || d < start || d > end) continue;
+    const query = row.Query;
+    const prev = map.get(query) ?? { query, clicks: 0, impressions: 0, weightedPos: 0 };
+    const impr = row.Impressions ?? 0;
+    prev.clicks += row.Clicks ?? 0;
+    prev.impressions += impr;
+    prev.weightedPos += (row.AvgImpressionPosition ?? 0) * impr;
+    map.set(query, prev);
+  }
+  return [...map.values()]
+    .map((item) => ({
+      query: item.query,
+      clicks: item.clicks,
+      impressions: item.impressions,
+      ctr: item.impressions > 0 ? item.clicks / item.impressions : 0,
+      position: item.impressions > 0 ? item.weightedPos / item.impressions : 0,
+    }))
+    .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks);
+}
+
 function aggregateGscByPath(rows) {
   const map = new Map();
   for (const row of rows) {
@@ -337,6 +439,11 @@ async function main() {
     },
   };
 
+  const bingApiKey = loadBingApiKey();
+  const bingPageUrl = opts.page
+    ? (opts.page === "/" ? BING_SITE_URL : `${BING_SITE_URL.replace(/\/$/, "")}${opts.page}`)
+    : null;
+
   const [
     gscCurRows,
     gscPrevRows,
@@ -347,6 +454,9 @@ async function main() {
     ga4SiteTotalsPrevRows,
     ga4SiteEventsCurRows,
     ga4SiteEventsPrevRows,
+    bingTrafficRows,
+    bingPageRows,
+    bingPageQueryRows,
   ] = await Promise.all([
     gscQuery(token, {
       startDate: windows.current.start,
@@ -403,11 +513,36 @@ async function main() {
       metrics: [{ name: "totalUsers" }],
       dimensionFilter: eventFilter,
     }),
+    bingApiKey
+      ? bingQuery(bingApiKey, "GetRankAndTrafficStats").catch(() => null)
+      : Promise.resolve(null),
+    bingApiKey
+      ? bingQuery(bingApiKey, "GetPageStats").catch(() => null)
+      : Promise.resolve(null),
+    bingApiKey && bingPageUrl
+      ? bingQuery(bingApiKey, "GetPageQueryStats", { page: bingPageUrl }).catch(() => null)
+      : Promise.resolve(null),
   ]);
 
   const gscCur = aggregateGscByPath(gscCurRows);
   const gscPrev = aggregateGscByPath(gscPrevRows);
   const gscQueries = groupGscQueriesByPath(gscQueryRows);
+  const bingEnabled = Array.isArray(bingTrafficRows) && Array.isArray(bingPageRows);
+  const bingCurTotal = bingEnabled
+    ? aggregateBingTraffic(bingTrafficRows, windows.current.start, windows.current.end)
+    : null;
+  const bingPrevTotal = bingEnabled
+    ? aggregateBingTraffic(bingTrafficRows, windows.previous.start, windows.previous.end)
+    : null;
+  const bingCurPages = bingEnabled
+    ? aggregateBingPages(bingPageRows, windows.current.start, windows.current.end)
+    : new Map();
+  const bingPrevPages = bingEnabled
+    ? aggregateBingPages(bingPageRows, windows.previous.start, windows.previous.end)
+    : new Map();
+  const bingTargetQueries = Array.isArray(bingPageQueryRows)
+    ? aggregateBingQueries(bingPageQueryRows, windows.queryLookback.start, windows.queryLookback.end)
+    : [];
 
   const ga4Pages = new Map();
   const ensureGa4Page = (rawPath) => {
@@ -463,10 +598,18 @@ async function main() {
       : 0;
 
   // Build joined per-path records.
-  const allPaths = new Set([...gscCur.keys(), ...gscPrev.keys(), ...ga4Pages.keys()]);
+  const allPaths = new Set([
+    ...gscCur.keys(),
+    ...gscPrev.keys(),
+    ...ga4Pages.keys(),
+    ...bingCurPages.keys(),
+    ...bingPrevPages.keys(),
+  ]);
   const pages = [...allPaths].map((p) => {
     const cur = gscCur.get(p) ?? { clicks: 0, impressions: 0, ctr: 0, position: 0 };
     const prev = gscPrev.get(p) ?? { clicks: 0, impressions: 0, ctr: 0, position: 0 };
+    const bingCur = bingCurPages.get(p) ?? { clicks: 0, impressions: 0, ctr: 0, position: 0 };
+    const bingPrev = bingPrevPages.get(p) ?? { clicks: 0, impressions: 0, ctr: 0, position: 0 };
     const ga4 = ga4Pages.get(p) ?? {
       activeUsers: 0,
       sessions: 0,
@@ -485,6 +628,8 @@ async function main() {
       baseRoute,
       gsc: cur,
       gscPrev: prev,
+      bing: bingCur,
+      bingPrev,
       clickDelta: cur.clicks - prev.clicks,
       impressionDelta: cur.impressions - prev.impressions,
       ga4: {
@@ -510,7 +655,13 @@ async function main() {
       .filter((item) => item.baseRoute === baseRoute)
       .sort((a, b) => b.gsc.clicks - a.gsc.clicks || b.gsc.impressions - a.gsc.impressions);
 
-    const payload = { windows, page: opts.page, target: target ?? null, siblings };
+    const payload = {
+      windows,
+      page: opts.page,
+      target: target ?? null,
+      bingQueries: bingTargetQueries.slice(0, 15),
+      siblings,
+    };
     if (opts.json) {
       console.log(JSON.stringify(payload, null, 2));
       return;
@@ -521,24 +672,29 @@ async function main() {
       `Windows: ${windows.current.start}..${windows.current.end} (${opts.days}d) vs ${windows.previous.start}..${windows.previous.end} · Queries: ${windows.queryLookback.start}..${windows.queryLookback.end} (${opts.queryDays}d)\n`,
     );
     if (!target) {
-      console.log("No GSC or GA4 rows found for this exact path in the selected windows.");
+      console.log("No GSC, Bing, or GA4 rows found for this exact path in the selected windows.");
       return;
     }
 
-    printMarkdownTable(
-      ["Metric", "Current", "Previous", "Delta"],
-      [
-        ["GSC clicks", target.gsc.clicks, target.gscPrev.clicks, signedDelta(target.gsc.clicks, target.gscPrev.clicks)],
-        ["GSC impressions", target.gsc.impressions, target.gscPrev.impressions, signedDelta(target.gsc.impressions, target.gscPrev.impressions)],
-        ["GSC CTR", pct(target.gsc.ctr), pct(target.gscPrev.ctr), "—"],
-        ["GSC avg pos", target.gsc.position.toFixed(1), target.gscPrev.position.toFixed(1), "—"],
-        ["GA4 active users", target.ga4.activeUsers, "—", "—"],
-        ["GA4 viewed -> start", `${target.ga4.views} -> ${target.ga4.starts} (${target.ga4.startRate != null ? pct(target.ga4.startRate) : "—"})`, "—", `site avg ${pct(siteStartRate)}`],
-        ["GA4 signups", target.ga4.signups, "—", "—"],
-      ],
-    );
+    const detailRows = [
+      ["GSC clicks", target.gsc.clicks, target.gscPrev.clicks, signedDelta(target.gsc.clicks, target.gscPrev.clicks)],
+      ["GSC impressions", target.gsc.impressions, target.gscPrev.impressions, signedDelta(target.gsc.impressions, target.gscPrev.impressions)],
+      ["GSC CTR", pct(target.gsc.ctr), pct(target.gscPrev.ctr), "—"],
+      ["GSC avg pos", target.gsc.position.toFixed(1), target.gscPrev.position.toFixed(1), "—"],
+      ...(bingEnabled
+        ? [
+            ["Bing clicks", target.bing.clicks, target.bingPrev.clicks, signedDelta(target.bing.clicks, target.bingPrev.clicks)],
+            ["Bing impressions", target.bing.impressions, target.bingPrev.impressions, signedDelta(target.bing.impressions, target.bingPrev.impressions)],
+            ["Bing CTR / pos", `${pct(target.bing.ctr)} (pos ${target.bing.position ? target.bing.position.toFixed(1) : "—"})`, `${pct(target.bingPrev.ctr)} (pos ${target.bingPrev.position ? target.bingPrev.position.toFixed(1) : "—"})`, "—"],
+          ]
+        : []),
+      ["GA4 active users", target.ga4.activeUsers, "—", "—"],
+      ["GA4 viewed -> start", `${target.ga4.views} -> ${target.ga4.starts} (${target.ga4.startRate != null ? pct(target.ga4.startRate) : "—"})`, "—", `site avg ${pct(siteStartRate)}`],
+      ["GA4 signups", target.ga4.signups, "—", "—"],
+    ];
+    printMarkdownTable(["Metric", "Current", "Previous", "Delta"], detailRows);
 
-    console.log(`\n## Top Queries (${opts.queryDays}d)\n`);
+    console.log(`\n## Top Google Queries (${opts.queryDays}d)\n`);
     if (target.topQueries.length === 0) {
       console.log("No visible GSC queries (clicks/impressions may be anonymized).");
     } else {
@@ -552,6 +708,24 @@ async function main() {
           q.position.toFixed(1),
         ]),
       );
+    }
+
+    if (bingEnabled) {
+      console.log(`\n## Top Bing Queries (${opts.queryDays}d)\n`);
+      if (bingTargetQueries.length === 0) {
+        console.log("No Bing query rows for this page in the selected window.");
+      } else {
+        printMarkdownTable(
+          ["Query", "Clicks", "Impressions", "CTR", "Pos"],
+          bingTargetQueries.slice(0, 15).map((q) => [
+            `\`${q.query}\``,
+            q.clicks,
+            q.impressions,
+            pct(q.ctr),
+            q.position.toFixed(1),
+          ]),
+        );
+      }
     }
 
     console.log(`\n## Sibling Locales for \`${baseRoute}\`\n`);
@@ -625,10 +799,18 @@ async function main() {
     .sort((a, b) => a.clickDelta - b.clickDelta || a.impressionDelta - b.impressionDelta)
     .slice(0, 8);
 
+  const bingTopPages = bingEnabled
+    ? [...pages]
+        .filter((p) => p.bing.impressions >= 25 || p.bing.clicks >= 3)
+        .sort((a, b) => b.bing.clicks - a.bing.clicks || b.bing.impressions - a.bing.impressions)
+        .slice(0, opts.limit)
+    : [];
+
   const report = {
     windows,
     topline: {
       gsc: { current: gscCurTotal, previous: gscPrevTotal },
+      bing: bingEnabled ? { current: bingCurTotal, previous: bingPrevTotal } : null,
       ga4: { current: ga4CurTotal, previous: ga4PrevTotal, siteStartRate },
     },
     strikingDistance,
@@ -651,6 +833,7 @@ async function main() {
     })),
     risers,
     fallers,
+    bingTopPages,
   };
 
   if (opts.json) {
@@ -658,7 +841,9 @@ async function main() {
     return;
   }
 
-  console.log("# Deep Breathing — Page Improvement Opportunities (GSC x GA4)\n");
+  console.log(
+    `# Deep Breathing — Page Improvement Opportunities (GSC${bingEnabled ? " x Bing" : ""} x GA4)\n`,
+  );
   console.log(
     `- **Primary window (${opts.days}d, matured):** ${windows.current.start} to ${windows.current.end} (vs ${windows.previous.start} to ${windows.previous.end})`,
   );
@@ -680,6 +865,13 @@ async function main() {
       ["GSC impressions", gscCurTotal.impressions, gscPrevTotal.impressions, `${signedDelta(gscCurTotal.impressions, gscPrevTotal.impressions)} (${signedPctDelta(gscCurTotal.impressions, gscPrevTotal.impressions)})`],
       ["GSC CTR", pct(gscCurTotal.ctr), pct(gscPrevTotal.ctr), `${((gscCurTotal.ctr - gscPrevTotal.ctr) * 100) >= 0 ? "+" : ""}${((gscCurTotal.ctr - gscPrevTotal.ctr) * 100).toFixed(2)}pp`],
       ["GSC avg position", gscCurTotal.position.toFixed(1), gscPrevTotal.position.toFixed(1), `${(gscCurTotal.position - gscPrevTotal.position) >= 0 ? "+" : ""}${(gscCurTotal.position - gscPrevTotal.position).toFixed(1)}`],
+      ...(bingEnabled
+        ? [
+            ["Bing clicks", bingCurTotal.clicks, bingPrevTotal.clicks, `${signedDelta(bingCurTotal.clicks, bingPrevTotal.clicks)} (${signedPctDelta(bingCurTotal.clicks, bingPrevTotal.clicks)})`],
+            ["Bing impressions", bingCurTotal.impressions, bingPrevTotal.impressions, `${signedDelta(bingCurTotal.impressions, bingPrevTotal.impressions)} (${signedPctDelta(bingCurTotal.impressions, bingPrevTotal.impressions)})`],
+            ["Bing CTR", pct(bingCurTotal.ctr), pct(bingPrevTotal.ctr), `${((bingCurTotal.ctr - bingPrevTotal.ctr) * 100) >= 0 ? "+" : ""}${((bingCurTotal.ctr - bingPrevTotal.ctr) * 100).toFixed(2)}pp`],
+          ]
+        : []),
       ["GA4 active users", ga4CurTotal.activeUsers, ga4PrevTotal.activeUsers, signedPctDelta(ga4CurTotal.activeUsers, ga4PrevTotal.activeUsers)],
       ["GA4 sessions (engaged %)", `${ga4CurTotal.sessions} (${pct(ga4CurTotal.sessions ? ga4CurTotal.engagedSessions / ga4CurTotal.sessions : 0)})`, `${ga4PrevTotal.sessions} (${pct(ga4PrevTotal.sessions ? ga4PrevTotal.engagedSessions / ga4PrevTotal.sessions : 0)})`, signedPctDelta(ga4CurTotal.sessions, ga4PrevTotal.sessions)],
       ["Viewed -> Start", `${ga4CurTotal.events.page_viewed_breathing} -> ${ga4CurTotal.events.breathing_session_start} (${pct(siteStartRate)})`, `${ga4PrevTotal.events.page_viewed_breathing} -> ${ga4PrevTotal.events.breathing_session_start} (${pct(prevStartRate)})`, `${Number(startRateDeltaPp) >= 0 ? "+" : ""}${startRateDeltaPp}pp`],
@@ -756,6 +948,22 @@ async function main() {
       p.gsc.position ? p.gsc.position.toFixed(1) : "—",
     ]),
   );
+
+  if (bingEnabled && bingTopPages.length > 0) {
+    console.log(`\n## 6. Bing Top Pages (${opts.days}d)\n`);
+    printMarkdownTable(
+      ["Page", "Bing Clicks", "Delta", "Bing Impr", "CTR", "Pos", "GSC Clicks"],
+      bingTopPages.map((p) => [
+        `\`${p.path}\``,
+        p.bing.clicks,
+        signedDelta(p.bing.clicks, p.bingPrev.clicks),
+        p.bing.impressions,
+        pct(p.bing.ctr),
+        p.bing.position ? p.bing.position.toFixed(1) : "—",
+        p.gsc.clicks,
+      ]),
+    );
+  }
 }
 
 main().catch((error) => {

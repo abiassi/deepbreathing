@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay](#2026-12-01-breathing-visualizer-in-place-start-cta-and-fading-hero-overlay) | 🔄 Implemented |
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
 | 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
 | 2026-11-30 | [Web player bar: silent-desk sound pill and orbiting session-progress dot](#2026-11-30-web-player-bar-silent-desk-sound-pill-and-orbiting-session-progress-dot) | 🔄 Implemented; PR pending |
@@ -68,6 +69,21 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay
+
+**Status:** 🔄 Implemented (companion SEO title/meta entry in `docs/SEO-EXPERIMENTS.md`).
+
+**Hypothesis:** On `/breathing-visualizer` (and its localized routes), the primary `"Start session"` hero button was an `<a href="/breathe/box">` that navigated away from the page instead of starting the embedded `Resonance` visualizer in-place, and the hero overlay did not use `<FadingHeroTitle>` so it stayed visible over the orb when a session ran. Switching the hero to `<FadingHeroTitle>` + `<button type="button" data-resonance-start>` (matching the homepage pattern) lets visitors start breathing in 1 tap on `/breathing-visualizer` without a page reload and fades the hero cleanly out of the way, lifting `viewed -> start` across English and localized visualizer pages.
+
+**Baseline (GA4 matured 28d `2026-11-02..2026-11-29`):**
+- `/breathing-visualizer` (EN): 179 `page_viewed_breathing` -> 45 `breathing_session_start` (**25.1%** vs **38.2%** sitewide average; ~23 missed starts/28d).
+- All-locale `/breathing-visualizer`: 290 views -> 80 starts (**27.6%**; DE 20.6%, FR 23.5%, ES 39.7%).
+
+**Pre-committed success criteria (evaluate `2026-12-29`, 28d matured window):**
+- ✅ **Success:** EN `/breathing-visualizer` `viewed -> start` reaches **≥35%** (+10pp) on ≥100 views without dropping `start -> end` below 85%.
+- ❌ **Failed:** EN `viewed -> start` stays **≤26%** on ≥100 views.
+- ⚪ **Inconclusive:** Between 26% and 35%, or <100 views.
 
 ### 2026-11-30: Web Quick Controls sheet and hold-to-calibrate breath pace
 
