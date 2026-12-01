@@ -48,7 +48,9 @@ Before exploring, check whether your task is one of these. Each has a canonical 
 | When you need to… | Canonical path |
 |---|---|
 | Verify the local web UI and capture breathing-session screenshots | skill **`verify-deepbreathing`** |
-| Check users / traffic / signups / funnel health (GA4) | skill **`dbe-analytics`** |
+| Check users / traffic / signups / funnel health (GA4) | skill **`dbe-analytics`** (or `pnpm seo:opportunities`) |
+| Find SEO / UX page improvements (GSC × GA4 join, headless) | `pnpm seo:opportunities` (see skill **`seo-autoresearch`**) |
+| Run pre-deploy technical SEO audit (canonicals, hreflang, links, schema) | `pnpm exec next build && pnpm seo:audit` |
 | Count real new accounts, or debug signup / auth | skill **`dbe-accounts-auth`** |
 | Submit translated pages to GSC / Bing for indexing | skill **`daily-indexing`** |
 | Add or translate a new language | skill **`add-language`** (then **`seo-keywords`**) |

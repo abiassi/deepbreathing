@@ -5,7 +5,7 @@ description: Pull user analytics, new-account signups, and funnel health for dee
 
 # DBE Analytics (GA4)
 
-deepbreathingexercises.com's product analytics (users, new accounts, funnel) live in **Google Analytics 4**, not in the SEO tools (GSC/Bing/Ahrefs cover search only). This repo is a control surface — there is no app source here, so everything is read via the browser.
+deepbreathingexercises.com's product analytics (users, new accounts, funnel) live in **Google Analytics 4**, not in Search Console/Bing. For fast headless reads (totals, per-page views/starts/signups, and GSC × GA4 joins), prefer the `ga-visibility` service account via `pnpm seo:opportunities` or direct GA4 Data API `runReport` calls. Use the browser path below for saved Funnel Explorations or Admin/Key-event checks.
 
 ## Property
 
