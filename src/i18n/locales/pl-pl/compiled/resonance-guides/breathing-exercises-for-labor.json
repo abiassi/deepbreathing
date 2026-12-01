@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Jak oddychać podczas porodu | Ćwiczenia i bezpłatny timer",
+    "description": "Sprawdź, jak oddychać podczas porodu. Wypróbuj polecane przez położne techniki, które pomagają radzić sobie ze skurczami. Poćwicz przed terminem.",
+    "socialTitle": "Jak oddychać podczas porodu i radzić sobie ze skurczami",
+    "socialDescription": "Zatwierdzone przez położną techniki oddychania podczas porodu. Powolne oddychanie pomaga opanować skurcze i zachować spokój. Wolny czas, aby poćwiczyć teraz.",
+    "twitterTitle": "Ćwiczenia oddechowe przed porodem: Naturalnie zarządzaj skurczami",
+    "twitterDescription": "Oddychanie zatwierdzone przez położną podczas porodu. Zarządzaj skurczami i zachowaj spokój. Bezpłatny timer. Poćwicz teraz.",
+    "imageAlt": "Ćwiczenia oddechowe podczas porodu, naturalnie zarządzaj skurczami"
+  },
+  "runtime": {
+    "modeDisplayName": "Oddychanie 4-7-8"
+  },
+  "schema": {
+    "breadcrumbHome": "Strona główna",
+    "breadcrumbCurrent": "Ćwiczenia oddechowe podczas porodu",
+    "articleHeadline": "Ćwiczenia oddechowe przed porodem: Naturalnie zarządzaj skurczami",
+    "articleDescription": "Zatwierdzone przez położną techniki oddychania podczas porodu. Powolne oddychanie pomaga opanować skurcze i zapewnia spokój.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Jaka jest najlepsza technika oddychania podczas porodu?",
+        "answer": "Podczas skurczu może pomóc spokojny wdech nosem i swobodny wydech ustami. Przykładowy rytm to 4–6 sekund wdechu i 6–8 sekund wydechu. Nie musisz liczyć ani wydłużać oddechu na siłę. Dobierz tempo z położną."
+      },
+      {
+        "question": "Kiedy powinnam zacząć ćwiczyć oddychanie przed porodem?",
+        "answer": "Zacznij ćwiczyć co najmniej 4-6 tygodni przed terminem porodu. Ćwicz przez 5-10 minut dziennie, aby wzorzec oddychania stał się automatyczny. Dzięki temu, gdy zacznie się poród, nie będziesz musiała myśleć o technice. Twoje ciało będzie wiedziało, co robić."
+      },
+      {
+        "question": "Jak oddychać podczas skurczów?",
+        "answer": "Gdy zacznie się skurcz, zacznij powoli oddychać: wdychaj przez nos przez 4-6 sekund, a następnie powoli wydychaj ustami przez 6-8 sekund. Skoncentruj się na tym, aby wydech był dłuższy niż wdech. Kontynuuj ten wzór przez cały skurcz. Pomiędzy skurczami wróć do normalnego oddychania i odpocznij."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Ładowanie ćwiczeń oddechowych"
+  },
+  "hero": {
+    "eyebrow": "PRÓB I POROD",
+    "title": "Jak oddychać podczas porodu",
+    "intro": "Spokojny oddech może pomóc ci przejść przez skurcz. Przećwicz techniki polecane przez położne jeszcze przed terminem porodu, by łatwiej było z nich skorzystać w trakcie porodu."
+  },
+  "updated": "Ostatnia aktualizacja: 27 stycznia 2026 r.",
+  "alert": {
+    "label": "Ważny",
+    "body": "Ten przewodnik ma charakter edukacyjny. Zawsze postępuj zgodnie ze wskazówkami swojego lekarza lub położnej dotyczącymi twojej konkretnej sytuacji. Każdy poród jest inny, a twój zespół opiekuńczy najlepiej zna twoje potrzeby."
+  },
+  "starterGrid": {
+    "starter": {
+      "title": "Poćwicz teraz oddychanie",
+      "body": "Powolne oddychanie skupione na wydechu jest idealne podczas porodu. Ćwicz codziennie, aby stało się to automatyczne.",
+      "primaryAction": "Ćwicz powolne oddychanie",
+      "secondaryAction": "Przewodnik dotyczący oddychania w ciąży"
+    },
+    "protocol": {
+      "title": "Wzór oddychania roboczego",
+      "items": [
+        {
+          "label": "Wdychać:",
+          "body": "Przez nos, 4-6 sekund"
+        },
+        {
+          "label": "Wydychać:",
+          "body": "Przez usta, 6-8 sekund (dłużej niż wdech)"
+        },
+        {
+          "label": "Podczas skurczów:",
+          "body": "Zachowaj ten wzór przez cały czas"
+        },
+        {
+          "label": "Pomiędzy skurczami:",
+          "body": "Wróć do normalnego oddychania, odpocznij"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Dlaczego oddychanie ma znaczenie podczas porodu?",
+    "paragraphs": [
+      {
+        "text": "Podczas porodu twoje ciało pracuje niezwykle ciężko. Skurcze są intensywne i naturalną reakcją może być naprężenie, wstrzymanie oddechu lub szybkie oddychanie. Ale to w rzeczywistości utrudnia pracę, napięcie działa wbrew naturalnym procesom zachodzącym w organizmie."
+      },
+      {
+        "before": "Powolne, kontrolowane oddychanie działa odwrotnie. To",
+        "strong": "aktywuje przywspółczulny układ nerwowy",
+        "after": ", który rozluźnia mięśnie, obniża hormony stresu i pomaga organizmowi pracować ze skurczami, a nie przeciwko nim. Wydłużony wydech jest szczególnie ważny. Pobudza nerw błędny, zapewniając spokój i zmniejszając odczuwanie bólu."
+      },
+      {
+        "text": "Badania pokazują, że kobiety stosujące techniki oddychania podczas porodu zgłaszają mniejsze dolegliwości bólowe, czują się lepiej pod kontrolą i często poród przebiega krócej. Oddychanie także daje umysłowi możliwość skupienia się, co pomaga opanować niepokój i pozostać obecnym."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Techniki oddechowe na każdym etapie",
+    "cards": [
+      {
+        "title": "Wczesny poród (skurcze w odstępie co najmniej 5 minut)",
+        "body": "Stosuj powolne, zrelaksowane oddychanie: wdech przez nos przez 4 sekundy, wydech przez usta przez 6-8 sekund. Pomiędzy skurczami oddychaj normalnie i odpoczywaj. Ten etap może trwać godzinami, oszczędzając energię."
+      },
+      {
+        "title": "Aktywny poród (skurcze w odstępie 3-5 minut)",
+        "body": "Kontynuuj powolne oddychanie podczas skurczów. Wraz ze wzrostem intensywności możesz naturalnie chcieć wydawać wokale na wydechu (jęczenie lub buczenie). Jest to normalne i pomaga. Trzymaj szczękę rozluźnioną i ramiona opuszczone."
+      },
+      {
+        "title": "Przejście (najsilniejsze skurcze)",
+        "body": "To najbardziej intensywna faza, ale i najkrótsza. Skupiaj się na jednym oddechu na raz. Twój partner lub doula może oddychać razem z Tobą, aby pomóc ci utrzymać rytm. Krótkie wzory „spodnie-spodnie” mogą pomóc, jeśli poczujesz potrzebę parcia, zanim będziesz gotowy."
+      },
+      {
+        "title": "Etap pchania",
+        "body": "Postępuj zgodnie ze wskazówkami położnej lub lekarza. Wiele osób zaleca robienie wydechu podczas pchania, zamiast wstrzymywania oddechu. Pomiędzy naciśnięciami wykonaj kilka powolnych, głębokich oddechów, aby się zregenerować."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Jak ćwiczyć przed porodem",
+    "steps": [
+      {
+        "title": "Rozpocznij 4-6 tygodni przed terminem porodu",
+        "body": "Ćwicz przez 5-10 minut dziennie, aby wzór stał się automatyczny."
+      },
+      {
+        "title": "Znajdź wygodną pozycję",
+        "body": "Usiądź, połóż się na boku lub użyj piłki porodowej, cokolwiek sprawia ci przyjemność."
+      },
+      {
+        "title": "Wdychaj przez nos przez 4-6 sekund",
+        "body": "Pozwól swojemu brzuchowi delikatnie się rozwinąć. Nie zmuszaj się, zadbaj o wygodę."
+      },
+      {
+        "title": "Wydychaj ustami przez 6-8 sekund",
+        "body": "Zrób wydech dłuższy niż wdech. Możesz wydać cichy dźwięk „haaaaa”."
+      },
+      {
+        "title": "Powtarzaj przez 5-10 minut",
+        "body": "Kontynuuj, aż oddech będzie naturalny. Jeśli to możliwe, ćwicz ze swoim partnerem."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {
+        "question": "Jaka jest najlepsza technika oddychania podczas porodu?",
+        "answer": "Podczas skurczu może pomóc spokojny wdech nosem i swobodny wydech ustami. Przykładowy rytm to 4–6 sekund wdechu i 6–8 sekund wydechu. Nie musisz liczyć ani wydłużać oddechu na siłę. Dobierz tempo z położną."
+      },
+      {
+        "question": "Kiedy powinienem zacząć ćwiczyć?",
+        "answer": "Zacznij ćwiczyć co najmniej 4-6 tygodni przed terminem porodu. Ćwicz przez 5-10 minut dziennie, aby wzorzec oddychania stał się automatyczny. Kiedy zacznie się poród, nie będziesz musiała myśleć o technice. Twoje ciało będzie wiedziało, co robić."
+      },
+      {
+        "question": "Jak oddychać podczas skurczów?",
+        "answer": "Gdy zacznie się skurcz, zacznij powoli oddychać: wdychaj przez nos przez 4-6 sekund, a następnie powoli wydychaj ustami przez 6-8 sekund. Skoncentruj się na tym, aby wydech był dłuższy niż wdech. Kontynuuj przez cały skurcz. Pomiędzy skurczami wróć do normalnego oddychania i odpocznij."
+      }
+    ]
+  },
+  "related": {
+    "label": "Podobne poradniki",
+    "cards": [
+      {
+        "title": "Oddychanie w ciąży",
+        "body": "Ćwiczenia oddechowe na każdym etapie ciąży",
+        "action": "Dowiedz się więcej →"
+      },
+      {
+        "title": "Oddychanie 4-7-8",
+        "body": "Oddychanie skupione na wydechu dla relaksu",
+        "action": "Dowiedz się więcej →"
+      },
+      {
+        "title": "Łagodzenie lęku",
+        "body": "Zachowaj spokój w stresujących chwilach",
+        "action": "Dowiedz się więcej →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Ten przewodnik ma wyłącznie charakter edukacyjny. Zawsze postępuj zgodnie ze wskazówkami położnej lub pracownika służby zdrowia dotyczącymi konkretnego porodu.",
+    "links": [
+      "Techniki",
+      "Poradniki",
+      "Aplikacja",
+      "O serwisie",
+      "O Abi",
+      "Osadź na stronie"
+    ]
+  }
+}

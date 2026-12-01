@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Ćwiczenia oddechowe przed operacją | Bezpłatny timer",
+    "description": "Wypróbuj ćwiczenia oddechowe przed operacją. Poświęć 2 minuty na oddychanie pudełkowe, by się wyciszyć. Z tej techniki korzystają szpitale na świecie.",
+    "socialTitle": "Ćwiczenia oddechowe przed operacją na wyciszenie",
+    "socialDescription": "Uspokój niepokój przedoperacyjny dzięki ćwiczeniom oddechowym stosowanym w szpitalach na całym świecie. Wolny czas na przygotowanie się do zabiegu.",
+    "twitterTitle": "Ćwiczenia oddechowe przed operacją: uspokój niepokój przed operacją",
+    "twitterDescription": "Zatwierdzone przez szpital ćwiczenia oddechowe na nerwy przedoperacyjne. Bezpłatny timer. Zastosowanie w poczekalni.",
+    "imageAlt": "Ćwiczenia oddechowe przed operacją, uspokój niepokój przed operacją"
+  },
+  "runtime": {
+    "modeDisplayName": "Oddychanie pudełkowe"
+  },
+  "schema": {
+    "breadcrumbHome": "Strona główna",
+    "breadcrumbCurrent": "Ćwiczenia oddechowe przed operacją",
+    "articleHeadline": "Ćwiczenia oddechowe przed operacją: uspokój niepokój przed operacją",
+    "articleDescription": "Zatwierdzone przez szpital ćwiczenia oddechowe łagodzące niepokój przedoperacyjny. Oddychanie pudełkowe pomoże ci przybyć na zabieg zrelaksowany i przygotowany.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Jakie ćwiczenia oddechowe pomagają przed operacją?",
+        "answer": "Oddychanie pudełkowe w rytmie 4-4-4-4 pomaga opanować lęk przed operacją bez wywoływania senności. Zrób wdech na 4, wstrzymaj oddech na 4, zrób wydech na 4 i wstrzymaj oddech na 4. Ćwicz przez 5-10 minut w poczekalni lub na oddziale przedoperacyjnym. Wiele szpitali uczy tej techniki przed zabiegami."
+      },
+      {
+        "question": "Kiedy należy rozpocząć ćwiczenia oddechowe przed operacją?",
+        "answer": "Zacznij ćwiczyć 2-3 dni przed zabiegiem, aby technika wydawała się naturalna. W dniu operacji wykonaj 5-10 minut ćwiczeń oddechowych w domu przed wyjściem, a następnie ponownie w poczekalni. Kontynuuj, aż zostaniesz przeniesiony na etap przedoperacyjny. Efekty uspokajające utrzymują się przez 15-30 minut."
+      },
+      {
+        "question": "Czy mogę wykonywać ćwiczenia oddechowe na sali przedoperacyjnej?",
+        "answer": "Tak! Powiedz pielęgniarce, że chcesz wykonać ćwiczenia oddechowe. Prawdopodobnie będą do tego zachęcać. Możesz ćwiczyć leżąc na wózku lub siedząc na krześle. Zachowaj delikatność i ciszę. Jeśli masz kroplówkę, trzymaj ramię nieruchomo i skup się na oddychaniu przeponowemu."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Ładowanie ćwiczeń oddechowych"
+  },
+  "hero": {
+    "eyebrow": "Spokój przedoperacyjny",
+    "title": "Ćwiczenia oddechowe przed operacją",
+    "intro": "Denerwujesz się przed zabiegiem? Te ćwiczenia oddechowe, stosowane w szpitalach, mogą złagodzić lęk w 2-5 minut. Wypróbuj je teraz, a w dniu operacji powtórz w poczekalni."
+  },
+  "updated": "Ostatnia aktualizacja: 27 stycznia 2026 r.",
+  "starterGrid": {
+    "starter": {
+      "title": "Zegar oddechowy przed zabiegiem",
+      "body": "Oddech pudełkowy uspokaja niepokój, nie powodując senności, idealny przed zabiegiem.",
+      "primaryAction": "Zegar oddechowy z otwartym pudełkiem",
+      "secondaryAction": "Szybkie uspokojenie (30 sek.)"
+    },
+    "protocol": {
+      "title": "Protokół dnia operacji",
+      "items": [
+        {
+          "label": "U siebie w domu:",
+          "body": "5-10 minut przed wyjściem"
+        },
+        {
+          "label": "Poczekalnia:",
+          "body": "5-10 minut podczas oczekiwania"
+        },
+        {
+          "label": "Strefa przedoperacyjna:",
+          "body": "Delikatnie oddychaj, aż będą gotowe"
+        },
+        {
+          "label": "Wzór:",
+          "body": "Oddychanie pudełkowe (4 s wdech, 4 s wstrzymanie, 4 s wydech, 4 s wstrzymanie)"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Dlaczego ćwiczenia oddechowe pomagają przed operacją",
+    "paragraphs": [
+      {
+        "text": "Lęk przed zabiegiem jest całkowicie normalny, badania pokazują, że 60-80% pacjentów odczuwa znaczny niepokój przed zabiegami. Twój układ nerwowy postrzega operację jako zagrożenie, wywołując tę samą reakcję walki lub ucieczki, która pomogła twoim przodkom przetrwać niebezpieczne sytuacje."
+      },
+      {
+        "before": "Ćwiczenia oddechowe działają, ponieważ",
+        "strong": "bezpośrednio przeciwdziałać tej reakcji na stres",
+        "after": ". Powolne, kontrolowane oddychanie aktywuje przywspółczulny układ nerwowy (tryb „odpoczynku i trawienia”), który obniża tętno, obniża ciśnienie krwi i zmniejsza poziom hormonów stresu, takich jak kortyzol i adrenalina."
+      },
+      {
+        "text": "Badania pokazują, że pacjenci, którzy ćwiczą ćwiczenia oddechowe przed operacją, mają niższy poziom lęku, wymagają mniejszej sedacji i zgłaszają lepsze ogólne doświadczenia. Wiele szpitali włącza obecnie techniki oddychania do swoich protokołów przedoperacyjnych."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Protokół oddychania przed operacją",
+    "cards": [
+      {
+        "title": "2-3 dni przed operacją",
+        "body": "Ćwicz oddychanie pudełkowe przez 5 minut dwa razy dziennie. To buduje znajomość, dzięki czemu technika wydaje się naturalna w dniu operacji."
+      },
+      {
+        "title": "Rano w dniu operacji",
+        "body": "Przed wyjściem wykonaj w domu 5-10 minut oddychania pudełkowego. Nie spiesz się, przygotowując się, pośpiech zwiększa niepokój."
+      },
+      {
+        "title": "W poczekalni",
+        "body": "Jeśli chcesz, użyj timera w telefonie ze słuchawkami lub po prostu policz w głowie. 5-10 minut spokojnego oddychania pomaga zabić czas i zapewnia spokój."
+      },
+      {
+        "title": "W okresie przedoperacyjnym",
+        "body": "Powiedz pielęgniarce, że chcesz wykonać ćwiczenia oddechowe. Docenią, że radzisz sobie ze swoim lękiem. Kontynuuj delikatne oddychanie, aż będą na ciebie gotowe."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Kroki oddychania pudełkowego na dzień operacji",
+    "steps": [
+      {
+        "title": "Usiądź wygodnie",
+        "body": "Usiądź na krześle lub połóż się. Opuść ramiona i rozluźnij szczękę."
+      },
+      {
+        "title": "Wdychaj powoli, licząc 4 razy",
+        "body": "Oddychaj przez nos. Pozwól swojemu brzuchowi delikatnie się rozwinąć."
+      },
+      {
+        "title": "Wstrzymaj oddech, licząc do 4",
+        "body": "Rozluźnij ciało. Jeśli liczenie do 4 trwa za długo, spróbuj liczyć do 3."
+      },
+      {
+        "title": "Wydech powoli, licząc 4 razy",
+        "body": "Przez nos lub usta. Pozwól, aby napięcie opadło wraz z oddechem."
+      },
+      {
+        "title": "Po wydechu wstrzymaj oddech, licząc do 4",
+        "body": "Zatrzymaj się przed następnym oddechem. Zachowaj spokój i relaks."
+      },
+      {
+        "title": "Powtarzaj przez 5-10 minut",
+        "body": "Kontynuuj, aż poczujesz się zauważalnie spokojniejszy. Nie ma pośpiechu."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {
+        "question": "Jakie ćwiczenia oddechowe pomagają przed operacją?",
+        "answer": "Oddychanie pudełkowe w rytmie 4-4-4-4 pomaga opanować lęk przed operacją bez wywoływania senności. Zrób wdech na 4, wstrzymaj oddech na 4, zrób wydech na 4 i wstrzymaj oddech na 4. Ćwicz przez 5-10 minut w poczekalni lub na oddziale przedoperacyjnym. Wiele szpitali uczy tej techniki przed zabiegami."
+      },
+      {
+        "question": "Kiedy należy rozpocząć ćwiczenia oddechowe przed operacją?",
+        "answer": "Zacznij ćwiczyć 2-3 dni przed zabiegiem, aby technika wydawała się naturalna. W dniu zabiegu wykonaj 5-10 minut w domu przed wyjściem, a następnie ponownie w poczekalni. Kontynuuj, aż zostaniesz przeniesiony na etap przedoperacyjny."
+      },
+      {
+        "question": "Czy mogę wykonywać ćwiczenia oddechowe na sali przedoperacyjnej?",
+        "answer": "Tak! Powiedz pielęgniarce, że chcesz wykonać ćwiczenia oddechowe. Prawdopodobnie będą do tego zachęcać. Możesz ćwiczyć leżąc na wózku lub siedząc na krześle. Zachowaj delikatność i ciszę."
+      }
+    ]
+  },
+  "related": {
+    "label": "Podobne poradniki",
+    "cards": [
+      {
+        "title": "Łagodzenie lęku",
+        "body": "Techniki oddechowe na niepokój w każdej sytuacji",
+        "action": "Dowiedz się więcej →"
+      },
+      {
+        "title": "Pudełko z przewodnikiem dotyczącym oddychania",
+        "body": "Kompletny przewodnik po technice 4-4-4-4",
+        "action": "Dowiedz się więcej →"
+      },
+      {
+        "title": "Szybkie uspokojenie (30 sekund)",
+        "body": "Najszybsza technika, gdy nerwy nagle skaczą",
+        "action": "Dowiedz się więcej →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Zawsze postępuj zgodnie z instrukcjami przedoperacyjnymi personelu medycznego. Ćwiczenia oddechowe uzupełniają, ale nie zastępują opieki medycznej.",
+    "links": [
+      "Techniki",
+      "Poradniki",
+      "Aplikacja",
+      "O serwisie",
+      "O Abi",
+      "Osadź na stronie"
+    ]
+  }
+}

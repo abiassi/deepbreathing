@@ -1,0 +1,237 @@
+{
+  "content": {
+    "slug": "kids",
+    "mode": "Box Breathing",
+    "breathingPageSlug": "box",
+    "hero": {
+      "title": "Ademhalingsoefeningen voor kinderen",
+      "subtitle": "Eenvoudige oefeningen waarmee kinderen rustig leren ademen.",
+      "intro": "Kinderen kunnen net als volwassenen gespannen, boos of bang zijn. Deze oefeningen gebruiken herkenbare beelden en korte aanwijzingen. Oefen samen op een rustig moment, zodat je kind de oefening kan herkennen wanneer de dag druk of spannend wordt."
+    },
+    "meta": {
+      "title": "Ademhalingsoefeningen voor kinderen om tot rust te komen",
+      "description": "Ademhalingsoefeningen voor kinderen van 4 jaar en ouder. Oefen samen rustig ademen na een druk moment of voor het slapengaan. Met gratis timer.",
+      "ogTitle": "Ademhalingsoefeningen voor kinderen",
+      "ogDescription": "Speelse ademhalingsoefeningen voor rustige momenten samen. Probeer ze als je kind spanning voelt of zich klaarmaakt om naar bed te gaan.",
+      "twitterTitle": "Ademhalingsoefeningen voor kinderen",
+      "twitterDescription": "Oefen samen rustig ademen met eenvoudige technieken die je kind makkelijk kan onthouden.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-20",
+      "dateModified": "2026-02-25"
+    },
+    "keywords": [
+      "ademhalingsoefeningen voor kinderen",
+      "kalmeer de ademhaling voor kinderen",
+      "ademhalingstechnieken voor kinderen",
+      "angstademhaling bij kinderen",
+      "ademhalingsoefeningen voor peuters",
+      "kalmerende technieken voor kinderen",
+      "diep ademhalen voor kinderen",
+      "ontspanningsoefeningen voor kinderen"
+    ],
+    "problem": {
+      "heading": "Grote emoties, beperkte hulpmiddelen",
+      "content": "De hersenen van kinderen zijn nog steeds bezig met de ontwikkeling van de prefrontale cortex, het deel dat verantwoordelijk is voor emotionele regulatie. Als ze zich overweldigd, bang of boos voelen, missen ze letterlijk de neurale bedrading om 'gewoon te kalmeren'. Dit is geen verzet; het is ontwikkeling. Maar we kunnen ze hulpmiddelen geven die met hun biologie samenwerken om hun emoties te helpen reguleren.",
+      "symptoms": [
+        "Woedeaanvallen of meltdowns vanwege kleine frustraties",
+        "Moeilijk in slaap vallen of doorslapen",
+        "Angst over school, vrienden of nieuwe situaties",
+        "Woede-uitbarstingen die buitenproportioneel lijken",
+        "Klachten over buikpijn of hoofdpijn (stresssymptomen)",
+        "Problemen met de overgang tussen activiteiten"
+      ]
+    },
+    "solution": {
+      "heading": "Ademhalingsspellen die echt werken",
+      "content": "De sleutel tot het aanleren van ademhalingsoefeningen aan kinderen is om ze leuk en visueel te maken. Abstracte instructies als 'diep ademhalen' werken niet voor kinderen. Ze hebben concrete beelden nodig. ‘Ruik de bloem, blaas de kaars uit’ geeft hun hersenen houvast. Deze technieken zijn ontworpen om gedenkwaardig, boeiend en effectief te zijn voor kinderen van 4 en ouder.",
+      "whyThisPattern": "We raden eenvoudige box breathing (3-3-3-3) aan voor kinderen, omdat het gemakkelijk te tellen, symmetrisch (bevredigend voor jonge geesten) en effectief is. De korte tellingen houden kinderen betrokken zonder zich overweldigd te voelen. Voor heel jonge kinderen (4-5) vereenvoudigen we het nog verder door gewoon 'inademen... uitademen' met leuke beelden."
+    },
+    "science": {
+      "heading": "Waarom ademen kinderen helpt",
+      "points": [
+        {
+          "mechanism": "Activeert het kalmerende systeem",
+          "explanation": "Langzame ademhaling activeert de nervus vagus, die het parasympathische zenuwstelsel activeert, het natuurlijke 'rempedaal' van het lichaam dat vecht-of-vluchtreacties tegengaat. [Dit werkt bij kinderen net zo als bij volwassenen](https://doi.org/10.1111/jcpp.12980)."
+        },
+        {
+          "mechanism": "Geeft focus tijdens overweldiging",
+          "explanation": "Wanneer emoties overstromen, geeft het tellen van de ademhalingen de hersenen iets specifieks te doen. Dit onderbreekt de emotionele spiraal en activeert het denkende brein in plaats van het reactieve brein."
+        },
+        {
+          "mechanism": "Creëert positieve associaties",
+          "explanation": "Wanneer ademhalingsoefeningen worden geleerd tijdens rustige momenten (niet alleen tijdens crises), bouwen kinderen positieve associaties op. De techniek wordt een vertrouwd, geruststellend hulpmiddel in plaats van iets dat wordt opgelegd tijdens meltdowns."
+        },
+        {
+          "mechanism": "Bouwt emotionele woordenschat op",
+          "explanation": "Door ademhaling aan te leren als reactie op emoties, kunnen kinderen hun gevoelens herkennen en benoemen. 'Ik voel me van streek, dus ik doe mijn ademhaling' is een enorme ontwikkelingsstap."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Introduceer het op rustige momenten",
+          "instruction": "Wacht niet op een meltdown. Oefen ademhalingsoefeningen wanneer je kind ontspannen is, bijvoorbeeld na het badderen of voor een verhaaltje. Maak er een leuk spel van en geen disciplinemiddel.",
+          "timing": "Reguliere praktijk"
+        },
+        {
+          "name": "Gebruik kindvriendelijke afbeeldingen",
+          "instruction": "In plaats van 'inademen', zeg je 'ruik de bloem'. In plaats van 'uitademen', zeg je 'blaas de kaars uit'. Voor box breathing probeer je 'in te ademen alsof je pizza ruikt, vast te houden alsof je onder water bent, uit te ademen alsof je bellen blaast, te wachten als een standbeeld.'",
+          "timing": "Elke instructie"
+        },
+        {
+          "name": "Houd de tellingen kort voor jonge kinderen",
+          "instruction": "Begin met tellingen van 3 seconden in plaats van 4. Zeer jonge kinderen (4-5) kunnen slechts 2 seconden volhouden. Dat is prima, het ritme is belangrijker dan de duur.",
+          "timing": "3 tellen per fase"
+        },
+        {
+          "name": "Maak het visueel",
+          "instruction": "Gebruik de ademhalingstimer op deze pagina, of laat kinderen hun buik zien stijgen en dalen met een knuffel erop. Vuurraderen, bubbels en veren maken het uitademen leuk.",
+          "timing": "Gebruik rekwisieten"
+        },
+        {
+          "name": "Oefen samen",
+          "instruction": "Kinderen leren door te kijken. Doe de ademhaling naast hen. Dit helpt je ook kalm te blijven, wat hen helpt kalm te blijven, co-regulering is krachtig.",
+          "timing": "Elke sessie"
+        },
+        {
+          "name": "Vier de inspanning",
+          "instruction": "Prijs het proberen, niet de perfectie. 'Je hebt je ademhaling gedaan. Dat was moedig!' helpt bij het opbouwen van positieve associaties, zelfs als de ademhaling rommelig was.",
+          "timing": "Na de praktijk"
+        }
+      ],
+      "tips": [
+        "Oefen als je kalm bent om de gewoonte op te bouwen voordat deze in een crisis nodig is",
+        "Houd een molentje of bellenblaasstokje bij de hand voor visuele feedback",
+        "Modelleer zelf de ademhaling, kinderen leren door te kijken",
+        "Forceer het niet tijdens meltdowns; bied het aan als een optie, niet als een bevel",
+        "Gebruik ‘belly buddies’, een knuffeldier op de buik dat op en neer gaat met adem"
+      ]
+    },
+    "references": [
+      {
+        "title": "Diep ademhalen voor kinderen: hoe je ze kalmerende technieken kunt leren",
+        "source": "Children's Hospital Colorado",
+        "url": "https://www.childrenscolorado.org/conditions-and-advice/parenting/parenting-articles/deep-breathing-for-kids/",
+        "summary": "Overzicht van ademhalingstechnieken die bij de leeftijd passen en waarom deze werken voor de zich ontwikkelende hersenen van kinderen."
+      },
+      {
+        "title": "Ademhalingsoefeningen voor kinderen",
+        "source": "Child Mind Institute",
+        "url": "https://childmind.org/article/breathing-exercises-for-kids/",
+        "summary": "Deskundige gids over het aanleren van ademhalingstechnieken voor kinderen voor angst en emotionele regulatie."
+      },
+      {
+        "title": "Kunnen ademhalingsoefeningen kinderen met angst helpen?",
+        "source": "Yale Medicine",
+        "url": "https://www.yalemedicine.org/news/breathing-exercises-for-kids-anxiety",
+        "summary": "Door onderzoek ondersteund overzicht van hoe ademhalingsoefeningen de geestelijke gezondheid van kinderen ondersteunen."
+      }
+    ],
+    "video": {
+      "youtubeId": "_mZbzDOpylA",
+      "title": "Sesamstraat: Buikademhaling met Elmo",
+      "description": "Elmo, Common en Colbie Caillat leren kinderen hoe ze hun 'innerlijke monster' kunnen kalmeren met buikademhaling. Dit leuke, door een Emmy genomineerde nummer maakt het leren van de ademhaling aantrekkelijk voor jonge kinderen."
+    },
+    "relatedTechnique": {
+      "slug": "box",
+      "callToAction": "Leer de volledige Box Breathing-techniek"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Meer ademhalingstechnieken voor verlichting van angst"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Ademhalingsoefeningen voor een betere slaap, werken ook voor kinderen"
+      },
+      {
+        "slug": "pranayama",
+        "teaser": "Ouders geïnteresseerd in yoga? Ontdek de pranayama-traditie"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Vanaf welke leeftijd kunnen kinderen ademhalingsoefeningen doen?",
+        "answer": "Kinderen vanaf 3-4 kunnen beginnen met heel eenvoudige ademhalingsspelletjes: 'ruik de bloem, blaas de kaars uit.' Op de leeftijd 5-6 kunnen de meeste kinderen de basis tellende ademhaling uitvoeren (3 seconden per fase). Met 7-8 kunnen ze standaardtechnieken zoals box breathing aan. De sleutel is om het geschikt te maken voor de leeftijd en leuk te maken, en jonge kinderen geen volwassen technieken op te dringen."
+      },
+      {
+        "question": "Mijn kind doet geen ademhalingsoefeningen tijdens een meltdown. Wat moet ik doen?",
+        "answer": "Dit is volkomen normaal. Tijdens een meltdown heeft het emotionele brein het overgenomen en is het denkende brein offline. Ze kunnen letterlijk geen instructies volgen. In plaats daarvan: blijf zelf kalm (ze reguleren samen met jou), bied troost zonder iets te eisen, en wacht tot de golf voorbij is. Introduceer de ademhaling tijdens rustige momenten, zodat het vertrouwd is. Na verloop van tijd kunnen ze het zelfstandig gaan gebruiken."
+      },
+      {
+        "question": "Hoe maak ik ademhalingsoefeningen leuk voor kinderen?",
+        "answer": "Gebruik rekwisieten en beeldmateriaal! Blaas vuurraderen, bellen of veren. Plaats een knuffeldier op zijn buik en zie hem stijgen en dalen ('buikmaatje'). Gebruik ademhalingstimers zoals die op deze pagina. Hernoem de oefeningen: 'drakenadem', 'ballonbuik', 'ruik de pizza.' Maak er een spel van en geen karwei."
+      },
+      {
+        "question": "Kunnen ademhalingsoefeningen helpen bij ADHD?",
+        "answer": "Ademhalingsoefeningen kunnen kinderen met ADHD helpen impulsiviteit en emotionele regulatie onder controle te houden, hoewel ze geen vervanging zijn voor andere interventies. De structuur en het tellen van technieken zoals box breathing kunnen bijzonder nuttig zijn. Houd sessies kort (1-2 minuten), omdat aanhoudende focus een uitdaging is. Raadpleeg de zorgverlener van je kind voor gepersonaliseerde strategieën."
+      },
+      {
+        "question": "Moet ik ademhalingsoefeningen gebruiken als gevolg of als straf?",
+        "answer": "Nooit. Ademhalingsoefeningen moeten een nuttig hulpmiddel zijn, geen straf. Zeggen 'ga je ademhaling doen!' in woede voelt het als een time-out. Modelleer het in plaats daarvan zelf ('Ik voel me gefrustreerd, ik ga even ademhalen') en bied het als een optie aan ('Wil je samen wat ademhalen proberen?'). Het opbouwen van positieve associaties is essentieel."
+      },
+      {
+        "question": "Hoe vaak moeten kinderen ademhalingsoefeningen doen?",
+        "answer": "Om de gewoonte aan te leren werkt 1-2 minuten per dag tijdens rustige momenten goed, misschien als onderdeel van de bedtijdroutine of vóór het huiswerk. Het doel is om het vertrouwd te maken, zodat het een hulpmiddel bij stress wordt. Je hebt geen lange sessies nodig; consistentie is belangrijker dan duur."
+      },
+      {
+        "question": "Wat is het verschil tussen box breathing en ballonademhaling voor kinderen?",
+        "answer": "Beide kalmeren het zenuwstelsel, maar ze werken anders. Box breathing maakt gebruik van getelde fasen (elk 4 seconden: inademen, vasthouden, uitademen, vasthouden), ideaal voor oudere kinderen (7+) die kunnen tellen en de structuur kunnen volgen. Ballonademhaling is visueler: stel je voor dat je een ballon in je buik opblaast (grote ademhaling in, buik zet uit) en langzaam de lucht eruit laat. Ballonademhaling is gemakkelijker voor jongere kinderen (3-6) omdat hierbij gebruik wordt gemaakt van de verbeelding in plaats van van tellen. Begin met ballonademhaling voor de kleintjes en studeer af naar box breathing naarmate ze zich ontwikkelen."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Laatst bijgewerkt",
+    "chrome.shared.date-reviewed-by": "Nagekeken door",
+    "chrome.shared.quick-sessions": "Korte oefeningen",
+    "chrome.shared.quick-sessions-description": "Weinig tijd? Probeer een korte oefening met timer.",
+    "chrome.shared.one-minute": "1 minuut",
+    "chrome.shared.two-minutes": "2 minuten",
+    "chrome.shared.five-minutes": "5 minuten",
+    "chrome.shared.share-exercise": "Deel deze oefening",
+    "chrome.shared.safety-warning": "Stop als je duizelig wordt, tintelingen voelt of druk op je borst krijgt. Probeer het later opnieuw met een kortere, rustigere ademhaling.",
+    "chrome.shared.footer-techniques": "Technieken",
+    "chrome.shared.footer-guides": "Gidsen",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Over",
+    "chrome.shared.footer-about-abi": "Over Abi",
+    "chrome.shared.footer-embed": "Insluiten",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Oefeningen per doel",
+    "chrome.use-case.share-with-someone": "Deel deze oefening met iemand",
+    "chrome.use-case.important": "Belangrijk",
+    "chrome.use-case.problem": "Het probleem",
+    "chrome.use-case.common-symptoms": "Veelvoorkomende klachten",
+    "chrome.use-case.solution": "De oplossing",
+    "chrome.use-case.why-this-technique": "Waarom deze techniek",
+    "chrome.use-case.start-practicing": "Begin nu met oefenen →",
+    "chrome.use-case.why-it-works": "Hoe het werkt",
+    "chrome.use-case.step-by-step": "Stap voor stap",
+    "chrome.use-case.how-to-practice": "Zo oefen je",
+    "chrome.use-case.pro-tips": "Tips voor het oefenen",
+    "chrome.use-case.research-references": "Onderzoek en bronnen",
+    "chrome.use-case.scientific-sources": "Wetenschappelijke bronnen",
+    "chrome.use-case.faq": "Veelgestelde vragen",
+    "chrome.use-case.common-questions": "Veelgestelde vragen",
+    "chrome.use-case.more-guides": "Meer ademhalingsgidsen",
+    "chrome.use-case.learn-more-action": "Meer lezen →",
+    "chrome.use-case.in-depth-guides": "Uitgebreide gidsen",
+    "chrome.use-case.read-guide-action": "Lees de gids →",
+    "chrome.use-case.ready-to-practice": "Klaar om te oefenen?",
+    "chrome.use-case.start-session": "Begin met oefenen",
+    "chrome.use-case.visualizer-description": "Volg de animatie hierboven om je ademhaling rustig op het ritme af te stemmen.",
+    "chrome.use-case.go-to-visualizer": "Ga naar de ademhalingstimer →",
+    "chrome.use-case.watch-learn": "Kijk en oefen mee",
+    "chrome.use-case.try-box-app": "Probeer de app voor box breathing →",
+    "chrome.use-case.hero-share-text": "Probeer deze begeleide ademhalingsoefening voor diepe ademhalingsoefeningen voor kinderen.",
+    "chrome.use-case.learn-box-breathing": "Meer over box breathing →",
+    "chrome.use-case.box-breathing-name": "Box breathing",
+    "chrome.use-case.related-anxiety-title": "Probeer bij angst 60 seconden box breathing",
+    "chrome.use-case.related-sleep-title": "4-7-8-ademhaling voor het slapengaan",
+    "chrome.use-case.related-pranayama-title": "Pranayama-ademhaling: de complete gids voor yoga-ademhaling"
+  }
+}

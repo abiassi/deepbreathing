@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "title": "Hulp bij Deep Breathing Exercises",
+    "description": "Hulp bij Deep Breathing Exercises nodig? Neem contact op met vragen over de app, je account of het verwijderen van je gegevens.",
+    "socialTitle": "Hulp bij Deep Breathing Exercises",
+    "socialDescription": "Vind hulp bij Deep Breathing Exercises.",
+    "twitterTitle": "Hulp bij Deep Breathing Exercises",
+    "twitterDescription": "Vind hulp bij Deep Breathing Exercises.",
+    "imageAlt": "Hulp"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "current": "Support"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Hulp bij Deep Breathing Exercises",
+    "intro": "We helpen je graag. Neem contact op als je vragen hebt over de app, je account of je gegevens."
+  },
+  "contact": {
+    "title": "Contact",
+    "emailBefore": "Mail ons op",
+    "emailAddress": "support@deepbreathingexercises.com",
+    "emailAfter": "en we antwoorden binnen één werkdag.",
+    "teamBefore": "Je kunt het team ook bereiken via",
+    "darkmatterLabel": "Darkmatter"
+  },
+  "commonQuestions": {
+    "title": "Veelgestelde vragen",
+    "account": {
+      "question": "Heb ik een account nodig?",
+      "answer": "Nee. De app werkt zonder account. Je sessies, statistieken en instellingen worden op je apparaat bewaard. Maak een account aan als je je gegevens op meerdere apparaten wilt gebruiken."
+    },
+    "deletion": {
+      "question": "Hoe verwijder ik mijn account?",
+      "beforeAction": "Open in de app het accountmenu. Ga op de website naar Jouw oefeningen en scrol naar beneden. Kies daarna",
+      "action": "Account verwijderen.",
+      "afterAction": "We mailen je een bevestigingslink. Pas als je via die link bevestigt, worden je account en gesynchroniseerde oefengegevens definitief verwijderd."
+    },
+    "data": {
+      "question": "Delen jullie mijn ademhalingsgegevens?",
+      "bodyBeforeLink": "Nee. Je sessiegegevens blijven op je apparaat. Als je een account maakt, synchroniseren we je sessiestatistieken via onze servers, zodat je op een ander apparaat verder kunt. We verkopen geen gegevens. Bekijk ons",
+      "linkLabel": "privacybeleid",
+      "bodyAfterLink": "voor alle details."
+    },
+    "audio": {
+      "question": "Waarom blijft het geluid spelen als ik mijn scherm vergrendel?",
+      "answer": "Zo kun je met je ogen dicht oefenen, met je telefoon in je zak. Je kunt het geluid uitzetten in de instellingen van de app."
+    },
+    "medical": {
+      "question": "Is dit een medische app?",
+      "answer": "Nee. Deep Breathing Exercises biedt begeleide oefeningen op basis van gevestigde ademhalingstechnieken. Het is geen medisch hulpmiddel en stelt geen diagnoses. De app behandelt of voorkomt geen aandoeningen. Heb je een gezondheidsprobleem? Overleg met een zorgverlener voordat je aan een nieuwe ademhalingsoefening begint."
+    }
+  },
+  "safety": {
+    "title": "Veilig oefenen met de Wim Hof-ademhaling",
+    "body": "Bij de Wim Hof-ademhaling hyperventileer je opzettelijk en houd je je adem vast. Houd je adem bij deze oefening nooit in of bij water vast. Stop als je duizelig wordt of je licht in je hoofd voelt. Overleg eerst met een arts als je een hart- of vaataandoening of een luchtwegaandoening hebt, of als je zwanger bent."
+  },
+  "backLink": "Terug naar de ademhalingstimer →"
+}

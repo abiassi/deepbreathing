@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "title": "Andningsövningar för olika behov: sömn, oro och fokus",
+    "description": "Hitta andningsövningar för olika behov. Välj ett mål och följ en forskningsbaserad guide med en gratis, interaktiv andningsövning.",
+    "socialTitle": "Andningsövningar för olika behov",
+    "socialDescription": "Gratis, interaktiva andningsguider för sömn, ångest, panik, koncentration, prestation, talängslan och andra situationer.",
+    "twitterDescription": "Gratis, interaktiva andningsguider för sömn, ångest, panik, koncentration, prestation, talängslan och andra situationer."
+  },
+  "breadcrumb": {
+    "home": "Hem",
+    "useCases": "Olika behov"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Andningsövningar för olika behov",
+    "description": "Välj den situation du känner igen. Varje guide visar hur du kan prova en andningsövning steg för steg."
+  },
+  "cards": {
+    "public-speaking": {
+      "title": "Andningsövningar mot talängslan",
+      "subtitle": "Prova fyrkantsandning i 60 sekunder innan du ska tala inför publik."
+    },
+    "high-blood-pressure": {
+      "title": "4-7-8-andning vid högt blodtryck",
+      "subtitle": "Läs om långsam andning som komplement till din behandling."
+    },
+    "sleep": {
+      "title": "4-7-8-andning för sömn",
+      "subtitle": "Följ den långa utandningen när du vill varva ner inför natten."
+    },
+    "running": {
+      "title": "Andningsövningar vid håll och efter intervaller",
+      "subtitle": "Fysiologisk suck för löpare."
+    },
+    "anxiety": {
+      "title": "Fyrkantsandning vid ångest – prova i 60 sekunder",
+      "subtitle": "En jämn rytm att följa när tankarna rusar."
+    },
+    "panic-attacks": {
+      "title": "Andning vid panikattack – en övning på 30 sekunder",
+      "subtitle": "Prova en fysiologisk suck om det känns bra att fokusera på andningen."
+    },
+    "focus": {
+      "title": "Koherent andning för fokus – stämmer påståendet om 40 %?",
+      "subtitle": "Följ en andningsövning i 5 minuter innan du sätter dig med något som kräver koncentration."
+    },
+    "meditation": {
+      "title": "Svårt att meditera? Börja med koherent andning",
+      "subtitle": "En tydlig andningsrytm gör det lättare att komma igång med meditation."
+    },
+    "athletes": {
+      "title": "Fysiologisk suck i vilan mellan seten",
+      "subtitle": "Vad vet vi om påståendet att pulsen sjunker 2 gånger snabbare?"
+    },
+    "pregnancy": {
+      "title": "Andning vid oro under graviditeten och inför förlossningen",
+      "subtitle": "Anpassad 4-7-8-andning. En skonsam teknik som används i förlossningsförberedelser."
+    },
+    "holiday-stress": {
+      "title": "En andningspaus på 30 sekunder vid julstress",
+      "subtitle": "Fysiologisk suck när släktträffar och umgänge blir överväldigande."
+    },
+    "travel-anxiety": {
+      "title": "Andningsövningar vid reseoro",
+      "subtitle": "Behåll lugnet på flyget, vid förseningar och i trängsel med koherent andning."
+    },
+    "huberman": {
+      "title": "Andningsövningar från Huberman Lab",
+      "subtitle": "Välj bland andningsövningarna som Andrew Huberman beskriver, utifrån vad du vill få ut av övningen."
+    },
+    "stress": {
+      "title": "Andningsövningar mot stress",
+      "subtitle": "Prova en fysiologisk suck i 30 sekunder när du behöver en paus."
+    },
+    "kids": {
+      "title": "Djupandningsövningar för barn",
+      "subtitle": "Enkla övningar för att hjälpa barn att lugna sig var de än är."
+    },
+    "pranayama": {
+      "title": "Pranayama: en guide till yogans andningsövningar",
+      "subtitle": "Traditionella andningsövningar för dagens vardag."
+    },
+    "singing": {
+      "title": "Andningsövningar för sång",
+      "subtitle": "Träna det stöd från diafragman som bär upp sångrösten."
+    },
+    "lung-capacity": {
+      "title": "Övningar för lungkapacitet",
+      "subtitle": "Stärk diafragman och träna upp lungkapaciteten."
+    }
+  },
+  "cardAction": "Läs guiden →",
+  "techniques": {
+    "title": "Vill du se andningsteknikerna?",
+    "description": "Bläddra bland andningsmönstren och starta en guidad övning direkt.",
+    "action": "Se alla andningstekniker →"
+  }
+}

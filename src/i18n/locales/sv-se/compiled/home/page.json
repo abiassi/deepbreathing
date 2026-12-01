@@ -1,0 +1,473 @@
+{
+  "site": {
+    "baseUrl": "https://deepbreathingexercises.com"
+  },
+  "metadata": {
+    "twitter": {
+      "creator": "@abiassi_",
+      "title": "Gratis andningsövningar – prova i 60 sekunder",
+      "description": "Ta en paus på 60 sekunder. Prova fyrkantsandning, 4-7-8-andning eller en fysiologisk suck med vår gratis guide. Inget konto behövs."
+    },
+    "openGraph": {
+      "type": "website",
+      "image": {
+        "width": 1200,
+        "height": 630
+      },
+      "title": "Gratis andningsövningar – prova i 60 sekunder",
+      "description": "Ta en paus på 60 sekunder. Prova fyrkantsandning, 4-7-8-andning eller en fysiologisk suck med vår gratis guide. Inget konto behövs.",
+      "siteName": "Deep Breathing Exercises",
+      "imageAlt": "En interaktiv andningscirkel växer mot en bakgrund i koralltoner"
+    },
+    "title": "Gratis andningsövningar – prova i 60 sekunder",
+    "description": "Prova gratis andningsövningar i 60 sekunder. Välj fyrkantsandning, 4-7-8-andning eller fysiologisk suck. Över 10.000 användare. Inget konto behövs."
+  },
+  "schema": {
+    "website": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Deep Breathing Exercises",
+      "url": "https://deepbreathingexercises.com",
+      "description": "Följ en visuell andningsguide och välj ett tempo som hjälper dig att varva ner, var du än är."
+    },
+    "faq": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage"
+    }
+  },
+  "hero": {
+    "startButton": {
+      "color": "#e11d48",
+      "shadow": "0 12px 36px #e11d4860"
+    },
+    "headingLevel": 1,
+    "label": "Gratis visuell andningsguide",
+    "title": "Guidade andningsövningar",
+    "subtitle": "Följ cirkeln när den växer och krymper. Ta en stund för dig själv och andas i en takt som känns bra.",
+    "actions": {
+      "startSession": "Starta passet",
+      "pickMode": "Välj andningsövning"
+    }
+  },
+  "sections": {
+    "modePicker": {
+      "featured": {
+        "box": {
+          "slug": "box",
+          "displaySlug": "/box",
+          "mode": "Box Breathing",
+          "color": "#e11d48",
+          "pillLabel": "Fyrkantsandning",
+          "cardTitle": "Fyrkantsandning",
+          "description": "Fokus och mindre stress (4-4-4-4)",
+          "startCta": "Starta passet →",
+          "href": "/breathe/box"
+        },
+        "fourSevenEight": {
+          "slug": "4-7-8",
+          "displaySlug": "/4-7-8",
+          "mode": "4-7-8 Relax",
+          "color": "#4f46e5",
+          "pillLabel": "4-7-8-andning",
+          "cardTitle": "4-7-8-andning",
+          "description": "Sömn och djup avslappning (4-7-8)",
+          "startCta": "Starta passet →",
+          "href": "/breathe/4-7-8"
+        },
+        "coherent": {
+          "slug": "coherent",
+          "displaySlug": "/coherent",
+          "mode": "Coherent Breathing",
+          "color": "#059669",
+          "pillLabel": "Koherent andning",
+          "cardTitle": "Koherent andning",
+          "description": "Hjärtfrekvensvariabilitet (5,5-5,5)",
+          "startCta": "Starta passet →",
+          "href": "/breathe/coherent"
+        },
+        "physiologicalSigh": {
+          "slug": "physiological-sigh",
+          "displaySlug": "/physiological-sigh",
+          "mode": "Physiological Sigh",
+          "color": "#0ea5e9",
+          "pillLabel": "Fysiologisk suck",
+          "cardTitle": "Fysiologisk suck",
+          "description": "Dubbel inandning och lång utandning",
+          "startCta": "Starta passet →",
+          "href": "/breathe/physiological-sigh"
+        },
+        "wimHof": {
+          "slug": "wim-hof",
+          "displaySlug": "/wim-hof",
+          "mode": "Wim Hof Breathing",
+          "color": "#f97316",
+          "pillLabel": "Wim Hof-andning",
+          "cardTitle": "Wim Hof-andning",
+          "description": "Energi och stresstålighet (30 andetag × 3 omgångar)",
+          "startCta": "Starta passet →",
+          "href": "/breathe/wim-hof"
+        }
+      },
+      "title": "Välj andningsövning",
+      "allTechniquesLabel": "Alla tekniker →"
+    },
+    "infoCards": {
+      "howLong": {
+        "timerLinks": {
+          "oneMin": "1 min",
+          "twoMin": "2 min",
+          "fiveMin": "5 min"
+        },
+        "eyebrow": "Hur länge?",
+        "title": "Välj en längd som passar",
+        "items": {
+          "quickReset": "• För att varva ner snabbt: 1–2 minuter (4–8 cykler).",
+          "deeperShift": "• För djupare avslappning: 3–5 minuter.",
+          "training": "• För HRV-träning: 5–10 minuter i lugn takt, med lika lång in- och utandning."
+        }
+      },
+      "dialItIn": {
+        "eyebrow": "Ställ in tempot",
+        "title": "Andas mjukt och jämnt",
+        "body": "Ställ in 3–8 sekunder per fas. Börja med korta faser och andas mjukt. Om det känns obehagligt att hålla andan kan du hoppa över den fasen och hålla en jämn takt."
+      },
+      "practiceCues": {
+        "eyebrow": "När du övar",
+        "title": "Känn efter i kroppen",
+        "items": {
+          "nasal": "• Andas tyst genom näsan och känn hur nedre delen av magen höjs.",
+          "exhale": "• Låt utandningen ebba ut mjukt. Pressa inte ut all luft.",
+          "shoulders": "• Sänk axlarna och slappna av i käken."
+        }
+      },
+      "bestMoments": {
+        "eyebrow": "När passar det?",
+        "title": "Ta en paus när du behöver",
+        "items": {
+          "beforeEvents": "Inför ett evenemang",
+          "postConflict": "Efter ett gräl",
+          "bedtime": "När du varvar ner för kvällen",
+          "inFlight": "På flyget",
+          "holidayStress": "Vid julstress"
+        }
+      },
+      "whyItWorks": {
+        "eyebrow": "Därför fungerar det",
+        "title": "Lugnare på några minuter",
+        "items": {
+          "hrv": "• Långsam andning kan öka den del av hjärtfrekvensvariabiliteten (HRV) som styrs av vagusnerven under passet.",
+          "exhale": "• En längre utandning eller en andningstakt på 0,1 Hz kan ge ett märkbart lugn inom några minuter.",
+          "consistency": "• Öva regelbundet. Korta pass varje dag ger mer än långa pass då och då."
+        }
+      }
+    },
+    "nextLinks": {
+      "links": {
+        "boxApp": "App för fyrkantsandning",
+        "twoMinute": "Varva ner på 2 minuter",
+        "running": "Andning vid löpning",
+        "tummo": "Tummo-andning"
+      },
+      "title": "Välj nästa övning",
+      "intro": "Välj det som passar just nu. Ta en kort paus, öppna timern, prova en övning för återhämtning efter löpning eller utforska en avancerad meditationsteknik."
+    },
+    "precision": {
+      "title": "Breathwork i ditt tempo",
+      "body": "Tryck på Starta och följ cirkelns rytm. Andas in, pausa, andas ut och pausa igen. Du kan justera tempot. Korta pass kan göra märkbar skillnad."
+    },
+    "editorialCards": {
+      "calmByDesign": {
+        "eyebrow": "Därför blir du lugnare",
+        "body": "Långsam, jämn andning ökar ofta den del av HRV som vagusnerven styr och kan minska upplevd stress under övningen."
+      },
+      "builtForRealLife": {
+        "eyebrow": "En paus i vardagen",
+        "body": "Öva en kort stund (1–5 min) före ett möte, mellan uppgifter eller när du släcker för kvällen."
+      },
+      "yourPace": {
+        "eyebrow": "Ditt tempo",
+        "body": "Välj 3–8 sekunder per fas. Ta små, tysta andetag som känns naturliga."
+      }
+    },
+    "quickAnchor": {
+      "eyebrow": "En kort paus",
+      "title": "Hitta lugnet på en minut",
+      "intro": "Sitt upprätt med avslappnade axlar. Låt tungan vila mot gommen. Andas mjukt in genom näsan och andas tyst ut genom näsan eller genom lätt slutna läppar.",
+      "bullets": {
+        "easy": "• Andas utan ansträngning. Ta en paus eller korta faserna om du blir yr.",
+        "nasal": "• Andas tyst genom näsan och känn hur nedre delen av magen höjs.",
+        "exhale": "• Låt utandningen ebba ut mjukt. Pressa inte ut all luft."
+      },
+      "closing": "Hitta en jämn rytm och fortsätt i den takten. Ta små, lugna andetag."
+    },
+    "faq": {
+      "title": "Vanliga frågor",
+      "items": {
+        "howLong": {
+          "question": "Hur länge ska jag öva?",
+          "answer": "Börja med 60–120 sekunder. Öka till 3–5 minuter om det känns lätt och hjälper dig. För HRV-träning kan du öva 5–10 minuter de flesta dagar."
+        },
+        "bestTime": {
+          "question": "När är det bäst att öva?",
+          "answer": "Prova före ett möte eller ett träningspass, mellan längre arbetsuppgifter eller vid läggdags. Ta en fysiologisk suck när stressen plötsligt stiger."
+        },
+        "timing": {
+          "question": "Kan jag ändra tempot?",
+          "answer": "Ja. Prova 3–8 sekunder per fas. Hoppa över andhållningen om den känns obehaglig och fortsätt att andas in och ut i jämn takt."
+        },
+        "lightHeaded": {
+          "question": "Vad gör jag om jag blir yr?",
+          "answer": "Du andas kanske för kraftigt. Ta mindre, tystare andetag, korta faserna eller pausa och andas som vanligt."
+        },
+        "medical": {
+          "question": "Är det här en medicinsk behandling?",
+          "answer": "Nej. Övningarna hjälper dig att reglera hur kroppen reagerar. Andas försiktigt och undvik att hålla andan länge om du har en hjärt- eller lungsjukdom, är gravid eller har svimmat tidigare."
+        }
+      }
+    }
+  },
+  "footer": {
+    "credits": {
+      "abiassi": "Abiassi",
+      "darkmatter": "Amorim Abiassi Ferreira",
+      "prefix": "Skapad av"
+    },
+    "languagesLink": "Finns på spanska, portugisiska, franska, tyska och japanska →",
+    "safetyNote": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova senare med kortare, lättare andetag. Undvik att hålla andan länge om du är gravid eller har fått det rådet av vården.",
+    "columns": {
+      "techniques": {
+        "title": "Andningstekniker",
+        "links": {
+          "box": {
+            "label": "Fyrkantsandning",
+            "href": "/breathe/box"
+          },
+          "four-seven-eight": {
+            "label": "4-7-8-andning",
+            "href": "/breathe/4-7-8"
+          },
+          "coherent": {
+            "label": "Koherent andning",
+            "href": "/breathe/coherent"
+          },
+          "physiological-sigh": {
+            "label": "Fysiologisk suck",
+            "href": "/breathe/physiological-sigh"
+          },
+          "wim-hof": {
+            "label": "Wim Hof-andning",
+            "href": "/breathe/wim-hof"
+          },
+          "pursed-lip": {
+            "label": "Sluten läppandning",
+            "href": "/breathe/pursed-lip"
+          },
+          "nadi-shodhana": {
+            "label": "Växelandning",
+            "href": "/breathe/nadi-shodhana"
+          },
+          "ujjayi": {
+            "label": "Ujjayi-andning",
+            "href": "/breathe/ujjayi"
+          },
+          "belly": {
+            "label": "Magandning",
+            "href": "/breathe/belly"
+          },
+          "buteyko": {
+            "label": "Buteyko-metoden",
+            "href": "/breathe/buteyko"
+          },
+          "tummo": {
+            "label": "Tummo-andning",
+            "href": "/breathe/tummo"
+          },
+          "breath-of-fire": {
+            "label": "Eldandning",
+            "href": "/breathe/breath-of-fire"
+          }
+        }
+      },
+      "guides": {
+        "title": "Guider",
+        "links": {
+          "public-speaking": {
+            "label": "Tala inför publik",
+            "href": "/for/public-speaking"
+          },
+          "high-blood-pressure": {
+            "label": "4-7-8-andning vid högt blodtryck",
+            "href": "/for/high-blood-pressure"
+          },
+          "sleep": {
+            "label": "4-7-8-andning för sömn",
+            "href": "/for/sleep"
+          },
+          "running": {
+            "label": "Andningsövningar vid håll och efter intervaller",
+            "href": "/for/running"
+          },
+          "anxiety": {
+            "label": "Fyrkantsandning vid ångest – prova i 60 sekunder",
+            "href": "/for/anxiety"
+          },
+          "panic-attacks": {
+            "label": "Andning vid panikattack – en övning på 30 sekunder",
+            "href": "/for/panic-attacks"
+          },
+          "focus": {
+            "label": "Koherent andning för fokus – stämmer påståendet om 40 %?",
+            "href": "/for/focus"
+          },
+          "meditation": {
+            "label": "Svårt att meditera? Börja med koherent andning",
+            "href": "/for/meditation"
+          },
+          "athletes": {
+            "label": "Återhämta dig mellan set med fysiologisk suck",
+            "href": "/for/athletes"
+          },
+          "pregnancy": {
+            "label": "Andning vid oro under graviditeten och inför förlossningen",
+            "href": "/for/pregnancy"
+          },
+          "holiday-stress": {
+            "label": "En andningspaus på 30 sekunder vid julstress",
+            "href": "/for/holiday-stress"
+          },
+          "travel-anxiety": {
+            "label": "Reseoro",
+            "href": "/for/travel-anxiety"
+          },
+          "huberman": {
+            "label": "Andningsövningar från Huberman Lab",
+            "href": "/for/huberman"
+          },
+          "stress": {
+            "label": "Stress",
+            "href": "/for/stress"
+          },
+          "kids": {
+            "label": "Barn",
+            "href": "/for/kids"
+          },
+          "pranayama": {
+            "label": "Pranayama: en guide till yogans andningsövningar",
+            "href": "/for/pranayama"
+          },
+          "singing": {
+            "label": "Sång",
+            "href": "/for/singing"
+          },
+          "lung-capacity": {
+            "label": "Övningar för lungkapacitet",
+            "href": "/for/lung-capacity"
+          }
+        }
+      },
+      "timers": {
+        "title": "Timer",
+        "links": {
+          "one-minute": {
+            "label": "1 minut",
+            "href": "/1-minute-breathing-exercise"
+          },
+          "two-minute": {
+            "label": "2 minuter",
+            "href": "/2-minute-breathing-exercise"
+          },
+          "five-minute": {
+            "label": "5 minuter",
+            "href": "/5-minute-breathing-exercise"
+          },
+          "four-seven-eight-timer": {
+            "label": "4-7-8-timer",
+            "href": "/4-7-8-breathing-timer"
+          },
+          "coherent-app": {
+            "label": "App för koherent andning",
+            "href": "/coherent-breathing-app"
+          },
+          "holiday": {
+            "label": "Andningsövningar inför jul",
+            "href": "/holiday-breathing-exercises"
+          },
+          "box-app": {
+            "label": "App för fyrkantsandning",
+            "href": "/box-breathing-app"
+          }
+        }
+      },
+      "info": {
+        "title": "Information",
+        "links": {
+          "all-techniques": {
+            "label": "Alla andningstekniker",
+            "href": "/breathe"
+          },
+          "all-guides": {
+            "label": "Alla guider",
+            "href": "/for"
+          },
+          "app": {
+            "label": "App",
+            "href": "/breathing-app"
+          },
+          "visualizer": {
+            "label": "Visuell andningsguide",
+            "href": "/breathing-visualizer"
+          },
+          "embed": {
+            "label": "Bädda in andningsövning",
+            "href": "/embed"
+          },
+          "about": {
+            "label": "Om webbplatsen",
+            "href": "/about"
+          },
+          "about-abi": {
+            "label": "Om Abi",
+            "href": "/about/abi"
+          },
+          "editorial-policy": {
+            "label": "Redaktionella riktlinjer",
+            "href": "/about/editorial-policy"
+          },
+          "privacy": {
+            "label": "Integritetspolicy",
+            "href": "/privacy"
+          },
+          "my-stats": {
+            "label": "Min andningsstatistik",
+            "href": "/stats"
+          }
+        }
+      },
+      "situations": {
+        "title": "Situationer",
+        "links": {
+          "before-surgery": {
+            "label": "Inför operation",
+            "href": "/breathing-exercises-before-surgery"
+          },
+          "panic-attack": {
+            "label": "Panikattack",
+            "href": "/physiological-sigh-panic-attack"
+          },
+          "labor": {
+            "label": "Värkar och förlossning",
+            "href": "/breathing-exercises-for-labor"
+          },
+          "insomnia": {
+            "label": "Sömnsvårigheter",
+            "href": "/4-7-8-breathing-for-insomnia"
+          },
+          "before-presentation": {
+            "label": "Inför en presentation",
+            "href": "/box-breathing-before-presentation"
+          }
+        }
+      }
+    }
+  }
+}

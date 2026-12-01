@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "title": "Minutowe ćwiczenie oddechowe na stres (1 min)",
+    "description": "Minutowe ćwiczenie oddechowe na stres. Wypróbuj oddychanie pudełkowe (4-4-4-4) przez 1 minutę. Ćwicz za darmo, bez pobierania i bez konta.",
+    "socialTitle": "1-minutowe ćwiczenie oddechowe: szybkie uspokojenie",
+    "socialDescription": "Bezpłatne 1-minutowe ćwiczenie oddechowe, które może pomóc się wyciszyć. Oddychanie pudełkowe, które możesz wykonywać wszędzie. Nie ma potrzeby pobierania.",
+    "twitterDescription": "Bezpłatne 1-minutowe ćwiczenie oddechowe, które może pomóc się wyciszyć. Oddychanie pudełkowe, które możesz wykonywać wszędzie.",
+    "imageAlt": "1-minutowe ćwiczenie oddechowe, szybkie uspokojenie"
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "current": "1-minutowe ćwiczenie oddechowe"
+  },
+  "hero": {
+    "eyebrow": "Szybkie ćwiczenia oddechowe",
+    "title": "Minutowe ćwiczenie oddechowe (1 min)",
+    "intro": "To krótkie ćwiczenie oddechowe wykonasz wszędzie, bez pobierania aplikacji. Cztery cykle oddychania pudełkowego (4-4-4-4) trwają około 60 sekund. Możesz je wykonać przed spotkaniem, by się wyciszyć lub odzyskać koncentrację."
+  },
+  "practiceCards": [
+    {
+      "title": "Zacznij teraz",
+      "body": "Naciśnij Start i postępuj zgodnie z animacją. Cztery cykle oddychania pudełkowego trwają około 1 minuty.",
+      "action": "Rozpocznij 1-minutową sesję",
+      "shareTitle": "1-minutowe ćwiczenie oddechowe",
+      "shareText": "Wypróbuj to 1-minutowe ćwiczenie oddechowe. To najszybszy sposób na uspokojenie się.",
+      "shareButtonText": "Udostępnij to ćwiczenie"
+    }
+  ],
+  "pattern": {
+    "title": "Wzór",
+    "intro": "Oddychanie pudełkowe: 4 sekundy na fazę, łącznie 4 cykle.",
+    "items": [
+      "Wdychaj przez 4 sekundy",
+      "Wstrzymaj oddech na 4 sekundy",
+      "Wydech przez 4 sekundy",
+      "Wstrzymaj oddech na 4 sekundy",
+      "Powtórz 4 razy (~64 sekund)"
+    ]
+  },
+  "primarySection": {
+    "title": "Jak to działa",
+    "paragraphs": [
+      "Wystarczy minuta kontrolowanego oddychania, aby aktywować przywspółczulny układ nerwowy, tryb „odpoczynku i trawienia”, który przeciwdziała stresowi. Równe fazy oddychania pudełkowego tworzą rytmiczny wzór, który przerywa gonitwę myśli i daje twojemu układowi nerwowemu wyraźny sygnał do uspokojenia.",
+      "Wstrzymania oddechu sprawiają, że ta technika jest tak skuteczna w szybkim resetowaniu. Wstrzymanie oddechu na krótko pozwala na niewielkie nagromadzenie CO₂, co paradoksalnie sygnalizuje bezpieczeństwo twojemu mózgowi. Nie wstrzymałbyś oddechu, gdybyś naprawdę był w niebezpieczeństwie. To zakłóca reakcję walki lub ucieczki.",
+      "Głębokiego relaksu nie osiągniesz w 60 sekund, ale nie to jest celem. Pomyśl o tym jak o wyłączniku: zatrzymuje to spiralę stresu, obniża tętno o kilka uderzeń i uwalnia wystarczająco dużo przestrzeni mentalnej, abyś mógł zareagować w sposób przemyślany, a nie reagować."
+    ]
+  },
+  "useCases": {
+    "title": "Kiedy go używać",
+    "items": [
+      {
+        "label": "Przed spotkaniami:",
+        "body": "Odejdź na 60 sekund, aby oczyścić głowę i wejdź do pokoju w spokoju."
+      },
+      {
+        "label": "Po stresujących wiadomościach:",
+        "body": "Zanim zareagujesz lub odpowiesz, wykonaj 4 cykle oddechowe, aby je przetworzyć."
+      },
+      {
+        "label": "Rosnąca frustracja:",
+        "body": "Kiedy czujesz narastający gniew, 1-minutowa pauza może zapobiec reakcjom godnym pożałowania."
+      },
+      {
+        "label": "Pomiędzy zadaniami:",
+        "body": "Użyj go jako rytuału przejścia, aby usunąć pozostałości mentalne przed rozpoczęciem czegoś nowego."
+      },
+      {
+        "label": "Chwila oddechu w łazience:",
+        "body": "Kiedy musisz na chwilę zniknąć i wrócić do środka."
+      }
+    ]
+  },
+  "schemaFaq": [
+    {
+      "question": "Czy naprawdę potrafisz się uspokoić w ciągu 1 minuty?",
+      "answer": "Tak. Badania pokazują, że nawet 60 sekund powolnego, kontrolowanego oddychania może aktywować przywspółczulny układ nerwowy i zmniejszyć częstość akcji serca. Nie osiągniesz głębokiego relaksu, ale możesz przerwać stres i odzyskać spokój, często na tyle, aby lepiej poradzić sobie z następną chwilą."
+    },
+    {
+      "question": "Jaki sposób oddychania działa najlepiej przez 1 minutę?",
+      "answer": "Oddychanie pudełkowe (4-4-4-4) pasuje idealnie: wdech 4 sekundy, wytrzymaj 4 sekundy, wydech 4 sekundy, wytrzymaj 4 sekundy. Cztery cykle trwają około 64 sekund. Jest prosty, łatwy do zapamiętania i używany przez żołnierzy Navy SEAL do szybkiego radzenia sobie ze stresem."
+    },
+    {
+      "question": "Kiedy powinienem zastosować 1-minutowe ćwiczenie oddechowe?",
+      "answer": "Przed spotkaniami, prezentacjami lub trudnymi rozmowami. Po otrzymaniu stresującej wiadomości. Kiedy czujesz narastającą złość lub frustrację. W łazience, gdy potrzebujesz szybkiego resetu. Zawsze, gdy masz 60 sekund i musisz zmienić swój stan."
+    },
+    {
+      "question": "Czy 1 minuta oddechu wystarczy, aby złagodzić stany lękowe?",
+      "answer": "Jedna minuta nie wyeliminuje niepokoju, ale może złagodzić jego stan i zapobiec eskalacji. Pomyśl o tym jak o wyłączniku automatycznym. Zatrzymuje spiralę stresu, dzięki czemu możesz jaśniej myśleć. Aby uzyskać głębszą ulgę w lęku, lepiej działają dłuższe sesje (5-10 minut)."
+    },
+    {
+      "question": "Czy mogę to zrobić przy biurku i nikt tego nie zauważy?",
+      "answer": "Absolutnie. Oddychaj przez nos, rozluźnij ciało i licz w ciszy. Nikt nie będzie wiedział, że to robisz. Możesz nawet mieć oczy szeroko otwarte i udawać, że czytasz coś na ekranie."
+    },
+    {
+      "question": "A co jeśli chcę dłuższej sesji?",
+      "answer": "Wypróbuj nasze 2-minutowe lub 5-minutowe ćwiczenia oddechowe, aby uzyskać głębszy relaks. Możesz też skorzystać z aplikacji do pełnego oddychania, aby dostosować długość sesji i wybrać różne techniki, takie jak 4-7-8 lub koherentne oddychanie."
+    }
+  ],
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {
+        "question": "Czy naprawdę potrafisz się uspokoić w ciągu 1 minuty?",
+        "answerFragments": [
+          "Tak. Badania pokazują, że nawet 60 sekund powolnego, kontrolowanego oddychania może aktywować przywspółczulny układ nerwowy i zmniejszyć częstość akcji serca. Nie osiągniesz głębokiego relaksu, ale możesz przerwać stres i odzyskać spokój, często na tyle, aby lepiej poradzić sobie z następną chwilą."
+        ]
+      },
+      {
+        "question": "Jaki sposób oddychania działa najlepiej przez 1 minutę?",
+        "answerFragments": [
+          "Oddychanie pudełkowe (4-4-4-4) pasuje idealnie: wdech 4 sekundy, wytrzymaj 4 sekundy, wydech 4 sekundy, wytrzymaj 4 sekundy. Cztery cykle trwają około 64 sekund. Jest prosty, łatwy do zapamiętania i używany przez żołnierzy Navy SEAL do szybkiego radzenia sobie ze stresem."
+        ]
+      },
+      {
+        "question": "Kiedy powinienem zastosować 1-minutowe ćwiczenie oddechowe?",
+        "answerFragments": [
+          "Przed spotkaniami, prezentacjami lub trudnymi rozmowami. Po otrzymaniu stresującej wiadomości. Kiedy czujesz narastającą złość lub frustrację. W łazience, gdy potrzebujesz szybkiego resetu. Zawsze, gdy masz 60 sekund i musisz zmienić swój stan."
+        ]
+      },
+      {
+        "question": "Czy 1 minuta oddechu wystarczy, aby złagodzić stany lękowe?",
+        "answerFragments": [
+          "Jedna minuta nie wyeliminuje niepokoju, ale może złagodzić jego stan i zapobiec eskalacji. Pomyśl o tym jak o wyłączniku automatycznym. Zatrzymuje spiralę stresu, dzięki czemu możesz jaśniej myśleć. Aby uzyskać głębszą ulgę w lęku, lepiej działają dłuższe sesje (5-10 minut)."
+        ]
+      },
+      {
+        "question": "Czy mogę to zrobić przy biurku i nikt tego nie zauważy?",
+        "answerFragments": [
+          "Absolutnie. Oddychaj przez nos, rozluźnij ciało i licz w ciszy. Nikt nie będzie wiedział, że to robisz. Możesz nawet mieć oczy szeroko otwarte i udawać, że czytasz coś na ekranie."
+        ]
+      },
+      {
+        "question": "A co jeśli chcę dłuższej sesji?",
+        "answerFragments": [
+          "Jeśli chcesz się bardziej rozluźnić, wypróbuj ćwiczenie oddechowe: ",
+          "2 minuty",
+          " lub ",
+          "5 minut",
+          ". Możesz też otworzyć ",
+          "aplikację do ćwiczeń oddechowych",
+          " i samodzielnie ustawić czas sesji."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "60 sekund",
+      "body": "Wystarczająco szybko, aby to zrobić przed jakimkolwiek spotkaniem lub momentem, który ma znaczenie."
+    },
+    {
+      "title": "Metoda Navy SEAL",
+      "body": "Oddychanie pudełkowe jest wykorzystywane przez siły specjalne do kontroli stresu pod ciśnieniem."
+    },
+    {
+      "title": "Bez pobierania",
+      "body": "Działa natychmiast w przeglądarce na dowolnym urządzeniu."
+    }
+  ],
+  "moreOptions": {
+    "title": "Więcej opcji",
+    "intro": "Potrzebujesz dłuższej sesji lub innej techniki? Wypróbuj te:",
+    "labels": [
+      "2 minuty ćwiczeń",
+      "5 minut ćwiczeń",
+      "Przed prezentacją",
+      "Na lęk",
+      "Przeglądaj wszystkie techniki"
+    ]
+  },
+  "share": {
+    "title": "Podziel się z kimś, kto potrzebuje szybkiego resetu",
+    "body": "Znasz kogoś, komu przydałaby się 1-minutowa chwila wytchnienia? Wyślij im tę stronę.",
+    "shareTitle": "1-minutowe ćwiczenie oddechowe",
+    "shareText": "Wypróbuj to 1-minutowe ćwiczenie oddechowe. To najszybszy sposób na uspokojenie się.",
+    "buttonText": "Udostępnij to ćwiczenie"
+  },
+  "footer": {
+    "warning": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Jeśli ucisk utrzymuje się lub jest silny, poszukaj pilnej pomocy medycznej.",
+    "labels": [
+      "Techniki",
+      "Poradniki",
+      "Aplikacja",
+      "O serwisie",
+      "O Abi",
+      "Osadź na stronie",
+      "Prywatność"
+    ]
+  }
+}

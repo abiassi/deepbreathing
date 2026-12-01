@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "title": "Respirazione quadrata prima di una presentazione: timer da 60 s",
+    "description": "Respirazione quadrata prima di una presentazione: prova gratis il timer con la tecnica dei Navy SEAL per calmare i nervi in 60 secondi prima di parlare.",
+    "socialTitle": "Respirazione quadrata prima di una presentazione: calma in 60 secondi",
+    "socialDescription": "La tecnica dei Navy SEAL per calmare l'ansia da palcoscenico. Ritrova la calma in 60 secondi prima di una presentazione. Timer gratuito.",
+    "twitterTitle": "Respirazione quadrata prima di una presentazione: calma l'ansia",
+    "twitterDescription": "La tecnica dei Navy SEAL per calmare i nervi prima di una presentazione in 60 secondi. Prova il timer gratuito.",
+    "imageAlt": "Respirazione quadrata prima di una presentazione, per calmare i nervi in 60 secondi"
+  },
+  "runtime": {
+    "modeDisplayName": "Respirazione quadrata"
+  },
+  "schema": {
+    "breadcrumbHome": "Pagina iniziale",
+    "breadcrumbCurrent": "Respirazione quadrata prima di una presentazione",
+    "articleHeadline": "Respirazione quadrata prima di una presentazione: calma in 60 secondi",
+    "articleDescription": "Scopri come i Navy SEAL usano la respirazione quadrata per rimanere calmi sotto pressione e come usarla prima della prossima presentazione.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Quanto tempo prima di una presentazione dovrei fare la respirazione quadrata?",
+        "answer": "Inizia 5-10 minuti prima per ottenere i risultati migliori. Fai 4-6 cicli (circa 90 secondi) in un posto tranquillo: in bagno, in auto o in corridoio. Se l'ansia sale mentre aspetti, fai altri 2-3 cicli. Gli effetti durano 15-30 minuti."
+      },
+      {
+        "question": "Perché i Navy SEAL usano la respirazione quadrata?",
+        "answer": "L’ex comandante dei Navy SEAL Mark Divine descrive la respirazione quadrata come un modo per concentrarsi prima di una situazione impegnativa. Puoi provare 60-90 secondi: il ritmo di 4 tempi dà alla mente un compito semplice da seguire."
+      },
+      {
+        "question": "Posso fare la respirazione quadrata appena prima di parlare?",
+        "answer": "Sì. Mentre ti presentano o aspetti di salire sul palco, fai 2-3 cicli in silenzio. Respira dal naso, conta a mente e rilassa le spalle. Nessuno se ne accorgerà e, quando inizierai a parlare, ti sentirai molto più calmo."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Caricamento dell'esercizio di respirazione"
+  },
+  "hero": {
+    "eyebrow": "ANSIA DA PRESENTAZIONE",
+    "title": "Respirazione quadrata prima di una presentazione",
+    "intro": "Ti batte forte il cuore prima di una presentazione? I Navy SEAL usano questa tecnica prima delle missioni più impegnative. In 4-6 cicli (circa 90 secondi) puoi calmare i nervi e parlare con più chiarezza e sicurezza."
+  },
+  "updated": "Ultimo aggiornamento: 27 gennaio 2026",
+  "starterGrid": {
+    "starter": {
+      "title": "Ritrova la calma prima di parlare",
+      "body": "Fai 4-6 cicli 5-10 minuti prima della presentazione. Trova un posto tranquillo, come un bagno, un corridoio o l'auto.",
+      "primaryAction": "Apri il timer per la respirazione quadrata",
+      "secondaryAction": "Guida per parlare in pubblico"
+    },
+    "protocol": {
+      "title": "Schema per la presentazione",
+      "items": [
+        {
+          "label": "5-10 min prima:",
+          "body": "Completa 4-6 cicli (90 secondi)"
+        },
+        {
+          "label": "Durante l'attesa:",
+          "body": "Fai 2-3 cicli in silenzio per restare calmo"
+        },
+        {
+          "label": "Schema:",
+          "body": "Inspira per 4 s, trattieni per 4 s, espira per 4 s e trattieni per 4 s"
+        },
+        {
+          "label": "Se l'ansia sale mentre parli:",
+          "body": "Fai un respiro lento dal naso"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Perché la respirazione quadrata aiuta con l'ansia da presentazione",
+    "paragraphs": [
+      {
+        "text": "Quando stai per fare una presentazione, il cervello può reagire come se fossi in pericolo di vita. Scatta lo stesso antico allarme: l'adrenalina entra in circolo, il cuore accelera e il sangue affluisce dal cervello ai muscoli. Era utile per sfuggire ai predatori, meno per spiegare i risultati del Q3."
+      },
+      {
+        "before": "La respirazione quadrata funziona perché",
+        "strong": "interrompe questa risposta di panico",
+        "after": "in due modi. Contare con il ritmo 4-4-4-4 tiene occupata la corteccia prefrontale e la distoglie dagli scenari peggiori. Il ritmo lento e regolare attiva il sistema nervoso parasimpatico, cioè la risposta di riposo e digestione, e segnala al corpo che il pericolo è passato."
+      },
+      {
+        "text": "Mark Divine, ex comandante dei Navy SEAL, ha introdotto la respirazione quadrata nell'addestramento BUD/S perché ai SEAL serviva una tecnica affidabile sotto forte pressione. Se aiuta a mantenere la calma in combattimento, può aiutarti anche nella prossima presentazione."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Respirazione quadrata prima di parlare, passo per passo",
+    "steps": [
+      {
+        "title": "Trova un posto tranquillo (5-10 minuti prima)",
+        "body": "Un bagno, un corridoio, l'auto o un altro spazio riservato."
+      },
+      {
+        "title": "Stai in piedi con la schiena dritta o siediti comodo",
+        "body": "Abbassa le spalle, rilassa la mascella e lascia andare la tensione nelle mani."
+      },
+      {
+        "title": "Inspira dal naso contando fino a 4",
+        "body": "Lascia che l'addome si espanda. Respira piano e in silenzio."
+      },
+      {
+        "title": "Trattieni il respiro contando fino a 4",
+        "body": "Resta rilassato. Non dovresti fare fatica."
+      },
+      {
+        "title": "Espira lentamente contando fino a 4",
+        "body": "Espira dal naso o dalle labbra socchiuse. Lascia andare la tensione mentre butti fuori l'aria."
+      },
+      {
+        "title": "Trattieni a polmoni vuoti contando fino a 4, poi ripeti",
+        "body": "Completa 4-6 cicli. Dovresti avvertire più calma."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Quanto tempo prima di una presentazione dovrei fare la respirazione quadrata?",
+        "answer": "Inizia 5-10 minuti prima per ottenere i risultati migliori. Fai 4-6 cicli (circa 90 secondi) in un posto tranquillo. Se l'ansia sale mentre aspetti, fai altri 2-3 cicli. Gli effetti durano 15-30 minuti."
+      },
+      {
+        "question": "Perché i Navy SEAL usano la respirazione quadrata?",
+        "answer": "Nei Navy SEAL la respirazione quadrata viene usata per raccogliere l’attenzione prima di una situazione impegnativa. Puoi provare 60-90 secondi: il ritmo di 4 tempi dà alla mente un compito semplice da seguire."
+      },
+      {
+        "question": "Posso fare la respirazione quadrata appena prima di parlare?",
+        "answer": "Sì. Mentre ti presentano o aspetti di salire sul palco, fai 2-3 cicli in silenzio. Respira dal naso, conta a mente e rilassa le spalle. Nessuno se ne accorgerà e, quando inizierai a parlare, ti sentirai molto più calmo."
+      }
+    ]
+  },
+  "related": {
+    "label": "Guide correlate",
+    "cards": [
+      {
+        "title": "Parlare in pubblico",
+        "body": "Guida completa alla respirazione per presentazioni e discorsi",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Guida alla respirazione quadrata",
+        "body": "La guida completa alla tecnica di respirazione dei Navy SEAL",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Sollievo dall'ansia",
+        "body": "Tecniche di respirazione per l'ansia in ogni situazione",
+        "action": "Scopri di più →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Fermati se ti gira la testa o provi disagio. Se necessario, riprendi con fasi più brevi.",
+    "links": [
+      "Tecniche",
+      "Guide",
+      "App",
+      "Chi siamo",
+      "Chi è Abi",
+      "Widget"
+    ]
+  }
+}

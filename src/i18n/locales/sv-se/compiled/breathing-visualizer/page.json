@@ -1,0 +1,224 @@
+{
+  "content": {
+    "metadata": {
+      "title": "Andningsövningar online (2026): 10 guidade tekniker",
+      "description": "Gratis andningsövningar online med 10 tekniker, bland annat fyrkantsandning, 4-7-8-andning och fysiologisk suck. Ställ in tempot och börja utan konto eller app.",
+      "socialTitle": "Andningsövningar online: 10 tekniker utan nedladdning",
+      "socialDescription": "Prova 10 gratis andningstekniker med visuell guidning. Välj tempo och börja på valfri enhet utan konto eller nedladdning.",
+      "twitterTitle": "Andningsövningar online: 10 guidade tekniker",
+      "twitterDescription": "Prova 10 guidade tekniker gratis, bland annat fyrkantsandning, 4-7-8-andning och fysiologisk suck.",
+      "imageAlt": "Andningsövningar online, 10 tekniker utan nedladdning"
+    },
+    "runtime": {
+      "modeDisplayName": "Fyrkantsandning"
+    },
+    "breadcrumb": {
+      "home": "Hem",
+      "current": "Visuell andningsguide"
+    },
+    "hero": {
+      "eyebrow": "VISUELL ANDNINGSGUIDE",
+      "title": "Andningsövningar online",
+      "intro": "Välj bland 10 gratis andningsövningar online. Andas i takt med cirkeln på mobilen eller datorn. Du behöver varken konto eller app.",
+      "startAction": "Starta passet",
+      "pickAction": "Välj en teknik"
+    },
+    "quickAnswer": {
+      "title": "Vad är en visuell andningsguide?",
+      "body": "En visuell andningsguide hjälper dig att följa en andningsrytm. Andas in när cirkeln växer och andas ut när den krymper. Då slipper du räkna själv och kan lättare hålla en jämn takt. Det stimulerar det parasympatiska nervsystemet och kan hjälpa dig att varva ner, koncentrera dig eller somna."
+    },
+    "benefits": {
+      "title": "Därför kan visuell guidning hjälpa",
+      "items": [
+        {
+          "title": "Lättare att följa rytmen",
+          "body": "Följ animationen så slipper du räkna i huvudet. Guiden håller takten och gör det lättare att slappna av."
+        },
+        {
+          "title": "10 tekniker med stöd i forskning",
+          "body": "Fyrkantsandning, 4-7-8-andning, fysiologisk suck, koherent andning, Wim Hof-andning och fler. Du kan justera tempot för varje övning."
+        },
+        {
+          "title": "Anpassa tempot",
+          "body": "Välj 3-8 sekunder per fas. Börja med korta, bekväma faser. Hoppa över andhållningen om den känns obehaglig."
+        },
+        {
+          "title": "Utan konto eller nedladdning",
+          "body": "Öppna sidan och börja direkt. Du behöver varken ladda ner en app, skapa konto eller ge några behörigheter."
+        },
+        {
+          "title": "Fungerar på alla enheter",
+          "body": "Öva på datorn, surfplattan eller mobilen. Lägg sidan på hemskärmen om du vill öppna den som en app utan att ladda ner något från App Store."
+        },
+        {
+          "title": "Valfritt ljud och vibrationer",
+          "body": "Slå på ljud eller vibrationer om du vill öva med slutna ögon. Du kan också stänga av signalerna."
+        }
+      ]
+    },
+    "techniques": {
+      "title": "10 andningstekniker",
+      "items": {
+        "box": {
+          "name": "Fyrkantsandning",
+          "description": "Fokus och mindre stress (4-4-4-4)",
+          "action": "Starta passet →"
+        },
+        "4-7-8": {
+          "name": "4-7-8-andning",
+          "description": "Sömn och djup avslappning (4-7-8)",
+          "action": "Starta passet →"
+        },
+        "coherent": {
+          "name": "Koherent andning",
+          "description": "Hjärtfrekvensvariabilitet (5,5-5,5)",
+          "action": "Starta passet →"
+        },
+        "physiological-sigh": {
+          "name": "Fysiologisk suck",
+          "description": "Dubbel inandning och lång utandning",
+          "action": "Starta passet →"
+        },
+        "wim-hof": {
+          "name": "Wim Hof-andning",
+          "description": "Energi och stresstålighet (30 andetag × 3 omgångar)",
+          "action": "Starta passet →"
+        },
+        "pursed-lip": {
+          "name": "Sluten läppandning",
+          "description": "För lugnare andning (utandning i förhållandet 2-4)",
+          "action": "Starta passet →"
+        },
+        "nadi-shodhana": {
+          "name": "Växelandning",
+          "description": "Balans och fokus (växla näsborre)",
+          "action": "Starta passet →"
+        },
+        "ujjayi": {
+          "name": "Ujjayi-andning",
+          "description": "Andas med havsljud för yoga och fokus (4-0-6-0)",
+          "action": "Starta passet →"
+        },
+        "belly": {
+          "name": "Magandning",
+          "description": "Grundläggande magandning (4-0-6-0)",
+          "action": "Starta passet →"
+        },
+        "buteyko": {
+          "name": "Buteyko-metoden",
+          "description": "Lugn näsandning (3-0-3-3)",
+          "action": "Starta passet →"
+        },
+        "tummo": {
+          "name": "Tummo-andning",
+          "description": "Tibetansk andning för inre värme (2-0-1-0)",
+          "action": "Starta passet →"
+        },
+        "breath-of-fire": {
+          "name": "Eldandning",
+          "description": "Snabb, rytmisk andning (0,75-0-0,75-0)",
+          "action": "Starta passet →"
+        },
+        "9d-breathwork": {
+          "name": "Wim Hof-andning",
+          "description": "Energi och stresstålighet (30 andetag × 3 omgångar)",
+          "action": "Starta passet →"
+        },
+        "hope-cartel-9d-breathwork": {
+          "name": "Wim Hof-andning",
+          "description": "Energi och stresstålighet (30 andetag × 3 omgångar)",
+          "action": "Starta passet →"
+        }
+      }
+    },
+    "howItWorks": {
+      "title": "Så fungerar det",
+      "steps": [
+        {
+          "label": "Steg 1",
+          "title": "Välj en teknik",
+          "body": "Välj bland 10 andningsmönster med olika syften, som fyrkantsandning, 4-7-8-andning, fysiologisk suck och koherent andning."
+        },
+        {
+          "label": "Steg 2",
+          "title": "Följ den visuella guiden",
+          "body": "Tryck på Starta och följ animationen. Andas in när cirkeln växer och ut när den krymper. Du behöver inte räkna."
+        },
+        {
+          "label": "Steg 3",
+          "title": "Välj ett tempo som känns bra",
+          "body": "Justera tempot med reglaget. Välj ett mönster utan andhållning om det känns obehagligt att hålla andan. Börja med 1-2 minuter och förläng om du vill."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Vanliga frågor",
+      "items": [
+        {
+          "question": "Är andningsguiden verkligen gratis?",
+          "answer": "Ja, den är helt gratis. Du behöver varken skapa konto eller ladda ner något. Öppna sidan och börja öva. Guiden fungerar i webbläsaren på valfri enhet."
+        },
+        {
+          "question": "Vilken andningsteknik ska jag börja med?",
+          "answer": "Börja gärna med fyrkantsandning (4-4-4-4). Den är enkel att lära sig och hjälper både vid stress och när du behöver koncentrera dig. När det känns bra kan du prova 4-7-8-andning för sömn eller koherent andning för HRV-träning."
+        },
+        {
+          "question": "Hur länge ska jag öva med andningsguiden?",
+          "answer": "Börja med 1-2 minuter för att snabbt varva ner. Öva i 3-5 minuter för djupare avslappning. För HRV-träning kan du öva 5-10 minuter om dagen. Redan 60 sekunder med guidad andning kan minska upplevd stress."
+        },
+        {
+          "question": "Kan jag öva på mobilen?",
+          "answer": "Ja, guiden anpassar sig till skärmen på mobil, surfplatta och dator. Lägg sidan på hemskärmen för att öppna den som en app utan att ladda ner något från App Store."
+        },
+        {
+          "question": "Hur kan en visuell andningsguide hjälpa mot ångest?",
+          "answer": "Guiden ger dig något konkret att fokusera på, vilket kan bryta ältandet. När du följer animationen andas du långsammare. Det aktiverar det parasympatiska nervsystemet och kan dämpa kamp- och flyktreaktionen inom några minuter."
+        },
+        {
+          "question": "Fungerar visuella andningsguider?",
+          "answer": "Ja. Forskning visar att långsam, regelbunden andning kan öka hjärtfrekvensvariabiliteten (HRV) och minska kortisolhalten. Med en visuell guide kan du hålla rytmen utan att räkna, vilket gör det lättare att fortsätta och kan ge bättre effekt än att öva på egen hand."
+        }
+      ]
+    },
+    "moreTools": {
+      "title": "Fler andningsverktyg",
+      "body": "Letar du efter en viss timer? Prova något av de här verktygen.",
+      "links": [
+        "App för fyrkantsandning",
+        "4-7-8-timer",
+        "App för koherent andning",
+        "Alla appar för andningsövningar"
+      ]
+    },
+    "footer": {
+      "warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Sök akut hjälp vid kraftig bröstsmärta eller svår andnöd.",
+      "links": [
+        "Andningstekniker",
+        "Guider",
+        "App",
+        "Om webbplatsen",
+        "Om Abi",
+        "Bädda in",
+        "Integritetspolicy"
+      ]
+    },
+    "schema": {
+      "howToName": "Så använder du andningsguiden",
+      "howToDescription": "Starta ett guidat andningspass i tre steg."
+    }
+  },
+  "routeClientMessages": {
+    "saveSessionAria": "Spara ditt pass",
+    "closeAria": "Stäng",
+    "title": "Spara dina andningspass",
+    "sessionComplete": "✓ PASS KLART",
+    "modeName": "Fyrkantsandning",
+    "justNow": "nyss",
+    "continueWithGoogle": "Fortsätt med Google",
+    "oneTapNoPassword": "Ett tryck räcker. Inget lösenord behövs.",
+    "emailAddressAria": "E-postadress",
+    "emailPlaceholder": "Ange din e-postadress",
+    "sendLink": "Skicka länk",
+    "saveWithEmail": "eller spara med e-post"
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "title": "Świąteczne ćwiczenia oddechowe na stres",
+    "description": "Świąteczne ćwiczenia oddechowe na stres w podróży i podczas spotkań. Sesje od 60 sekund do 3 minut z bezpłatnym wizualizatorem i padającym śniegiem.",
+    "socialTitle": "Świąteczne ćwiczenia oddechowe na wyciszenie",
+    "socialDescription": "Szybkie resetowanie oddechu podczas świątecznych spotkań, stresu w podróży i sezonowego przytłoczenia. 60-sekundowe techniki, które naprawdę działają.",
+    "twitterTitle": "Wakacyjne ćwiczenia oddechowe: znajdź spokój w sezonie",
+    "twitterDescription": "Szybkie resetowanie oddechu podczas świątecznych spotkań, stresu w podróży i sezonowego przytłoczenia. Darmowy wizualizator.",
+    "imageTitle": "Wakacyjne ćwiczenia oddechowe, znajdź spokój w sezonie",
+    "imageSubtitle": "Szybkie resetowanie w przypadku spotkań i stresu w podróży",
+    "imageAlt": "Wakacyjne ćwiczenia oddechowe – znajdź spokój w sezonie"
+  },
+  "hero": {
+    "eyebrow": "Sezonowy spokój",
+    "title": "Świąteczne ćwiczenia oddechowe",
+    "intro": "Znajdź chwilę spokoju w święta. Zrób krótkie ćwiczenie podczas spotkania, czekając na opóźniony transport albo gdy potrzebujesz przerwy.",
+    "action": "30 sekund na świąteczny stres →"
+  },
+  "share": {
+    "text": "Wakacyjny stres? To ćwiczenie oddechowe pomaga w ciągu 30 sekund.",
+    "buttonText": "Podziel się z kimś",
+    "copiedText": "Link skopiowany!"
+  },
+  "holidayGuides": {
+    "title": "Przewodniki wakacyjne",
+    "action": "Naucz się techniki →",
+    "items": [
+      {
+        "title": "Wakacyjna ulga w stresie",
+        "description": "Westchnienie fizjologiczne może pomóc przy napięciu, w tłumie lub podczas rodzinnych spotkań.",
+        "timing": "30 sekund"
+      },
+      {
+        "title": "Niepokój związany z podróżą",
+        "description": "Zachowaj spokój podczas lotów, opóźnień, tłumów i długich podróży",
+        "timing": "5-10 minut"
+      }
+    ]
+  },
+  "quickStart": {
+    "title": "Szybki start",
+    "action": "Rozpocznij →",
+    "items": [
+      {
+        "title": "Reset ostrego stresu",
+        "description": "Natychmiastowa ulga przy wzroście napięcia: działa po 1-3 oddechach",
+        "timing": "30 sekund"
+      },
+      {
+        "title": "Spokój przed zgromadzeniem",
+        "description": "Skoncentruj się, zanim wejdziesz w chaos",
+        "timing": "1 minuta"
+      },
+      {
+        "title": "Cicha przerwa w pokoju",
+        "description": "Znajdź swoje centrum podczas ucieczki z łazienki lub kuchni",
+        "timing": "2 minuty"
+      },
+      {
+        "title": "Odpoczynek przed snem",
+        "description": "Odpręż się po wyczerpującym dniu spotkań towarzyskich",
+        "timing": "3 minuty"
+      }
+    ]
+  },
+  "moments": {
+    "title": "Wybierz swoją chwilę",
+    "items": [
+      {
+        "title": "Przed zgromadzeniem",
+        "description": "W samochodzie, przy drzwiach lub podczas przygotowań",
+        "technique": "Westchnienie fizjologiczne"
+      },
+      {
+        "title": "Podczas Zgromadzenia",
+        "description": "Przerwa w łazience, pomoc kuchenna lub cichy kącik",
+        "technique": "Westchnienie fizjologiczne"
+      },
+      {
+        "title": "Po zebraniu",
+        "description": "W drodze do domu lub przed snem",
+        "technique": "Oddychanie 4-7-8"
+      },
+      {
+        "title": "Stres w podróży",
+        "description": "Lotniska, ruch uliczny, turbulencje lub poczekalnie",
+        "technique": "Oddech koherentny"
+      },
+      {
+        "title": "Ostre przemęczenie",
+        "description": "Rosnąca panika, potrzeba natychmiastowej ulgi",
+        "technique": "Westchnienie fizjologiczne"
+      }
+    ]
+  },
+  "dayPlans": {
+    "title": "Plany dnia wakacyjnego",
+    "items": [
+      {
+        "title": "Dzień Zgromadzenia",
+        "steps": [
+          {
+            "timing": "Poranek",
+            "action": "5 min koherentnego oddychania podczas przygotowań"
+          },
+          {
+            "timing": "Przed przyjazdem",
+            "action": "3 westchnienia fizjologiczne w samochodzie"
+          },
+          {
+            "timing": "Podczas",
+            "action": "Przerwa na łazienkę wzdycha w razie potrzeby"
+          },
+          {
+            "timing": "Po wydarzeniu",
+            "action": "3 min 4-7-8 oddychanie przed snem"
+          }
+        ]
+      },
+      {
+        "title": "Dzień podróży",
+        "steps": [
+          {
+            "timing": "Przed wyjazdem",
+            "action": "5 min koherentnego oddychania"
+          },
+          {
+            "timing": "Opóźnienia",
+            "action": "2 min koherentnego oddychania podczas czekania"
+          },
+          {
+            "timing": "W locie",
+            "action": "Westchnienie fizjologiczne przy turbulencjach"
+          },
+          {
+            "timing": "Przyjazd",
+            "action": "60 sekund oddechu kwadratowego"
+          }
+        ]
+      },
+      {
+        "title": "Dzień Gospodarstwa",
+        "steps": [
+          {
+            "timing": "Poranne przygotowanie",
+            "action": "5 minut koherentnego oddychania"
+          },
+          {
+            "timing": "Przybycie gości",
+            "action": "3 szybkie westchnienia w spiżarni"
+          },
+          {
+            "timing": "W połowie wydarzenia",
+            "action": "2 min przerwy na koherentne oddychanie"
+          },
+          {
+            "timing": "Posprzątanie",
+            "action": "3 min 4-7-8 przed snem"
+          }
+        ]
+      }
+    ]
+  },
+  "whyItWorks": {
+    "title": "Dlaczego to działa",
+    "items": [
+      {
+        "title": "Nacisk na wydech",
+        "description": "Długie wydechy aktywują przywspółczulny układ nerwowy: tryb „odpoczynku i trawienia”, który przeciwdziała stresowi."
+      },
+      {
+        "title": "Optymalna stawka",
+        "description": "Oddychanie z częstotliwością 5-6 oddechów na minutę maksymalizuje zmienność tętna (HRV), wskaźnik odporności organizmu na stres."
+      },
+      {
+        "title": "Uwaga, kotwica",
+        "description": "Liczenie faz oddechu przerywa rozmyślania i katastroficzne myślenie: nie można wpadać w panikę i liczyć jednocześnie."
+      }
+    ]
+  },
+  "comfortTips": {
+    "title": "Wskazówki dotyczące komfortu",
+    "items": [
+      "Znajdź spokojne miejsce, jeśli to możliwe, nawet 30 sekund pomaga",
+      "Nie wymuszaj głębokich oddechów, mniejsze i gładsze oddechy działają lepiej",
+      "Zacznij od zaledwie 1 minuty. To często wystarczy",
+      "Pomiń wstrzymanie oddechu, jeśli czujesz się niekomfortowo",
+      "Jeśli poczujesz zawroty głowy lub mrowienie, wróć do normalnego oddychania"
+    ]
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": [
+      {
+        "question": "Mam tylko 30 sekund. Czy to pomoże?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Tak. Westchnienie fizjologiczne (podwójny wdech + długi wydech) działa już w 1-3 oddechach. Został specjalnie zaprojektowany, aby złagodzić ostry stres, gdy nie możesz się oderwać."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Czy mogę to zrobić przy stole, nie wyglądając dziwnie?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Tak. "
+            },
+            {
+              "linkText": "Westchnienie fizjologiczne"
+            },
+            {
+              "text": " brzmi jak zwykłe westchnienie ze zmęczenia. Ludzie wzdychają na co dzień. Na dłuższe ćwiczenie możesz odejść na chwilę."
+            }
+          ]
+        }
+      },
+      {
+        "question": "A co jeśli jestem zbyt zestresowany, żeby skupić się na oddychaniu?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Włącz animację w telefonie. Łatwiej za nią podążać niż liczyć w myślach. Zacznij od jednego westchnienia fizjologicznego, by obniżyć napięcie."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Która technika jest najlepsza na wakacyjny stres?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Gdy narasta napięcie lub panika, spróbuj westchnienia fizjologicznego. Podczas podróży i długich spotkań spokojne tempo pomoże utrzymać koherentne oddychanie. Po męczącym dniu wypróbuj 4-7-8 przed snem."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Czym to się różni od zwykłego „brania głębokich oddechów”?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Losowe, głębokie oddechy często pogłębiają niepokój poprzez nadmierne oddychanie. Techniki te wykorzystują określone rytmy, które aktywują przywspółczulny układ nerwowy."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Czy to również pomoże w walce z niepokojem związanym z podróżą na wakacje?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Tak. Koherentne oddychanie zapewnia trwały spokój, który utrzymuje się przez wiele godzin. Pełny protokół znajdziesz w naszym przewodniku dotyczącym lęków w podróży."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Podobne poradniki",
+    "items": [
+      {
+        "title": "Łagodzenie lęku",
+        "description": "Oddychanie pudełkowe w przypadku ogólnego niepokoju"
+      },
+      {
+        "title": "Ataki paniki",
+        "description": "Wypróbuj westchnienie fizjologiczne, by złagodzić objawy paniki"
+      },
+      {
+        "title": "Lepszy sen",
+        "description": "Oddychanie 4-7-8 dla spokojnych nocy"
+      },
+      {
+        "title": "Wszystkie techniki",
+        "description": "Poznaj wszystkie metody oddychania"
+      }
+    ]
+  },
+  "footer": "Przestań, jeśli masz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Są to narzędzia samoregulacji, a nie leczenie. Jeśli masz ciągłe problemy ze zdrowiem psychicznym, skonsultuj się ze specjalistą.",
+  "schema": {
+    "articleHeadline": "Wakacyjne ćwiczenia oddechowe, znajdź spokój w sezonie",
+    "articleDescription": "Wakacyjne ćwiczenia oddechowe łagodzące stres. Szybkie resetowanie w przypadku spotkań, podróży i przytłoczenia.",
+    "howToName": "Jak uspokoić wakacyjny stres oddychaniem",
+    "howToDescription": "Wykorzystaj technikę westchnienia fizjologicznego, aby w 30 sekund szybko uspokoić wakacyjny stres.",
+    "howToSteps": [
+      {
+        "name": "Zauważ stres",
+        "text": "Rozpoznaj, kiedy jesteś napięty: zaciśnięta szczęka, napięte ramiona, gonitwa myśli lub chęć pstryknięcia."
+      },
+      {
+        "name": "Pierwszy wdech",
+        "text": "Oddychaj głęboko przez nos, wypełniając płuca w około 80-90%. Pozwól swojemu brzuchowi się rozwinąć."
+      },
+      {
+        "name": "Drugi wdech (uzupełniający)",
+        "text": "Bez wydechu, weź drugi, krótszy wdech przez nos, aby całkowicie nadmuchać płuca."
+      },
+      {
+        "name": "Długi wydech",
+        "text": "Wydech powoli i całkowicie przez usta, tak aby wydech był dłuższy niż oba wdechy razem wzięte."
+      },
+      {
+        "name": "Powtórz w razie potrzeby",
+        "text": "Jedno westchnienie często przynosi natychmiastową ulgę. Wykonaj 2-3, jeśli potrzebujesz pełnego resetu."
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Ademhalingsoefeningen voor de bevalling | Gratis timer",
+    "description": "Probeer ademhalingsoefeningen voor de bevalling. Oefen vóór je uitgerekende datum met een gratis timer voor langzame ademhaling tijdens weeën.",
+    "socialTitle": "Ademhalingsoefeningen om weeën op te vangen",
+    "socialDescription": "Langzaam ademen helpt je weeën op te vangen en kalm te blijven. Oefen met een gratis timer en ademhalingstechnieken die verloskundigen aanbevelen.",
+    "twitterTitle": "Ademhalingsoefeningen om weeën op te vangen",
+    "twitterDescription": "Vang weeën op en blijf kalm met ademhalingstechnieken die verloskundigen aanbevelen. Oefen nu met de gratis timer.",
+    "imageAlt": "Ademhalingsoefeningen om weeën op te vangen tijdens de bevalling"
+  },
+  "runtime": {
+    "modeDisplayName": "4-7-8-ademhaling"
+  },
+  "schema": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Ademhalingsoefeningen tijdens de bevalling",
+    "articleHeadline": "Ademhalingsoefeningen voor de bevalling om weeën op te vangen",
+    "articleDescription": "Ademhalingstechnieken voor de weeën en de bevalling die verloskundigen en vroedvrouwen aanbevelen. Langzaam ademen helpt je weeën op te vangen en tot rust te komen.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Wat is de beste ademhalingstechniek tijdens de bevalling?",
+        "answer": "Langzaam en diep ademen (4-6 seconden in, 6-8 seconden uit) is de meest effectieve techniek tijdens de bevalling. Door langer uit te ademen activeer je je parasympathische zenuwstelsel. Je ontspant en kunt de weeën beter opvangen. Veel verloskundigen en vroedvrouwen raden aan om tijdens een wee in te ademen door je neus en uit te ademen door je mond."
+      },
+      {
+        "question": "Wanneer moet ik beginnen met ademhalingsoefeningen voor de bevalling?",
+        "answer": "Begin minstens 4-6 weken voor je verwachte bevallingsdatum met oefenen. Oefen dagelijks 5-10 minuten, zodat het ademritme automatisch wordt. Zo hoef je er niet meer over na te denken als de bevalling begint. Je lichaam weet wat te doen."
+      },
+      {
+        "question": "Hoe adem ik tijdens weeën?",
+        "answer": "Adem rustig zodra een wee begint. Adem 4-6 seconden in door je neus en 6-8 seconden langzaam uit door je mond. Zorg dat je langer uitademt dan inademt. Blijf zo ademen tot de wee voorbij is. Adem tussen de weeën door zoals je gewend bent en rust even uit."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Ademhalingsoefening wordt geladen"
+  },
+  "hero": {
+    "eyebrow": "VERLOSSING & GEBORENHEID",
+    "title": "Ademhalingsoefeningen voor de bevalling",
+    "intro": "Door langzaam te ademen kun je de weeën beter opvangen. Oefen deze technieken, aanbevolen door verloskundigen en vroedvrouwen, al vóór je uitgerekende datum. Zo kun je ze tijdens de bevalling makkelijker toepassen."
+  },
+  "updated": "Laatst bijgewerkt: 27 januari 2026",
+  "alert": {
+    "label": "Belangrijk",
+    "body": "Deze gids is bedoeld om je te informeren. Volg altijd het advies van je zorgverlener, verloskundige of vroedvrouw. Elke bevalling is anders en jouw zorgteam weet wat je nodig hebt."
+  },
+  "starterGrid": {
+    "starter": {
+      "title": "Oefen nu ademen",
+      "body": "Langzaam uitademen kan helpen tijdens de bevalling. Oefen dagelijks, zodat het vanzelf gaat.",
+      "primaryAction": "Oefen langzaam ademen",
+      "secondaryAction": "Zwangerschapsademhaling gids"
+    },
+    "protocol": {
+      "title": "Ademhalingspatroon tijdens de bevalling",
+      "items": [
+        {
+          "label": "Inademen:",
+          "body": "Door je neus, 4-6 seconden"
+        },
+        {
+          "label": "Uitademen:",
+          "body": "Door je mond, 6-8 seconden (langer dan inademen)"
+        },
+        {
+          "label": "Tijdens weeën:",
+          "body": "Houd dit patroon vol"
+        },
+        {
+          "label": "Tussen weeën:",
+          "body": "Keer terug naar normale ademhaling, rust"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Waarom ademhalen belangrijk is tijdens de bevalling",
+    "paragraphs": [
+      {
+        "text": "Tijdens de bevalling werkt je lichaam ontzettend hard. De weeën zijn intens, en je natuurlijke reactie kan zijn om je aan te spannen, je adem in te houden, of snel te ademen. Maar dit maakt de bevalling juist moeilijker; spanning werkt tegen de natuurlijke processen van je lichaam."
+      },
+      {
+        "before": "Langzaam, gecontroleerd ademen doet het tegenovergestelde. Het",
+        "strong": "activeert je parasympathisch zenuwstelsel",
+        "after": ", waardoor je spieren ontspannen, het gehalte aan stresshormonen daalt en je lichaam de weeën beter kan opvangen. Lang uitademen doet er vooral toe: het prikkelt de nervus vagus, waardoor je kalmer wordt en pijn minder sterk kunt voelen."
+      },
+      {
+        "text": "Onderzoek toont aan dat vrouwen die ademhalingstechnieken gebruiken tijdens de bevalling lagere pijnscores melden, zich meer in controle voelen en vaak een kortere bevalling hebben. Ademhalen geeft je ook iets om je op te concentreren, wat helpt bij het beheersen van angst en het aanwezig zijn in het moment."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Ademhalingstechnieken voor elke fase",
+    "cards": [
+      {
+        "title": "Beginfase (5 minuten of meer tussen de weeën)",
+        "body": "Adem rustig: 4 seconden in door je neus en 6-8 seconden uit door je mond. Adem tussen de weeën door zoals gewoonlijk en rust uit. Deze fase kan uren duren, dus spaar je energie."
+      },
+      {
+        "title": "Actieve fase (3-5 minuten tussen de weeën)",
+        "body": "Blijf tijdens de weeën langzaam ademen. Worden de weeën sterker, dan wil je misschien vanzelf een geluid maken bij het uitademen, bijvoorbeeld zacht kreunen of neuriën. Dat is normaal en kan helpen. Houd je kaak los en laat je schouders zakken."
+      },
+      {
+        "title": "Overgangsperiode (sterkste krampen)",
+        "body": "Dit is de zwaarste fase, maar ook de kortste. Richt je op één ademhaling tegelijk. Je partner of doula kan met je meeademen. Als je al persdrang voelt terwijl je nog niet mag persen, kun je proberen twee keer kort en één keer lang uit te blazen."
+      },
+      {
+        "title": "Duwen fase",
+        "body": "Volg het advies van je verloskundige, vroedvrouw of arts. Vaak raden ze aan om tijdens het persen uit te ademen. Adem tussen het persen door een paar keer rustig en diep om bij te komen."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Zo oefen je vóór je bevalling",
+    "steps": [
+      {
+        "title": "Begin 4-6 weken voor je verwachte bevallingsdatum",
+        "body": "Oefen dagelijks 5-10 minuten zodat het patroon automatisch wordt."
+      },
+      {
+        "title": "Zoek een comfortabele houding",
+        "body": "Ga zitten, ga op je zij liggen of gebruik een geboortebal. Kies wat prettig voelt."
+      },
+      {
+        "title": "Inademen door je neus gedurende 4-6 seconden",
+        "body": "Laat je buik zachtjes uitzetten. Forceer het niet, houd het comfortabel."
+      },
+      {
+        "title": "Uitademen door je mond gedurende 6-8 seconden",
+        "body": "Maak de uitademing langer dan de inademing. Je kunt een zacht ‘haaaa’ geluid maken."
+      },
+      {
+        "title": "Herhaal dit gedurende 5-10 minuten",
+        "body": "Blijf oefenen totdat de ademhaling natuurlijk aanvoelt. Oefen indien mogelijk met je partner."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Wat is de beste ademhalingstechniek tijdens de bevalling?",
+        "answer": "Langzaam en diep ademen (4-6 seconden in, 6-8 seconden uit) is de meest effectieve techniek tijdens de bevalling. Door langer uit te ademen activeer je je parasympathische zenuwstelsel. Daardoor kun je je beter ontspannen en de weeën beter opvangen."
+      },
+      {
+        "question": "Wanneer moet ik beginnen met oefenen?",
+        "answer": "Begin minstens 4-6 weken voor je verwachte bevallingsdatum met oefenen. Oefen dagelijks 5-10 minuten zodat het ademhalingspatroon automatisch wordt. Als de weeën beginnen, hoef je niet meer over de techniek na te denken. Je lichaam weet wat te doen."
+      },
+      {
+        "question": "Hoe adem ik tijdens weeën?",
+        "answer": "Adem rustig zodra een wee begint. Adem 4-6 seconden in door je neus en 6-8 seconden langzaam uit door je mond. Zorg dat je langer uitademt dan inademt en houd het ritme aan tot de wee voorbij is. Adem tussen de weeën door zoals je gewend bent en rust even uit."
+      }
+    ]
+  },
+  "related": {
+    "label": "Gerelateerde gidsen",
+    "cards": [
+      {
+        "title": "Ademhaling tijdens zwangerschap",
+        "body": "Ademhalingsoefeningen voor alle zwangerschapsfasen",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "4-7-8-ademhaling",
+        "body": "Uitademing-gericht ademen voor ontspanning",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Omgaan met angst",
+        "body": "Blijf kalm in stressvolle momenten",
+        "action": "Meer leren →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Deze gids is bedoeld om je te informeren. Volg tijdens de weeën en de bevalling altijd het advies van je verloskundige, vroedvrouw of zorgverlener.",
+    "links": [
+      "Technieken",
+      "Gidsen",
+      "App",
+      "Over deze site",
+      "Over de oprichter",
+      "Insluiten"
+    ]
+  }
+}

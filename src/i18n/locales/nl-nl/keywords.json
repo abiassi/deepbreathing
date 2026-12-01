@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "locale": "nl-nl",
+  "routes": {
+    "/": {
+      "primaryKeyword": "ademhalingsoefeningen",
+      "secondaryKeywords": [
+        "diepe ademhalingsoefeningen",
+        "ademhalingsoefeningen ontspanning"
+      ],
+      "notes": "Algemene zoekvraag naar begeleide oefeningen."
+    },
+    "/1-minute-breathing-exercise": {
+      "primaryKeyword": "ademhalingsoefening 1 minuut",
+      "secondaryKeywords": [
+        "1 minuut ademhalen"
+      ],
+      "notes": "Korte begeleide sessie met vaste duur."
+    },
+    "/2-minute-breathing-exercise": {
+      "primaryKeyword": "ademhalingsoefening 2 minuten",
+      "secondaryKeywords": [
+        "2 minuten ademhalen"
+      ],
+      "notes": "Begeleide sessie van twee minuten."
+    },
+    "/4-7-8-breathing-for-insomnia": {
+      "primaryKeyword": "ademhalingsoefeningen slapeloosheid",
+      "secondaryKeywords": [
+        "4-7-8 ademhaling bij slapeloosheid"
+      ],
+      "notes": "De bredere term verscheen bij slapeloosheid ademhaling. De 4-7-8-variant benoemt de oefening op deze pagina."
+    },
+    "/4-7-8-breathing-timer": {
+      "primaryKeyword": "4 7 8 ademhaling timer",
+      "secondaryKeywords": [
+        "4-7-8 timer",
+        "4 7 8 timer online",
+        "4 7 8 breathing timer"
+      ],
+      "notes": "Zoekvraag naar een timer voor dit ritme."
+    },
+    "/5-minute-breathing-exercise": {
+      "primaryKeyword": "ademhalingsoefening 5 minuten",
+      "secondaryKeywords": [
+        "5 minuten ademhalen"
+      ],
+      "notes": "Vijf minuten oefenen voor ontspanning en HRV."
+    },
+    "/about": {
+      "primaryKeyword": "over Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "informatie over Deep Breathing Exercises"
+      ],
+      "notes": "Merkgebonden informatie over de website. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/about/abi": {
+      "primaryKeyword": "oprichter Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "maker van Deep Breathing Exercises"
+      ],
+      "notes": "Merkgebonden zoekvraag naar het oprichtersprofiel. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/about/editorial-policy": {
+      "primaryKeyword": "redactioneel beleid Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "richtlijnen voor bronnen Deep Breathing Exercises"
+      ],
+      "notes": "Merkgebonden zoekvraag naar het redactioneel beleid. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/box-breathing-app": {
+      "primaryKeyword": "box breathing app",
+      "secondaryKeywords": [
+        "box breathing app free",
+        "4-4-4-4 ademhaling app"
+      ],
+      "notes": "Zoekvraag naar een app of online timer."
+    },
+    "/box-breathing-before-presentation": {
+      "primaryKeyword": "ademhalingsoefeningen voor presentatie",
+      "secondaryKeywords": [
+        "box breathing voor presentatie"
+      ],
+      "notes": "Korte box breathing-sessie vlak voor een presentatie."
+    },
+    "/breathe": {
+      "primaryKeyword": "ademhalingstechnieken",
+      "secondaryKeywords": [
+        "soorten ademhalingsoefeningen"
+      ],
+      "notes": "Overzicht van technieken en ademritmes."
+    },
+    "/breathe/4-7-8": {
+      "primaryKeyword": "4-7-8 ademhaling",
+      "secondaryKeywords": [
+        "4-7-8 ademhalingstechniek",
+        "4-7-8 ademhalingsoefening",
+        "4 7 8 methode"
+      ],
+      "notes": "Uitleg van de methode en begeleid oefenen."
+    },
+    "/breathe/9d-breathwork": {
+      "primaryKeyword": "9D breathwork",
+      "secondaryKeywords": [
+        "9D breathwork wat is dat",
+        "wat is 9D breathwork",
+        "9D ademhaling"
+      ],
+      "notes": "9D breathwork geeft Nederlandse varianten over uitleg, opleiding en locaties. De pagina legt uit hoe sessies, audio en kosten werken."
+    },
+    "/breathe/belly": {
+      "primaryKeyword": "buikademhaling",
+      "secondaryKeywords": [
+        "buikademhaling oefenen",
+        "buikademhalingsoefeningen",
+        "middenrifademhaling"
+      ],
+      "notes": "Buikademhaling leren met een begeleide oefening."
+    },
+    "/breathe/box": {
+      "primaryKeyword": "box breathing",
+      "secondaryKeywords": [
+        "vierkante ademhaling",
+        "box breathing uitleg",
+        "box breathing 4-4-4-4"
+      ],
+      "notes": "Box breathing geeft ook Nederlandse varianten zoals box breathing uitleg. Gebruik vierkante ademhaling als vertaalde variant."
+    },
+    "/breathe/breath-of-fire": {
+      "primaryKeyword": "vuurademhaling",
+      "secondaryKeywords": [
+        "vuurademhaling kundalini",
+        "breath of fire yoga"
+      ],
+      "notes": "Vuurademhaling kundalini heeft een duidelijke yoga-intentie. Breath of Fire zonder yoga geeft ook suggesties voor games."
+    },
+    "/breathe/buteyko": {
+      "primaryKeyword": "Buteyko methode",
+      "secondaryKeywords": [
+        "Buteyko methode oefeningen",
+        "Buteyko ademhalingsoefeningen"
+      ],
+      "notes": "Uitleg van de methode en lichte neusademhaling."
+    },
+    "/breathe/coherent": {
+      "primaryKeyword": "hartcoherentie oefening",
+      "secondaryKeywords": [
+        "coherente ademhaling",
+        "hartcoherentie ademhaling"
+      ],
+      "notes": "Hartcoherentie oefening verscheen bij hartcoherentie. Gebruik coherente ademhaling voor de precieze techniek met een gelijkmatig ritme."
+    },
+    "/breathe/hope-cartel-9d-breathwork": {
+      "primaryKeyword": "Hope Cartel 9D breathwork",
+      "secondaryKeywords": [
+        "Hope Cartel 9D breathwork review",
+        "Hope Cartel 9D breathwork price",
+        "Hope Cartel reviews"
+      ],
+      "notes": "Merkgebonden zoekvraag over ervaringen, prijzen en sessies."
+    },
+    "/breathe/nadi-shodhana": {
+      "primaryKeyword": "nadi shodhana",
+      "secondaryKeywords": [
+        "nadi shodhana ademhaling",
+        "nadi shodhana uitleg",
+        "wisselende neusgatademhaling"
+      ],
+      "notes": "Yogatechniek waarbij je afwisselend door beide neusgaten ademt."
+    },
+    "/breathe/physiological-sigh": {
+      "primaryKeyword": "fysiologische zucht",
+      "secondaryKeywords": [
+        "physiological sigh",
+        "physiological sigh huberman"
+      ],
+      "notes": "Beide talen verschijnen in de suggesties. Gebruik fysiologische zucht in de tekst en neem physiological sigh op als alternatieve naam."
+    },
+    "/breathe/pursed-lip": {
+      "primaryKeyword": "ademen met getuite lippen",
+      "secondaryKeywords": [
+        "pursed lip breathing",
+        "pursed lip breathing uitleg"
+      ],
+      "notes": "De Nederlandse omschrijving verscheen naast de Engelse vakterm, die ook de variant pursed lip breathing uitleg opleverde."
+    },
+    "/breathe/tummo": {
+      "primaryKeyword": "tummo ademhaling",
+      "secondaryKeywords": [
+        "tummo ademhalingstechniek",
+        "tummo breathing"
+      ],
+      "notes": "Tibetaanse ademtechniek die ook bekendstaat als innerlijk vuur."
+    },
+    "/breathe/ujjayi": {
+      "primaryKeyword": "ujjayi ademhaling",
+      "secondaryKeywords": [
+        "wat is ujjayi ademhaling",
+        "oceaanademhaling"
+      ],
+      "notes": "Yogatechniek met een zacht ruisende ademhaling."
+    },
+    "/breathe/wim-hof": {
+      "primaryKeyword": "Wim Hof ademhaling",
+      "secondaryKeywords": [
+        "Wim Hof ademhalingsoefeningen",
+        "Wim Hof ademhalingstechniek"
+      ],
+      "notes": "Zoekvraag naar de begeleide ademhalingstechniek."
+    },
+    "/breathing-app": {
+      "primaryKeyword": "ademhalingsoefeningen app",
+      "secondaryKeywords": [
+        "ademhaling app gratis",
+        "ademhalingsoefeningen app Nederlands"
+      ],
+      "notes": "Algemene zoekvraag naar een gratis ademhalingsapp."
+    },
+    "/breathing-exercises-before-surgery": {
+      "primaryKeyword": "ademhalingsoefeningen voor operatie",
+      "secondaryKeywords": [
+        "ontspannen voor operatie"
+      ],
+      "notes": "Richt zich op spanning vóór een operatie."
+    },
+    "/breathing-exercises-for-labor": {
+      "primaryKeyword": "ademhalingsoefeningen bevalling",
+      "secondaryKeywords": [
+        "ademhalingstechnieken bevalling",
+        "weeën wegpuffen"
+      ],
+      "notes": "Ademhaling tijdens de bevalling en bij het opvangen van weeën."
+    },
+    "/breathing-visualizer": {
+      "primaryKeyword": "online ademhalingstimer",
+      "secondaryKeywords": [
+        "ademhaling visualisatie",
+        "visuele ademhalingsoefening"
+      ],
+      "notes": "Ademhaling visualisatie verscheen in Autocomplete. Online ademhalingstimer beschrijft de visuele begeleiding voor verschillende ritmes."
+    },
+    "/coherent-breathing-app": {
+      "primaryKeyword": "hartcoherentie app",
+      "secondaryKeywords": [
+        "hartcoherentie app gratis",
+        "hartcoherentie ademhaling app"
+      ],
+      "notes": "Zoekvraag naar een ademritme-app voor hartcoherentie en HRV."
+    },
+    "/embed": {
+      "primaryKeyword": "ademhalingsoefening widget",
+      "secondaryKeywords": [
+        "ademhalingsoefening insluiten"
+      ],
+      "notes": "Insluitbare oefening voor een eigen website. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/for": {
+      "primaryKeyword": "ademhalingsoefeningen per doel",
+      "secondaryKeywords": [
+        "welke ademhalingsoefeningen zijn er",
+        "welke ademhalingsoefening"
+      ],
+      "notes": "Overzicht van oefeningen voor onder meer slaap, angst en concentratie."
+    },
+    "/for/anxiety": {
+      "primaryKeyword": "ademhalingsoefeningen bij angst",
+      "secondaryKeywords": [
+        "ademhaling bij angst",
+        "ademhalingsoefeningen angstaanval"
+      ],
+      "notes": "Ademhaling bij angstklachten, met box breathing als oefening."
+    },
+    "/for/athletes": {
+      "primaryKeyword": "ademhalingsoefeningen voor sporters",
+      "secondaryKeywords": [
+        "ademhaling tussen sets"
+      ],
+      "notes": "Herstel tussen sets of inspanningen."
+    },
+    "/for/focus": {
+      "primaryKeyword": "ademhalingsoefeningen concentratie",
+      "secondaryKeywords": [
+        "ademhaling voor focus",
+        "coherente ademhaling voor concentratie"
+      ],
+      "notes": "Coherente ademhaling voor concentratie."
+    },
+    "/for/high-blood-pressure": {
+      "primaryKeyword": "ademhalingsoefeningen bij hoge bloeddruk",
+      "secondaryKeywords": [
+        "ademhaling bloeddruk verlagen"
+      ],
+      "notes": "Gaat over 4-7-8-ademhaling bij hoge bloeddruk."
+    },
+    "/for/holiday-stress": {
+      "primaryKeyword": "stress feestdagen",
+      "secondaryKeywords": [
+        "ademhaling bij stress tijdens de feestdagen"
+      ],
+      "notes": "Stress feestdagen kwam boven bij een kortere zoekterm. Deze gids gaat over sociale spanning en drukte rond de feestdagen."
+    },
+    "/for/huberman": {
+      "primaryKeyword": "Huberman ademhaling",
+      "secondaryKeywords": [
+        "Andrew Huberman ademhaling",
+        "Huberman breathing protocol"
+      ],
+      "notes": "De kortere Nederlandse zoekterm leverde Andrew Huberman ademhaling op. Het Engelse protocol hoort bij dit overzicht van meerdere technieken."
+    },
+    "/for/kids": {
+      "primaryKeyword": "ademhalingsoefeningen voor kinderen",
+      "secondaryKeywords": [
+        "ademhalingsoefeningen kinderen ontspannen"
+      ],
+      "notes": "Eenvoudige oefeningen voor kinderen."
+    },
+    "/for/lung-capacity": {
+      "primaryKeyword": "longcapaciteit trainen",
+      "secondaryKeywords": [
+        "ademhalingsoefeningen longcapaciteit"
+      ],
+      "notes": "Zoekvraag naar ademtraining en het middenrif."
+    },
+    "/for/meditation": {
+      "primaryKeyword": "ademhalingsoefeningen meditatie",
+      "secondaryKeywords": [
+        "ademhaling meditatie beginners",
+        "coherente ademhaling meditatie"
+      ],
+      "notes": "Coherent ademen als opstap naar meditatie."
+    },
+    "/for/panic-attacks": {
+      "primaryKeyword": "ademhalingsoefeningen bij paniekaanval",
+      "secondaryKeywords": [
+        "ademhaling bij paniekaanval",
+        "welke ademhaling bij paniekaanval"
+      ],
+      "notes": "Brede zoekvraag over ademen tijdens een paniekaanval."
+    },
+    "/for/pranayama": {
+      "primaryKeyword": "pranayama",
+      "secondaryKeywords": [
+        "pranayama ademhaling",
+        "pranayama oefeningen",
+        "yoga ademhalingsoefeningen"
+      ],
+      "notes": "Gids voor yogische ademtechnieken."
+    },
+    "/for/pregnancy": {
+      "primaryKeyword": "ademhalingsoefeningen zwangerschap",
+      "secondaryKeywords": [
+        "ademhalingsoefeningen zwangerschapsyoga",
+        "ontspannen ademhaling tijdens zwangerschap"
+      ],
+      "notes": "Ademhaling bij spanning tijdens zwangerschap en als voorbereiding op de bevalling."
+    },
+    "/for/public-speaking": {
+      "primaryKeyword": "ademhalingsoefeningen bij spreekangst",
+      "secondaryKeywords": [
+        "spreekangst",
+        "ademhaling bij spreken in het openbaar"
+      ],
+      "notes": "Spreekangst verscheen als bredere zoekterm. De ademhalingsvariant houdt de zoekvraag bij spreken in het openbaar."
+    },
+    "/for/running": {
+      "primaryKeyword": "ademhaling bij hardlopen",
+      "secondaryKeywords": [
+        "steek in je zij bij hardlopen",
+        "ademhaling hardlopen oefeningen"
+      ],
+      "notes": "Richt zich op zijsteken en herstel bij hardlopen."
+    },
+    "/for/singing": {
+      "primaryKeyword": "ademhalingsoefeningen voor zingen",
+      "secondaryKeywords": [
+        "ademsteun zingen",
+        "ademsteun oefeningen zingen"
+      ],
+      "notes": "Zoekvraag naar ademsteun en zangtechniek."
+    },
+    "/for/sleep": {
+      "primaryKeyword": "ademhalingsoefeningen slapen",
+      "secondaryKeywords": [
+        "ademhalingsoefeningen voor beter slapen",
+        "ademhalingsoefening om in slaap te vallen"
+      ],
+      "notes": "Algemene slaapvraag met 4-7-8 als oefening."
+    },
+    "/for/stress": {
+      "primaryKeyword": "ademhalingsoefeningen tegen stress",
+      "secondaryKeywords": [
+        "ademhalingsoefeningen stress",
+        "rustig ademhalen bij stress"
+      ],
+      "notes": "Ademhaling bij alledaagse spanning."
+    },
+    "/for/travel-anxiety": {
+      "primaryKeyword": "ademhalingsoefeningen bij reisangst",
+      "secondaryKeywords": [
+        "ademhalingsoefeningen vliegangst"
+      ],
+      "notes": "Reisstress tijdens vluchten, vertraging en drukte. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/holiday-breathing-exercises": {
+      "primaryKeyword": "ademhalingsoefeningen voor de feestdagen",
+      "secondaryKeywords": [
+        "ontspanning tijdens de feestdagen"
+      ],
+      "notes": "Overzicht van oefeningen voor bezoek en reizen rond de feestdagen. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/physiological-sigh-panic-attack": {
+      "primaryKeyword": "fysiologische zucht bij paniekaanval",
+      "secondaryKeywords": [
+        "dubbele inademing paniek"
+      ],
+      "notes": "Begeleide oefening met de fysiologische zucht bij acute paniek. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/privacy": {
+      "primaryKeyword": "privacybeleid Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "privacyverklaring Deep Breathing Exercises"
+      ],
+      "notes": "Merkgebonden zoekvraag naar de privacyverklaring. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/stats": {
+      "primaryKeyword": "oefenstatistieken Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "overzicht van ademhalingsoefeningen Deep Breathing Exercises"
+      ],
+      "notes": "Persoonlijke statistieken over oefensessies. De geteste termen gaven geen Autocomplete-suggesties."
+    },
+    "/support": {
+      "primaryKeyword": "hulp bij Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "contact Deep Breathing Exercises"
+      ],
+      "notes": "Merkgebonden zoekvraag naar hulp en contact. De geteste termen gaven geen Autocomplete-suggesties."
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "content": {
+    "slug": "kids",
+    "mode": "Box Breathing",
+    "breathingPageSlug": "box",
+    "hero": {
+      "title": "Esercizi di respirazione profonda per bambini",
+      "subtitle": "Giochi semplici per aiutare i bambini a ritrovare la calma, anche fuori casa",
+      "intro": "Anche i bambini provano stress ed emozioni intense. Spesso hanno ancora bisogno di imparare come gestirli. Questi esercizi di respirazione sono semplici, divertenti e facili da ricordare. Possono aiutare un bambino a calmarsi in pochi minuti quando è in ansia, arrabbiato o fatica a rilassarsi."
+    },
+    "meta": {
+      "title": "Esercizi di respirazione per bambini: giochi per calmarsi",
+      "description": "Esercizi di respirazione per bambini dai 4 anni: attività semplici per calmare la rabbia e l’ansia e favorire il sonno. Timer visivo gratuito.",
+      "ogTitle": "Esercizi di respirazione per bambini: giochi per calmarsi",
+      "ogDescription": "Semplici esercizi di respirazione che i bambini possono usare ovunque. Ferma i capricci, allevia l’ansia, migliora il sonno. Visualizzatore gratuito.",
+      "twitterTitle": "Esercizi di respirazione per bambini: giochi per calmarsi",
+      "twitterDescription": "Semplici tecniche di respirazione che i bambini amano. Ferma i capricci e allevia l’ansia in pochi minuti.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-20",
+      "dateModified": "2026-02-25"
+    },
+    "keywords": [
+      "Esercizi di respirazione per bambini",
+      "respirazione per aiutare i bambini a calmarsi",
+      "tecniche di respirazione per bambini",
+      "respirazione per l’ansia nei bambini",
+      "Esercizi di respirazione per i più piccoli",
+      "Tecniche calmanti per i bambini",
+      "Respirazione profonda per bambini",
+      "esercizi di rilassamento per i bambini"
+    ],
+    "problem": {
+      "heading": "Quando un’emozione è difficile da gestire",
+      "content": "Il cervello dei bambini sta ancora sviluppando la corteccia prefrontale, la parte responsabile della regolazione emotiva. Quando si sentono sopraffatti, spaventati o arrabbiati, non hanno letteralmente il cablaggio neurale per \"calmarsi\". Questa non è una sfida; è uno sviluppo. Ma possiamo dare loro strumenti che lavorano con la loro biologia per aiutare a regolare le loro emozioni.",
+      "symptoms": [
+        "Tantrum o meltdown su piccole frustrazioni",
+        "Difficoltà ad addormentarsi o a rimanere addormentati",
+        "Ansia per la scuola, gli amici o nuove situazioni",
+        "Esplosioni di rabbia che sembrano sproporzionate",
+        "Reclami di mal di stomaco o mal di testa (sintomi da stress)",
+        "Difficoltà di transizione tra le attività"
+      ]
+    },
+    "solution": {
+      "heading": "Giochi di respirazione che funzionano davvero",
+      "content": "La chiave per insegnare ai bambini esercizi di respirazione è renderli divertenti e visivi. Istruzioni astratte come 'fare respiri profondi' non funzionano per i bambini. Hanno bisogno di immagini concrete. 'Odorare il fiore, soffiare la candela' dà al loro cervello qualcosa su cui attaccarsi. Queste tecniche sono progettate per essere memorabili, coinvolgenti ed efficaci per i 4 anni e oltre.",
+      "whyThisPattern": "Per i bambini consigliamo una respirazione quadrata semplice (3-3-3-3). Ha un ritmo simmetrico e facile da contare. I tempi brevi li aiutano a seguire l’esercizio senza affaticarsi. Con i più piccoli (4-5 anni) usa soltanto «inspira… espira», accompagnandolo con immagini divertenti."
+    },
+    "science": {
+      "heading": "Perché la respirazione aiuta i bambini",
+      "points": [
+        {
+          "mechanism": "Aiuta a ritrovare la calma",
+          "explanation": "La respirazione lenta attiva il nervo vago, che innesca il sistema nervoso parasimpatico, il naturale \"pedale del freno\" del corpo che contrasta le risposte di combattimento o fuga. [Questo funziona nei bambini proprio come negli adulti](https://doi.org/10.1111/jcpp.12980)."
+        },
+        {
+          "mechanism": "Un punto su cui concentrarsi quando le emozioni sono intense",
+          "explanation": "Quando le emozioni sono inondate, il conteggio dei respiri dà al cervello qualcosa di specifico da fare. Questo interrompe la spirale emotiva e impegna il cervello pensante al posto del cervello reattivo."
+        },
+        {
+          "mechanism": "Crea associazioni positive",
+          "explanation": "Quando gli esercizi di respirazione vengono insegnati durante i momenti di calma (non solo crisi), i bambini costruiscono associazioni positive. La tecnica diventa uno strumento familiare e confortante piuttosto che qualcosa imposto durante i crolli."
+        },
+        {
+          "mechanism": "Costruisce vocabolario emotivo",
+          "explanation": "Insegnare la respirazione come risposta alle emozioni aiuta i bambini a riconoscere e nominare i loro sentimenti. \"Mi sento sconvolto, quindi farò il mio respiro\" è un enorme passo nello sviluppo."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Introdurlo durante i momenti di calma",
+          "instruction": "Non aspettare un tracollo. Pratica esercizi di respirazione quando il bambino è rilassato, forse dopo il bagno o prima di una storia. Rendilo un gioco divertente, non uno strumento di disciplina.",
+          "timing": "Pratica regolare"
+        },
+        {
+          "name": "Usa immagini familiari ai bambini",
+          "instruction": "Invece di “inspirare”, dire “annusare il fiore”. Invece di “espirare”, dire “spegnere la candela”. Per respirare in scatola, provare a “respirare come se stessi annusando la pizza, tenerla come se fossi sott’acqua, espirare come se stessi soffiando bolle, aspettare come una statua”.",
+          "timing": "Ogni istruzione"
+        },
+        {
+          "name": "Mantieni i conti corti per i bambini piccoli",
+          "instruction": "Inizia con conteggi di 3 secondi invece di 4. I bambini molto piccoli (4-5) possono gestire solo 2 secondi. Va bene, il ritmo conta più della durata.",
+          "timing": "3 conteggi per fase"
+        },
+        {
+          "name": "Rendilo visivo",
+          "instruction": "Usa il visualizzatore in questa pagina, o fai in modo che i bambini guardino il loro ventre salire e cadere con un animale imbalsamato su di esso.",
+          "timing": "Usa piccoli oggetti per il gioco"
+        },
+        {
+          "name": "Fate l’esercizio insieme",
+          "instruction": "I bambini imparano guardando. Fai il respiro al loro fianco. Questo aiuta anche a mantenere la calma, che li aiuta a rimanere calmi, la co-regolazione è potente.",
+          "timing": "Ogni sessione"
+        },
+        {
+          "name": "Celebrare lo sforzo",
+          "instruction": "Elogio cercando, non la perfezione. 'Hai fatto il tuo respiro. È stato coraggioso!' aiuta a costruire associazioni positive anche se il respiro era disordinato.",
+          "timing": "Dopo la pratica"
+        }
+      ],
+      "tips": [
+        "Pratica quando la calma per costruire l’abitudine prima che sia necessario in crisi",
+        "Mantieni una girandola o una bacchetta a bolle a portata di mano per un feedback visivo",
+        "Modellare il respiro da soli, i bambini imparano guardando",
+        "Non forzarlo durante i crolli; offrilo come opzione, non come comando",
+        "Utilizzare 'pancia amici', un animale imbalsamato sulla pancia che si alza e cade con il respiro"
+      ]
+    },
+    "references": [
+      {
+        "title": "Respirazione profonda per i bambini: come insegnare loro tecniche calmanti",
+        "source": "Children's Hospital Colorado",
+        "url": "https://www.childrenscolorado.org/conditions-and-advice/parenting/parenting-articles/deep-breathing-for-kids/",
+        "summary": "Panoramica delle tecniche di respirazione adeguate all’età e perché lavorano per il cervello in via di sviluppo dei bambini."
+      },
+      {
+        "title": "Esercizi di respirazione per i bambini",
+        "source": "Child Mind Institute",
+        "url": "https://childmind.org/article/breathing-exercises-for-kids/",
+        "summary": "Guida esperta sull’insegnamento delle tecniche di respirazione per l’ansia e la regolazione emotiva."
+      },
+      {
+        "title": "Gli esercizi di respirazione possono aiutare i bambini con ansia?",
+        "source": "Yale Medicine",
+        "url": "https://www.yalemedicine.org/news/breathing-exercises-for-kids-anxiety",
+        "summary": "Panoramica supportata dalla ricerca su come gli esercizi di respirazione supportano la salute mentale dei bambini."
+      }
+    ],
+    "video": {
+      "youtubeId": "_mZbzDOpylA",
+      "title": "Sesame Street: il ventre respira con Elmo",
+      "description": "Elmo, Common e Colbie Caillat insegnano ai bambini come calmare il loro \"mostro interiore\" con la respirazione del ventre. Questa divertente canzone nominata agli Emmy rende l’apprendimento del controllo del respiro coinvolgente per i bambini piccoli."
+    },
+    "relatedTechnique": {
+      "slug": "box",
+      "callToAction": "Scopri la tecnica completa di Respirazione quadrata"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Altre tecniche di respirazione per il sollievo dall’ansia"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Esercizi di respirazione per un sonno migliore, funziona anche per i bambini"
+      },
+      {
+        "slug": "pranayama",
+        "teaser": "Genitori interessati allo yoga? Esplora la tradizione pranayama"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "A che età i bambini possono iniziare a fare esercizi di respirazione?",
+        "answer": "I bambini di età compresa tra i 3-4 anni possono iniziare con giochi di respirazione molto semplici, 'odore del fiore, soffiare la candela.' All’età di 5-6 anni, la maggior parte dei bambini può fare la respirazione di base conteggiata (3 secondi per fase). Da 7-8, possono gestire tecniche standard come la respirazione quadrata. La chiave sta rendendola adatta all’età e divertente, non forzando le tecniche per adulti sui bambini piccoli."
+      },
+      {
+        "question": "Il mio bambino non fa esercizi di respirazione durante un tracollo. Cosa devo fare?",
+        "answer": "Questo è del tutto normale. Durante un tracollo, il cervello emotivo ha preso il sopravvento e il cervello pensante è offline. Non possono letteralmente seguire le istruzioni. Invece: stai calmo (co-regolano con te), offri conforto senza richiedere nulla e aspetta che l’onda passi. Introduci la respirazione durante i momenti di calma in modo che sia familiare. Nel tempo, potrebbero iniziare a usarlo in modo indipendente."
+      },
+      {
+        "question": "Come posso rendere gli esercizi di respirazione divertenti per i bambini?",
+        "answer": "Usa oggetti di scena e immagini! Colpisci le spine, le bolle o le piume. Posiziona un animale imbalsamato sulla pancia per vederlo salire e cadere ('pancia amico'). Usa visualizzatori come quello di questa pagina. Rinomina gli esercizi: 'respiro di drago', 'pancia di pallone', 'odore della pizza.' Fai un gioco, non un lavoro."
+      },
+      {
+        "question": "Gli esercizi di respirazione possono aiutare con l’ADHD?",
+        "answer": "Gli esercizi di respirazione possono aiutare i bambini con ADHD a gestire l’impulsività e la regolazione emotiva, anche se non sono un sostituto per altri interventi. La struttura e il conteggio coinvolti in tecniche come la respirazione quadrata possono essere particolarmente utili. Mantenere le sessioni brevi (1-2 minuti) poiché l’attenzione sostenuta è impegnativa. Consultare il fornitore di assistenza sanitaria del bambino per strategie personalizzate."
+      },
+      {
+        "question": "Dovrei usare esercizi di respirazione come conseguenza o punizione?",
+        "answer": "Mai. Gli esercizi di respirazione dovrebbero essere uno strumento utile, non una punizione. Dire \"fai il tuo respiro!\" nella rabbia ti fa sentire come un timeout. Invece, modellalo tu stesso (\"mi sento frustrato, sto per fare un po 'di respiro\") e offrilo come opzione (\"Ti piacerebbe provare un po 'di respiro insieme?\"). Costruire associazioni positive è la chiave."
+      },
+      {
+        "question": "Quanto spesso i bambini dovrebbero praticare esercizi di respirazione?",
+        "answer": "Per costruire l’abitudine, 1-2 minuti al giorno durante i momenti di calma funziona bene, forse come parte della routine di andare a dormire o prima dei compiti. L’obiettivo è renderlo familiare in modo che diventi uno strumento di riferimento durante lo stress. Non hai bisogno di lunghe sessioni; la coerenza conta più della durata."
+      },
+      {
+        "question": "Qual è la differenza tra respirazione quadrata e respirazione in mongolfiera per i bambini?",
+        "answer": "Entrambi calmano il sistema nervoso, ma funzionano in modo diverso. La respirazione a palloncino utilizza fasi contate (4 secondi ciascuna: inspira, tieni, espira, tieni), ottimo per i bambini più grandi (7+) che possono contare e seguire la struttura. La respirazione a palloncino è più visiva: immagina di gonfiare un pallone nella pancia (grande respiro, la pancia si espande) e lentamente lasciare l’aria fuori. La respirazione a palloncino è più facile per i bambini più piccoli (3-6) perché usa l’immaginazione piuttosto che il conteggio."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Ultimo aggiornamento",
+    "chrome.shared.date-reviewed-by": "Revisionato da",
+    "chrome.shared.quick-sessions": "Sessioni rapide",
+    "chrome.shared.quick-sessions-description": "Hai poco tempo? Prova una sessione a tempo:",
+    "chrome.shared.one-minute": "1 minuto",
+    "chrome.shared.two-minutes": "2 minuti",
+    "chrome.shared.five-minutes": "5 minuti",
+    "chrome.shared.share-exercise": "Condividi questo esercizio",
+    "chrome.shared.safety-warning": "Fermati se avverti vertigini, formicolio o oppressione al petto. Riprendi più tardi con respiri più brevi e facili.",
+    "chrome.shared.footer-techniques": "Tecniche",
+    "chrome.shared.footer-guides": "Guide",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Informazioni",
+    "chrome.shared.footer-about-abi": "Informazioni su Abi",
+    "chrome.shared.footer-embed": "Incorpora",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Guide",
+    "chrome.use-case.share-with-someone": "Condividi con qualcuno",
+    "chrome.use-case.important": "Importante",
+    "chrome.use-case.problem": "Il problema",
+    "chrome.use-case.common-symptoms": "Sintomi comuni",
+    "chrome.use-case.solution": "La soluzione",
+    "chrome.use-case.why-this-technique": "Perché questa tecnica",
+    "chrome.use-case.start-practicing": "Inizia a praticare →",
+    "chrome.use-case.why-it-works": "Perché funziona",
+    "chrome.use-case.step-by-step": "Passo dopo passo",
+    "chrome.use-case.how-to-practice": "Come si pratica",
+    "chrome.use-case.pro-tips": "Consigli pratici",
+    "chrome.use-case.research-references": "Studi e riferimenti",
+    "chrome.use-case.scientific-sources": "Fonti scientifiche",
+    "chrome.use-case.faq": "FAQ",
+    "chrome.use-case.common-questions": "Domande frequenti",
+    "chrome.use-case.more-guides": "Altre guide alla respirazione",
+    "chrome.use-case.learn-more-action": "Scopri di più →",
+    "chrome.use-case.in-depth-guides": "Guide di approfondimento",
+    "chrome.use-case.read-guide-action": "Leggi la guida →",
+    "chrome.use-case.ready-to-practice": "Vuoi iniziare a praticare?",
+    "chrome.use-case.start-session": "Avvia la sessione",
+    "chrome.use-case.visualizer-description": "Usa il visualizzatore interattivo qui sopra per guidare la respirazione. Segui l’animazione e rilassa il corpo.",
+    "chrome.use-case.go-to-visualizer": "Vai al visualizzatore →",
+    "chrome.use-case.watch-learn": "Video e istruzioni",
+    "chrome.use-case.try-box-app": "Prova l’app per la respirazione quadrata →",
+    "chrome.use-case.hero-share-text": "Prova questo esercizio di respirazione guidato per aiutare i bambini a respirare profondamente.",
+    "chrome.use-case.learn-box-breathing": "Scopri di più su Respirazione quadrata →",
+    "chrome.use-case.box-breathing-name": "Respirazione quadrata",
+    "chrome.use-case.related-anxiety-title": "Esercizi di respirazione per l’ansia: una pausa di 60 secondi",
+    "chrome.use-case.related-sleep-title": "Respirazione 4-7-8 per dormire",
+    "chrome.use-case.related-pranayama-title": "Pranayama: guida completa alla respirazione yoga"
+  }
+}

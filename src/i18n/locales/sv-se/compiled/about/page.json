@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Om Deep Breathing Exercises",
+    "description": "Läs om Deep Breathing Exercises och varför vi erbjuder gratis guidade andningsövningar för lugn, fokus och sömn.",
+    "socialTitle": "Om Deep Breathing Exercises",
+    "socialDescription": "En gratis visuell andningsguide med forskningsbaserade guider för lugn, fokus och sömn."
+  },
+  "breadcrumb": {
+    "home": "Hem",
+    "about": "Om webbplatsen"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Om Deep Breathing Exercises",
+    "intro": "Deep Breathing Exercises erbjuder gratis visuell guidning och forskningsbaserade guider för lugn, fokus och sömn."
+  },
+  "sections": {
+    "whatThisIs": {
+      "title": "Vad finns här?",
+      "beforeLink": "Här hittar du enkla, guidade pass med fyrkantsandning, 4-7-8-andning, koherent andning för HRV och ",
+      "linkLabel": "fysiologisk suck",
+      "afterLink": ". Korta guider förklarar när varje teknik passar."
+    },
+    "disclaimer": {
+      "title": "Om du behöver medicinska råd",
+      "body": "Övningarna ersätter inte medicinsk behandling. Om du har en hjärt- eller lungsjukdom, är gravid eller har svimmat tidigare, andas försiktigt, undvik lång andhållning och kontakta vården för individuella råd."
+    },
+    "whoBuilt": {
+      "title": "Vem skapade webbplatsen?",
+      "beforeLink": "Deep Breathing Exercises skapades av ",
+      "linkLabel": "Abi Abiassi",
+      "afterLink": ", grundare, fotograf och breathwork-utövare. Webbplatsen är en gratis visuell guide till övningarna som Abi använder varje dag."
+    },
+    "editorial": {
+      "title": "Så tar vi fram guiderna",
+      "body": "På varje tekniksida anger vi vem som utvecklat övningen eller vilken tradition den kommer från. Vi länkar till den sakkunniggranskade forskningen bakom våra påståenden och visar när sidan senast uppdaterades. Vi säger till när underlaget är svagt.",
+      "linkLabel": "Läs våra redaktionella riktlinjer →"
+    },
+    "links": {
+      "title": "Länkar",
+      "breathingTechniques": "Andningstekniker",
+      "guidesByGoal": "Guider efter mål",
+      "aboutAbi": "Om Abi",
+      "editorialPolicy": "Redaktionella riktlinjer",
+      "privacy": "Integritetspolicy"
+    },
+    "credits": {
+      "title": "Skapad av",
+      "abiassi": "Abiassi",
+      "darkmatter": "Amorim Abiassi Ferreira"
+    }
+  }
+}

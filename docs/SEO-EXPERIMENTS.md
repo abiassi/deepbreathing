@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Language-only hreflang + Full Italian Expansion & Dutch/Polish/Swedish Launch](#2026-12-01-language-only-hreflang--full-italian-expansion--dutchpolishswedish-launch) | 🔄 Implemented |
 | 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | 🔄 Implemented |
 | 2026-12-01 | [Editorial, Support, and About title cleanup](#2026-12-01-editorial-support-and-about-title-cleanup) | 🔄 Implemented |
 | 2026-11-09 | [Retire MassTranslate Proxy Mode and Cache-Warming Cron](#2026-11-09-retire-masstranslate-proxy-mode-and-cache-warming-cron) | ✅ Success (production-verified 2026-11-09) |
@@ -91,13 +92,41 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-01-06 | [Navy SEAL Content Expansion](#2026-01-06-navy-seal-content-expansion) | ❌ Failed |
 | 2026-01-06 | [CTR Title Rewrites (Batch 1)](#2026-01-06-ctr-title-rewrites-batch-1) | ✅ Success |
 
-**Roll-up by status (72 entries):** ✅ 14 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 0 Waiting · 🔄 10 Implemented · 📊 10 Snapshot. *(2026-12-01: +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing unreachable], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
+**Roll-up by status (73 entries):** ✅ 14 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 0 Waiting · 🔄 11 Implemented · 📊 10 Snapshot. *(2026-12-01: +Language-only hreflang + full IT/NL/PL/SV expansion 🔄; +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing unreachable], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
 
 See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of what worked / failed / strategic insights from the first month of experiments.
 
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Language-only hreflang + Full Italian Expansion & Dutch/Polish/Swedish Launch
+
+**Context & Hypothesis.** Two compounding levers are pinned together on **2026-12-01** on top of the new repository-owned native-i18n pipeline (zero changes to existing compiled `es/pt/fr/de/ja` translations, verified byte-identical across all 485 files):
+
+1. **Broaden `hreflang` from region-locked tags (`en-US`, `es-ES`, `pt-BR`, `fr-FR`, `de-DE`, `ja-JP`, `it-IT`) to language-only tags (`en`, `es`, `pt`, `fr`, `de`, `ja`, `it`, `nl`, `pl`, `sv`) + `x-default`.** Hypothesis: removing single-country locks lets existing `/es`, `/pt`, `/fr`, `/de` pages rank more cleanly across LATAM, US Spanish, Portugal, Belgium, Switzerland, Austria, and Quebec without duplicating URLs.
+2. **Expand Italian from 6 content routes to all 55 indexable routes (+ `/stats`), fix `/it/breathe/belly` to lead with `Respirazione diaframmatica`, and launch Dutch (`/nl`), Polish (`/pl`), and Swedish (`/sv`) across all 55 indexable routes (+ `/stats`).** Hypothesis: the Day-56 Inconclusive Italian pilot omitted every top non-English breakthrough route (`/breathing-visualizer`, `/breathe/tummo`, `/breathe/hope-cartel-9d-breathwork`, `/breathe/9d-breathwork`, `/breathe/buteyko`, `/for/huberman`, `/breathing-app`, `/box-breathing-app`). Launching full 55-route, keyword-first, `gpt-6.2-astra`-reviewed native experiences in `it`, `nl`, `pl`, and `sv` (where Google SERPs have almost no native interactive visualizers) will earn compounding nonbrand clicks and breathing session starts.
+
+**Baseline (matured GSC + GA4, 2026-11-02 to 2026-11-29 [28d] and 2026-09-01 to 2026-11-29 [90d]).**
+- Sitewide 28d GSC: **502 clicks**, **16,408 impressions**, **3.1% CTR** (non-EN share: **295/502 = 58.8%**: `ja` 76, `fr` 70, `es` 67, `de` 54, `pt` 24, `it` 4).
+- Sitemap before release: **339 URLs** (7 locales, partial IT). After release: **551 URLs** (10 locales, full IT/NL/PL/SV).
+- Target country 90d GSC / GA4 baselines:
+  - **Italy (`ita` / `/it`):** 399 country impr, 20 country clicks (only 9 on `/it/*`, 11 landing on EN); 41 GA4 users (71% engaged, 25 starts).
+  - **Netherlands + Belgium (`nld` / `bel`):** 608 NL impr / 17 clicks + 434 BE impr / 19 clicks; 68 NL GA4 users (66% engaged, 3 App Store clicks) + 46 BE users.
+  - **Poland (`pol`):** 207 impr, 1 click, pos 8.1; 17 GA4 users (50% engaged).
+  - **Sweden (`swe`):** 197 impr, 6 clicks, pos 8.8; 20 GA4 users (64% engaged; `sv` browser 78% engaged).
+- Multi-country language-only hreflang baseline (90d GSC impressions): `mex` 553, `arg` 502, `col` 322, `per` 188, `chl` 184, `prt` 435, `che` 494, `aut` 379, `bel` 434.
+
+**Implementation.** Centralized locale registry ([`src/i18n/locales.json`](../src/i18n/locales.json)) + unified native-i18n pipeline (`scripts/i18n/pipeline/*`), keyword-first localized Google Autocomplete research per locale, regional crisis/emergency safety packs (`it`: `02 2327 2327`/`112`; `nl`: `113`/`0800 0113`/`112`; `pl`: `116 123`/`112`; `sv`: `90101`/`112`), parallel translation + full `gpt-6.2-astra` final copy review (4,503 strings refined across all 4 locales), 414 prerendered static OG images (`src/data/og-images.json`), and zero errors in `pnpm seo:audit`.
+
+**Pre-committed outcome criteria.**
+- **Immediate release gates:** `pnpm run check:native-i18n`, `pnpm typecheck`, `pnpm test`, `pnpm run test:post-build`, `pnpm run check:og-registry`, and `pnpm seo:audit` pass with **0 errors**; all 485 legacy-5 compiled JSONs remain byte-identical; live production `/sitemap.xml` serves 551 URLs; sampled `/it`, `/nl`, `/pl`, `/sv` pages return 200 with self-canonical tags and reciprocal language-only hreflang.
+- **Day 28 checkpoint (`2026-12-29`):** Inspect indexing coverage across `/it`, `/nl`, `/pl`, `/sv` (target: ≥50% of submitted URLs indexed per new locale, zero canonical/redirect regressions on `en`/`es`/`pt`/`fr`/`de`/`ja`).
+- **Day 56 growth verdict (`2027-01-26`):**
+  - **Success:** Combined `/it`, `/nl`, `/pl`, `/sv` earn **≥120 nonbrand GSC clicks** over the matured 28d window (or ≥30/locale on at least 2 of the 4 locales) with ≥30% GA4 `viewed -> breathing_session_start` rate, AND `es`/`pt`/`fr`/`de` non-primary-country impressions grow ≥15% vs the 2026-11 baseline without dropping primary-country clicks.
+  - **Failure / Revert signal:** Any persistent canonical hijack, >20% unrecovered click drop on legacy `es/pt/fr/de/ja` attributed to the hreflang tag change, or <25 combined clicks across all 4 locales at Day 56 despite healthy indexation.
+
+**Status.** 🔄 Implemented locally on 2026-12-01; PR and production verification pending.
 
 ### 2026-12-01: Restore reciprocal English hreflang
 

@@ -1,0 +1,273 @@
+{
+  "content": {
+    "slug": "huberman",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Ćwiczenia oddechowe Hubermana",
+      "subtitle": "Dobierz technikę oddechową omawianą przez dr. Hubermana do swojego celu.",
+      "intro": "Dr Andrew Huberman omawia sześć technik na różne okazje. Gdy narasta napięcie, proponuje 1–3 westchnienia fizjologiczne, czyli podwójne wdechy z długim wydechem. Oddychanie pudełkowe 4-4-4-4, znane m.in. ze szkolenia Navy SEAL, może pomóc się skupić pod presją. Koherentne oddychanie w rytmie 5–6 oddechów na minutę wiąże się ze zmianami zmienności rytmu serca (HRV). Przed snem Huberman wskazuje na dłuższe wydechy, jak przy oddychaniu 4-7-8. Cykliczną hiperwentylację, podobną do metody Wima Hofa, omawia jako ćwiczenie pobudzające. Na co dzień podkreśla znaczenie oddychania przez nos. Porównaj te praktyki i sprawdź, kiedy warto je wypróbować."
+    },
+    "meta": {
+      "title": "Ćwiczenia oddechowe Hubermana | 6 technik",
+      "description": "Ćwiczenia oddechowe Hubermana. Poznaj 6 technik, w tym westchnienie fizjologiczne, oddychanie pudełkowe i koherentne oddychanie. Wypróbuj bezpłatne minutniki.",
+      "ogTitle": "Huberman Lab | 6 ćwiczeń oddechowych",
+      "ogDescription": "Poznaj techniki omawiane przez dr. Hubermana, m.in. westchnienie fizjologiczne i oddychanie pudełkowe. Wypróbuj bezpłatne minutniki.",
+      "twitterTitle": "Huberman Lab | 6 ćwiczeń oddechowych",
+      "twitterDescription": "Poznaj 6 ćwiczeń oddechowych z Huberman Lab na stres, sen i skupienie. Skorzystaj z bezpłatnych minutników.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-06",
+      "dateModified": "2026-02-06"
+    },
+    "keywords": [
+      "oddech Hubermana",
+      "oddychanie laboratoryjne Hubermana",
+      "oddychanie Andrew Hubermana",
+      "Westchnienie fizjologiczne Hubermana",
+      "westchnienie Hubermana",
+      "Technika oddychania Hubermana",
+      "westchnienie fizjologiczne laboratorium Hubermana",
+      "cykliczne westchnienie Hubermana",
+      "Huberman odprężający",
+      "oddech Hubermana",
+      "technika oddechowa Stanforda",
+      "protokół oddychania Hubermana",
+      "Oddychanie pudełkowe Hubermana",
+      "Koherentne oddychanie Hubermana",
+      "oddychanie przez nos Hubermana",
+      "Huberman oddycha na sen",
+      "Huberman oddycha dla skupienia",
+      "jakie oddychanie zaleca huberman",
+      "ćwiczenia oddechowe Hubermana"
+    ],
+    "problem": {
+      "heading": "Zbyt wiele technik oddechowych, brak jasnych wskazówek",
+      "content": "Andrew Huberman omawia oddech w podcaście, filmach i wywiadach. W krótkich fragmentach łatwo przeoczyć, w jakim celu proponuje daną technikę. Inaczej ćwiczy się przed snem, a inaczej przed zadaniem wymagającym skupienia. Poniżej znajdziesz te metody zebrane w jednym miejscu.",
+      "symptoms": [
+        "Zamieszanie co do tego, która technika oddychania Hubermana pasuje do którego celu",
+        "Próbowanie ćwiczeń oddechowych losowo, bez dopasowywania ich do konkretnego celu",
+        "Zakładając, że wszystkie techniki oddychania są w zasadzie takie same",
+        "Nie wiadomo, czy zastosować westchnienie fizjologiczne, oddychanie pudełkowe, czy koherentne oddychanie",
+        "Chęć protokołów opartych na dowodach, zamiast zgadywać, którą technikę wypróbować",
+        "Słyszę, jak Huberman wspomina o wielu technikach, ale nie wiem, od czego zacząć"
+      ]
+    },
+    "solution": {
+      "heading": "Protokoły oddechowe Hubermana: dopasowane do twojego celu",
+      "content": "Przy nagłym napięciu Huberman jako numer 1 wymienia westchnienie fizjologiczne: możesz wypróbować 1–3 powtórzenia. Przed wystąpieniem proponuje oddech kwadratowy, do treningu HRV oddech koherentny, a przed snem rytm z dłuższym wydechem. Omawia też spokojne oddychanie nosem oraz intensywną cykliczną hiperwentylację. Ta ostatnia wymaga szczególnej ostrożności i nie nadaje się do ćwiczenia w wodzie.",
+      "whyThisPattern": "Animacja zaczyna się od westchnienia fizjologicznego. Wystarczą 1–3 powtórzenia, by poznać rytm. Poniżej znajdziesz sześć technik omawianych przez Hubermana. Wybierz tę, która odpowiada twoim potrzebom, i ćwicz w rytmie animacji."
+    },
+    "science": {
+      "heading": "Badania za protokołami Hubermana",
+      "points": [
+        {
+          "mechanism": "Stanford RCT: Cykliczne westchnienie (2023)",
+          "explanation": "Balban i wsp. porównali kilka ćwiczeń oddechowych z medytacją uważności. W badaniu opublikowanym w „Cell Reports Medicine” uczestnicy ćwiczyli przez pięć minut dziennie przez 28 dni. W grupie wykonującej cykliczne westchnienia zaobserwowano poprawę nastroju i spadek częstości oddechów."
+        },
+        {
+          "mechanism": "Oddychanie pudełkowe: równowaga autonomiczna",
+          "explanation": "Oddychanie równofazowe (4 sekundy wdechu, 4 sekundy wstrzymania, 4 sekundy wydechu, 4 sekundy wstrzymania) aktywuje jednocześnie gałęzie współczulne i przywspółczulne, tworząc wyjątkowy stan czujnego spokoju. Intensywnie badany w kontekście działań wojskowych, oddychanie pudełkowe jest protokołem używanym przez Navy SEALs przed operacjami o wysoką stawkę i tym, który Huberman zaleca do skupienia się pod presją."
+        },
+        {
+          "mechanism": "Koherentne oddychanie: optymalizacja HRV",
+          "explanation": "Oddychanie z częstotliwością 5-6 oddechów na minutę (około 5 sekund wdechu i 5 sekund wydechu) maksymalizuje zmienność rytmu serca, kluczowy biomarker odporności na stres i elastyczności autonomicznej. Huberman omawia koherentne oddychanie jako najlepszy protokół „treningowy” zapewniający długoterminowe zdrowie układu nerwowego, którego efekty pogłębiają się po tygodniach konsekwentnej praktyki."
+        },
+        {
+          "mechanism": "Oddychanie przez nos: produkcja tlenku azotu",
+          "explanation": "Oddychanie przez nos wytwarza tlenek azotu, środek rozszerzający naczynia krwionośne, który poprawia dostarczanie tlenu o 10-15% w porównaniu z oddychaniem przez usta. Filtruje i nawilża również powietrze, skuteczniej angażuje membranę i utrzymuje optymalny poziom CO₂. Huberman nazywa oddychanie przez nos „najważniejszą rzeczą, jaką możesz zrobić dla zdrowia” poza konkretnymi sesjami oddechowymi."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "W chwili stresu → westchnienie fizjologiczne",
+          "instruction": "Weź wdech przez nos, dobierz odrobinę powietrza i powoli wypuść je ustami. Wypróbuj 1–3 powtórzenia (około 30 sekund). To technika, którą Huberman wymienia jako numer 1 wśród sposobów na chwilę napięcia.",
+          "timing": "30 sekund"
+        },
+        {
+          "name": "Dla skupienia i spokoju → Oddychanie pudełkowe",
+          "instruction": "Wdech 4 sekundy, wstrzymanie na 4 sekundy, wydech na 4 sekundy, wstrzymanie na 4 sekundy. Tworzy czujny spokój, skupienie, ale nie niepokój. Navy SEALs używają tego przed operacjami o wysoką stawkę. Huberman zaleca przygotowanie przed występem.",
+          "timing": "2-5 minut"
+        },
+        {
+          "name": "Dla HRV i odporności na stres → Koherentne oddychanie",
+          "instruction": "Oddychaj z częstotliwością 5-6 oddechów na minutę (5 sekund wdechu, 5 sekund wydechu). Maksymalizuje zmienność tętna w czasie. Huberman określa to jako najlepszy oddech „treningowy” zapewniający długotrwałe zdrowie układu nerwowego.",
+          "timing": "5-20 minut"
+        },
+        {
+          "name": "Na sen → Oddychanie z dominacją wydechu (4-7-8)",
+          "instruction": "Wdech 4 liczy, wstrzymaj 7 liczy, wydech 8 liczy. Wydłużony wydech i przytrzymanie aktywują głęboki relaks przywspółczulny. Huberman wymienia wzorce, w których dominuje wydech, jako idealne do wyciszenia przed snem.",
+          "timing": "2-5 minut przed snem"
+        },
+        {
+          "name": "Dla energii i czujności → Cykliczna hiperwentylacja",
+          "instruction": "25-30 głębokich oddechów, po których następuje wstrzymanie oddechu. Podobnie jak metoda Wima Hofa. Celowo aktywuje współczulny układ nerwowy. Huberman poleca na poranną czujność lub energię przed treningiem. Uwaga: nigdy w pobliżu wody ani podczas jazdy.",
+          "timing": "3-5 minut"
+        },
+        {
+          "name": "Domyślne ustawienie dzienne → Oddychanie przez nos",
+          "instruction": "Jeśli nos jest drożny, na co dzień możesz oddychać przez niego swobodnie. Nos ogrzewa, nawilża i filtruje powietrze. Przy intensywnym wysiłku naturalne jest także oddychanie ustami. Nie zaklejaj ust na noc, żeby wymusić oddech przez nos. Jeśli masz trudności z oddychaniem podczas snu, porozmawiaj z lekarzem.",
+          "timing": "Cały dzień"
+        }
+      ],
+      "tips": [
+        "Zacznij od westchnienia fizjologicznego. Jest najbardziej uniwersalnie użyteczny i działa w ciągu kilku sekund",
+        "Stos protokołów: użyj westchnienia, aby przełamać ostry stres, następnie przejdź do oddychania pudełkowego lub koherentnego oddychania, aby zapewnić sobie trwały spokój",
+        "Dopasuj intensywność do potrzeb: westchnienie w sytuacjach awaryjnych, pudełko na umiarkowany stres, spójne do codziennego treningu",
+        "Oddychanie przez nos jest ustawieniem domyślnym. Oddychanie przez usta należy zachować dla określonych technik, takich jak westchnienie",
+        "Spójność przewyższa intensywność: 5 minut dziennie dowolnego protokołu zapewnia lepsze rezultaty niż sporadyczne długie sesje"
+      ]
+    },
+    "references": [
+      {
+        "title": "Krótkie, ustrukturyzowane ćwiczenia oddechowe poprawiają nastrój i zmniejszają pobudzenie fizjologiczne",
+        "source": "Cell Reports Medicine (Balban et al., 2023)",
+        "url": "https://www.cell.com/cell-reports-medicine/fulltext/S2666-3791(22)00474-8",
+        "summary": "Badania RCT Stanforda wykazały, że cykliczne wzdychanie jest skuteczniejsze od medytacji uważności w zakresie poprawy nastroju i zmniejszenia lęku."
+      },
+      {
+        "title": "Podcast Huberman Lab: Narzędzia do radzenia sobie ze stresem i lękiem",
+        "source": "Huberman Lab",
+        "url": "https://hubermanlab.com/tools-for-managing-stress-and-anxiety/",
+        "summary": "Obszerny odcinek doktora Hubermana na temat technik oddychania w sytuacjach stresowych, którego główną rekomendacją jest westchnienie fizjologiczne."
+      },
+      {
+        "title": "Westchnienie fizjologiczne to najszybszy sposób na uspokojenie",
+        "source": "Huberman Lab Clips",
+        "url": "https://www.youtube.com/watch?v=kSZKIupBUuc",
+        "summary": "Krótki film, na którym dr Huberman demonstruje i wyjaśnia technikę westchnienia fizjologicznego."
+      },
+      {
+        "title": "Jak prawidłowo oddychać, aby zapewnić optymalne zdrowie, nastrój, naukę i wydajność",
+        "source": "Huberman Lab Podcast",
+        "url": "https://hubermanlab.com/how-to-breathe-correctly-for-optimal-health-mood-learning-and-performance/",
+        "summary": "Zagłęb się w naukę o oddychaniu, obejmującą oddychanie przez nos i usta, tolerancję CO₂ i protokoły oddychania."
+      }
+    ],
+    "disclaimer": "Na tej stronie podsumowujemy publicznie dostępne zalecenia oddechowe dr. Andrew Hubermana. Strona powstała niezależnie od dr. Hubermana, Uniwersytetu Stanforda i podcastu Huberman Lab. Żadna z tych stron jej nie rekomenduje. Po poradę medyczną zwróć się do personelu medycznego.",
+    "video": {
+      "youtubeId": "kSZKIupBUuc",
+      "title": "Doktor Andrew Huberman wyjaśnia westchnienie fizjologiczne",
+      "description": "Neurobiolog ze Stanford, dr Andrew Huberman, demonstruje i wyjaśnia westchnienie fizjologiczne: najszybszy sposób na redukcję stresu w czasie rzeczywistym. W tym krótkim klipie opisano technikę, stojące za nią podstawy naukowe oraz momenty, w których należy ją stosować."
+    },
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Przećwicz pełną technikę westchnienia fizjologicznego, korzystając z naszego wizualizatora z przewodnikiem"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "stress",
+        "teaser": "Wykorzystaj westchnienie fizjologiczne i oddychanie pudełkowe, aby kompleksowo zarządzać stresem"
+      },
+      {
+        "slug": "focus",
+        "teaser": "Oddychanie pudełkowe i koherentne oddychanie dla trwałej wydajności poznawczej"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Wzorce oddychania z dominacją wydechu, które Huberman zaleca dla lepszego snu"
+      },
+      {
+        "slug": "anxiety",
+        "teaser": "Westchnienie fizjologiczne jest najważniejszą rekomendacją Hubermana w zakresie łagodzenia lęku"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Jaką technikę oddychania zaleca Huberman?",
+        "answer": "Dr Huberman zaleca różne techniki dla różnych celów. Jego numerem 1 w zakresie natychmiastowej ulgi od stresu jest westchnienie fizjologiczne (podwójny wdech, długi wydech). Dla skupienia zaleca oddychanie pudełkowe (4-4-4-4). Aby uzyskać długotrwałą odporność na stres, koherentne oddychanie z częstotliwością 5-6 oddechów na minutę. Podczas snu dominują wzorce wydechu, takie jak 4-7-8. Dla energii cykliczna hiperwentylacja. A dla codziennego zdrowia domyślnie oddychaj przez nos."
+      },
+      {
+        "question": "Na czym polega protokół oddychania Hubermana?",
+        "answer": "„Protokół oddychania Hubermana” nie jest pojedynczą techniką. To system dopasowanych protokołów. Huberman uczy, że różne stany fizjologiczne wymagają różnych wzorców oddychania. Kluczem jest dopasowanie odpowiedniego narzędzia do odpowiedniego momentu: westchnienie fizjologiczne w przypadku ostrego stresu, oddychanie pudełkowe w celu skupienia, koherentne oddychanie w treningu HRV i oddychanie przez nos jako podstawa codziennej rutyny."
+      },
+      {
+        "question": "Jaka jest różnica między westchnieniem fizjologicznym a westchnieniem cyklicznym?",
+        "answer": "To ta sama technika, ale o różnym czasie trwania. Westchnienie fizjologiczne to pojedynczy podwójny wdech, po którym następuje długi wydech, stosowany do natychmiastowej ulgi w 1-3 oddechach. Cykliczne wzdychanie polega na powtarzaniu tego schematu w sposób ciągły przez 2–5 minut w ramach codziennej praktyki. W badaniu Stanforda z 2023 r. wykorzystano 5 minut cyklicznego westchnienia i stwierdzono, że pod względem poprawy nastroju jest ono skuteczniejsze od medytacji."
+      },
+      {
+        "question": "Czy Huberman oddycha tak samo jak Wim Hof?",
+        "answer": "Nie. Metoda Wima Hofa (cykliczna hiperwentylacja) to tylko jedna z technik, które Huberman omawia i zaleca je szczególnie w celu uzyskania energii i czujności, a nie łagodzenia stresu. Ogólne podejście Hubermana jest szersze: zestaw narzędzi składający się z ponad 6 technik dopasowanych do różnych celów. Westchnienie fizjologiczne (jego najważniejsza rekomendacja) jest niemal przeciwieństwem Wima Hofa. To cię uspokaja, zamiast podnosić na duchu."
+      },
+      {
+        "question": "Co Huberman mówi o oddychaniu pudełkowym?",
+        "answer": "Huberman zaleca oddychanie pudełkowe (4-sekundowy wdech, wstrzymanie, wydech, wstrzymanie) w celu skupienia i uspokojenia przed sytuacjami o wysoką stawkę. Zauważa, że tworzy to wyjątkowy stan „czujnego spokoju”, ponieważ równe fazy równoważą aktywację układu współczulnego i przywspółczulnego. Jest to protokół używany przez Navy SEALs i Huberman sugeruje go jako narzędzie przed występem trwającym 2–5 minut."
+      },
+      {
+        "question": "Jak długo powinienem wykonywać ćwiczenia oddechowe Hubermana?",
+        "answer": "To zależy od techniki. Westchnienie fizjologiczne działa w ciągu 1-3 oddechów (30 sekund). Oddychanie pudełkowe jest najskuteczniejsze przez 2-5 minut. Koherentne oddychanie buduje HRV w ciągu 5–20 minutowych sesji. Badanie Stanforda wykazało, że 5 minut cyklicznego wzdychania dziennie wystarcza do znacznej poprawy nastroju. Zacznij od 5 minut dowolnego protokołu i dostosuj go w zależności od reakcji."
+      },
+      {
+        "question": "Czy Huberman zaleca ćwiczenia oddechowe na sen?",
+        "answer": "Tak. W przypadku snu Huberman zaleca wzorce oddychania z dominacją wydechu, czyli techniki, w których wydech jest dłuższy niż wdech. Technika 4-7-8 (wdech 4, wstrzymanie 7, wydech 8) jest klasycznym przykładem. Wyjaśnia, że wydłużone wydechy aktywują przywspółczulny układ nerwowy, spowalniając tętno i sygnalizując organizmowi, że może bezpiecznie odpocząć. Kładzie także nacisk na oddychanie przez nos podczas snu."
+      },
+      {
+        "question": "Dlaczego Huberman mówi, żeby oddychać przez nos?",
+        "answer": "Huberman kładzie nacisk na oddychanie przez nos z kilku powodów: (1) wytwarza tlenek azotu, środek rozszerzający naczynia krwionośne, który poprawia dostarczanie tlenu o 10-15%, (2) filtruje i nawilża powietrze, chroniąc płuca, (3) skuteczniej angażuje przeponę oraz (4) utrzymuje optymalny poziom CO₂. Nazywa oddychanie przez nos „najważniejszą zmianą”, jaką większość ludzi może wprowadzić dla zdrowia, i zaleca je w ciągu dnia, ćwiczeń i snu."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Jakie techniki oddychania zaleca Huberman?",
+        "answer": "Huberman omawia 6 technik: westchnienie fizjologiczne w chwili napięcia, oddech kwadratowy przed zadaniem wymagającym skupienia, oddech koherentny w treningu HRV, rytm 4-7-8 przed snem, cykliczną hiperwentylację na pobudzenie oraz spokojne oddychanie nosem na co dzień."
+      },
+      {
+        "question": "Na czym polega metoda oddychania Hubermana?",
+        "answer": "Metoda oddychania Hubermana to system dopasowanych protokołów, a nie pojedyncza technika. Dr Huberman uczy dopasowywania prawidłowego wzorca oddychania do bieżących potrzeb: westchnienie fizjologiczne w przypadku ostrego stresu (1-3 oddechy), oddychanie pudełkowe dla skupienia (2-5 min), koherentne oddychanie dla długotrwałej odporności (5-20 min) i oddychanie przez nos jako podstawa codziennego użytku."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ĆWICZENIA ODDECHOWE",
+    "chrome.shared.breadcrumb-home": "Strona główna",
+    "chrome.shared.date-last-updated": "Ostatnia aktualizacja",
+    "chrome.shared.date-reviewed-by": "Weryfikacja merytoryczna",
+    "chrome.shared.quick-sessions": "Krótkie sesje",
+    "chrome.shared.quick-sessions-description": "Masz chwilę? Wypróbuj sesję z minutnikiem.",
+    "chrome.shared.one-minute": "1 minuta",
+    "chrome.shared.two-minutes": "2 minuty",
+    "chrome.shared.five-minutes": "5 minut",
+    "chrome.shared.share-exercise": "Udostępnij ćwiczenie",
+    "chrome.shared.safety-warning": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Wróć do niego później i oddychaj krócej, bez wysiłku.",
+    "chrome.shared.footer-techniques": "Techniki",
+    "chrome.shared.footer-guides": "Poradniki",
+    "chrome.shared.footer-app": "Aplikacja",
+    "chrome.shared.footer-about": "O serwisie",
+    "chrome.shared.footer-about-abi": "O Abi",
+    "chrome.shared.footer-embed": "Osadź",
+    "chrome.shared.footer-privacy": "Prywatność",
+    "chrome.use-case.breadcrumb-use-cases": "Zastosowania",
+    "chrome.use-case.share-with-someone": "Udostępnij komuś",
+    "chrome.use-case.important": "Ważne",
+    "chrome.use-case.problem": "Z czym się zmagasz",
+    "chrome.use-case.common-symptoms": "Typowe objawy",
+    "chrome.use-case.solution": "Jak sobie pomóc",
+    "chrome.use-case.why-this-technique": "Dlaczego warto wypróbować tę technikę",
+    "chrome.use-case.start-practicing": "Zacznij ćwiczyć →",
+    "chrome.use-case.why-it-works": "Jak działa ta technika",
+    "chrome.use-case.step-by-step": "Krok po kroku",
+    "chrome.use-case.how-to-practice": "Jak ćwiczyć",
+    "chrome.use-case.pro-tips": "Praktyczne wskazówki",
+    "chrome.use-case.research-references": "Badania i źródła",
+    "chrome.use-case.scientific-sources": "Źródła naukowe",
+    "chrome.use-case.faq": "Najczęstsze pytania",
+    "chrome.use-case.common-questions": "O co pytają ćwiczący",
+    "chrome.use-case.more-guides": "Więcej poradników oddechowych",
+    "chrome.use-case.learn-more-action": "Dowiedz się więcej →",
+    "chrome.use-case.in-depth-guides": "Szczegółowe poradniki",
+    "chrome.use-case.read-guide-action": "Przeczytaj poradnik →",
+    "chrome.use-case.ready-to-practice": "Chcesz spróbować?",
+    "chrome.use-case.start-session": "Rozpocznij sesję",
+    "chrome.use-case.visualizer-description": "Oddychaj w rytm animacji powyżej i pozwól ciału się rozluźnić.",
+    "chrome.use-case.go-to-visualizer": "Przejdź do animacji →",
+    "chrome.use-case.watch-learn": "Zobacz, jak ćwiczyć",
+    "chrome.use-case.hero-share-text": "Wypróbuj ćwiczenie z animacją: ćwiczenia oddechowe Hubermana.",
+    "chrome.use-case.learn-box-breathing": "Dowiedz się więcej o westchnieniu fizjologicznym →",
+    "chrome.use-case.box-breathing-name": "Westchnienie fizjologiczne",
+    "chrome.use-case.related-stress-title": "Ćwiczenia oddechowe na stres",
+    "chrome.use-case.related-focus-title": "Ćwiczenia oddechowe na koncentrację. Skąd wynik 40%?",
+    "chrome.use-case.related-sleep-title": "Ćwiczenia oddechowe na sen w rytmie 4-7-8",
+    "chrome.use-case.related-anxiety-title": "Ćwiczenia oddechowe na lęk: 60 sekund z animacją"
+  }
+}

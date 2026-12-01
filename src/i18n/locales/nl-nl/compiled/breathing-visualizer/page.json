@@ -1,0 +1,224 @@
+{
+  "content": {
+    "metadata": {
+      "title": "Online ademhalingstimer (2026) | 10 gratis oefeningen",
+      "description": "Gratis online ademhalingstimer met 10 technieken, waaronder box breathing, 4-7-8 en de fysiologische zucht. Pas je tempo aan. Geen download of account nodig.",
+      "socialTitle": "Gratis online ademhalingstimer | 10 oefeningen",
+      "socialDescription": "Gratis ademhalingstimer met 10 begeleide technieken. Pas het tempo aan op elk apparaat. Zonder download of account.",
+      "twitterTitle": "Gratis online ademhalingstimer met 10 technieken",
+      "twitterDescription": "Probeer 10 gratis begeleide ademhalingstechnieken, waaronder box breathing, de 4-7-8-ademhaling en de fysiologische zucht.",
+      "imageAlt": "Gratis online ademhalingstimer met 10 technieken, zonder download"
+    },
+    "runtime": {
+      "modeDisplayName": "Box breathing"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "current": "Online ademhalingstimer"
+    },
+    "hero": {
+      "eyebrow": "Ademhalingstimer",
+      "title": "Online ademhalingstimer",
+      "intro": "Kies uit 10 ademhalingstechnieken en volg het ritme van de animatie. Pas het tempo aan en begin meteen in je browser, zonder download of account.",
+      "startAction": "Start je sessie",
+      "pickAction": "Kies een techniek"
+    },
+    "quickAnswer": {
+      "title": "Wat is een ademhalingstimer?",
+      "body": "Een ademhalingstimer begeleidt je ademhaling met een animatie. Adem in als de vorm groter wordt en uit als die kleiner wordt. Zo hoef je niet zelf te tellen, houd je een gelijkmatig ritme aan en activeer je je parasympathische zenuwstelsel om tot rust te komen, je te concentreren of te slapen."
+    },
+    "benefits": {
+      "title": "Waarom een ademhalingstimer gebruiken?",
+      "items": [
+        {
+          "title": "Het ritme volgen kost minder aandacht",
+          "body": "Volg de animatie in plaats van in je hoofd te tellen. De visuele gids houdt je ritme stabiel, zodat je je kunt concentreren op ontspanning."
+        },
+        {
+          "title": "10 wetenschappelijk onderbouwde technieken",
+          "body": "Box breathing, 4-7-8, fysiologische zucht, coherente ademhaling, Wim Hof en meer: elk met aanpasbare timing."
+        },
+        {
+          "title": "Aanpasbare snelheid en timing",
+          "body": "Stel per fase 3-8 seconden in. Begin met korte fasen die prettig voelen. Vind je het onprettig om je adem vast te houden? Laat die pauzes dan weg."
+        },
+        {
+          "title": "Geen download, geen aanmelding",
+          "body": "Open de pagina en begin. Geen app om te installeren, geen account om aan te maken, geen toestemmingen om te verlenen. Werkt direct."
+        },
+        {
+          "title": "Werkt op elk apparaat",
+          "body": "Desktop, tablet of telefoon. Voeg toe aan je startscherm voor een app-achtige ervaring zonder de App Store."
+        },
+        {
+          "title": "Optionele audio + haptische signalen",
+          "body": "Gebruik geluid of trillingen als je met je ogen dicht wilt oefenen. Je kunt ook in stilte oefenen."
+        }
+      ]
+    },
+    "techniques": {
+      "title": "10 ademhalingstechnieken",
+      "items": {
+        "box": {
+          "name": "Box breathing",
+          "description": "Meer focus en minder stress (4-4-4-4)",
+          "action": "Start je sessie →"
+        },
+        "4-7-8": {
+          "name": "4-7-8-ademhaling",
+          "description": "Slaap en diepe ontspanning (4-7-8)",
+          "action": "Start je sessie →"
+        },
+        "coherent": {
+          "name": "Coherente ademhaling",
+          "description": "Hartslagvariabiliteit (5,5-5,5)",
+          "action": "Start je sessie →"
+        },
+        "physiological-sigh": {
+          "name": "Fysiologische zucht",
+          "description": "Tot rust komen bij paniek (dubbel inademen)",
+          "action": "Start je sessie →"
+        },
+        "wim-hof": {
+          "name": "Wim Hof-ademhaling",
+          "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)",
+          "action": "Start je sessie →"
+        },
+        "pursed-lip": {
+          "name": "Ademen met getuite lippen",
+          "description": "Voor je ademhaling (2-4 tellen in en uit)",
+          "action": "Start je sessie →"
+        },
+        "nadi-shodhana": {
+          "name": "Nadi shodhana",
+          "description": "Balans en focus (wissel van neusgat)",
+          "action": "Start je sessie →"
+        },
+        "ujjayi": {
+          "name": "Ujjayi-ademhaling",
+          "description": "Oceaanademhaling voor yoga en focus (4-0-6-0)",
+          "action": "Start je sessie →"
+        },
+        "belly": {
+          "name": "Buikademhaling",
+          "description": "Leer ademen vanuit je middenrif (4-0-6-0)",
+          "action": "Start je sessie →"
+        },
+        "buteyko": {
+          "name": "Buteyko-methode",
+          "description": "Licht ademen door je neus (3-0-3-3)",
+          "action": "Start je sessie →"
+        },
+        "tummo": {
+          "name": "Tummo-ademhaling",
+          "description": "Tibetaanse ademhaling voor innerlijke warmte (2-0-1-0)",
+          "action": "Start je sessie →"
+        },
+        "breath-of-fire": {
+          "name": "Vuurademhaling",
+          "description": "Snelle ritmische ademhaling (0,75-0-0,75-0)",
+          "action": "Start je sessie →"
+        },
+        "9d-breathwork": {
+          "name": "Wim Hof-ademhaling",
+          "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)",
+          "action": "Start je sessie →"
+        },
+        "hope-cartel-9d-breathwork": {
+          "name": "Wim Hof-ademhaling",
+          "description": "Energie en veerkracht (30 ademhalingen × 3 rondes)",
+          "action": "Start je sessie →"
+        }
+      }
+    },
+    "howItWorks": {
+      "title": "Hoe het werkt",
+      "steps": [
+        {
+          "label": "Stap 1",
+          "title": "Kies een techniek",
+          "body": "Kies uit 10 ademhalingspatronen, zoals box breathing, de 4-7-8-ademhaling, de fysiologische zucht en coherente ademhaling. Elke techniek past bij een ander doel."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Volg de visuele gids",
+          "body": "Druk op Start en adem mee met de animatie. Adem in als de vorm uitzet en adem uit als die krimpt. Je hoeft niet te tellen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Pas op naar je comfort",
+          "body": "Pas je tempo aan met de schuifregelaar. Vind je het onprettig om je adem vast te houden? Kies een patroon zonder pauzes. Begin met 1-2 minuten en verleng je sessie als je wilt."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "items": [
+        {
+          "question": "Is deze ademhalingstimer echt gratis?",
+          "answer": "Ja, helemaal gratis: geen account, geen download, geen verborgen kosten. Open de pagina en begin met ademen. Het hulpmiddel werkt in je browser op elk apparaat."
+        },
+        {
+          "question": "Met welke ademhalingstechniek moet ik beginnen?",
+          "answer": "Box breathing (4-4-4-4) is het beste startpunt. Het is eenvoudig, geschikt voor beginners en effectief voor zowel stress als focus. Als je je er comfortabel bij voelt, probeer dan 4-7-8 voor slaap of coherente ademhaling voor HRV-training."
+        },
+        {
+          "question": "Hoelang kan ik het beste met de ademhalingstimer oefenen?",
+          "answer": "Begin met 1-2 minuten om even tot rust te komen. Oefen 3-5 minuten voor een sterker effect. Wil je je HRV trainen, oefen dan dagelijks 5-10 minuten. Zelfs 60 seconden begeleid ademen kan het gevoel van stress verminderen."
+        },
+        {
+          "question": "Kan ik dit op mijn telefoon gebruiken?",
+          "answer": "Ja. De ademhalingstimer is volledig responsief en werkt op telefoons, tablets en desktops. Je kunt het toevoegen aan je startscherm voor een app-achtige ervaring, zonder App Store download."
+        },
+        {
+          "question": "Hoe helpt een ademhalingstimer bij angst?",
+          "answer": "De animatie geeft je iets om naar te kijken als je gedachten blijven malen. Je hoeft zelf niet te tellen. Volg het ritme zolang dat prettig voelt en pas het tempo aan als dat beter bij je past."
+        },
+        {
+          "question": "Werkt een ademhalingstimer echt?",
+          "answer": "Ja. Onderzoek toont aan dat langzame, ritmische ademhaling de hartslagvariabiliteit (HRV) verhoogt en cortisol vermindert. Een visuele gids helpt je om het juiste ritme te behouden zonder te tellen, waardoor de oefening makkelijker vol te houden en effectiever dan onbegeleide ademhaling."
+        }
+      ]
+    },
+    "moreTools": {
+      "title": "Meer ademhalingstools",
+      "body": "Zoek je een specifieke timer? Probeer een van deze speciale ademhalingstools.",
+      "links": [
+        "App voor box breathing",
+        "4-7-8-ademhalingstimer",
+        "App voor coherente ademhaling",
+        "Alle ademhaling apps"
+      ]
+    },
+    "footer": {
+      "warning": "Stop bij duizeligheid, tintelingen of druk op je borst. Zoek medische hulp als de druk op je borst aanhoudt.",
+      "links": [
+        "Technieken",
+        "Gidsen",
+        "App",
+        "Over deze site",
+        "Over de oprichter",
+        "Insluiten",
+        "Privacy"
+      ]
+    },
+    "schema": {
+      "howToName": "Zo gebruik je de ademhalingstimer",
+      "howToDescription": "Start een begeleide ademhaling sessie in drie stappen."
+    }
+  },
+  "routeClientMessages": {
+    "saveSessionAria": "Sessie opslaan",
+    "closeAria": "Sluiten",
+    "title": "Bewaar je eerdere oefeningen",
+    "sessionComplete": "✓ SESSIE VOLTOOID",
+    "modeName": "Box breathing",
+    "justNow": "net nu",
+    "continueWithGoogle": "Doorgaan met Google",
+    "oneTapNoPassword": "Eén tik. Geen wachtwoord.",
+    "emailAddressAria": "E-mailadres",
+    "emailPlaceholder": "Voer je e-mail in",
+    "sendLink": "Link sturen",
+    "saveWithEmail": "of opslaan met e-mail"
+  }
+}

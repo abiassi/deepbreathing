@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "2-minutowe ćwiczenie oddechowe na stres i koncentrację",
+    "description": "Bezpłatne 2-minutowe ćwiczenie oddechowe na stres i koncentrację. Wybierz oddychanie pudełkowe lub koherentne oddychanie. Zacznij w przeglądarce.",
+    "socialTitle": "2-minutowe ćwiczenie oddechowe na wyciszenie",
+    "socialDescription": "Wykonaj bezpłatne 2-minutowe ćwiczenia oddechowe online z oddychaniem pudełkowym lub koherentnym oddychaniem. Zacznij już teraz w swojej przeglądarce.",
+    "twitterDescription": "Bezpłatne 2-minutowe ćwiczenia oddechowe z przewodnikiem, łagodzące stres i skupiające uwagę. Rozpocznij online w ciągu kilku sekund.",
+    "imageAlt": "2-minutowe ćwiczenie oddechowe, szybki reset"
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "current": "2-minutowe ćwiczenie oddechowe"
+  },
+  "hero": {
+    "eyebrow": "Szybkie ćwiczenia oddechowe",
+    "title": "2-minutowe ćwiczenie oddechowe",
+    "intro": "Zrób 2-minutowe ćwiczenie oddechowe między spotkaniami, między zadaniami lub gdy potrzebujesz chwili dla siebie. Dwie minuty mogą pomóc ci się wyciszyć. Wybierz oddychanie pudełkowe albo koherentne oddychanie."
+  },
+  "quickAnswer": {
+    "title": "Szybka odpowiedź",
+    "body": "Chcesz się szybko wyciszyć? Wykonaj 2-minutowe ćwiczenie oddechowe. Zrób 8 cykli w rytmie 4-4-4-4 (oddychanie pudełkowe) lub 10-12 spokojnych oddechów: 5 sekund wdechu i 5 sekund wydechu (koherentne oddychanie). Dwie minuty wystarczą, by zwolnić oddech i łatwiej się skupić."
+  },
+  "practiceCards": [
+    {
+      "title": "Oddychanie pudełkowe (ustrukturyzowane)",
+      "body": "Wykonaj 8 cykli w rytmie 4-4-4-4. Wstrzymanie oddechu pomaga przerwać gonitwę myśli. To dobra technika na nagły stres.",
+      "action": "Zacznij oddychać pudełkowo",
+      "shareTitle": "2-minutowe ćwiczenie oddechowe",
+      "shareText": "Wypróbuj to 2-minutowe ćwiczenie oddechowe pudełkowe – szybki reset, który naprawdę działa.",
+      "shareButtonText": "Udostępnij to ćwiczenie"
+    },
+    {
+      "title": "Koherentne oddychanie (łagodne)",
+      "body": "Wykonaj 10-12 oddechów: 5 sekund wdechu i 5 sekund wydechu. Bez wstrzymywania oddechu łatwiej utrzymać tempo i łagodnie się wyciszyć.",
+      "action": "Zacznij koherentne oddychanie",
+      "shareTitle": "2-minutowe ćwiczenie oddechowe",
+      "shareText": "Wypróbuj to 2-minutowe ćwiczenie koherentnego oddychania – delikatny reset, który działa.",
+      "shareButtonText": "Udostępnij to ćwiczenie"
+    }
+  ],
+  "primarySection": {
+    "title": "Dlaczego 2 minuty działają",
+    "paragraphs": [
+      "Dwie minuty kontrolowanego oddychania to idealny moment pomiędzy szybkim resetem a odpowiednią sesją. To wystarczająco długo, aby twoje ciało zarejestrowało zmianę. Twoje tętno zaczyna spadać, ciśnienie krwi spada, a hormon stresu, kortyzol, zaczyna się usuwać.",
+      "Badania nad zmiennością rytmu serca (HRV) pokazują, że znaczące zmiany w równowadze autonomicznego układu nerwowego mogą wystąpić w ciągu 90-120 sekund powolnego oddychania. Nie tylko czujesz się spokojniejszy. Twoja fizjologia jest wyraźnie inna.",
+      "Kluczem jest konsekwencja: wiele 2-minutowych sesji w ciągu stresującego dnia może być skuteczniejszych niż jedna długa sesja. Pomyśl o tym jak o regularnej konserwacji, a nie o naprawie awaryjnej."
+    ]
+  },
+  "useCases": {
+    "title": "Najlepsze czasy na 2-minutowy reset",
+    "items": [
+      {
+        "label": "Pomiędzy spotkaniami:",
+        "body": "Usuń mentalne pozostałości z jednej rozmowy przed rozpoczęciem następnej."
+      },
+      {
+        "label": "Przed ważnymi telefonami:",
+        "body": "Podejdź do rozmowy skupionej, a nie rozproszonej."
+      },
+      {
+        "label": "Reset po obiedzie:",
+        "body": "Pokonaj popołudniowy kryzys i wróć do pracy skoncentrowany."
+      },
+      {
+        "label": "Po trudnych interakcjach:",
+        "body": "Przetwarzaj i uwalniaj przed związkami stresowymi."
+      },
+      {
+        "label": "Koniec przejścia dnia roboczego:",
+        "body": "Stwórz mentalną granicę pomiędzy czasem pracy i czasem prywatnym."
+      }
+    ]
+  },
+  "schemaFaq": [
+    {
+      "question": "Jakie jest najlepsze 2-minutowe ćwiczenie oddechowe?",
+      "answer": "Aby szybko opanować stres, wypróbuj oddychanie pudełkowe. Wykonanie 8 cykli 4-4-4-4 zajmuje około 2 minut. Jeśli wolisz łagodniejsze ćwiczenie bez wstrzymywania oddechu, wybierz koherentne oddychanie. Wykonaj 10-12 oddechów w rytmie 5 sekund na wdech i 5 sekund na wydech. Oddychanie pudełkowe pomaga przy nagłym stresie, a koherentne oddychanie sprzyja łagodnemu wyciszeniu."
+    },
+    {
+      "question": "Czy 2 minuty głębokiego oddychania są skuteczne?",
+      "answer": "Tak. Wystarczą dwie minuty, aby zmienić dominację autonomicznego układu nerwowego z układu współczulnego (stres) na przywspółczulny (spokojny). Badania pokazują mierzalne zmiany w zmienności tętna, ciśnieniu krwi i subiektywnym poziomie stresu w ciągu 2 minut kontrolowanego oddychania."
+    },
+    {
+      "question": "Kiedy należy wykonać 2-minutowe ćwiczenie oddechowe?",
+      "answer": "Pomiędzy spotkaniami lub zadaniami dla mentalnego resetu. Przed ważnymi rozmowami telefonicznymi lub prezentacjami. Po stresujących interakcjach. Podczas dojazdów do pracy (jako pasażer). Podczas przerwy na lunch. Zawsze, gdy masz 2 minuty i chcesz poczuć się bardziej skoncentrowany."
+    },
+    {
+      "question": "Którą technikę wybrać na 2 minuty: oddychanie pudełkowe czy koherentne oddychanie?",
+      "answer": "Gdy czujesz stres lub lęk, spróbuj oddychania pudełkowego. Krótkie wstrzymanie oddechu może przerwać gonitwę myśli. Jeśli wolisz łagodniejsze ćwiczenie lub nie lubisz wstrzymywać oddechu, wybierz koherentne oddychanie. Obie techniki pomagają się wyciszyć."
+    },
+    {
+      "question": "Czy mogę wykonywać 2-minutowe ćwiczenia oddechowe w ciągu dnia?",
+      "answer": "Absolutnie. Wiele krótkich sesji może być skuteczniejszych niż jedna długa sesja w utrzymaniu spokoju przez cały stresujący dzień. Spróbuj 2-minutowych przerw na oddychanie pomiędzy spotkaniami, po obiedzie i przed powrotem do domu. Konsekwencja ma większe znaczenie niż czas trwania."
+    },
+    {
+      "question": "A co jeśli potrzebuję więcej czasu?",
+      "answer": "Aby uzyskać głębszy relaks lub trening HRV, wypróbuj nasze 5-minutowe ćwiczenia oddechowe. Aby szybko przerwać, gdy czas jest bardzo krótki, dobrze sprawdza się 1-minutowe ćwiczenie. Aplikacja do pełnego oddychania pozwala ustawić dowolny czas trwania."
+    }
+  ],
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {
+        "question": "Jakie jest najlepsze 2-minutowe ćwiczenie oddechowe?",
+        "answerFragments": [
+          "Aby szybko złagodzić stres związany ze strukturą, użyj oddychania pudełkowego: 8 cykli 4-4-4-4 zajmuje około 2 minut. Aby uzyskać łagodniejsze podejście bez trzymania, spróbuj koherentnego oddychania: 10-12 oddechów w odstępach 5 sekund i 5 sekundach wydechu. Obydwa działają dobrze, oddychanie pudełkowe jest lepsze w przypadku ostrego stresu, koherentne oddychanie w przypadku łagodniejszego resetu."
+        ]
+      },
+      {
+        "question": "Czy 2 minuty głębokiego oddychania są skuteczne?",
+        "answerFragments": [
+          "Tak. Wystarczą dwie minuty, aby zmienić dominację autonomicznego układu nerwowego z układu współczulnego (stres) na przywspółczulny (spokojny). Badania pokazują mierzalne zmiany w zmienności tętna, ciśnieniu krwi i subiektywnym poziomie stresu w ciągu 2 minut kontrolowanego oddychania."
+        ]
+      },
+      {
+        "question": "Czy powinienem stosować oddychanie pudełkowe czy koherentne oddychanie?",
+        "answerFragments": [
+          "Gdy czujesz stres lub lęk, spróbuj oddychania pudełkowego. Krótkie wstrzymanie oddechu może przerwać gonitwę myśli. Jeśli wolisz łagodniejsze ćwiczenie lub nie lubisz wstrzymywać oddechu, wybierz koherentne oddychanie. Obie techniki pomagają się wyciszyć."
+        ]
+      },
+      {
+        "question": "Czy mogę wykonywać 2-minutowe ćwiczenia w ciągu dnia?",
+        "answerFragments": [
+          "Absolutnie. Wiele krótkich sesji może być skuteczniejszych niż jedna długa sesja w utrzymaniu spokoju przez cały stresujący dzień. Spróbuj 2-minutowych przerw na oddychanie pomiędzy spotkaniami, po obiedzie i przed powrotem do domu. Konsekwencja ma większe znaczenie niż czas trwania."
+        ]
+      },
+      {
+        "question": "A co jeśli potrzebuję więcej lub mniej czasu?",
+        "answerFragments": [
+          "Jeśli chcesz się bardziej rozluźnić, wypróbuj ",
+          "5-minutowe ćwiczenie",
+          ". Jeśli masz mniej czasu, wybierz ",
+          "1-minutowe ćwiczenie",
+          ". W ",
+          "aplikacji do ćwiczeń oddechowych",
+          " możesz samodzielnie ustawić czas sesji."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "2 minuty na płasko",
+      "body": "Wystarczająco długi, aby umożliwić prawdziwą zmianę fizjologiczną, i wystarczająco krótki, aby zmieścić się w dowolnym miejscu."
+    },
+    {
+      "title": "Dwie opcje",
+      "body": "Oddychanie pudełkowe ma wyraźnie oddzielone fazy, a koherentne oddychanie daje płynniejszy rytm."
+    },
+    {
+      "title": "Możliwość układania w stosy",
+      "body": "Wiele sesji dziennie zapobiega kumulowaniu się stresu."
+    }
+  ],
+  "moreOptions": {
+    "title": "Więcej opcji",
+    "intro": "Inny czas? Inny cel? Wypróbuj te:",
+    "labels": [
+      "1 minuta ćwiczeń",
+      "5 minut ćwiczeń",
+      "Minutnik 4-7-8",
+      "Aplikacja do oddychania pudełkowego",
+      "Na lęk",
+      "Do uruchamiania odzyskiwania",
+      "Dla skupienia",
+      "Przeglądaj wszystkie techniki"
+    ]
+  },
+  "share": {
+    "title": "Podziel się z kimś, kto potrzebuje resetu",
+    "body": "Znasz kogoś, komu przydałaby się szybka 2-minutowa chwila oddechu? Wyślij im tę stronę.",
+    "shareTitle": "2-minutowe ćwiczenie oddechowe",
+    "shareText": "Wypróbuj to 2-minutowe ćwiczenie oddechowe. To szybki reset, który faktycznie działa.",
+    "buttonText": "Udostępnij to ćwiczenie"
+  },
+  "footer": {
+    "warning": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Jeśli ucisk utrzymuje się lub jest silny, poszukaj pilnej pomocy medycznej.",
+    "labels": [
+      "Techniki",
+      "Poradniki",
+      "Aplikacja",
+      "O serwisie",
+      "O Abi",
+      "Osadź na stronie",
+      "Prywatność"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Deep Breathing Exercises: chi siamo",
+    "description": "Chi ha creato Deep Breathing Exercises e come scegliamo le tecniche di respirazione per rilassarsi, concentrarsi o prepararsi al sonno.",
+    "socialTitle": "Deep Breathing Exercises: chi siamo",
+    "socialDescription": "Un visualizzatore gratuito e guide basate sulla ricerca per rilassarti, concentrarti e dormire."
+  },
+  "breadcrumb": {
+    "home": "Pagina iniziale",
+    "about": "Chi siamo"
+  },
+  "hero": {
+    "eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "title": "Chi siamo",
+    "intro": "Qui trovi un visualizzatore gratuito per seguire il ritmo del respiro e guide che spiegano quando e come provare ogni tecnica."
+  },
+  "sections": {
+    "whatThisIs": {
+      "title": "Cosa trovi qui",
+      "beforeLink": "Il sito offre semplici sessioni guidate di respirazione (respirazione quadrata, 4-7-8, respirazione coerente per la variabilità cardiaca e ",
+      "linkLabel": "il sospiro fisiologico",
+      "afterLink": ") e brevi guide che spiegano quando usare ogni tecnica."
+    },
+    "disclaimer": {
+      "title": "Indicazioni per la salute",
+      "body": "Questi esercizi non costituiscono un trattamento medico. Se hai una patologia cardiopolmonare, sei in gravidanza o hai avuto svenimenti, respira con delicatezza, evita di trattenere a lungo il respiro e chiedi un parere personalizzato a un professionista sanitario."
+    },
+    "whoBuilt": {
+      "title": "Chi ha creato il sito",
+      "beforeLink": "Deep Breathing Exercises è un progetto di ",
+      "linkLabel": "Abi Abiassi",
+      "afterLink": ", che si occupa di fotografia e ha creato questo visualizzatore gratuito per le tecniche di respirazione che usa ogni giorno."
+    },
+    "editorial": {
+      "title": "Approccio editoriale",
+      "body": "Ogni pagina indica la persona o la tradizione da cui proviene la tecnica, rimanda agli studi sottoposti a revisione paritaria su cui si basano le affermazioni e riporta la data dell'ultimo aggiornamento. Segnaliamo quando le prove sono limitate.",
+      "linkLabel": "Leggi la nostra politica editoriale →"
+    },
+    "links": {
+      "title": "Link",
+      "breathingTechniques": "Tecniche di respirazione",
+      "guidesByGoal": "Guide per obiettivo",
+      "aboutAbi": "Chi è Abi",
+      "editorialPolicy": "Politica editoriale",
+      "privacy": "Privacy"
+    },
+    "credits": {
+      "title": "Un progetto di",
+      "abiassi": "Abiassi",
+      "darkmatter": "Amorim Abiassi Ferreira"
+    }
+  }
+}

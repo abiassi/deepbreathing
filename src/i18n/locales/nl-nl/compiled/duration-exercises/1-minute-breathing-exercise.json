@@ -1,0 +1,190 @@
+{
+  "metadata": {
+    "title": "Ademhalingsoefening van 1 minuut | Kom snel tot rust",
+    "description": "Doe waar je ook bent een gratis ademhalingsoefening van 1 minuut. Gebruik box breathing (4-4-4-4) bij stress en begin zonder download of account.",
+    "socialTitle": "Ademhalingsoefening van 1 minuut | Kom snel tot rust",
+    "socialDescription": "Doe gratis een ademhalingsoefening van 1 minuut bij stress. Je kunt overal box breathing doen, zonder iets te downloaden.",
+    "twitterDescription": "Doe gratis een ademhalingsoefening van 1 minuut bij stress. Je kunt overal box breathing doen.",
+    "imageAlt": "Ademhalingsoefening van 1 minuut om snel tot rust te komen"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "current": "Ademhalingsoefening van 1 minuut"
+  },
+  "hero": {
+    "eyebrow": "Snelle Ademhalingsoefening",
+    "title": "Ademhalingsoefening van 1 minuut",
+    "intro": "Een snelle ademhalingsoefening die je overal kunt doen, zonder app te downloaden. Vier cycli box breathing (4-4-4-4) duren ongeveer 60 seconden en kunnen je helpen om je te resetten voor een vergadering, je zenuwen te kalmeren of je focus te herwinnen."
+  },
+  "practiceCards": [
+    {
+      "title": "Nu beginnen",
+      "body": "Druk op Start en volg de animatie. Vier cycli box breathing duren ongeveer 1 minuut.",
+      "action": "Start 1-minuut sessie",
+      "shareTitle": "Ademhalingsoefening van 1 minuut",
+      "shareText": "Neem 1 minuut om rustig te ademen. Volg het ritme van de timer.",
+      "shareButtonText": "Deel deze oefening"
+    }
+  ],
+  "pattern": {
+    "title": "Het patroon",
+    "intro": "Box breathing: 4 seconden per fase, 4 cycli totaal.",
+    "items": [
+      "Inademen voor 4 seconden",
+      "Vasthouden voor 4 seconden",
+      "Uitademen voor 4 seconden",
+      "Vasthouden voor 4 seconden",
+      "Herhaal 4 keer (~64 seconden)"
+    ]
+  },
+  "primarySection": {
+    "title": "Hoe het werkt",
+    "paragraphs": [
+      "Een minuut gecontroleerde ademhaling is genoeg om je parasympathische zenuwstelsel te activeren, de 'rust-en-verteer'-modus die stress tegengaat. De gelijke fasen van box breathing creëren een ritmisch patroon dat haastige gedachten onderbreekt en je zenuwstelsel een duidelijk signaal geeft om te kalmeren.",
+      "De adempauzes zijn wat deze techniek zo effectief maakt voor snelle resetten. Je adem kort vasthouden laat CO₂ licht opbouwen, wat paradoxaal genoeg veiligheid naar je brein signaleert. Je zou je adem niet vasthouden als je daadwerkelijk in gevaar was. Dit onderbreekt de vecht-of-vluchtreactie.",
+      "Je bereikt in 60 seconden geen diepe ontspanning, maar dat is ook niet het doel. Zie dit als een stroomonderbreker: het stopt de stressspiraal, verlaagt je hartslag een paar slagen en maakt genoeg mentale ruimte vrij zodat je bedachtzaam kunt reageren in plaats van te reageren."
+    ]
+  },
+  "useCases": {
+    "title": "Wanneer gebruiken",
+    "items": [
+      {
+        "label": "Voor vergaderingen:",
+        "body": "Loop 60 seconden weg om je hoofd leeg te maken en kom geconcentreerd de kamer binnen."
+      },
+      {
+        "label": "Na stressvolle nieuwsberichten:",
+        "body": "Voordat je reageert of antwoordt, neem 4 ademcycli om te verwerken."
+      },
+      {
+        "label": "Opkomende frustratie:",
+        "body": "Als je je woede opbouwen voelt, kan een pauze van 1 minuut voorkomen dat je spijtige reacties geeft."
+      },
+      {
+        "label": "Tussen taken:",
+        "body": "Gebruik het als een overgangsritueel om mentaal afval te klaren voordat je iets nieuws begint."
+      },
+      {
+        "label": "Even op adem komen op het toilet:",
+        "body": "Als je even wilt verdwijnen en daarna weer gecentreerd wilt zijn."
+      }
+    ]
+  },
+  "schemaFaq": [
+    {
+      "question": "Kun je je écht in 1 minuut kalmeren?",
+      "answer": "Ja. Onderzoek toont aan dat zelfs 60 seconden langzaam, gecontroleerd ademen het parasympathische zenuwstelsel kan activeren en de hartslag kan verlagen. Je bereikt geen diepe ontspanning, maar je kunt stress onderbreken en je kalmte herwinnen, vaak genoeg om het volgende moment beter aan te kunnen."
+    },
+    {
+      "question": "Welk ademhalingspatroon werkt het beste voor 1 minuut?",
+      "answer": "Box breathing (4-4-4-4) past perfect: 4 seconden inademen, 4 seconden vasthouden, 4 seconden uitademen, 4 seconden vasthouden. Vier cycli duren ongeveer 64 seconden. Het is simpel, makkelijk te onthouden en wordt gebruikt door Navy SEALs voor snelle stressmanagement."
+    },
+    {
+      "question": "Wanneer moet ik een 1-minuut ademhalingsoefening doen?",
+      "answer": "Oefen voor een vergadering, presentatie of moeilijk gesprek, na vervelend nieuws of als je boosheid of frustratie voelt opkomen. Trek je zo nodig even terug op het toilet. De oefening kan altijd als je 60 seconden hebt en wat rust nodig hebt."
+    },
+    {
+      "question": "Is 1 minuut ademen genoeg om bij angst te helpen?",
+      "answer": "Eén minuut zal angst niet wegnemen, maar het kan wel de spanning verminderen en escalatie voorkomen. Zie het als een stroomonderbreker. Het stopt de stressspiraal, zodat je helderder kunt denken. Voor diepere anxiolytica werken langere sessies (5-10 minuten) beter."
+    },
+    {
+      "question": "Kan ik dit doen achter mijn bureau zonder dat iemand het merkt?",
+      "answer": "Absoluut. Adem door je neus, houd je lichaam ontspannen en tel stil in je hoofd. Niemand zal weten dat je het doet. Je kunt zelfs je ogen openhouden en doen alsof je iets op je scherm leest."
+    },
+    {
+      "question": "Wat als ik een langere sessie wil?",
+      "answer": "Probeer onze 2-minuten of 5-minuten ademhalingsoefeningen voor diepere ontspanning. Of gebruik de volledige breathing app om de lengte van je sessie aan te passen en verschillende technieken te kiezen zoals 4-7-8 of coherente ademhaling."
+    }
+  ],
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Kun je je écht in 1 minuut kalmeren?",
+        "answerFragments": [
+          "Ja. Onderzoek toont aan dat zelfs 60 seconden langzaam, gecontroleerd ademen het parasympathische zenuwstelsel kan activeren en de hartslag kan verlagen. Je bereikt geen diepe ontspanning, maar je kunt stress onderbreken en je kalmte herwinnen, vaak genoeg om het volgende moment beter aan te kunnen."
+        ]
+      },
+      {
+        "question": "Welk ademhalingspatroon werkt het beste voor 1 minuut?",
+        "answerFragments": [
+          "Box breathing (4-4-4-4) past perfect: 4 seconden inademen, 4 seconden vasthouden, 4 seconden uitademen, 4 seconden vasthouden. Vier cycli duren ongeveer 64 seconden. Het is simpel, makkelijk te onthouden en wordt gebruikt door Navy SEALs voor snelle stressmanagement."
+        ]
+      },
+      {
+        "question": "Wanneer moet ik een 1-minuut ademhalingsoefening doen?",
+        "answerFragments": [
+          "Oefen voor een vergadering, presentatie of moeilijk gesprek, na vervelend nieuws of als je boosheid of frustratie voelt opkomen. Trek je zo nodig even terug op het toilet. De oefening kan altijd als je 60 seconden hebt en wat rust nodig hebt."
+        ]
+      },
+      {
+        "question": "Is 1 minuut ademen genoeg om bij angst te helpen?",
+        "answerFragments": [
+          "Eén minuut zal angst niet wegnemen, maar het kan wel de spanning verminderen en escalatie voorkomen. Zie het als een stroomonderbreker. Het stopt de stressspiraal, zodat je helderder kunt denken. Voor diepere anxiolytica werken langere sessies (5-10 minuten) beter."
+        ]
+      },
+      {
+        "question": "Kan ik dit doen achter mijn bureau zonder dat iemand het merkt?",
+        "answerFragments": [
+          "Absoluut. Adem door je neus, houd je lichaam ontspannen en tel stil in je hoofd. Niemand zal weten dat je het doet. Je kunt zelfs je ogen openhouden en doen alsof je iets op je scherm leest."
+        ]
+      },
+      {
+        "question": "Wat als ik een langere sessie wil?",
+        "answerFragments": [
+          "Probeer onze ",
+          "oefening van 2 minuten",
+          " of ",
+          "de oefening van 5 minuten",
+          " om dieper te ontspannen. Of gebruik de ",
+          "volledige app voor ademhalingsoefeningen",
+          " om de lengte van je sessie aan te passen."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "60 seconden",
+      "body": "Snel genoeg om te doen voor elke vergadering of elk belangrijk moment."
+    },
+    {
+      "title": "Navy SEAL-methode",
+      "body": "Box breathing wordt gebruikt door speciale eenheden voor stresscontrole onder druk."
+    },
+    {
+      "title": "Geen download",
+      "body": "Werkt direct in je browser op elk apparaat."
+    }
+  ],
+  "moreOptions": {
+    "title": "Meer opties",
+    "intro": "Meer tijd nodig of een andere techniek? Probeer deze:",
+    "labels": [
+      "2 minuten oefening",
+      "5 minuten oefening",
+      "Voor een presentatie",
+      "Bij angst",
+      "Bekijk alle technieken"
+    ]
+  },
+  "share": {
+    "title": "Deel met iemand die even op adem wil komen",
+    "body": "Ken je iemand die 1 minuut op adem kan gebruiken? Stuur diegene deze pagina.",
+    "shareTitle": "Ademhalingsoefening van 1 minuut",
+    "shareText": "Neem 1 minuut om rustig te ademen. Volg het ritme van de timer.",
+    "buttonText": "Deel deze oefening"
+  },
+  "footer": {
+    "warning": "Stop bij duizeligheid, tintelingen of druk op je borst. Zoek medische hulp als de druk op je borst aanhoudt.",
+    "labels": [
+      "Technieken",
+      "Gidsen",
+      "App",
+      "Over deze site",
+      "Over de oprichter",
+      "Insluiten",
+      "Privacy"
+    ]
+  }
+}

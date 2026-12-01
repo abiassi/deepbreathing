@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "title": "Support och hjälp | Deep Breathing Exercises",
+    "description": "Behöver du support för Deep Breathing Exercises? Kontakta oss om du har frågor om appen, ditt konto eller hur du raderar dina uppgifter.",
+    "socialTitle": "Support och hjälp | Deep Breathing Exercises",
+    "socialDescription": "Få hjälp med Deep Breathing Exercises.",
+    "twitterTitle": "Support och hjälp | Deep Breathing Exercises",
+    "twitterDescription": "Få hjälp med Deep Breathing Exercises.",
+    "imageAlt": "Support"
+  },
+  "breadcrumb": {
+    "home": "Hem",
+    "current": "Support"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Support för Deep Breathing Exercises",
+    "intro": "Kontakta oss om du har frågor om appen, ditt konto eller dina uppgifter. Vi hjälper dig gärna."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "emailBefore": "Mejla oss på",
+    "emailAddress": "support@deepbreathingexercises.com",
+    "emailAfter": "så svarar vi inom en arbetsdag.",
+    "teamBefore": "Du kan också kontakta oss via",
+    "darkmatterLabel": "Amorim Abiassi Ferreira"
+  },
+  "commonQuestions": {
+    "title": "Vanliga frågor",
+    "account": {
+      "question": "Behöver jag ett konto?",
+      "answer": "Nej. Appen fungerar utan konto. Pass, statistik och inställningar sparas på din enhet. Skapa ett konto om du vill synkronisera uppgifterna mellan flera enheter."
+    },
+    "deletion": {
+      "question": "Hur raderar jag mitt konto?",
+      "beforeAction": "Öppna kontomenyn i appen. På webbplatsen öppnar du Min andningsstatistik och rullar längst ned. Välj sedan",
+      "action": "Radera konto.",
+      "afterAction": "Vi mejlar en bekräftelselänk. Kontot och synkroniserade övningsdata raderas permanent först när du bekräftar via länken."
+    },
+    "data": {
+      "question": "Delar ni uppgifter om mina andningspass?",
+      "bodyBeforeLink": "Nej. Passen sparas på din enhet. Om du skapar ett konto synkroniseras passens statistik till våra servrar, så att den finns på alla dina enheter. Vi säljer inga uppgifter. Läs vår",
+      "linkLabel": "integritetspolicy",
+      "bodyAfterLink": "för mer information."
+    },
+    "audio": {
+      "question": "Varför fortsätter ljudet när jag låser skärmen?",
+      "answer": "Ljudsignalerna fortsätter så att du kan öva med slutna ögon och telefonen i fickan. Du kan stänga av ljudet i appens inställningar."
+    },
+    "medical": {
+      "question": "Är det här en medicinsk app?",
+      "answer": "Nej. Deep Breathing Exercises erbjuder guidade pass med etablerade andningstekniker. Appen är ingen medicinteknisk produkt och ställer inga diagnoser, behandlar inga sjukdomar och förebygger inga besvär. Kontakta vården innan du börjar med en ny andningsövning om du har en sjukdom eller ett hälsobesvär."
+    }
+  },
+  "safety": {
+    "title": "Säkerhetsråd för Wim Hof-andning",
+    "body": "Wim Hof-andning innebär avsiktlig hyperventilation och andhållning. Håll aldrig andan i eller nära vatten när du övar. Avbryt om du blir yr eller känner dig svimfärdig. Rådgör med läkare innan du börjar om du har en hjärt-, kärl- eller lungsjukdom eller är gravid."
+  },
+  "backLink": "Tillbaka till andningsguiden →"
+}

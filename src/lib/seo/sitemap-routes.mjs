@@ -11,6 +11,8 @@ const { locales } = process.env.NEXT_RUNTIME
       path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../i18n/locales.json'),
       'utf8',
     ));
+const defaultLocaleEntry = locales.find(({ routePrefix }) => !routePrefix);
+const DEFAULT_HREFLANG = defaultLocaleEntry?.hreflang || 'en';
 const translatedLocales = locales.filter(({ routePrefix }) => routePrefix);
 
 // Internal/branding pages are noindexed; listing them in the sitemap sends
@@ -24,7 +26,7 @@ export const DEFAULT_EXCLUDED_ROUTES = [
 ];
 export const DEFAULT_LOCALE_PREFIXES = [];
 export const EDGE_PROXY_LOCALE_PREFIXES = translatedLocales
-  .filter(({ nativePublicationDefault }) => nativePublicationDefault)
+  .filter(({ source }) => source === 'legacy-catalog')
   .map(({ routePrefix }) => routePrefix);
 // Routes that should only exist in English. The mass-translate proxy
 // rewrites anchor hrefs on localized paths, which would mangle the
@@ -172,7 +174,7 @@ export function buildSitemapEntries({
     if (EN_ONLY_ROUTES.has(canonicalRoute)) return undefined;
     const enUrl = canonicalRoute === '/' ? siteUrl : `${siteUrl}${canonicalRoute}`;
     const languages = {
-      'en-US': enUrl,
+      [DEFAULT_HREFLANG]: enUrl,
       'x-default': enUrl,
     };
     for (const prefix of normalizedLocalePrefixes) {

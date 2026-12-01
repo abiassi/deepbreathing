@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "title": "Sospiro fisiologico durante un attacco di panico: guida di 30 s",
+    "description": "Sospiro fisiologico per attacco di panico: 1-3 respiri (30 secondi) con la tecnica studiata a Stanford. Prova ora il timer gratuito.",
+    "socialTitle": "Respirazione durante un attacco di panico: una guida di 30 secondi",
+    "socialDescription": "La tecnica di respirazione più rapida per calmare un attacco di panico. Bastano 1-3 respiri (30 secondi). Studiata a Stanford, con timer gratuito.",
+    "twitterTitle": "Sospiro fisiologico durante un attacco di panico: guida di 30 secondi",
+    "twitterDescription": "La tecnica di respirazione di Stanford per calmare rapidamente il panico. Bastano 1-3 respiri. Prova ora il timer gratuito.",
+    "imageAlt": "Tecnica di respirazione per calmare un attacco di panico in 30 secondi"
+  },
+  "runtime": {
+    "modeDisplayName": "Sospiro fisiologico"
+  },
+  "schema": {
+    "breadcrumbHome": "Pagina iniziale",
+    "breadcrumbCurrent": "Sospiro fisiologico per un attacco di panico",
+    "articleHeadline": "Respirazione durante un attacco di panico: una guida di 30 secondi",
+    "articleDescription": "Il sospiro fisiologico è il modo più rapido per calmare un attacco di panico: bastano 1-3 respiri. La tecnica è stata studiata dal dottor Andrew Huberman a Stanford.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Qual è la tecnica di respirazione migliore per un attacco di panico?",
+        "answer": "Durante un attacco di panico puoi provare 1-3 sospiri delicati (circa 30 secondi). Inspira dal naso, aggiungi un secondo sorso d’aria più piccolo, poi espira lentamente. Se ti mette a disagio, salta la seconda inspirazione o torna al tuo ritmo abituale."
+      },
+      {
+        "question": "Perché il sospiro fisiologico funziona contro gli attacchi di panico?",
+        "answer": "Il sospiro contribuisce a riespandere gli alveoli, le piccole sacche d’aria dei polmoni. Durante un episodio di panico, seguire un’espirazione lenta può anche dare un punto su cui concentrarsi. La sensazione di non avere abbastanza aria può avere più cause: se il sintomo è grave o nuovo per te, chiedi assistenza medica."
+      },
+      {
+        "question": "Quanti sospiri fisiologici dovrei fare durante un attacco di panico?",
+        "answer": "Se ti è comodo, inizia con 1-3 sospiri delicati (circa 30 secondi). Poi torna a respirare normalmente. Non occorre aggiungere altri 3-5 sospiri o continuare finché il panico passa. Fermati se ti gira la testa o se il disagio aumenta."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Caricamento dell'esercizio di respirazione"
+  },
+  "hero": {
+    "eyebrow": "SOLLIEVO DAL PANICO",
+    "title": "Sospiro fisiologico per un attacco di panico",
+    "intro": "Stai avendo un attacco di panico? Il sospiro fisiologico è il modo più rapido per calmarlo. Bastano 1-3 respiri. Inspira due volte in fretta dal naso, poi espira a lungo. Premi Avvia e segui l'animazione."
+  },
+  "updated": "Ultimo aggiornamento: 27 gennaio 2026",
+  "urgentProtocol": {
+    "title": "Se stai avendo un attacco di panico:",
+    "items": [
+      {
+        "title": "Inspira dal naso",
+        "detail": "(riempi i polmoni)"
+      },
+      {
+        "title": "Inspira di nuovo",
+        "detail": "(una breve inspirazione per riempire del tutto i polmoni)"
+      },
+      {
+        "title": "Espira lentamente dalla bocca",
+        "detail": "(lascia uscire tutta l'aria, senza sforzo)"
+      },
+      {
+        "title": "Ripeti 1-3 volte",
+        "detail": "finché avverti più calma"
+      }
+    ],
+    "action": "Apri il timer guidato →"
+  },
+  "prose": {
+    "title": "Perché il sospiro fisiologico calma il panico così in fretta",
+    "paragraphs": [
+      {
+        "before": "Durante un attacco di panico il corpo reagisce come se dovesse attaccare o fuggire. Il cuore accelera, manca il fiato e sembra di perdere il controllo. Di solito le tecniche di respirazione richiedono qualche minuto per agire, ma quando sei nel panico hai bisogno di sollievo",
+        "emphasis": "subito",
+        "after": "."
+      },
+      {
+        "before": "Il sospiro fisiologico funziona in pochi secondi perché agisce sui",
+        "strong": "due cambiamenti fisici",
+        "after": "che avvengono nel corpo durante il panico:"
+      },
+      {
+        "text": "Il dottor Andrew Huberman di Stanford ha fatto conoscere questa tecnica dopo che gli studi ne hanno mostrato la maggiore efficacia rispetto alla meditazione nel ridurre lo stress in fretta. È un meccanismo naturale del corpo che puoi attivare volontariamente."
+      }
+    ],
+    "bullets": [
+      {
+        "label": "Il ruolo degli alveoli:",
+        "body": "La doppia inspirazione aiuta a riespandere gli alveoli meno ventilati. Basta un piccolo sorso d’aria: non serve riempire i polmoni al massimo."
+      },
+      {
+        "label": "Sistema nervoso iperattivo:",
+        "body": "Espirare piano ti dà un gesto da seguire quando ti senti sopraffatto. Puoi tornare al tuo ritmo abituale in qualsiasi momento."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Cosa fare durante un attacco di panico, passo per passo",
+    "steps": [
+      {
+        "title": "Interrompi quello che stai facendo",
+        "body": "Se puoi, siediti. Puoi usare la tecnica anche in piedi o mentre cammini."
+      },
+      {
+        "title": "Prima inspirazione dal naso",
+        "body": "Riempi i polmoni all'80-90% circa. Lascia che l'addome si espanda."
+      },
+      {
+        "title": "Seconda inspirazione, più breve",
+        "body": "Senza espirare, inspira di nuovo dal naso per riempire del tutto i polmoni."
+      },
+      {
+        "title": "Espira lentamente e a lungo dalla bocca",
+        "body": "Lascia uscire tutta l'aria piano, in circa 6-10 secondi. È questa fase che favorisce la calma."
+      },
+      {
+        "title": "Ripeti 1-3 volte",
+        "body": "Molte persone provano sollievo dopo 1-2 sospiri. Puoi continuare se ne senti il bisogno."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Qual è la tecnica di respirazione migliore per un attacco di panico?",
+        "answer": "Durante un attacco di panico puoi provare 1-3 sospiri delicati (circa 30 secondi). Inspira dal naso, aggiungi un secondo sorso d’aria più piccolo, poi espira lentamente. Se ti mette a disagio, salta la seconda inspirazione o torna al tuo ritmo abituale."
+      },
+      {
+        "question": "Perché il sospiro fisiologico funziona contro gli attacchi di panico?",
+        "answer": "Il sospiro contribuisce a riespandere gli alveoli, le piccole sacche d’aria dei polmoni. Durante un episodio di panico, seguire un’espirazione lenta può anche dare un punto su cui concentrarsi. La sensazione di non avere abbastanza aria può avere più cause: se il sintomo è grave o nuovo per te, chiedi assistenza medica."
+      },
+      {
+        "question": "Quanti sospiri fisiologici dovrei fare durante un attacco di panico?",
+        "answer": "Se ti è comodo, inizia con 1-3 sospiri delicati (circa 30 secondi). Poi torna a respirare normalmente. Non occorre aggiungere altri 3-5 sospiri o continuare finché il panico passa. Fermati se ti gira la testa o se il disagio aumenta."
+      }
+    ]
+  },
+  "related": {
+    "label": "Guide correlate",
+    "cards": [
+      {
+        "title": "Guida agli attacchi di panico",
+        "body": "Guida completa alla respirazione per gli attacchi di panico",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Sospiro fisiologico",
+        "body": "Guida completa alla tecnica della doppia inspirazione",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Sollievo dall'ansia",
+        "body": "Tecniche di respirazione per l'ansia di tutti i giorni",
+        "action": "Scopri di più →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Se gli attacchi di panico sono frequenti o interferiscono con la vita quotidiana, consulta un professionista sanitario. Questa tecnica aiuta a gestire i sintomi e va usata come complemento alle cure.",
+    "links": [
+      "Tecniche",
+      "Guide",
+      "App",
+      "Chi siamo",
+      "Chi è Abi",
+      "Widget"
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Andningsövningar inför operation | Gratis timer",
+    "description": "Prova andningsövningar inför operationen. Följ vår gratis timer för fyrkantsandning i 2 minuter för att lugna nerverna före ingreppet.",
+    "socialTitle": "Andningsövningar inför operation för att dämpa oro",
+    "socialDescription": "Dämpa oro inför operation med andningsövningar som används på sjukhus världen över. Förbered dig med den kostnadsfria timern.",
+    "twitterTitle": "Andningsövningar inför operation för att dämpa oro",
+    "twitterDescription": "Prova andningsövningar som rekommenderas på sjukhus för att lugna nerverna före operation. Använd den kostnadsfria timern i väntrummet.",
+    "imageAlt": "Andningsövningar inför operation, lugna nerverna"
+  },
+  "runtime": {
+    "modeDisplayName": "Fyrkantsandning"
+  },
+  "schema": {
+    "breadcrumbHome": "Hem",
+    "breadcrumbCurrent": "Andningsövningar inför operation",
+    "articleHeadline": "Andningsövningar inför operation för att dämpa oro",
+    "articleDescription": "De här andningsövningarna används på sjukhus för att lindra oro inför operation. Fyrkantsandning kan hjälpa dig att känna dig lugnare och mer förberedd inför ingreppet.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Vilka andningsövningar hjälper inför en operation?",
+        "answer": "Fyrkantsandning (4-4-4-4) passar bra före en operation eftersom den kan dämpa oro utan att göra dig dåsig. Andas in och räkna till 4, håll andan till 4, andas ut till 4 och håll andan igen till 4. Gör det i 5-10 minuter i väntrummet eller på den förberedande avdelningen. Många sjukhus visar patienter den här tekniken inför ingrepp."
+      },
+      {
+        "question": "När ska jag börja med andningsövningar inför operationen?",
+        "answer": "Börja öva 2-3 dagar före operationen, så känns tekniken mer naturlig. På operationsdagen kan du göra övningen i 5-10 minuter hemma innan du går och sedan igen i väntrummet. Fortsätt tills personalen tar med dig till den förberedande avdelningen. Den lugnande effekten varar i 15-30 minuter."
+      },
+      {
+        "question": "Kan jag göra andningsövningar när personalen förbereder mig?",
+        "answer": "Ja. Berätta för sjuksköterskan att du gärna vill göra en andningsövning. Öva lugnt och tyst när du ligger på britsen eller sitter på en stol. Om du har dropp, håll den armen stilla och fokusera på magandning."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Laddar andningsövningen"
+  },
+  "hero": {
+    "eyebrow": "LUGN INFÖR OPERATION",
+    "title": "Andningsövningar inför operation",
+    "intro": "Nervös inför ett ingrepp? De här andningsövningarna används på sjukhus och kan dämpa oro inför operation på 2-5 minuter. Öva nu och använd dem i väntrummet på operationsdagen."
+  },
+  "updated": "Senast uppdaterad den 27 januari 2026",
+  "starterGrid": {
+    "starter": {
+      "title": "Andningstimer inför operation",
+      "body": "Fyrkantsandning kan dämpa oro utan att göra dig dåsig, vilket passar bra före ett ingrepp.",
+      "primaryAction": "Öppna timern för fyrkantsandning",
+      "secondaryAction": "Varva ner snabbt (30 s)"
+    },
+    "protocol": {
+      "title": "Övning på operationsdagen",
+      "items": [
+        {
+          "label": "Hemma:",
+          "body": "5-10 minuter innan du går"
+        },
+        {
+          "label": "I väntrummet:",
+          "body": "5-10 minuter medan du väntar"
+        },
+        {
+          "label": "Medan personalen förbereder dig:",
+          "body": "Andas lugnt tills personalen är redo"
+        },
+        {
+          "label": "Mönster:",
+          "body": "Fyrkantsandning (4 s in, 4 s håll, 4 s ut, 4 s håll)"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Därför kan andningsövningar hjälpa inför operation",
+    "paragraphs": [
+      {
+        "text": "Att känna oro inför en operation är vanligt. Studier visar att 60-80 % av patienterna känner stark oro före ett ingrepp. Nervsystemet uppfattar operationen som ett hot. Då kan samma kamp- och flyktreaktion som hjälpte våra förfäder att överleva faror sätta i gång."
+      },
+      {
+        "before": "Andningsövningar kan hjälpa eftersom de",
+        "strong": "dämpar stressreaktionen",
+        "after": ". Långsam, kontrollerad andning aktiverar det parasympatiska nervsystemet, som hjälper kroppen att vila och matsmältning maten. Pulsen och blodtrycket sjunker och nivåerna av stresshormoner som kortisol och adrenalin minskar."
+      },
+      {
+        "text": "Studier visar att patienter som gör andningsövningar före operation uppger mindre oro, behöver mindre lugnande läkemedel och ofta beskriver en bättre upplevelse. Många sjukhus använder nu andningsövningar som en del av förberedelserna."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Andningsövningar före operationen",
+    "cards": [
+      {
+        "title": "2-3 dagar före operationen",
+        "body": "Öva fyrkantsandning i 5 minuter två gånger om dagen. Då känns rytmen mer naturlig på operationsdagen."
+      },
+      {
+        "title": "På operationsdagens morgon",
+        "body": "Gör 5-10 minuters fyrkantsandning hemma innan du går. Ge dig tid att göra dig i ordning. Stressa inte iväg."
+      },
+      {
+        "title": "I väntrummet",
+        "body": "Använd timern i mobilen med hörlurar om du vill, eller räkna tyst i huvudet. Andas lugnt i 5-10 minuter medan du väntar."
+      },
+      {
+        "title": "Medan personalen förbereder dig",
+        "body": "Berätta för sjuksköterskan att du vill göra andningsövningar. Fortsätt att andas försiktigt tills personalen är redo."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Fyrkantsandning på operationsdagen",
+    "steps": [
+      {
+        "title": "Sätt eller lägg dig bekvämt",
+        "body": "Sitt på en stol eller lägg dig ner. Sänk axlarna och slappna av i käken."
+      },
+      {
+        "title": "Andas in långsamt medan du räknar till 4",
+        "body": "Andas genom näsan och låt magen höjas mjukt."
+      },
+      {
+        "title": "Håll andan medan du räknar till 4",
+        "body": "Slappna av i kroppen. Om det känns länge att räkna till 4 kan du prova 3."
+      },
+      {
+        "title": "Andas ut långsamt medan du räknar till 4",
+        "body": "Andas ut genom näsan eller munnen och låt spänningen släppa."
+      },
+      {
+        "title": "Pausa efter utandningen och räkna till 4",
+        "body": "Gör en paus innan du andas in igen. Låt kroppen vara avslappnad."
+      },
+      {
+        "title": "Upprepa i 5-10 minuter",
+        "body": "Fortsätt tills du märker att du blir lugnare. Du behöver inte skynda dig."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "items": [
+      {
+        "question": "Vilka andningsövningar hjälper inför en operation?",
+        "answer": "Fyrkantsandning (4-4-4-4) passar bra före en operation eftersom den kan dämpa oro utan att göra dig dåsig. Andas in och räkna till 4, håll andan till 4, andas ut till 4 och håll andan igen till 4. Gör det i 5-10 minuter i väntrummet eller på den förberedande avdelningen. Många sjukhus visar patienter den här tekniken inför ingrepp."
+      },
+      {
+        "question": "När ska jag börja med andningsövningar inför operationen?",
+        "answer": "Börja öva 2-3 dagar före operationen, så känns tekniken mer naturlig. På operationsdagen kan du göra övningen i 5-10 minuter hemma innan du går och sedan igen i väntrummet. Fortsätt tills personalen tar med dig till den förberedande avdelningen."
+      },
+      {
+        "question": "Kan jag göra andningsövningar när personalen förbereder mig?",
+        "answer": "Ja. Berätta för sjuksköterskan att du gärna vill göra en andningsövning. Öva lugnt och tyst när du ligger på britsen eller sitter på en stol."
+      }
+    ]
+  },
+  "related": {
+    "label": "Relaterade guider",
+    "cards": [
+      {
+        "title": "Vid ångest",
+        "body": "Andningstekniker vid ångest i olika situationer",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Guide till fyrkantsandning",
+        "body": "En komplett guide till tekniken 4-4-4-4",
+        "action": "Läs mer →"
+      },
+      {
+        "title": "Varva ner snabbt (30 s)",
+        "body": "En snabb teknik när oron plötsligt stiger",
+        "action": "Läs mer →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Följ alltid vårdpersonalens instruktioner inför operationen. Andningsövningarna kan komplettera vården men ersätter den inte.",
+    "links": [
+      "Andningstekniker",
+      "Guider",
+      "App",
+      "Om webbplatsen",
+      "Om Abi",
+      "Bädda in"
+    ]
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "locale": "it-it",
+  "routes": {
+    "/": {
+      "primaryKeyword": "esercizi di respirazione",
+      "secondaryKeywords": [
+        "esercizi di respirazione profonda",
+        "esercizi di respirazione per rilassarsi"
+      ],
+      "notes": "Sessione guidata di uso generale."
+    },
+    "/1-minute-breathing-exercise": {
+      "primaryKeyword": "esercizio di respirazione di 1 minuto",
+      "secondaryKeywords": [
+        "respirazione guidata 1 minuto",
+        "respirazione di 1 minuto per rilassarsi"
+      ],
+      "notes": "Sessione breve da avviare subito."
+    },
+    "/2-minute-breathing-exercise": {
+      "primaryKeyword": "esercizio di respirazione di 2 minuti",
+      "secondaryKeywords": [
+        "respirazione guidata 2 minuti",
+        "pausa di respirazione di 2 minuti"
+      ],
+      "notes": "Pausa guidata di due minuti."
+    },
+    "/4-7-8-breathing-for-insomnia": {
+      "primaryKeyword": "respirazione 4-7-8 per l’insonnia",
+      "secondaryKeywords": [
+        "tecnica 478 insonnia",
+        "tecnica 4-7-8 per addormentarsi"
+      ],
+      "notes": "Guida dedicata alla difficoltà di addormentarsi."
+    },
+    "/4-7-8-breathing-timer": {
+      "primaryKeyword": "timer respirazione 4-7-8",
+      "secondaryKeywords": [
+        "timer 478 online",
+        "timer online per la respirazione 4-7-8"
+      ],
+      "notes": "Ricerca di un timer da usare subito."
+    },
+    "/5-minute-breathing-exercise": {
+      "primaryKeyword": "respirazione guidata 5 minuti",
+      "secondaryKeywords": [
+        "esercizio di respirazione di 5 minuti",
+        "respirazione di 5 minuti per rilassarsi"
+      ],
+      "notes": "Sessione di rilassamento di cinque minuti."
+    },
+    "/about": {
+      "primaryKeyword": "Deep Breathing Exercises chi siamo",
+      "secondaryKeywords": [
+        "progetto Deep Breathing Exercises"
+      ],
+      "notes": "Ricerca sul progetto."
+    },
+    "/about/abi": {
+      "primaryKeyword": "fondatore Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "chi ha creato Deep Breathing Exercises"
+      ],
+      "notes": "Ricerca sulla persona che ha fondato il sito."
+    },
+    "/about/editorial-policy": {
+      "primaryKeyword": "politica editoriale Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "criteri editoriali Deep Breathing Exercises"
+      ],
+      "notes": "Ricerca sui criteri e sulla revisione dei contenuti."
+    },
+    "/box-breathing-app": {
+      "primaryKeyword": "app respirazione quadrata",
+      "secondaryKeywords": [
+        "app box breathing",
+        "box breathing app online",
+        "box breathing app free"
+      ],
+      "notes": "Le ricerche usano anche il nome inglese. Evidenziare il timer web gratuito 4-4-4-4, accessibile senza download."
+    },
+    "/box-breathing-before-presentation": {
+      "primaryKeyword": "respirazione quadrata prima di una presentazione",
+      "secondaryKeywords": [
+        "box breathing prima di parlare in pubblico"
+      ],
+      "notes": "Combina tecnica e momento d’uso."
+    },
+    "/breathe": {
+      "primaryKeyword": "tecniche di respirazione",
+      "secondaryKeywords": [
+        "tipi di respirazione guidata",
+        "tecniche di respirazione profonda",
+        "tecniche di respirazione per rilassarsi"
+      ],
+      "notes": "Indice delle tecniche."
+    },
+    "/breathe/4-7-8": {
+      "primaryKeyword": "respirazione 4-7-8",
+      "secondaryKeywords": [
+        "tecnica 478",
+        "respirazione 4 7 8 come funziona",
+        "respirazione 4 7 8 quanti cicli"
+      ],
+      "notes": "Tecnica di Weil e pratica guidata."
+    },
+    "/breathe/9d-breathwork": {
+      "primaryKeyword": "9D Breathwork",
+      "secondaryKeywords": [
+        "9D Breathwork cos’è",
+        "9D Breathwork audio",
+        "9D Breathwork costo"
+      ],
+      "notes": "Mantenere il nome 9D Breathwork. Rispondere alle ricerche sul formato, sull’audio e sui costi della sessione."
+    },
+    "/breathe/belly": {
+      "primaryKeyword": "respirazione diaframmatica",
+      "secondaryKeywords": [
+        "respirazione addominale",
+        "respirazione diaframmatica esercizi",
+        "respirazione diaframmatica come si fa"
+      ],
+      "notes": "Usare respirazione diaframmatica nel titolo e nell’H1, con respirazione addominale come variante."
+    },
+    "/breathe/box": {
+      "primaryKeyword": "respirazione quadrata",
+      "secondaryKeywords": [
+        "box breathing",
+        "respirazione quadrata guidata",
+        "respirazione quadrata come si fa"
+      ],
+      "notes": "Tecnica 4-4-4-4 con guida visiva."
+    },
+    "/breathe/breath-of-fire": {
+      "primaryKeyword": "respiro di fuoco",
+      "secondaryKeywords": [
+        "respirazione di fuoco Kundalini",
+        "respiro di fuoco Kundalini",
+        "respiro di fuoco come si fa"
+      ],
+      "notes": "Esercizio Kundalini, con Kapalabhati come termine correlato."
+    },
+    "/breathe/buteyko": {
+      "primaryKeyword": "metodo Buteyko",
+      "secondaryKeywords": [
+        "respirazione Buteyko",
+        "metodo Buteyko esercizi",
+        "metodo Buteyko respirazione"
+      ],
+      "notes": "Usare il nome del metodo e dare rilievo agli esercizi di respirazione nasale leggera."
+    },
+    "/breathe/coherent": {
+      "primaryKeyword": "respirazione coerente",
+      "secondaryKeywords": [
+        "coerenza cardiaca",
+        "coerenza cardiaca esercizi",
+        "respirazione risonante"
+      ],
+      "notes": "Tecnica guidata a 5–6 respiri al minuto."
+    },
+    "/breathe/hope-cartel-9d-breathwork": {
+      "primaryKeyword": "Hope Cartel 9D Breathwork",
+      "secondaryKeywords": [
+        "Hope Cartel 9D Breathwork recensioni",
+        "Hope Cartel 9D Breathwork prezzi",
+        "Hope Cartel 9D Breathwork price"
+      ],
+      "notes": "Ricerca del marchio. Le proposte includono prezzi e località. La guida risponde su recensioni, costi e cosa aspettarsi."
+    },
+    "/breathe/nadi-shodhana": {
+      "primaryKeyword": "respirazione a narici alternate",
+      "secondaryKeywords": [
+        "Nadi Shodhana",
+        "respirazione a narici alternate Nadi Shodhana"
+      ],
+      "notes": "Usare il nome italiano e quello sanscrito."
+    },
+    "/breathe/physiological-sigh": {
+      "primaryKeyword": "sospiro fisiologico",
+      "secondaryKeywords": [
+        "sospiro ciclico",
+        "sospiro fisiologico Huberman"
+      ],
+      "notes": "Tecnica del doppio inspiro, con il sospiro ciclico come pratica ripetuta correlata."
+    },
+    "/breathe/pursed-lip": {
+      "primaryKeyword": "respirazione a labbra socchiuse",
+      "secondaryKeywords": [
+        "respirazione a labbra serrate"
+      ],
+      "notes": "Tecnica di espirazione a labbra socchiuse."
+    },
+    "/breathe/tummo": {
+      "primaryKeyword": "respirazione del Tummo",
+      "secondaryKeywords": [
+        "respirazione Tummo",
+        "tecnica Tummo",
+        "Tummo tecnica di respirazione",
+        "tecnica tibetana Tummo"
+      ],
+      "notes": "La variante con “del” compare nei suggerimenti. Presentare la tecnica tibetana del fuoco interiore con il timer guidato."
+    },
+    "/breathe/ujjayi": {
+      "primaryKeyword": "respirazione Ujjayi",
+      "secondaryKeywords": [
+        "respiro dell’oceano",
+        "respirazione Ujjayi pranayama"
+      ],
+      "notes": "Tecnica yogica e nome descrittivo."
+    },
+    "/breathe/wim-hof": {
+      "primaryKeyword": "metodo Wim Hof",
+      "secondaryKeywords": [
+        "respirazione Wim Hof",
+        "metodo Wim Hof respirazione",
+        "respirazione guidata del metodo Wim Hof"
+      ],
+      "notes": "Il nome del metodo è la ricerca principale. Le varianti sulla respirazione precisano l’intento della pratica guidata in tre cicli."
+    },
+    "/breathing-app": {
+      "primaryKeyword": "app per esercizi di respirazione",
+      "secondaryKeywords": [
+        "app respirazione gratis",
+        "app gratuita per la respirazione guidata"
+      ],
+      "notes": "Le ricerche includono “app respirazione gratis”. Evidenziare l’uso gratuito nel browser senza download."
+    },
+    "/breathing-exercises-before-surgery": {
+      "primaryKeyword": "esercizi di respirazione prima di un intervento",
+      "secondaryKeywords": [
+        "respirazione per ansia preoperatoria"
+      ],
+      "notes": "Rilassamento per l’ansia preoperatoria."
+    },
+    "/breathing-exercises-for-labor": {
+      "primaryKeyword": "esercizi di respirazione durante il travaglio",
+      "secondaryKeywords": [
+        "esercizi di respirazione per il travaglio",
+        "come respirare durante le contrazioni"
+      ],
+      "notes": "Guida pratica per le contrazioni."
+    },
+    "/breathing-visualizer": {
+      "primaryKeyword": "respirazione guidata online",
+      "secondaryKeywords": [
+        "visualizzatore di respirazione",
+        "timer respirazione",
+        "timer visivo per respirare"
+      ],
+      "notes": "Le proposte per “respirazione guidata” indicano l’intento di pratica. Usare “visualizzatore di respirazione” per descrivere lo strumento interattivo."
+    },
+    "/coherent-breathing-app": {
+      "primaryKeyword": "app coerenza cardiaca",
+      "secondaryKeywords": [
+        "app respirazione coerente",
+        "coerenza cardiaca app gratis"
+      ],
+      "notes": "Le proposte includono “coerenza cardiaca app gratis”. Evidenziare il ritmo lento guidato e l’uso immediato nel browser."
+    },
+    "/embed": {
+      "primaryKeyword": "widget di respirazione per sito web",
+      "secondaryKeywords": [
+        "widget respirazione da incorporare"
+      ],
+      "notes": "Ricerca di un esercizio incorporabile."
+    },
+    "/for": {
+      "primaryKeyword": "esercizi di respirazione per obiettivo",
+      "secondaryKeywords": [
+        "guide agli esercizi di respirazione"
+      ],
+      "notes": "Indice delle guide per esigenze diverse."
+    },
+    "/for/anxiety": {
+      "primaryKeyword": "esercizi di respirazione per l’ansia",
+      "secondaryKeywords": [
+        "respirazione quadrata per l’ansia",
+        "esercizi di respirazione per gestire l’ansia"
+      ],
+      "notes": "Guida all’uso della respirazione quadrata nei momenti di ansia."
+    },
+    "/for/athletes": {
+      "primaryKeyword": "respirazione per il recupero sportivo",
+      "secondaryKeywords": [
+        "respirazione tra le serie"
+      ],
+      "notes": "Recupero tra le serie con il sospiro fisiologico."
+    },
+    "/for/focus": {
+      "primaryKeyword": "respirazione per la concentrazione",
+      "secondaryKeywords": [
+        "respirazione coerente per concentrarsi",
+        "respirazione per aumentare la concentrazione"
+      ],
+      "notes": "Esercizio di respirazione coerente mirato all’attenzione."
+    },
+    "/for/high-blood-pressure": {
+      "primaryKeyword": "esercizi di respirazione per la pressione alta",
+      "secondaryKeywords": [
+        "respirazione 4-7-8 pressione alta"
+      ],
+      "notes": "Ricerca informativa sull’ipertensione con riferimento al ritmo 4-7-8."
+    },
+    "/for/holiday-stress": {
+      "primaryKeyword": "respirazione per lo stress delle feste",
+      "secondaryKeywords": [
+        "stress natalizio esercizi di respirazione"
+      ],
+      "notes": "Guida al sospiro fisiologico nei momenti di stress."
+    },
+    "/for/huberman": {
+      "primaryKeyword": "Huberman respirazione",
+      "secondaryKeywords": [
+        "esercizi di respirazione Huberman",
+        "protocolli di respirazione Huberman",
+        "Andrew Huberman respirazione",
+        "sospiro fisiologico Huberman"
+      ],
+      "notes": "Le proposte usano il nome di Huberman accanto a “respirazione”. Presentare tutti e sei i protocolli, incluso il sospiro fisiologico."
+    },
+    "/for/kids": {
+      "primaryKeyword": "esercizi di respirazione per bambini",
+      "secondaryKeywords": [
+        "respirazione profonda per bambini",
+        "respirazione guidata per bambini"
+      ],
+      "notes": "Esercizi guidati e semplici per bambini."
+    },
+    "/for/lung-capacity": {
+      "primaryKeyword": "esercizi per aumentare la capacità polmonare",
+      "secondaryKeywords": [
+        "esercizi di respirazione per i polmoni",
+        "esercizi respiratori per aumentare la capacità polmonare"
+      ],
+      "notes": "Intento di allenamento respiratorio."
+    },
+    "/for/meditation": {
+      "primaryKeyword": "respirazione per meditare",
+      "secondaryKeywords": [
+        "respirazione per meditazione principianti"
+      ],
+      "notes": "Primo esercizio di respirazione coerente per chi inizia."
+    },
+    "/for/panic-attacks": {
+      "primaryKeyword": "respirazione per attacchi di panico",
+      "secondaryKeywords": [
+        "esercizi di respirazione per attacchi di panico",
+        "respirazione per calmare gli attacchi di panico"
+      ],
+      "notes": "Guida sul panico e sull’uso del sospiro fisiologico."
+    },
+    "/for/pranayama": {
+      "primaryKeyword": "pranayama",
+      "secondaryKeywords": [
+        "respirazione yoga",
+        "pranayama yoga",
+        "pranayama significato"
+      ],
+      "notes": "Guida generale alla respirazione yogica."
+    },
+    "/for/pregnancy": {
+      "primaryKeyword": "esercizi di respirazione in gravidanza",
+      "secondaryKeywords": [
+        "respirazione per ansia in gravidanza",
+        "esercizi di respirazione e rilassamento in gravidanza"
+      ],
+      "notes": "Rilassamento e preparazione al parto."
+    },
+    "/for/public-speaking": {
+      "primaryKeyword": "esercizi di respirazione per parlare in pubblico",
+      "secondaryKeywords": [
+        "respirazione per ansia da palcoscenico"
+      ],
+      "notes": "Guida generale alla gestione della tensione prima di parlare."
+    },
+    "/for/running": {
+      "primaryKeyword": "respirazione per la corsa",
+      "secondaryKeywords": [
+        "respirazione per il dolore al fianco durante la corsa",
+        "tecniche di respirazione per la corsa"
+      ],
+      "notes": "Dare rilievo al recupero e alle fitte al fianco."
+    },
+    "/for/singing": {
+      "primaryKeyword": "esercizi di respirazione per cantare",
+      "secondaryKeywords": [
+        "respirazione diaframmatica per il canto"
+      ],
+      "notes": "Sostegno del fiato e controllo vocale."
+    },
+    "/for/sleep": {
+      "primaryKeyword": "respirazione 4-7-8 per dormire",
+      "secondaryKeywords": [
+        "esercizi di respirazione per dormire"
+      ],
+      "notes": "Routine serale generale con tecnica 4-7-8."
+    },
+    "/for/stress": {
+      "primaryKeyword": "esercizi di respirazione per lo stress",
+      "secondaryKeywords": [
+        "respirazione per rilassarsi",
+        "esercizi di respirazione per ridurre lo stress"
+      ],
+      "notes": "Guida al rilassamento nei momenti di stress."
+    },
+    "/for/travel-anxiety": {
+      "primaryKeyword": "esercizi di respirazione per ansia da viaggio",
+      "secondaryKeywords": [
+        "respirazione per la paura di volare"
+      ],
+      "notes": "Guida per voli, spostamenti e ambienti affollati."
+    },
+    "/holiday-breathing-exercises": {
+      "primaryKeyword": "esercizi di respirazione per lo stress natalizio",
+      "secondaryKeywords": [
+        "respirazione guidata durante le feste"
+      ],
+      "notes": "Raccolta di esercizi da praticare durante le feste."
+    },
+    "/physiological-sigh-panic-attack": {
+      "primaryKeyword": "sospiro fisiologico per attacco di panico",
+      "secondaryKeywords": [
+        "tecnica di respirazione durante un attacco di panico"
+      ],
+      "notes": "Esercizio specifico da seguire con il timer."
+    },
+    "/privacy": {
+      "primaryKeyword": "privacy Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "informativa sulla privacy Deep Breathing Exercises"
+      ],
+      "notes": "Ricerca dell’informativa del sito."
+    },
+    "/stats": {
+      "primaryKeyword": "statistiche Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "storico esercizi di respirazione"
+      ],
+      "notes": "Accesso alle statistiche personali di pratica."
+    },
+    "/support": {
+      "primaryKeyword": "assistenza Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "contatti Deep Breathing Exercises"
+      ],
+      "notes": "Accesso al supporto del sito."
+    }
+  }
+}

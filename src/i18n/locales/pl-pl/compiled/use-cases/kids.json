@@ -1,0 +1,237 @@
+{
+  "content": {
+    "slug": "kids",
+    "mode": "Box Breathing",
+    "breathingPageSlug": "box",
+    "hero": {
+      "title": "Ćwiczenia oddechowe dla dzieci",
+      "subtitle": "Proste zabawy oddechowe, które dzieci mogą wypróbować w różnych sytuacjach.",
+      "intro": "Dzieci też czują stres i przeżywają silne emocje. Proste zabawy oddechowe dają im coś konkretnego do zrobienia, gdy są zdenerwowane, przestraszone lub potrzebują chwili spokoju przed snem. Wypróbujcie je razem, gdy dziecko ma ochotę się pobawić."
+    },
+    "meta": {
+      "title": "Ćwiczenia oddechowe dla dzieci | Spokojny oddech",
+      "description": "Ćwiczenia oddechowe dla dzieci od 4. roku życia. Sprawdź proste zabawy oddechowe na chwile złości, lęku i przed snem. Skorzystaj z bezpłatnej animacji.",
+      "ogTitle": "Ćwiczenia oddechowe dla dzieci na wyciszenie",
+      "ogDescription": "Wypróbuj proste zabawy oddechowe na chwile złości, lęku i przed snem. Skorzystaj z bezpłatnej animacji.",
+      "twitterTitle": "Ćwiczenia oddechowe dla dzieci na wyciszenie",
+      "twitterDescription": "Wypróbuj z dzieckiem proste zabawy oddechowe, które mogą pomóc mu się wyciszyć w chwilach złości lub lęku.",
+      "author": "Abi Abiassi",
+      "datePublished": "2026-01-20",
+      "dateModified": "2026-02-25"
+    },
+    "keywords": [
+      "ćwiczenia oddechowe dla dzieci",
+      "uspokój oddech dla dzieci",
+      "techniki oddechowe dla dzieci",
+      "oddech niepokoju dziecka",
+      "ćwiczenia oddechowe dla małych dzieci",
+      "techniki uspokajające dla dzieci",
+      "głębokie oddychanie dla dzieci",
+      "ćwiczenia relaksacyjne dla dzieci"
+    ],
+    "problem": {
+      "heading": "Wielkie emocje, ograniczone narzędzia",
+      "content": "Mózgi dzieci wciąż rozwijają korę przedczołową, część odpowiedzialną za regulację emocji. Kiedy czują się przytłoczeni, przestraszeni lub wściekli, dosłownie brakuje im połączeń neuronowych, aby „po prostu się uspokoić”. To nie jest sprzeciw; to rozwój. Możemy jednak zapewnić im narzędzia, które współpracują z ich biologią i pomogą regulować emocje.",
+      "symptoms": [
+        "Napady złości lub załamania spowodowane drobnymi frustracjami",
+        "Trudności z zasypianiem lub utrzymaniem snu",
+        "Niepokój związany ze szkołą, przyjaciółmi lub nowymi sytuacjami",
+        "Wybuchy złości, które wydają się nieproporcjonalne",
+        "Skargi na bóle brzucha lub głowy (objawy stresu)",
+        "Problemy z przechodzeniem między czynnościami"
+      ]
+    },
+    "solution": {
+      "heading": "Gry oddechowe, które naprawdę działają",
+      "content": "Kluczem do nauczania dzieci ćwiczeń oddechowych jest uczynienie ich zabawnymi i wizualnymi. Abstrakcyjne instrukcje typu „weź głębokie oddechy” nie działają w przypadku dzieci. Potrzebują konkretnych obrazów. „Poczuj zapach kwiatu, zdmuchnij świecę” – daje mózgowi coś, czego może się uchwycić. Techniki te zostały zaprojektowane tak, aby zapadały w pamięć, były wciągające i skuteczne dla dzieci w wieku od 4 lat.",
+      "whyThisPattern": "Dla dzieci polecamy proste oddychanie pudełkowe (3-3-3-3), ponieważ jest łatwe do liczenia, symetryczne (satysfakcjonujące dla młodych umysłów) i skuteczne. Krótka liczba sprawia, że dzieci są zaangażowane i nie czują się przytłoczone. W przypadku bardzo małych dzieci (4-5 lat) upraszczamy zabawę, po prostu „wdech… wydech” i zabawne obrazy."
+    },
+    "science": {
+      "heading": "Dlaczego oddychanie pomaga dzieciom",
+      "points": [
+        {
+          "mechanism": "Aktywuje system uspokajający",
+          "explanation": "Powolne oddychanie aktywuje nerw błędny, który uruchamia przywspółczulny układ nerwowy, naturalny „pedał hamulca” organizmu, który przeciwdziała reakcjom walki lub ucieczki. [Działa to u dzieci tak samo jak u dorosłych](https://doi.org/10.1111/jcpp.12980)."
+        },
+        {
+          "mechanism": "Daje skupienie podczas przytłoczenia",
+          "explanation": "Kiedy emocje biorą górę, liczenie oddechów daje mózgowi coś konkretnego do zrobienia. To przerywa spiralę emocjonalną i angażuje mózg myślący, a nie mózg reaktywny."
+        },
+        {
+          "mechanism": "Tworzy pozytywne skojarzenia",
+          "explanation": "Kiedy ćwiczeń oddechowych uczy się w chwilach spokoju (nie tylko kryzysów), dzieci budują pozytywne skojarzenia. Technika staje się znajomym, pocieszającym narzędziem, a nie czymś narzuconym podczas załamań."
+        },
+        {
+          "mechanism": "Buduje słownictwo emocjonalne",
+          "explanation": "Nauczanie oddychania jako reakcji na emocje pomaga dzieciom rozpoznawać i nazywać swoje uczucia. „Jestem zdenerwowany, więc zajmę się oddychaniem” to ogromny krok rozwojowy."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Przedstaw go w spokojnych chwilach",
+          "instruction": "Nie czekaj na załamanie. Wykonuj ćwiczenia oddechowe, gdy dziecko jest zrelaksowane, na przykład po kąpieli lub przed opowiadaniem. Niech będzie to zabawna gra, a nie narzędzie dyscyplinujące.",
+          "timing": "Regularna praktyka"
+        },
+        {
+          "name": "Używaj obrazów przyjaznych dzieciom",
+          "instruction": "Zamiast „wdech” powiedz „powąchaj kwiat”. Zamiast „wydech” powiedz „zdmuchnij świecę”. Aby oddychać w pudełku, spróbuj „wdychać, jakbyś wąchał pizzę, trzymać tak, jakbyś był pod wodą, wydychać, jakbyś puszczał bańki, poczekaj jak posąg”.",
+          "timing": "Każda instrukcja"
+        },
+        {
+          "name": "W przypadku małych dzieci należy liczyć krótko",
+          "instruction": "Zacznij od odliczania 3 sekund zamiast 4. Bardzo małe dzieci (4-5 lat) mogą liczyć tylko 2 sekundy. W porządku, rytm ma większe znaczenie niż czas trwania.",
+          "timing": "3 zliczenia na fazę"
+        },
+        {
+          "name": "Zrób to wizualnie",
+          "instruction": "Skorzystaj z wizualizatora na tej stronie lub poproś dzieci, aby obserwowały, jak ich brzuch unosi się i opada, a na nim znajduje się pluszowe zwierzę. Wiatraczki, bąbelki i piórka sprawiają, że ćwiczenie wydechu staje się zabawą.",
+          "timing": "Użyj rekwizytów"
+        },
+        {
+          "name": "Ćwiczcie razem",
+          "instruction": "Dzieci uczą się obserwując. Wykonuj oddychanie razem z nimi. Pomaga to również zachować spokój, co pomaga im zachować spokój, współregulacja jest potężna.",
+          "timing": "Każda sesja"
+        },
+        {
+          "name": "Świętuj wysiłek",
+          "instruction": "Chwal próbę, a nie perfekcję. – Oddychałeś. To było odważne! pomaga budować pozytywne skojarzenia, nawet jeśli oddech był nierówny.",
+          "timing": "Po praktyce"
+        }
+      ],
+      "tips": [
+        "Ćwicz, gdy jesteś spokojny, aby zbudować nawyk, zanim będzie potrzebny w kryzysie",
+        "Trzymaj wiatraczek lub różdżkę bąbelkową pod ręką, aby uzyskać wizualną informację zwrotną",
+        "Modeluj oddech samodzielnie, dzieci uczą się poprzez obserwowanie",
+        "Nie zmuszaj się do tego podczas załamań; zaoferuj to jako opcję, a nie polecenie",
+        "Użyj „brzucha kumpli”, pluszowego zwierzaka na brzuchu, który unosi się i opada wraz z oddechem"
+      ]
+    },
+    "references": [
+      {
+        "title": "Głębokie oddychanie dla dzieci: jak nauczyć je technik uspokajających",
+        "source": "Children's Hospital Colorado",
+        "url": "https://www.childrenscolorado.org/conditions-and-advice/parenting/parenting-articles/deep-breathing-for-kids/",
+        "summary": "Przegląd technik oddychania dostosowanych do wieku i ich wpływu na rozwijający się mózg dzieci."
+      },
+      {
+        "title": "Ćwiczenia oddechowe dla dzieci",
+        "source": "Child Mind Institute",
+        "url": "https://childmind.org/article/breathing-exercises-for-kids/",
+        "summary": "Przewodnik ekspercki na temat nauczania dzieci technik oddechowych w celu złagodzenia lęku i regulacji emocji."
+      },
+      {
+        "title": "Czy ćwiczenia oddechowe mogą pomóc dzieciom z lękiem?",
+        "source": "Yale Medicine",
+        "url": "https://www.yalemedicine.org/news/breathing-exercises-for-kids-anxiety",
+        "summary": "Poparty badaniami przegląd wpływu ćwiczeń oddechowych na zdrowie psychiczne dzieci."
+      }
+    ],
+    "video": {
+      "youtubeId": "_mZbzDOpylA",
+      "title": "Ulica Sezamkowa: Oddychaj brzuchem z Elmo",
+      "description": "Elmo, Common i Colbie Caillat uczą dzieci, jak uspokoić „wewnętrznego potwora” za pomocą oddychania przeponowego. Ta zabawna piosenka nominowana do nagrody Emmy sprawia, że nauka kontroli oddechu staje się wciągająca dla małych dzieci."
+    },
+    "relatedTechnique": {
+      "slug": "box",
+      "callToAction": "Naucz się pełnej techniki oddychania pudełkowego"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Więcej technik oddechowych w celu złagodzenia lęku"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Ćwiczenia oddechowe poprawiające jakość snu, sprawdzają się również u dzieci"
+      },
+      {
+        "slug": "pranayama",
+        "teaser": "Rodzice zainteresowani jogą? Poznaj tradycję pranajamy"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "W jakim wieku dzieci mogą rozpocząć ćwiczenia oddechowe?",
+        "answer": "Dzieci w wieku 3–4 lat mogą zacząć od bardzo prostych gier oddechowych „powąchaj kwiat, zdmuchnij świeczkę”. W wieku 5–6 lat większość dzieci potrafi wykonywać podstawowe, liczone oddychanie (3 sekundy na fazę). W wieku 7-8 lat potrafią już obsługiwać standardowe techniki, takie jak oddychanie pudełkowe. Najważniejsze jest, aby było ono dostosowane do wieku i zabawne, a nie narzucanie małym dzieciom technik dla dorosłych."
+      },
+      {
+        "question": "Moje dziecko nie będzie wykonywać ćwiczeń oddechowych podczas załamania nerwowego. Co powinienem zrobić?",
+        "answer": "To jest całkowicie normalne. Podczas załamania mózg emocjonalny przejmuje kontrolę, a mózg myślący jest offline. Dosłownie nie mogą postępować zgodnie z instrukcjami. Zamiast tego: zachowaj spokój (współregulują z tobą), zapewnij komfort, nie żądając niczego i poczekaj, aż fala minie. Wprowadź oddychanie w spokojnych chwilach, aby było znajome. Z czasem mogą zacząć używać go samodzielnie."
+      },
+      {
+        "question": "Jak sprawić, by ćwiczenia oddechowe były dla dzieci zabawą?",
+        "answer": "Używaj rekwizytów i obrazów! Dmuchaj wiatraczki, bańki lub pióra. Połóż pluszowe zwierzę na brzuchu i obserwuj, jak unosi się i opada („brzuchowy kumpel”). Użyj wizualizatorów takich jak ten na tej stronie. Zmień nazwę ćwiczeń: „smoczy oddech”, „balonowy brzuch”, „powąchaj pizzę”. Niech będzie to gra, a nie przykry obowiązek."
+      },
+      {
+        "question": "Czy ćwiczenia oddechowe mogą pomóc w leczeniu ADHD?",
+        "answer": "Ćwiczenia oddechowe mogą pomóc dzieciom z ADHD opanować impulsywność i regulować emocje, chociaż nie zastępują innych interwencji. Szczególnie pomocna może być struktura i liczenie stosowane w technikach takich jak oddychanie pudełkowe. Sesje powinny być krótkie (1–2 minuty), ponieważ utrzymanie skupienia stanowi wyzwanie. Skonsultuj się z lekarzem twojego dziecka, aby uzyskać spersonalizowane strategie."
+      },
+      {
+        "question": "Czy powinienem stosować ćwiczenia oddechowe jako konsekwencję czy karę?",
+        "answer": "Nigdy. Ćwiczenia oddechowe powinny być narzędziem pomocnym, a nie karą. Mówiąc: „Idź i oddychaj!” w złości sprawia to wrażenie przekroczenia limitu czasu. Zamiast tego zamodeluj to sam („Czuję się sfrustrowany, zamierzam trochę oddychać”) i zaproponuj to jako opcję („Czy chciałbyś spróbować razem oddychać?”). Budowanie pozytywnych skojarzeń jest kluczowe."
+      },
+      {
+        "question": "Jak często dzieci powinny ćwiczyć ćwiczenia oddechowe?",
+        "answer": "Aby zbudować nawyk, dobrze sprawdzi się 1–2 minuty dziennie w spokojnych chwilach, na przykład w ramach rutyny przed snem lub przed odrabianiem zadań domowych. Celem jest uczynienie go znajomym, aby stał się narzędziem, po które warto sięgać w sytuacjach stresowych. Nie potrzebujesz długich sesji; konsekwencja jest ważniejsza niż czas trwania."
+      },
+      {
+        "question": "Jaka jest różnica między oddychaniem w pudełku a oddychaniem balonem dla dzieci?",
+        "answer": "Oba uspokajają układ nerwowy, ale działają inaczej. Oddychanie pudełkowe wykorzystuje zliczane fazy (po 4 sekundy każda: wdech, wstrzymanie, wydech, wstrzymanie), idealne dla starszych dzieci (7+), które potrafią liczyć i podążać za strukturą. Oddychanie balonem jest bardziej wizualne: wyobraź sobie, że nadmuchujesz balon w brzuchu (duży wdech, brzuch się rozszerza) i powoli wypuszczasz powietrze. Oddychanie balonem jest łatwiejsze dla młodszych dzieci (3-6 lat), ponieważ wykorzystuje wyobraźnię, a nie liczenie. Zacznij od oddychania balonem u najmłodszych, w miarę rozwoju przechodź do oddychania w pudełku."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ĆWICZENIA ODDECHOWE",
+    "chrome.shared.breadcrumb-home": "Strona główna",
+    "chrome.shared.date-last-updated": "Ostatnia aktualizacja",
+    "chrome.shared.date-reviewed-by": "Weryfikacja merytoryczna",
+    "chrome.shared.quick-sessions": "Krótkie sesje",
+    "chrome.shared.quick-sessions-description": "Masz chwilę? Wypróbuj sesję z minutnikiem.",
+    "chrome.shared.one-minute": "1 minuta",
+    "chrome.shared.two-minutes": "2 minuty",
+    "chrome.shared.five-minutes": "5 minut",
+    "chrome.shared.share-exercise": "Udostępnij ćwiczenie",
+    "chrome.shared.safety-warning": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Wróć do niego później i oddychaj krócej, bez wysiłku.",
+    "chrome.shared.footer-techniques": "Techniki",
+    "chrome.shared.footer-guides": "Poradniki",
+    "chrome.shared.footer-app": "Aplikacja",
+    "chrome.shared.footer-about": "O serwisie",
+    "chrome.shared.footer-about-abi": "O Abi",
+    "chrome.shared.footer-embed": "Osadź",
+    "chrome.shared.footer-privacy": "Prywatność",
+    "chrome.use-case.breadcrumb-use-cases": "Zastosowania",
+    "chrome.use-case.share-with-someone": "Udostępnij komuś",
+    "chrome.use-case.important": "Ważne",
+    "chrome.use-case.problem": "Z czym się zmagasz",
+    "chrome.use-case.common-symptoms": "Typowe objawy",
+    "chrome.use-case.solution": "Jak sobie pomóc",
+    "chrome.use-case.why-this-technique": "Dlaczego warto wypróbować tę technikę",
+    "chrome.use-case.start-practicing": "Zacznij ćwiczyć →",
+    "chrome.use-case.why-it-works": "Jak działa ta technika",
+    "chrome.use-case.step-by-step": "Krok po kroku",
+    "chrome.use-case.how-to-practice": "Jak ćwiczyć",
+    "chrome.use-case.pro-tips": "Praktyczne wskazówki",
+    "chrome.use-case.research-references": "Badania i źródła",
+    "chrome.use-case.scientific-sources": "Źródła naukowe",
+    "chrome.use-case.faq": "Najczęstsze pytania",
+    "chrome.use-case.common-questions": "O co pytają ćwiczący",
+    "chrome.use-case.more-guides": "Więcej poradników oddechowych",
+    "chrome.use-case.learn-more-action": "Dowiedz się więcej →",
+    "chrome.use-case.in-depth-guides": "Szczegółowe poradniki",
+    "chrome.use-case.read-guide-action": "Przeczytaj poradnik →",
+    "chrome.use-case.ready-to-practice": "Chcesz spróbować?",
+    "chrome.use-case.start-session": "Rozpocznij sesję",
+    "chrome.use-case.visualizer-description": "Oddychaj w rytm animacji powyżej i pozwól ciału się rozluźnić.",
+    "chrome.use-case.go-to-visualizer": "Przejdź do animacji →",
+    "chrome.use-case.watch-learn": "Zobacz, jak ćwiczyć",
+    "chrome.use-case.try-box-app": "Wypróbuj aplikację do oddychania pudełkowego →",
+    "chrome.use-case.hero-share-text": "Wypróbuj ćwiczenie z animacją: ćwiczenia oddechowe dla dzieci.",
+    "chrome.use-case.learn-box-breathing": "Dowiedz się więcej o oddychaniu pudełkowym →",
+    "chrome.use-case.box-breathing-name": "Oddychanie pudełkowe",
+    "chrome.use-case.related-anxiety-title": "Ćwiczenia oddechowe na lęk: 60 sekund z animacją",
+    "chrome.use-case.related-sleep-title": "Ćwiczenia oddechowe na sen w rytmie 4-7-8",
+    "chrome.use-case.related-pranayama-title": "Pranajama i jogiczne ćwiczenia oddechowe"
+  }
+}

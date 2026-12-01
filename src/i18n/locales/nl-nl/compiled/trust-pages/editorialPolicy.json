@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "title": "Redactioneel beleid van Deep Breathing Exercises",
+    "description": "Hoe kiest Deep Breathing Exercises zijn bronnen? Lees hoe we de herkomst van oefeningen nagaan, onderzoek beoordelen en artikelen bijwerken.",
+    "socialTitle": "Ons redactioneel beleid",
+    "socialDescription": "Hoe we ademhalingsoefeningen onderzoeken, beschrijven en bijwerken, hun oorsprong vermelden en verwijzen naar collegiaal getoetst onderzoek.",
+    "twitterTitle": "Ons redactioneel beleid",
+    "twitterDescription": "Hoe we de gidsen over ademhalingstechnieken onderzoeken, schrijven en bijwerken."
+  },
+  "hero": {
+    "eyebrow": "OVER DEZE SITE",
+    "title": "Redactioneel beleid van Deep Breathing Exercises",
+    "intro": "Zo onderzoeken, schrijven en actualiseren we onze gidsen over ademhalingstechnieken.",
+    "lastUpdated": "Laatst bijgewerkt op 6 mei 2026"
+  },
+  "content": {
+    "whatSiteIs": {
+      "title": "Wat vind je op deze site?",
+      "beforeAbi": "Deep Breathing Exercises biedt gratis visuele begeleiding bij ademhalingstechnieken. De site is gemaakt door",
+      "abiName": "de oprichter",
+      "afterAbi": "om de technieken te oefenen die dagelijks worden gebruikt. De site draait om welzijn en breathwork. We zijn geen zorgverleners en geven geen diagnoses of behandelplannen."
+    },
+    "attribution": {
+      "title": "Hoe vermelden we waar een techniek vandaan komt?",
+      "originators": "Op elke pagina vermelden we wie de techniek bedacht of bekendmaakte, of uit welke traditie die komt. Bij box breathing is dat Mark Divine, bij de 4-7-8-ademhaling dr. Andrew Weil en bij de Wim Hof-methode Wim Hof. Nadi shodhana en kapalabhati komen uit de hathayogatraditie. Soms is er geen aanwijsbare bedenker, zoals bij ademen met getuite lippen of buikademhaling. Dan vermelden we dat.",
+      "longerLineage": "Soms is het bekende verhaal te eenvoudig. Zo bestaat box breathing al langer dan de associatie met de Navy SEALs. In dat geval beschrijven we ook de eerdere geschiedenis."
+    },
+    "citations": {
+      "title": "Hoe verwijzen we naar onderzoek?",
+      "intro": "Als onderzoek een bewering goed ondersteunt, linken we ernaar. Per pagina verwijzen we naar één tot drie collegiaal getoetste publicaties, op de plek waar we de bevinding vermelden. Zo heb je geen genummerde voetnoten of literatuurlijst nodig.",
+      "priorityIntro": "We geven in deze volgorde voorrang aan:",
+      "priorities": {
+        "reviews": {
+          "title": "Systematische reviews en meta-analyses",
+          "body": "uit in PubMed opgenomen tijdschriften, zoals Cochrane, Frontiers, JAMA, Nature en Science."
+        },
+        "trials": {
+          "title": "Gerandomiseerde gecontroleerde onderzoeken",
+          "body": "met voldoende deelnemers en actieve controlegroepen."
+        },
+        "mechanisms": {
+          "title": "Onderzoek naar werkingsmechanismen",
+          "body": "dat de fysiologische werking van een techniek verklaart. Bij dieronderzoek vermelden we dat duidelijk."
+        },
+        "practitioners": {
+          "title": "Bronnen van beoefenaars",
+          "body": "zoals teksten van de bedenker, om de oorsprong te achterhalen. Die bronnen gelden niet als bewijs dat de techniek werkt."
+        }
+      }
+    },
+    "claims": {
+      "title": "Hoe verwoorden we beweringen?",
+      "evidence": "We stemmen onze formulering af op de sterkte van het bewijs. Als een meta-analyse een bewering ondersteunt, zeggen we dat. Is er alleen één klein gerandomiseerd onderzoek, dan schrijven we bijvoorbeeld ‘onderzoek wijst erop’ of ‘kan helpen’.",
+      "scrutiny": "Sommige populaire beweringen over breathwork houden geen stand als je het onderzoek bekijkt. We vertellen het ook als het bewijs zwak of omstreden is, zelfs als de techniek veel wordt aangeprezen."
+    },
+    "exclusions": {
+      "title": "Wat doen we niet?",
+      "diagnoses": "We stellen geen medische diagnoses en adviseren geen behandelingen.",
+      "cures": "We beweren niet dat ademhalingstechnieken ziekten genezen of een medische behandeling kunnen vervangen.",
+      "credentials": "We verzinnen geen kwalificaties en vermelden alleen een medische beoordeling als die daadwerkelijk heeft plaatsgevonden.",
+      "overstatement": "We overdrijven onderzoeksresultaten niet en presenteren voorlopig onderzoek niet als vaststaand feit."
+    },
+    "updates": {
+      "title": "Updates en correcties",
+      "beforeEmail": "Op elke techniekpagina zie je wanneer die voor het laatst is bijgewerkt. We kijken pagina’s opnieuw na als er nieuw onderzoek verschijnt of als lezers iets melden. Zie je een fout? Mail dan naar",
+      "email": "hi@abiassi.com",
+      "afterEmail": ". Correcties komen rechtstreeks bij de oprichter terecht."
+    },
+    "whoBuilt": {
+      "title": "Wie maakte deze site?",
+      "beforeAbi": "Deep Breathing Exercises is gemaakt door",
+      "abiName": "de oprichter",
+      "beforeDarkmatter": "in samenwerking met",
+      "darkmatterName": "Darkmatter",
+      "disclaimer": "We zijn geen zorgverleners. Deze site is bedoeld om je te informeren en is een aanvulling op professioneel zorgadvies."
+    }
+  },
+  "footer": {
+    "about": "Over deze site",
+    "aboutAbi": "Over de oprichter",
+    "techniques": "Technieken",
+    "guides": "Gidsen",
+    "embed": "Insluiten",
+    "privacy": "Privacy"
+  }
+}

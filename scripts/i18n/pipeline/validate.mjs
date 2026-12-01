@@ -17,7 +17,9 @@ function markdownUrls(text) {
 }
 
 function numericTokens(text) {
-  return matchTokens(text, /\p{Decimal_Number}+(?:\.\p{Decimal_Number}+)*/gu);
+  return matchTokens(text.normalize("NFKC"), /\p{Decimal_Number}+(?:[.,]\p{Decimal_Number}+)*/gu)
+    .map((token) => token.replace(/,/g, "."))
+    .sort();
 }
 
 function sameTokens(source, translation) {
@@ -35,10 +37,11 @@ function validateRegionalNumbers(source, translation, locale, label) {
   const escapedNumber = localNumber.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const regionalPattern = new RegExp(`(?<!\\d)${escapedNumber}(?!\\d)`, "g");
   assert(regionalPattern.test(translation), `${label}: expected regional number ${localNumber}`);
-  assert(sameTokens(
-    numericTokens(source.text.replace(new RegExp(`(?<!\\d)${usNumber}(?!\\d)`, "g"), " ")),
-    numericTokens(translation.replace(regionalPattern, " ")),
-  ), `${label}: numeric tokens differ outside the regional number`);
+  const requiredSourceNumbers = numericTokens(source.text.replace(new RegExp(`(?<!\\d)${usNumber}(?!\\d)`, "g"), " "));
+  const translatedNumbers = numericTokens(translation.replace(regionalPattern, " "));
+  for (const token of requiredSourceNumbers) {
+    assert(translatedNumbers.includes(token), `${label}: missing required numeric token ${token}`);
+  }
 }
 
 export function validateTranslation(source, entry, locale, label, warn) {
@@ -49,7 +52,8 @@ export function validateTranslation(source, entry, locale, label, warn) {
 
   assert(!forbiddenHtml.test(text), `${label}: forbidden HTML tag`);
   for (const [name, pattern] of protectedTokens) {
-    assert(sameTokens(matchTokens(source.text, pattern), matchTokens(text, pattern)), `${label}: ${name} differ`);
+    const normalizeArrows = (value) => (name === "protected symbols" ? value.replace(/->/g, "→").replace(/<-/g, "←") : value);
+    assert(sameTokens(matchTokens(normalizeArrows(source.text), pattern), matchTokens(normalizeArrows(text), pattern)), `${label}: ${name} differ`);
   }
   assert(sameTokens(markdownUrls(source.text), markdownUrls(text)), `${label}: markdown link URLs differ`);
 

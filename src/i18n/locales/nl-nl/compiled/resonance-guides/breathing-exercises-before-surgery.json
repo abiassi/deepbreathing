@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Ademhalingsoefeningen voor je operatie | Gratis timer",
+    "description": "Zie je op tegen een operatie? Neem 2 minuten om rustig te ademen met de gratis timer voor box breathing.",
+    "socialTitle": "Ademhalingsoefeningen bij spanning voor je operatie",
+    "socialDescription": "Verminder spanning voor je operatie met ademhalingsoefeningen die ziekenhuizen wereldwijd gebruiken. Bereid je voor met de gratis timer.",
+    "twitterTitle": "Ademhalingsoefeningen bij spanning voor je operatie",
+    "twitterDescription": "Deze ademhalingsoefeningen worden in ziekenhuizen aanbevolen bij spanning voor je operatie. Gebruik de gratis timer in de wachtkamer.",
+    "imageAlt": "Ademhalingsoefeningen om voor je operatie tot rust te komen"
+  },
+  "runtime": {
+    "modeDisplayName": "Box breathing"
+  },
+  "schema": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Ademhalingsoefeningen voor de operatie",
+    "articleHeadline": "Ademhalingsoefeningen voor de operatie: Kalme pre-operatieve angst",
+    "articleDescription": "Deze ademhalingsoefeningen worden in ziekenhuizen aanbevolen bij spanning voor een operatie. Met box breathing ga je rustiger en beter voorbereid naar je ingreep.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Welke ademhalingsoefeningen helpen voor de operatie?",
+        "answer": "Box breathing (4-4-4-4-ritme) is geschikt voor een operatie: het helpt angst te verminderen zonder je slaperig te maken. Adem 4 tellen in, houd je adem 4 tellen vast, adem 4 tellen uit en wacht 4 tellen. Oefen 5-10 minuten in de wachtkamer of voorbereidingsruimte. Veel ziekenhuizen leren deze techniek aan patiënten voor een ingreep."
+      },
+      {
+        "question": "Wanneer moet ik met ademhalingsoefeningen beginnen voor de operatie?",
+        "answer": "Begin met oefenen 2-3 dagen voor je operatie, zodat de techniek natuurlijk aanvoelt. Op de dag van de operatie, doe 5-10 minuten ademhalingsoefeningen thuis voordat je vertrekt, en dan nogmaals in de wachtkamer. Blijf dit doen tot je naar de pre-operatieve ruimte wordt gebracht. Het kalmerende effect houdt 15-30 minuten aan."
+      },
+      {
+        "question": "Kan ik ademhalingsoefeningen doen in de voorbereidingsruimte?",
+        "answer": "Ja. Vertel je verpleegkundige dat je ademhalingsoefeningen wilt doen. Waarschijnlijk vindt die dat prima. Je kunt op de brancard liggen of op een stoel zitten. Adem licht en rustig. Heb je een infuus? Houd die arm stil en richt je op je buikademhaling."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Ademhalingsoefening wordt geladen"
+  },
+  "hero": {
+    "eyebrow": "PRE-OPERATIEVE KALMTE",
+    "title": "Ademhalingsoefeningen voor je operatie",
+    "intro": "Zie je op tegen een ingreep? Deze ademhalingsoefeningen worden in ziekenhuizen aanbevolen om in 2-5 minuten rustiger te worden. Oefen nu alvast en gebruik ze straks in de wachtkamer."
+  },
+  "updated": "Laatst bijgewerkt: 27 januari 2026",
+  "starterGrid": {
+    "starter": {
+      "title": "Pre-operatieve ademhalingswekker",
+      "body": "Box breathing kalmeert angst zonder je slaperig te maken, perfect voor een ingreep.",
+      "primaryAction": "Open de timer voor box breathing",
+      "secondaryAction": "Snel kalm (30 sec)"
+    },
+    "protocol": {
+      "title": "Protocol voor ademhalingsoefeningen voor de operatie",
+      "items": [
+        {
+          "label": "Thuis:",
+          "body": "5-10 minuten voor vertrek"
+        },
+        {
+          "label": "Wachtkamer:",
+          "body": "5-10 minuten terwijl je wacht"
+        },
+        {
+          "label": "Pre-op gebied:",
+          "body": "Rustig ademen totdat ze klaar zijn"
+        },
+        {
+          "label": "Patroon:",
+          "body": "Box breathing (4s inademen, 4s vasthouden, 4s uitademen, 4s vasthouden)"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Waarom ademhalingsoefeningen helpen voor de operatie",
+    "paragraphs": [
+      {
+        "text": "Het is normaal om bang te zijn voor een operatie. Volgens onderzoek is 60-80% van de patiënten behoorlijk angstig voor een ingreep. Je zenuwstelsel ziet de operatie als gevaar en roept dezelfde vecht-of-vluchtreactie op die je voorouders hielp om te overleven."
+      },
+      {
+        "before": "Ademhalingsoefeningen werken omdat ze",
+        "strong": "direct tegen deze stressreactie werken",
+        "after": ". Langzaam, gecontroleerd ademen activeert je parasympathiek zenuwstelsel (de 'rust-en-verteer'-modus), wat de hartslag verlaagt, de bloeddruk vermindert en stresshormonen zoals cortisol en adrenaline vermindert."
+      },
+      {
+        "text": "Onderzoek toont aan dat patiënten die ademhalingsoefeningen doen voor de operatie lagere angstscores hebben, minder sedatie nodig hebben en betere algehele ervaringen melden. Veel ziekenhuizen passen nu ademhalingstechnieken toe in hun pre-operatieve protocollen."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Ademhalingsprotocol voor de operatie",
+    "cards": [
+      {
+        "title": "2-3 dagen voor de operatie",
+        "body": "Oefen tweemaal per dag 5 minuten box breathing. Zo raak je vertrouwd met de techniek voordat je naar het ziekenhuis gaat."
+      },
+      {
+        "title": "De ochtend van de operatie",
+        "body": "Doe thuis 5-10 minuten box breathing voordat je vertrekt. Neem je tijd om je klaar te maken; haasten verhoogt de angst."
+      },
+      {
+        "title": "In de wachtkamer",
+        "body": "Gebruik de timer op je telefoon met oortjes of tel in je hoofd. Met 5-10 minuten rustig ademen gaat de tijd sneller voorbij en blijf je rustiger."
+      },
+      {
+        "title": "In de pre-op",
+        "body": "Vertel je verpleegkundige dat je ademhalingsoefeningen wilt doen. Ze zullen het waarderen dat je je angst onder controle houdt. Blijf rustig ademen totdat ze klaar zijn voor je."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Stappen voor box breathing op de dag van de operatie",
+    "steps": [
+      {
+        "title": "Ga gemakkelijk zitten of liggen",
+        "body": "Ga zitten op een stoel of liggen. Laat je schouders zakken en ontspan je kaak."
+      },
+      {
+        "title": "Adem langzaam in voor 4 tellen",
+        "body": "Adem door je neus in. Laat je buik zachtjes uitzetten."
+      },
+      {
+        "title": "Vasthouden voor 4 tellen",
+        "body": "Blijf ontspannen. Span je niet aan. Als 4 tellen te lang voelt, probeer dan 3."
+      },
+      {
+        "title": "Adem 4 tellen langzaam uit",
+        "body": "Door je neus of mond. Laat de spanning met je adem los."
+      },
+      {
+        "title": "Houd adem in leeg voor 4 tellen",
+        "body": "Pauzeer voordat je weer ademt. Blijf kalm en ontspannen."
+      },
+      {
+        "title": "Herhaal dit gedurende 5-10 minuten",
+        "body": "Ga door tot je je merkbaar kalmer voelt. Haast is niet nodig."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Welke ademhalingsoefeningen helpen voor de operatie?",
+        "answer": "Box breathing (4-4-4-4-ritme) is geschikt voor een operatie: het helpt angst te verminderen zonder je slaperig te maken. Adem 4 tellen in, houd je adem 4 tellen vast, adem 4 tellen uit en wacht 4 tellen. Oefen 5-10 minuten in de wachtkamer of voorbereidingsruimte. Veel ziekenhuizen leren deze techniek aan patiënten voor een ingreep."
+      },
+      {
+        "question": "Wanneer moet ik met ademhalingsoefeningen beginnen voor de operatie?",
+        "answer": "Begin 2-3 dagen voor je operatie te oefenen, zodat de techniek natuurlijk aanvoelt. Op de dag van de operatie doe je 5-10 minuten thuis voordat je vertrekt, en dan nog een keer in de wachtkamer. Blijf dit doen tot je naar de pre-op wordt gebracht."
+      },
+      {
+        "question": "Kan ik ademhalingsoefeningen doen in de voorbereidingsruimte?",
+        "answer": "Ja! Vertel je verpleegkundige dat je ademhalingsoefeningen wilt doen. Ze zullen je waarschijnlijk aanmoedigen. Je kunt oefenen terwijl je op het brancardje ligt of in een stoel zit. Houd het zacht en stil."
+      }
+    ]
+  },
+  "related": {
+    "label": "Gerelateerde gidsen",
+    "cards": [
+      {
+        "title": "Omgaan met angst",
+        "body": "Ademhalingstechnieken voor angst in elke situatie",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Box breathing Gids",
+        "body": "De complete gids voor de 4-4-4-4 techniek",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Snel Kalm (30 sec)",
+        "body": "Een korte oefening bij plotselinge spanning",
+        "action": "Meer leren →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Volg altijd de instructies van je zorgteam voor de operatie. Ademhalingsoefeningen zijn een aanvulling op je medische zorg en kunnen die niet vervangen.",
+    "links": [
+      "Technieken",
+      "Gidsen",
+      "App",
+      "Over deze site",
+      "Over de oprichter",
+      "Insluiten"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Ademhalingstechnieken | Box breathing, 4-7-8 en meer",
+    "description": "Ontdek box breathing, 4-7-8, coherente ademhaling, de fysiologische zucht en de Wim Hof-ademhaling. Kies een techniek en oefen gratis, zonder account.",
+    "socialTitle": "Ademhalingstechnieken | Gratis visuele begeleiding",
+    "socialDescription": "Doe box breathing, de 4-7-8-ademhaling, coherente ademhaling, de fysiologische zucht of Wim Hof-ademhaling. Gratis begeleid, zonder account.",
+    "twitterDescription": "Box breathing, de 4-7-8-ademhaling, coherente ademhaling, de fysiologische zucht en Wim Hof-ademhaling. Gratis visuele begeleiding."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "techniques": "Ademhalingstechnieken"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Ademhalingstechnieken",
+    "description": "Kies een techniek, druk op Start en volg het ritme op je scherm. Alle sessies zijn gratis en je kunt het tempo aanpassen."
+  },
+  "cards": {
+    "box": {
+      "title": "Timer voor box breathing (4-4-4-4)",
+      "subtitle": "Tel steeds even lang om tot rust te komen en je beter te concentreren."
+    },
+    "4-7-8": {
+      "title": "Timer voor de 4-7-8-ademhaling",
+      "subtitle": "Adem langer uit om snel tot rust te komen."
+    },
+    "coherent": {
+      "title": "Coherente ademhaling oefenen",
+      "subtitle": "Adem even lang in en uit, rond 0,1 Hz, om je HRV te verhogen."
+    },
+    "physiological-sigh": {
+      "title": "Fysiologische zucht: verlicht snel stress",
+      "subtitle": "Kom in 30 seconden tot rust door dubbel in te ademen."
+    },
+    "wim-hof": {
+      "title": "Wim Hof-ademhaling",
+      "subtitle": "Lees hoe de methode van Wim Hof werkt en wanneer je beter kunt overslaan."
+    },
+    "pursed-lip": {
+      "title": "Ademen met getuite lippen",
+      "subtitle": "Oefen rustig uitademen door licht getuite lippen bij kortademigheid."
+    },
+    "nadi-shodhana": {
+      "title": "Afwisselend door je neusgaten ademen (nadi shodhana)",
+      "subtitle": "Breng je zenuwstelsel tot rust met deze oude yogatechniek."
+    },
+    "ujjayi": {
+      "title": "Ujjayi-ademhaling: de oceaanademhaling",
+      "subtitle": "Deze yogatechniek klinkt als de golven van de oceaan en helpt je rustig en geconcentreerd te blijven."
+    },
+    "belly": {
+      "title": "Buikademhaling: oefenen met je middenrif",
+      "subtitle": "Leer ademen vanuit je middenrif, de basis van breathwork."
+    },
+    "buteyko": {
+      "title": "Buteyko-methode: licht ademen door je neus",
+      "subtitle": "Een methode die werd ontwikkeld voor mensen met astma of andere ademhalingsklachten."
+    },
+    "tummo": {
+      "title": "Tummo-ademhaling: de Tibetaanse techniek van het innerlijke vuur",
+      "subtitle": "Lees wat deze gevorderde Tibetaanse breathworktechniek doet, hoe je veilig oefent en welke stappen je volgt."
+    },
+    "breath-of-fire": {
+      "title": "Vuurademhaling: ademhalingsoefening uit kundaliniyoga",
+      "subtitle": "Leer het snelle ademritme uit kundaliniyoga en lees wanneer je het beter kunt overslaan."
+    },
+    "9d-breathwork": {
+      "title": "Wat is 9D breathwork?",
+      "subtitle": "Ontdek hoe de soundtrack en het verbonden ademen samengaan in een 9D-sessie."
+    },
+    "hope-cartel-9d-breathwork": {
+      "title": "Hope Cartel 9D breathwork",
+      "subtitle": "Lees welke 9D-sessies Hope Cartel in Australië aanbiedt, hoe ze verlopen en wat je over de prijs kunt vinden."
+    }
+  },
+  "cardAction": "Start je sessie →",
+  "guides": {
+    "title": "Gidsen per doel",
+    "description": "Zoek je een oefening voor een specifiek doel? Bekijk onze gidsen over slapen, angst, paniek, focus en presteren.",
+    "action": "Bekijk oefeningen per doel →"
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "title": "Andningsövningar inför jul för att varva ner",
+    "description": "Prova andningsövningar inför jul och ta en paus på 60 sekunder till 3 minuter när resor och firande blir stressiga. Gratis andningsguide med snöeffekt.",
+    "socialTitle": "Andningsövningar inför jul för att varva ner",
+    "socialDescription": "Ta en andningspaus på 60 sekunder när julfirande, resor och trängsel blir överväldigande.",
+    "twitterTitle": "Andningsövningar inför jul för att varva ner",
+    "twitterDescription": "Ta en kort andningspaus när julfirande och resor blir stressiga. Följ den kostnadsfria visuella guiden.",
+    "imageTitle": "Andningsövningar inför jul, hitta lugnet under helgen",
+    "imageSubtitle": "Korta pauser vid julfirande och resestress",
+    "imageAlt": "Andningsövningar inför jul för att varva ner"
+  },
+  "hero": {
+    "eyebrow": "LUGN UNDER JULHELGEN",
+    "title": "Andningsövningar inför jul",
+    "intro": "Hitta lugnet under julhelgen. Ta en kort andningspaus under en släktträff, vid en försening eller när du behöver gå undan en stund.",
+    "action": "Varva ner på 30 s →"
+  },
+  "share": {
+    "text": "Stressad inför jul? Den här andningsövningen kan hjälpa på 30 sekunder.",
+    "buttonText": "Dela med någon",
+    "copiedText": "Länken kopierades!"
+  },
+  "holidayGuides": {
+    "title": "Guider inför jul",
+    "action": "Lär dig tekniken →",
+    "items": [
+      {
+        "title": "Vid julstress",
+        "description": "Prova fysiologisk suck när släktträffar, umgänge eller spända stunder blir för mycket.",
+        "timing": "30 sekunder"
+      },
+      {
+        "title": "Vid reseoro",
+        "description": "Behåll lugnet på flyget, vid förseningar, i trängsel och på långa resor.",
+        "timing": "5-10 minuter"
+      }
+    ]
+  },
+  "quickStart": {
+    "title": "Börja direkt",
+    "action": "Starta →",
+    "items": [
+      {
+        "title": "Vid akut stress",
+        "description": "Varva ner snabbt när spänningen stiger. Prova i 1-3 andetag.",
+        "timing": "30 sekunder"
+      },
+      {
+        "title": "Lugn inför julfirandet",
+        "description": "Samla dig innan du går in där allt händer.",
+        "timing": "1 minut"
+      },
+      {
+        "title": "En paus för dig själv",
+        "description": "Samla tankarna genom att gå undan en stund till toaletten eller köket.",
+        "timing": "2 minuter"
+      },
+      {
+        "title": "Varva ner inför sömnen",
+        "description": "Låt kroppen komma till ro efter en dag med mycket umgänge.",
+        "timing": "3 minuter"
+      }
+    ]
+  },
+  "moments": {
+    "title": "Välj ett tillfälle",
+    "items": [
+      {
+        "title": "Före julfirandet",
+        "description": "I bilen, utanför dörren eller medan du gör dig i ordning",
+        "technique": "Fysiologisk suck"
+      },
+      {
+        "title": "Under julfirandet",
+        "description": "En stund på toaletten, i köket eller i ett lugnt hörn",
+        "technique": "Fysiologisk suck"
+      },
+      {
+        "title": "Efter julfirandet",
+        "description": "På vägen hem eller vid läggdags",
+        "technique": "4-7-8-andning"
+      },
+      {
+        "title": "Vid resestress",
+        "description": "På flygplatsen, i trafiken, vid turbulens eller i väntrummet",
+        "technique": "Koherent andning"
+      },
+      {
+        "title": "När allt blir för mycket",
+        "description": "När paniken stiger och du snabbt behöver lugna dig",
+        "technique": "Fysiologisk suck"
+      }
+    ]
+  },
+  "dayPlans": {
+    "title": "Planera andningspauser under julhelgen",
+    "items": [
+      {
+        "title": "När du ska på julfirande",
+        "steps": [
+          {
+            "timing": "På morgonen",
+            "action": "5 min koherent andning medan du gör dig i ordning"
+          },
+          {
+            "timing": "Precis före ankomst",
+            "action": "3 fysiologiska suckar i bilen"
+          },
+          {
+            "timing": "Under firandet",
+            "action": "Ta några fysiologiska suckar när du går undan, om du behöver."
+          },
+          {
+            "timing": "Efter firandet",
+            "action": "3 min 4-7-8-andning före läggdags"
+          }
+        ]
+      },
+      {
+        "title": "På resdagen",
+        "steps": [
+          {
+            "timing": "Före avfärd",
+            "action": "5 min koherent andning"
+          },
+          {
+            "timing": "Vid förseningar",
+            "action": "2 min koherent andning medan du väntar"
+          },
+          {
+            "timing": "På flyget",
+            "action": "Ta fysiologiska suckar vid turbulens."
+          },
+          {
+            "timing": "När du har kommit fram",
+            "action": "Varva ner med 60 s fyrkantsandning."
+          }
+        ]
+      },
+      {
+        "title": "När du är värd",
+        "steps": [
+          {
+            "timing": "Under morgonens förberedelser",
+            "action": "5 min koherent andning"
+          },
+          {
+            "timing": "När gästerna kommer",
+            "action": "3 snabba fysiologiska suckar när du går undan till skafferiet"
+          },
+          {
+            "timing": "Mitt under firandet",
+            "action": "Ta en paus på 2 min med koherent andning."
+          },
+          {
+            "timing": "När du har plockat undan",
+            "action": "3 min 4-7-8-andning före läggdags"
+          }
+        ]
+      }
+    ]
+  },
+  "whyItWorks": {
+    "title": "Därför fungerar det",
+    "items": [
+      {
+        "title": "Längre utandning",
+        "description": "Långa utandningar aktiverar det parasympatiska nervsystemet, som hjälper kroppen att vila och matsmältning maten och motverkar stressreaktionen."
+      },
+      {
+        "title": "Lugn andningstakt",
+        "description": "En rytm på 5-6 andetag per minut kan ge högre hjärtfrekvensvariabilitet (HRV), ett mått på kroppens förmåga att hantera stress."
+      },
+      {
+        "title": "Något att fokusera på",
+        "description": "När du räknar andningens faser får du något att rikta uppmärksamheten mot, vilket kan bryta ältande och katastroftankar."
+      }
+    ]
+  },
+  "comfortTips": {
+    "title": "Så gör du övningen bekväm",
+    "items": [
+      "Hitta en lugn plats om du kan. Även 30 sekunder för dig själv kan hjälpa.",
+      "Andas mjukt och jämnt med små andetag. Du behöver inte ta i.",
+      "Börja med 1 minut. Det räcker ofta.",
+      "Hoppa över andhållningen om den känns obehaglig.",
+      "Andas som vanligt igen om du blir yr eller känner stickningar."
+    ]
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "items": [
+      {
+        "question": "Jag har bara 30 sekunder. Hjälper det?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Ja. Fysiologisk suck består av en dubbel inandning och en lång utandning och kan hjälpa på 1-3 andetag. Den passar vid akut stress när du inte kan gå undan."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Kan jag göra övningen vid matbordet utan att det ser konstigt ut?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Ja. "
+            },
+            {
+              "linkText": "En fysiologisk suck"
+            },
+            {
+              "text": " kan låta som en vanlig trött suck. Folk suckar hela tiden. Om du vill öva längre kan du gå undan en stund."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Vad gör jag om jag är för stressad för att fokusera på andningen?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Använd den visuella guiden på mobilen. Det är lättare att följa animationen än att räkna. Börja med bara en fysiologisk suck för att dämpa den värsta stressen."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Vilken teknik passar bäst mot julstress?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Prova fysiologisk suck när spänningen eller paniken stiger. Koherent andning kan hjälpa dig att behålla lugnet på resor och under långa släktträffar. Välj 4-7-8-andning vid läggdags efter en ansträngande dag."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Vad är skillnaden mot att bara ta djupa andetag?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Om du tar djupa andetag utan någon rytm är det lätt att överandas och bli mer orolig. I de här teknikerna följer du en bestämd rytm som aktiverar det parasympatiska nervsystemet."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Hjälper det även mot oro på julresan?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Ja. Koherent andning kan ge ett lugn som håller i sig i flera timmar. Se vår guide om reseoro för hela övningen."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Relaterade guider",
+    "items": [
+      {
+        "title": "Vid ångest",
+        "description": "Fyrkantsandning mot oro och ångest"
+      },
+      {
+        "title": "Panikattacker",
+        "description": "Dämpa paniken snabbt med fysiologisk suck."
+      },
+      {
+        "title": "Bättre sömn",
+        "description": "4-7-8-andning för lugnare nätter"
+      },
+      {
+        "title": "Alla andningstekniker",
+        "description": "Utforska alla andningsmetoder."
+      }
+    ]
+  },
+  "footer": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Övningarna kan hjälpa dig att reglera stress och ersätter inte medicinsk behandling. Kontakta vården om du har ihållande psykiska besvär.",
+  "schema": {
+    "articleHeadline": "Andningsövningar inför jul, hitta lugnet under helgen",
+    "articleDescription": "Andningsövningar vid julstress. Ta en kort paus när firandet, resan eller intrycken blir för mycket.",
+    "howToName": "Så kan du andas för att dämpa julstress",
+    "howToDescription": "Prova fysiologisk suck för att varva ner på 30 sekunder när julen blir stressig.",
+    "howToSteps": [
+      {
+        "name": "Lägg märke till spänningen",
+        "text": "Känn efter om du spänner käken eller axlarna, om tankarna rusar eller om du är nära att tappa tålamodet."
+      },
+      {
+        "name": "Andas in första gången",
+        "text": "Andas in djupt genom näsan så att lungorna fylls till ungefär 80-90 %. Låt magen höjas."
+      },
+      {
+        "name": "Andas in en gång till",
+        "text": "Dra snabbt in lite mer luft genom näsan utan att andas ut emellan."
+      },
+      {
+        "name": "Andas ut länge",
+        "text": "Andas långsamt ut all luft genom munnen. Låt utandningen vara längre än de båda inandningarna tillsammans."
+      },
+      {
+        "name": "Upprepa vid behov",
+        "text": "En fysiologisk suck räcker ofta för att känna lindring direkt. Prova 2-3 om du behöver mer tid att varva ner."
+      }
+    ]
+  }
+}

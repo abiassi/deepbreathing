@@ -1,0 +1,1918 @@
+{
+  "schemaVersion": 1,
+  "locale": "pl-pl",
+  "families": {
+    "breathing-visualizer": {
+      "page": {
+        "/content/metadata/title": {
+          "sourceHash": "a844960b6682a79d53bb8036b0d71694b930350f1242388d1f417755a9d23a35",
+          "text": "Wizualizator oddechu online (2026): 10 technik"
+        },
+        "/content/metadata/description": {
+          "sourceHash": "7bb5f35b22af307cfc8e93b3ee5a69d9884cf4d994e3d72fc81220891a68ae8d",
+          "text": "Bezpłatny wizualizator oddechu: 10 technik, w tym oddychanie pudełkowe, 4-7-8 i westchnienie fizjologiczne. Ustaw tempo i zacznij bez pobierania i bez konta."
+        },
+        "/content/metadata/socialTitle": {
+          "sourceHash": "e625ed394e4e888f66a3b6f13ef7acd69c8c587c55607cd84fa6af6cdbd6e8a7",
+          "text": "Bezpłatny wizualizator oddechu online: 10 technik, bez pobierania"
+        },
+        "/content/metadata/socialDescription": {
+          "sourceHash": "8e06ea8720b796069dbcc59bced331f3b7f7bdefe0eda4c9481c93a601b58d6a",
+          "text": "Bezpłatny wizualizator oddechu z 10 technikami. Regulowane tempo, działa na każdym urządzeniu. Bez pobierania, bez rejestracji."
+        },
+        "/content/metadata/twitterTitle": {
+          "sourceHash": "5369e4d123c65081b1a24d92d7894d54ee96450e09c66886985f5bc8779a1112",
+          "text": "Bezpłatny wizualizator oddechu online: 10 technik"
+        },
+        "/content/metadata/twitterDescription": {
+          "sourceHash": "18dac1314e98f38ae63a5590b4fc40d0816804ff223882889bbf8093adb985be",
+          "text": "Bezpłatny wizualizator oddychania z 10 technikami: oddychanie pudełkowe, 4-7-8, westchnienie fizjologiczne i nie tylko. Zacznij teraz."
+        },
+        "/content/metadata/imageAlt": {
+          "sourceHash": "bbf3da4af872c7d456f3f7211e290ecd997d87adb18feb55036ef778d9231f1a",
+          "text": "Darmowy wizualizator oddechu online, 10 technik, bez pobierania"
+        },
+        "/content/runtime/modeDisplayName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/content/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/content/breadcrumb/current": {
+          "sourceHash": "1d83ac6feff748f2a083060b645767d6809bf0bda19f6eee1a4888484fe3af6a",
+          "text": "Wizualizator oddechu"
+        },
+        "/content/hero/eyebrow": {
+          "sourceHash": "5cf5a342bb2d2be7537bd52cf55105ee4f3c10ae93c528822abac68cfd81fe84",
+          "text": "WIZUALIZATOR ODDYCHANIA"
+        },
+        "/content/hero/title": {
+          "sourceHash": "a0f1982a4525ce4a438ecd9c5f33e5aa93eb9961eb22d87ec740144edaa5aea4",
+          "text": "Wizualizator oddechu online"
+        },
+        "/content/hero/intro": {
+          "sourceHash": "d4542db1eddf621c2aa03a3361bd60927177451712ce96cf88d19e49bf22dd93",
+          "text": "Bezpłatny wizualizator oddechu z 10 technikami. Oddychaj w rytmie animacji, by się wyciszyć. Działa na każdym urządzeniu, bez pobierania i bez konta."
+        },
+        "/content/hero/startAction": {
+          "sourceHash": "b1c52ee3677debeb3b2e7dc8b41d1da1b08c02241ec1cc1f35d28637afcecf5c",
+          "text": "Rozpocznij sesję"
+        },
+        "/content/hero/pickAction": {
+          "sourceHash": "99953fb72cdbd713cb23b75ab6af1bf4368cad5f6522cef2a08da03ae2ee112f",
+          "text": "Wybierz technikę"
+        },
+        "/content/quickAnswer/title": {
+          "sourceHash": "56f3ba4957b7111f71b118e2bf84964c0cde766a98bebf237e830b3ce98e2812",
+          "text": "Co to jest wizualizator oddechu?"
+        },
+        "/content/quickAnswer/body": {
+          "sourceHash": "b45b2793086cf6f98ee5ed4c74b5f1dab9527346afdb1773a97c6045b0ccfbb2",
+          "text": "Animacja pokazuje rytm oddechu: weź wdech, gdy kula rośnie, i zrób wydech, gdy maleje. Dzięki temu możesz ćwiczyć bez liczenia w myślach. Wybierz technikę i dopasuj tempo tak, by oddychać swobodnie."
+        },
+        "/content/benefits/title": {
+          "sourceHash": "fa1ec9efd50a58a1a226c89c27ada1c293b655d888caa7d7ee01b7871a536666",
+          "text": "Po co używać wizualizatora oddechu"
+        },
+        "/content/benefits/items/0/title": {
+          "sourceHash": "ad937c6d55d57e69f2d2422bf1af9dd23a5badf3164398784e31c27a37b45a23",
+          "text": "Stymulacja wzrokowa zmniejsza obciążenie poznawcze"
+        },
+        "/content/benefits/items/0/body": {
+          "sourceHash": "6a6b7d7f51646c96f48d9f176967fb89a80fa94c80a9880554f2ff6b087f18ad",
+          "text": "Patrz na ruch kuli. Animacja utrzymuje rytm, więc możesz skupić się na oddechu bez liczenia sekund."
+        },
+        "/content/benefits/items/1/title": {
+          "sourceHash": "c0f6145404b0ed07df13c5511cfb7b869445d4ada6aa187406854d076c1ffaeb",
+          "text": "10 technik popartych naukowo"
+        },
+        "/content/benefits/items/1/body": {
+          "sourceHash": "cbecde0119b05e2f408478b7f6f317c04920b81dbe27fb00c1952d636c12241d",
+          "text": "Wybierz m.in. oddech kwadratowy, rytm 4-7-8, westchnienie fizjologiczne, oddech koherentny lub metodę Wima Hofa. Tempo możesz dostosować."
+        },
+        "/content/benefits/items/2/title": {
+          "sourceHash": "5ed094d04f13bb98d34150da4cf93c513857680c635a5e405facc7759c653488",
+          "text": "Regulowana prędkość i czas"
+        },
+        "/content/benefits/items/2/body": {
+          "sourceHash": "28fe32c73a71dc8cd74c305f9e0e9e28f2baa7bec179aa4a885f989bd9bdf41b",
+          "text": "Ustaw 3-8 sekund na fazę. Zacznij od spokojnego, swobodnego oddechu. Jeśli wstrzymywanie oddechu jest niewygodne, pomiń je."
+        },
+        "/content/benefits/items/3/title": {
+          "sourceHash": "6f1d1e89756398b5ffac0898283ea7188a181aee47eaba7da381cab2bfddfae5",
+          "text": "Bez pobierania, bez rejestracji"
+        },
+        "/content/benefits/items/3/body": {
+          "sourceHash": "c6b7665b7024f5482bf72f244d10173adb4d446adb4fc5c7d3875a104d836075",
+          "text": "Otwórz stronę i zacznij ćwiczyć. Nie musisz niczego instalować, zakładać konta ani przyznawać uprawnień."
+        },
+        "/content/benefits/items/4/title": {
+          "sourceHash": "f080c34020e6bee78e94c8f95be0fdd7a5d2dada2781a4cbc6618cbce8b3e557",
+          "text": "Działa na każdym urządzeniu"
+        },
+        "/content/benefits/items/4/body": {
+          "sourceHash": "4423b604e7165c79110e9a73b7089af6069edec65e3c252fd30505ab44dea7ee",
+          "text": "Ćwicz na komputerze, tablecie lub telefonie. Na telefonie możesz dodać skrót do ekranu głównego."
+        },
+        "/content/benefits/items/5/title": {
+          "sourceHash": "694aafa05bd678d32e861344fda7ab41628b38e7b64e2fa46057d216a97dd1d0",
+          "text": "Opcjonalne wskazówki dźwiękowe i dotykowe"
+        },
+        "/content/benefits/items/5/body": {
+          "sourceHash": "c72436d635bf4a0490151d3300c100e49cb68f584de8be5979629a23c7be2c91",
+          "text": "Jeśli chcesz zamknąć oczy, włącz dźwięk lub wibracje sygnalizujące zmianę fazy. Możesz też ćwiczyć w ciszy."
+        },
+        "/content/techniques/title": {
+          "sourceHash": "1124f9e0610f54c4a5032c2aabfcc635701b00bd4a4a9840b17c820fc1f26bc9",
+          "text": "10 technik oddechowych"
+        },
+        "/content/techniques/items/box/name": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/content/techniques/items/box/description": {
+          "sourceHash": "ee391164f2071fff155d7c0940b42168ecd0f512199e4381a06a271806e713b0",
+          "text": "Koncentracja i wyciszenie (4-4-4-4)"
+        },
+        "/content/techniques/items/box/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/4-7-8/name": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "Relaks z oddechem 4-7-8"
+        },
+        "/content/techniques/items/4-7-8/description": {
+          "sourceHash": "d0de1c617518543a41e0021755554800f494aeac2ffad3d056453c6726bec0a7",
+          "text": "Sen i głęboki relaks (4-7-8)"
+        },
+        "/content/techniques/items/4-7-8/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/coherent/name": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Koherentne oddychanie"
+        },
+        "/content/techniques/items/coherent/description": {
+          "sourceHash": "464d74fe901b6f34df442e2d5cdacc64ee78b031858bb7b10dc9e267bdcef76f",
+          "text": "Zmienność rytmu serca (5,5–5,5)"
+        },
+        "/content/techniques/items/coherent/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/physiological-sigh/name": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/content/techniques/items/physiological-sigh/description": {
+          "sourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "text": "Na chwilę paniki (podwójny wdech)"
+        },
+        "/content/techniques/items/physiological-sigh/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/wim-hof/name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/content/techniques/items/wim-hof/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/content/techniques/items/wim-hof/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/pursed-lip/name": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Oddychanie przez zaciśnięte usta"
+        },
+        "/content/techniques/items/pursed-lip/description": {
+          "sourceHash": "cfc4972d7a50a08b4c0640992c37f5d13a3a9a2b0a97f23aefda08efc44aa955",
+          "text": "Wydłużony wydech (rytm 2–4)"
+        },
+        "/content/techniques/items/pursed-lip/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/nadi-shodhana/name": {
+          "sourceHash": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420",
+          "text": "Nadi Shodhana"
+        },
+        "/content/techniques/items/nadi-shodhana/description": {
+          "sourceHash": "830d77894549b3f902630b003dfcd8dce2e04408b58f1307e8b2dc78606a08ab",
+          "text": "Równowaga i skupienie (naprzemienne nozdrze)"
+        },
+        "/content/techniques/items/nadi-shodhana/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/ujjayi/name": {
+          "sourceHash": "d1e630b829cc12bd5818e66f2e5ca2691dba923e7fe7d48d2be6e4a4abf0be01",
+          "text": "\"Oddech Ujjayi\""
+        },
+        "/content/techniques/items/ujjayi/description": {
+          "sourceHash": "23076f5f059a485b487c7efc82adc2bd1996672d216297766111c17e3233eda0",
+          "text": "Oddech oceanu dla jogi i skupienia (4-0-6-0)"
+        },
+        "/content/techniques/items/ujjayi/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/belly/name": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Oddychanie przeponowe"
+        },
+        "/content/techniques/items/belly/description": {
+          "sourceHash": "4d7fcbb841e8d21479a1422efdc5a61b526064a6e4a486ca4a48b36c2804e22a",
+          "text": "Podstawy oddychania przeponowego (4-0-6-0)"
+        },
+        "/content/techniques/items/belly/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/buteyko/name": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Metoda Butejki"
+        },
+        "/content/techniques/items/buteyko/description": {
+          "sourceHash": "06a3a698355a962d857697259569e2c611313b9772eb7ff9e027d09fa71e29dc",
+          "text": "Lekkie oddychanie przez nos (3-0-3-3)"
+        },
+        "/content/techniques/items/buteyko/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/tummo/name": {
+          "sourceHash": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a",
+          "text": "Oddech Tummo"
+        },
+        "/content/techniques/items/tummo/description": {
+          "sourceHash": "8c967ab44ae98bd82c5679c778f595e8aa5ae9287fa3e300f03c81bc4685781e",
+          "text": "Tybetańskie oddychanie wewnętrznym ciepłem (2-0-1-0)"
+        },
+        "/content/techniques/items/tummo/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/breath-of-fire/name": {
+          "sourceHash": "5fb28125b2b9c2ab47833de780c06b0765cc962559e09159f3349f3217383e47",
+          "text": "Oddech ognia"
+        },
+        "/content/techniques/items/breath-of-fire/description": {
+          "sourceHash": "9dc6463fe1310ed7e92e8b0819ae9de3a771706f2598ffc8eb29a308b1c5e24b",
+          "text": "Szybkie, rytmiczne oddychanie (0,75-0-0,75-0)"
+        },
+        "/content/techniques/items/breath-of-fire/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/9d-breathwork/name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/content/techniques/items/9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/content/techniques/items/9d-breathwork/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/techniques/items/hope-cartel-9d-breathwork/name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/content/techniques/items/hope-cartel-9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/content/techniques/items/hope-cartel-9d-breathwork/action": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/content/howItWorks/title": {
+          "sourceHash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6",
+          "text": "Jak to działa"
+        },
+        "/content/howItWorks/steps/0/label": {
+          "sourceHash": "25a8d45469d1048cbe3a77607bf15ac12b02c4575823590df089ad8e7dcdd36d",
+          "text": "Krok 1"
+        },
+        "/content/howItWorks/steps/0/title": {
+          "sourceHash": "e41abde7c2ed09a76dfb5da6fd901af4ee3a168fe8eaa5be2056816fd7170a4b",
+          "text": "Wybierz technikę"
+        },
+        "/content/howItWorks/steps/0/body": {
+          "sourceHash": "5ea9754bd648b2ed44252d8b294ac6272d15beb7bee96cb0c4ff6866a0d4eb8a",
+          "text": "Wybierz spośród 10 rytmów, w tym oddychania pudełkowego, 4-7-8, westchnienia fizjologicznego i koherentnego oddychania. Każdy rytm służy innemu celowi."
+        },
+        "/content/howItWorks/steps/1/label": {
+          "sourceHash": "649474af418cac5d8a42bd349856090ecd177c6cf970fbc0ca59b91ee20ff1d0",
+          "text": "Krok 2"
+        },
+        "/content/howItWorks/steps/1/title": {
+          "sourceHash": "db07d7f51b1c736f7888e5d75fe29085fca88172bc184045f86d8c4f16f91aaa",
+          "text": "Postępuj zgodnie z przewodnikiem wizualnym"
+        },
+        "/content/howItWorks/steps/1/body": {
+          "sourceHash": "5f0a633788a71516b23709849ecadc6c61abafa1e0a6b33ccd29a3d42113ffc9",
+          "text": "Naciśnij Start. Weź wdech, gdy kula rośnie, i zrób wydech, gdy maleje. Nie musisz liczyć."
+        },
+        "/content/howItWorks/steps/2/label": {
+          "sourceHash": "394c36ddc82c482814ed987c2f85f4b610829cd7f5821bce3e7691a18710321f",
+          "text": "Krok 3"
+        },
+        "/content/howItWorks/steps/2/title": {
+          "sourceHash": "8a08c76a7d1a107557fd5155f5c596ee15584b6013504c81b02fc262c3a43877",
+          "text": "Dostosuj się do swojego komfortu"
+        },
+        "/content/howItWorks/steps/2/body": {
+          "sourceHash": "ecfa96673f5f3dbf282485f0c3aec15de2d6b936854f8f9c125d18facafe9091",
+          "text": "Ustaw wygodne tempo suwakiem. Jeśli wstrzymywanie oddechu jest nieprzyjemne, wybierz rytm bez pauz. Na początek wystarczą 1–2 minuty."
+        },
+        "/content/faq/title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Najczęstsze pytania"
+        },
+        "/content/faq/items/0/question": {
+          "sourceHash": "ec253f03d84c75b921160de5ca443603971f1ec72f8894f703024fea765cf70f",
+          "text": "Czy ten wizualizator oddechu jest naprawdę darmowy?"
+        },
+        "/content/faq/items/0/answer": {
+          "sourceHash": "86858b2caf248d8974d084e9b80b7a426dfed1e019c8e5d2b9e8231a21483263",
+          "text": "Tak, całkowicie za darmo: bez konta, bez pobierania, bez ukrytych kosztów. Otwórz stronę i zacznij oddychać. Narzędzie działa w przeglądarce na dowolnym urządzeniu."
+        },
+        "/content/faq/items/1/question": {
+          "sourceHash": "0c474e63f74838237511b2776120061b365a7bfbbe8d544186ce37c3ec18aac8",
+          "text": "Od jakiej techniki oddychania powinienem zacząć?"
+        },
+        "/content/faq/items/1/answer": {
+          "sourceHash": "1a1344161fb0af900cbc7062c5ae7960693c5943305fb16e5dcb3d8868e6c634",
+          "text": "Zacznij od oddychania pudełkowego (4-4-4-4). To prosta technika, która pomaga radzić sobie ze stresem i się skupić. Gdy już nabierzesz wprawy, wypróbuj oddychanie 4-7-8 przed snem lub koherentne oddychanie do treningu HRV."
+        },
+        "/content/faq/items/2/question": {
+          "sourceHash": "597054fc8ec278f02f1fd1928470e88ffd4154ba797dee5a0ccedd1d5b43c7b8",
+          "text": "Jak długo powinienem używać wizualizatora oddechu?"
+        },
+        "/content/faq/items/2/answer": {
+          "sourceHash": "67c964af04182e4c5cfbedbf14501b466b3c4fe3a69159124fc3cc52b4f120bf",
+          "text": "Zacznij od 1-2 minuty na szybki reset. Aby uzyskać głębsze efekty, ćwicz 3-5 minut. Trening skoncentrowany na HRV przynosi korzyści dzięki 5-10 minutom dziennie. Nawet 60 sekund kontrolowanego oddychania może zmniejszyć odczuwalny stres."
+        },
+        "/content/faq/items/3/question": {
+          "sourceHash": "d582f966373c2028403fef167301e2005ace6eabcbac1211325aa6e0c982b0d4",
+          "text": "Czy mogę tego używać na moim telefonie?"
+        },
+        "/content/faq/items/3/answer": {
+          "sourceHash": "cd96ee11183fbb6b9aa6fa7e1b4556f33655538b1634a0b48a6056e4db5a5494",
+          "text": "Tak. Wizualizator jest w pełni responsywny i działa na telefonach, tabletach i komputerach stacjonarnych. Możesz dodać go do ekranu głównego, aby uzyskać działanie podobne do aplikacji, bez konieczności pobierania aplikacji ze sklepu App Store."
+        },
+        "/content/faq/items/4/question": {
+          "sourceHash": "3cd039c4c57c0ab4a578cf37d321202ac52532106a2debf6f284f78e6c3f4148",
+          "text": "W jaki sposób wizualizator oddechu pomaga w stanach lękowych?"
+        },
+        "/content/faq/items/4/answer": {
+          "sourceHash": "3573d4bd498090d83a2d4f48a58388606dd5fdd848faf5e036b7a3485ae70e50",
+          "text": "Stymulacja wizualna pozwala twojemu umysłowi skupić się na jednym punkcie, przerywając niespokojne pętle myślowe. Podążanie za animacją spowalnia tempo oddechu, co aktywuje przywspółczulny układ nerwowy i w ciągu kilku minut zmniejsza reakcję walki lub ucieczki."
+        },
+        "/content/faq/items/5/question": {
+          "sourceHash": "917306f04386d301551ad94f6d409a2bc8a489bad152321086b7afc025b89c30",
+          "text": "Czy wizualizatory oddechu rzeczywiście działają?"
+        },
+        "/content/faq/items/5/answer": {
+          "sourceHash": "9f5e7ae6c9dd537d65ac179b6728b440081156b3ddb1e2ed093534aaf97a1cda",
+          "text": "Tak. Badania pokazują, że powolne, rytmiczne oddychanie zwiększa zmienność rytmu serca (HRV) i zmniejsza poziom kortyzolu. Wizualny przewodnik pomaga utrzymać prawidłowy rytm bez liczenia, dzięki czemu praktyka jest łatwiejsza do utrzymania i skuteczniejsza niż oddychanie bez kierowania."
+        },
+        "/content/moreTools/title": {
+          "sourceHash": "46a6aec205b09db49365dc47616a006c69cc25104162a3a99449f6ab821bdbfc",
+          "text": "Więcej narzędzi do oddychania"
+        },
+        "/content/moreTools/body": {
+          "sourceHash": "17fd44746d1258368adbff4fda60b3b2c9c883f73161495572fd1f5298a5b909",
+          "text": "Masz już ulubioną technikę? Przejdź do jej minutnika."
+        },
+        "/content/moreTools/links/0": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/content/moreTools/links/1": {
+          "sourceHash": "5cbad754c09c71b816a09d0f9eb8aa86b1affd253a4fbae0fb3a69e34dd261fa",
+          "text": "4-7-8 timer oddechowy"
+        },
+        "/content/moreTools/links/2": {
+          "sourceHash": "1230ed3dc5abc72aae7b8b60c4a23e4262b728573041d7c50ac5f299dd1c4635",
+          "text": "Aplikacja do koherentnego oddychania"
+        },
+        "/content/moreTools/links/3": {
+          "sourceHash": "feea8ea96500189e57b7943a3f495cf4d5008c94cf41500769cca984c8ecb7eb",
+          "text": "Wszystkie aplikacje do oddychania"
+        },
+        "/content/footer/warning": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Jeśli ucisk utrzymuje się lub jest silny, poszukaj pilnej pomocy medycznej."
+        },
+        "/content/footer/links/0": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/content/footer/links/1": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/content/footer/links/2": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "Aplikacja"
+        },
+        "/content/footer/links/3": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/content/footer/links/4": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/content/footer/links/5": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        },
+        "/content/footer/links/6": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        },
+        "/content/schema/howToName": {
+          "sourceHash": "5f2b7d29d64574b522ab44f86aefc15f7c9c5ae4a4cb2479c344d7c465b9ee62",
+          "text": "Jak korzystać z wizualizatora oddechu"
+        },
+        "/content/schema/howToDescription": {
+          "sourceHash": "803afd1c41ccca5d1430d0b7a2138c235671f8a5e038a4fbab18fdc9ee3cc27c",
+          "text": "Rozpocznij sesję oddechową z przewodnikiem w trzech krokach."
+        },
+        "/routeClientMessages/saveSessionAria": {
+          "sourceHash": "4f338bb6f491836f59e6de2f3c49e8a402e9f646f223a280cb7627d8a5d9229d",
+          "text": "Zapisz swoją sesję"
+        },
+        "/routeClientMessages/closeAria": {
+          "sourceHash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+          "text": "Zamknij"
+        },
+        "/routeClientMessages/title": {
+          "sourceHash": "dc6151531a9458f0fd1cd4f986e4205ca241f154d7069b4824d2feedbfb812c4",
+          "text": "Zapisuj swoje postępy"
+        },
+        "/routeClientMessages/sessionComplete": {
+          "sourceHash": "91aa92ee57681bee4dc26ff99de5f27d024ecca4f583b99b46cc879b0f54cf8c",
+          "text": "✓ SESJA ZAKOŃCZONA"
+        },
+        "/routeClientMessages/modeName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/routeClientMessages/justNow": {
+          "sourceHash": "7ddb44d8a533a7535d85cedddf35d7f3414632ad4e10a0d7ca697723e1d97993",
+          "text": "dopiero teraz"
+        },
+        "/routeClientMessages/continueWithGoogle": {
+          "sourceHash": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e",
+          "text": "Kontynuuj z Google"
+        },
+        "/routeClientMessages/oneTapNoPassword": {
+          "sourceHash": "2d05edde2700731b408e66b88b0625ab0122322c3850062c075f16eb43b7d349",
+          "text": "Jeden dotyk. Bez hasła."
+        },
+        "/routeClientMessages/emailAddressAria": {
+          "sourceHash": "f2488fd4ef4adbc6ac61300083f2c33980e48bb4bbf3c540ad760d61fc36f420",
+          "text": "Adres e-mail"
+        },
+        "/routeClientMessages/emailPlaceholder": {
+          "sourceHash": "2837f6fa1c84ecc9f4d745b5df455c27db84dba89d167eb2863ae293994736b5",
+          "text": "Wpisz swój adres e-mail"
+        },
+        "/routeClientMessages/sendLink": {
+          "sourceHash": "b386634c8b4382c837083126db57b819a9ec415563057903646df6121dd026d1",
+          "text": "Wyślij link"
+        },
+        "/routeClientMessages/saveWithEmail": {
+          "sourceHash": "392502efc3a96ad2eeca901c39fcd6a82f02115ae5fe1018f0bb198d27a6438e",
+          "text": "lub podaj e-mail, by zapisać postępy"
+        }
+      }
+    },
+    "embed": {
+      "page": {
+        "/metadata/title": {
+          "sourceHash": "d5e19e881c1074b40d79b296bcd4e00c27d4e295b7669013dc15c8b6dd78d023",
+          "text": "Bezpłatny widget do ćwiczeń oddechowych na stronę"
+        },
+        "/metadata/description": {
+          "sourceHash": "5106e6769672629de2b4757215a5e196846087e1e9d33a422cc66944a357c68e",
+          "text": "Widget do ćwiczeń oddechowych na twoją stronę. Wybierz spośród 12 rytmów, np. oddychanie pudełkowe, 4-7-8 lub koherentne oddychanie, i wklej kod HTML."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "d5e19e881c1074b40d79b296bcd4e00c27d4e295b7669013dc15c8b6dd78d023",
+          "text": "Umieść ćwiczenie oddechowe na swojej stronie internetowej — darmowy widget"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "5106e6769672629de2b4757215a5e196846087e1e9d33a422cc66944a357c68e",
+          "text": "Dodaj bezpłatny widget do ćwiczeń oddechowych na swoją stronę. Wybierz spośród 12 rytmów, np. oddychanie pudełkowe, 4-7-8 lub koherentne oddychanie, i wklej kod HTML."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "d5e19e881c1074b40d79b296bcd4e00c27d4e295b7669013dc15c8b6dd78d023",
+          "text": "Umieść ćwiczenie oddechowe na swojej stronie internetowej — darmowy widget"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "5106e6769672629de2b4757215a5e196846087e1e9d33a422cc66944a357c68e",
+          "text": "Dodaj bezpłatny interaktywny widget ćwiczeń oddechowych do swojej witryny. Wybieraj spośród 12 wzorców, w tym oddychania pudełkowego, 4-7-8 i koherentnego oddychania. Skopiuj kod osadzania i wklej go do swojego kodu HTML."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "537a4ea025fe692ef92a047b72a2a51e18d5346fdb83b6ad4bcf39c0cd352ff5",
+          "text": "Darmowy widżet do umieszczenia ćwiczeń oddechowych"
+        },
+        "/generator/eyebrow": {
+          "sourceHash": "b5ed207dcb6cbacbaa90730df40ebbf857c6f6baca10dfb2570e217202f0ec9c",
+          "text": "Darmowy widget"
+        },
+        "/generator/title": {
+          "sourceHash": "4001d84597cb16f1773e6c18a0168a093d5bbc049b545fe044e8a18960cf224a",
+          "text": "Widget do ćwiczeń oddechowych na twoją stronę"
+        },
+        "/generator/intro": {
+          "sourceHash": "ab354662d49f4e2b3c840c24f90f44dc09d6b056b92bf0f123e0bfbb4c57682b",
+          "text": "Dodaj interaktywny wizualizator oddechu do swojej witryny, bloga lub aplikacji. Wybierz wzór, skopiuj fragment i wklej do swojego kodu HTML. Za darmo na zawsze."
+        },
+        "/generator/choosePattern": {
+          "sourceHash": "1baa24b1132d5d9b3eb8f6f692cee9dd2c22c652f581ed3ed8f42227329a7c23",
+          "text": "Wybierz wzór"
+        },
+        "/generator/patterns/box/title": {
+          "sourceHash": "1937b7673dddca18a5b80fa7c9532b1b9f55ef0e0b2cf55202470767d5af2de0",
+          "text": "Wizualizator Oddychanie pudełkowe (4-4-4-4)."
+        },
+        "/generator/patterns/box/description": {
+          "sourceHash": "ee391164f2071fff155d7c0940b42168ecd0f512199e4381a06a271806e713b0",
+          "text": "Koncentracja i wyciszenie (4-4-4-4)"
+        },
+        "/generator/patterns/4-7-8/title": {
+          "sourceHash": "61bc7df0643742b926fa603a5bb211bd432b1789c6e4bc4258e41a29826b436e",
+          "text": "Wizualizator oddychania 4-7-8"
+        },
+        "/generator/patterns/4-7-8/description": {
+          "sourceHash": "d0de1c617518543a41e0021755554800f494aeac2ffad3d056453c6726bec0a7",
+          "text": "Sen i głęboki relaks (4-7-8)"
+        },
+        "/generator/patterns/coherent/title": {
+          "sourceHash": "4c6e34da239e136a2b5d96c1bc328ff0f810abfb71f7047ad9027d548b509101",
+          "text": "Trener Koherentnego oddychania"
+        },
+        "/generator/patterns/coherent/description": {
+          "sourceHash": "464d74fe901b6f34df442e2d5cdacc64ee78b031858bb7b10dc9e267bdcef76f",
+          "text": "Zmienność rytmu serca (5,5–5,5)"
+        },
+        "/generator/patterns/physiological-sigh/title": {
+          "sourceHash": "b328eabea77dd51370eb8e6ce397ac46cee3df995cd9515e8a1a7e9b35e9bdd7",
+          "text": "Westchnienie fizjologiczne w chwili stresu"
+        },
+        "/generator/patterns/physiological-sigh/description": {
+          "sourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "text": "Na chwilę paniki (podwójny wdech)"
+        },
+        "/generator/patterns/wim-hof/title": {
+          "sourceHash": "0fc2745ef83bc7cefb27f9424a6b131460b3fd197f069edb7f3534db9987f059",
+          "text": "Metoda Wima Hofa"
+        },
+        "/generator/patterns/wim-hof/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/generator/patterns/pursed-lip/title": {
+          "sourceHash": "b44d6b2987526fe1ecca59bd20db1dfa5478a2ed3fd051905793342a73747bd2",
+          "text": "Technika oddychania zaciśniętymi ustami"
+        },
+        "/generator/patterns/pursed-lip/description": {
+          "sourceHash": "cfc4972d7a50a08b4c0640992c37f5d13a3a9a2b0a97f23aefda08efc44aa955",
+          "text": "Wydłużony wydech (rytm 2–4)"
+        },
+        "/generator/patterns/belly/title": {
+          "sourceHash": "b0a5eb5ee5f57c475a7026cded2abb30698da9e3ccf7c5428a76b80d0d0bb6f1",
+          "text": "Oddychanie przeponowe: ćwiczenia oddechowe przeponowe"
+        },
+        "/generator/patterns/belly/description": {
+          "sourceHash": "4d7fcbb841e8d21479a1422efdc5a61b526064a6e4a486ca4a48b36c2804e22a",
+          "text": "Podstawy oddychania przeponowego (4-0-6-0)"
+        },
+        "/generator/patterns/9d-breathwork/title": {
+          "sourceHash": "32baa93231dbe1e8568e0abeb4e0e6c0853129574a0e2e644712b4f3bb4532aa",
+          "text": "Oddech 9D: na czym polega?"
+        },
+        "/generator/patterns/9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/generator/patterns/hope-cartel-9d-breathwork/title": {
+          "sourceHash": "6e9e17540b182c9b37846d496562211a7bd33d821317dd7e27468058f93c1309",
+          "text": "Hope Cartel 9D Breathwork"
+        },
+        "/generator/patterns/hope-cartel-9d-breathwork/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/generator/appearance/title": {
+          "sourceHash": "3907fa7f80722a6fc58cd8c1bd30abf7638095d6774f183b6e831b7093957d1b",
+          "text": "Wygląd"
+        },
+        "/generator/appearance/auto": {
+          "sourceHash": "0286249762f7c94349cdc0ba3bb2255baf9a80036e2193ead1d77696f888582f",
+          "text": "Automatyczny"
+        },
+        "/generator/appearance/light": {
+          "sourceHash": "dbcd5e7bb7a0f538810de44c3efbd813037ee3fa358747bb71fa58e157af45f7",
+          "text": "Jasny"
+        },
+        "/generator/appearance/dark": {
+          "sourceHash": "60acc53f13a5d1bf115878c4a785e9a43e8286c4139a8402a6ac7d23966f9153",
+          "text": "Ciemny"
+        },
+        "/generator/widgetLanguageAria": {
+          "sourceHash": "6d8d3049ec19090afe7c25652a89f22b5da47a05dfb5653ded71c8003dd96f9c",
+          "text": "Język widgetu"
+        },
+        "/generator/localeLabels/en": {
+          "sourceHash": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "text": "angielski"
+        },
+        "/generator/localeLabels/es": {
+          "sourceHash": "94b382b61b9dde0ff8d45a44a34b61971d98df5bd810c803a3f33ce5b115eae8",
+          "text": "hiszpański"
+        },
+        "/generator/localeLabels/pt": {
+          "sourceHash": "d4ada8ec276411a1d73428117ea0d7d8ea48789e9f07ce6bb6908cb851b52441",
+          "text": "portugalski"
+        },
+        "/generator/localeLabels/fr": {
+          "sourceHash": "e495d53b967a7b049c8a2c25baa519fe124b49c1d0cf9cd8bdffa00d2f9d8ed6",
+          "text": "francuski"
+        },
+        "/generator/localeLabels/de": {
+          "sourceHash": "801cfe0fa1182664d16f4aaf7856cc73412f79ef508a866eebc2e5ccf125ff0a",
+          "text": "niemiecki"
+        },
+        "/generator/localeLabels/ja": {
+          "sourceHash": "77710aedc74ecfa33685e33a6c7df5cc83004da1bdcef7fb280f5c2b2e97e0a5",
+          "text": "日本語"
+        },
+        "/generator/durationAria": {
+          "sourceHash": "f2e5520652c715a0b562779b4d8f015858c755ad8758b347e47a3846e83ebdab",
+          "text": "Czas trwania sesji"
+        },
+        "/generator/durationLabels/open": {
+          "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+          "text": "Otwórz"
+        },
+        "/generator/durationLabels/seconds30": {
+          "sourceHash": "d3382a4f0e03f8b14cf99424376886c236f1503d4b332137667484fc96d58fc4",
+          "text": "lata 30"
+        },
+        "/generator/durationLabels/minute1": {
+          "sourceHash": "75adbad9edb8aa869115a62ed8ce9c32c7a58fe7c265de3976036494d778d030",
+          "text": "1 minuta"
+        },
+        "/generator/durationLabels/minutes3": {
+          "sourceHash": "00164fb89ba4fc94304d107f4c41fbdb41fdb4084dfc83258d23437191fd0a28",
+          "text": "3 minuty"
+        },
+        "/generator/durationLabels/minutes5": {
+          "sourceHash": "53bc57cdb69279bbfe2fc05f6964a89862ff636724f5c3c2016e8894c2be609c",
+          "text": "5 minut"
+        },
+        "/generator/durationLabels/minutes10": {
+          "sourceHash": "8361323b37e45147c930ae3111f3d639e815c20972f0c2adb6c9aa3ebf1a3bce",
+          "text": "10 minut"
+        },
+        "/generator/sound/title": {
+          "sourceHash": "46124e023603420f8670526e3eb9a603935e8916cb8e0428ea84bbe42d85d297",
+          "text": "Dźwięk"
+        },
+        "/generator/sound/binauralLabel": {
+          "sourceHash": "ae88a52a9450ea61b45b1a07df9a4849b749d01beef9a611caf0d7fab0c204ff",
+          "text": "Dudnienia różnicowe (zalecane słuchawki)"
+        },
+        "/generator/preview/title": {
+          "sourceHash": "324b134f57c70c729ae3dc4d298bb451656717d70523e942c1ce667b8024ea07",
+          "text": "Zapowiedź"
+        },
+        "/generator/preview/iframeTitleTemplate": {
+          "sourceHash": "66570500ed4350c14a7974c884e312c5bd095f5a2d8e1826c342a37ae44d83b5",
+          "text": "{pattern} podgląd osadzania"
+        },
+        "/generator/snippet/title": {
+          "sourceHash": "7cf09dee037b83a71262c68c47d3aedb5bc63fbd1651bc26246bfef2738be954",
+          "text": "Wstaw kod"
+        },
+        "/generator/snippet/copy": {
+          "sourceHash": "968d0a9d24a6a69fcbd19a5ff374bc860eb842faf16426e3ef858bb5ba6538ff",
+          "text": "Kopiuj fragment"
+        },
+        "/generator/snippet/copied": {
+          "sourceHash": "ea61bc15688d1e482ae5335e8dc030d8300b1afc07ecc7c2e6af5c43728b1d25",
+          "text": "Skopiowano!"
+        },
+        "/generator/info/free/title": {
+          "sourceHash": "56f9c1ca9d9aad5cae4cafb9c77fafc34e2eefe341d860fc14b517aa5f3b8055",
+          "text": "Za darmo na zawsze"
+        },
+        "/generator/info/free/description": {
+          "sourceHash": "55a6d1a58057ebc3e7c0ba4da0c904d698bf0d945c05ab6905d0d1924c346bf6",
+          "text": "Bez klucza API, bez konta, bez ograniczeń użytkowania. Po prostu wklej fragment."
+        },
+        "/generator/info/responsive/title": {
+          "sourceHash": "de77979400cde1315d7399c2340888dca1c00afea32802d505032452b1d7547f",
+          "text": "Czuły"
+        },
+        "/generator/info/responsive/description": {
+          "sourceHash": "c7a37a1a8af588a33fe878f4bbfa4bcd1d3a4ad42f841407db959de33e8c5e88",
+          "text": "Szerokość dostosowuje się do każdego pojemnika. Działa na komputerze stacjonarnym, tablecie i telefonie komórkowym."
+        },
+        "/generator/info/theme/title": {
+          "sourceHash": "fe0320a5d8ab8f7e24a062c85bd21acfa422de20ab1e06568926ef3c107f4a52",
+          "text": "Tryb jasny i ciemny"
+        },
+        "/generator/info/theme/description": {
+          "sourceHash": "aeef76c660271b67794a801d6d1135ffe7986ea5132bc9e1132c1818f85cdd49",
+          "text": "Automatycznie wykrywa preferencje użytkownika lub dostosowuje jasność/ciemność do twojej witryny."
+        },
+        "/generator/footer/techniques": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/generator/footer/guides": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/generator/footer/app": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "Aplikacja"
+        },
+        "/generator/footer/about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/player/loadingAriaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Ładowanie ćwiczeń oddechowych"
+        },
+        "/player/embedLabel": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        }
+      }
+    },
+    "rw03-app-pages": {
+      "box-breathing-app": {
+        "/metadata.title": {
+          "sourceHash": "e13543f175f28fd86970f7e5ceb2bba098c9ab780cfb73095da46e8b80e0eab7",
+          "text": "Aplikacja do oddychania pudełkowego z timerem 4-4-4-4"
+        },
+        "/metadata.description": {
+          "sourceHash": "4d5f237119c5e00201198771836304105d4f7faf0006351ef49c5f4b5d7ac811",
+          "text": "Bezpłatna aplikacja do oddychania pudełkowego z timerem 4-4-4-4. Ćwicz online, by się wyciszyć lub skupić. Bez pobierania i bez konta."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "e13543f175f28fd86970f7e5ceb2bba098c9ab780cfb73095da46e8b80e0eab7",
+          "text": "Aplikacja do oddychania pudełkowego z timerem 4-4-4-4"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "9a3c549dbd868982223f9f52a62074ba44da2af0012e50bbb692ab6386b8753a",
+          "text": "Bezpłatna aplikacja do oddychania pudełkowego z timerem 4-4-4-4. Ćwicz w przeglądarce, gdy chcesz się wyciszyć lub skupić."
+        },
+        "/metadata.twitterTitle": {
+          "sourceHash": "e13543f175f28fd86970f7e5ceb2bba098c9ab780cfb73095da46e8b80e0eab7",
+          "text": "Aplikacja do oddychania pudełkowego z timerem 4-4-4-4"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "bcc4a1f9ac11f183e8da91eaf88b8aaea9e725390e0bbc974e0ebb983c6bd503",
+          "text": "Technika oddychania Navy SEAL zapewniająca spokój pod presją. Bezpłatny timer 4-4-4-4, bez pobierania. Spróbuj teraz."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "0038e134ea8db8d07dba6ca61520a414ddc93274cb67a02857b0e176cba24954",
+          "text": "Bezpłatny timer do oddychania pudełkowego online"
+        },
+        "/runtime.modeDisplayName": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/loading.ariaLabel": {
+          "sourceHash": "dd71f41a16a5c572c4612ec3da376e68c7afec80395b903936605ec251f04e87",
+          "text": "Ładowanie ćwiczeń oddechowych"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "4087c608a137d397d4a84dc34d31f9ea3117cce4d932beb88bf015b739efe62b",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/faq.items.0.question": {
+          "sourceHash": "8cf58e996370a992d65e349cf3c5db284d4574ea99d6b3bf72c407460c3f91a5",
+          "text": "Co to jest oddychanie pudełkowe?"
+        },
+        "/faq.items.0.answer": {
+          "sourceHash": "6f3442966977abd885936ce06ae22d3d7c43593e80fc19ad210e342cdcf0be11",
+          "text": "Oddychanie pudełkowe, zwane też oddechem kwadratowym, ma rytm 4-4-4-4. Zrób wdech na 4, wstrzymaj oddech na 4, zrób wydech na 4 i ponownie wstrzymaj oddech na 4. Równe fazy mogą pomóc się wyciszyć i skupić."
+        },
+        "/faq.items.1.question": {
+          "sourceHash": "4ad6cf84935a76d216f56609a95e8e79fbb4cc4f2d2732fee9454850a7ec40e8",
+          "text": "Czy oddychanie pudełkowe jest dobre na stany lękowe?"
+        },
+        "/faq.items.1.answer": {
+          "sourceHash": "38db112f0817f1817304757d1d51927cb55e5e7916822f19d4d47d83fdb8a65a",
+          "text": "Tak, oddychanie pudełkowe jest szeroko stosowane w leczeniu lęku. Równe interwały i wstrzymania oddechu aktywują przywspółczulny układ nerwowy, który przeciwdziała reakcji walki lub ucieczki. Wiele osób twierdzi, że już po kilku rundach czuje się spokojniejsze i bardziej skoncentrowane."
+        },
+        "/faq.items.2.question": {
+          "sourceHash": "660fb6b5bf7d0eb0a0d9e6be4dd6b7d73058aefa7bd336c50e0b737edaaededb",
+          "text": "Jak długo powinienem oddychać pudełkowo?"
+        },
+        "/faq.items.2.answer": {
+          "sourceHash": "dbba3eec0931d154a18331073fbc0dad088ae7a28498bcdae588b655376caf4e",
+          "text": "Zacznij od 2-3 minut (około 6-9 cykli oddechowych) i pracuj do 5-10 minut, gdy poczujesz się komfortowo. W przypadku ostrego złagodzenia stresu nawet 1 minuta może pomóc. Codzienna praktyka trwająca 5 minut lub dłużej może zapewnić najlepsze długoterminowe korzyści."
+        },
+        "/faq.items.3.question": {
+          "sourceHash": "16bbc077464d5039d06e6fdd366e95fa8525bce465a1142d9fc87b7958a453c4",
+          "text": "Czy początkujący mogą oddychać pudełkowo?"
+        },
+        "/faq.items.3.answer": {
+          "sourceHash": "ee3f03427b25f696aaba6052991c690ca15aec3cc90bd7c3266fe457a75cdf56",
+          "text": "Tak. Oddychanie pudełkowe sprawdzi się też na początek. Jeśli rytm 4-4-4-4 jest za trudny, zacznij od 3-3-3-3 lub pomiń wstrzymanie oddechu. Oddychaj tak, by nie czuć zadyszki ani napięcia."
+        },
+        "/faq.items.4.question": {
+          "sourceHash": "b995149fb45838ac4224702a9a42b66b76112011cb77e674e584b8b5d3f59459",
+          "text": "Czy oddychanie pudełkowe jest tym samym, co oddychanie taktyczne?"
+        },
+        "/faq.items.4.answer": {
+          "sourceHash": "e7efb13f82c56f5041a2ae05a465e085d87cc1a104513085c3a34f4aa8c432d9",
+          "text": "Tak, oddychanie taktyczne i oddychanie pudełkowe odnoszą się do tej samej techniki. Nazywa się to oddychaniem taktycznym, gdy jest używane przez personel wojskowy, organy ścigania i osoby udzielające pierwszej pomocy w celu zachowania spokoju i skupienia w sytuacjach o dużym stresie."
+        },
+        "/faq.items.5.question": {
+          "sourceHash": "b51812961e59b6056cea613856d181f5adb4cb0b313097b2359010674fcec286",
+          "text": "Czy powinienem wykonywać oddychanie pudełkowe rano czy wieczorem?"
+        },
+        "/faq.items.5.answer": {
+          "sourceHash": "e07d32aa470ad7cdfb0b4611ea28f8b787bf39cfdb5fb39a9310d7921f654ae5",
+          "text": "Oddychanie pudełkowe działa dobrze w każdym momencie. Stosuj go rano, aby skoncentrować się na rozpoczęciu dnia, przed ważnymi spotkaniami lub wydarzeniami, w stresujących momentach lub wieczorem, aby się odprężyć. Wiele osób uważa to za pomocne tuż przed snem, chociaż niektórzy wolą techniki z dłuższymi wydechami podczas snu."
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero.title": {
+          "sourceHash": "e0f359a34975ec56c8282812633524f22c679c0929fef2daf0e422421f6bb6ad",
+          "text": "Aplikacja do oddychania pudełkowego z timerem 4-4-4-4"
+        },
+        "/hero.intro": {
+          "sourceHash": "07dfdd7f829039f5922b74111daee640357c236890693350a1578d87e9899660",
+          "text": "Uruchom timer do oddychania pudełkowego w rytmie 4-4-4-4. Śledź animację i dostosuj długość faz. Zacznij w przeglądarce, bez pobierania i bez konta."
+        },
+        "/quickAnswer.title": {
+          "sourceHash": "50a40fe2ea6f8d2a6facd771408d3520bc6fdee178908b735421f678ccc2cf0c",
+          "text": "Szybka odpowiedź"
+        },
+        "/quickAnswer.body": {
+          "sourceHash": "732cf39ba74cebf71026d5938dae1946ea0ca7c5dbd00a06984938b4c319845e",
+          "text": "Bezpłatna aplikacja do oddychania pudełkowego prowadzi cię w rytmie 4-4-4-4. Zrób wdech na 4, wstrzymaj oddech na 4, zrób wydech na 4 i znowu wstrzymaj oddech na 4. Ćwicz przez 1-3 minuty, by się wyciszyć i skupić. Niczego nie musisz pobierać."
+        },
+        "/starter.title": {
+          "sourceHash": "4e81c297f5e41f36540d1eb4747418875b63e34e813c1ff3bb835b3d89a89304",
+          "text": "Uruchom minutnik"
+        },
+        "/starter.body": {
+          "sourceHash": "20846a5c03b836f797a954e308a60531e873d39f6dea208a885b791b5cddece3",
+          "text": "Naciśnij Start i oddychaj animacją. Możesz zmieniać tempo, dźwięk i dotyk."
+        },
+        "/starter.primaryAction": {
+          "sourceHash": "cb6e5d90e1957f339aea05d296106305ed736ce3cbbb2ac9206aa3714d7b5664",
+          "text": "Uruchom oddychanie pudełkowe"
+        },
+        "/starter.secondaryAction": {
+          "sourceHash": "5073f7042008340bc8b18396f56f04cc8200ef423fbafb916f34a1ba7772cd0c",
+          "text": "Zobacz pełną aplikację"
+        },
+        "/settings.title": {
+          "sourceHash": "e968c53639ad0fd3a36af57be146c40f598db84ba917cd2e9ed63bb0dd9ceccc",
+          "text": "Sugerowane ustawienia"
+        },
+        "/settings.intro": {
+          "sourceHash": "f5338e270ca760be8455315c42f9fae0d995346b61819e69c483d0d0ae1db5bd",
+          "text": "Zacznij od klasycznego rytmu lub ustaw wygodną dla siebie długość faz."
+        },
+        "/settings.items.0": {
+          "sourceHash": "97c258dbfb51e5988864b6d9dfa9c38ed3a886c5ec6e232e23d2348ac29d56b8",
+          "text": "Klasyczne pudełko: 4-4-4-4"
+        },
+        "/settings.items.1": {
+          "sourceHash": "cbf3a68e365a7255487ef91e79de2015e0831b06973114277a2987ef993b98f7",
+          "text": "Początkujący: 3-3-3-3"
+        },
+        "/settings.items.2": {
+          "sourceHash": "a779eebbb5720691d3155dc615c903b3ea15a58446114cc474fc565e18d713b2",
+          "text": "Wariant bez wstrzymania oddechu: równe fazy, np. wdech na 4 i wydech na 4"
+        },
+        "/settings.items.3": {
+          "sourceHash": "a9cb1087f8aeca5c6d5301e8c52e9ae3c99e1ce719e2d73c9d5a9ae00b77f234",
+          "text": "Jeśli odczuwasz zawroty głowy: rób mniejsze i cichsze oddechy lub zwolnij"
+        },
+        "/settings.action": {
+          "sourceHash": "7846f1a30ddf9ac26df32dc88ccfeb58697cf61f3b4cd585aba618deab38b91a",
+          "text": "Instrukcje krok po kroku →"
+        },
+        "/definition.paragraphs.0": {
+          "sourceHash": "738e280add979300b13f14326de6e54138ff1816d2471ebe393f5c70a82a8696",
+          "text": "Oddychanie pudełkowe składa się z czterech równych faz: wdech, wstrzymanie oddechu, wydech i ponowne wstrzymanie oddechu. Każda trwa zazwyczaj 4 sekundy. Na animacji fazy odpowiadają bokom kwadratu."
+        },
+        "/definition.paragraphs.1": {
+          "sourceHash": "7d84f6c24705a4c901ae57e6fdbce986a45cd071f140b681962dea7476160cc0",
+          "text": "Oddychanie pudełkowe to inaczej oddech kwadratowy. Żołnierze Navy SEALs, ratownicy i sportowcy stosują tę technikę, by zachować opanowanie pod presją. Przydaje się też, gdy chcesz poradzić sobie z codziennym stresem."
+        },
+        "/definition.paragraphs.2": {
+          "sourceHash": "60ea8032a632e20cee61ab0002c4126abf8987cbec873415dc4f95641de289c3",
+          "text": "Klasyczny rytm to 4-4-4-4: wdech przez 4 sekundy, wstrzymanie oddechu przez 4 sekundy, wydech przez 4 sekundy i kolejne wstrzymanie oddechu przez 4 sekundy. Dostosuj fazy do siebie. Na początek sprawdza się 3-3-3-3. Z czasem możesz wydłużyć fazy do 5-5-5-5 lub dłużej."
+        },
+        "/benefits.title": {
+          "sourceHash": "cf841967ea1c848bf5596a167369f0393fb117ce5e86a5b8cd95bef10d8485e3",
+          "text": "Korzyści z oddychania pudełkowego"
+        },
+        "/benefits.intro": {
+          "sourceHash": "34628019277c8dcffae3bfdf70bfeed673511ce9f81d41155419ae606b8984f3",
+          "text": "Równy rytm wdechu, wydechu i pauz daje uwadze prosty punkt odniesienia. Oto sytuacje, w których może się przydać."
+        },
+        "/benefits.items.0.label": {
+          "sourceHash": "8d1a6c0b5fd4e1ac39c10fb6772514f2dbf585c0fd19a6873a1e76f58b3836e3",
+          "text": "Napięcie i niepokój"
+        },
+        "/benefits.items.0.body": {
+          "sourceHash": "98c616de9f9b4ea50e95d2ba7ae73e76f96c69745058660307ebcbc807cd2f1b",
+          "text": "Skupienie się na łagodnym, równym oddechu może ułatwić wyciszenie po stresującej sytuacji."
+        },
+        "/benefits.items.1.label": {
+          "sourceHash": "45b94cc288843daa80fe6c74bf5d56ae54334fea7f9abbc896f3776391865ca1",
+          "text": "Koncentracja"
+        },
+        "/benefits.items.1.body": {
+          "sourceHash": "9e440b7206595f3df6c538a5ffd1fd801ebb6def5126497f5c6063480bcfa2f4",
+          "text": "Liczenie kolejnych faz pomaga wrócić uwagą do oddechu, gdy myśli zaczynają błądzić."
+        },
+        "/benefits.items.2.label": {
+          "sourceHash": "af4f42ade3e9c184c009f0794f425e44ecce57990887d9fc4658b9295de3b905",
+          "text": "Możliwy wpływ na ciśnienie krwi:"
+        },
+        "/benefits.items.2.body": {
+          "sourceHash": "8850ab1ac7dd0857dac5df746f6eb854691db6c2a486b3201bf966148374d5b3",
+          "text": "U części osób regularne ćwiczenia spokojnego oddechu wiążą się z niewielkim spadkiem ciśnienia. Nie zastępują leczenia nadciśnienia."
+        },
+        "/benefits.items.3.label": {
+          "sourceHash": "5490a165a342424ae468daec050ccef1a623f6e1aaf9b111d2a1d29f89ca914f",
+          "text": "Radzenie sobie z bólem"
+        },
+        "/benefits.items.3.body": {
+          "sourceHash": "13f17e2bb0338ca4cd36e781cc95734d1a29124bc44d4653b57cfaef3246d26d",
+          "text": "Skupienie się na rytmie oddechu może pomóc rozluźnić mięśnie, które odruchowo napinają się przy bólu."
+        },
+        "/benefits.items.4.label": {
+          "sourceHash": "2797e701b6fa3606a94f9d6dc9ac6be33b45cbddc2ab7802b259dc0b81a0e2c5",
+          "text": "Silne emocje"
+        },
+        "/benefits.items.4.body": {
+          "sourceHash": "e795f9926e1ade0ad6a0eae1d8e91c8afc04e03372034f1a654f531c7e904bc8",
+          "text": "Chwila spokojnego oddechu daje czas, by zastanowić się nad odpowiedzią, zwłaszcza podczas trudnej rozmowy."
+        },
+        "/benefits.items.5.label": {
+          "sourceHash": "02bab062502035cbd9cef6badb1cde81f388f6d0733683e40d40acb6ec59483a",
+          "text": "Wyciszenie przed snem"
+        },
+        "/benefits.items.5.body": {
+          "sourceHash": "6f66f5db724da9ef1bddbba8e7fb5d80744800d22661d64389853ea949476ec1",
+          "text": "Łagodne liczenie może pomóc oderwać uwagę od gonitwy myśli. Jeśli pauzy są niewygodne, pomiń je."
+        },
+        "/mechanism.title": {
+          "sourceHash": "1afc2fb739926d9303b483ef2a45703847959224363ac70cf19b8b600ef2d8b4",
+          "text": "Jak działa oddychanie pudełkowe"
+        },
+        "/mechanism.paragraphs.0": {
+          "sourceHash": "ea3079b3ba4de513a3207366e8a42c62142fc81f7a027549b106266277a37b94",
+          "text": "Oddychanie pudełkowe działa poprzez zaangażowanie autonomicznego układu nerwowego, nieświadomego układu kontrolującego takie funkcje, jak tętno, trawienie i reakcja na stres. Kiedy jesteś niespokojny lub zestresowany, dominuje współczulny układ nerwowy (walcz lub uciekaj). Oddychanie pudełkowe aktywuje przeciwstawny przywspółczulny układ nerwowy (odpoczynek i trawienie)."
+        },
+        "/mechanism.paragraphs.1": {
+          "sourceHash": "38faba4a0273db5485b7f1cd7cfa064d52e82f00a806f8be8ac684d0135cc9b5",
+          "text": "Wstrzymania oddechu są szczególnie ważne. Wstrzymując oddech po wdechu, zwiększasz nasycenie tlenem i pozwalasz organizmowi efektywniej wykorzystywać tlen. Wstrzymanie wydechu powoduje łagodne nagromadzenie CO₂, co faktycznie pomaga uspokoić układ nerwowy i poprawia dostarczanie tlenu do tkanek."
+        },
+        "/mechanism.paragraphs.2": {
+          "sourceHash": "2a2ccdfafd25337a23c303f8dca8c333086ad046c387e19b2879c9d1cce82911",
+          "text": "Badania wykazały, że powolne, kontrolowane wzorce oddychania, takie jak oddychanie pudełkowe, mogą obniżyć poziom kortyzolu (hormonu stresu), zwiększyć zmienność rytmu serca (wskaźnik elastyczności układu nerwowego) i poprawić funkcję kory przedczołowej (obszar mózgu odpowiedzialny za podejmowanie decyzji i kontrolę emocjonalną)."
+        },
+        "/mechanism.paragraphs.3": {
+          "sourceHash": "9631b7c8f4e6f8fb8b006f0de3c204e53d14be827d9d7b3b83ec7e3168ee0133",
+          "text": "Równe odstępy dają poczucie równowagi i przewidywalności, co samo w sobie działa uspokajająco. Twój mózg lubi wzorce, a regularny rytm 4-punktowy zapewnia mu stabilne zakotwiczenie, gdy wszystko inne wydaje się chaotyczne."
+        },
+        "/useCases.title": {
+          "sourceHash": "e08a6dfa63c8b0a30b1bc6f638712ab4646cbbd161e93a05898dee312f03032a",
+          "text": "Kiedy stosować oddychanie pudełkowe?"
+        },
+        "/useCases.intro": {
+          "sourceHash": "f8a70340c3edde4b27e2aa411be37b31a9350562df5d5ae2f8d0a9956f1e2edb",
+          "text": "Oddychanie pudełkowe przydaje się o różnych porach dnia. Oto sytuacje, w których warto je wypróbować:"
+        },
+        "/useCases.items.0.label": {
+          "sourceHash": "7cc16ed5da179e79c64b22ca0c68e424dad864b31836b189b8e1a4c4c9b77545",
+          "text": "Przed ważnymi spotkaniami lub prezentacjami:"
+        },
+        "/useCases.items.0.body": {
+          "sourceHash": "05cfecc196d9d3ad171f43754210806358e0984e0028b317570b1b2eae4aec4b",
+          "text": "Użyj 2-3 minut oddychania pudełkowego, aby się skoncentrować i zmniejszyć niepokój związany z wydajnością."
+        },
+        "/useCases.items.1.label": {
+          "sourceHash": "5107ce5501a9c03db9537efe50394e777c1035ed9c484cb81475a7af5dfc4604",
+          "text": "W chwilach ostrego stresu:"
+        },
+        "/useCases.items.1.body": {
+          "sourceHash": "d6b3ce8cee13b996fb24c51ae616dbb2605b0136743323e37096641efcd182f9",
+          "text": "Kiedy czujesz się przytłoczony, nawet 1 minuta oddychania pudełkowego może przerwać cykl stresu i pomóc ci odzyskać jasność."
+        },
+        "/useCases.items.2.label": {
+          "sourceHash": "fbe078ea03dfabf18c91c8b88cf42e8e37bafee24f4c9dc958c7a8bd915b6e5b",
+          "text": "Pierwsza rzecz rano:"
+        },
+        "/useCases.items.2.body": {
+          "sourceHash": "ecb936e1baed1b08cba9b39ed9154bd753afab5d5ae99cb8ea1b953ce2ad9108",
+          "text": "Zacznij dzień od 5 minut, aby uzyskać spokojny, skupiony ton."
+        },
+        "/useCases.items.3.label": {
+          "sourceHash": "9ea50234664cd88c1d09b86a6321fd19d1227e78ad577c970ebd21b9bbbdcea3",
+          "text": "Przed snem:"
+        },
+        "/useCases.items.3.body": {
+          "sourceHash": "1f555721bc5da35c541c17948182d266960516757a1b1797a36a5bd6e1438abb",
+          "text": "Ćwicz oddychanie pudełkowe w ramach rutyny wyciszenia, aby wyciszyć umysł i przygotować się do snu."
+        },
+        "/useCases.items.4.label": {
+          "sourceHash": "b5fced7d15d4249b657298799e9e7dd54c21f8bd028311a4ba12e2379bc8ae01",
+          "text": "Popołudniowy spadek energii:"
+        },
+        "/useCases.items.4.body": {
+          "sourceHash": "77420fffa408e180031335031de4a2f6b4bab758f25afa23ecfbfd2cf264d97b",
+          "text": "Zamiast sięgać po kofeinę, spróbuj 3-5 minut oddychania pudełkowego, aby zwiększyć czujność i skupienie."
+        },
+        "/useCases.items.5.label": {
+          "sourceHash": "23da00a7c1ae1fe5fc2030519a7fe40d1e7d55ab3d0891ef7beb90c408c164b6",
+          "text": "Przed treningami:"
+        },
+        "/useCases.items.5.body": {
+          "sourceHash": "78ba36c9280e457dddcb687a53c19850c875b2ebd6f3fe5495e23a0d49e719e3",
+          "text": "Stosuj oddychanie pudełkowe, aby przed treningiem osiągnąć stan skupienia i gotowości."
+        },
+        "/useCases.items.6.label": {
+          "sourceHash": "37bff04910f568052e716a4ae767c3b52f5f354a4c97958aef12d0043802f8bc",
+          "text": "Podczas zabiegów medycznych:"
+        },
+        "/useCases.items.6.body": {
+          "sourceHash": "a391412762028581e60c142a744e161764495e507061ef7fc644c504c1b6ca68",
+          "text": "Wiele osób korzysta z oddychania pudełkowego, aby zachować spokój podczas zastrzyków, prac dentystycznych lub innych niewygodnych sytuacji medycznych."
+        },
+        "/faq.title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Najczęstsze pytania"
+        },
+        "/features.items.0.title": {
+          "sourceHash": "39c7785835d3c040de600c521e12997cce53887a0305e3ca0e5142e31a288c76",
+          "text": "Bez pobierania"
+        },
+        "/features.items.0.body": {
+          "sourceHash": "64a5f4c46b6eae7815f13f971357cb03aa8f40d641e873fe00eab9b99e4ffa12",
+          "text": "Działa na komputerach stacjonarnych i mobilnych. Zacznij bez instalowania czegokolwiek."
+        },
+        "/features.items.1.title": {
+          "sourceHash": "ed28c08eefa8387e6b7e75492f27c7172b772e45cfe0cd4eb19f4af739fb521a",
+          "text": "Regulowane tempo"
+        },
+        "/features.items.1.body": {
+          "sourceHash": "f66cc0e3fa583064b4573d76b5575fd802e429691eab50e7ff3070cc86dfb94c",
+          "text": "Jeśli wstrzymywanie oddechu jest niewygodne, skróć tę fazę lub ją pomiń. Oddychaj swobodnie."
+        },
+        "/features.items.2.title": {
+          "sourceHash": "6d3e8836717770ce72eafe70e3616421f78d65dec6eee1ea83671839a10b9eae",
+          "text": "Zbudowany z myślą o skupieniu"
+        },
+        "/features.items.2.body": {
+          "sourceHash": "f7b4f8f23f6fc2508158ae3337eae1571ddf5882a0e8e46d1057c9691803f17b",
+          "text": "Prosty rytm, którego możesz używać przed spotkaniami, treningami lub stresującymi momentami."
+        },
+        "/moreTimers.title": {
+          "sourceHash": "cee584069005f5f963a5fb711c4133a39bc0880d8890d81eefea20e3873ba6cb",
+          "text": "Więcej liczników czasu oddechu"
+        },
+        "/moreTimers.intro": {
+          "sourceHash": "dc04a7550f3561e4a7212d450887d243f054fa084b0b0a5f34cdb479f1eb56a9",
+          "text": "Wolisz inny rytm? Spróbuj oddechu 4-7-8 przed snem albo oddechu koherentnego do treningu HRV."
+        },
+        "/moreTimers.links.0.label": {
+          "sourceHash": "4843f7b941d95d1a84d615151bda00ff709390fa281e14db8bbb12379297b283",
+          "text": "Minutnik 4-7-8"
+        },
+        "/moreTimers.links.1.label": {
+          "sourceHash": "699f0a1a14f6b056bc2dfa44210fe7664924f17632ddf579efc748da6cfb4614",
+          "text": "Koherentne oddychanie (HRV)."
+        },
+        "/moreTimers.links.2.label": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "2-minutowe ćwiczenie oddechowe"
+        },
+        "/moreTimers.links.3.label": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "„Ćwiczenie oddechowe dla biegaczy”"
+        },
+        "/moreTimers.links.4.label": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Przeglądaj techniki"
+        },
+        "/footer.safety": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Jeśli ucisk utrzymuje się lub jest silny, poszukaj pilnej pomocy medycznej."
+        },
+        "/footer.links.0.label": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/footer.links.1.label": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/footer.links.2.label": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "Aplikacja"
+        },
+        "/footer.links.3.label": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/footer.links.4.label": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/footer.links.5.label": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        },
+        "/footer.links.6.label": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        }
+      },
+      "breathing-app": {
+        "/metadata.title": {
+          "sourceHash": "9ef442469b1610157e9378e946abadf99801abf550fb7e16163db65732896232",
+          "text": "Bezpłatna aplikacja do ćwiczeń oddechowych online"
+        },
+        "/metadata.description": {
+          "sourceHash": "e96b6f40270ec325fbca9ab5d46fb8c7b62c88bd8d5e56ad733a8af00c2835d8",
+          "text": "Aplikacja do ćwiczeń oddechowych: oddychanie pudełkowe, 4-7-8, koherentne oddychanie i westchnienie fizjologiczne. Zacznij bez pobierania i bez konta."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "570904bfe473188455fc14a4cea13d93d3091b8038ea03d6dd8aca8281875601",
+          "text": "Bezpłatna aplikacja do oddychania (bez pobierania)"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "3bb8368bc8d724748c1f9050b9ef2f6d2708e210b74176eeb9a978072dc37099",
+          "text": "Bezpłatna aplikacja do oddychania działająca w przeglądarce: oddychanie pudełkowe, 4-7-8, koherentne oddychanie (HRV) i westchnienie fizjologiczne. Bez zakładania konta."
+        },
+        "/metadata.twitterTitle": {
+          "sourceHash": "570904bfe473188455fc14a4cea13d93d3091b8038ea03d6dd8aca8281875601",
+          "text": "Bezpłatna aplikacja do oddychania (bez pobierania)"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "64e83e6dcb6306995448bd50d9abe34157c7748b70f7880ab156a337c24ba79f",
+          "text": "Bezpłatna aplikacja do oddychania działająca w przeglądarce: oddychanie pudełkowe, 4-7-8, koherentne oddychanie (HRV) i westchnienie fizjologiczne."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "570904bfe473188455fc14a4cea13d93d3091b8038ea03d6dd8aca8281875601",
+          "text": "Bezpłatna aplikacja do oddychania (bez pobierania)"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "494a4a5d83a60ce0f439a4e87a7a98bded0ed9941dc1f17aa51a34aa616710b2",
+          "text": "Aplikacja do ćwiczeń oddechowych"
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero.title": {
+          "sourceHash": "a938630ed2d99c3b426f59388184c51ca407362bfb086ad43598333ef9bbc243",
+          "text": "Bezpłatna aplikacja do ćwiczeń oddechowych"
+        },
+        "/hero.intro": {
+          "sourceHash": "b116704d8f057c8cab01948f5abcd4ac777b9ba5f53885697ae539f639e527c5",
+          "text": "Ćwicz w przeglądarce, bez pobierania i bez konta. Skorzystaj z aplikacji, gdy chcesz się wyciszyć, skupić, przygotować do snu lub odprężyć w chwili stresu."
+        },
+        "/starter.title": {
+          "sourceHash": "b7a2eb97cb86641731eef282d562efa8239ac34aac0f5c28048cfdf3d5c060bf",
+          "text": "Rozpocznij sesję"
+        },
+        "/starter.body": {
+          "sourceHash": "6456ef6209d152122f0ec29b7c33140a2c0704ebd388a79c358404f39b399427",
+          "text": "Wybierz technikę i naciśnij Start. Możesz zmienić tempo oraz włączyć dźwięk lub wibracje."
+        },
+        "/starter.primaryAction": {
+          "sourceHash": "dfb5718487322a54779c2e825b3068662f9f9da53c62c48e909bed37ce1fbb9f",
+          "text": "Otwórz wizualizator"
+        },
+        "/starter.secondaryAction": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Przeglądaj techniki"
+        },
+        "/included.title": {
+          "sourceHash": "a441e0502556e206d117d44b4e8ca6bfb533cfe17a2f23706c5fbfd0da0dc525",
+          "text": "Co jest wliczone w cenę"
+        },
+        "/included.items.0": {
+          "sourceHash": "58c5ee20d462163d4b7bce745c7a95b5a105ecd252859623266b96c3f1c28e29",
+          "text": "Oddychanie pudełkowe (4-4-4-4) na stres + skupienie"
+        },
+        "/included.items.1": {
+          "sourceHash": "6b806a44af046130a9950fb14ad28714c3de9ed57416ce49f5f931529c7813ff",
+          "text": "4-7-8 oddychanie na sen + relaks"
+        },
+        "/included.items.2": {
+          "sourceHash": "5f352a9f30378ecbd00f1827c8b30d456a064c0c3251e6e860c48b27ae40ecbe",
+          "text": "Koherentne oddychanie (~5–6 oddechów/min) w treningu HRV"
+        },
+        "/included.items.3.linkLabel": {
+          "sourceHash": "2b19c9c60b3f04181e98f2689fd35e98a5bc1c9cb624d1bad627ffa201776993",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/included.items.3.suffix": {
+          "sourceHash": "e87c271c51605a977e6f007e54ea3ef7270020e70d9f789fb6b4287b71075160",
+          "text": "do szybkiego złagodzenia stresu"
+        },
+        "/included.action": {
+          "sourceHash": "98b18f5ff97f705b34253ecc8d4dc445e2467b1a97f20b0efc7af3a565477ec3",
+          "text": "Przeglądaj przewodniki według celu →"
+        },
+        "/features.items.0.title": {
+          "sourceHash": "6c582b62e0e5aa05647388bd045f2e3e5e7f51f479d00d9df592634c8088a22b",
+          "text": "Szybko"
+        },
+        "/features.items.0.body": {
+          "sourceHash": "50173a999bc3f9a808bf73fc05961372fae312e56bf6eb83ae5abbf17eff1f7e",
+          "text": "Po otwarciu strony możesz rozpocząć sesję w kilka sekund."
+        },
+        "/features.items.1.title": {
+          "sourceHash": "2e5c49b6c0020e667dd0c1a8b9380d5df09603e85eec3e8bc4ce0cd6086540af",
+          "text": "Możliwość dostosowania"
+        },
+        "/features.items.1.body": {
+          "sourceHash": "2b0639ff5819a430d46a4868a519347c465c0a5a282ca7cf464d32cd57c023fc",
+          "text": "Dostosuj tempo i ustawienia, aby praktyka była wygodna i trwała."
+        },
+        "/features.items.2.title": {
+          "sourceHash": "abf121bd7e8a59d3e0a8254dcb902d66aa2e00945f0407c69acce80aefb87cfd",
+          "text": "Oparte na dowodach"
+        },
+        "/features.items.2.body": {
+          "sourceHash": "170857406209e592c76388e82a6378050c541322748e676867555c93fc45116b",
+          "text": "Każdy przewodnik zawiera praktyczne instrukcje, uwagi dotyczące bezpieczeństwa i odniesienia do odpowiednich badań."
+        },
+        "/popularTimers.title": {
+          "sourceHash": "074bc85cc9c5298b5b77fa3da17046ea9178f44d0bd46ff9df9c04e4ceacdaff",
+          "text": "Popularne liczniki czasu oddechu"
+        },
+        "/popularTimers.intro": {
+          "sourceHash": "750d53ec9352fedfcddd4eba2facbe14ca05dd7532884bbce1fa8f4caff12f9d",
+          "text": "Wybierz jeden z najpopularniejszych minutników do ćwiczeń oddechowych."
+        },
+        "/popularTimers.links.0.label": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/popularTimers.links.1.label": {
+          "sourceHash": "5cbad754c09c71b816a09d0f9eb8aa86b1affd253a4fbae0fb3a69e34dd261fa",
+          "text": "4-7-8 timer oddechowy"
+        },
+        "/popularTimers.links.2.label": {
+          "sourceHash": "699f0a1a14f6b056bc2dfa44210fe7664924f17632ddf579efc748da6cfb4614",
+          "text": "Koherentne oddychanie (HRV)."
+        },
+        "/popularTimers.links.3.label": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "2-minutowe ćwiczenie oddechowe"
+        },
+        "/goals.title": {
+          "sourceHash": "6d107805128f9fabcd2a4fed53e0c09428ff559dd6f19d12f8a9393d2329044a",
+          "text": "Przeglądaj według celu"
+        },
+        "/goals.intro": {
+          "sourceHash": "0c00c0cb19c9e00673d374f21f0f28ffacbf70ebf20b73ee2555c80295e71dc8",
+          "text": "Szukasz innego ćwiczenia? Wybierz krótką sesję na wyciszenie, oddech po biegu lub zaawansowaną technikę."
+        },
+        "/goals.links.0.label": {
+          "sourceHash": "72db1f032fe0ae0c252f16170360cb32824dd0b0f59c3328e664774867dae9a6",
+          "text": "Szybki reset w 2 minuty"
+        },
+        "/goals.links.1.label": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "„Ćwiczenie oddechowe dla biegaczy”"
+        },
+        "/goals.links.2.label": {
+          "sourceHash": "a5c336dd358375539e062b18bf3f8f5a47bf3432519e6ae1fda1788e0bab0823",
+          "text": "Oddech Tummo"
+        },
+        "/visualizer.title": {
+          "sourceHash": "4969a08dcdb31e574f9fde8cd018483da4392921277f061210a6cd706ff19a59",
+          "text": "Wizualizator oddechów"
+        },
+        "/visualizer.body": {
+          "sourceHash": "f9f8794207b0a1011a246c9eb28ada73bcfe6dff0dcd16a99420ba2ca21a6ebb",
+          "text": "Chcesz poznać wszystkie 10 technik? Otwórz wizualizator oddechu i wypróbuj je z animacją."
+        },
+        "/visualizer.action": {
+          "sourceHash": "5377fa11d65190cb948b49c2ac36b34938f9e70f1f261e2bf78fadb76f3962c1",
+          "text": "Wizualizator otwartego oddychania"
+        },
+        "/install.title": {
+          "sourceHash": "57bf2d8520617c65ea9db0ece8e194ab0c3c5c893536ccea7122f37622d31650",
+          "text": "Czy mogę to zainstalować jak aplikację?"
+        },
+        "/install.body": {
+          "sourceHash": "ff67d478f39889f528ccd6ff317d9bc7cd93431de9a5e0cb37f441369b84bea8",
+          "text": "W menu przeglądarki wybierz „Dodaj do ekranu głównego”. Dotknij nowej ikony, by otworzyć wizualizator w osobnym oknie."
+        },
+        "/install.action": {
+          "sourceHash": "efc0b9cac29557611737fc20fbd9c2ed47da6d66f8dcf3cee85f1c7f262644fc",
+          "text": "Polityka prywatności →"
+        }
+      },
+      "coherent-breathing-app": {
+        "/metadata.title": {
+          "sourceHash": "99520d41423c2de568ce6e18b804186e0f6fc3e36c80959322160d8b1d2a8cdd",
+          "text": "Aplikacja do oddechu koherentnego (2026) | Bezpłatna"
+        },
+        "/metadata.description": {
+          "sourceHash": "7f371af231a2e1ce50eb13bb52cb0b53ac0f7337603d3352bbb03d5c23761ec9",
+          "text": "Bezpłatna aplikacja do oddechu koherentnego. Ćwicz z myślą o HRV w rytmie 5-6 oddechów na minutę. Zacznij bez pobierania i bez konta."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "8feb9150c8384e425fc6716bc131390261f3363a49d197ff0138b7fd3ae0cfe8",
+          "text": "Aplikacja do oddechu koherentnego | Bezpłatny timer"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "865890ddda624d8c76da7c513769287efe0c2629253448f3a4d5407d4282da9d",
+          "text": "Bezpłatny timer do koherentnego oddychania. Rytm 5-6 oddechów na minutę do treningu HRV. Zacznij bez pobierania i bez konta."
+        },
+        "/metadata.twitterTitle": {
+          "sourceHash": "4e7308b62294d2592e72d72ae393980ba6f6250c05bdf93cb20c561cc6e1cd85",
+          "text": "Aplikacja do oddechu koherentnego | Bez pobierania"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "8d0bf6180b6a5e0082d16c3aae7c3cabe1031ec5499e8f2e40f2da433a48b753",
+          "text": "Bezpłatny timer do koherentnego oddychania. Zacznij trening HRV w przeglądarce, bez zakładania konta."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "7ce6533f9950c4aa151ca1c78f026c2c476dd5ca8de569b8583c89bda9264b9e",
+          "text": "Bezpłatna aplikacja do oddechu koherentnego w przeglądarce"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "1117807f6e7505676f935575afa395db672835edea3bbc7059f1abca19f073e0",
+          "text": "Aplikacja do oddechu koherentnego"
+        },
+        "/faq.items.0.question": {
+          "sourceHash": "3ee57189ca794bc5dd99b36673c4bf674832acae7ea9e06845e4c07a131611cb",
+          "text": "Co to jest koherentne oddychanie?"
+        },
+        "/faq.items.0.answer": {
+          "sourceHash": "d0a0420594eae47ba5cdb58b4065e6f4ea74a5f75206e053b13d0af23eb4d63b",
+          "text": "Koherentne oddychanie to technika, w której oddychasz w określonym tempie (zwykle około 5-6 oddechów na minutę) z równym czasem trwania wdechu i wydechu. Częstotliwość ta, często nazywana częstotliwością rezonansową, maksymalizuje zmienność rytmu serca (HRV) i zapewnia optymalną równowagę w autonomicznym układzie nerwowym."
+        },
+        "/faq.items.1.question": {
+          "sourceHash": "a0ff813bc2594a34d841dce429e422903053d51bb8973d5c8eadb73705e48562",
+          "text": "Czym jest oddychanie HRV?"
+        },
+        "/faq.items.1.answer": {
+          "sourceHash": "7dfdd6c6c418f920412a6b481452c1f1cda527c75eb1388ac029fef5108569b7",
+          "text": "Oddychanie HRV odnosi się do technik oddechowych mających na celu zwiększenie zmienności rytmu serca, czyli zmiany czasu pomiędzy uderzeniami serca. Wyższe HRV wskazuje na elastyczny i odporny układ nerwowy i wiąże się z lepszą odpornością na stres, zdrowiem układu krążenia i regulacją emocjonalną. Koherentne oddychanie to jedna z najskuteczniejszych metod treningu HRV."
+        },
+        "/faq.items.2.question": {
+          "sourceHash": "d44860a1a30289cfa390cb2cd5a78f5dcac284113316948e89404f0339b9dd4b",
+          "text": "Jak często powinienem wykonywać koherentne oddychanie?"
+        },
+        "/faq.items.2.answer": {
+          "sourceHash": "7764f97d52a5e6203d8e6b4ecc147318ac91a19c1a92047b9311949a79f2dc1d",
+          "text": "Aby uzyskać optymalne rezultaty, ćwicz koherentne oddychanie przez 10-20 minut dziennie. Badania sugerują, że konsekwentna codzienna praktyka zapewnia najlepszą poprawę HRV, odporności na stres i ogólnych funkcji autonomicznych. Nawet 5 minut dziennie jest korzystne, a niektórzy ludzie wykonują wiele krótkich sesji w ciągu dnia."
+        },
+        "/faq.items.3.question": {
+          "sourceHash": "4f909a1252c679a0be232829a14032e08af8a481eb84e9d6cbc908de1199fce8",
+          "text": "Jaka jest najlepsza częstość oddechów dla HRV?"
+        },
+        "/faq.items.3.answer": {
+          "sourceHash": "d0acd1aa2703e7ccc9f170368f0e2bfeca26412cb6ffbfc67d078b69c554b09c",
+          "text": "U większości osób częstotliwość rezonansowa wynosi 4,5-6,5 oddechów na minutę. Często jest to 5,5 oddechu na minutę, czyli około 5,5 sekundy na wdech i 5,5 sekundy na wydech. Przy twojej częstotliwości rezonansowej amplituda HRV jest najwyższa. Zacznij od 5-6 oddechów na minutę i dobierz tempo, w którym możesz oddychać swobodnie."
+        },
+        "/faq.items.4.question": {
+          "sourceHash": "b8abd6faaa497c26eeaed09093b09d405e94d98eb846b69f35684cde31f587ab",
+          "text": "Czy koherentne oddychanie jest lepsze niż oddychanie pudełkowe?"
+        },
+        "/faq.items.4.answer": {
+          "sourceHash": "3c7e89d7b428fb3db17863b66fa5b6e918c893a21662405676195f7a2d7b83f7",
+          "text": "Służą różnym celom. Koherentne oddychanie jest zoptymalizowane pod kątem treningu HRV, elastyczności układu nerwowego i długotrwałych sesji treningowych. Oddychanie pudełkowe jest lepsze w przypadku ostrego radzenia sobie ze stresem i koncentracji. Koherentne oddychanie nie powoduje żadnych wstrzymań, co ułatwia utrzymanie go przez ponad 10 minut, podczas gdy oddychanie pudełkowe jest zwykle wykonywane przez krótsze okresy."
+        },
+        "/faq.items.5.question": {
+          "sourceHash": "ea666974f631dd14e05fc76fbffd67dc27cf5fc7e7884d58b3f5776050d25a0e",
+          "text": "Czy koherentne oddychanie może pomóc w walce z lękiem?"
+        },
+        "/faq.items.5.answer": {
+          "sourceHash": "200a169e5b9c850a208355ed42630843eea404dd3f348bddbf4c9f3e0e7faf22",
+          "text": "Tak, regularna praktyka koherentnego oddychania z czasem poprawia podstawową odporność na stres i regulację emocjonalną. Chociaż nie jest zwykle stosowany do łagodzenia ostrego lęku (lepsze jest w tym przypadku oddychanie 4-7-8 lub oddychanie pudełkowe), codzienny trening koherentnego oddychania wzmacnia zdolność autonomicznego układu nerwowego do radzenia sobie ze stresem."
+        },
+        "/schemaFaq.items.6.question": {
+          "sourceHash": "a5f1a510dd00b3d20780b46b48b6e2eeb1584a2b7efe9eb862b313a21836cafc",
+          "text": "Czy jest to oddychanie „spójne” czy „spójne”?"
+        },
+        "/schemaFaq.items.6.answer": {
+          "sourceHash": "2b0eb57959d8b9a09e87b288a9bcd8e52d0ba7deae12c04cc4df0adfe6a592fc",
+          "text": "Obydwa terminy odnoszą się do tej samej techniki. „Koherentne oddychanie” to najczęstsza nazwa opisująca spójny stan, jaki osiągasz. „Oddychanie koherentne” lub „oddychanie koherentne serca” podkreśla spójność serca i mózgu wynikającą z praktyki. Możesz to również nazwać „oddychaniem o częstotliwości rezonansowej” lub „oddychaniem HRV”. Wszyscy opisują tę samą technikę 5-6 oddechów na minutę."
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero.updated": {
+          "sourceHash": "4db0123914ddbd6724201a14f5298b84edefaa125903a6be47868c79bd2f09d0",
+          "text": "Zaktualizowano w lutym 2026 r."
+        },
+        "/hero.title": {
+          "sourceHash": "360292935b28c7184d0ed0221f3c8f1c431fd73401e77e50da0240e10853bcb6",
+          "text": "Aplikacja do oddechu koherentnego (HRV)"
+        },
+        "/hero.intro": {
+          "sourceHash": "b3bc3775a5adbee10d546e5a025e48db5ddc8ee99cdf68ed41b6be4ad2401c07",
+          "text": "Bezpłatny timer do koherentnego oddychania i treningu HRV. Wdech i wydech trwają tyle samo. Oddychaj w tempie 5–6 oddechów na minutę, po około 5–6 sekund na wdech i 5–6 sekund na wydech. Bez pobierania i bez konta."
+        },
+        "/starter.title": {
+          "sourceHash": "e4c119e5334d407bf89b94de88ca2308746aaafa4eeda94d5cfb49301b4c2173",
+          "text": "Uruchom trainer"
+        },
+        "/starter.body": {
+          "sourceHash": "447379228d9ad36421c860fb649feeb525004a85997a9e7f4358e3fc9494b4d9",
+          "text": "Naciśnij Start i postępuj zgodnie z animacją. Utrzymuj oddechy małe i ciche. Dostosuj tempo, aby zachować wygodę."
+        },
+        "/starter.primaryAction": {
+          "sourceHash": "20b7be85cc1a9fb51b8965990ff201a95ecad4ae86eb3ee217e89acc6f423f26",
+          "text": "Uruchom koherentne oddychanie"
+        },
+        "/starter.secondaryAction": {
+          "sourceHash": "5073f7042008340bc8b18396f56f04cc8200ef423fbafb916f34a1ba7772cd0c",
+          "text": "Zobacz pełną aplikację"
+        },
+        "/settings.title": {
+          "sourceHash": "e968c53639ad0fd3a36af57be146c40f598db84ba917cd2e9ed63bb0dd9ceccc",
+          "text": "Sugerowane ustawienia"
+        },
+        "/settings.intro": {
+          "sourceHash": "bbf0c738c5e2e081098302e4204dca0252816e9db61dbd42a57a042602909183",
+          "text": "Potraktuj podane tempo jako wskazówkę. Wybierz rytm, w którym oddychasz swobodnie."
+        },
+        "/settings.items.0": {
+          "sourceHash": "62e6bf1994474da253166c3b2317a7d0211bf9fe5bac7a7643eff2f810c31327",
+          "text": "Rytm: 5 s wdechu / 5 s wydechu (6 oddechów/min)"
+        },
+        "/settings.items.1": {
+          "sourceHash": "2625c5c886d205121a8530d43227ddab19d4c7669ba9d1e7e868d063e28e76f9",
+          "text": "Często: 5.5s wlotu / 5.5s wydechu (~5,5 oddechów/min)"
+        },
+        "/settings.items.2": {
+          "sourceHash": "f250ddc22ec09dfb39bb7d2971a527935f2b9d198df686c9c0ea60c8c2fdf4a9",
+          "text": "Łagodniejszy: 4.5s wdech / 4.5s wydech (~6,7 oddechów/min)"
+        },
+        "/settings.items.3": {
+          "sourceHash": "b4d91c32440f8175686eea3cacc5e834407186ff9f55ff7c6a9828e67a102c7e",
+          "text": "Jeśli masz zawroty głowy/mrowienie: zmniejsz i ciszej oddechy, skróć sesję lub zwolnij mniej"
+        },
+        "/settings.action": {
+          "sourceHash": "7846f1a30ddf9ac26df32dc88ccfeb58697cf61f3b4cd585aba618deab38b91a",
+          "text": "Instrukcje krok po kroku →"
+        },
+        "/definition.paragraphs.0": {
+          "sourceHash": "85c7bf38d30f91bc624555266fcf529822668650998a17c64605d263132646da",
+          "text": "Koherentne oddychanie to technika oddychania w tempie, w którym oddychasz z szybkością około 5-6 oddechów na minutę z równymi czasami wdechu i wydechu. Ta konkretna częstotliwość oddychania (około 10-12 sekund na cykl oddechowy) dopasowuje twój oddech do rytmu sercowo-naczyniowego, tworząc stan „spójności” w autonomicznym układzie nerwowym."
+        },
+        "/definition.paragraphs.1": {
+          "sourceHash": "adf173d9bd59fbc6fa0d61f9b1e08c4ec16111f2785168988778f28153f17763",
+          "text": "Technikę opracowali naukowcy badający zmienność rytmu serca (HRV) i częstotliwość rezonansową układu sercowo-naczyniowego. Kiedy oddychasz z częstotliwością rezonansową (która dla większości ludzi mieści się w przedziale 4,5-6,5 oddechów na minutę), zmienność tętna osiąga maksymalną amplitudę. Stwarza to optymalne warunki dla elastyczności i odporności układu nerwowego."
+        },
+        "/definition.paragraphs.2": {
+          "sourceHash": "321766758d1b82edc449bf66d054b918e875ffba8c56de9842bfad5c327bfcd5",
+          "text": "W przeciwieństwie do technik polegających na wstrzymaniu oddechu (takich jak oddychanie pudełkowe lub 4-7-8), koherentne oddychanie wykorzystuje ciągłe, płynne oddychanie bez przerw. Dzięki temu idealnie nadaje się do dłuższych sesji treningowych trwających 10-20 minut i wtedy pojawiają się najbardziej znaczące korzyści. Prostota wzoru (równe wdechy i wydechy) pozwala na kontynuowanie praktyki bez napięcia i dyskomfortu."
+        },
+        "/definition.paragraphs.3": {
+          "sourceHash": "f5f6f3e3c22e0aaf983c12d78c23adb38d2cafff380c2beca44148b20df41005",
+          "text": "Koherentne oddychanie jest również nazywane „oddychaniem o częstotliwości rezonansowej”, „oddychaniem HRV” lub „oddychaniem 0,1 Hz” (ponieważ 6 oddechów na minutę równa się częstotliwości 0,1 Hz). Jest szeroko stosowany w terapii biofeedbacku, psychologii sportu i programach radzenia sobie ze stresem."
+        },
+        "/benefits.title": {
+          "sourceHash": "35bc48dfbd27a8e48a62142d195f95231a4fb54ce44bfaa860f8462a7e68c7e2",
+          "text": "Co może dać oddech koherentny?"
+        },
+        "/benefits.intro": {
+          "sourceHash": "228c16007ba0eaad3a9c1e879634ebb3869e2d25339e7acd6cefa373ffffe266",
+          "text": "Co wiadomo z badań o wpływie oddechu koherentnego na autonomiczny układ nerwowy?"
+        },
+        "/benefits.items.0.label": {
+          "sourceHash": "c8772dfd10de6a0ab066fb07df12dd32fbf51983fd3c3a90d0602387cd656537",
+          "text": "Zmienność rytmu serca (HRV)"
+        },
+        "/benefits.items.0.body": {
+          "sourceHash": "80f0fd56c082d92e316bf90b99870a5c79133439e0d6102ce6d22e941eb585a9",
+          "text": "Podczas spokojnego oddychania odstępy między uderzeniami serca zmieniają się w rytmie oddechu. Wzrost HRV podczas sesji to naturalna reakcja na zmianę tempa oddychania."
+        },
+        "/benefits.items.1.label": {
+          "sourceHash": "c91fa33a3a36a340fefc967781a52c500bd6cb915bd36bb3c04fc1f86f1f5974",
+          "text": "Radzenie sobie ze stresem"
+        },
+        "/benefits.items.1.body": {
+          "sourceHash": "03c66d7c24de227f3da1e057dcb4036b8c334b8472776096f69adf6b3b824f93",
+          "text": "Powtarzalny rytm może pomóc ci się wyciszyć. Po kilku sesjach łatwiej ocenisz, czy ten sposób sprawdza się u ciebie w stresującej chwili."
+        },
+        "/benefits.items.2.label": {
+          "sourceHash": "97dff78b33be66e0827d7b134bbaf3359252b57bb45257ee40be7ab38c236e01",
+          "text": "Nastrój i objawy lękowe"
+        },
+        "/benefits.items.2.body": {
+          "sourceHash": "c349a105acb7639d42576d731f4b66e079a1a45d66b20940e04937fe5c4d01a6",
+          "text": "W części badań osoby regularnie ćwiczące spokojny oddech zgłaszały mniej napięcia i lepszy nastrój. Ćwiczenia mogą uzupełniać leczenie lęku lub depresji."
+        },
+        "/benefits.items.3.label": {
+          "sourceHash": "af4f42ade3e9c184c009f0794f425e44ecce57990887d9fc4658b9295de3b905",
+          "text": "Możliwy wpływ na ciśnienie krwi:"
+        },
+        "/benefits.items.3.body": {
+          "sourceHash": "5181c4277caef00d5fee46aa0a1c26fd4703b658a60625743b08e8aabdea9a96",
+          "text": "U części osób regularne ćwiczenia wiążą się z niewielkim spadkiem ciśnienia. Jeśli leczysz nadciśnienie, ewentualne zmiany w przyjmowaniu leków omów z lekarzem."
+        },
+        "/benefits.items.4.label": {
+          "sourceHash": "2797e701b6fa3606a94f9d6dc9ac6be33b45cbddc2ab7802b259dc0b81a0e2c5",
+          "text": "Chwila na emocje"
+        },
+        "/benefits.items.4.body": {
+          "sourceHash": "f8b3f460f7b0e5a6938824d02a176a78ff23f9f1fff9a9d17e292aafecb0bbad",
+          "text": "Skupienie uwagi na spokojnym oddechu daje chwilę na zastanowienie, jak zareagować w trudnej sytuacji."
+        },
+        "/benefits.items.5.label": {
+          "sourceHash": "75becada84afdd3ba4501514b6814fffc1183c3f571848491ef14b81ea91bb1f",
+          "text": "Odpoczynek po wysiłku"
+        },
+        "/benefits.items.5.body": {
+          "sourceHash": "dca92502ff7f854c4c86dbad0ad8619bcf3f8c2eb5a7e8e3be2b89a86100170f",
+          "text": "Po treningu możesz wykorzystać spokojny oddech, żeby stopniowo się wyciszyć. W sporcie HRV bywa jednym z wielu wskaźników regeneracji."
+        },
+        "/benefits.items.6.label": {
+          "sourceHash": "02bab062502035cbd9cef6badb1cde81f388f6d0733683e40d40acb6ec59483a",
+          "text": "Wyciszenie przed snem"
+        },
+        "/benefits.items.6.body": {
+          "sourceHash": "8cea80431d2d09d68e948dc9313949cd68a70e87a377d1ba23dce91e2c48b830",
+          "text": "Krótka sesja może stać się częścią wieczornego rytuału, zwłaszcza jeśli trudno ci oderwać się od myśli o minionym dniu."
+        },
+        "/mechanism.title": {
+          "sourceHash": "c52cad2b2a042756ddb36eafbfc77789e6b92b007ed8f4f4f0eb988854abcdc3",
+          "text": "Jak działa koherentne oddychanie"
+        },
+        "/mechanism.paragraphs.0": {
+          "sourceHash": "b06c592471e3f215dc33f409cfe6fc06394716b04b2dd43bba276c18e943ffc2",
+          "text": "Koherentne oddychanie działa poprzez synchronizację wielu rytmów fizjologicznych w organizmie: przede wszystkim oddychania, tętna i ciśnienia krwi. Ta synchronizacja zachodzi przy tak zwanej „częstotliwości rezonansowej”, zwykle u większości dorosłych wynoszącej około 5-6 oddechów na minutę."
+        },
+        "/mechanism.paragraphs.1": {
+          "sourceHash": "d5de142e42ba172922893fe11db2a8dac1a70d2e0efc09bd52cd32d8b7806269",
+          "text": "Kiedy oddychasz, tętno naturalnie nieznacznie przyspiesza na wdechu i zwalnia na wydechu. Nazywa się to arytmią zatokową układu oddechowego (RSA) i jest oznaką zdrowego funkcjonowania układu autonomicznego. Przy częstotliwości rezonansowej oscylacja tętna osiąga maksymalną amplitudę. Twoje HRV osiąga szczyt."
+        },
+        "/mechanism.paragraphs.2": {
+          "sourceHash": "e7e253cf41fc741a586e91c87d165ae96a92b74a0ca6782f3469cceb9a8036a0",
+          "text": "To zmaksymalizowane HRV to nie tylko liczba. Odzwierciedla optymalną koordynację między współczulnym (aktywacja) i przywspółczulnym (relaksacja) układem nerwowym. Zamiast dominować nad drugim lub walczyć o kontrolę, współpracują w zrównoważonym, elastycznym rytmie. Pomyśl o tym jak o strojeniu instrumentu: kiedy trafisz na odpowiednią częstotliwość, wszystko idealnie ze sobą rezonuje."
+        },
+        "/mechanism.paragraphs.3": {
+          "sourceHash": "b25e92e955c86aecd08276125bc2b5274d39f1548ccb07c0650e4a21aaa4b5fd",
+          "text": "Równy wzór wdechu i wydechu (w przeciwieństwie do technik podkreślających wydech, takich jak 4-7-8) zapewnia zrównoważoną stymulację obu gałęzi autonomicznego układu nerwowego. Ta równowaga jest tym, co z biegiem czasu ćwiczy elastyczność układu nerwowego. Badania z wykorzystaniem biofeedbacku HRV wykazały, że regularna praktyka z częstotliwością rezonansową może dosłownie przeprogramować odruchy autonomiczne, zwiększając odporność na stres."
+        },
+        "/mechanism.paragraphs.4": {
+          "sourceHash": "ce9d07707f813ace5e0679bb1ef059a332dbb8c4aebe7d05d9b707d6763c45d1",
+          "text": "Praktyka ta stymuluje również nerw błędny, główny nerw układu przywspółczulnego, który biegnie od pnia mózgu przez klatkę piersiową i brzuch. Dobrze napięty nerw błędny wiąże się z lepszą regulacją emocjonalną, niższym stanem zapalnym, lepszym trawieniem i jeszcze lepszymi kontaktami społecznymi."
+        },
+        "/mechanism.paragraphs.5": {
+          "sourceHash": "a8cb26070ee6086097ff96ed00c7326f75af42897ac6c1ba1407b94db36670be",
+          "text": "Być może najważniejsze jest to, że efekt szkolenia jest kumulatywny. Chociaż pojedyncza sesja działa uspokajająco, prawdziwa magia dzieje się dzięki konsekwentnej codziennej praktyce. Badania pokazują, że 10-20 minut dziennie przez 4-8 tygodni powoduje znaczną, mierzalną poprawę HRV i odporności na stres, która utrzymuje się nawet wtedy, gdy nie ćwiczysz aktywnie."
+        },
+        "/practice.title": {
+          "sourceHash": "02928fec2168df5a58957e34d6967b2107421ba8ef8bb0834226f81ae4110c04",
+          "text": "Kiedy ćwiczyć koherentne oddychanie"
+        },
+        "/practice.intro": {
+          "sourceHash": "0a4cd9aedaee9f949edac491558de3778f423fa47f627b4a55a5862ca06c538f",
+          "text": "Jeśli chcesz ćwiczyć oddech koherentny regularnie, zacznij od krótkich codziennych sesji."
+        },
+        "/practice.items.0.label": {
+          "sourceHash": "c0486670cdffb5afd6c3bc8b11effd8cd9234f6df430aaabea72d0c182ff6b2a",
+          "text": "Codzienny trening HRV:"
+        },
+        "/practice.items.0.body": {
+          "sourceHash": "3f75ea1aebf880196e97b327f8d1b35c17f54b90e1a85ea2ccd1c33efe6f2999",
+          "text": "Ćwicz przez 10-20 minut dziennie, by z czasem zwiększyć odporność na stres i wspierać pracę autonomicznego układu nerwowego. Wiele osób woli ćwiczyć rano, by zacząć dzień spokojnie."
+        },
+        "/practice.items.1.label": {
+          "sourceHash": "f90b69c93880ef3b182f7be10cf94df16d989c7ac7b75b45f320a6edd20d9b53",
+          "text": "Przed medytacją:"
+        },
+        "/practice.items.1.body": {
+          "sourceHash": "52831f6b317bb1d74e3170280967bbc687f2928075dce2f3f23668e0196f31b2",
+          "text": "Przed medytacją poświęć 5-10 minut na koherentne oddychanie. Pomoże ci uporządkować myśli i spokojnie usiąść."
+        },
+        "/practice.items.2.label": {
+          "sourceHash": "3046b52a4573bef748f9d076cc509571dbd6b1a537b26fddae2115f721985475",
+          "text": "Przerwy w pracy:"
+        },
+        "/practice.items.2.body": {
+          "sourceHash": "c71079d0f764963317112223d86fc2d12d3c34f39c63cf64844820de8a1a953b",
+          "text": "Rób 5-minutowe przerwy na koherentne oddychanie między zadaniami lub spotkaniami. W ten sposób łatwiej się wyciszyć i utrzymać koncentrację."
+        },
+        "/practice.items.3.label": {
+          "sourceHash": "b67d211a469304e244e1a6aacab85bb92a7a024624db9beeae4af86ae09d9ea5",
+          "text": "Regeneracja sportowa:"
+        },
+        "/practice.items.3.body": {
+          "sourceHash": "d5ae8bf901d3915616dd79ada7509382a02d8e339b27c88a672132ce2f46efe3",
+          "text": "Stosuj koherentne oddychanie po treningu lub zawodach, aby przyspieszyć regenerację. Sportowcy często monitorują HRV, aby monitorować stan regeneracji."
+        },
+        "/practice.items.4.label": {
+          "sourceHash": "a0e30b85e6bcd8871b03070baa688937a1d5484dab78866401d399b68fa8f603",
+          "text": "Wieczorny relaks:"
+        },
+        "/practice.items.4.body": {
+          "sourceHash": "33cf70c342cd093d8861edfaf2827a514cc120bc7b465edc1eb1a111b0d8faf2",
+          "text": "Ćwicz 10-15 minut wieczorem, aby przejść z trybu pracy do trybu odpoczynku. Może to poprawić jakość snu, ale nie jest to specjalnie technika snu."
+        },
+        "/practice.items.5.label": {
+          "sourceHash": "2d480206dfda200d5e5126a02aa3e189f301a7c981ac410fbb3f641f48255f8e",
+          "text": "Chroniczne radzenie sobie ze stresem:"
+        },
+        "/practice.items.5.body": {
+          "sourceHash": "0f77ace122193871bc403ccafa6a820614650bcae7649b9cc39052a0d904c993",
+          "text": "Jeśli zmagasz się z ciągłym stresem, lękiem lub wypaleniem, koherentne oddychanie jest jedną z najbardziej opartych na dowodach praktyk budowania odporności w miarę upływu czasu."
+        },
+        "/practice.items.6.label": {
+          "sourceHash": "9fd87d65fef1411cb522812cc968ed5122638039e73470507a93a591b7bf310b",
+          "text": "Ze śledzeniem HRV:"
+        },
+        "/practice.items.6.body": {
+          "sourceHash": "cf6790dc62d83cce6ece17db871dfce4f1a2ceacab527a11533a65bc6b209dbf",
+          "text": "Jeśli masz urządzenie lub aplikację do pomiaru HRV, obserwuj zmienność rytmu serca w trakcie koherentnego oddychania, by znaleźć swoją częstotliwość rezonansową."
+        },
+        "/practice.note.label": {
+          "sourceHash": "2088e41830a5c1d4cb4f0f0d03113b45fadf8451f85b25f8d94a99242abed47e",
+          "text": "Ważna uwaga:"
+        },
+        "/practice.note.body": {
+          "sourceHash": "f74672ee59e4f9ac8d82e8ce00553dd62bc2e72f4a9c5eca2a082e2ddbe8e33b",
+          "text": "Koherentne oddychanie to praktyka treningowa, która z biegiem czasu buduje odporność. W przypadku ostrego stresu lub lęku techniki z naciskiem na wydech (np. 4-7-8) lub ustrukturyzowane wzorce (np. oddychanie pudełkowe) mogą być bardziej skuteczne."
+        },
+        "/faq.title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Najczęstsze pytania"
+        },
+        "/faq.items.6.question": {
+          "sourceHash": "e198854202fcdcd9ffae36896e67ad0fe9253b8c1bd15f339a0a3674f7c7f93b",
+          "text": "Czy jest to oddychanie „spójne” czy „spójne”?"
+        },
+        "/faq.items.6.answer": {
+          "sourceHash": "9d174e56ed3bff01382931b37becd92602d4e95f608ee1d1a690b298abe89736",
+          "text": "Obydwa terminy odnoszą się do tej samej techniki. „Koherentne oddychanie” to najczęstsza nazwa opisująca spójny stan, jaki osiągasz. „Oddychanie koherentne” lub „oddychanie koherentne serca” podkreśla spójność serca i mózgu wynikającą z praktyki. Możesz to również nazwać „oddychaniem o częstotliwości rezonansowej” lub „oddychaniem HRV”. Wszyscy opisują tę samą technikę 5-6 oddechów na minutę."
+        },
+        "/features.items.0.title": {
+          "sourceHash": "c334697b1b4abccad262ff5bde3d4ae865a940cf0dd53663a08eec542799cd7b",
+          "text": "Skoncentrowany na HRV"
+        },
+        "/features.items.0.body": {
+          "sourceHash": "e47a7a9c8d2be5ab5aaa330ccf1488eee412be0334afd9b791fb68ed3038c968",
+          "text": "Koherentne oddychanie polega na powolnych, równych wdechach i wydechach. Taki rytm często pozwala osiągnąć najwyższe HRV podczas sesji."
+        },
+        "/features.items.1.title": {
+          "sourceHash": "49962cd8bd31c1b9473f904948bde6d0fac83486449e4fd8782fd1e734e0036e",
+          "text": "Żaden oddech nie wstrzymuje"
+        },
+        "/features.items.1.body": {
+          "sourceHash": "0676eddeb4f4c5381de2d61b608ec51c038cc11c7f50ff407e084b0a59ef2388",
+          "text": "Wdech i wydech trwają tyle samo. Między nimi nie ma pauzy."
+        },
+        "/features.items.2.title": {
+          "sourceHash": "a7fce452f998e6e2ca8bf644a1d2b654d7a78ba5f5f11f2b7ce65e348a511224",
+          "text": "Przyjazny dla treningu"
+        },
+        "/features.items.2.body": {
+          "sourceHash": "d2b1a7b7c2d74432c38270bd3ae97dd394e0fcf07db58615b37a41243aeb9702",
+          "text": "Świetnie nadaje się do codziennych sesji trwających 5–10 minut. Krótkie serie sprawdzają się również pomiędzy zadaniami."
+        },
+        "/comparison.title": {
+          "sourceHash": "ebc5341c54fa4229a51436ea54d6c37bbe92f0011d87a3ecbe86b7d488eccadf",
+          "text": "Koherentne oddychanie vs inne techniki"
+        },
+        "/comparison.intro": {
+          "sourceHash": "ad64618eeeb4ffb4f28b0e0b51a2f1a2fcd905b899014540db604b56dbdad5a6",
+          "text": "Porównaj wzorce oddychania, aby wybrać ten właściwy dla swoich celów."
+        },
+        "/comparison.headers.technique": {
+          "sourceHash": "bf4043a9b3dff077edfe02f1f6addb18d8e03e9a73c4c04bd4579deeef375b77",
+          "text": "Technika"
+        },
+        "/comparison.headers.pattern": {
+          "sourceHash": "4288ade73ff9d32824e931c858f11acab4e0a323e6b1da9bfbe124473a13ac5a",
+          "text": "Wzorzec"
+        },
+        "/comparison.headers.bestFor": {
+          "sourceHash": "22967648691b0b8c54e7b4023e8c08ea02f97e33063042966f0a4b9fe36d76f8",
+          "text": "Najlepsze dla"
+        },
+        "/comparison.headers.duration": {
+          "sourceHash": "4fc52a3c4c558b517c463b22d86d0e3b9cfd4255c98fe3510f9075b37ab419c9",
+          "text": "Czas trwania"
+        },
+        "/comparison.rows.0.technique": {
+          "sourceHash": "6a24540ac06a7d5db2055b38e27fc024c1f11aaeb4f9347ebeb7f0d560538671",
+          "text": "Koherentne"
+        },
+        "/comparison.rows.0.pattern": {
+          "sourceHash": "cf3e08b8e0aecc85c05a53863cd46dca87168808bd9116ecfb112aaff55ef8e6",
+          "text": "5.5s wchodzi / 5.5s wychodzi"
+        },
+        "/comparison.rows.0.bestFor": {
+          "sourceHash": "ccd5f33deec8fddd318040d2819da511c87108983513f06bf42519c386c680ae",
+          "text": "Trening HRV, odporność długoterminowa"
+        },
+        "/comparison.rows.0.duration": {
+          "sourceHash": "d44e5bca393fb949b2e8fc7503028045a9aa4c6de0f437234882c928995015f5",
+          "text": "10-20 minut dziennie"
+        },
+        "/comparison.rows.1.technique": {
+          "sourceHash": "512fd3c6042cd1d9150d46fa59b5911a1f97b8275d73eb0a841daa31e93bd349",
+          "text": "Pudełkowe"
+        },
+        "/comparison.rows.1.pattern": {
+          "sourceHash": "8aaf429cd85503b6e09121063c358327b7970bc8320fb530bd540a4aadde2eb5",
+          "text": "4-4-4-4"
+        },
+        "/comparison.rows.1.bestFor": {
+          "sourceHash": "a8d3bd144df9df89b891d01c800909eef0992cafb0089bdf75b6ec186b072ffd",
+          "text": "Ostry stres, skupienie, struktura"
+        },
+        "/comparison.rows.1.duration": {
+          "sourceHash": "02c36ba975f4f8dfa28f3c38db415347151a71cccb16d4d8087b2e1c952c5d03",
+          "text": "2-5 minut w razie potrzeby"
+        },
+        "/comparison.rows.2.technique": {
+          "sourceHash": "b7828a394d01e8b7596df9f2cca26428e28a14fb0a675c39834ff118c2eb0abb",
+          "text": "4-7-8"
+        },
+        "/comparison.rows.2.pattern": {
+          "sourceHash": "f49ccf3379b62d2ce3f0f2e2e791bb1a642cb85af182d6ae5c858168df0c0934",
+          "text": "4 s wdechu / 7 s pauzy / 8 s wydechu"
+        },
+        "/comparison.rows.2.bestFor": {
+          "sourceHash": "8d75dc7b4c284ef41ab65e4b1acacb4773cb66e32d491586d6dc7c1662ec7d31",
+          "text": "Sen, relaks, niepokój"
+        },
+        "/comparison.rows.2.duration": {
+          "sourceHash": "b72b2100eddd7db623fba13c2acf86d270ced11863629fce8b2572149f5dd573",
+          "text": "3-4 cykle przed snem"
+        },
+        "/comparison.rows.3.technique": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/comparison.rows.3.pattern": {
+          "sourceHash": "7f6d274ee3d15ffd4d6b52f23dcc5907d1635e8b236c973be7a7eebfbf09f049",
+          "text": "Podwójny wdech + długi wydech"
+        },
+        "/comparison.rows.3.bestFor": {
+          "sourceHash": "9dac49e6528952e2ee530e0cc25ac12c25588ecb6d54716c6eac48e68bfac28b",
+          "text": "Natychmiastowa ulga w stresie, panice"
+        },
+        "/comparison.rows.3.duration": {
+          "sourceHash": "2d06bb24869a69f63edad9957c98863f96b9b63c09ecd248aa4f23f6664f8dc3",
+          "text": "1-3 oddechy (30 sek)"
+        },
+        "/related.label": {
+          "sourceHash": "793086ec30e1fe4916451c47a0c9ecc76b1d63d8d65b709b03d70e60148b99a6",
+          "text": "Poznaj więcej technik"
+        },
+        "/related.cards.0.title": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Oddychanie przez zaciśnięte usta"
+        },
+        "/related.cards.0.body": {
+          "sourceHash": "2d8b3710c9bf185d7bf0b7b90fcddeb4ca3c44a7a5233105adf9579a1b1d1a85",
+          "text": "Tempo skupione na wydechu złagodzi duszność i uspokoi ciało."
+        },
+        "/related.action": {
+          "sourceHash": "aaefeb15dba1049f9e232401aa1729aa5582328b239ed15f7bdec1bd5cdf3c26",
+          "text": "Ćwicz →"
+        },
+        "/related.cards.1.title": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Oddychanie przeponowe"
+        },
+        "/related.cards.1.body": {
+          "sourceHash": "5e758d186403efe6287b9e420fe579fa856a3cbdab906a4bc7223040b558feb5",
+          "text": "Podstawowe oddychanie przeponowe dla początkujących."
+        },
+        "/related.cards.2.title": {
+          "sourceHash": "2b091f864c5ac2e61e584394ff747e4887567076def4301ddb2b7c8f7c05bda9",
+          "text": "Oddech Ujjayi (oddech oceanu)"
+        },
+        "/related.cards.2.body": {
+          "sourceHash": "8f62f9910495d3daf9e81773139a679e519d870dc1900879ed5900466b428959",
+          "text": "Oddech przyjazny jodze, zapewniający stałą koncentrację i spokój."
+        },
+        "/related.cards.3.title": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Metoda Butejki"
+        },
+        "/related.cards.3.body": {
+          "sourceHash": "d0a935e71e833f526e228a43d0e38097f1c54a6f6f3e2c1871ab3457e9d81fa1",
+          "text": "Lekkie oddychanie przez nos w celu ograniczenia nadmiernego oddychania."
+        },
+        "/moreTools.title": {
+          "sourceHash": "46a6aec205b09db49365dc47616a006c69cc25104162a3a99449f6ab821bdbfc",
+          "text": "Więcej narzędzi do oddychania"
+        },
+        "/moreTools.intro": {
+          "sourceHash": "0b9cd941c0212bdc88a7619743643e5eba9d47280f42667051df7810d1903d35",
+          "text": "Wolisz krótszą sesję albo ćwiczenie przed snem lub po wysiłku? Wybierz inny rytm."
+        },
+        "/moreTools.links.0.label": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/moreTools.links.1.label": {
+          "sourceHash": "4843f7b941d95d1a84d615151bda00ff709390fa281e14db8bbb12379297b283",
+          "text": "Minutnik 4-7-8"
+        },
+        "/moreTools.links.2.label": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "2-minutowe ćwiczenie oddechowe"
+        },
+        "/moreTools.links.3.label": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "„Ćwiczenie oddechowe dla biegaczy”"
+        },
+        "/moreTools.links.4.label": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Przeglądaj techniki"
+        },
+        "/footer.safety": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Jeśli ucisk utrzymuje się lub jest silny, poszukaj pilnej pomocy medycznej."
+        },
+        "/footer.links.0.label": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/footer.links.1.label": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/footer.links.2.label": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "Aplikacja"
+        },
+        "/footer.links.3.label": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/footer.links.4.label": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/footer.links.5.label": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        },
+        "/footer.links.6.label": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        }
+      }
+    }
+  }
+}

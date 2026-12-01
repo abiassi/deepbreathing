@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "title": "Ademhalingsoefeningen voor de feestdagen | Vind rust",
+    "description": "Ademhalingsoefeningen voor de feestdagen, onderweg of bij drukte. Oefen 60 seconden tot 3 minuten met de gratis ademhalingstimer met sneeuweffect.",
+    "socialTitle": "Ademhalingsoefeningen voor de feestdagen | Vind rust",
+    "socialDescription": "Kom tijdens de feestdagen even tot rust met ademhalingsoefeningen van 60 seconden, voor onderweg, tijdens een feest of als het je te veel wordt.",
+    "twitterTitle": "Ademhalingsoefeningen voor de feestdagen | Vind rust",
+    "twitterDescription": "Even op adem komen tijdens de feestdagen, onderweg of bij drukte. Doe een oefening met gratis visuele begeleiding.",
+    "imageTitle": "Ademhalingsoefeningen voor de feestdagen om tot rust te komen",
+    "imageSubtitle": "Kom even tot rust tijdens een feest of een drukke reis",
+    "imageAlt": "Ademhalingsoefeningen om tijdens de feestdagen tot rust te komen"
+  },
+  "hero": {
+    "eyebrow": "Seizoensrust",
+    "title": "Ademhalingsoefeningen voor de feestdagen",
+    "intro": "Kom tijdens de feestdagen even tot rust. Probeer een korte ademhalingsoefening op een feest, bij vertraging onderweg of wanneer je even weg wilt uit de drukte.",
+    "action": "30s Feestreset →"
+  },
+  "share": {
+    "text": "Feeststress? Deze ademhalingsoefening helpt in 30 seconden.",
+    "buttonText": "Delen met iemand",
+    "copiedText": "Link gekopieerd!"
+  },
+  "holidayGuides": {
+    "title": "Feestgidsen",
+    "action": "Leer de techniek →",
+    "items": [
+      {
+        "title": "Stressvermindering tijdens feestdagen",
+        "description": "Omgaan met familiefeesten, sociale overprikkeling en gespannen momenten met de fysiologische zucht",
+        "timing": "30 seconden"
+      },
+      {
+        "title": "Reisangst",
+        "description": "Blijf kalm tijdens vluchten, vertragingen, drukte en lange reizen",
+        "timing": "5-10 minuten"
+      }
+    ]
+  },
+  "quickStart": {
+    "title": "Snel beginnen",
+    "action": "Start →",
+    "items": [
+      {
+        "title": "Acute stressreset",
+        "description": "Directe verlichting als de spanning oploopt: werkt in 1-3 ademhalingen",
+        "timing": "30 seconden"
+      },
+      {
+        "title": "Rust voor bijeenkomsten",
+        "description": "Centreren voordat je het chaos ingaat",
+        "timing": "1 minuut"
+      },
+      {
+        "title": "Rustieke Pauze",
+        "description": "Vind je middelpunt tijdens een ontsnapping naar de badkamer of keuken",
+        "timing": "2 minuten"
+      },
+      {
+        "title": "Bedtijd Ontspanning",
+        "description": "Ontspan na een uitputtende dag van sociaal contact",
+        "timing": "3 minuten"
+      }
+    ]
+  },
+  "moments": {
+    "title": "Kies Je Moment",
+    "items": [
+      {
+        "title": "Voor het Samenzijn",
+        "description": "In je auto, bij de deur, of terwijl je je klaarmaakt",
+        "technique": "Fysiologische zucht"
+      },
+      {
+        "title": "Tijdens het Samenzijn",
+        "description": "Badkamerpauze, keukenassistent, of een rustige hoek",
+        "technique": "Fysiologische zucht"
+      },
+      {
+        "title": "Na het Samenzijn",
+        "description": "Op weg naar huis of voor het slapengaan",
+        "technique": "4-7-8-ademhaling"
+      },
+      {
+        "title": "Reisstress",
+        "description": "Vliegvelden, verkeer, turbulentie of wachtkamers",
+        "technique": "Coherente ademhaling"
+      },
+      {
+        "title": "Acute Overweldiging",
+        "description": "Paniek opkomend, directe verlichting nodig",
+        "technique": "Fysiologische zucht"
+      }
+    ]
+  },
+  "dayPlans": {
+    "title": "Feestdagen Dagplannen",
+    "items": [
+      {
+        "title": "Samenzijn Dag",
+        "steps": [
+          {
+            "timing": "Ochtend",
+            "action": "5 min coherente ademhaling terwijl je je klaarmaakt"
+          },
+          {
+            "timing": "Voor aankomst",
+            "action": "3 fysiologische zuchten in de auto"
+          },
+          {
+            "timing": "Tijdens",
+            "action": "Zuchten bij toiletbezoek naar behoefte"
+          },
+          {
+            "timing": "Na het evenement",
+            "action": "3 min 4-7-8-ademhaling voor het slapengaan"
+          }
+        ]
+      },
+      {
+        "title": "Reisdag",
+        "steps": [
+          {
+            "timing": "Voor vertrek",
+            "action": "5 min coherente ademhaling"
+          },
+          {
+            "timing": "Vertragingen",
+            "action": "2 min coherente ademhaling tijdens wachten"
+          },
+          {
+            "timing": "Tijdens een vlucht",
+            "action": "Fysiologische zuchten bij turbulentie"
+          },
+          {
+            "timing": "Aankomst",
+            "action": "60 s box breathing om tot rust te komen"
+          }
+        ]
+      },
+      {
+        "title": "Gastdag",
+        "steps": [
+          {
+            "timing": "Ochtendvoorbereiding",
+            "action": "5 min coherente ademhaling"
+          },
+          {
+            "timing": "Gast aankomst",
+            "action": "3 snelle zuchten in de voorraadkast"
+          },
+          {
+            "timing": "Tijdens het evenement",
+            "action": "2 min coherente ademhaling pauze"
+          },
+          {
+            "timing": "Na het opruimen",
+            "action": "3 min 4-7-8 voor het slapengaan"
+          }
+        ]
+      }
+    ]
+  },
+  "whyItWorks": {
+    "title": "Waarom het werkt",
+    "items": [
+      {
+        "title": "Nadruk op uitademen",
+        "description": "Lange uitademingen activeren je parasympathische zenuwstelsel: de 'rust-en-verteer'-modus die stress tegengaat."
+      },
+      {
+        "title": "Optimale frequentie",
+        "description": "Ademen met 5-6 ademhalingen per minuut maximaliseert de hartslagvariabiliteit (HRV), de indicator voor je lichaamseigen stressveerkracht."
+      },
+      {
+        "title": "Aandachtspunten",
+        "description": "Het tellen van ademfases onderbreekt piekeren en catastrofaal denken: je kunt niet panikeren en tegelijkertijd tellen."
+      }
+    ]
+  },
+  "comfortTips": {
+    "title": "Comforttips",
+    "items": [
+      "Zoek indien mogelijk een rustige plek; zelfs 30 seconden alleen helpen.",
+      "Forceer geen diepe ademhalingen; kleinere, vloeiendere ademhalingen werken beter.",
+      "Begin met slechts 1 minuut. Dat is vaak al genoeg.",
+      "Sla ademvasthouden over als je je er ongemakkelijk bij voelt.",
+      "Word je duizelig of krijg je tintelingen? Adem weer zoals gewoonlijk."
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Ik heb maar 30 seconden. Helpt dit dan?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Ja. De fysiologische zucht (dubbele inademing + lange uitademing) werkt al in 1-3 ademhalingen. Het is specifiek ontworpen voor acute stressverlichting als je niet weg kunt."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Kan ik dit doen aan tafel zonder raar te kijken?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Absoluut. "
+            },
+            {
+              "linkText": "De fysiologische zucht"
+            },
+            {
+              "text": " kan worden vermomd als een natuurlijke, vermoeide zucht; mensen zuchten constant. Voor langere technieken, vraag dan even excuus."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Wat als ik te gestrest ben om me te concentreren op ademhaling?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Gebruik de visuele gids op je telefoon; naar de animatie kijken is makkelijker dan tellen. Begin met één fysiologische zucht om de spanning te verminderen."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Welke techniek is het beste voor vakantiestress?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Fysiologische zucht voor acute momenten (opbouwende spanning, paniek). Coherente ademhaling voor aanhoudende kalmte (reizen, lange bijeenkomsten). 4-7-8 voor het slapengaan na uitputtende dagen."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Hoe verschilt dit van gewoon 'diep ademhalen'?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Willekeurige diepe ademhalingen kunnen angst juist verergeren door overademing. Deze technieken gebruiken specifieke ritmes die je parasympathische zenuwstelsel activeren."
+            }
+          ]
+        }
+      },
+      {
+        "question": "Helpt dit ook bij vakantieangst?",
+        "answer": {
+          "parts": [
+            {
+              "text": "Ja. Coherente ademhaling creëert een aanhoudende kalmte die uren aanhoudt. Zie onze gids over reisangst voor het volledige protocol."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "relatedGuides": {
+    "title": "Gerelateerde Gidsen",
+    "items": [
+      {
+        "title": "Omgaan met angst",
+        "description": "Box breathing bij algemene angst"
+      },
+      {
+        "title": "Paniekaanvallen",
+        "description": "Stop paniek snel met de fysiologische zucht"
+      },
+      {
+        "title": "Betere slaap",
+        "description": "4-7-8-ademhaling voor rustige nachten"
+      },
+      {
+        "title": "Alle technieken",
+        "description": "Ontdek alle ademhalingstechnieken"
+      }
+    ]
+  },
+  "footer": "Stop als je duizelig wordt, tintelingen voelt of druk op je borst krijgt. De oefeningen helpen je zelf tot rust te komen en zijn geen medische behandeling. Houden psychische klachten aan? Overleg dan met een zorgverlener.",
+  "schema": {
+    "articleHeadline": "Rustig ademen tijdens de feestdagen",
+    "articleDescription": "Probeer een korte ademhalingsoefening bij drukke familiebijeenkomsten, onderweg of als alles even te veel wordt.",
+    "howToName": "Hoe je feeststress kalmeert met ademhaling",
+    "howToDescription": "Neem 30 seconden voor de fysiologische zucht als de drukte tijdens de feestdagen je te veel wordt.",
+    "howToSteps": [
+      {
+        "name": "Merk de stress op",
+        "text": "Merk op of je schouders gespannen zijn, je je kaken op elkaar klemt of je steeds prikkelbaarder wordt."
+      },
+      {
+        "name": "Adem in",
+        "text": "Adem diep in door je neus, vul je longen met ongeveer 80-90%. Laat je buik uitzetten."
+      },
+      {
+        "name": "Adem nog een klein beetje in",
+        "text": "Adem door je neus nog een klein beetje in, zonder tussendoor uit te ademen. Forceer niets."
+      },
+      {
+        "name": "Lange uitademing",
+        "text": "Adem langzaam en volledig uit door je mond, waarbij de uitademing langer is dan beide inademingen samen."
+      },
+      {
+        "name": "Herhaal indien nodig",
+        "text": "Eén zucht helpt vaak meteen. Doe er zo nodig 2-3 om verder tot rust te komen."
+      }
+    ]
+  }
+}

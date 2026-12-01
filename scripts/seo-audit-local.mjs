@@ -24,15 +24,15 @@ const APP_BUILD_DIR = path.join(ROOT, ".next", "server", "app");
 const APP_PATHS_MANIFEST = path.join(ROOT, ".next", "server", "app-paths-manifest.json");
 const PUBLIC_DIR = path.join(ROOT, "public");
 
-const LOCALE_HTML_LANG = {
-  en: ["en", "en-US"],
-  es: ["es-ES"],
-  pt: ["pt-BR"],
-  fr: ["fr-FR"],
-  de: ["de-DE"],
-  ja: ["ja-JP"],
-  it: ["it-IT"],
-};
+const localesConfig = JSON.parse(
+  readFileSync(path.join(ROOT, "src", "i18n", "locales.json"), "utf8"),
+);
+const LOCALE_HTML_LANG = Object.fromEntries(
+  localesConfig.locales.map((locale) => [
+    locale.routePrefix || "en",
+    locale.routePrefix ? [locale.htmlLang] : ["en", locale.htmlLang],
+  ]),
+);
 const LOCALE_PREFIXES = Object.keys(LOCALE_HTML_LANG).filter((k) => k !== "en");
 const EXCLUDED_BASE_ROUTES = new Set(DEFAULT_EXCLUDED_ROUTES);
 const IGNORED_HTML_FILES = new Set(["_not-found.html", "404.html", "500.html"]);

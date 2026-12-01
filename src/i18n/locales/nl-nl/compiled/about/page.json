@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Over Deep Breathing Exercises",
+    "description": "Lees meer over Deep Breathing Exercises: gratis visuele begeleiding en wetenschappelijk onderbouwde ademhalingsoefeningen voor rust, focus en slaap.",
+    "socialTitle": "Over Deep Breathing Exercises",
+    "socialDescription": "Gratis visuele begeleiding en wetenschappelijk onderbouwde ademhalingsoefeningen voor rust, focus en slaap."
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "about": "Over deze site"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Over Deep Breathing Exercises",
+    "intro": "Deep Breathing Exercises is een gratis ademhalingstimer en een set van wetenschappelijk onderbouwde gidsen voor kalmte, focus en slaap."
+  },
+  "sections": {
+    "whatThisIs": {
+      "title": "Wat dit is",
+      "beforeLink": "Deze site biedt eenvoudige, begeleide ademhalingssessies (box breathing, 4-7-8, coherente ademhaling voor HRV, en ",
+      "linkLabel": "de fysiologische zucht)",
+      "afterLink": ") plus korte gidsen die uitleggen wanneer je elke techniek moet gebruiken."
+    },
+    "disclaimer": {
+      "title": "Wat dit niet is",
+      "body": "Dit is geen medische behandeling. Heb je een hart- of longaandoening, ben je zwanger of ben je eerder flauwgevallen? Adem rustig, houd je adem niet lang vast en vraag een zorgverlener om advies dat bij je past."
+    },
+    "whoBuilt": {
+      "title": "Wie maakte deze site?",
+      "beforeLink": "Deep Breathing Exercises is gebouwd door ",
+      "linkLabel": "de oprichter",
+      "afterLink": ", die als fotograaf dagelijks ademhalingsoefeningen doet en daar een gratis visuele timer voor wilde."
+    },
+    "editorial": {
+      "title": "Redactionele aanpak",
+      "body": "Op elke techniekpagina staat de beoefenaar of traditie vermeld waar het vandaan komt, wordt er verwezen naar het peer-reviewed onderzoek dat de beweringen onderbouwt, en wordt getoond wanneer het voor het laatst is bijgewerkt. Waar het bewijs zwak is, zeggen we dat.",
+      "linkLabel": "Lees ons redactionele beleid →"
+    },
+    "links": {
+      "title": "Links",
+      "breathingTechniques": "Ademhalingstechnieken",
+      "guidesByGoal": "Gidsen per doel",
+      "aboutAbi": "Over de oprichter",
+      "editorialPolicy": "Redactioneel beleid",
+      "privacy": "Privacy"
+    },
+    "credits": {
+      "title": "Gemaakt door",
+      "abiassi": "De oprichter",
+      "darkmatter": "Darkmatter"
+    }
+  }
+}

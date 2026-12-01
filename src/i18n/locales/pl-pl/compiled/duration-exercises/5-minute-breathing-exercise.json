@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "title": "5-minutowe ćwiczenie oddechowe na relaks i trening HRV",
+    "description": "Bezpłatne 5-minutowe ćwiczenie oddechowe na relaks i trening HRV. Wypróbuj koherentne oddychanie w rytmie rezonansowym. Bez pobierania i bez konta.",
+    "socialTitle": "5-minutowe ćwiczenie oddechowe: głęboki relaks",
+    "socialDescription": "Bezpłatne 5-minutowe ćwiczenie oddechowe do głębokiego relaksu i treningu HRV. Koherentne oddychanie. Nie ma potrzeby pobierania.",
+    "twitterDescription": "Bezpłatne 5-minutowe ćwiczenie oddechowe do głębokiego relaksu i treningu HRV. Koherentne oddychanie.",
+    "imageAlt": "5-minutowe ćwiczenia oddechowe, głęboki relaks"
+  },
+  "breadcrumb": {
+    "home": "Strona główna",
+    "current": "5-minutowe ćwiczenie oddechowe"
+  },
+  "hero": {
+    "eyebrow": "Ćwiczenie głębokiego oddychania",
+    "title": "5-minutowe ćwiczenie oddechowe",
+    "intro": "Pięć minut to czas, w którym ćwiczenia oddechowe zaczynają przynosić głębokie i trwałe efekty. Koherentne oddychanie z częstotliwością 5-6 oddechów na minutę maksymalizuje zmienność rytmu serca (HRV), redukuje hormony stresu i zapewnia mierzalny spokój fizjologiczny."
+  },
+  "practiceCards": [
+    {
+      "title": "Zacznij teraz",
+      "body": "Koherentne oddychanie: 5 sekund wdechu i 5 sekund wydechu, bez wstrzymywania oddechu. W 5 minut wykonasz około 30 cykli.",
+      "action": "Rozpocznij 5-minutową sesję",
+      "shareTitle": "5-minutowe ćwiczenie oddechowe",
+      "shareText": "Wypróbuj to 5-minutowe ćwiczenie oddechowe, idealne do głębokiego relaksu i treningu HRV.",
+      "shareButtonText": "Udostępnij to ćwiczenie"
+    }
+  ],
+  "pattern": {
+    "title": "Wzór",
+    "intro": "Koherentne oddychanie dla optymalizacji HRV.",
+    "items": [
+      "Wdychaj przez 5 sekund (przez nos)",
+      "Wydech przez 5 sekund (przez nos lub usta)",
+      "Żadnych przestojów, ciągły przepływ",
+      "6 oddechów na minutę = ~30 oddechów w ciągu 5 minut",
+      "Dostosuj do 4-6 sekund, jeśli 5 wydaje ci się za długie/krótkie"
+    ]
+  },
+  "primarySection": {
+    "title": "Co się stanie za 5 minut",
+    "intro": "Pięć minut koherentnego oddychania powoduje wymierne zmiany w ciele i mózgu:",
+    "items": [
+      {
+        "label": "Zwiększa się zmienność tętna:",
+        "body": "HRV (różnica między uderzeniami serca) znacznie wzrasta. Wyższe HRV wskazuje na bardziej elastyczny i odporny układ nerwowy."
+      },
+      {
+        "label": "Zmniejsza się poziom hormonów stresu:",
+        "body": "Poziom kortyzolu i adrenaliny zaczyna spadać w ciągu pierwszych kilku minut powolnego oddychania."
+      },
+      {
+        "label": "Spadek ciśnienia krwi:",
+        "body": "Aktywacja nerwu błędnego powoduje rozluźnienie naczyń krwionośnych i obniżenie ciśnienia krwi."
+      },
+      {
+        "label": "Przesunięcie fal mózgowych:",
+        "body": "Twój mózg kieruje się w stronę wzorców fal alfa związanych ze spokojną czujnością i kreatywnością."
+      },
+      {
+        "label": "Uwalnia napięcie mięśniowe:",
+        "body": "Gdy układ nerwowy się uspokaja, chroniczne napięcie w ramionach, szczęce i plecach zaczyna ustępować."
+      }
+    ]
+  },
+  "secondarySection": {
+    "title": "Po co koherentne oddychanie przez 5 minut",
+    "paragraphs": [
+      "Koherentne oddychanie (5-6 oddechów na minutę z równym wdechem i wydechem) jest idealne podczas dłuższych sesji, ponieważ jest zrównoważone. W przeciwieństwie do technik polegających na wstrzymaniu oddechu, możesz utrzymać koherentne oddychanie przez 5, 10, a nawet 20 minut bez zmęczenia i dyskomfortu.",
+      "Tak się składa, że ta częstotliwość oddechu, około 0,1 Hz, odpowiada naturalnej częstotliwości rezonansowej układu sercowo-naczyniowego. Kiedy oddychasz z tą częstotliwością, twoje tętno, ciśnienie krwi i rytm oddechu synchronizują się, tworząc stan „spójności”, który maksymalizuje korzyści płynące z praktyki.",
+      "Pięć minut to minimalny czas, w którym efekty treningu HRV stają się znaczące. Podczas gdy 1-2-minutowe ćwiczenia zapewniają szybki reset, ponad 5 minut to czas, w którym zaczynasz budować trwałe zmiany w podstawowej odporności układu nerwowego."
+    ]
+  },
+  "useCases": {
+    "title": "Najlepszy czas na 5-minutowe sesje",
+    "items": [
+      {
+        "label": "Poranna rutyna:",
+        "body": "Rozpocznij dzień od 5 minut koherentnego oddychania, aby ustawić spokojny, skupiony punkt odniesienia, zanim zaczną się zadania."
+      },
+      {
+        "label": "Przed występem:",
+        "body": "Przed ważnymi spotkaniami, prezentacjami lub trudnymi rozmowami 5 minut na dotarcie do celu."
+      },
+      {
+        "label": "Po treningu:",
+        "body": "Po wysiłku 5 minut koherentnego oddychania przyspiesza regenerację i przywraca układ nerwowy do stanu wyjściowego."
+      },
+      {
+        "label": "Reset przerwy na lunch:",
+        "body": "Zapobiegaj kumulacji popołudniowego stresu, stosując południową przerwę na oddychanie."
+      },
+      {
+        "label": "Wieczorny relaks:",
+        "body": "5 minut przed snem poprawia jakość snu, przełączając układ nerwowy w tryb spoczynku."
+      }
+    ]
+  },
+  "schemaFaq": [
+    {
+      "question": "Jakie jest najlepsze 5-minutowe ćwiczenie oddechowe?",
+      "answer": "Koherentne oddychanie z częstotliwością 5-6 oddechów na minutę jest idealne podczas 5-minutowych sesji. Wdech przez 5 sekund, wydech przez 5 sekund, bez przerw. Częstotliwość ta maksymalizuje zmienność tętna (HRV) i zapewnia głęboki, trwały relaks. W ciągu 5 minut mieści się około 30 cykli oddechowych."
+    },
+    {
+      "question": "Co dzieje się z twoim ciałem w ciągu 5 minut oddychania?",
+      "answer": "W ciągu 5 minut powolnego oddychania: tętno mierzalnie spada, ciśnienie krwi spada, poziom kortyzolu (hormonu stresu) zaczyna spadać, zwiększa się zmienność rytmu serca, a fale mózgowe przesuwają się w stronę zrelaksowanych wzorców alfa. Zauważysz także spokojniejsze myśli i zmniejszone napięcie mięśni."
+    },
+    {
+      "question": "Czy 5 minut oddychania wystarczy, aby złagodzić stres?",
+      "answer": "Tak, 5 minut to minimalny czas zapewniający znaczące odprężenie i korzyści wynikające ze szkolenia HRV. Badania pokazują, że 5 minut koherentnego oddychania powoduje znaczną poprawę równowagi autonomicznego układu nerwowego. Aby uzyskać maksymalne korzyści, staraj się ćwiczyć przez 10-20 minut, ale 5 minut dziennie jest lepsze niż dłuższe sesje wykonywane niekonsekwentnie."
+    },
+    {
+      "question": "Kiedy jest najlepszy czas na 5-minutową sesję oddechową?",
+      "answer": "Rano (ustanawia spokojną podstawę dnia), przed sytuacjami o wysoką stawkę (wywiady, prezentacje, trudne rozmowy), po treningu (przyspiesza regenerację), wieczornym wyciszeniem (poprawia jakość snu) lub w przerwie na lunch (zapobiega popołudniowemu kumulowaniu stresu)."
+    },
+    {
+      "question": "Czy powinienem stosować koherentne oddychanie czy 4-7-8 przez 5 minut?",
+      "answer": "Koherentne oddychanie jest lepsze w przypadku 5-minutowych sesji, ponieważ łatwiej je utrzymać i nie ma wstrzymywania oddechu, które mogłoby być męczące. 4-7-8 jest bardziej intensywny i działa lepiej w przypadku krótszych sesji (1-2 minuty) lub szczególnie podczas snu. W przypadku ogólnego odprężenia i treningu HRV lepszym wyborem jest koherentne oddychanie."
+    },
+    {
+      "question": "Czy mogę codziennie wykonywać 5 minut ćwiczeń oddechowych?",
+      "answer": "Absolutnie, codzienna praktyka to miejsce, w którym pojawiają się prawdziwe korzyści. Badania pokazują, że konsekwentna codzienna praktyka koherentnego oddychania daje skumulowaną poprawę podstawowej odporności na stres, regulacji emocjonalnej i HRV, która utrzymuje się nawet wtedy, gdy nie ćwiczysz aktywnie."
+    }
+  ],
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {
+        "question": "Jakie jest najlepsze 5-minutowe ćwiczenie oddechowe?",
+        "answerFragments": [
+          "Koherentne oddychanie z częstotliwością 5-6 oddechów na minutę jest idealne podczas 5-minutowych sesji. Wdech przez 5 sekund, wydech przez 5 sekund, bez przerw. Częstotliwość ta maksymalizuje zmienność tętna (HRV) i zapewnia głęboki, trwały relaks. W ciągu 5 minut mieści się około 30 cykli oddechowych."
+        ]
+      },
+      {
+        "question": "Co dzieje się z twoim ciałem w ciągu 5 minut oddychania?",
+        "answerFragments": [
+          "W ciągu 5 minut powolnego oddychania: tętno mierzalnie spada, ciśnienie krwi spada, poziom kortyzolu (hormonu stresu) zaczyna spadać, zwiększa się zmienność rytmu serca, a fale mózgowe przesuwają się w stronę zrelaksowanych wzorców alfa. Zauważysz także spokojniejsze myśli i zmniejszone napięcie mięśni."
+        ]
+      },
+      {
+        "question": "Czy 5 minut oddychania wystarczy, aby złagodzić stres?",
+        "answerFragments": [
+          "Tak, 5 minut to minimalny czas zapewniający znaczące odprężenie i korzyści wynikające ze szkolenia HRV. Badania pokazują, że 5 minut koherentnego oddychania powoduje znaczną poprawę równowagi autonomicznego układu nerwowego. Aby uzyskać maksymalne korzyści, staraj się ćwiczyć przez 10-20 minut, ale 5 minut dziennie jest lepsze niż dłuższe sesje wykonywane niekonsekwentnie."
+        ]
+      },
+      {
+        "question": "Czy powinienem stosować koherentne oddychanie czy 4-7-8?",
+        "answerFragments": [
+          "Koherentne oddychanie jest lepsze w przypadku 5-minutowych sesji, ponieważ łatwiej je utrzymać i nie ma wstrzymywania oddechu, które mogłoby być męczące. 4-7-8 jest bardziej intensywny i działa lepiej w przypadku krótszych sesji (1-2 minuty) lub szczególnie podczas snu. W przypadku ogólnego odprężenia i treningu HRV lepszym wyborem jest koherentne oddychanie."
+        ]
+      },
+      {
+        "question": "Czy mogę codziennie wykonywać 5 minut ćwiczeń oddechowych?",
+        "answerFragments": [
+          "Absolutnie, codzienna praktyka to miejsce, w którym pojawiają się prawdziwe korzyści. Badania pokazują, że konsekwentna codzienna praktyka koherentnego oddychania daje skumulowaną poprawę podstawowej odporności na stres, regulacji emocjonalnej i HRV, która utrzymuje się nawet wtedy, gdy nie ćwiczysz aktywnie."
+        ]
+      },
+      {
+        "question": "A co jeśli potrzebuję krótszych lub dłuższych sesji?",
+        "answerFragments": [
+          "Na krótką przerwę wybierz ćwiczenie oddechowe: ",
+          "1 minuta",
+          " lub ",
+          "2 minuty",
+          ". Jeśli chcesz poćwiczyć HRV dłużej, ustaw sesję na 10-20 minut w ",
+          "aplikacji do oddechu koherentnego",
+          "."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "title": "Szkolenie HRV",
+      "body": "5 minut przy częstotliwości rezonansowej buduje z czasem mierzalną odporność na stres."
+    },
+    {
+      "title": "Zrównoważony",
+      "body": "Koherentne oddychanie bez pauz, łatwe do utrzymania przez ponad 5 minut."
+    },
+    {
+      "title": "Codzienna praktyka",
+      "body": "5 minut dziennie zamiast 30 minut raz w tygodniu."
+    }
+  ],
+  "moreOptions": {
+    "title": "Więcej opcji",
+    "intro": "Inny czas lub cel? Wypróbuj te:",
+    "labels": [
+      "1 minuta ćwiczeń",
+      "2 minuty ćwiczeń",
+      "Aplikacja do oddychania HRV",
+      "Dla skupienia",
+      "Na sen",
+      "Przeglądaj wszystkie techniki"
+    ]
+  },
+  "share": {
+    "title": "Podziel się z kimś, kto potrzebuje głębokiego relaksu",
+    "body": "Znasz kogoś, komu przydałoby się 5 minut spokoju? Wyślij im tę stronę.",
+    "shareTitle": "5-minutowe ćwiczenie oddechowe",
+    "shareText": "Wypróbuj to 5-minutowe ćwiczenie oddechowe. Świetnie nadaje się do głębokiego relaksu i treningu HRV.",
+    "buttonText": "Udostępnij to ćwiczenie"
+  },
+  "footer": {
+    "warning": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Jeśli ucisk utrzymuje się lub jest silny, poszukaj pilnej pomocy medycznej.",
+    "labels": [
+      "Techniki",
+      "Poradniki",
+      "Aplikacja",
+      "O serwisie",
+      "O Abi",
+      "Osadź na stronie",
+      "Prywatność"
+    ]
+  }
+}

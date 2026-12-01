@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "title": "Bädda in en gratis andningsövning på din webbplats",
+    "description": "Vill du bädda in en andningsövning? Välj bland 12 mönster, som fyrkantsandning, 4-7-8-andning och koherent andning. Kopiera koden till din webbplats.",
+    "socialTitle": "Bädda in en gratis andningsövning på din webbplats",
+    "socialDescription": "Lägg till en gratis andningsövning på din webbplats. Välj bland 12 mönster, som fyrkantsandning, 4-7-8-andning och koherent andning. Kopiera koden till din HTML.",
+    "twitterTitle": "Bädda in en gratis andningsövning på din webbplats",
+    "twitterDescription": "Lägg till en gratis andningsövning på din webbplats. Välj bland 12 mönster, som fyrkantsandning, 4-7-8-andning och koherent andning. Kopiera koden till din HTML.",
+    "imageAlt": "Gratis inbäddningsbar andningsövning"
+  },
+  "generator": {
+    "eyebrow": "Gratis verktyg",
+    "title": "Bädda in en andningsövning",
+    "intro": "Lägg till en interaktiv andningsguide på din webbplats, blogg eller i din app. Välj ett mönster, kopiera koden och klistra in den i din HTML. Alltid gratis.",
+    "choosePattern": "Välj andningsmönster",
+    "patterns": {
+      "box": {
+        "title": "Guidad fyrkantsandning (4-4-4-4)",
+        "description": "Fokus och mindre stress (4-4-4-4)"
+      },
+      "4-7-8": {
+        "title": "Guidad 4-7-8-andning",
+        "description": "Sömn och djup avslappning (4-7-8)"
+      },
+      "coherent": {
+        "title": "Träna koherent andning",
+        "description": "Hjärtfrekvensvariabilitet (5,5-5,5)"
+      },
+      "physiological-sigh": {
+        "title": "Fysiologisk suck vid akut stress",
+        "description": "Dubbel inandning och lång utandning"
+      },
+      "wim-hof": {
+        "title": "Wim Hof-andning",
+        "description": "Energi och stresstålighet (30 andetag × 3 omgångar)"
+      },
+      "pursed-lip": {
+        "title": "Sluten läppandning",
+        "description": "För lugnare andning (utandning i förhållandet 2-4)"
+      },
+      "belly": {
+        "title": "Magandning med diafragman",
+        "description": "Grundläggande magandning (4-0-6-0)"
+      },
+      "9d-breathwork": {
+        "title": "Så fungerar 9D breathwork",
+        "description": "Energi och stresstålighet (30 andetag × 3 omgångar)"
+      },
+      "hope-cartel-9d-breathwork": {
+        "title": "Hope Cartel 9D breathwork",
+        "description": "Energi och stresstålighet (30 andetag × 3 omgångar)"
+      }
+    },
+    "appearance": {
+      "title": "Utseende",
+      "auto": "Auto",
+      "light": "Ljust",
+      "dark": "Mörkt"
+    },
+    "widgetLanguageAria": "Andningsguidens språk",
+    "localeLabels": {
+      "en": "Engelska",
+      "es": "Español",
+      "pt": "Português",
+      "fr": "Français",
+      "de": "Deutsch",
+      "ja": "日本語"
+    },
+    "durationAria": "Passets längd",
+    "durationLabels": {
+      "open": "Utan tidsgräns",
+      "seconds30": "30 s",
+      "minute1": "1 min",
+      "minutes3": "3 min",
+      "minutes5": "5 min",
+      "minutes10": "10 min"
+    },
+    "sound": {
+      "title": "Ljud",
+      "binauralLabel": "Binaurala toner (använd helst hörlurar)"
+    },
+    "preview": {
+      "title": "Förhandsvisning",
+      "iframeTitleTemplate": "Förhandsvisning av {pattern}"
+    },
+    "snippet": {
+      "title": "Inbäddningskod",
+      "copy": "Kopiera koden",
+      "copied": "Kopierat!"
+    },
+    "info": {
+      "free": {
+        "title": "Alltid gratis",
+        "description": "Klistra in koden direkt. Du behöver varken API-nyckel eller konto, och det finns inga användningsgränser."
+      },
+      "responsive": {
+        "title": "Anpassad till skärmen",
+        "description": "Bredden anpassas till utrymmet. Guiden fungerar på dator, surfplatta och mobil."
+      },
+      "theme": {
+        "title": "Ljust och mörkt läge",
+        "description": "Följ besökarens enhetsinställning eller välj ljust eller mörkt läge så att guiden passar din webbplats."
+      }
+    },
+    "footer": {
+      "techniques": "Andningstekniker",
+      "guides": "Guider",
+      "app": "App",
+      "about": "Om webbplatsen"
+    }
+  },
+  "player": {
+    "loadingAriaLabel": "Laddar andningsövningen",
+    "embedLabel": "Bädda in"
+  }
+}

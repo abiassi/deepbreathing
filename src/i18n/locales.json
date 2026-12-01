@@ -13,7 +13,7 @@
       "nativeLabel": "English",
       "shortLabel": "EN",
       "homeLabel": "Home",
-      "hreflang": "en-US",
+      "hreflang": "en",
       "htmlLang": "en-US",
       "direction": "ltr",
       "regionalSafety": {
@@ -35,7 +35,7 @@
       "nativeLabel": "Español",
       "shortLabel": "ES",
       "homeLabel": "Inicio",
-      "hreflang": "es-ES",
+      "hreflang": "es",
       "htmlLang": "es-ES",
       "direction": "ltr",
       "regionalSafety": {
@@ -57,7 +57,7 @@
       "nativeLabel": "Português (Brasil)",
       "shortLabel": "PT",
       "homeLabel": "Início",
-      "hreflang": "pt-BR",
+      "hreflang": "pt",
       "htmlLang": "pt-BR",
       "direction": "ltr",
       "regionalSafety": {
@@ -79,7 +79,7 @@
       "nativeLabel": "Français",
       "shortLabel": "FR",
       "homeLabel": "Accueil",
-      "hreflang": "fr-FR",
+      "hreflang": "fr",
       "htmlLang": "fr-FR",
       "direction": "ltr",
       "regionalSafety": {
@@ -101,7 +101,7 @@
       "nativeLabel": "Deutsch",
       "shortLabel": "DE",
       "homeLabel": "Startseite",
-      "hreflang": "de-DE",
+      "hreflang": "de",
       "htmlLang": "de-DE",
       "direction": "ltr",
       "regionalSafety": {
@@ -123,7 +123,7 @@
       "nativeLabel": "日本語",
       "shortLabel": "JA",
       "homeLabel": "ホーム",
-      "hreflang": "ja-JP",
+      "hreflang": "ja",
       "htmlLang": "ja-JP",
       "direction": "ltr",
       "regionalSafety": {
@@ -139,13 +139,13 @@
       "id": "it-it",
       "language": "it",
       "routePrefix": "it",
-      "nativePublicationDefault": false,
-      "source": "legacy-pilot",
+      "nativePublicationDefault": true,
+      "source": "pipeline",
       "label": "Italian",
       "nativeLabel": "Italiano",
       "shortLabel": "IT",
       "homeLabel": "Home",
-      "hreflang": "it-IT",
+      "hreflang": "it",
       "htmlLang": "it-IT",
       "direction": "ltr",
       "regionalSafety": {
@@ -154,6 +154,72 @@
         "emergencyLabel": "112",
         "crisisHotlineNumber": "02 2327 2327",
         "crisisHotlineName": "Telefono Amico Italia (02 2327 2327)"
+      }
+    },
+    {
+      "code": "nl-NL",
+      "id": "nl-nl",
+      "language": "nl",
+      "routePrefix": "nl",
+      "nativePublicationDefault": true,
+      "source": "pipeline",
+      "label": "Dutch",
+      "nativeLabel": "Nederlands",
+      "shortLabel": "NL",
+      "homeLabel": "Home",
+      "hreflang": "nl",
+      "htmlLang": "nl-NL",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "NL",
+        "emergencyNumber": "112",
+        "emergencyLabel": "112",
+        "crisisHotlineNumber": "113",
+        "crisisHotlineName": "113 Zelfmoordpreventie (113 of 0800 0113)"
+      }
+    },
+    {
+      "code": "pl-PL",
+      "id": "pl-pl",
+      "language": "pl",
+      "routePrefix": "pl",
+      "nativePublicationDefault": true,
+      "source": "pipeline",
+      "label": "Polish",
+      "nativeLabel": "Polski",
+      "shortLabel": "PL",
+      "homeLabel": "Strona główna",
+      "hreflang": "pl",
+      "htmlLang": "pl-PL",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "PL",
+        "emergencyNumber": "112",
+        "emergencyLabel": "112",
+        "crisisHotlineNumber": "116 123",
+        "crisisHotlineName": "Kryzysowy Telefon Zaufania (116 123)"
+      }
+    },
+    {
+      "code": "sv-SE",
+      "id": "sv-se",
+      "language": "sv",
+      "routePrefix": "sv",
+      "nativePublicationDefault": true,
+      "source": "pipeline",
+      "label": "Swedish",
+      "nativeLabel": "Svenska",
+      "shortLabel": "SV",
+      "homeLabel": "Hem",
+      "hreflang": "sv",
+      "htmlLang": "sv-SE",
+      "direction": "ltr",
+      "regionalSafety": {
+        "country": "SE",
+        "emergencyNumber": "112",
+        "emergencyLabel": "112",
+        "crisisHotlineNumber": "90101",
+        "crisisHotlineName": "Mind Självmordslinjen (90101)"
       }
     }
   ]

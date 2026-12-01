@@ -1,0 +1,224 @@
+{
+  "content": {
+    "metadata": {
+      "title": "Respirazione guidata online (2026): 10 tecniche gratis",
+      "description": "Respirazione guidata online con 10 tecniche: quadrata, 4-7-8, sospiro fisiologico e altre. Regola il ritmo e inizia gratis, senza download né account.",
+      "socialTitle": "Respirazione guidata online gratis: 10 tecniche senza download",
+      "socialDescription": "Visualizzatore gratuito con 10 tecniche guidate. Regola il ritmo su qualsiasi dispositivo, senza scaricare nulla o creare un account.",
+      "twitterTitle": "Respirazione guidata online gratis: 10 tecniche",
+      "twitterDescription": "Visualizzatore gratuito con 10 tecniche guidate: quadrata, 4-7-8, sospiro fisiologico e altre. Inizia ora.",
+      "imageAlt": "Visualizzatore gratuito di respirazione online con 10 tecniche, senza download"
+    },
+    "runtime": {
+      "modeDisplayName": "Respirazione quadrata"
+    },
+    "breadcrumb": {
+      "home": "Pagina iniziale",
+      "current": "Visualizzatore di respirazione"
+    },
+    "hero": {
+      "eyebrow": "VISUALIZZATORE DI RESPIRAZIONE",
+      "title": "Respirazione guidata online",
+      "intro": "Un visualizzatore interattivo gratuito con 10 tecniche guidate. Segui l'animazione per calmare il sistema nervoso, su qualsiasi dispositivo e senza scaricare nulla o registrarti.",
+      "startAction": "Avvia la sessione",
+      "pickAction": "Scegli una tecnica"
+    },
+    "quickAnswer": {
+      "title": "Cos'è un visualizzatore di respirazione?",
+      "body": "È uno strumento interattivo che guida il respiro con un'animazione. Inspira mentre la forma si espande ed espira mentre si restringe. Il ritmo visivo ti evita di contare e ti aiuta a respirare con regolarità, attivando il sistema nervoso parasimpatico per rilassarti, concentrarti o dormire."
+    },
+    "benefits": {
+      "title": "Perché usare un visualizzatore di respirazione",
+      "items": [
+        {
+          "title": "Segui il ritmo senza dover contare",
+          "body": "Segui l'animazione senza contare a mente. La guida tiene il ritmo e tu puoi concentrarti sul rilassamento."
+        },
+        {
+          "title": "10 tecniche di respirazione da esplorare",
+          "body": "Respirazione quadrata, 4-7-8, sospiro fisiologico, respirazione coerente, metodo Wim Hof e altre. Puoi regolare il ritmo di ognuna."
+        },
+        {
+          "title": "Velocità e durata regolabili",
+          "body": "Regola la durata a 3-8 secondi per fase. Inizia con tempi brevi e comodi. Se trattenere il respiro ti mette a disagio, elimina le pause."
+        },
+        {
+          "title": "Senza download né account",
+          "body": "Apri la pagina e inizia subito. Non devi installare app, creare account o concedere permessi."
+        },
+        {
+          "title": "Funziona su qualsiasi dispositivo",
+          "body": "Usalo su computer, tablet o telefono. Aggiungilo alla schermata Home per aprirlo come un'app, senza passare dall'App Store."
+        },
+        {
+          "title": "Audio e vibrazione facoltativi",
+          "body": "Attiva l'audio o la vibrazione per esercitarti senza guardare lo schermo. Se preferisci, lascia tutto in silenzio."
+        }
+      ]
+    },
+    "techniques": {
+      "title": "10 tecniche di respirazione",
+      "items": {
+        "box": {
+          "name": "Respirazione quadrata",
+          "description": "Concentrazione e riduzione dello stress (4-4-4-4)",
+          "action": "Avvia la sessione →"
+        },
+        "4-7-8": {
+          "name": "Rilassamento 4-7-8",
+          "description": "Sonno e rilassamento profondo (4-7-8)",
+          "action": "Avvia la sessione →"
+        },
+        "coherent": {
+          "name": "Respirazione coerente",
+          "description": "Variabilità della frequenza cardiaca (5,5-5,5)",
+          "action": "Avvia la sessione →"
+        },
+        "physiological-sigh": {
+          "name": "Sospiro fisiologico",
+          "description": "Per i momenti di panico (doppia inspirazione)",
+          "action": "Avvia la sessione →"
+        },
+        "wim-hof": {
+          "name": "Metodo Wim Hof",
+          "description": "Energia e resilienza (30 respiri × 3 cicli)",
+          "action": "Avvia la sessione →"
+        },
+        "pursed-lip": {
+          "name": "Respirazione a labbra socchiuse",
+          "description": "Salute respiratoria (rapporto 2-4 con espirazione più lunga)",
+          "action": "Avvia la sessione →"
+        },
+        "nadi-shodhana": {
+          "name": "Respirazione a narici alternate (Nadi Shodhana)",
+          "description": "Equilibrio e concentrazione (narici alternate)",
+          "action": "Avvia la sessione →"
+        },
+        "ujjayi": {
+          "name": "Respirazione Ujjayi",
+          "description": "Respiro oceanico per yoga e concentrazione (4-0-6-0)",
+          "action": "Avvia la sessione →"
+        },
+        "belly": {
+          "name": "Respirazione diaframmatica",
+          "description": "Basi della respirazione diaframmatica (4-0-6-0)",
+          "action": "Avvia la sessione →"
+        },
+        "buteyko": {
+          "name": "Metodo Buteyko",
+          "description": "Respirazione nasale leggera (3-0-3-3)",
+          "action": "Avvia la sessione →"
+        },
+        "tummo": {
+          "name": "Respirazione Tummo",
+          "description": "Tecnica tibetana del calore interiore (2-0-1-0)",
+          "action": "Avvia la sessione →"
+        },
+        "breath-of-fire": {
+          "name": "Respiro di fuoco",
+          "description": "Respirazione rapida e ritmica (0,75-0-0,75-0)",
+          "action": "Avvia la sessione →"
+        },
+        "9d-breathwork": {
+          "name": "Metodo Wim Hof",
+          "description": "Energia e resilienza (30 respiri × 3 cicli)",
+          "action": "Avvia la sessione →"
+        },
+        "hope-cartel-9d-breathwork": {
+          "name": "Metodo Wim Hof",
+          "description": "Energia e resilienza (30 respiri × 3 cicli)",
+          "action": "Avvia la sessione →"
+        }
+      }
+    },
+    "howItWorks": {
+      "title": "Come funziona",
+      "steps": [
+        {
+          "label": "Passaggio 1",
+          "title": "Scegli una tecnica",
+          "body": "Scegli tra 10 schemi di respirazione: quadrata, 4-7-8, sospiro fisiologico, respirazione coerente e altri. Ognuno è adatto a un obiettivo diverso."
+        },
+        {
+          "label": "Passaggio 2",
+          "title": "Segui la guida visiva",
+          "body": "Premi Avvia e segui l'animazione. Inspira quando si espande ed espira quando si restringe. Non serve contare."
+        },
+        {
+          "label": "Passaggio 3",
+          "title": "Trova un ritmo comodo",
+          "body": "Usa il cursore per cambiare il ritmo. Se trattenere il respiro ti mette a disagio, scegli uno schema senza pause. Inizia con 1-2 minuti e prolunga la sessione se ti va."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": [
+        {
+          "question": "Questo visualizzatore di respirazione è davvero gratis?",
+          "answer": "Sì, è completamente gratuito, senza account, download o costi nascosti. Apri la pagina e inizia a respirare. Funziona nel browser su qualsiasi dispositivo."
+        },
+        {
+          "question": "Con quale tecnica di respirazione dovrei iniziare?",
+          "answer": "La respirazione quadrata (4-4-4-4) è un ottimo punto di partenza. È semplice, adatta a chi inizia e utile per lo stress e la concentrazione. Quando hai preso confidenza, prova la 4-7-8 per dormire o la respirazione coerente per allenare la variabilità cardiaca."
+        },
+        {
+          "question": "Per quanto tempo dovrei usare un visualizzatore di respirazione?",
+          "answer": "Inizia con 1-2 minuti. Se ti trovi bene, prova una sessione di 3-5 minuti. Per esplorare la variabilità cardiaca puoi dedicare 5-10 minuti al giorno a un ritmo regolare. Anche una pausa di 60 secondi ti dà tempo per accorgerti di come respiri."
+        },
+        {
+          "question": "Posso usarlo sul telefono?",
+          "answer": "Sì. Il visualizzatore si adatta a telefoni, tablet e computer. Puoi aggiungerlo alla schermata Home per aprirlo come un'app, senza scaricarlo dall'App Store."
+        },
+        {
+          "question": "In che modo un visualizzatore di respirazione aiuta con l'ansia?",
+          "answer": "Seguire l’animazione ti dà un punto su cui riportare l’attenzione quando i pensieri si accavallano. Lascia che il respiro rallenti poco alla volta. Se il ritmo ti mette a disagio, regolalo o fai una pausa."
+        },
+        {
+          "question": "I visualizzatori di respirazione funzionano davvero?",
+          "answer": "La respirazione lenta può modificare la frequenza cardiaca e la sua variabilità (HRV) durante l’esercizio. Gli effetti sull’ansia o sul benessere variano. Il visualizzatore serve a seguire un ritmo che puoi adattare alle tue esigenze."
+        }
+      ]
+    },
+    "moreTools": {
+      "title": "Altri strumenti di respirazione",
+      "body": "Cerchi un timer specifico? Prova uno di questi strumenti dedicati.",
+      "links": [
+        "App per la respirazione quadrata",
+        "Timer per la respirazione 4-7-8",
+        "App per la respirazione coerente",
+        "Tutte le app di respirazione"
+      ]
+    },
+    "footer": {
+      "warning": "Fermati se avverti capogiri, formicolio o oppressione al petto. Riprendi più tardi con respiri più brevi e naturali.",
+      "links": [
+        "Tecniche",
+        "Guide",
+        "App",
+        "Chi siamo",
+        "Chi è Abi",
+        "Widget",
+        "Privacy"
+      ]
+    },
+    "schema": {
+      "howToName": "Come usare un visualizzatore di respirazione",
+      "howToDescription": "Avvia una sessione di respirazione guidata in tre passaggi."
+    }
+  },
+  "routeClientMessages": {
+    "saveSessionAria": "Salva la tua sessione",
+    "closeAria": "Chiudi",
+    "title": "Salva i tuoi progressi negli esercizi di respirazione",
+    "sessionComplete": "✓ SESSIONE COMPLETATA",
+    "modeName": "Respirazione quadrata",
+    "justNow": "proprio ora",
+    "continueWithGoogle": "Continua con Google",
+    "oneTapNoPassword": "Un tocco. Nessuna password.",
+    "emailAddressAria": "Indirizzo e-mail",
+    "emailPlaceholder": "Inserisci la tua e-mail",
+    "sendLink": "Invia link",
+    "saveWithEmail": "oppure salva con l’e-mail"
+  }
+}

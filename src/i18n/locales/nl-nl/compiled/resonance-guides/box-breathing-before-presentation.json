@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "title": "Ademhalingsoefeningen voor je presentatie | Rust in 60 seconden",
+    "description": "Probeer ademhalingsoefeningen voor je presentatie. Oefen box breathing met een gratis timer en kom in 60 seconden tot rust met deze Navy SEAL-techniek.",
+    "socialTitle": "Box breathing voor je presentatie | Rust in 60 seconden",
+    "socialDescription": "Gebruik de ademhalingstechniek van de Navy SEALs bij plankenkoorts. Kom in 60 seconden tot rust voor je presentatie. Gratis timer.",
+    "twitterTitle": "Box breathing bij plankenkoorts voor je presentatie",
+    "twitterDescription": "Kom in 60 seconden tot rust voor je presentatie met de techniek van de Navy SEALs. Probeer de gratis timer.",
+    "imageAlt": "Box breathing voor je presentatie om in 60 seconden tot rust te komen"
+  },
+  "runtime": {
+    "modeDisplayName": "Box breathing"
+  },
+  "schema": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Box breathing Voor Presentatie",
+    "articleHeadline": "Box breathing Voor Presentatie: Kalme Zenuwen in 60 Seconden",
+    "articleDescription": "Hoe Navy SEALs box breathing gebruiken om kalm te blijven onder druk: en hoe jij het kunt gebruiken voor je volgende presentatie.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Hoe lang voor een presentatie moet ik box breathing doen?",
+        "answer": "Begin 5-10 minuten voor je presentatie voor het beste resultaat. Doe 4-6 cycli (ongeveer 90 seconden) op een rustige plek: een toilethokje, je auto, of een gang werkt prima. Als je merkt dat je zenuwen opkomen terwijl je wacht, doe dan nog een snelle set van 2-3 cycli. Het effect houdt 15-30 minuten aan."
+      },
+      {
+        "question": "Waarom gebruiken Navy SEALs box breathing?",
+        "answer": "Navy SEALs gebruiken box breathing omdat het betrouwbaar het parasympathische zenuwstelsel activeert binnen 60-90 seconden. Mark Divine, een gepensioneerde SEAL-commandant, introduceerde het tijdens de BUD/S-training. Het gestructureerde ritme van 4 tellen geeft de geest iets om zich op te concentreren terwijl het langzame tempo fysiologisch de hartslag en cortisol verlaagt, precies wat je nodig hebt voor situaties met hoge inzet."
+      },
+      {
+        "question": "Kan ik box breathing doen vlak voordat ik spreek?",
+        "answer": "Ja! Als je wordt voorgesteld of wacht om op het podium te treden, doe dan 2-3 stille cycli. Adem door je neus, tel in je hoofd, en houd je schouders ontspannen. Niemand zal het merken, en je zult merkbaar kalmer voelen als je begint te spreken."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Ademhalingsoefening wordt geladen"
+  },
+  "hero": {
+    "eyebrow": "PRESENTATIEZENUWEN",
+    "title": "Ademhalingsoefeningen voor je presentatie",
+    "intro": "Hartkloppingen voor een presentatie? Navy SEALs gebruiken deze techniek voor missies met hoge inzet. 4-6 cycli (ongeveer 90 seconden) kalmeren je zenuwen zodat je duidelijk en zelfverzekerd kunt spreken."
+  },
+  "updated": "Laatst bijgewerkt: 27 januari 2026",
+  "starterGrid": {
+    "starter": {
+      "title": "Snelle kalmte voor de presentatie",
+      "body": "Doe 4-6 cycli 5-10 minuten voor je presenteert. Zoek een rustige plek: badkamer, gang, of je auto.",
+      "primaryAction": "Open de timer voor box breathing",
+      "secondaryAction": "Gids voor spreken in het openbaar"
+    },
+    "protocol": {
+      "title": "Presentatieprotocol",
+      "items": [
+        {
+          "label": "5-10 min van tevoren:",
+          "body": "Doe 4-6 volledige cycli (90 seconden)"
+        },
+        {
+          "label": "Terwijl je wacht:",
+          "body": "2-3 stille cycli om kalm te blijven"
+        },
+        {
+          "label": "Patroon:",
+          "body": "4s inademen, 4s vasthouden, 4s uitademen, 4s vasthouden"
+        },
+        {
+          "label": "Als je zenuwachtig bent tijdens:",
+          "body": "Neem één langzame ademhaling door je neus"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Waarom box breathing werkt bij presentatieangst",
+    "paragraphs": [
+      {
+        "text": "Als je gaat presenteren, kan je brein niet onderscheid maken tussen een vergaderzaal en een levensbedreigende situatie. Het activeert hetzelfde oeroude alarmsysteem: adrenaline stroomt door je bloedbaan, je hart gaat razend, en bloed wordt van je hersenen naar je spieren geleid. Dit was nuttig om roofdieren te ontvluchten, niet zo handig om de Q3-resultaten uit te leggen."
+      },
+      {
+        "before": "Box breathing werkt omdat het",
+        "strong": "dit paniekreactie onderbreekt",
+        "after": "via twee mechanismen. Ten eerste neemt het gestructureerde tellen van 4-4-4-4 je prefrontale cortex (het denkbrein) bezig, waardoor het ervan weerhoudt om het ergste scenario te bedenken. Ten tweede activeert het langzame, gelijkmatige ritme je parasympathovenste zenuwstelsel, de 'rust-en-verteer'-modus die je lichaam vertelt dat het gevaar geweken is."
+      },
+      {
+        "text": "Mark Divine, een gepensioneerde Navy SEAL commandant, introduceerde box breathing tijdens de BUD/S training omdat SEALs een techniek nodig hadden die betrouwbaar werkte onder extreme druk. Als het operatoren helpt kalm te blijven tijdens gevechten, kan het jou helpen je volgende presentatie te rocken."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Pre-presentatie box breathing protocol",
+    "steps": [
+      {
+        "title": "Zoek een rustige plek (5-10 minuten van tevoren)",
+        "body": "Toilethokje, gang, je auto, of elke privéruimte."
+      },
+      {
+        "title": "Sta rechtop of zit comfortabel",
+        "body": "Laat je schouders zakken, ontspan je kaak, ontspan je handen."
+      },
+      {
+        "title": "Adem via je neus in voor 4 tellen",
+        "body": "Laat je buik uitzetten. Houd het stil en gecontroleerd."
+      },
+      {
+        "title": "Vasthouden voor 4 tellen",
+        "body": "Blijf ontspannen. Dit mag niet gespannen aanvoelen."
+      },
+      {
+        "title": "Adem 4 tellen langzaam uit",
+        "body": "Door je neus of met getuite lippen. Laat de spanning met je adem los."
+      },
+      {
+        "title": "Houd leeg voor 4 tellen, en herhaal dit.",
+        "body": "Doe in totaal 4-6 cycli. Je zou merkbaar kalmer moeten voelen."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Hoe lang voor een presentatie moet ik box breathing doen?",
+        "answer": "Begin 5-10 minuten voor je presentatie voor het beste resultaat. Doe 4-6 cycli (ongeveer 90 seconden) op een rustige plek. Voel je de zenuwen opkomen terwijl je wacht, doe dan nog een snelle set van 2-3 cycli. Het effect houdt 15-30 minuten aan."
+      },
+      {
+        "question": "Waarom gebruiken Navy SEALs box breathing?",
+        "answer": "Navy SEALs gebruiken box breathing omdat dit het parasympathische zenuwstelsel betrouwbaar activeert binnen 60-90 seconden. Het gestructureerde ritme van 4 tellen geeft de geest iets om zich op te concentreren terwijl het langzame tempo de hartslag en cortisol fysiologisch verlaagt, precies wat je nodig hebt voor situaties met hoge inzet."
+      },
+      {
+        "question": "Kan ik box breathing doen vlak voordat ik spreek?",
+        "answer": "Ja! Als je wordt voorgesteld of wacht om op het podium te treden, doe dan 2-3 stille cycli. Adem door je neus, tel in je hoofd, en houd je schouders ontspannen. Niemand zal het merken, en je zult merkbaar kalmer voelen als je begint te spreken."
+      }
+    ]
+  },
+  "related": {
+    "label": "Gerelateerde gidsen",
+    "cards": [
+      {
+        "title": "Spreken voor een publiek",
+        "body": "Uitgebreide gids voor ademhaling bij presentaties en toespraken",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Box breathing Gids",
+        "body": "De complete gids voor de Navy SEAL ademhalingstechniek",
+        "action": "Meer leren →"
+      },
+      {
+        "title": "Omgaan met angst",
+        "body": "Ademhalingstechnieken voor angst in elke situatie",
+        "action": "Meer leren →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Stop als je duizelig wordt of de oefening onprettig voelt. Probeer het zo nodig later opnieuw met kortere fasen.",
+    "links": [
+      "Technieken",
+      "Gidsen",
+      "App",
+      "Over deze site",
+      "Over de oprichter",
+      "Insluiten"
+    ]
+  }
+}

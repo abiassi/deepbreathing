@@ -1,0 +1,236 @@
+{
+  "content": {
+    "slug": "running",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Come recuperare dopo la corsa e alleviare le fitte al fianco",
+      "subtitle": "Il sospiro fisiologico per chi corre",
+      "intro": "Hai appena finito uno sprint e ti fermi con le mani sulle ginocchia per riprendere fiato. Oppure, durante la corsa, una fitta al fianco ti fa rallentare. Quando lo sforzo è diminuito, puoi provare un sospiro fisiologico: due inspirazioni seguite da una lunga espirazione. Riprendi a correre solo quando ti senti pronto."
+    },
+    "meta": {
+      "title": "Respirazione per la corsa: recupero e fitte al fianco",
+      "description": "Respirazione per la corsa: prova il sospiro fisiologico per alleviare le fitte al fianco e abbassare la frequenza cardiaca dopo le ripetute. Timer gratuito.",
+      "ogTitle": "Respirazione per la corsa: recupero e fitte al fianco",
+      "ogDescription": "Prova il sospiro fisiologico dopo la corsa. La guida spiega come riprendere fiato e che cosa fare in caso di fitte al fianco.",
+      "twitterTitle": "Respirazione per il recupero dopo la corsa con timer gratuito",
+      "twitterDescription": "Prova il sospiro fisiologico dopo la corsa. La guida spiega come riprendere fiato e che cosa fare in caso di fitte al fianco.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-02",
+      "dateModified": "2026-03-05"
+    },
+    "keywords": [
+      "respirazione per la corsa",
+      "come respirare mentre si corre",
+      "tecniche di respirazione per la corsa",
+      "come gestire il fiato durante la corsa",
+      "ritmo del respiro durante la corsa",
+      "esercizi di respirazione per chi corre",
+      "respirazione di recupero dopo la corsa",
+      "fitte al fianco durante la corsa",
+      "frequenza cardiaca dopo la corsa",
+      "sospiro fisiologico dopo la corsa"
+    ],
+    "problem": {
+      "heading": "Quando dopo la corsa fai fatica a riprendere fiato",
+      "content": "Dopo uno sforzo intenso è normale che il respiro diventi rapido. Rallenta e lascia che il corpo recuperi. Se avverti una fitta al fianco, passa al cammino o fermati finché passa. Le fitte possono avere cause diverse: non serve inspirare più forte per farle sparire.",
+      "symptoms": [
+        "Respirare in alto nel petto invece di in basso nella pancia",
+        "Pesante ansimare che non si risolve dopo un duro sforzo",
+        "La frequenza cardiaca rimane elevata a lungo dopo l’arresto",
+        "Forte, lancinante dolore punto laterale durante la corsa",
+        "Sentirsi fuori ritmo con il passo o la cadenza",
+        "Sentirsi come se non si potesse ottenere un respiro soddisfacente"
+      ]
+    },
+    "solution": {
+      "heading": "Il sospiro fisiologico",
+      "content": "Il sospiro fisiologico è il meccanismo naturale per ritrovare la calma del tuo corpo. Lo fai involontariamente quando ti singhiozzi o quando passi dal sonno. Il modello è semplice: due inspirano attraverso il naso (un grande respiro seguito da un piccolo 'top-up'), quindi una lunga espirazione attraverso la bocca. Questa tecnica, studiata a Stanford dal Il dottor Andrew Huberman e colleghi, porta la frequenza cardiaca più velocemente rispetto ad altri metodi di respirazione.",
+      "whyThisPattern": "La doppia inspirazione serve a uno scopo meccanico: durante l’esercizio fisico duro, piccole sacche d’aria nei polmoni (alveoli) possono parzialmente collassare, riducendo l’assorbimento di ossigeno. Il secondo 'soffio' di aria rigonfia queste regioni collassate. La lunga espirazione quindi attiva il nervo vago e ti sposta fuori dallo stato di lotta o fuga."
+    },
+    "science": {
+      "heading": "La scienza respiratoria",
+      "points": [
+        {
+          "mechanism": "Alveoli Re-inflazione",
+          "explanation": "Durante l’esercizio intenso, alcune delle 500 milioni di piccole sacche d’aria nei polmoni collassano. La doppia inspirazione, in particolare il secondo respiro \"top-up\", apre questi alveoli, migliorando immediatamente l’assunzione di ossigeno e lo scarico di CO₂."
+        },
+        {
+          "mechanism": "Riduzione rapida della frequenza cardiaca",
+          "explanation": "La ricerca di Stanford ha scoperto che il sospiro fisiologico abbassa la frequenza cardiaca più velocemente della respirazione o della meditazione. La lunga espirazione è la chiave. Attiva il nervo vago e innesca la risposta parasimpatica di \"riposo e digestione\"."
+        },
+        {
+          "mechanism": "Bocca vs naso respirazione",
+          "explanation": "La respirazione nasale può funzionare bene a facile intensità, ma gli sforzi duri richiedono più flusso d’aria. La respirazione orale non è un fallimento - è una risposta normale a una maggiore produzione di anidride carbonica e alla domanda di ossigeno."
+        },
+        {
+          "mechanism": "Rapido reset dopo gli sforzi",
+          "explanation": "Il sospiro fisiologico è stato studiato soprattutto in relazione all’umore e al ritmo respiratorio. Dopo una corsa puoi provarlo quando il fiato comincia a tornare normale. Non è dimostrato che acceleri il recupero più di tutte le altre tecniche."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Inizia basso e rilassato",
+          "instruction": "Durante una corsa tranquilla lascia espandere l’addome e le costole inferiori mentre inspiri. Tieni rilassate le spalle: non occorre sollevarle a ogni passo.",
+          "timing": "Primi 5-10 minuti"
+        },
+        {
+          "name": "Fermati o rallenta",
+          "instruction": "Se hai una fitta al fianco, rallenta fino a camminare. Se hai appena finito di correre, fermati in un punto sicuro prima di iniziare.",
+          "timing": "Se necessario"
+        },
+        {
+          "name": "Apri la bocca quando il ritmo sale",
+          "instruction": "Durante gli intervalli, le colline o gli sforzi di corsa, lascia che la respirazione orale avvenga naturalmente. L’obiettivo è sufficiente flusso d’aria, non perfetta respirazione nasale sotto carico.",
+          "timing": "Durante i duri sforzi"
+        },
+        {
+          "name": "Seconda inspirazione \"top-up\"",
+          "instruction": "Senza espirare, prendi un secondo, più corto sorso d’aria attraverso il naso. Questo apre sacche d’aria collassate. Non forzarlo, solo un dolce top-up.",
+          "timing": "circa 1-2 secondi"
+        },
+        {
+          "name": "Recuperare con 60-120 secondi di respirazione guidata",
+          "instruction": "Dopo un duro sforzo, continua a camminare e usa 3-5 sospiri fisiologici o un minuto di respirazione guidata lenta fino a quando la frequenza cardiaca e la respirazione si stabilizzano.",
+          "timing": "1-2 minuti dopo lo sforzo"
+        }
+      ],
+      "tips": [
+        "Praticare la respirazione del ventre basso durante i warm-up in modo che si sente automatico più tardi",
+        "Se hai una fitta al fianco, prova una lieve pressione sulla zona mentre espiri.",
+        "Stare in piedi o con una leggera magra in avanti aiuta.",
+        "L’espirazione è la parte più importante. Rendila lenta e completa"
+      ]
+    },
+    "references": [
+      {
+        "title": "Brevi pratiche di respirazione strutturate migliorano l’umore e riducono l’eccitazione fisiologica",
+        "source": "Cell Reports Medicine (Stanford Study)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
+        "summary": "Lo studio di Stanford che mostra un sospiro ciclico (sospiro fisiologico) ha sovraperformato altre tecniche di respirazione e meditazione per la riduzione dello stress e il miglioramento dell’umore."
+      },
+      {
+        "title": "Come lo stress influenza il cervello e come invertirlo",
+        "source": "Stanford Medicine Scope Blog",
+        "url": "https://scopeblog.stanford.edu/2020/10/07/how-stress-affects-your-brain-and-how-to-reverse-it/",
+        "summary": "Andrew Huberman spiega le neuroscienze dello stress e come il sospiro fisiologico funziona come un intervento in tempo reale."
+      },
+      {
+        "title": "Il sospiro fisiologico: un esercizio di respirazione di 30 secondi per ridurre lo stress",
+        "source": "Oura Ring Blog",
+        "url": "https://ouraring.com/blog/what-is-the-physiological-sigh-how-to-do-it/",
+        "summary": "Guida pratica alla tecnica fisiologica del sospiro con dati HRV e frequenza cardiaca."
+      },
+      {
+        "title": "Punto laterale durante l’esecuzione: prevenzione e trattamento",
+        "source": "Runner's World",
+        "url": "https://www.runnersworld.com/health-injuries/a20838539/how-to-beat-side-stitches/",
+        "summary": "Panoramica delle cause del punto laterale e delle tecniche di respirazione per la prevenzione e il trattamento."
+      },
+      {
+        "title": "Punto durante la corsa: come fermarne uno, prevenzione e altro",
+        "source": "Healthline",
+        "url": "https://www.healthline.com/health/stitch-when-running",
+        "summary": "Panoramica medica del dolore addominale transitorio correlato all’esercizio e dei rimedi respiratori."
+      }
+    ],
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Pratica con il visualizzatore Fisiologico a schermo intero"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "public-speaking",
+        "teaser": "Utilizzare la stessa tecnica a rapida calma prima delle gare per regolare i nervi pre-concorrenza"
+      },
+      {
+        "slug": "sleep",
+        "teaser": "Il sonno migliore aiuta il recupero. Prova a respirare 4-7-8 prima di andare a letto dopo i giorni di allenamento"
+      },
+      {
+        "slug": "lung-capacity",
+        "teaser": "Aumenta la tua capacità polmonare per corse più lunghe e più forti."
+      }
+    ],
+    "voiceSearch": [
+      {
+        "question": "Come si respira mentre si corre?",
+        "answer": "Lascia espandere l’addome e coordina il respiro con i passi. A un ritmo regolare puoi provare il rapporto 3:3 o 2:2. Se acceleri, respira anche dalla bocca quando ne senti il bisogno. Se hai una fitta al fianco, rallenta prima di provare un sospiro delicato."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Qual è la migliore tecnica di respirazione per correre?",
+        "answer": "La migliore tecnica di respirazione per la corsa dipende dal ritmo. Per le corse facili, la respirazione diaframmatica bassa con un ritmo di passo rilassato funziona meglio. Per gli sforzi duri, la respirazione orale è normale. Per le fitte al fianco o il recupero post-corsa, il sospiro fisiologico è il reset più veloce perché regola rapidamente il diaframma e la frequenza cardiaca."
+      },
+      {
+        "question": "Come si fa a fermare un punto laterale mentre si corre?",
+        "answer": "Per fermare un punto laterale durante la corsa, rallenta e fai 1-3 sospiri fisiologici: due inspirazioni nasali veloci seguite da un’espirazione lunga e lenta. La doppia inspirazione rigonfia i polmoni e l’espirazione lunga rilassa il diaframma. La maggior parte dei corridori sente sollievo entro 30-60 secondi."
+      },
+      {
+        "question": "In che modo è diverso dal fare solo respiri profondi?",
+        "answer": "La doppia inspirazione è la differenza chiave. Respiri profondi regolari non rigonfiano gli alveoli collassati come fa il secondo \"sospiro\" dell’aria. Il sospiro fisiologico è il meccanismo naturale del tuo corpo. Lo fai involontariamente quando singhiozzi o sbadigli. Lo stiamo solo usando deliberatamente."
+      },
+      {
+        "question": "Devo respirare attraverso il naso o la bocca mentre corro?",
+        "answer": "Durante la corsa facile, la respirazione nasale è ideale quando possibile: filtra l’aria, produce ossido nitrico e promuove la respirazione diaframmatica. Durante gli sforzi duri, la respirazione orale è naturale e necessaria. Per il sospiro fisiologico specificamente, inspira attraverso il naso ed espira attraverso la bocca."
+      },
+      {
+        "question": "Posso allenare la respirazione per correre?",
+        "answer": "Sì. Pratica la respirazione diaframmatica bassa durante i warm-up, usa la respirazione legata al passo su corse facili e fai una breve respirazione guidata di recupero dopo sessioni difficili. Nel tempo la respirazione diventa più tranquilla, più efficiente e più facile da controllare quando colpisce la fatica."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "chrome.shared.breadcrumb-home": "Home",
+    "chrome.shared.date-last-updated": "Ultimo aggiornamento",
+    "chrome.shared.date-reviewed-by": "Revisionato da",
+    "chrome.shared.quick-sessions": "Sessioni rapide",
+    "chrome.shared.quick-sessions-description": "Hai poco tempo? Prova una sessione a tempo:",
+    "chrome.shared.one-minute": "1 minuto",
+    "chrome.shared.two-minutes": "2 minuti",
+    "chrome.shared.five-minutes": "5 minuti",
+    "chrome.shared.share-exercise": "Condividi questo esercizio",
+    "chrome.shared.safety-warning": "Fermati se avverti vertigini, formicolio o oppressione al petto. Riprendi più tardi con respiri più brevi e facili.",
+    "chrome.shared.footer-techniques": "Tecniche",
+    "chrome.shared.footer-guides": "Guide",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Informazioni",
+    "chrome.shared.footer-about-abi": "Informazioni su Abi",
+    "chrome.shared.footer-embed": "Incorpora",
+    "chrome.shared.footer-privacy": "Privacy",
+    "chrome.use-case.breadcrumb-use-cases": "Guide",
+    "chrome.use-case.share-with-someone": "Condividi con qualcuno",
+    "chrome.use-case.important": "Importante",
+    "chrome.use-case.problem": "Il problema",
+    "chrome.use-case.common-symptoms": "Sintomi comuni",
+    "chrome.use-case.solution": "La soluzione",
+    "chrome.use-case.why-this-technique": "Perché questa tecnica",
+    "chrome.use-case.start-practicing": "Inizia a praticare →",
+    "chrome.use-case.why-it-works": "Perché funziona",
+    "chrome.use-case.step-by-step": "Passo dopo passo",
+    "chrome.use-case.how-to-practice": "Come si pratica",
+    "chrome.use-case.pro-tips": "Consigli pratici",
+    "chrome.use-case.research-references": "Studi e riferimenti",
+    "chrome.use-case.scientific-sources": "Fonti scientifiche",
+    "chrome.use-case.faq": "FAQ",
+    "chrome.use-case.common-questions": "Domande frequenti",
+    "chrome.use-case.more-guides": "Altre guide alla respirazione",
+    "chrome.use-case.learn-more-action": "Scopri di più →",
+    "chrome.use-case.in-depth-guides": "Guide di approfondimento",
+    "chrome.use-case.read-guide-action": "Leggi la guida →",
+    "chrome.use-case.ready-to-practice": "Vuoi iniziare a praticare?",
+    "chrome.use-case.start-session": "Avvia la sessione",
+    "chrome.use-case.visualizer-description": "Usa il visualizzatore interattivo qui sopra per guidare la respirazione. Segui l’animazione e rilassa il corpo.",
+    "chrome.use-case.go-to-visualizer": "Vai al visualizzatore →",
+    "chrome.use-case.hero-share-text": "Prova questo esercizio di respirazione guidato per recuperare dopo la corsa e alleviare le fitte al fianco.",
+    "chrome.use-case.learn-box-breathing": "Scopri di più su Sospiro fisiologico →",
+    "chrome.use-case.box-breathing-name": "Sospiro fisiologico",
+    "chrome.use-case.related-public-speaking-title": "Esercizi di respirazione per parlare in pubblico",
+    "chrome.use-case.related-sleep-title": "Respirazione 4-7-8 per dormire",
+    "chrome.use-case.related-lung-capacity-title": "Capacità polmonare: esercizi per allenare il respiro"
+  }
+}

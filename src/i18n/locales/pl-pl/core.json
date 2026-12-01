@@ -1,0 +1,2770 @@
+{
+  "schemaVersion": 1,
+  "locale": "pl-pl",
+  "families": {
+    "home": {
+      "page": {
+        "/metadata/twitter/title": {
+          "sourceHash": "f6d6f6d2a3b510810137615ece041ce5696e82ab943ceea6f67085c0f6fff900",
+          "text": "Ćwiczenia oddechowe online: 60 sekund na wyciszenie"
+        },
+        "/metadata/twitter/description": {
+          "sourceHash": "1ac3dd381cfd0f3fc2619f9a313f8fd841ba54687c68a1afe4d2f93270f7800a",
+          "text": "Masz 60 sekund? Oddychaj w rytmie animacji. Wybierz oddech kwadratowy, technikę 4-7-8 lub westchnienie fizjologiczne. Zacznij bez rejestracji."
+        },
+        "/metadata/openGraph/title": {
+          "sourceHash": "f6d6f6d2a3b510810137615ece041ce5696e82ab943ceea6f67085c0f6fff900",
+          "text": "Ćwiczenia oddechowe online: 60 sekund na wyciszenie"
+        },
+        "/metadata/openGraph/description": {
+          "sourceHash": "e13906e163afff5e45a8a1c974bffe0c7ae4b1ba01101e6276af6e031c39db52",
+          "text": "Masz 60 sekund? Oddychaj w rytmie animacji. Wybierz oddech kwadratowy, technikę 4-7-8 lub westchnienie fizjologiczne. Zacznij bez rejestracji."
+        },
+        "/metadata/openGraph/siteName": {
+          "sourceHash": "17554deb9a254e83e4e4a8f1213423428b48b3bb25c5d515a622192defa720a7",
+          "text": "Deep Breathing Exercises"
+        },
+        "/metadata/openGraph/imageAlt": {
+          "sourceHash": "a84e8e876522f398580c271b925306a16e54fb15191bddd3b7ab58c47c2d21ec",
+          "text": "Kula oddechowa powiększa się na koralowym tle."
+        },
+        "/metadata/title": {
+          "sourceHash": "f6d6f6d2a3b510810137615ece041ce5696e82ab943ceea6f67085c0f6fff900",
+          "text": "Ćwiczenia oddechowe online: 60 sekund na wyciszenie"
+        },
+        "/metadata/description": {
+          "sourceHash": "cee5d0742b321c66a4fc3453db3bc00ac7fb681c8cf14d2697d632733af0afe9",
+          "text": "Wypróbuj bezpłatne ćwiczenia oddechowe z animacją: oddech kwadratowy, 4-7-8 lub westchnienie fizjologiczne. Zacznij od 60 sekund. Skorzystało ponad 10.000 osób."
+        },
+        "/schema/website/name": {
+          "sourceHash": "17554deb9a254e83e4e4a8f1213423428b48b3bb25c5d515a622192defa720a7",
+          "text": "Deep Breathing Exercises"
+        },
+        "/schema/website/description": {
+          "sourceHash": "fb8fbd828d5be1fa6c417bb9c41782c8a6be181db93e06639d0f4c0e76fbee7f",
+          "text": "Wizualizator oddychania z przewodnikiem z regulowaną stymulacją. Wizualna stymulacja, która pomaga twojemu ciału redukować bieg, zawsze i wszędzie."
+        },
+        "/hero/label": {
+          "sourceHash": "af011c0bd299c344df8b8a9dab994100e8dd6b6db9bfc9e03ab4dcad496899ca",
+          "text": "Bezpłatny wizualizator oddechu"
+        },
+        "/hero/title": {
+          "sourceHash": "17554deb9a254e83e4e4a8f1213423428b48b3bb25c5d515a622192defa720a7",
+          "text": "Ćwiczenia oddechowe"
+        },
+        "/hero/subtitle": {
+          "sourceHash": "7332b56b7150a471f3848110bbd63db68d243b4615bcd472999d58f7ebc8a17d",
+          "text": "Oddychaj w rytmie animacji. Wróć do ćwiczenia, gdy potrzebujesz chwili spokoju."
+        },
+        "/hero/actions/startSession": {
+          "sourceHash": "b1c52ee3677debeb3b2e7dc8b41d1da1b08c02241ec1cc1f35d28637afcecf5c",
+          "text": "Rozpocznij sesję"
+        },
+        "/hero/actions/pickMode": {
+          "sourceHash": "243b1753c6e7b615746567a3ecd4562d320e60584b51e56335c1d986c59e2cb6",
+          "text": "Wybierz tryb"
+        },
+        "/sections/modePicker/featured/box/pillLabel": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/sections/modePicker/featured/box/cardTitle": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/sections/modePicker/featured/box/description": {
+          "sourceHash": "ee391164f2071fff155d7c0940b42168ecd0f512199e4381a06a271806e713b0",
+          "text": "Koncentracja i wyciszenie (4-4-4-4)"
+        },
+        "/sections/modePicker/featured/box/startCta": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/sections/modePicker/featured/fourSevenEight/pillLabel": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "Relaks z oddechem 4-7-8"
+        },
+        "/sections/modePicker/featured/fourSevenEight/cardTitle": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "Relaks z oddechem 4-7-8"
+        },
+        "/sections/modePicker/featured/fourSevenEight/description": {
+          "sourceHash": "d0de1c617518543a41e0021755554800f494aeac2ffad3d056453c6726bec0a7",
+          "text": "Sen i głęboki relaks (4-7-8)"
+        },
+        "/sections/modePicker/featured/fourSevenEight/startCta": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/sections/modePicker/featured/coherent/pillLabel": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Koherentne oddychanie"
+        },
+        "/sections/modePicker/featured/coherent/cardTitle": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Koherentne oddychanie"
+        },
+        "/sections/modePicker/featured/coherent/description": {
+          "sourceHash": "464d74fe901b6f34df442e2d5cdacc64ee78b031858bb7b10dc9e267bdcef76f",
+          "text": "Zmienność rytmu serca (5,5–5,5)"
+        },
+        "/sections/modePicker/featured/coherent/startCta": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/sections/modePicker/featured/physiologicalSigh/pillLabel": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/sections/modePicker/featured/physiologicalSigh/cardTitle": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/sections/modePicker/featured/physiologicalSigh/description": {
+          "sourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "text": "Na chwilę paniki (podwójny wdech)"
+        },
+        "/sections/modePicker/featured/physiologicalSigh/startCta": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/sections/modePicker/featured/wimHof/pillLabel": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/sections/modePicker/featured/wimHof/cardTitle": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/sections/modePicker/featured/wimHof/description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/sections/modePicker/featured/wimHof/startCta": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/sections/modePicker/title": {
+          "sourceHash": "243b1753c6e7b615746567a3ecd4562d320e60584b51e56335c1d986c59e2cb6",
+          "text": "Wybierz tryb"
+        },
+        "/sections/modePicker/allTechniquesLabel": {
+          "sourceHash": "5e8af15e31a06c92227856690cbdc84c6fb5f89fba5e83e9f1dd7bf6bc4cfeb5",
+          "text": "Wszystkie techniki →"
+        },
+        "/sections/infoCards/howLong/timerLinks/oneMin": {
+          "sourceHash": "75adbad9edb8aa869115a62ed8ce9c32c7a58fe7c265de3976036494d778d030",
+          "text": "1 minuta"
+        },
+        "/sections/infoCards/howLong/timerLinks/twoMin": {
+          "sourceHash": "1f94b36ae170583a71df03162607fe467c006a938725967c4baae1c197d74d32",
+          "text": "2 minuty"
+        },
+        "/sections/infoCards/howLong/timerLinks/fiveMin": {
+          "sourceHash": "53bc57cdb69279bbfe2fc05f6964a89862ff636724f5c3c2016e8894c2be609c",
+          "text": "5 minut"
+        },
+        "/sections/infoCards/howLong/eyebrow": {
+          "sourceHash": "82f333e6f7f9b5da6375a59f6822f8b9fda39ed6ebd9b02064ac56609ae4568e",
+          "text": "Jak długo?"
+        },
+        "/sections/infoCards/howLong/title": {
+          "sourceHash": "e7699e42e5ef4ecb494c1c68a8ceff24017310b2b905ba568f90e89caa745689",
+          "text": "Dopasuj moment"
+        },
+        "/sections/infoCards/howLong/items/quickReset": {
+          "sourceHash": "cd97f615660b97d44c1bf13779f53906ac695b3189c3286869bf3d0310aace54",
+          "text": "• Szybki reset: 1–2 minuty (4–8 cykli)."
+        },
+        "/sections/infoCards/howLong/items/deeperShift": {
+          "sourceHash": "bfca8bc49c63eb5d2f95f02f74b7043f3b45bc704d6dd76604da4dcf4ecbb76a",
+          "text": "• Głębsze przesunięcie: 3–5 minut."
+        },
+        "/sections/infoCards/howLong/items/training": {
+          "sourceHash": "38499728bb420598025f5658ac2dcd76022433e8162d4b3a1071def99b291f95",
+          "text": "• Trening HRV: 5–10 minut spokojnych wdechów i wydechów o równej długości."
+        },
+        "/sections/infoCards/dialItIn/eyebrow": {
+          "sourceHash": "85e86ffbd4c6cb3886fc5c173fc30960a17110750094137c58432d28ed1c692c",
+          "text": "Dopasuj intensywność"
+        },
+        "/sections/infoCards/dialItIn/title": {
+          "sourceHash": "32c7208552599a5d599604ec3a7568ebf00269e8e5b87bf2b8390ee2b71ec90f",
+          "text": "Płynnie przechodź do głębi"
+        },
+        "/sections/infoCards/dialItIn/body": {
+          "sourceHash": "ea77a75c2707f6cbecd4a706ca8b29c4c9c660aafa5892219537c022e926c473",
+          "text": "Ustaw od 3 do 8 sekund na fazę. Zacznij od krótszych faz i oddychaj swobodnie. Jeśli wstrzymywanie oddechu jest nieprzyjemne, pomiń pauzy."
+        },
+        "/sections/infoCards/practiceCues/eyebrow": {
+          "sourceHash": "e60cac3ab3bf219d7ca5949ec9e5abac3e0912cbb1fbe1a11c9189a8ae153c48",
+          "text": "Wskazówki do praktyki"
+        },
+        "/sections/infoCards/practiceCues/title": {
+          "sourceHash": "ce58d60924729595b9229de0de1060ce7dad5995554602f798f6a1fc32683364",
+          "text": "Na co zwrócić uwagę"
+        },
+        "/sections/infoCards/practiceCues/items/nasal": {
+          "sourceHash": "e5bc93867692a3bb722823bd97d4e497015b0768c28e007f249d7d83a01d4669",
+          "text": "• Oddychaj cicho przez nos. Zauważ, jak przy wdechu lekko unosi się brzuch."
+        },
+        "/sections/infoCards/practiceCues/items/exhale": {
+          "sourceHash": "8fce14bb1556606fb67861dc91244ad8565f4d68c56ded45c124e3032f9fb13b",
+          "text": "• Wydech kończy się miękko. Nie ściskaj puste."
+        },
+        "/sections/infoCards/practiceCues/items/shoulders": {
+          "sourceHash": "e3f946ecd4136f3f688c2a9eb4901debfaa116b96b3a9b3178ab10a42d22cc6f",
+          "text": "• Ramiona pozostają opuszczone; szczęka rozluźniona."
+        },
+        "/sections/infoCards/bestMoments/eyebrow": {
+          "sourceHash": "efe34798147f79a554b94831a76da263f9c7d1fe78ba23069489d2e72de595b7",
+          "text": "Najlepsze momenty"
+        },
+        "/sections/infoCards/bestMoments/title": {
+          "sourceHash": "9d2bd19535f2913ad372d5ba88e9a4c298211dc12d37aa2af7977df1e674dc3f",
+          "text": "Włącz w dowolnym momencie"
+        },
+        "/sections/infoCards/bestMoments/items/beforeEvents": {
+          "sourceHash": "b3afbe343618510f39356de6aa64b845e5a3468cf1296497039167137dd8be46",
+          "text": "Przed wydarzeniami"
+        },
+        "/sections/infoCards/bestMoments/items/postConflict": {
+          "sourceHash": "4d8cab4b84223a32088b2f4f99e075dc4cb47cf18fd15a7ddce37e97e2e23a9c",
+          "text": "Po konflikcie"
+        },
+        "/sections/infoCards/bestMoments/items/bedtime": {
+          "sourceHash": "c5fabf7102b5d0bee634d41a5b88e3ad4dda7919a48fe8016191dcaf8408b646",
+          "text": "Zwijanie się przed snem"
+        },
+        "/sections/infoCards/bestMoments/items/inFlight": {
+          "sourceHash": "72fec463215a5d833b7f920368ed2854dd044398d9f285e0cce7875dd46a6ee9",
+          "text": "W locie"
+        },
+        "/sections/infoCards/bestMoments/items/holidayStress": {
+          "sourceHash": "0fde6b2faf4a7939825b49103fd10e4d70b1b10afb9f8022271641886d3a0a05",
+          "text": "Stres świąteczny"
+        },
+        "/sections/infoCards/whyItWorks/eyebrow": {
+          "sourceHash": "913e56b2733e14d04554303bda1978d2454c88a7fb35d320fe7aabe58f28c6ae",
+          "text": "Dlaczego to działa"
+        },
+        "/sections/infoCards/whyItWorks/title": {
+          "sourceHash": "ad63cd4ac86fcc343d50057c7bd5f14936972f8e8943997ddc0e492ccda8def4",
+          "text": "Spokojniej w minutę"
+        },
+        "/sections/infoCards/whyItWorks/items/hrv": {
+          "sourceHash": "f17b343ff1edf0764504045d473d31071480955e2d14b26704b17b838742e052",
+          "text": "• Przy spokojnym oddychaniu zmienność rytmu serca (HRV) może wzrosnąć podczas ćwiczenia."
+        },
+        "/sections/infoCards/whyItWorks/items/exhale": {
+          "sourceHash": "1b339aad9bd37c03121f4ec0a85d5e640260e436a3bfa5ce89f90b70096ef7bb",
+          "text": "• Spokojny rytm oddechu, około 0,1 Hz, może pomóc ci się wyciszyć."
+        },
+        "/sections/infoCards/whyItWorks/items/consistency": {
+          "sourceHash": "1edaa2a5813a1084918ad28888eeae8724e6b6e37b99ea00eb368d7383e30469",
+          "text": "• Spróbuj ćwiczyć krótko, ale regularnie. Łatwiej wtedy znaleźć na oddech chwilę każdego dnia."
+        },
+        "/sections/nextLinks/links/boxApp": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/sections/nextLinks/links/twoMinute": {
+          "sourceHash": "65e559f549a83216f12045cb91845db44c359c66d4d2e15333d546ac63c1c7e6",
+          "text": "2 minuty resetu"
+        },
+        "/sections/nextLinks/links/running": {
+          "sourceHash": "cb5f398d5e21a1164da7f3a2a12d9a1076d1caa7972ac06ca5645ce5f864800e",
+          "text": "„Ćwiczenie oddechowe dla biegaczy”"
+        },
+        "/sections/nextLinks/links/tummo": {
+          "sourceHash": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a",
+          "text": "Oddech Tummo"
+        },
+        "/sections/nextLinks/title": {
+          "sourceHash": "d37284a3b2662f46330855708325a428b886c719e70326505dfae1002788a5ee",
+          "text": "Kam dalej"
+        },
+        "/sections/nextLinks/intro": {
+          "sourceHash": "bcbc30d591178b0a58b06c2cdb12f4f8a99beb5dcfff3b0c9b274b8f60f717af",
+          "text": "Wybierz, czego potrzebujesz: krótkiej przerwy, minutnika do ćwiczeń, wskazówek dla biegaczy czy bardziej zaawansowanej medytacji."
+        },
+        "/sections/precision/title": {
+          "sourceHash": "8b62e864cbdb5fe52bd45b2857afcc00c297e06c957c1eeae4398aff0b3d2d99",
+          "text": "Precyzyjna praktyka oddechowa."
+        },
+        "/sections/precision/body": {
+          "sourceHash": "525c6fd4ef9a2c09be84ed9868a1e6dda5f2b6d255f1d77af7c21d7260890c40",
+          "text": "Naciśnij Start. Kula pokaże ci, kiedy zrobić wdech, pauzę i wydech. Ustaw rytm, w którym oddychasz swobodnie."
+        },
+        "/sections/editorialCards/calmByDesign/eyebrow": {
+          "sourceHash": "8e5f8107a1c25eb33e553c14762ad7d53c0ed7fea26f02fd7ab9e9e43a7ae9d6",
+          "text": "Spokój zaprojektowany"
+        },
+        "/sections/editorialCards/calmByDesign/body": {
+          "sourceHash": "944aa88ec5aee46240739bac040c7587ddfc54ba4fe0ed0e67cdcf41ebef3633",
+          "text": "Powolny, równy oddech może pomóc złagodzić napięcie. W trakcie sesji często rośnie też zmienność rytmu serca (HRV)."
+        },
+        "/sections/editorialCards/builtForRealLife/eyebrow": {
+          "sourceHash": "c18baf85796636d7d87bff69749edda9812b1db085e3215700693524e537416e",
+          "text": "Stworzone do życia codziennego"
+        },
+        "/sections/editorialCards/builtForRealLife/body": {
+          "sourceHash": "e0764ec15309f3c49bd3ce9da6902224b8d3741d042f9bbcef7270108512a423",
+          "text": "Krótkie serie (1–5 min) przed spotkaniami, pomiędzy zadaniami lub przy zgaszonym świetle."
+        },
+        "/sections/editorialCards/yourPace/eyebrow": {
+          "sourceHash": "d49f8d9f65e3e428b67cfd3458e09c0fcecaf93306e7f3cdbfcbe1a59bff9246",
+          "text": "Twój rytm"
+        },
+        "/sections/editorialCards/yourPace/body": {
+          "sourceHash": "060c9c8b2da63f19bc5d8eddc616928b3db5ef33adbbf1eea81765e3914b468e",
+          "text": "Ustaw 3–8 sekund na fazę. Oddychaj spokojniej i ciszej, bez nabierania powietrza na siłę."
+        },
+        "/sections/quickAnchor/eyebrow": {
+          "sourceHash": "c0c98ceaa9fc6bab222a213c68bd5c0b52ec7cd2274d42fc76fa9955d39fa26f",
+          "text": "Szybki kotwiczkowy punkt"
+        },
+        "/sections/quickAnchor/title": {
+          "sourceHash": "c4b1d1d6d115fb47cfe0918983c22dd829f76175f849159d565be7564df2c73d",
+          "text": "Jeden minut do stabilizacji"
+        },
+        "/sections/quickAnchor/intro": {
+          "sourceHash": "547f44a152890595f029c6b2e216fe70f271894471e56790441dc930166b0640",
+          "text": "Usiądź prosto, rozluźnij ramiona i oprzyj język o podniebienie. Weź łagodny wdech nosem. Powoli wypuść powietrze nosem lub przez usta ułożone jak do gwizdania."
+        },
+        "/sections/quickAnchor/bullets/easy": {
+          "sourceHash": "2ffb8292f647bb15f6419ec4c70443c24619f09b187602fd416c6f79b571070c",
+          "text": "• Zachowaj lekkość. Jeśli czujesz zawroty głowy, skróć fazy lub zrób pauzę."
+        },
+        "/sections/quickAnchor/bullets/nasal": {
+          "sourceHash": "c8799394763f5d645483199ca1f3c0965bc1fbe984249077b7a5fb558d1b2e6d",
+          "text": "• Oddychaj cicho przez nos. Przy wdechu pozwól brzuchowi lekko się unieść."
+        },
+        "/sections/quickAnchor/bullets/exhale": {
+          "sourceHash": "8fce14bb1556606fb67861dc91244ad8565f4d68c56ded45c124e3032f9fb13b",
+          "text": "• Wydech kończy się miękko. Nie ściskaj puste."
+        },
+        "/sections/quickAnchor/closing": {
+          "sourceHash": "285f2f9d1defc4e40c3374fb53582dc4238abd4d12a0d05bdd4c981d3f3347c0",
+          "text": "Znajdź wygodny rytm i zostań przy nim przez chwilę. Nie musisz brać bardzo głębokich wdechów."
+        },
+        "/sections/faq/title": {
+          "sourceHash": "dbc468a14b601d5d9240aeb72b9fcd2f8aed2f4e30932876edf8d16ec313846b",
+          "text": "FAQ"
+        },
+        "/sections/faq/items/howLong/question": {
+          "sourceHash": "1677d1d8a9ef3976fcca04264dc94edc320a6834c4a0d08ac8c206b29ec637bc",
+          "text": "Jak długo powinienem ćwiczyć?"
+        },
+        "/sections/faq/items/howLong/answer": {
+          "sourceHash": "05385dfc999330cb6bf806d5a145b108150097cf763b650e02921d8a2061f3f2",
+          "text": "Zacznij od 60–120 s. Jeśli nadal jest to łatwe i pomocne, wydłuż czas do 3–5 minut. W przypadku treningu skoncentrowanego na HRV, przez większość dni 5–10 minut."
+        },
+        "/sections/faq/items/bestTime/question": {
+          "sourceHash": "aad57ab44fdaa0f05b34dfe5518c7d33d0981fdd90d0b59a81725f56457c3b1b",
+          "text": "Kiedy jest najlepszy czas?"
+        },
+        "/sections/faq/items/bestTime/answer": {
+          "sourceHash": "754af9bcea2e78df1e352cd6c065c3fa0d50cd0f97063ab24dc1dfbd0c28b726",
+          "text": "Przed spotkaniem lub treningiem, pomiędzy blokami głębokiej pracy lub przed snem. W przypadku nagłych skoków stresu używaj westchnień fizjologicznych."
+        },
+        "/sections/faq/items/timing/question": {
+          "sourceHash": "7893de22da0fa73e064c57ccafaafee77e48a1c0ce70eec7f5950bc9b37df2fb",
+          "text": "Czy mogę zmienić termin?"
+        },
+        "/sections/faq/items/timing/answer": {
+          "sourceHash": "cde53fa0b11903f688640018fcf9cd30be504fd92929de25a27a55dd75d77962",
+          "text": "Tak, temu służą ustawienia. Ustaw 3–8 s na fazę. Jeśli wstrzymywanie oddechu jest niewygodne, pomiń je i nadaj wdechowi i wydechowi równą długość."
+        },
+        "/sections/faq/items/lightHeaded/question": {
+          "sourceHash": "aa02cc06ebb05f240e363cf2ed31a5aa27b3dd7ae6fc800b3dac8f17655e07a2",
+          "text": "A co jeśli poczuję się oszołomiony?"
+        },
+        "/sections/faq/items/lightHeaded/answer": {
+          "sourceHash": "83695074f95327d7910d26bb3590c354ffa4d9fb31a2d1913444138184e6ba82",
+          "text": "Prawdopodobnie nadmiernie oddychasz. Staraj się, aby oddechy były mniejsze i cichsze, skróć fazy lub zatrzymaj się i oddychaj normalnie."
+        },
+        "/sections/faq/items/medical/question": {
+          "sourceHash": "ec2fdac11db5564316d4676e9c1af46f4048ab8950e7ccce204f394bcbc9df36",
+          "text": "Czy to jest leczenie?"
+        },
+        "/sections/faq/items/medical/answer": {
+          "sourceHash": "1b2999e1e6ea7181058f910dc2e3f30ef41b6e494b51d13f7d5bbfd1a2e30090",
+          "text": "Nie. To narzędzie do samoregulacji. Jeśli masz chorobę układu krążenia lub oddechowego, jesteś w ciąży albo zdarza ci się mdleć, unikaj długiego wstrzymywania oddechu i oddychaj spokojnie."
+        },
+        "/footer/credits/abiassi": {
+          "sourceHash": "19ebecf85239d19c75a1d5dc737d9afe820568f4a950a3b26e85d00c93261931",
+          "text": "Abiassi"
+        },
+        "/footer/credits/darkmatter": {
+          "sourceHash": "4084b4a488ba601556c54353bdd34f4cb96929fd8bcf5674edec597640ac982d",
+          "text": "Amorima Abiassi Ferreiry"
+        },
+        "/footer/credits/prefix": {
+          "sourceHash": "374cd9d220fbeb7a793416ff812502e11f49c06070d2e730676daccd2b6a6b87",
+          "text": "Stworzony przez"
+        },
+        "/footer/languagesLink": {
+          "sourceHash": "03e13e6c0d30f50cb2b35242acc0655f6fb6c51bea6d3c50f1f1f50411c8a7ad",
+          "text": "Dostępne po hiszpańsku, portugalsku, francusku, niemiecku i japońsku →"
+        },
+        "/footer/safetyNote": {
+          "sourceHash": "048479912fd41aec9203692a0acceb5bc3f87543d7c7dcbcc92645ebc96498f5",
+          "text": "Przerwij ćwiczenie, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Wróć później do krótszych, swobodniejszych oddechów. Unikaj długiego wstrzymywania oddechu w ciąży lub gdy zaleci to lekarz."
+        },
+        "/footer/columns/techniques/title": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/footer/columns/techniques/links/box/label": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/footer/columns/techniques/links/four-seven-eight/label": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "Relaks z oddechem 4-7-8"
+        },
+        "/footer/columns/techniques/links/coherent/label": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Koherentne oddychanie"
+        },
+        "/footer/columns/techniques/links/physiological-sigh/label": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/footer/columns/techniques/links/wim-hof/label": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/footer/columns/techniques/links/pursed-lip/label": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Oddychanie przez zaciśnięte usta"
+        },
+        "/footer/columns/techniques/links/nadi-shodhana/label": {
+          "sourceHash": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420",
+          "text": "Nadi Shodhana"
+        },
+        "/footer/columns/techniques/links/ujjayi/label": {
+          "sourceHash": "d1e630b829cc12bd5818e66f2e5ca2691dba923e7fe7d48d2be6e4a4abf0be01",
+          "text": "\"Oddech Ujjayi\""
+        },
+        "/footer/columns/techniques/links/belly/label": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Oddychanie przeponowe"
+        },
+        "/footer/columns/techniques/links/buteyko/label": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Metoda Butejki"
+        },
+        "/footer/columns/techniques/links/tummo/label": {
+          "sourceHash": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a",
+          "text": "Oddech Tummo"
+        },
+        "/footer/columns/techniques/links/breath-of-fire/label": {
+          "sourceHash": "5fb28125b2b9c2ab47833de780c06b0765cc962559e09159f3349f3217383e47",
+          "text": "Oddech ognia"
+        },
+        "/footer/columns/guides/title": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/footer/columns/guides/links/public-speaking/label": {
+          "sourceHash": "5cd3e3537683cb320bad7450292264bec2a4f717dbd8c558cc00c27e29ca3c77",
+          "text": "Wystąpienia publiczne"
+        },
+        "/footer/columns/guides/links/high-blood-pressure/label": {
+          "sourceHash": "518144fefb7098ab2ea457c58ea5d3dacbe4e73a98483ebc692d35d93220c691",
+          "text": "Naturalnie obniż ciśnienie krwi dzięki oddychaniu 4-7-8"
+        },
+        "/footer/columns/guides/links/sleep/label": {
+          "sourceHash": "f15de212053dc76070fd4ba0fc12085b8a7148d27327e6748a64532003a702f8",
+          "text": "4-7-8 Oddychanie podczas snu"
+        },
+        "/footer/columns/guides/links/running/label": {
+          "sourceHash": "1fb54d2b1733f17a0ac791891630eb446ddae518a008d3d8218698cecb2a383d",
+          "text": "Regeneruj się szybciej i zatrzymuj ściegi boczne"
+        },
+        "/footer/columns/guides/links/anxiety/label": {
+          "sourceHash": "1e4fc14669e92d6824591fd009d0343b51457e5eea0e09c324e487f4bc0ca9cd",
+          "text": "Jak pozbyć się lęku w 60 sekund dzięki oddychaniu pudełkowemu"
+        },
+        "/footer/columns/guides/links/panic-attacks/label": {
+          "sourceHash": "60b19b4a8b0ebd154f5fe7b84fcb735a5d21fc617898a56d2250c637f22338e7",
+          "text": "Jak zatrzymać atak paniki w 30 sekund"
+        },
+        "/footer/columns/guides/links/focus/label": {
+          "sourceHash": "9c966c731dbc44f99932964a6c8bf5b3b2490c7c7d79db5ca68cd042f59d6ff6",
+          "text": "Oddech a koncentracja: co oznacza wynik 40%?"
+        },
+        "/footer/columns/guides/links/meditation/label": {
+          "sourceHash": "d2b1a7d1d8df83449b4c3eca5d83181440374491dda855e795940f863a2cc100",
+          "text": "Nie możesz medytować? Zacznij od koherentnego oddychania"
+        },
+        "/footer/columns/guides/links/athletes/label": {
+          "sourceHash": "e9278533c33a8ed15a1645faf5ae8ca8ed10ef7f5c99b7f93ad94af83f21b7f5",
+          "text": "Szybsza regeneracja między seriami: westchnienie fizjologiczne dla sportowców"
+        },
+        "/footer/columns/guides/links/pregnancy/label": {
+          "sourceHash": "eafd26ebcc68883f164ff87119284c19afe73c14fb3cbbb8dfa66c0667019c83",
+          "text": "Oddychanie w przypadku lęku ciążowego i przygotowania do porodu"
+        },
+        "/footer/columns/guides/links/holiday-stress/label": {
+          "sourceHash": "6e6700ebb79acdc6c454084c36419a96e782fd0a47695a71703340fbecade8f8",
+          "text": "Jak poradzić sobie ze świątecznym stresem w 30 sekund"
+        },
+        "/footer/columns/guides/links/travel-anxiety/label": {
+          "sourceHash": "2ee8bc4f7304aaf05f26f369ca841f9f659bb2b27df102a03e273c5897bfd28b",
+          "text": "Niepokój związany z podróżą"
+        },
+        "/footer/columns/guides/links/huberman/label": {
+          "sourceHash": "0980a2955954e76d7444478dff7f9c8e272c25551632e066b5e83b0b989553cf",
+          "text": "Protokoły oddechowe Huberman Lab"
+        },
+        "/footer/columns/guides/links/stress/label": {
+          "sourceHash": "2319cd90fbab1065767f57378abbc36f6e2e47325acbf01365003069bbcc2553",
+          "text": "Stres"
+        },
+        "/footer/columns/guides/links/kids/label": {
+          "sourceHash": "8f5abd926df783c80f04e88b470ce8c267ec27cc488c6e535c99663456d3d94d",
+          "text": "Dzieci"
+        },
+        "/footer/columns/guides/links/pranayama/label": {
+          "sourceHash": "5155d72a31b22ade13bece8ff330147eaae79e0debc6b066be3b6aa775c91c09",
+          "text": "Oddychanie pranajamą: kompletny przewodnik po oddychaniu jogicznym"
+        },
+        "/footer/columns/guides/links/singing/label": {
+          "sourceHash": "311ab7b6c410ad1883661d7f676ab12927a83634ded22e46d66d662ac40c9528",
+          "text": "Śpiew"
+        },
+        "/footer/columns/guides/links/lung-capacity/label": {
+          "sourceHash": "0cf688a2f16e61168d310058a1fb86e7699f9603d9dbed604bf9896c93e87ed9",
+          "text": "Ćwiczenia dotyczące pojemności płuc"
+        },
+        "/footer/columns/timers/title": {
+          "sourceHash": "cca94c56deb8a8625aee7e0eb571652767d82517c40b81adac180da20e01f8c7",
+          "text": "Timery"
+        },
+        "/footer/columns/timers/links/one-minute/label": {
+          "sourceHash": "493e482ea5771b8c01ecbcb18aa58919bfcac7b2dfa6aef61ca94ebdad7b6f66",
+          "text": "1 minuta"
+        },
+        "/footer/columns/timers/links/two-minute/label": {
+          "sourceHash": "fa69d681b0b21bef9ab62b5a3bee2929d379c8a6b7e1d046724d286e7f8e3b83",
+          "text": "2 minuty"
+        },
+        "/footer/columns/timers/links/five-minute/label": {
+          "sourceHash": "2486e2932226f029e1fb2ba1a6265399fee7470cbfe29aa9c7066f354902c060",
+          "text": "5 minut"
+        },
+        "/footer/columns/timers/links/four-seven-eight-timer/label": {
+          "sourceHash": "f62a389d6167f5df3ef35515dcedee53c2584b3c6668f2084106d3492800430a",
+          "text": "Minutnik 4-7-8"
+        },
+        "/footer/columns/timers/links/coherent-app/label": {
+          "sourceHash": "1117807f6e7505676f935575afa395db672835edea3bbc7059f1abca19f073e0",
+          "text": "Aplikacja do oddechu koherentnego"
+        },
+        "/footer/columns/timers/links/holiday/label": {
+          "sourceHash": "0640cf95046545cd3facbff6e398f413092f9417d9165b2d1eec90496ae92676",
+          "text": "Ćwiczenia wakacyjne"
+        },
+        "/footer/columns/timers/links/box-app/label": {
+          "sourceHash": "4087c608a137d397d4a84dc34d31f9ea3117cce4d932beb88bf015b739efe62b",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/footer/columns/info/title": {
+          "sourceHash": "170322a32f3c35b2c61576a5553d352d7b3c8ae7086dab78f15fc891a28c067c",
+          "text": "Informacje"
+        },
+        "/footer/columns/info/links/all-techniques/label": {
+          "sourceHash": "e9276f816f22b88f0fd599597c9069fe1cd8d6e7b691bed361a3563eed78e54b",
+          "text": "Wszystkie techniki"
+        },
+        "/footer/columns/info/links/all-guides/label": {
+          "sourceHash": "240a8b09c7ec1e4d6a26fc1a6b0eaef7da912372372e068ccd9573d68a00389f",
+          "text": "Wszystkie przewodniki"
+        },
+        "/footer/columns/info/links/app/label": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "Aplikacja"
+        },
+        "/footer/columns/info/links/visualizer/label": {
+          "sourceHash": "1d83ac6feff748f2a083060b645767d6809bf0bda19f6eee1a4888484fe3af6a",
+          "text": "Wizualizator oddechu"
+        },
+        "/footer/columns/info/links/embed/label": {
+          "sourceHash": "7037a05c29d1dcaad44428710e56238c83ea26fcd398f46cf67ce701ed821a12",
+          "text": "Osadź widget"
+        },
+        "/footer/columns/info/links/about/label": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/footer/columns/info/links/about-abi/label": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/footer/columns/info/links/editorial-policy/label": {
+          "sourceHash": "8dc4bd2e648148833d7526d251f0a3f94ba7db29a5be560e364b66b0862d392f",
+          "text": "Zasady redakcyjne"
+        },
+        "/footer/columns/info/links/privacy/label": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        },
+        "/footer/columns/info/links/my-stats/label": {
+          "sourceHash": "88fc5597a9704339e3b4a7237ed4ed4f54635ad01a5bcc92ddb2f797fc85d1cb",
+          "text": "Moje statystyki"
+        },
+        "/footer/columns/situations/title": {
+          "sourceHash": "177e70fe78643ba1867c4b0abf5fc0ddd701351359898ed46c2ba0dc473dca90",
+          "text": "Sytuacje"
+        },
+        "/footer/columns/situations/links/before-surgery/label": {
+          "sourceHash": "62add275b354f07af75bbbe2e08d7070a8f31972a6ed313fc55740222a5395d8",
+          "text": "Przed operacją"
+        },
+        "/footer/columns/situations/links/panic-attack/label": {
+          "sourceHash": "4505bac730701b0ec52931cede6722aa339753aa6849b536a9e64542ef7afe90",
+          "text": "Atak paniki"
+        },
+        "/footer/columns/situations/links/labor/label": {
+          "sourceHash": "9b593cf2b860d2b511e78ae6971bc3ddaceeea9da052b675025f0404c3481c08",
+          "text": "Praca i poród"
+        },
+        "/footer/columns/situations/links/insomnia/label": {
+          "sourceHash": "9dcefd14ed11ae5d50e04abac353e8615bb05f00200536c86a107e8bbf62f64e",
+          "text": "Bezsenność"
+        },
+        "/footer/columns/situations/links/before-presentation/label": {
+          "sourceHash": "20d6523243eb00c8e436105382e732b018e26ea919a7ec2edb294d7f342693ba",
+          "text": "Przed prezentacją"
+        }
+      }
+    },
+    "breathe-index": {
+      "page": {
+        "/metadata/title": {
+          "sourceHash": "732037094bd879d2b949b5f919272ddb0b42b5749c3e38873469f81aa7829437",
+          "text": "Techniki oddechowe: pudełkowe, 4-7-8, koherentne i inne"
+        },
+        "/metadata/description": {
+          "sourceHash": "74a8fc5c057025049c6dbe81b0b1ec1a021f802b49ba36e63570e7294e2ecead",
+          "text": "Techniki oddechowe online: oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne i metoda Wima Hofa. Zacznij bez konta."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "d8c5b64a2e4f085b0536004871f14fd343d5bdc98f397cf6f1fb095f0608be64",
+          "text": "Techniki oddychania (bezpłatne wizualizatory z przewodnikiem)"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "556c450610f7c9cea9cffe7e460ea2e09c1a3535c635b3edff4a5250c7964320",
+          "text": "Oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne i metoda Wima Hofa. Bezpłatne wizualizatory, bez konta."
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "cb8ecf141d0f1e67b579318b2fbf8f03a975ea4cb478f34a6797f0d16cd7b7ea",
+          "text": "Bezpłatne wizualizatory: oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne i metoda Wima Hofa."
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb/techniques": {
+          "sourceHash": "37b5f87273b794d1da69aca7c5bd665712303c9f0dcb428ad5a88923012e2b1c",
+          "text": "Techniki oddychania"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero/title": {
+          "sourceHash": "aa8d5009270cd133de98cd5fb5cd204b71d9b09f5d3b1465b7d706d851aca7f3",
+          "text": "Techniki oddechowe"
+        },
+        "/hero/description": {
+          "sourceHash": "5e10faf64f9a7b30e345a58a809a289392dac3091992f76d9455b064b4baa3a6",
+          "text": "Wybierz technikę, naciśnij Start i oddychaj w rytmie animacji. Każda sesja jest bezpłatna, a tempo możesz zmienić."
+        },
+        "/cards/box/title": {
+          "sourceHash": "1937b7673dddca18a5b80fa7c9532b1b9f55ef0e0b2cf55202470767d5af2de0",
+          "text": "Wizualizator oddychania pudełkowego (4-4-4-4)"
+        },
+        "/cards/box/subtitle": {
+          "sourceHash": "6b3dd04f430c7e6032fdf5263a932d03f168c4805f00d1a17da7b27451c63fb3",
+          "text": "Równe fazy oddechu pomagają się wyciszyć i skupić."
+        },
+        "/cards/4-7-8/title": {
+          "sourceHash": "61bc7df0643742b926fa603a5bb211bd432b1789c6e4bc4258e41a29826b436e",
+          "text": "Wizualizator oddychania 4-7-8"
+        },
+        "/cards/4-7-8/subtitle": {
+          "sourceHash": "3bc9026df1ab7b27e17cc63fc26e8182637e6d67deb23b6ec397c3827a1417fb",
+          "text": "Spokojny rytm z długim wydechem pomaga się wyciszyć."
+        },
+        "/cards/coherent/title": {
+          "sourceHash": "4c6e34da239e136a2b5d96c1bc328ff0f810abfb71f7047ad9027d548b509101",
+          "text": "Trening koherentnego oddychania"
+        },
+        "/cards/coherent/subtitle": {
+          "sourceHash": "76526c55a5213b9904d69841421bdf641d425b0c70c64b45d2b12b7e9616b418",
+          "text": "Wdech i wydech trwają tyle samo. Rytm bliski 0,1 Hz może zwiększać zmienność rytmu serca (HRV)."
+        },
+        "/cards/physiological-sigh/title": {
+          "sourceHash": "b328eabea77dd51370eb8e6ce397ac46cee3df995cd9515e8a1a7e9b35e9bdd7",
+          "text": "Westchnienie fizjologiczne w chwili stresu"
+        },
+        "/cards/physiological-sigh/subtitle": {
+          "sourceHash": "fcf9a26d3382aadc6a535212a68211e158be619b293ac03612fd59766344aaeb",
+          "text": "Masz 30 sekund? Spróbuj podwójnego wdechu z długim wydechem."
+        },
+        "/cards/wim-hof/title": {
+          "sourceHash": "0fc2745ef83bc7cefb27f9424a6b131460b3fd197f069edb7f3534db9987f059",
+          "text": "Metoda Wima Hofa"
+        },
+        "/cards/wim-hof/subtitle": {
+          "sourceHash": "7aa582b828cd478cc17cb49c0a58615eb4fc53a7ab50cecf852f67bac2ed0e24",
+          "text": "Intensywne ćwiczenie Wima Hofa łączy szybkie oddechy z zatrzymaniem oddechu."
+        },
+        "/cards/pursed-lip/title": {
+          "sourceHash": "b44d6b2987526fe1ecca59bd20db1dfa5478a2ed3fd051905793342a73747bd2",
+          "text": "Technika oddychania zaciśniętymi ustami"
+        },
+        "/cards/pursed-lip/subtitle": {
+          "sourceHash": "0e8bc44c1bca97d47367d59baa646eda6cafc9ceb48e14144955f25a937dda60",
+          "text": "Wydłużony wydech może pomóc ci oddychać spokojniej przy duszności."
+        },
+        "/cards/nadi-shodhana/title": {
+          "sourceHash": "a9dfbbff7a7864878cefc24328a9d7eaa53bc10d1f4e3fad9c7dc68af68fa320",
+          "text": "Naprzemienne oddychanie nozdrzami (Nadi Shodhana)"
+        },
+        "/cards/nadi-shodhana/subtitle": {
+          "sourceHash": "891ea9c518dfd45f5087afc014d658a33fa14fdd364aa5f969b43054167a8bb8",
+          "text": "W tej technice jogi oddychasz na przemian lewym i prawym nozdrzem."
+        },
+        "/cards/ujjayi/title": {
+          "sourceHash": "e88e090f9492af5b6ac8f949913be4320488e5dacce3c448cd86b7e8fdb88c9f",
+          "text": "Oddech Ujjayi: technika oddechu oceanu"
+        },
+        "/cards/ujjayi/subtitle": {
+          "sourceHash": "6a39548e7c59c5c821eda32ef7740098d400a83a7f78bf2f45941876ac09ad9d",
+          "text": "Delikatny szum oddechu przypomina fale i pomaga skupić się podczas jogi."
+        },
+        "/cards/belly/title": {
+          "sourceHash": "b0a5eb5ee5f57c475a7026cded2abb30698da9e3ccf7c5428a76b80d0d0bb6f1",
+          "text": "Oddychanie przeponowe: ćwiczenia oddechowe przeponowe"
+        },
+        "/cards/belly/subtitle": {
+          "sourceHash": "11dff425a0cd82f614f925c6ac0a5a02104485f73cbb80b4f4d691d9e96cdc79",
+          "text": "Podstawa praktyki oddechowej. Naucz się oddychać przeponą."
+        },
+        "/cards/buteyko/title": {
+          "sourceHash": "6e5af0031ccdda555bd6fe13f19ecf553320dc5f40ea7693e4ab79506db70e85",
+          "text": "Metoda Butejki: łagodne oddychanie przez nos"
+        },
+        "/cards/buteyko/subtitle": {
+          "sourceHash": "2cc968fad9e75cb71be6cd9d75ec9cedfc356b41910bc0a0a6e0882a109f331f",
+          "text": "Ćwiczenie spokojnego oddychania nosem, stosowane m.in. jako uzupełnienie leczenia astmy."
+        },
+        "/cards/tummo/title": {
+          "sourceHash": "e1f67e927d8c0895219627e68aa1c826e51a78c10a2b583971861c3535eb0d28",
+          "text": "Oddech Tummo: jak ćwiczyć tybetańską technikę wewnętrznego ognia"
+        },
+        "/cards/tummo/subtitle": {
+          "sourceHash": "dd31704ee63a13af95d30abad0fb27527358f78ea8d3022e782bbe8101559c48",
+          "text": "Poznaj korzyści, zasady bezpieczeństwa i etapy tej zaawansowanej tybetańskiej praktyki oddechowej."
+        },
+        "/cards/breath-of-fire/title": {
+          "sourceHash": "3af9022b052904d4c94cc2bff34f9890a8a7a611b49c37824fd8ab7aea7b347b",
+          "text": "Oddech Ognia: Ćwiczenia oddechowe Kundalini Jogi"
+        },
+        "/cards/breath-of-fire/subtitle": {
+          "sourceHash": "ac525669cb77b3dec1af56e93ae0d36979adb7b933a4264f7ea5919a3809fb59",
+          "text": "Szybki, rytmiczny oddech z krótkim, aktywnym wydechem."
+        },
+        "/cards/9d-breathwork/title": {
+          "sourceHash": "32baa93231dbe1e8568e0abeb4e0e6c0853129574a0e2e644712b4f3bb4532aa",
+          "text": "Oddech 9D: na czym polega?"
+        },
+        "/cards/9d-breathwork/subtitle": {
+          "sourceHash": "5bad13a970e43a5c5c39caf22f1c64f5c44f6caee10b202f0893fb719203fc44",
+          "text": "Samo ćwiczenie oddechowe jest bezpłatne. Spróbuj teraz, a potem sprawdź, czym wyróżnia się sesja 9D."
+        },
+        "/cards/hope-cartel-9d-breathwork/title": {
+          "sourceHash": "6e9e17540b182c9b37846d496562211a7bd33d821317dd7e27468058f93c1309",
+          "text": "Hope Cartel 9D Breathwork"
+        },
+        "/cards/hope-cartel-9d-breathwork/subtitle": {
+          "sourceHash": "e3bb4210dc3ef9553c4d8ddfcccea02eb6df846aa0230388e18186b3a24bfc15",
+          "text": "Jak wyglądają sesje oddechu 9D prowadzone przez australijski Hope Cartel i ile kosztują?"
+        },
+        "/cardAction": {
+          "sourceHash": "02d3d91ab4ad81b541c54922dda8996e949765317e26fc6192b883141686e29f",
+          "text": "Rozpocznij sesję →"
+        },
+        "/guides/title": {
+          "sourceHash": "917fc94616737844a25f53629d69f15f9543d0dd976a656b348c5539517415ec",
+          "text": "Prowadzą według celu"
+        },
+        "/guides/description": {
+          "sourceHash": "294073b9e09b70fe775bde034e472737c503a65bb98738125063345f652fa441",
+          "text": "Szukasz ćwiczenia na konkretną sytuację? Zobacz poradniki o śnie, lęku, napadach paniki, koncentracji i wysiłku fizycznym."
+        },
+        "/guides/action": {
+          "sourceHash": "2e6904449c91cd9f8d316454b2b95f6d564f3834b25e96a124af2d3ec346ec97",
+          "text": "Przeglądaj wszystkie zastosowania →"
+        }
+      }
+    },
+    "for-index": {
+      "page": {
+        "/metadata/title": {
+          "sourceHash": "6825497cb76018bafb1011b766d2efab28bf4b1dfa99ebbab74a4a1bef850de5",
+          "text": "Ćwiczenia oddechowe według celu: sen, lęk i koncentracja"
+        },
+        "/metadata/description": {
+          "sourceHash": "98dd85a4967c777f98b95443921323b8c44084b58f1ba734970bae295c1f836f",
+          "text": "Dobierz ćwiczenia oddechowe według celu. Przeczytaj poradniki oparte na badaniach i przećwicz techniki w bezpłatnych wizualizatorach."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "792da4ac3c54b89704eec4f1bcdb0afae3bc95d6b113fa8c063494b2e97b0096",
+          "text": "Przewodniki oddechowe według celu"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "c86038a7f699d3af33fa212c4ab6a83fcdecbde192b710858256c507368006dd",
+          "text": "Sen, niepokój, panika, skupienie, wyniki sportowe, wystąpienia publiczne i nie tylko — wskazówki dotyczące oddychania w połączeniu z bezpłatnymi interaktywnymi wizualizatorami."
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "c86038a7f699d3af33fa212c4ab6a83fcdecbde192b710858256c507368006dd",
+          "text": "Sen, niepokój, panika, skupienie, wyniki sportowe, wystąpienia publiczne i nie tylko — wskazówki dotyczące oddychania w połączeniu z bezpłatnymi interaktywnymi wizualizatorami."
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb/useCases": {
+          "sourceHash": "b697dd6a71d927892f7e03c35f8e6e7e7ab4b70e61b73aad74e0cd598a02aefe",
+          "text": "Zastosowania"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero/title": {
+          "sourceHash": "e78dcab3d35e2162ddede382d4e21aa026ba5baa4491b8daa64fab32891d3757",
+          "text": "Ćwiczenia oddechowe według celu"
+        },
+        "/hero/description": {
+          "sourceHash": "aee36d6be2696f463206b83f4d8361f16f9bb5e9e7f869fe9ddefd0329756b32",
+          "text": "Wybierz sytuację, która cię dotyczy. W każdym poradniku znajdziesz instrukcję krok po kroku i animację do wspólnego ćwiczenia."
+        },
+        "/cards/public-speaking/title": {
+          "sourceHash": "68de1a51004c177ff15b36df0ce106d616053ffbafded5bc1fda0592a54e3214",
+          "text": "Ćwiczenia oddechowe podczas wystąpień publicznych"
+        },
+        "/cards/public-speaking/subtitle": {
+          "sourceHash": "c52f3499b481a65ea4d5212ee68152f690afc311697d25709a704056554142b5",
+          "text": "Poświęć 60 sekund na spokojny oddech przed wystąpieniem"
+        },
+        "/cards/high-blood-pressure/title": {
+          "sourceHash": "518144fefb7098ab2ea457c58ea5d3dacbe4e73a98483ebc692d35d93220c691",
+          "text": "Naturalnie obniż ciśnienie krwi dzięki oddychaniu 4-7-8"
+        },
+        "/cards/high-blood-pressure/subtitle": {
+          "sourceHash": "165a54ca2fc804949b9bb690d450e1d9ee5814928000f79a2fa44cf1777eba7c",
+          "text": "Jak regularne ćwiczenia oddechowe mogą uzupełniać leczenie nadciśnienia"
+        },
+        "/cards/sleep/title": {
+          "sourceHash": "f15de212053dc76070fd4ba0fc12085b8a7148d27327e6748a64532003a702f8",
+          "text": "4-7-8 Oddychanie podczas snu"
+        },
+        "/cards/sleep/subtitle": {
+          "sourceHash": "dfc81de4576cadbc0bd3594c7e93f337c2b7de059ebdc4fcc5456cc674b172bc",
+          "text": "Ćwiczenie doktora Weila na wyciszenie przed snem"
+        },
+        "/cards/running/title": {
+          "sourceHash": "1fb54d2b1733f17a0ac791891630eb446ddae518a008d3d8218698cecb2a383d",
+          "text": "Regeneruj się szybciej i zatrzymuj ściegi boczne"
+        },
+        "/cards/running/subtitle": {
+          "sourceHash": "3b6d4a34bb14b2bb8a9dc6f747c2931e839d74218b1263faa07e4762faaa5d54",
+          "text": "Technika westchnienia fizjologicznego dla biegaczy"
+        },
+        "/cards/anxiety/title": {
+          "sourceHash": "1e4fc14669e92d6824591fd009d0343b51457e5eea0e09c324e487f4bc0ca9cd",
+          "text": "Jak pozbyć się lęku w 60 sekund dzięki oddychaniu pudełkowemu"
+        },
+        "/cards/anxiety/subtitle": {
+          "sourceHash": "d330687a8be218a2c9b95a7aa8c0738de1a185d8246d911e29b6b17f7af828fd",
+          "text": "Prosty rytm oddechu, na którym możesz skupić uwagę, gdy narasta lęk"
+        },
+        "/cards/panic-attacks/title": {
+          "sourceHash": "60b19b4a8b0ebd154f5fe7b84fcb735a5d21fc617898a56d2250c637f22338e7",
+          "text": "Jak zatrzymać atak paniki w 30 sekund"
+        },
+        "/cards/panic-attacks/subtitle": {
+          "sourceHash": "f7a8146cc371a7ae9e9cfff7d88497d3061135b183e7730e946bd8e96fee67af",
+          "text": "Podwójny wdech i długi wydech, gdy narasta panika"
+        },
+        "/cards/focus/title": {
+          "sourceHash": "9c966c731dbc44f99932964a6c8bf5b3b2490c7c7d79db5ca68cd042f59d6ff6",
+          "text": "Oddech a koncentracja: co oznacza wynik 40%?"
+        },
+        "/cards/focus/subtitle": {
+          "sourceHash": "692e046ed0021981102c78ea2a6be01e387d51ddb8eaa4ab74b72afd8e6009f4",
+          "text": "5-minutowe ćwiczenie przed zadaniem wymagającym skupienia"
+        },
+        "/cards/meditation/title": {
+          "sourceHash": "d2b1a7d1d8df83449b4c3eca5d83181440374491dda855e795940f863a2cc100",
+          "text": "Nie możesz medytować? Zacznij od koherentnego oddychania"
+        },
+        "/cards/meditation/subtitle": {
+          "sourceHash": "b8f16b8d48afd36d37a7ba96ee45fa8fc804d43ee01e271eaade88f2068cefab",
+          "text": "Prosty rytm oddechu na początek medytacji"
+        },
+        "/cards/athletes/title": {
+          "sourceHash": "e9278533c33a8ed15a1645faf5ae8ca8ed10ef7f5c99b7f93ad94af83f21b7f5",
+          "text": "Szybsza regeneracja między seriami: westchnienie fizjologiczne dla sportowców"
+        },
+        "/cards/athletes/subtitle": {
+          "sourceHash": "7eb55981d9d4684c6939997cff69cc01534ce64228f39cd824a67ac9d065336a",
+          "text": "Oddech między seriami: co wiadomo o spadku tętna i skąd określenie „2 razy szybciej”?"
+        },
+        "/cards/pregnancy/title": {
+          "sourceHash": "eafd26ebcc68883f164ff87119284c19afe73c14fb3cbbb8dfa66c0667019c83",
+          "text": "Oddychanie w przypadku lęku ciążowego i przygotowania do porodu"
+        },
+        "/cards/pregnancy/subtitle": {
+          "sourceHash": "f1c58786e7d70b43b7248fdfc138df06423e78328fec59dfd678775990ab91d0",
+          "text": "Łagodny wariant oddechu 4-7-8 stosowany w szkołach rodzenia"
+        },
+        "/cards/holiday-stress/title": {
+          "sourceHash": "6e6700ebb79acdc6c454084c36419a96e782fd0a47695a71703340fbecade8f8",
+          "text": "Jak poradzić sobie ze świątecznym stresem w 30 sekund"
+        },
+        "/cards/holiday-stress/subtitle": {
+          "sourceHash": "30aceed66eb2a3518548872f6e36dd182cdc6a073e7f7992fe3d58fabcd013d1",
+          "text": "Westchnienie fizjologiczne, gdy świąteczny gwar zaczyna męczyć"
+        },
+        "/cards/travel-anxiety/title": {
+          "sourceHash": "e5c60420f1dc4545b5ab361b44ed15afd6515b07967f0d0410b9639fcf5f4887",
+          "text": "Ćwiczenia oddechowe w przypadku lęku związanego z podróżą"
+        },
+        "/cards/travel-anxiety/subtitle": {
+          "sourceHash": "d1edecf31d787d38581e6618cec2b0498c410153377e368460ad6b0c90ec1890",
+          "text": "Zachowaj spokój podczas lotów, opóźnień i tłumów dzięki koherentnemu oddychaniu"
+        },
+        "/cards/huberman/title": {
+          "sourceHash": "0980a2955954e76d7444478dff7f9c8e272c25551632e066b5e83b0b989553cf",
+          "text": "Protokoły oddechowe Huberman Lab"
+        },
+        "/cards/huberman/subtitle": {
+          "sourceHash": "97c6285ccdfaf93f1941342eb8346012f3f076936b76830463a1857c2f31605b",
+          "text": "Każda technika oddychania zalecana przez dr. Hubermana, dostosowana do twojego celu"
+        },
+        "/cards/stress/title": {
+          "sourceHash": "ee2c33f0f54000ace4d8bd4d4947d68b6ac5f3e967debecea1ad44deb68819f3",
+          "text": "Ćwiczenia oddechowe na stres"
+        },
+        "/cards/stress/subtitle": {
+          "sourceHash": "788072250c874f36d3179a7b730baf17a89d6c80cd2b1e21842741e297db17d0",
+          "text": "Uspokój się w 30 sekund westchnieniem fizjologicznym"
+        },
+        "/cards/kids/title": {
+          "sourceHash": "7696120540243ebfa54ae8f92ba7cda3ef477c27e9f3802c0d1b304ccf979643",
+          "text": "Ćwiczenia oddechowe dla dzieci"
+        },
+        "/cards/kids/subtitle": {
+          "sourceHash": "df9461935001e5bfe58d04f0af81b66184188bf52e6156474e96f846524ed598",
+          "text": "Proste techniki uspokajające, które dzieci mogą stosować w dowolnym miejscu"
+        },
+        "/cards/pranayama/title": {
+          "sourceHash": "5155d72a31b22ade13bece8ff330147eaae79e0debc6b066be3b6aa775c91c09",
+          "text": "Oddychanie pranajamą: kompletny przewodnik po oddychaniu jogicznym"
+        },
+        "/cards/pranayama/subtitle": {
+          "sourceHash": "2fbd7d92ac0f8363b0ea0339ddb9ba6bfd2d488ce410c010e7cc606c07689230",
+          "text": "Starożytne praktyki oddechowe dla współczesnego życia"
+        },
+        "/cards/singing/title": {
+          "sourceHash": "26ff10a16e9d0c796b468f5eebc19c4d11727a8e06868ddfd0ecb6c3dab87e8e",
+          "text": "Ćwiczenia oddechowe do śpiewu"
+        },
+        "/cards/singing/subtitle": {
+          "sourceHash": "451909703afcdb966c7e93ea8013230286d3ba2d994cb068d3492b5d9b11f9a5",
+          "text": "Jak ćwiczyć podparcie oddechowe podczas śpiewu"
+        },
+        "/cards/lung-capacity/title": {
+          "sourceHash": "0cf688a2f16e61168d310058a1fb86e7699f9603d9dbed604bf9896c93e87ed9",
+          "text": "Ćwiczenia dotyczące pojemności płuc"
+        },
+        "/cards/lung-capacity/subtitle": {
+          "sourceHash": "414ead3655d383b6dceb79b01f6d1dd8f925b36dc6dab7ddd040d50e628820e9",
+          "text": "Ćwiczenia przepony i spokojnego, pełnego oddechu"
+        },
+        "/cardAction": {
+          "sourceHash": "28581d0b0eb308ea756a6511159dcb71badf8cda599db7d697f4de234afe500e",
+          "text": "Przeczytaj przewodnik →"
+        },
+        "/techniques/title": {
+          "sourceHash": "9a395696ab2562a5409d87001641ada56ecc2fc82da4fb4bc49757d3b2ba8fc6",
+          "text": "Chcesz listę technik?"
+        },
+        "/techniques/description": {
+          "sourceHash": "654212ff7ef43ad79b983a54dfda132a535f4f275d594769a63e5e2a638d8442",
+          "text": "Poznaj techniki oddechowe i wybierz ćwiczenie z animacją."
+        },
+        "/techniques/action": {
+          "sourceHash": "a53e508919fc0a2b8730aa8cdf09edd626ad42ab7530bcc3989fe9569767c74d",
+          "text": "Przeglądaj wszystkie techniki oddechowe →"
+        }
+      }
+    },
+    "timer-4-7-8": {
+      "page": {
+        "/article.benefits.anger.body": {
+          "sourceHash": "4eb1c070116789c5b3f86b6abe5a23a5be36e059c66488afc1b0cae071bd0ff1",
+          "text": "Kilka spokojnych oddechów daje chwilę na zastanowienie się, jak odpowiedzieć, gdy narasta złość."
+        },
+        "/article.benefits.anger.label": {
+          "sourceHash": "068d6f3e7b235238c01757d038073d3cc5354fc1cacd235be055819cde696265",
+          "text": "Redukuje złość i frustrację:"
+        },
+        "/article.benefits.anxiety.body": {
+          "sourceHash": "ac26c87f9ea0cf5698cbb2b44f2727b21b7b4242bf6754966b50789388bd78a8",
+          "text": "Krótka pauza po wdechu może nieco zwiększyć stężenie CO₂. W chwili niepokoju ważniejsza jest jednak wygoda: jeśli wstrzymywanie oddechu nasila lęk, pomiń pauzę."
+        },
+        "/article.benefits.anxiety.label": {
+          "sourceHash": "a24733e187a8f1715545ef5770f9fd05011c8439f29c1d671c053cf89320676b",
+          "text": "Zmniejsza niepokój i panikę:"
+        },
+        "/article.benefits.bloodPressure.body": {
+          "sourceHash": "1e1096bcc571aae22fc35854a7f2d1e8fc97273f9d4a2851887ae9b7593ac453",
+          "text": "Regularne ćwiczenia spokojnego oddechu mogą u części osób sprzyjać niewielkiemu obniżeniu ciśnienia. Nie zastępują leczenia nadciśnienia."
+        },
+        "/article.benefits.bloodPressure.label": {
+          "sourceHash": "af4f42ade3e9c184c009f0794f425e44ecce57990887d9fc4658b9295de3b905",
+          "text": "Możliwy wpływ na ciśnienie krwi:"
+        },
+        "/article.benefits.cravings.body": {
+          "sourceHash": "288b99c0d62f7fb25306de285d726fc4455c37550d58e1cf078d50162f472d2c",
+          "text": "Wstrzymanie oddechu i skupienie mogą pomóc w przezwyciężeniu pragnienia jedzenia, nikotyny lub innych substancji, tworząc lukę między potrzebą a działaniem."
+        },
+        "/article.benefits.cravings.label": {
+          "sourceHash": "696e9aa11193380d4e38e5e9254ce7aac12d0f43776fc8fa53ce9586e129a98c",
+          "text": "Pomaga na apetyt:"
+        },
+        "/article.benefits.energy.body": {
+          "sourceHash": "d5b4b9b5ea7095b91249c67fa1bb5f527c0604df27ca96c82c250a4d10af5b51",
+          "text": "Technika ta jest szczególnie przydatna przed wystąpieniami publicznymi, zabiegami medycznymi, trudnymi rozmowami lub innymi wydarzeniami wywołującymi niepokój."
+        },
+        "/article.benefits.energy.label": {
+          "sourceHash": "2d85384b60fdf9408cdb15cce28304de85099333d495876cadccb903755a7d85",
+          "text": "Przed stresującym wydarzeniem"
+        },
+        "/article.benefits.intro": {
+          "sourceHash": "501b96d493ccabff4be76a40485451e5be22cab77888668f352912f8633aeb09",
+          "text": "Powolny rytm 4-7-8 daje chwilę na skupienie uwagi. Możesz wypróbować go w następujących sytuacjach."
+        },
+        "/article.benefits.sleep.body": {
+          "sourceHash": "ba240058969fac972987fdc194b1b80ce21857bf4427e875c6bfc071f0278925",
+          "text": "Wieczorem spokojny wydech i liczenie mogą pomóc oderwać uwagę od gonitwy myśli i przygotować się do snu."
+        },
+        "/article.benefits.sleep.label": {
+          "sourceHash": "72f42661123194906e280f6ba572869c5e112f4db8ffe191bf9ed3ac8c873cba",
+          "text": "Pomaga szybciej zasnąć:"
+        },
+        "/article.benefits.title": {
+          "sourceHash": "fd93920d0967322de7a66ae129b0144252f52ae41bee9063472b38d57e7424c4",
+          "text": "Korzyści z oddychania 4-7-8"
+        },
+        "/article.comparison.bottomLine.beforeLink": {
+          "sourceHash": "1e74dcdd172f8fe10d7e45aaf4dad8a9e4c99967adc10d7ce9e4fc9ba723e3d5",
+          "text": "Oddychanie 4-7-8 pomaga wyciszyć się przed snem i złagodzić lęk. Dłuższy wydech pobudza układ przywspółczulny mocniej niż techniki o równych fazach, np. oddychanie pudełkowe. Jeśli zależy ci na szybkiej uldze po 1-3 oddechach, wypróbuj"
+        },
+        "/article.comparison.bottomLine.label": {
+          "sourceHash": "302a75712a3fd4af8358cc51e4fe031af5a8a16c44dd63efb1068e3c52bb160b",
+          "text": "Konkluzja:"
+        },
+        "/article.comparison.bottomLine.link": {
+          "sourceHash": "c222314959d712b618e9df904a7b426bf72da9666e4fa32c773d6e2eef01256e",
+          "text": "westchnienie fizjologiczne"
+        },
+        "/article.comparison.headers.bestFor": {
+          "sourceHash": "22967648691b0b8c54e7b4023e8c08ea02f97e33063042966f0a4b9fe36d76f8",
+          "text": "Najlepsze dla"
+        },
+        "/article.comparison.headers.pattern": {
+          "sourceHash": "4288ade73ff9d32824e931c858f11acab4e0a323e6b1da9bfbe124473a13ac5a",
+          "text": "Wzorzec"
+        },
+        "/article.comparison.headers.technique": {
+          "sourceHash": "bf4043a9b3dff077edfe02f1f6addb18d8e03e9a73c4c04bd4579deeef375b77",
+          "text": "Technika"
+        },
+        "/article.comparison.intro": {
+          "sourceHash": "99bb808bba7972a576a29a30712fa778491907c7fb56cd0d1e9fcd225caa3ef7",
+          "text": "Każda technika oddychania ma swoje mocne strony. Oto porównanie 4-7-8 z innymi popularnymi metodami:"
+        },
+        "/article.comparison.rows.478.bestFor": {
+          "sourceHash": "46918b2e87e24d3eb0a35aca6156b6c4a1c3b4cbce663aa4d47d38f525f5f495",
+          "text": "Zasypianie, uspokojenie niepokoju"
+        },
+        "/article.comparison.rows.478.name": {
+          "sourceHash": "7217648d10db92fcb6ed167ca0424d8cd198392c1d8d42f775c40e39270849fb",
+          "text": "Oddychanie 4-7-8"
+        },
+        "/article.comparison.rows.478.pattern": {
+          "sourceHash": "5dddd5533dec08c23fef5a13ed00fb5a3a3ac752d9f5c80fc467675e6ef15ee1",
+          "text": "Wdech na 4, wstrzymanie oddechu na 7, wydech na 8 (dłuższy wydech)"
+        },
+        "/article.comparison.rows.box.bestFor": {
+          "sourceHash": "263cb4971993bba81b209d39531b312961531354b8975e82b97d23b600e93e6d",
+          "text": "Skupienie i czujność przed zadaniami"
+        },
+        "/article.comparison.rows.box.name": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/article.comparison.rows.box.pattern": {
+          "sourceHash": "1712d8165e9addcf1b80df238130beab06f9122880ed04f88aa294a231a3184f",
+          "text": "Wdech na 4, pauza na 4, wydech na 4, wstrzymanie oddechu na 4 (równe fazy)"
+        },
+        "/article.comparison.rows.coherent.bestFor": {
+          "sourceHash": "bb74e9f96a17ce4d002170058f73be998544543d35d83b5dd3d95866726e080a",
+          "text": "Trening HRV, odporność na długotrwały stres"
+        },
+        "/article.comparison.rows.coherent.name": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Koherentne oddychanie"
+        },
+        "/article.comparison.rows.coherent.pattern": {
+          "sourceHash": "ce12cb21b5382932a39e2fd143b7c9b635b19f0eb46bfd69e33d4b57192c7e0f",
+          "text": "Wdech na 5, wydech na 5 (bez wstrzymania oddechu, około 6 oddechów/min)"
+        },
+        "/article.comparison.rows.sigh.bestFor": {
+          "sourceHash": "7a16b4f392bd02a8b70ada42d02201c7aa25da7f96432eb9074b6fd97c7216aa",
+          "text": "W chwili paniki (1-3 oddechy)"
+        },
+        "/article.comparison.rows.sigh.name": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/article.comparison.rows.sigh.pattern": {
+          "sourceHash": "e46ad4fb18e6ea7a087af6c621166e184b2a31f9ff7d5e0d3920f0b6915858ff",
+          "text": "Podwójny wdech, długi wydech"
+        },
+        "/article.comparison.title": {
+          "sourceHash": "58f5ef55d193342601413e1bd4b8b2a7cb7d84764fa1cadb413d1830f642a62d",
+          "text": "4-7-8 a inne techniki oddychania podczas snu"
+        },
+        "/article.description": {
+          "sourceHash": "79ddf05926cbdb10812ea07ea95aa23f16626c08b39d08fa4a1fc6daff5ca5aa",
+          "text": "Poćwicz oddychanie 4-7-8 metodą doktora Weila. Minutnik poprowadzi cię przez kolejne fazy oddechu i pomoże znaleźć wygodny rytm przed snem."
+        },
+        "/article.headline": {
+          "sourceHash": "4449d87cb7b6b3799b04d86a3313d2659bcd35ba048db473bab2df9e480208de",
+          "text": "Timer oddechu 4-7-8: wyciszenie przed snem w 2 minuty"
+        },
+        "/article.mechanism.paragraph1": {
+          "sourceHash": "d592ff80ef7cf3a3569b46bb0c7f7a30f17b0fe9bcc5c2b258770dc2b1b789c8",
+          "text": "W technice 4-7-8 świadomie zwalniasz oddech. Oddychanie jest powiązane z pracą serca m.in. za pośrednictwem nerwu błędnego, który należy do układu przywspółczulnego."
+        },
+        "/article.mechanism.paragraph2": {
+          "sourceHash": "26b79fdd730734d1c7784e90d34d66bc00634b97b4b2d5cb7b774fc38a18d132",
+          "text": "Podczas wydechu liczysz do 8. Rób to spokojnie, bez wypychania powietrza na siłę. Tętno naturalnie zmienia się wraz z oddechem. Nie trzeba poczuć wyraźnej zmiany, żeby ćwiczyć w wygodnym rytmie."
+        },
+        "/article.mechanism.paragraph3": {
+          "sourceHash": "a3b1786755eaecf82d2d468be212063c3c45a49e6f6cb325ba78aef8c7c03558",
+          "text": "W klasycznym wariancie po wdechu liczysz do 7. Podczas pauzy może nieco wzrosnąć stężenie dwutlenku węgla (CO₂). Poziom CO₂ wpływa na oddawanie tlenu tkankom przez hemoglobinę, co nazywamy efektem Bohra. Nie trzeba wydłużać pauzy na siłę. Możesz ją skrócić lub pominąć."
+        },
+        "/article.mechanism.paragraph4": {
+          "sourceHash": "d4892da399375e3d6bd4019a667e576f8a65be290d4b70217795f16b2728f1a7",
+          "text": "Liczenie daje uwadze proste zajęcie. Jeśli przed snem wracasz myślami do spraw z całego dnia, spróbuj po prostu wrócić do następnego wdechu lub wydechu."
+        },
+        "/article.mechanism.paragraph5": {
+          "sourceHash": "32184909eab0070deecf51c7b5042c7f734e69057c8f316fb211b60e4996e0de",
+          "text": "W badaniach nad spokojnym oddychaniem obserwuje się m.in. zmiany zmienności rytmu serca. To, czy ćwiczenie daje poczucie wyciszenia, zależy także od tempa i od tego, jak się czujesz."
+        },
+        "/article.mechanism.title": {
+          "sourceHash": "c2114849457e7724a331944089c2f365d5fa2fd39be52609ce34fa3b25985173",
+          "text": "Jak działa oddychanie 4-7-8"
+        },
+        "/article.whatIs.paragraph1": {
+          "sourceHash": "5de15c9e1e684dde08a37ff55f97938cc98a640af1e5e6b6be2ef63ad134ad6f",
+          "text": "Oddychanie 4-7-8 to technika relaksacyjna opracowana i spopularyzowana przez dr. Andrew Weila, lekarza wykształconego na Harvardzie i pioniera medycyny integracyjnej. Zrób wdech przez nos, licząc do 4. Wstrzymaj oddech, licząc do 7. Następnie wypuść całe powietrze ustami, licząc do 8."
+        },
+        "/article.whatIs.paragraph2": {
+          "sourceHash": "102979843687500edf100a5ea96e352c4e9820af6f9bc9facc94d6c2ff7bcbb2",
+          "text": "W oddychaniu 4-7-8 najważniejszy jest wydech. Liczysz przy nim do 8, więc trwa dwa razy dłużej niż wdech. Taki rytm pobudza przywspółczulny układ nerwowy, który odpowiada za odpoczynek. Technika może ułatwiać zasypianie i łagodzić lęk."
+        },
+        "/article.whatIs.paragraph3.afterAnxiety": {
+          "sourceHash": "909e5bf3dc3491eb7bafff67dc8c3542800b503a3d49d0830c8b9251a5249a67",
+          "text": ". Wybierz tempo 4-7-8 tylko wtedy, gdy jest dla ciebie wygodne."
+        },
+        "/article.whatIs.paragraph3.anxiety": {
+          "sourceHash": "ab0231f72dd9f07809f05d962bfc823a935461a2f194cc1b3be51dae6670836e",
+          "text": "lęk"
+        },
+        "/article.whatIs.paragraph3.beforeSleep": {
+          "sourceHash": "9353fd31efe449a0089720e3df893de61ef2f319fcfa75d948028ba4aa94f416",
+          "text": "Doktor Weil nazywa rytm 4-7-8 „naturalnym środkiem uspokajającym”. To określenie opisuje jego odczucia, a nie działanie leku. Oddychanie 4-7-8 wywodzi się z pranajamy. Możesz je wypróbować, gdy trudno ci"
+        },
+        "/article.whatIs.paragraph3.betweenLinks": {
+          "sourceHash": "9664eea30be4d4b2fa727e86f03636d99c0999398f9a8740fe97f1777eddda70",
+          "text": "lub gdy odczuwasz"
+        },
+        "/article.whatIs.paragraph3.sleep": {
+          "sourceHash": "0afa5bb5d5f1787945e555e91474675beb6f34dd9a490423c4d0460e4d454885",
+          "text": "zasnąć"
+        },
+        "/article.whatIs.title": {
+          "sourceHash": "d66d4e51b8b13304f1a6eba851e50c6233b8e2c8a149a3245ae7f3ce13b3a328",
+          "text": "Co to jest oddychanie 4-7-8?"
+        },
+        "/article.whenToUse.anger.body": {
+          "sourceHash": "7845f37afd75f302ffe2d778896ad8fa2042711a02c7d560af6f9829b88a138d",
+          "text": "Jeśli rozmowa budzi złość, zrób chwilę przerwy. Kilka spokojnych oddechów może pomóc ci zebrać myśli przed odpowiedzią."
+        },
+        "/article.whenToUse.anger.label": {
+          "sourceHash": "f60c6d4fad51383199bb2a899042c0ffe09da64ae95c0294388f79420de0932d",
+          "text": "Zarządzanie złością:"
+        },
+        "/article.whenToUse.bed.body": {
+          "sourceHash": "2ee90d7074618438f9d216e7cd357f8446deff4216e3be48b28ac4329859376e",
+          "text": "To najczęstsze zastosowanie tej techniki. Po położeniu się do łóżka wykonaj 4-8 cykli. Wiele osób zasypia przed końcem ćwiczenia."
+        },
+        "/article.whenToUse.bed.label": {
+          "sourceHash": "a103098965eefd83a041d0bfbbea1609ab3f39a377eb61cc54eb876b3d22b893",
+          "text": "Przed snem (łagodzenie bezsenności):"
+        },
+        "/article.whenToUse.cravings.body": {
+          "sourceHash": "1ec603a00eac91dcc33d2c917c1c99cca3f3041712083650306288e6d90da745",
+          "text": "Kiedy pojawi się pragnienie (jedzenie, nikotyna itp.), użyj 4 cykli, aby stworzyć przestrzeń między potrzebą a działaniem."
+        },
+        "/article.whenToUse.cravings.label": {
+          "sourceHash": "6ba58ba9076af80ed8f8b91b5aa72dd32287170d739cca8db4f96bfcc4e762a1",
+          "text": "Podczas zachcianek:"
+        },
+        "/article.whenToUse.events.body": {
+          "sourceHash": "d91fcb2e57b87d21477d6b1476910456ebe6ab0e10a124aa2f6c7bf17d5b6d49",
+          "text": "Ćwicz 4-8 cykli przed rozmowami kwalifikacyjnymi, prezentacjami, zabiegami medycznymi, trudnymi rozmowami lub jakąkolwiek sytuacją wywołującą niepokój."
+        },
+        "/article.whenToUse.events.label": {
+          "sourceHash": "7ddde32af1427a8045550326a0801ccd049d78553f38295050159e9c53706a48",
+          "text": "Przed stresującymi wydarzeniami:"
+        },
+        "/article.whenToUse.intro": {
+          "sourceHash": "2dd38a518cbde5da9e5057d8bb64f1cb1f91fe31b2ebbc82dcab4cb838b44dbf",
+          "text": "Sięgnij po oddech 4-7-8, gdy potrzebujesz chwili wyciszenia."
+        },
+        "/article.whenToUse.night.body": {
+          "sourceHash": "7faefad30301a2f1d76825517d3008efd7b36a8c5161adf01c5f9c8b75498615",
+          "text": "Jeśli obudzisz się o 3 w nocy z gonitwą myśli, oddychanie 4-7-8 może pomóc ci ponownie zasnąć bez sięgania po telefon czy leki."
+        },
+        "/article.whenToUse.night.label": {
+          "sourceHash": "f1defcb1184fbb56671b11aca9cb901ef8b101223780e2c2d50ce3e4222fe4e9",
+          "text": "Kiedy budzisz się w nocy:"
+        },
+        "/article.whenToUse.note.afterSigh": {
+          "sourceHash": "a93ff481a7cc48ebef06db326e930eb68658cb8da2fdff7b02f22ef6af2db9de",
+          "text": "działa już po 1-3 oddechach."
+        },
+        "/article.whenToUse.note.beforeCoherent": {
+          "sourceHash": "b2d404f0083c5f8777951a29d8c79f5ab663dd96ddbdde9622c2985b9e9c22b1",
+          "text": "Oddychanie 4-7-8 zwykle uspokaja, ale dla niektórych wstrzymywanie oddechu działa pobudzająco lub jest niewygodne. Jeśli źle się z tym czujesz, pomiń tę fazę lub wypróbuj inną technikę, np."
+        },
+        "/article.whenToUse.note.betweenLinks": {
+          "sourceHash": "56117f6eaaedf3fde1a169be8234351d2f465e37564a10539bbf6648e934596d",
+          "text": "Zamiast. Aby natychmiast złagodzić panikę,"
+        },
+        "/article.whenToUse.note.coherent": {
+          "sourceHash": "1897cdabe66cd62756b823942a0c13ffde6dcf07f91f3cf765c5bbbe92141b8c",
+          "text": "koherentne oddychanie"
+        },
+        "/article.whenToUse.note.label": {
+          "sourceHash": "2088e41830a5c1d4cb4f0f0d03113b45fadf8451f85b25f8d94a99242abed47e",
+          "text": "Ważna uwaga:"
+        },
+        "/article.whenToUse.note.sigh": {
+          "sourceHash": "c222314959d712b618e9df904a7b426bf72da9666e4fa32c773d6e2eef01256e",
+          "text": "westchnienie fizjologiczne"
+        },
+        "/article.whenToUse.panic.body": {
+          "sourceHash": "335516b9c423fc70c704e9286d934c17d5093f6f9ebe2f7ce239fe07b9500c1c",
+          "text": "Jeśli narasta panika, spróbuj łagodnego wydechu. Pomiń pauzę z rytmu 4-7-8, jeśli nasila uczucie braku powietrza. Gdy czujesz się gorzej, przerwij ćwiczenie."
+        },
+        "/article.whenToUse.panic.label": {
+          "sourceHash": "7282d5edb6140d095358ec0446c3d1a618c5f2d193ab00886e9f7ba97cf66861",
+          "text": "Podczas ataków lęku lub paniki:"
+        },
+        "/article.whenToUse.stress.body": {
+          "sourceHash": "9cfd59908c16b49c1d9216c5c0a0a92c29c1a019c0777db9f89472cd1d7ba41d",
+          "text": "Użyj 4-7-8 jako rytuału przejściowego po powrocie z pracy do domu, aby pomóc ci zapomnieć o codziennym stresie."
+        },
+        "/article.whenToUse.stress.label": {
+          "sourceHash": "37012c8a97d8ee88dc8258a2c814a1935c9753679fd147b0e9f1f149c4dc83c0",
+          "text": "Po stresującym dniu:"
+        },
+        "/article.whenToUse.title": {
+          "sourceHash": "37023f5c5fdc1af874a18289df4a06c5e23739f363b6029ae084d30a3761a6c9",
+          "text": "Kiedy stosować oddychanie 4-7-8"
+        },
+        "/breadcrumb.current": {
+          "sourceHash": "8a98a3ae2640f76f567084b9ee01830a32f3d28800cb0c2a3cd8335cff26fe2f",
+          "text": "4-7-8 Zegar oddechowy"
+        },
+        "/breadcrumb.home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/faq.items.0.answer": {
+          "sourceHash": "ce724f809eced381cfe81d7a86831c1c3c1d39e3c4a77a6c6a5bf77866c0744c",
+          "text": "Oddychanie 4-7-8 to technika spopularyzowana przez dr. Andrew Weila. Zrób wdech, licząc do 4, wstrzymaj oddech do 7 i zrób wydech do 8. Wydłużony wydech pobudza układ przywspółczulny i sprzyja wyciszeniu."
+        },
+        "/faq.items.0.question": {
+          "sourceHash": "d66d4e51b8b13304f1a6eba851e50c6233b8e2c8a149a3245ae7f3ce13b3a328",
+          "text": "Co to jest oddychanie 4-7-8?"
+        },
+        "/faq.items.1.answer": {
+          "sourceHash": "1b5a769d7d77775e4a146495867a2ef84927332168d278bb8fbf0b1eec145c5a",
+          "text": "Tak, oddychanie 4-7-8 jest szczególnie skuteczne podczas snu. Długi wydech pomaga aktywować reakcję relaksacyjną organizmu, spowalniając tętno i uspokajając układ nerwowy. Wiele osób używa go jako części rutyny przed snem, aby szybciej zasnąć."
+        },
+        "/faq.items.1.question": {
+          "sourceHash": "7acb21d8a6d0af140cd030c6fc75b0743a8650e4ae5efaff5b8a7a9c0ab02dce",
+          "text": "Czy oddychanie 4-7-8 jest dobre na sen?"
+        },
+        "/faq.items.2.answer": {
+          "sourceHash": "9240a91dd241243ba5a929df63584a48d23880cbfe2594ee02e56ade72bc6136",
+          "text": "Dr Weil zaleca rozpoczęcie od 4 cykli oddechowych (około 1 minuty) dwa razy dziennie, a następnie stopniowo zwiększanie liczby cykli do 8, gdy poczujesz się komfortowo. Na sen ćwicz 4-8 cykli, kiedy kładziesz się do łóżka. Jeśli dopiero zaczynasz, unikaj wykonywania więcej niż 8 cykli w jednym posiedzeniu."
+        },
+        "/faq.items.2.question": {
+          "sourceHash": "8d8b2ea01f76f4ea0513f6a5ef1774663de1f80c2d57959039da7ee8d0077c8f",
+          "text": "Ile razy powinienem wykonywać oddychanie 4-7-8?"
+        },
+        "/faq.items.3.answer": {
+          "sourceHash": "066804658a5e77350ab0dddcb7ae43e11bf8c2592799587789919236e0bdd5cf",
+          "text": "Tak, oddychanie 4-7-8 może pomóc zmniejszyć niepokój. Wydłużony wydech i wstrzymanie oddechu stymulują nerw błędny, co wyzwala reakcję relaksacyjną. Wiele osób uważa to za pomocne w chwilach niepokoju lub atakach paniki."
+        },
+        "/faq.items.3.question": {
+          "sourceHash": "99f51ed79e0765a29a047ed4c16b04a72f989fa0d6a2d9d916a57a113fda5190",
+          "text": "Czy oddychanie 4-7-8 może pomóc w stanach lękowych?"
+        },
+        "/faq.items.4.answer": {
+          "sourceHash": "36137675f845a0bb565304ccf0141248a2d2fb594f60ffca2709018245df8558",
+          "text": "Jeśli wstrzymanie oddechu do 7 jest niewygodne, skróć fazy, zachowując podobne proporcje. Spróbuj 2-3,5-4 lub 3-5,25-6, czyli połowy lub trzech czwartych pełnego rytmu. Wydech ma być dłuższy od wdechu. Oddychaj swobodnie i niczego nie rób na siłę."
+        },
+        "/faq.items.4.question": {
+          "sourceHash": "3e1f2eb8304b9dd748e70f42aa8d3b06a710dccd3e160fcc944dc86c089ee10e",
+          "text": "Co zrobić, jeśli trudno mi wstrzymać oddech, licząc do 7?"
+        },
+        "/faq.items.5.answer": {
+          "sourceHash": "9f69fdd779cfd7c3353f080ed6c3160bfabcf4b078093f3b7ef9636c94c6dc0c",
+          "text": "Oddychanie 4-7-8 najlepiej sprawdza się, gdy potrzebujesz się uspokoić: przed snem, w stresujących chwilach, po trudnym dniu lub przed sytuacjami wywołującymi niepokój. Wiele osób używa go na noc do spania, ale jest on również skuteczny w radzeniu sobie ze stresem w ciągu dnia i energią nerwową."
+        },
+        "/faq.items.5.question": {
+          "sourceHash": "67c21bbc29776578bfc1a2e25635d57d5629de834d200bcb01ecddfe0e77660b",
+          "text": "Kiedy jest najlepszy czas na oddychanie 4-7-8?"
+        },
+        "/faq.items.6.answer": {
+          "sourceHash": "c7194ae475fb596de8515449999d229f944bf26774a00382ffd7a8a6c701e064",
+          "text": "Właściwa kolejność to 4-7-8: zrób wdech, licząc do 4, wstrzymaj oddech do 7 i zrób wydech do 8. Liczby oznaczają kolejne fazy. Łatwo pomylić ten rytm z 7-8-4, ale zaczyna się on wdechem do 4, a kończy wydechem do 8. To dłuższy wydech pomaga się wyciszyć."
+        },
+        "/faq.items.6.question": {
+          "sourceHash": "ac0e6e1d0f19955a2e4500d2f3a1486fe8698ae991caad80e13755fb0a5d3923",
+          "text": "Czy jest to oddech 4-7-8 czy 7-8-4?"
+        },
+        "/faq.items.7.answer": {
+          "sourceHash": "675239bac0cf667731aa97b91825cff05db1dd34b8a69a1446a33a077ce01e98",
+          "text": "Jeśli ćwiczysz przed snem, wykonaj 4-8 cykli oddychania 4-7-8 po położeniu się do łóżka. Cykl trwa około 15-20 sekund, więc 4 cykle to mniej więcej 1 minuta, a 8 cykli to około 2-3 minuty. Wiele osób zasypia przed końcem ćwiczenia. Dr Weil zaleca zacząć od 4 cykli i stopniowo dojść do 8, gdy oswoisz się z techniką."
+        },
+        "/faq.items.7.question": {
+          "sourceHash": "936f79ccc23db18662df8b94b90f00771e3a5998fca326b76ddd371e85aa084b",
+          "text": "Ile cykli oddychania 4-7-8 podczas snu?"
+        },
+        "/faq.items.8.answer": {
+          "sourceHash": "42f8d5eb590b70e4790c26acd5df89acdeb19fdc307904890a442c4b20c81df0",
+          "text": "Tak, oddychanie 4-7-8 świetnie sprawdza się w pozycji leżącej. W rzeczywistości jest to najczęstsza pozycja, w której stosuje się go jako pomoc w zasypianiu. Połóż się na plecach z wygodnymi rękami. Technika działa w dowolnej pozycji: siedzącej, leżącej, a nawet stojącej. Szczególnie przed snem leżenie umożliwia bezpośrednie przejście w sen bez zmiany pozycji."
+        },
+        "/faq.items.8.question": {
+          "sourceHash": "f51934c49a4676d109b4651d31092a953a68dac1c0c45b5a223530c466cfb54e",
+          "text": "Czy mogę oddychać 4-7-8 w pozycji leżącej?"
+        },
+        "/faq.items.9.answer": {
+          "sourceHash": "f7b778a7453bbfced48b18e65b713f018bce51e5f9ab6a1e9b1aa70887506bcc",
+          "text": "Nie, są to różne techniki o różnych celach. 4-7-8 ma nierówne fazy (4-7-8) z dominującym wzorcem wydechu, zaprojektowanym dla relaksu i snu. Oddychanie pudełkowe ma równe fazy (4-4-4-4) zaprojektowane z myślą o skupieniu i czujności. Użyj 4-7-8, gdy chcesz się uspokoić; używaj oddychania pudełkowego, gdy musisz zachować koncentrację przed prezentacją lub zadaniem."
+        },
+        "/faq.items.9.question": {
+          "sourceHash": "0afb22857f817c09e045855ea2a1bbab9b08072f2466768e825bc10a41af2f96",
+          "text": "Czy oddychanie 4-7-8 jest tym samym, co oddychanie pudełkowe?"
+        },
+        "/faq.title": {
+          "sourceHash": "e956a9404b467e6b372e082d28cb9d4710af764c2fa5e56a415211e12166be0e",
+          "text": "Najczęstsze pytania"
+        },
+        "/features.adjustable.body": {
+          "sourceHash": "830cc288fd371d55e54a667c49178beb90018b96dd6e655495d60f1634343cfe",
+          "text": "Potraktuj liczby jako punkt wyjścia. Komfort jest na pierwszym miejscu."
+        },
+        "/features.adjustable.title": {
+          "sourceHash": "f141af048be9b108dce6a3b4bfe03bc82020fb26dbdef24cda44beb25aa8e558",
+          "text": "Nastawny"
+        },
+        "/features.noDownload.body": {
+          "sourceHash": "8d514a8068736b5d93e98cd3561b37a6ba040bf9ec4a95f4f891ea5577413c86",
+          "text": "Działa na urządzeniach mobilnych i komputerach stacjonarnych, bez konieczności instalowania czegokolwiek."
+        },
+        "/features.noDownload.title": {
+          "sourceHash": "39c7785835d3c040de600c521e12997cce53887a0305e3ca0e5142e31a288c76",
+          "text": "Bez pobierania"
+        },
+        "/features.windDown.body": {
+          "sourceHash": "85053c075721d955d52a5b9fda6538f14e05f69a14e99952042dc0bfec213454",
+          "text": "Nacisk na wydech często działa uspokajająco przed snem lub po stresie."
+        },
+        "/features.windDown.title": {
+          "sourceHash": "94c0715552f7dc2a53c1a38a4d041e7dcbaad6a001118def73474e2f4730e02d",
+          "text": "Świetne na wyciszenie"
+        },
+        "/footer.about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/footer.aboutAbi": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/footer.app": {
+          "sourceHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+          "text": "Aplikacja"
+        },
+        "/footer.embed": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        },
+        "/footer.guides": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/footer.privacy": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        },
+        "/footer.safety": {
+          "sourceHash": "5acb9b643b12550efe95e3f54858be75919f39aa6d7b6b0ec29132245aa3d947",
+          "text": "Przerwij, jeśli poczujesz zawroty głowy, mrowienie lub ucisk w klatce piersiowej. Wróć do ćwiczenia później, oddychając krócej i swobodniej."
+        },
+        "/footer.techniques": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/hero.eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero.intro": {
+          "sourceHash": "ae9971b495edd58370fa887423719a2da56dada3e3cd3aeba7b42d18876dc928",
+          "text": "Oddychanie 4-7-8 pomaga się wyciszyć. Zrób wdech na 4, wstrzymaj oddech na 7 i zrób wydech na 8. Bezpłatny timer metody dr. Andrew Weila działa w przeglądarce. Skróć fazy, jeśli wolisz łagodniejszy rytm."
+        },
+        "/hero.title": {
+          "sourceHash": "7e22bb96d162307a11867f903b22e0a5404c9382cde0931d607ab2286ec97f6c",
+          "text": "Timer oddechu 4-7-8 online"
+        },
+        "/howTo.description": {
+          "sourceHash": "ae0a8e91b043cd53b93b297b61ee6c6fd46c04ab53423b97c39511abcf4cb828",
+          "text": "Technika oddychania 4-7-8 dr Andrew Weila pozwalająca szybciej zasnąć i uspokoić niepokój. Postępuj zgodnie z tym przewodnikiem krok po kroku."
+        },
+        "/howTo.name": {
+          "sourceHash": "82fa442c44161cf466e6edff7aba304ec79aa609b7175851d28e67c75cc35014",
+          "text": "Jak wykonać 4-7-8 Oddychanie podczas snu"
+        },
+        "/howTo.steps.0.name": {
+          "sourceHash": "0d0651e07bb65785ca881e1fd4cef3ae0fc8d5e7dc3efdf37ab97bb69cb56f0f",
+          "text": "Usiądź wygodnie"
+        },
+        "/howTo.steps.0.text": {
+          "sourceHash": "d4ed41ac018bf6bdb7bf731e775e4d49e7458b1251969784183b7d2b2547375a",
+          "text": "Usiądź lub połóż się w wygodnej pozycji. Przyłóż czubek języka do grzbietu za górnymi przednimi zębami."
+        },
+        "/howTo.steps.1.name": {
+          "sourceHash": "88caa787124d1f4d678cc11718b07eaac469fb0132a83151411d11f88e96866d",
+          "text": "Wykonaj całkowity wydech"
+        },
+        "/howTo.steps.1.text": {
+          "sourceHash": "cec7a79cbd389c968880036658549d93428f903892cd1df54e701ba437fb9f29",
+          "text": "Wykonaj całkowity wydech przez usta, wydając świszczący dźwięk."
+        },
+        "/howTo.steps.2.name": {
+          "sourceHash": "f320adbe95302f1b17c6fdad23ce40670528de85abb9b3a7647531643a809031",
+          "text": "Zrób wdech, licząc do 4"
+        },
+        "/howTo.steps.2.text": {
+          "sourceHash": "10ebe0117e8939152eefe48bf5cede8b8c0ddb70c815a4c09edb0bfb2fc300db",
+          "text": "Zamknij usta i wdychaj spokojnie przez nos, licząc w myślach do 4."
+        },
+        "/howTo.steps.3.name": {
+          "sourceHash": "30215bd73cabf25e99388593c39f5ea119673892b8cb04ca17231b98c965bcbc",
+          "text": "Wstrzymaj oddech, licząc do 7"
+        },
+        "/howTo.steps.3.text": {
+          "sourceHash": "9462f343b2c34f6e1a48b3c231034c8251de5ded8af9b2289f463a8436bb41d8",
+          "text": "Wstrzymaj oddech, licząc do 7. Rozluźnij ciało."
+        },
+        "/howTo.steps.4.name": {
+          "sourceHash": "1b490af1be9a4dd46e56364696e7b3ea23111a9235e98ed6a91d11cfa65aeb8d",
+          "text": "Zrób wydech, licząc do 8"
+        },
+        "/howTo.steps.4.text": {
+          "sourceHash": "e6c1e7abe4ee56aa673eac8ee501784641a9cf0e375cc48a7d69eed857a52b1c",
+          "text": "Wykonaj pełny wydech przez usta, wydając świst, licząc do 8."
+        },
+        "/howTo.steps.5.name": {
+          "sourceHash": "579fa3596492abf4b49cc784756bb2d9c55e6957fa8f441147f076a23df691c9",
+          "text": "Powtórz 4 cykle"
+        },
+        "/howTo.steps.5.text": {
+          "sourceHash": "14ecacaee78e8c03ed27f86280057133658878d0a55a385ebcb08f7e8f1d8dd6",
+          "text": "To jeden cykl. Zacznij od 4 powtórzeń. Z czasem możesz dojść do 8, jeśli ćwiczenie jest dla ciebie wygodne."
+        },
+        "/metadata.description": {
+          "sourceHash": "484f9a156b7052e0c67bdd12cc37cbe713e831f9eb8f49cea68157ae0f979c39",
+          "text": "Bezpłatny timer oddechu 4-7-8 online. Wypróbuj rytm 4-7-8 dr. Andrew Weila, który pomaga się wyciszyć przed snem. Bez aplikacji i bez konta."
+        },
+        "/metadata.imageAlt": {
+          "sourceHash": "e482091028cecbda8f8673875cd2a48cea239fe9f6daff9e8bc07bfd3b041c46",
+          "text": "Bezpłatny internetowy licznik oddechu 4-7-8"
+        },
+        "/metadata.socialDescription": {
+          "sourceHash": "9434a3b5dfb0358eeb02c177d528ce84b4ea95d426ccd59ccc7019a58160b5b1",
+          "text": "Bezpłatny timer oddechu 4-7-8 online. Wypróbuj rytm dr. Weila na sen i lęk, korzystając z animacji w przeglądarce."
+        },
+        "/metadata.socialTitle": {
+          "sourceHash": "4df6176e014a931d8c5f8fa6d2e5a86981ba1550d9b09a1e0f04a069ef337da4",
+          "text": "Bezpłatny timer oddechu 4-7-8 online"
+        },
+        "/metadata.title": {
+          "sourceHash": "e88f0a3c184195ee9d0b27ab7b94bf915aa71c9fbbc007123882f0dff6a46bca",
+          "text": "Timer oddechu 4-7-8 online | Metoda dr. Weila"
+        },
+        "/metadata.twitterDescription": {
+          "sourceHash": "b302fd2f224e5e16d60aff4a1726378b7efa55e877d040da714501eb73e05bd6",
+          "text": "Zegar oddechowy doktora Weila 4-7-8. „Naturalny środek uspokajający” na sen i stany lękowe. Bezpłatnie w twojej przeglądarce. Spróbuj dziś wieczorem."
+        },
+        "/moreApps.body": {
+          "sourceHash": "66301cc452364d5690380d71ff44d9d26f2e5c7a312016433a60c207c58e9330",
+          "text": "Wolisz uporządkowany reset czy stymulację skupioną na HRV? Spróbuj oddychania pudełkowego lub koherentnego oddychania."
+        },
+        "/moreApps.box": {
+          "sourceHash": "359654c2b97a67074f3bc18291c030956e46bc8aa6cff24c1cb727bb5091d6a4",
+          "text": "Aplikacja do oddychania pudełkowego"
+        },
+        "/moreApps.browse": {
+          "sourceHash": "14c2e3548f35758f570975586adfa5c3a0bc003aae9b58503441ee62ff9db05c",
+          "text": "Przeglądaj techniki"
+        },
+        "/moreApps.coherent": {
+          "sourceHash": "699f0a1a14f6b056bc2dfa44210fe7664924f17632ddf579efc748da6cfb4614",
+          "text": "Koherentne oddychanie (HRV)."
+        },
+        "/moreApps.title": {
+          "sourceHash": "f9d4f8101382daa9a1681cc1b0907dc32e90fc31c2bc2c5f35614431644905e2",
+          "text": "Więcej aplikacji do oddychania"
+        },
+        "/moreApps.twoMinute": {
+          "sourceHash": "38ea6f348c65cfc4554ff6af758fcd55a3731384c4d2d6b401adaaf4f1ce01ef",
+          "text": "2-minutowe ćwiczenie oddechowe"
+        },
+        "/quickAnswer.body": {
+          "sourceHash": "c68b8c5b518b0faa9b35a27a56d7b3f1cba290904e713bffdee8baa62ef861c9",
+          "text": "Oddychanie 4-7-8 to technika relaksacyjna. Zrób wdech, licząc do 4, wstrzymaj oddech do 7 i zrób wydech do 8. Długi wydech pobudza układ przywspółczulny, co może ułatwić zasypianie i złagodzić lęk. Wykonaj 4-8 cykli przed snem lub gdy potrzebujesz się wyciszyć."
+        },
+        "/quickAnswer.title": {
+          "sourceHash": "50a40fe2ea6f8d2a6facd771408d3520bc6fdee178908b735421f678ccc2cf0c",
+          "text": "Szybka odpowiedź"
+        },
+        "/settings.anxiety.body": {
+          "sourceHash": "583cdfbc0b09cb5a4bc6d6c46ebbdaadc12e000aa5a496ee44ce0002b057c1b0",
+          "text": "Delikatniej 4-4-6-8 (krótsza pauza), wykonaj 4-6 cykli"
+        },
+        "/settings.anxiety.label": {
+          "sourceHash": "0968ae653efd3920f8c0670f1cfdf56779817635fb0498fea8e6f7ea96ed1305",
+          "text": "Na niepokój:"
+        },
+        "/settings.beginners.body": {
+          "sourceHash": "8d9ff4bd1c1125101f60d84a54616fed517bd9df52b7f8a359916d387b16b7a4",
+          "text": "Zacznij od 2-3-4 i pracuj aż do pełnych obliczeń"
+        },
+        "/settings.beginners.label": {
+          "sourceHash": "7e51c375bc77ec68b65b70e5fe8fb76d59f18e007ce792b180a63f6390994c77",
+          "text": "Dla początkujących:"
+        },
+        "/settings.instructions": {
+          "sourceHash": "7846f1a30ddf9ac26df32dc88ccfeb58697cf61f3b4cd585aba618deab38b91a",
+          "text": "Instrukcje krok po kroku →"
+        },
+        "/settings.intro": {
+          "sourceHash": "900f8f3bd08c8b7055b367a2f77a29109db3bbdd7a1db3b9545a0aebf879af00",
+          "text": "Wybierz swój cel i odpowiednio dostosuj timer:"
+        },
+        "/settings.lightHeaded.body": {
+          "sourceHash": "c79ed5051012f991d454040a1c442e6bc1446e8e1d74910e293b3ce75d805181",
+          "text": "Pomiń wstrzymanie oddechu. Zrób wdech na 4 i wydech na 8."
+        },
+        "/settings.lightHeaded.label": {
+          "sourceHash": "f932180a12395fd7d8c051bf6793f80a0412d18a3faef5f798e326dcb999544b",
+          "text": "Jeśli masz oszołomienie:"
+        },
+        "/settings.sleep.body": {
+          "sourceHash": "1a8ae1e82f1a8fdaa33ec36597b1ce408fd0d44934975318e539e9b1e5e8f284",
+          "text": "Klasyczny 4-7-8, wykonaj 6-8 cykli w łóżku przy wyłączonym świetle"
+        },
+        "/settings.sleep.label": {
+          "sourceHash": "eb9775417ffaf60976979c73ff0eebb725fb46127df646c85cff19913d4738ac",
+          "text": "Na sen:"
+        },
+        "/settings.title": {
+          "sourceHash": "af399491d76575ab4662b72abb7b2941e95f83cce8eb5fa7d5f10d62fee2023c",
+          "text": "Najlepsze ustawienia timera 4-7-8"
+        },
+        "/start.body": {
+          "sourceHash": "ee2b31a84a04471a9562aac9dd71916b2a01ad94ce386d480c97fb66203550ab",
+          "text": "Naciśnij Start i oddychaj w rytmie animacji. Możesz zmienić tempo oraz włączyć dźwięk lub wibracje."
+        },
+        "/start.fullApp": {
+          "sourceHash": "5073f7042008340bc8b18396f56f04cc8200ef423fbafb916f34a1ba7772cd0c",
+          "text": "Zobacz pełną aplikację"
+        },
+        "/start.openTimer": {
+          "sourceHash": "a637054d5be5b61b82a316894455530bf2da87447eb4c806c8db0f9331381f32",
+          "text": "Otwórz timer 4-7-8"
+        },
+        "/start.title": {
+          "sourceHash": "4e81c297f5e41f36540d1eb4747418875b63e34e813c1ff3bb835b3d89a89304",
+          "text": "Uruchom minutnik"
+        },
+        "/techniques.belly.body": {
+          "sourceHash": "5e758d186403efe6287b9e420fe579fa856a3cbdab906a4bc7223040b558feb5",
+          "text": "Podstawowe oddychanie przeponowe dla początkujących."
+        },
+        "/techniques.belly.title": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Oddychanie przeponowe"
+        },
+        "/techniques.buteyko.body": {
+          "sourceHash": "d0a935e71e833f526e228a43d0e38097f1c54a6f6f3e2c1871ab3457e9d81fa1",
+          "text": "Lekkie oddychanie przez nos w celu ograniczenia nadmiernego oddychania."
+        },
+        "/techniques.buteyko.title": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Metoda Butejki"
+        },
+        "/techniques.practice": {
+          "sourceHash": "aaefeb15dba1049f9e232401aa1729aa5582328b239ed15f7bdec1bd5cdf3c26",
+          "text": "Ćwicz →"
+        },
+        "/techniques.pursedLip.body": {
+          "sourceHash": "2d8b3710c9bf185d7bf0b7b90fcddeb4ca3c44a7a5233105adf9579a1b1d1a85",
+          "text": "Tempo skupione na wydechu złagodzi duszność i uspokoi ciało."
+        },
+        "/techniques.pursedLip.title": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Oddychanie przez zaciśnięte usta"
+        },
+        "/techniques.title": {
+          "sourceHash": "793086ec30e1fe4916451c47a0c9ecc76b1d63d8d65b709b03d70e60148b99a6",
+          "text": "Poznaj więcej technik"
+        },
+        "/techniques.ujjayi.body": {
+          "sourceHash": "8f62f9910495d3daf9e81773139a679e519d870dc1900879ed5900466b428959",
+          "text": "Oddech przyjazny jodze, zapewniający stałą koncentrację i spokój."
+        },
+        "/techniques.ujjayi.title": {
+          "sourceHash": "2b091f864c5ac2e61e584394ff747e4887567076def4301ddb2b7c8f7c05bda9",
+          "text": "Oddech Ujjayi (oddech oceanu)"
+        },
+        "/updated": {
+          "sourceHash": "4e265182be79ce4d00e5a05399448dc7da14b8d2526df7283ee3f10b913437ff",
+          "text": "Ostatnia aktualizacja: 3 lutego 2026 r."
+        },
+        "/useCases.anxiety.body": {
+          "sourceHash": "79f7ae0d953fe59d129be1ccd75a257a6d25cb21343d8b91e82f858e1f87ec7a",
+          "text": "Uspokój niespokojne myśli oddychaniem skupionym na wydechu"
+        },
+        "/useCases.anxiety.title": {
+          "sourceHash": "324af3a7f1b77322470f4e5be00928e27075415a7baf6172996a4906ec9e9d00",
+          "text": "Łagodzenie lęku"
+        },
+        "/useCases.bloodPressure.body": {
+          "sourceHash": "4e2430556c7a6e44ba9b616125081917147091c2366d616e95fcb3e98c18e5b5",
+          "text": "Naturalnie wspieraj zdrowe ciśnienie krwi poprzez powolne oddychanie"
+        },
+        "/useCases.bloodPressure.title": {
+          "sourceHash": "bfb5a87caf0658458b4c1cf99b9095a6cd07f1cf1f73eb677da0a148d851fd48",
+          "text": "Oddychanie a ciśnienie krwi"
+        },
+        "/useCases.learnMore": {
+          "sourceHash": "08e017eaa70ff69626a5eed317009befdc54a341564429e4aecf62c785c14475",
+          "text": "Dowiedz się więcej →"
+        },
+        "/useCases.running.body": {
+          "sourceHash": "948c185e429bbbf12d6829e7056250e975c81362c58700a3ce3a1ea65dfa76b2",
+          "text": "Jak wrócić do spokojnego oddechu między odcinkami biegu i co zrobić, gdy złapie cię kolka"
+        },
+        "/useCases.running.title": {
+          "sourceHash": "cfeddef8f4673d09d26221c147eef6c6e4b7daabe397d3c04f209c7b811a11ba",
+          "text": "Uruchomienie odzyskiwania"
+        },
+        "/useCases.sleep.body": {
+          "sourceHash": "d6027e6913fd6c27a5c794badfb868e9e6121a6ba28d2b9edcdfe92fb6f6a61c",
+          "text": "Szybciej zasypiaj dzięki technice „naturalnego środka uspokajającego”."
+        },
+        "/useCases.sleep.title": {
+          "sourceHash": "51260d7955bf85e8ef105f95e18488a281a112486c2db126dc8ef5796fff9a05",
+          "text": "Lepszy sen"
+        },
+        "/useCases.title": {
+          "sourceHash": "59d9b0677baf7f4ba4d8421daeba7c457a582292fdf2e5cce8aed7b1dc62f54b",
+          "text": "Skorzystaj z przewodników po przypadkach"
+        }
+      }
+    },
+    "about": {
+      "page": {
+        "/metadata/title": {
+          "sourceHash": "4e5bdc7a82d56e9d41f3322188b414d7d000d2c84dc590a2de5e34f903696b40",
+          "text": "O serwisie Deep Breathing Exercises"
+        },
+        "/metadata/description": {
+          "sourceHash": "93bb27df89b79bc28aea5d1f077f2aeb30a20dd89206bed68114b446c8470f43",
+          "text": "Dowiedz się więcej o serwisie Deep Breathing Exercises. Znajdziesz tu bezpłatny wizualizator i poradniki o oddechu na wyciszenie, koncentrację i sen."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "4e5bdc7a82d56e9d41f3322188b414d7d000d2c84dc590a2de5e34f903696b40",
+          "text": "O serwisie Deep Breathing Exercises"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "8c14c5260b193e5b3041742bb7897a9890dafa81048876be47874ec9a8275b83",
+          "text": "Bezpłatny wizualizator oddechu i oparte na dowodach przewodniki dotyczące spokoju, skupienia i snu."
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb/about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero/title": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie Deep Breathing Exercises"
+        },
+        "/hero/intro": {
+          "sourceHash": "4df1e5ffc7a9ec418a51ece4284ed2b953aa6d114117311f40a1dc894a05ebd2",
+          "text": "Deep Breathing Exercises to bezpłatny wizualizator oddechu i poradniki oparte na badaniach. Znajdziesz tu ćwiczenia na wyciszenie, koncentrację i sen."
+        },
+        "/sections/whatThisIs/title": {
+          "sourceHash": "45d2766ee5185ecfb83b45703036241b2b0c6f3179bedc35a00c7840db113f91",
+          "text": "Na czym polega ta technika?"
+        },
+        "/sections/whatThisIs/beforeLink": {
+          "sourceHash": "145849d9ba9a904e6c80080845ce8a61d629d3b465f10bca557a565e4ca9be05",
+          "text": "Na tej stronie znajdziesz proste sesje z prowadzeniem (oddychanie pudełkowe, 4-7-8, koherentne oddychanie na trening HRV i "
+        },
+        "/sections/whatThisIs/linkLabel": {
+          "sourceHash": "ec8a87cabc64dfd35ece09c1cedc37be17e9011e0b96c75cf6a4303cacd4287d",
+          "text": "westchnienie fizjologiczne"
+        },
+        "/sections/whatThisIs/afterLink": {
+          "sourceHash": "188572b4489bbb44d3ccc50dacb166b84f39315856cb86b7a53de87bdfd63276",
+          "text": ") oraz krótkie poradniki o tym, kiedy stosować każdą technikę."
+        },
+        "/sections/disclaimer/title": {
+          "sourceHash": "9769bf0bd09cf648af091f18fac206c8bbc8a02ef72a31270e4b71defcc5369d",
+          "text": "Ćwiczenia a opieka medyczna"
+        },
+        "/sections/disclaimer/body": {
+          "sourceHash": "380dc60794d500ef9433d20540f9c7001572fd9bc4ceb5b69a24b18d106c5ad5",
+          "text": "Ćwiczenia nie zastępują leczenia. Jeśli masz chorobę układu krążenia lub oddechowego, jesteś w ciąży albo zdarza ci się mdleć, oddychaj spokojnie, unikaj długiego wstrzymywania oddechu i poproś o indywidualną poradę medyczną."
+        },
+        "/sections/whoBuilt/title": {
+          "sourceHash": "53a097715029ef58b85621dda354e6e9ad80298dc498e0fa1f8e166357d4146c",
+          "text": "Kto to zbudował"
+        },
+        "/sections/whoBuilt/beforeLink": {
+          "sourceHash": "d1913f8c900bb968945235e491e2cfe4c7f7644c9cd217ecbf8511841d8b9c32",
+          "text": "Za Deep Breathing Exercises stoi "
+        },
+        "/sections/whoBuilt/linkLabel": {
+          "sourceHash": "2d6040623d71ef93da49a7faf035ccbb84481b58935f7618b6114af9760a4b7f",
+          "text": "Abi Abiassi"
+        },
+        "/sections/whoBuilt/afterLink": {
+          "sourceHash": "666cf2ceeef2a41e27e9741a3d10b61fbd4eafea220bd510d6a32dbdc46d23de",
+          "text": ", osoba zajmująca się fotografią i praktyką oddechową. Wizualizator jest bezpłatny i obejmuje techniki stosowane przez Abi na co dzień."
+        },
+        "/sections/editorial/title": {
+          "sourceHash": "ebf8d1090289230451e1604d4ac110bfca5c6b7c08611d075d93c2642bc93971",
+          "text": "Podejście redakcyjne"
+        },
+        "/sections/editorial/body": {
+          "sourceHash": "95e3a713e6b7ca88fbf0c58f8ee4e5a8e426f149e4118048dcf2524f4ac1b515",
+          "text": "Każda strona poświęcona technice zawiera nazwę praktyka lub tradycji, z której pochodzi, zawiera łącza do recenzowanych badań, na których opierają się twierdzenia, oraz datę ostatniej aktualizacji. Mówimy to tam, gdzie dowody są słabe."
+        },
+        "/sections/editorial/linkLabel": {
+          "sourceHash": "1a3ae26b53e8e30cf238a24857fedb19635a732c6d553c41209959f659c70642",
+          "text": "Przeczytaj naszą politykę redakcyjną →"
+        },
+        "/sections/links/title": {
+          "sourceHash": "9024c197d84940e47ff6aa631b7711c4cbff4e7fb2fe1a574a3592b662983a0d",
+          "text": "Spinki do mankietów"
+        },
+        "/sections/links/breathingTechniques": {
+          "sourceHash": "aa8d5009270cd133de98cd5fb5cd204b71d9b09f5d3b1465b7d706d851aca7f3",
+          "text": "Techniki oddychania"
+        },
+        "/sections/links/guidesByGoal": {
+          "sourceHash": "917fc94616737844a25f53629d69f15f9543d0dd976a656b348c5539517415ec",
+          "text": "Prowadzą według celu"
+        },
+        "/sections/links/aboutAbi": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/sections/links/editorialPolicy": {
+          "sourceHash": "3cd1d6ea2c12ccea8d702ef78f778c4606e55ab7600e326084ef2cb5ac637da0",
+          "text": "Polityka redakcyjna"
+        },
+        "/sections/links/privacy": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        },
+        "/sections/credits/title": {
+          "sourceHash": "374cd9d220fbeb7a793416ff812502e11f49c06070d2e730676daccd2b6a6b87",
+          "text": "Stworzony przez"
+        },
+        "/sections/credits/abiassi": {
+          "sourceHash": "19ebecf85239d19c75a1d5dc737d9afe820568f4a950a3b26e85d00c93261931",
+          "text": "Abiassi"
+        },
+        "/sections/credits/darkmatter": {
+          "sourceHash": "4084b4a488ba601556c54353bdd34f4cb96929fd8bcf5674edec597640ac982d",
+          "text": "Amorima Abiassi Ferreiry"
+        }
+      }
+    },
+    "trust-pages": {
+      "abi": {
+        "/metadata/title": {
+          "sourceHash": "459b6af22548e8ca4de62ded9d3935b30f375624aa2ed4ab342ab84bce17ed99",
+          "text": "Abi Abiassi, twórca Deep Breathing Exercises"
+        },
+        "/metadata/description": {
+          "sourceHash": "6d0d18a3a3c3ce01c60440ecc7023dd46ce2bba6e3d54c207bc3b5ffd8ff3cbd",
+          "text": "Abi Abiassi, twórca Deep Breathing Exercises, udostępnił bezpłatny wizualizator technik, z których korzysta na co dzień. Zajmuje się też fotografią."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "459b6af22548e8ca4de62ded9d3935b30f375624aa2ed4ab342ab84bce17ed99",
+          "text": "Abi Abiassi, twórca Deep Breathing Exercises"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "d409a1d525aeedd79be2ce2367828863f3482e4685918f15251848ed72f9da4a",
+          "text": "Stworzyłem tę witrynę jako darmowy wizualizator technik oddechowych, których używam na co dzień. Fotograf, założyciel."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "1d323350e356bd49ffefb7bcc88947e62b509da11909f67bd54667e819bc0299",
+          "text": "Abi Abiassi"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "2d71c97689fd1b7abd7a3625374c24806685ac83daad71c223060059e6a6583c",
+          "text": "Stworzyłem tę witrynę jako darmowy wizualizator technik oddechowych, których używam na co dzień."
+        },
+        "/hero/imageAlt": {
+          "sourceHash": "2d6040623d71ef93da49a7faf035ccbb84481b58935f7618b6114af9760a4b7f",
+          "text": "Abi Abiassi"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero/title": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "Abi Abiassi, twórca Deep Breathing Exercises"
+        },
+        "/hero/intro": {
+          "sourceHash": "36506f562a7147259ac3a53eb78c205db54187e581f61813be4534bf50bc8ea2",
+          "text": "Zajmuję się fotografią. Ta strona powstała, by udostępnić techniki oddechowe, z których korzystam na co dzień."
+        },
+        "/story/family": {
+          "sourceHash": "84d18c4859bf3e7a43afd27c85953cc2c591a6e4a89f890ad43d9940efe1f689",
+          "text": "Medytacja była obecna w moim domu od dziecka. Świadoma praktyka oddechowa przyszła później. Z czasem okazało się, jak bardzo pomaga mi na co dzień. Z tych ćwiczeń korzystam też w pracy fotograficznej."
+        },
+        "/story/visualizer": {
+          "sourceHash": "831be4dbbe61a0e7b69c0ab093309f55a3d5086f6eec472d6b84692f75b90124",
+          "text": "Zacząłem je szukać i opracowywać dla siebie strukturę, i pomyślałem, że wizualizator, który poprowadzi cię przez którykolwiek z nich, będzie bardziej przydatny niż przedzieranie się przez niekończące się filmy na YouTube i niezbyt przejrzyste strony internetowe."
+        },
+        "/story/hope": {
+          "sourceHash": "7d7d45c47c6346b81a0da3904892faaee09a3bfa9e4495e724f6793ee7e5ca35",
+          "text": "Mam nadzieję, że ta strona będzie dla ciebie równie przydatna, jak dla mnie."
+        },
+        "/elsewhere/title": {
+          "sourceHash": "7b2afac3622b2e54332987af76e9187bf7e0ffc5c6de3e204c1c513d2b5d706a",
+          "text": "Znajdź mnie gdzie indziej"
+        },
+        "/elsewhere/personalSite": {
+          "sourceHash": "50eddafef34dd85ba287c2c764480fd8f68f55798737693401b0198da999904f",
+          "text": "abiassi.com (moja osobista strona, niezależna od tego projektu) →"
+        },
+        "/elsewhere/linkedin": {
+          "sourceHash": "76249a9c099e37b652bdb28cdef7c9af0248e096ebe64b3ee5ae87a1ed0f8f16",
+          "text": "LinkedIn →"
+        },
+        "/elsewhere/twitter": {
+          "sourceHash": "f07896448d868cdff8d00006e2ab130e74291238ab2d4d20d02b04361d6e8cb2",
+          "text": "X / Twitter (@abiassi_) →"
+        },
+        "/methodology/title": {
+          "sourceHash": "f26d07e6b71e42596791a241e24179315c0f6e256b19a911328c05ca97f4a6a1",
+          "text": "Metodologia"
+        },
+        "/methodology/intro": {
+          "sourceHash": "af3ddd6169cab587fc80ffe1333ac007307aea1e3a9cdae91e774ac4eae7ea1e",
+          "text": "Każda technika w witrynie przechodzi ten sam proces badawczy, w tej kolejności."
+        },
+        "/methodology/steps/coverage/title": {
+          "sourceHash": "ce2fb5a9491d0193fb5434183666b6279a640f40a2d01acb72a255aa6886a4e2",
+          "text": "Wybierz, co chcesz pokryć."
+        },
+        "/methodology/steps/coverage/body": {
+          "sourceHash": "8e1bd5934c992a85d12b2ace4bd9d52acdde00051a74dc1917228f475ffdf3bf",
+          "text": "Opisuję techniki, których ludzie szukają i używają: oddychanie pudełkowe, 4-7-8, koherentne oddychanie, westchnienie fizjologiczne, metodę Wima Hofa, odmiany pranajamy oraz techniki związane z POChP, takie jak oddychanie przez zaciśnięte usta i metoda Butejki. Piszę również o zastosowaniach, m.in. w kontekście lęku, snu, koncentracji i ciśnienia krwi."
+        },
+        "/methodology/steps/lineage/title": {
+          "sourceHash": "bcbac4fe9747440fa52c09574027b6f783d66c8d5470816bded9f64e33d78102",
+          "text": "Źródło pochodzenia."
+        },
+        "/methodology/steps/lineage/beforeBook": {
+          "sourceHash": "344f1a442a427fd316bd38cb14a94e155043c939b106a05c6e5b51af4d25b3ca",
+          "text": "Sprawdzam pochodzenie technik. Oddychanie pudełkowe spopularyzował Mark Divine, 4-7-8 Andrew Weil, a za metodą Wima Hofa i metodą Butejki stoją odpowiednio Wim Hof i Konstantin Butejko. W przypadku starszych praktyk jogi wskazuję najwcześniejsze znane źródło (pochodzący z 15. wieku tekst"
+        },
+        "/methodology/steps/lineage/bookTitle": {
+          "sourceHash": "b5b49fb36450b7864fe8153b414083bb4cf65ea671cf63d05ba1abbd4d5a762d",
+          "text": "Hatha Joga Pradipika"
+        },
+        "/methodology/steps/lineage/afterBook": {
+          "sourceHash": "b3efb991c2957cd90df5bc16c5b81f16b4bd389338e7e95dd7ed57296bc4c4f5",
+          "text": "opisujący Nadi Shodhana i Kapalabhati). Jeśli technika nie ma jednego twórcy, jak oddychanie przez zaciśnięte usta czy oddychanie przeponowe, piszę o tym wprost."
+        },
+        "/methodology/steps/research/title": {
+          "sourceHash": "02c1f82f7feda833d1bec676a755205d90406616e47d5d7f32fc622b1b579ccd",
+          "text": "Znajdź badania."
+        },
+        "/methodology/steps/research/body": {
+          "sourceHash": "98f103b64c96d5965454ef087965d0c1021fa2d35731048dbe04626e5be4597c",
+          "text": "PubMed, rejestry DOI, Cochrane. Przeglądy systematyczne i RCT przewyższają pojedyncze badania. Praca nad mechanizmami, zwłaszcza badania na myszach, jest określana jako taka, aby nie można jej było pomylić z dowodem klinicznym."
+        },
+        "/methodology/steps/verification/title": {
+          "sourceHash": "b89c97b8aa7f4b15b95373a6d0cfdc8fd55832339f465509d9e87e972e77f361",
+          "text": "Zweryfikuj wszystko."
+        },
+        "/methodology/steps/verification/body": {
+          "sourceHash": "7bfbbed8e9fb431e04ed4ff6354cfa93ca4134bcc219b97b7577983fc64a56fd",
+          "text": "Każdy adres URL cytatu jest pobierany i potwierdzany przed wysyłką. Jeżeli badanie jest płatne, link prowadzi do bezpłatnej wersji PubMed Central."
+        },
+        "/methodology/steps/evidence/title": {
+          "sourceHash": "e2f6af5d9bc3b769e2a6cb8d4d77ff54491b66f518b57ac56822e1e89a474c65",
+          "text": "Dopasuj język do dowodów."
+        },
+        "/methodology/steps/evidence/body": {
+          "sourceHash": "aaf9508944767b880cf922ac1955dd51d82784d17a588c0bcf529145a23442f9",
+          "text": "Mocne dowody są podawane bezpośrednio. Mniejsze badania otrzymują „sugestie badawcze”. Słabe, kwestionowane lub zerowe ustalenia są wypowiadane na głos. Metoda Wima Hofa nie działa lepiej niż powolne oddychanie dla poprawy nastroju. Zwężenie gardła Ujjayi w rzeczywistości nie jest lepsze niż zwykłe powolne oddychanie przy barorefleksie."
+        },
+        "/methodology/steps/sources/title": {
+          "sourceHash": "ee70a01058f711b2b9a4c59ada6da59375c5f1ea7b258e7393b0e5056fdd416d",
+          "text": "Umieść źródła tam, gdzie możesz z nich skorzystać."
+        },
+        "/methodology/steps/sources/body": {
+          "sourceHash": "9abac2b14609e85b79f3568c56f04d12da7b1d2212dffbcaeabdb6772acf392d",
+          "text": "Od jednego do trzech recenzowanych linków na stronę, zawierających hiperłącza do konkretnego twierdzenia. Brak numerowanych przypisów. Brak list referencyjnych na końcu artykułu. Kliknij frazę i przejdź do badania."
+        },
+        "/methodology/disclaimer": {
+          "sourceHash": "9799ffc3e1d98370819d21f66e1c65bdd487d7da1db0426b8a9944bbc2515b8a",
+          "text": "Nie mam kwalifikacji medycznych. Jeśli masz problemy zdrowotne, skonsultuj się z lekarzem przed rozpoczęciem nowej praktyki oddechowej."
+        },
+        "/methodology/policyLink": {
+          "sourceHash": "098e7dc76f90bedc813126a179e6eefb50fbf72aa9e8ca1bf0352a11511bf60a",
+          "text": "Przeczytaj pełną politykę redakcyjną →"
+        },
+        "/contact/title": {
+          "sourceHash": "115e410f01dc4013592a3d977a603094c0ed4e5e8ec8b31d18332b340edd3a1e",
+          "text": "Skontaktuj się"
+        },
+        "/contact/beforeEmail": {
+          "sourceHash": "27960a3d7e7a3ee9b1cc0b003e8d0761aba5fa6a9bfa7dbf359520f93de35bb2",
+          "text": "Znalazłeś błąd? Masz prośbę o dodanie funkcji? Wyślij mi wiadomość na adres"
+        },
+        "/contact/afterEmail": {
+          "sourceHash": "20dc2043332bb8d0152b460f4b613088a131f26a5869fd824c260e797e645d60",
+          "text": ". To idzie prosto do mnie."
+        },
+        "/footer/about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/footer/editorialPolicy": {
+          "sourceHash": "3cd1d6ea2c12ccea8d702ef78f778c4606e55ab7600e326084ef2cb5ac637da0",
+          "text": "Polityka redakcyjna"
+        },
+        "/footer/techniques": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/footer/guides": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/footer/embed": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        },
+        "/footer/privacy": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        }
+      },
+      "editorialPolicy": {
+        "/metadata/title": {
+          "sourceHash": "8ca03ce1a27547b4aa15ea3c137da869e5e2267c3989d074d74a032017e5b349",
+          "text": "Zasady redakcyjne Deep Breathing Exercises"
+        },
+        "/metadata/description": {
+          "sourceHash": "763542ab58536b5b6dc70176574c1ea30a0fc54de0c1e2a7052d2c943dbce958",
+          "text": "Zasady redakcyjne Deep Breathing Exercises opisują, jak tworzymy i aktualizujemy poradniki, wskazujemy pochodzenie technik i oceniamy badania."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "147c22d92ad46710c55d5683002d81929e28518ecca77106a9e2b4505ee6d3fa",
+          "text": "Nasza polityka redakcyjna"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "2a8842f507d9885a1a3c23f2321645b2978b6cd5a3e20b325d28cb2329b1260f",
+          "text": "Jak badamy, piszemy i aktualizujemy nasze przewodniki po technikach oddechowych. Podawanie pochodzenia, recenzowane cytaty i uczciwe kadrowanie."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "147c22d92ad46710c55d5683002d81929e28518ecca77106a9e2b4505ee6d3fa",
+          "text": "Nasza polityka redakcyjna"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "cfa609fbd6465c04be6093fa395714cb47a49cd441fd0970ee4ef68f703df939",
+          "text": "Jak badamy, piszemy i aktualizujemy nasze przewodniki po technikach oddechowych."
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "72b70ae3032dfe31f3573e22e9782e8d35ebb1d03a2c4b3bfa247cbdfe3551dc",
+          "text": "O serwisie"
+        },
+        "/hero/title": {
+          "sourceHash": "8dc4bd2e648148833d7526d251f0a3f94ba7db29a5be560e364b66b0862d392f",
+          "text": "Zasady redakcyjne Deep Breathing Exercises"
+        },
+        "/hero/intro": {
+          "sourceHash": "cfa609fbd6465c04be6093fa395714cb47a49cd441fd0970ee4ef68f703df939",
+          "text": "Jak badamy, piszemy i aktualizujemy nasze przewodniki po technikach oddechowych."
+        },
+        "/hero/lastUpdated": {
+          "sourceHash": "554b735e824d8ccc51c7b2754cd3c0e87fc55065279b4f81b7d5c21d5db958a2",
+          "text": "Ostatnia aktualizacja: 6 maja 2026 r."
+        },
+        "/content/whatSiteIs/title": {
+          "sourceHash": "9adc0dac1ccc7af236f8f59290528bb031c3e471d84e84e25877e926df9faef3",
+          "text": "Czym jest ta strona"
+        },
+        "/content/whatSiteIs/beforeAbi": {
+          "sourceHash": "a164fb2ec623dfacdd968e99d76f94e445fc8c2e73ec497552171f7b37631ae4",
+          "text": "Deep Breathing Exercises to bezpłatny, interaktywny wizualizator technik oddechowych. Za jego powstaniem stoi"
+        },
+        "/content/whatSiteIs/abiName": {
+          "sourceHash": "2d6040623d71ef93da49a7faf035ccbb84481b58935f7618b6114af9760a4b7f",
+          "text": "Abi Abiassi"
+        },
+        "/content/whatSiteIs/afterAbi": {
+          "sourceHash": "06d085a244ad67c30150240cdb3d3e255e53e9553ae71d0a1db1c37a1339a8de",
+          "text": "jako sposób na ćwiczenie technik, których używa na co dzień. Jest to produkt wellness i oddechowy, a nie strona medyczna. Nie jesteśmy klinicystami. Nie ma tutaj mowy o diagnozie ani planie leczenia."
+        },
+        "/content/attribution/title": {
+          "sourceHash": "88aa6f98a8b8c20b28ad3499d587bbf6758caf10e8df436792c559eac5096bd0",
+          "text": "Jak przypisujemy techniki"
+        },
+        "/content/attribution/originators": {
+          "sourceHash": "9f7e60d7ac13f95df835eebe92999e67a5d3d6d162cbdbfa8163c12f50332cb7",
+          "text": "Przy każdej technice wskazujemy osobę, która ją opracowała lub spopularyzowała, albo tradycję, z której się wywodzi. Przy oddychaniu pudełkowym opisujemy rolę Marka Divine’a, przy 4-7-8 dr. Andrew Weila, a przy metodzie Wima Hofa samego Wima Hofa. Nadi Shodhana i Kapalabhati wywodzą się z hatha jogi. Jeśli technika nie ma jednego twórcy, jak oddychanie przez zaciśnięte usta czy oddychanie przeponowe, piszemy o tym wprost."
+        },
+        "/content/attribution/longerLineage": {
+          "sourceHash": "3201e48f5bb396d6552bc7ee6c0c91433befe388efad7fc8442e38e73ce412f8",
+          "text": "Tam, gdzie popularne sformułowanie jest zbyt uproszczone (np. Oddychanie pudełkowe jest starsze niż stowarzyszenie Navy SEAL), zamiast powtarzać legendę, ujawniamy dłuższy rodowód."
+        },
+        "/content/citations/title": {
+          "sourceHash": "6231eea8a90dcbbfd2f83056c0e1a6a700e963364c8f9e21bdea5d727628cb06",
+          "text": "Jak powołujemy się na badania"
+        },
+        "/content/citations/intro": {
+          "sourceHash": "b5ad2d44199304ef301577b61258079024a7cda545c9166febf24be2569910e3",
+          "text": "Tam, gdzie twierdzenie jest mocne, łączymy się z nim. Stosujemy lekki styl hiperłączy: od jednego do trzech recenzowanych cytatów na stronę, zakotwiczonych w konkretnym wyrażeniu wspieranym przez badanie. Nie używamy gęsto ponumerowanych przypisów ani list referencyjnych na końcach artykułów."
+        },
+        "/content/citations/priorityIntro": {
+          "sourceHash": "700aab5a2c232381d26768b450e04f23c3b3636e3415e16c1cdf7f0bbf1c753e",
+          "text": "Źródła, które traktujemy priorytetowo, w kolejności:"
+        },
+        "/content/citations/priorities/reviews/title": {
+          "sourceHash": "9e44ee784d4d1e73b9d3edbd6e15737087596a0304ad7a5e82c532398590680c",
+          "text": "Przeglądy systematyczne i metaanalizy"
+        },
+        "/content/citations/priorities/reviews/body": {
+          "sourceHash": "e0729c688b52c2fa2dd4df5fb86db6fa08adf40c2fa74bf27f4825458c2891e4",
+          "text": "z czasopism indeksowanych w PubMed (Cochrane, Frontiers, JAMA, Nature, Science)."
+        },
+        "/content/citations/priorities/trials/title": {
+          "sourceHash": "36911ef5d4c6fc479eac0f03d79dd2b6d3ed3a612118089fd7df21e0eb9e0ca3",
+          "text": "Randomizowane badania kontrolowane"
+        },
+        "/content/citations/priorities/trials/body": {
+          "sourceHash": "423efbd5c7bcef4634fda1101bd7362f7bd7076596231649d07cd4d7a11e53c8",
+          "text": "z odpowiednią wielkością próby i aktywnymi kontrolami."
+        },
+        "/content/citations/priorities/mechanisms/title": {
+          "sourceHash": "c8ccb1747e2af56f8f7605975f2f96f2a956427b2c87b44e87e590ea21479b6d",
+          "text": "Badania mechanizmu"
+        },
+        "/content/citations/priorities/mechanisms/body": {
+          "sourceHash": "c2bcea4faec9491475a2ede21cde0119ee2702507101c2d17a96394a0ca89c5c",
+          "text": "wyjaśniające, dlaczego dana technika działa fizjologicznie, wyraźnie oznaczone, jeśli pochodzą z modeli zwierzęcych."
+        },
+        "/content/citations/priorities/practitioners/title": {
+          "sourceHash": "c692c50a01be83d94afdf5d879fad2501fc30c24ec2f548d5690edc58264fef1",
+          "text": "Źródła praktyków"
+        },
+        "/content/citations/priorities/practitioners/body": {
+          "sourceHash": "e0edb38d43e3833d10fb7516841dc9eb436445572cc629367c9e0fa0d6e747b4",
+          "text": "(własny tekst twórcy) w celu uznania, a nie jako dowód skuteczności."
+        },
+        "/content/claims/title": {
+          "sourceHash": "af3931d5660e99f1893230d667925eee9877311680bdfe1800662a73ec9093fe",
+          "text": "Jak formułujemy roszczenia"
+        },
+        "/content/claims/evidence": {
+          "sourceHash": "74175c395714f0c6c2c3657976d6723c60494fe3c99f66d1bfbfe661279ab66a",
+          "text": "Staramy się dopasować siłę języka do siły dowodów. Jeśli metaanaliza potwierdza to twierdzenie, mówimy to. Jeśli tylko jedno małe badanie RCT to potwierdza, zabezpieczamy się za pomocą „badań sugeruje” lub „może pomóc”."
+        },
+        "/content/claims/scrutiny": {
+          "sourceHash": "e20700de2db9558e38380341012753f44fa7be3f7f3f2458c4bf84a42c71ea4c",
+          "text": "Niektóre popularne twierdzenia o praktyce oddechowej nie znajdują potwierdzenia w badaniach. Jeśli dowody są słabe lub budzą spory, piszemy o tym nawet w przypadku powszechnie polecanych technik."
+        },
+        "/content/exclusions/title": {
+          "sourceHash": "0a6f586dd9c9e0554091bde8f04e8062e18f1a4ee61a1b7a6d76afb9a1c8e617",
+          "text": "Czego nie robimy"
+        },
+        "/content/exclusions/diagnoses": {
+          "sourceHash": "5766c2baff90c129bbe58f5ba27236edb0f24604f1329a124a37bce4cba8924f",
+          "text": "Nie przedstawiamy diagnoz medycznych ani zaleceń dotyczących leczenia."
+        },
+        "/content/exclusions/cures": {
+          "sourceHash": "aeb6c9bf0f38d68e4343128bb0655d94d8145ab0b78ae49cf4b002674b677d9c",
+          "text": "Nie twierdzimy, że techniki oddechowe leczą choroby lub zastępują leczenie."
+        },
+        "/content/exclusions/credentials": {
+          "sourceHash": "cd269beab3260e5c7a3a2cad205ff9b3d082a755b0521ec3dda4da829ced7148",
+          "text": "Nie fałszujemy danych uwierzytelniających ani nie wyświetlamy informacji „przebadany przez lekarza”, których kopii zapasowej nie możemy wykonać."
+        },
+        "/content/exclusions/overstatement": {
+          "sourceHash": "7decebe5dc76973c52335cb10454f4ebe9cbbb349a6f939ae1dcae3d2302fbe1",
+          "text": "Nie zawyżamy wyników badań ani nie przedstawiamy wstępnych badań jako ustalonego faktu."
+        },
+        "/content/updates/title": {
+          "sourceHash": "56cda10f55394aba57dcb8d7fe35a93054d830f16eb4ee0a70eab6ab2ffe677a",
+          "text": "Aktualizacje i poprawki"
+        },
+        "/content/updates/beforeEmail": {
+          "sourceHash": "159fb78e7590ce63c6ac8cf634819ace83b4eb816ba2523757daa4d3a0a8b97d",
+          "text": "Na każdej stronie techniki wyświetlana jest data „ostatniej aktualizacji”. Ponownie przeglądamy strony, gdy pojawią się nowe badania lub gdy czytelnicy zgłoszą problem. Jeśli zauważysz błąd, wyślij wiadomość na adres"
+        },
+        "/content/updates/afterEmail": {
+          "sourceHash": "cc2cf02968a1381b5952ae2d4d561756964f7eaffc91493697937b507d732e45",
+          "text": ". Poprawki trafiają bezpośrednio do Abi."
+        },
+        "/content/whoBuilt/title": {
+          "sourceHash": "53a097715029ef58b85621dda354e6e9ad80298dc498e0fa1f8e166357d4146c",
+          "text": "Kto to zbudował"
+        },
+        "/content/whoBuilt/beforeAbi": {
+          "sourceHash": "c11d606ffd1a1abfdf29f8356c4e812eea0e3d254f6ecd1dc55500acda691632",
+          "text": "Za Deep Breathing Exercises stoi"
+        },
+        "/content/whoBuilt/abiName": {
+          "sourceHash": "2d6040623d71ef93da49a7faf035ccbb84481b58935f7618b6114af9760a4b7f",
+          "text": "Abi Abiassi"
+        },
+        "/content/whoBuilt/beforeDarkmatter": {
+          "sourceHash": "0695b563acde461fc2f8d9aebccf35c7596ac458b8d8e067c602fb7b4e5f1578",
+          "text": "z"
+        },
+        "/content/whoBuilt/darkmatterName": {
+          "sourceHash": "4084b4a488ba601556c54353bdd34f4cb96929fd8bcf5674edec597640ac982d",
+          "text": "Amorima Abiassi Ferreiry"
+        },
+        "/content/whoBuilt/disclaimer": {
+          "sourceHash": "39810b463d508f05fc610cab68028ae015b7e58f92ef529e3a52c4774df37057",
+          "text": "Nie jesteśmy profesjonalistami medycznymi. Niniejsza strona służy celom edukacyjnym i powinna uzupełniać porady specjalistów w zakresie opieki zdrowotnej, a nie je zastępować."
+        },
+        "/footer/about": {
+          "sourceHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "text": "O serwisie"
+        },
+        "/footer/aboutAbi": {
+          "sourceHash": "07700ad4ddf0436a007bb422ff7a9fe79559329f02d8be212b86334e0e1ead81",
+          "text": "O Abi"
+        },
+        "/footer/techniques": {
+          "sourceHash": "52551d32e69a6b6a57451e5f7ba8452bc833209f63256930c22f273d23cde816",
+          "text": "Techniki"
+        },
+        "/footer/guides": {
+          "sourceHash": "572cd72feb9a84e0c639af3ccae73f3a4406f69fe193eac69ab0678eee32baff",
+          "text": "Poradniki"
+        },
+        "/footer/embed": {
+          "sourceHash": "7512561d2f685534f3a839981a09f87a955c3f853397da88fd2a99bad04f3e7a",
+          "text": "Osadź na stronie"
+        },
+        "/footer/privacy": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        }
+      }
+    },
+    "privacy-support": {
+      "privacy": {
+        "/metadata/title": {
+          "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+          "text": "Polityka prywatności Deep Breathing Exercises"
+        },
+        "/metadata/description": {
+          "sourceHash": "b84b9a07f0434762b88e79f2638c05c15bcb908bf7642ffeb5e2dd5ea793cea5",
+          "text": "Polityka prywatności Deep Breathing Exercises dotyczy kont, synchronizacji historii ćwiczeń, narzędzi analitycznych i usuwania danych."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+          "text": "Polityka prywatności"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "51e04dbeb12eb3c0e1387068be7629c79a2f7aa3f7cd5360ae4b5473136f0fc8",
+          "text": "Polityka prywatności Deep Breathing Exercises."
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+          "text": "Polityka prywatności"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "51e04dbeb12eb3c0e1387068be7629c79a2f7aa3f7cd5360ae4b5473136f0fc8",
+          "text": "Polityka prywatności dotycząca ćwiczeń głębokiego oddychania."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+          "text": "Polityka prywatności"
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb/current": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero/title": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Polityka prywatności Deep Breathing Exercises"
+        },
+        "/hero/intro": {
+          "sourceHash": "c84e3d013a80da579cc36b418f037d9db4e7a87bd12af9756e2980430eba7904",
+          "text": "Z ćwiczeń możesz korzystać bez konta. Jeśli się zalogujesz, użyjemy twoich danych wyłącznie do świadczenia i ulepszania usługi."
+        },
+        "/hero/lastUpdated": {
+          "sourceHash": "1b70573e21817810dcb159db9a98b3fe1bddf07b05905a383ab2153b863a2bca",
+          "text": "Ostatnia aktualizacja: 11 lipca 2026 r."
+        },
+        "/sections/collection/title": {
+          "sourceHash": "bef04e58c3f6e2505a8e57cac0bca3c7c700952a2a4032a879bafcd2e99c9bb6",
+          "text": "Co zbieramy"
+        },
+        "/sections/collection/body": {
+          "sourceHash": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d",
+          "text": "Goście mogą ćwiczyć bez podawania nam imienia i nazwiska ani adresu e-mail. Aplikacja mobilna prosi o zgodę analityczną przy pierwszym uruchomieniu; zanim na to zezwolisz, nie wysyła żadnego zdarzenia analitycznego i nie tworzy identyfikatora analitycznego. Jeśli się zgodzisz, aplikacja będzie wysyłać podstawowe zdarzenia użytkowania, takie jak rozpoczęcie i zakończenie sesji, czas trwania, tryb oddychania i platforma, przez nasz serwer do GA4, korzystając z losowego identyfikatora instalacji. Możesz wycofać zgodę w ramach kontroli prywatności w aplikacji; wycofanie zatrzymuje przyszłe analizy i usuwa ten identyfikator. Aplikacja nie korzysta z identyfikatora reklamowego i nie prosi o pozwolenie na śledzenie."
+        },
+        "/sections/accounts/title": {
+          "sourceHash": "6bd79b7e7d961a1463b5910e47cb973daa1d7a5fe67fcb3deef83298ae15d421",
+          "text": "Opcjonalne konta i synchronizacja"
+        },
+        "/sections/accounts/body": {
+          "sourceHash": "f81b1d0f20b34556dde299585e515d652266e222acf0aeb1dfab578bc496ac90",
+          "text": "Jeśli zalogujesz się za pomocą Apple lub Google, otrzymamy identyfikator konta, adres e-mail i dowolną nazwę udostępnioną przez dostawcę. Przechowujemy historię sesji oddechowych, sumy, dni serii i ustawienia, aby można je było synchronizować między witryną internetową a twoim telefonem. Ćwiczenia nagrane po wylogowaniu się pozostaną na twoim urządzeniu, dopóki się nie zalogujesz."
+        },
+        "/sections/useAndShare/title": {
+          "sourceHash": "2cd18c6e98edb2ef9724e84edb8ae546422623d6236bf2e8c8d2976e95f8857b",
+          "text": "Jak wykorzystujemy i udostępniamy dane"
+        },
+        "/sections/useAndShare/body": {
+          "sourceHash": "2812b803a4e2c75594ee4f6b9a0549a748b9204bb1b5d1e005ade8a947cb9d08",
+          "text": "Używamy tych informacji do obsługi aplikacji, obsługi konta, analiz, monitorowania wydajności i naprawiania błędów. Przetwarzanie analiz mobilnych odbywa się dopiero po wyrażeniu zgody; wycofanie zgody zatrzymuje przyszłe analizy i usuwa identyfikator instalacji. Dostawcy usług pomagają nam w przeprowadzaniu uwierzytelniania, poczty e-mail, analiz, hostingu i przechowywania baz danych. Nie sprzedajemy danych osobowych ani nie wykorzystujemy danych dotyczących oddychania do celów reklamowych."
+        },
+        "/sections/deletion/title": {
+          "sourceHash": "43e623b4b0a31d446e48e09b2407a2713805c67ccd532345df84f60dc81a717f",
+          "text": "Twoje wybory i usuwanie"
+        },
+        "/sections/deletion/beforeAction": {
+          "sourceHash": "c42a38c6f14c576244b2e9c6e49c164f171bfa70072c30d28075661fc4a19c00",
+          "text": "Możesz skorzystać z doświadczenia oddychania rdzeniem jako gość. Zalogowani użytkownicy mogą otworzyć menu konta w aplikacji lub stronę twoja praktyka w witrynie internetowej i dokonać wyboru"
+        },
+        "/sections/deletion/action": {
+          "sourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
+          "text": "Usuń konto."
+        },
+        "/sections/deletion/afterAction": {
+          "sourceHash": "a50d32b28113e9cbbb454c0a9b046943af40137ec7e337459e4cf1c6f695c17a",
+          "text": "Po potwierdzeniu trwale usuwamy konto i synchronizujemy dane treningowe. Dane lokalne można usunąć, usuwając aplikację lub czyszcząc dane witryny w przeglądarce."
+        },
+        "/sections/device/title": {
+          "sourceHash": "5c99c329e170834e3acb8af54691f3c95f065489c02573e55e6f2218161d63c7",
+          "text": "Funkcje urządzenia"
+        },
+        "/sections/device/body": {
+          "sourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
+          "text": "Dźwięk i elementy dotykowe są generowane lub odtwarzane na twoim urządzeniu. Nie używamy mikrofonu, zestawu HealthKit, dokładnej lokalizacji, kontaktów, zdjęć ani identyfikatora reklamowego."
+        },
+        "/sections/thirdParty/title": {
+          "sourceHash": "f4c0f0ab2af419afc9c23a49e3f8049d89fc30f1c83d2c77d3a4b6ff0d7c5db1",
+          "text": "Linki stron trzecich"
+        },
+        "/sections/thirdParty/body": {
+          "sourceHash": "1acb759ed5a85713e094fbdd4e58ad41f226433035a6f8c5e05420316a26e854",
+          "text": "Niektóre strony zawierają łącza do zewnętrznych badań lub zasobów. Strony te posiadają własne polityki prywatności."
+        },
+        "/sections/contact/title": {
+          "sourceHash": "2b5c3d26721ae9c350cf3009318b626f0fc8a90b4a2ac0ca8099c05aa849282e",
+          "text": "Kontakt"
+        },
+        "/sections/contact/intro": {
+          "sourceHash": "dbe73cbdc31d29a8b305099d530bdbd328ec14c5aaae5beab14e4b3986f6de1a",
+          "text": "Jeśli masz pytania dotyczące prywatności, możesz skontaktować się z twórcami za pośrednictwem:"
+        },
+        "/sections/contact/abiassiLabel": {
+          "sourceHash": "19ebecf85239d19c75a1d5dc737d9afe820568f4a950a3b26e85d00c93261931",
+          "text": "Abiassi"
+        },
+        "/sections/contact/darkmatterLabel": {
+          "sourceHash": "4084b4a488ba601556c54353bdd34f4cb96929fd8bcf5674edec597640ac982d",
+          "text": "Amorima Abiassi Ferreiry"
+        },
+        "/sections/contact/backLink": {
+          "sourceHash": "a8e75b814e600400a66751578855d1f1148fbf3d59ac19b3f2e241932a1f8c5b",
+          "text": "Powrót do wizualizatora →"
+        }
+      },
+      "support": {
+        "/metadata/title": {
+          "sourceHash": "be91940b79f469101df9a50544b6873aa5509a12f1f93f1cb5e3be3990d344b3",
+          "text": "Pomoc Deep Breathing Exercises"
+        },
+        "/metadata/description": {
+          "sourceHash": "f220b2117712cce5866a0b6c7aa1d5c0b3fc6aa6be5b21454bddadb043b7bf20",
+          "text": "Pomoc Deep Breathing Exercises. Skontaktuj się z nami, jeśli masz pytania o aplikację, konto lub usunięcie danych."
+        },
+        "/metadata/socialTitle": {
+          "sourceHash": "77162b9de440ee52f748c5bf7bccbe7f6030cc5503cfaa27cf27c10f2e1d7b5f",
+          "text": "Pomoc Deep Breathing Exercises"
+        },
+        "/metadata/socialDescription": {
+          "sourceHash": "511bd2e8ed543474a1ceb59f6e614994e53581443362f8f8eed5ab0cec57bed9",
+          "text": "Potrzebujesz pomocy z Deep Breathing Exercises?"
+        },
+        "/metadata/twitterTitle": {
+          "sourceHash": "77162b9de440ee52f748c5bf7bccbe7f6030cc5503cfaa27cf27c10f2e1d7b5f",
+          "text": "Wsparcie — ćwiczenia głębokiego oddychania"
+        },
+        "/metadata/twitterDescription": {
+          "sourceHash": "511bd2e8ed543474a1ceb59f6e614994e53581443362f8f8eed5ab0cec57bed9",
+          "text": "Uzyskaj pomoc w zakresie ćwiczeń głębokiego oddychania."
+        },
+        "/metadata/imageAlt": {
+          "sourceHash": "be91940b79f469101df9a50544b6873aa5509a12f1f93f1cb5e3be3990d344b3",
+          "text": "Pomoc"
+        },
+        "/breadcrumb/home": {
+          "sourceHash": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+          "text": "Strona główna"
+        },
+        "/breadcrumb/current": {
+          "sourceHash": "be91940b79f469101df9a50544b6873aa5509a12f1f93f1cb5e3be3990d344b3",
+          "text": "Pomoc"
+        },
+        "/hero/eyebrow": {
+          "sourceHash": "1aed4f17d27b6e37b863548d20a055643d0c012911f34f88a74ae5314a81df57",
+          "text": "ĆWICZENIA ODDECHOWE"
+        },
+        "/hero/title": {
+          "sourceHash": "be91940b79f469101df9a50544b6873aa5509a12f1f93f1cb5e3be3990d344b3",
+          "text": "Pomoc Deep Breathing Exercises"
+        },
+        "/hero/intro": {
+          "sourceHash": "70592ed23fa3ad55eb9ecc4c06147c197a6c2024a6fb393670729471927163a1",
+          "text": "Chętnie pomożemy. Skontaktuj się z nami, jeśli masz jakiekolwiek pytania dotyczące aplikacji, konta lub danych."
+        },
+        "/contact/title": {
+          "sourceHash": "2b5c3d26721ae9c350cf3009318b626f0fc8a90b4a2ac0ca8099c05aa849282e",
+          "text": "Kontakt"
+        },
+        "/contact/emailBefore": {
+          "sourceHash": "530783f5271b83853ee3215bb9ec7ea82beddfb16a504933241677e964d28b7a",
+          "text": "Napisz do nas na adres"
+        },
+        "/contact/emailAfter": {
+          "sourceHash": "72d41a7625465584e816ae266b1d08548eaa227ef4c9fd07a9a5c128386917a7",
+          "text": "a my skontaktujemy się z Tobą w ciągu jednego dnia roboczego."
+        },
+        "/contact/teamBefore": {
+          "sourceHash": "2ee2340f93d5b8323ca6cc171120a2ea6e755598435ddd804cdb22bf668cc968",
+          "text": "Możesz także skontaktować się z zespołem poprzez"
+        },
+        "/contact/darkmatterLabel": {
+          "sourceHash": "4084b4a488ba601556c54353bdd34f4cb96929fd8bcf5674edec597640ac982d",
+          "text": "Amorima Abiassi Ferreiry"
+        },
+        "/commonQuestions/title": {
+          "sourceHash": "dfb8a3d41335746f8b5879f9c3a372ecfa4d1e7b6495d7376f335084fa3c46f2",
+          "text": "Najczęstsze pytania"
+        },
+        "/commonQuestions/account/question": {
+          "sourceHash": "d35bfd4806eda1929cb0313e714b98a8e649a532e0fa19d18912ec7916affb16",
+          "text": "Czy potrzebuję konta?"
+        },
+        "/commonQuestions/account/answer": {
+          "sourceHash": "bdef5efe180d8adc9c680c7a8d848e0a4eaef730efc28f355f4a83f98454c6ac",
+          "text": "Nie. Aplikacja działa bez konta. Sesje, statystyki i ustawienia są zapisywane lokalnie na twoim urządzeniu. Utwórz konto tylko wtedy, gdy chcesz synchronizować swoje dane na różnych urządzeniach."
+        },
+        "/commonQuestions/deletion/question": {
+          "sourceHash": "39c9658206ff45cf1d86a41957dafa63022309b2a3b041d5c3b02c47d05693b7",
+          "text": "Jak usunąć swoje konto?"
+        },
+        "/commonQuestions/deletion/beforeAction": {
+          "sourceHash": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6",
+          "text": "W aplikacji otwórz menu konta. Na stronie otwórz swoją praktykę i przewiń w dół. Następnie wybierz"
+        },
+        "/commonQuestions/deletion/action": {
+          "sourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
+          "text": "Usuń konto."
+        },
+        "/commonQuestions/deletion/afterAction": {
+          "sourceHash": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97",
+          "text": "Wyślemy ci e-mail z linkiem potwierdzającym. Twoje konto i zsynchronizowane dane dotyczące ćwiczeń zostaną trwale usunięte dopiero po potwierdzeniu użycia tego linku."
+        },
+        "/commonQuestions/data/question": {
+          "sourceHash": "925edc61b511165e785699cb26e89c5c3b008eb2a6d96e0c2c2f2a05f6a3b57e",
+          "text": "Czy moje dane dotyczące oddychania są udostępniane?"
+        },
+        "/commonQuestions/data/bodyBeforeLink": {
+          "sourceHash": "5c977dfd6fa85d81d37f0a3e2e8a2f6d04cf904c90f189981dcabba7374f495f",
+          "text": "Nie. Dane sesji są przechowywane na twoim urządzeniu. Jeśli utworzysz konto, statystyki sesji zostaną zsynchronizowane z naszymi serwerami, aby zapewnić ciągłość działania na różnych urządzeniach. Nie sprzedajemy danych. Zobacz nasze"
+        },
+        "/commonQuestions/data/linkLabel": {
+          "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+          "text": "Polityka prywatności"
+        },
+        "/commonQuestions/data/bodyAfterLink": {
+          "sourceHash": "28e19c6e69c7a2aa071951dda3ff0a11ca178e3fb295dae8d6ed7dcc994434a4",
+          "text": "aby uzyskać szczegółowe informacje."
+        },
+        "/commonQuestions/audio/question": {
+          "sourceHash": "4347054785c47a6ad782f574d9c59a02afa866fd89cde0e2bab8d82d40dbd28b",
+          "text": "Dlaczego dźwięk jest nadal odtwarzany, gdy blokuję ekran?"
+        },
+        "/commonQuestions/audio/answer": {
+          "sourceHash": "8aad8aa45ee9edf4505eff4ff0ecb783696fc750f068b1d208c8d3381052f3ed",
+          "text": "To jest zamierzone. Aplikacja odtwarza sygnały dźwiękowe, dzięki czemu możesz oddychać z zamkniętymi oczami, mając telefon w kieszeni. Możesz wyciszyć dźwięk w ustawieniach aplikacji."
+        },
+        "/commonQuestions/medical/question": {
+          "sourceHash": "d797bcc201cf8ec32456d7d23df6575fe8f3836cf104ff6681c81cca4019ef0a",
+          "text": "Czy to jest aplikacja medyczna?"
+        },
+        "/commonQuestions/medical/answer": {
+          "sourceHash": "8f0b9d3dc7a3f4977950d485f0f5e0a54ae4ce5cb4e9219b3a1bee51a6cf049f",
+          "text": "Nie. Deep Breathing Exercises prowadzi cię przez sesje oparte na znanych technikach oddechowych. Serwis nie jest wyrobem medycznym. Nie służy do diagnozowania, leczenia ani zapobiegania chorobom. Jeśli masz problemy zdrowotne, skonsultuj się z lekarzem przed rozpoczęciem nowej praktyki oddechowej."
+        },
+        "/safety/title": {
+          "sourceHash": "c972053617c5412086293cc63ece831d4731e1e488fe412755702f85f26da7c8",
+          "text": "Metoda Wima Hofa: zasady bezpieczeństwa"
+        },
+        "/safety/body": {
+          "sourceHash": "e9bdc07f1dcb6d04db2b8b49fc28e1563e0ea2b4a49cb7476de74cbff32a0a03",
+          "text": "Metoda Wima Hofa obejmuje celową hiperwentylację i wstrzymanie oddechu. Nie ćwicz wstrzymywania oddechu w wodzie ani w jej pobliżu. Przerwij, jeśli poczujesz zawroty głowy lub oszołomienie. Jeśli masz chorobę układu krążenia lub oddechowego albo jesteś w ciąży, przed rozpoczęciem ćwiczeń skonsultuj się z lekarzem."
+        },
+        "/backLink": {
+          "sourceHash": "a8e75b814e600400a66751578855d1f1148fbf3d59ac19b3f2e241932a1f8c5b",
+          "text": "Powrót do wizualizatora →"
+        }
+      }
+    },
+    "stats": {
+      "page": {
+        "/cadence.hold": {
+          "sourceHash": "32690d8ae9b898c31fac60c5e0a4e512be32ea107603803d95fec27c2e5f1543",
+          "text": "{seconds} trzyma"
+        },
+        "/cadence.in": {
+          "sourceHash": "02e1c6e221430fd40d3ce8fab5313ab9908172188f2f3198dd35588e591a0a57",
+          "text": "{seconds} wchodzi"
+        },
+        "/cadence.out": {
+          "sourceHash": "1279180506b7d6fd0772216fe16467661c79607260a4388e1841cb569be3a516",
+          "text": "{seconds} wypada"
+        },
+        "/garden.hoverPrompt": {
+          "sourceHash": "a19029d716371c67d0518531fb70a79db10dd8eef65242ec1241159e133972e0",
+          "text": "Najedź kursorem na dzień, aby wyświetlić historię"
+        },
+        "/garden.practiced": {
+          "sourceHash": "ed16fa00d54518629206e858890427242ec8c229a600046f60078ad9e437e09d",
+          "text": "doświadczony"
+        },
+        "/garden.practicedLegend": {
+          "sourceHash": "9891aee311b83f08be1089961723b9158e65611381c3d269dfee4f05580413a0",
+          "text": "Doświadczony"
+        },
+        "/garden.rest": {
+          "sourceHash": "6362c0ded507a2d0dbaab876594bc9935331487ba482fcbff0eb98901747c76b",
+          "text": "dzień odpoczynku"
+        },
+        "/garden.restLegend": {
+          "sourceHash": "05863ec2c378927634badbb44e31103dc47f0a0f4df78ae2fcbcc4d915899f5e",
+          "text": "Odpoczynek"
+        },
+        "/garden.subtitle": {
+          "sourceHash": "27ed37b317224a28b3ff41940629fb82fca13b927a334e1315d996f4b0246ceb",
+          "text": "Praktykuj historię"
+        },
+        "/garden.title": {
+          "sourceHash": "4b06c11b9100798939e0eed3b5f7f50e8e924adee13af03e4f320c6ac0ee0d26",
+          "text": "Ogród Oddechu"
+        },
+        "/header.backAria": {
+          "sourceHash": "fd72ac2646cdb7a9d20aa6e138cbd6babaf97974598fdbe91b2f26d5a7393cc4",
+          "text": "Wracając do oddychania"
+        },
+        "/header.beginSession": {
+          "sourceHash": "5cbdb97d4f8fcf182dba0466543335ca5d5180e93d54c252e31cf3dccdf2218c",
+          "text": "Rozpocznij sesję"
+        },
+        "/header.eyebrow": {
+          "sourceHash": "a9d562d6b494c89cdfe492bd7127b246f1b267c2f213dabfdc7206e0c2d39c45",
+          "text": "Dziennik aktywności"
+        },
+        "/header.title": {
+          "sourceHash": "7a23c0d6159cceadd3891c12b2bbcec9a72b37203e65b50286e9d80ebd364693",
+          "text": "Statystyki ćwiczeń oddechowych"
+        },
+        "/metadata.description": {
+          "sourceHash": "3b1b3dfd2c8276b4521d8fd0bbe1da4543132d7276f6847f9c17d2260e7d551b",
+          "text": "Sprawdź statystyki ćwiczeń oddechowych: łączny czas, liczbę sesji, dni z rzędu i kalendarz ćwiczeń."
+        },
+        "/metadata.title": {
+          "sourceHash": "25c90118d0e18124bf06566df484be9fe3c1a50109c3e0a7867bc40f16f69a67",
+          "text": "Statystyki ćwiczeń oddechowych | Deep Breathing Exercises"
+        },
+        "/pattern.belly.description": {
+          "sourceHash": "4d7fcbb841e8d21479a1422efdc5a61b526064a6e4a486ca4a48b36c2804e22a",
+          "text": "Podstawy oddychania przeponowego (4-0-6-0)"
+        },
+        "/pattern.belly.name": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Oddychanie przeponowe"
+        },
+        "/pattern.box.description": {
+          "sourceHash": "ee391164f2071fff155d7c0940b42168ecd0f512199e4381a06a271806e713b0",
+          "text": "Koncentracja i wyciszenie (4-4-4-4)"
+        },
+        "/pattern.box.name": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie pudełkowe"
+        },
+        "/pattern.breathOfFire.description": {
+          "sourceHash": "9dc6463fe1310ed7e92e8b0819ae9de3a771706f2598ffc8eb29a308b1c5e24b",
+          "text": "Szybkie, rytmiczne oddychanie (0,75-0-0,75-0)"
+        },
+        "/pattern.breathOfFire.name": {
+          "sourceHash": "5fb28125b2b9c2ab47833de780c06b0765cc962559e09159f3349f3217383e47",
+          "text": "Oddech ognia"
+        },
+        "/pattern.buteyko.description": {
+          "sourceHash": "06a3a698355a962d857697259569e2c611313b9772eb7ff9e027d09fa71e29dc",
+          "text": "Lekkie oddychanie przez nos (3-0-3-3)"
+        },
+        "/pattern.buteyko.name": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Metoda Butejki"
+        },
+        "/pattern.coherent.description": {
+          "sourceHash": "464d74fe901b6f34df442e2d5cdacc64ee78b031858bb7b10dc9e267bdcef76f",
+          "text": "Zmienność rytmu serca (5,5–5,5)"
+        },
+        "/pattern.coherent.name": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Koherentne oddychanie"
+        },
+        "/pattern.favorite": {
+          "sourceHash": "8eaecec022dae3c7a827a0d978ca9dc588c732146f8610e2f05d99d2fe038f63",
+          "text": "Ulubiony wzór"
+        },
+        "/pattern.nadi.description": {
+          "sourceHash": "830d77894549b3f902630b003dfcd8dce2e04408b58f1307e8b2dc78606a08ab",
+          "text": "Równowaga i skupienie (naprzemienne nozdrze)"
+        },
+        "/pattern.nadi.name": {
+          "sourceHash": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420",
+          "text": "Nadi Shodhana"
+        },
+        "/pattern.physiologicalSigh.description": {
+          "sourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "text": "Na chwilę paniki (podwójny wdech)"
+        },
+        "/pattern.physiologicalSigh.name": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/pattern.practiceAgain": {
+          "sourceHash": "5154621cce5ce8b2b4d38c4408df4e33e015db0139bae0399aa2907aee8f0512",
+          "text": "Poćwicz jeszcze raz"
+        },
+        "/pattern.pursedLip.description": {
+          "sourceHash": "cfc4972d7a50a08b4c0640992c37f5d13a3a9a2b0a97f23aefda08efc44aa955",
+          "text": "Wydłużony wydech (rytm 2–4)"
+        },
+        "/pattern.pursedLip.name": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Oddychanie przez zaciśnięte usta"
+        },
+        "/pattern.relax478.description": {
+          "sourceHash": "d0de1c617518543a41e0021755554800f494aeac2ffad3d056453c6726bec0a7",
+          "text": "Sen i głęboki relaks (4-7-8)"
+        },
+        "/pattern.relax478.name": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "Relaks z oddechem 4-7-8"
+        },
+        "/pattern.tummo.description": {
+          "sourceHash": "8c967ab44ae98bd82c5679c778f595e8aa5ae9287fa3e300f03c81bc4685781e",
+          "text": "Tybetańskie oddychanie wewnętrznym ciepłem (2-0-1-0)"
+        },
+        "/pattern.tummo.name": {
+          "sourceHash": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a",
+          "text": "Oddech Tummo"
+        },
+        "/pattern.ujjayi.description": {
+          "sourceHash": "23076f5f059a485b487c7efc82adc2bd1996672d216297766111c17e3233eda0",
+          "text": "Oddech oceanu dla jogi i skupienia (4-0-6-0)"
+        },
+        "/pattern.ujjayi.name": {
+          "sourceHash": "d1e630b829cc12bd5818e66f2e5ca2691dba923e7fe7d48d2be6e4a4abf0be01",
+          "text": "\"Oddech Ujjayi\""
+        },
+        "/pattern.wimHof.description": {
+          "sourceHash": "5e784153d00c4b5a2ed489dd36fa4bb490d67ed00bec80c1a59d154ad7615f2e",
+          "text": "Pobudzenie (30 oddechów × 3 rundy)"
+        },
+        "/pattern.wimHof.name": {
+          "sourceHash": "f304e41e87f006b1e09b53f1705df771ea4a63917b334a3202f292e715d8e047",
+          "text": "Metoda Wima Hofa"
+        },
+        "/signedOut.body": {
+          "sourceHash": "435d341b19d6558116de5bb0719348d95e876a773b417a7b454471411187ee5e",
+          "text": "Zaloguj się, aby zobaczyć łączną liczbę minut, liczbę sesji, passę i kalendarz treningów. Twoje dane synchronizują się na różnych urządzeniach."
+        },
+        "/signedOut.button": {
+          "sourceHash": "3fdfeb81fe1eb97177668ad7d60817490e1c46f616da93d588c580e8b7d5b8d0",
+          "text": "Zaloguj się, aby zobaczyć swoje statystyki"
+        },
+        "/signedOut.sheetHeadline": {
+          "sourceHash": "9ab584e449a1e656292071acab8d2a0c945f4d766210b8938bfac22b10ff962e",
+          "text": "Zaloguj się, aby śledzić swoją praktykę"
+        },
+        "/signedOut.sheetSubtitle": {
+          "sourceHash": "799351e9d3bbf0812c7e360dc9bcc7b7f780356cae61c7a4b76533b3aa816618",
+          "text": "Zobacz swoją passę, całkowity czas i historię sesji."
+        },
+        "/signedOut.title": {
+          "sourceHash": "ce8936353df8e4ace4f1029cf47d8312c234c382d3bb53b885f6f06ecc7d58d1",
+          "text": "Śledź swoją praktykę"
+        },
+        "/stats.dayPlural": {
+          "sourceHash": "ab51004e9d71a485f160f655fb9e72bcdef8f5ca4178b26938b49471456fd11c",
+          "text": "dni"
+        },
+        "/stats.daySingular": {
+          "sourceHash": "944c27e5b97ab7793e4b6e9ff29384890ece0c7c04d2e2bf81c5f763469cc66b",
+          "text": "dzień"
+        },
+        "/stats.dayStreak": {
+          "sourceHash": "4575171b4873ea0c62c3a5187abdeab21f3fc1acecf792c189dc6cdf5e2b5326",
+          "text": "Pasja dnia"
+        },
+        "/stats.freshStart": {
+          "sourceHash": "47016c34c794cc92a9e5b6f6a4f52f5c794b6e65df304567d3d20a545fd285b8",
+          "text": "Świeży początek"
+        },
+        "/stats.freshStartSub": {
+          "sourceHash": "0b1077637d204bdbdd0fd0519669a91ec44835ecacddb7de7054ebe66c344d9c",
+          "text": "Jeden oddech zapoczątkowuje nową passę"
+        },
+        "/stats.hoursUnit": {
+          "sourceHash": "aaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123",
+          "text": "H"
+        },
+        "/stats.longest": {
+          "sourceHash": "b2b6ef4d02065774b228d8e0a41dbc7dd9261a2037ed46b91894db3d2a348585",
+          "text": "Najdłuższy: {count} {unit}"
+        },
+        "/stats.minutesUnit": {
+          "sourceHash": "62c66a7a5dd70c3146618063c344e531e6d4b59e379808443ce962b3abd63c5a",
+          "text": "M"
+        },
+        "/stats.sessions": {
+          "sourceHash": "6fa3cbf451b2a1d54159d42c3ea5ab8725b0c8620d831f8c1602676b38ab00e6",
+          "text": "Sesje"
+        },
+        "/stats.sessionsActiveSub": {
+          "sourceHash": "2ba6e306ceb8c1f44c41b9169d54d61fe96b97d8b6e5a74a8d37602f7045281c",
+          "text": "utrzymuj rytm"
+        },
+        "/stats.sessionsEmptySub": {
+          "sourceHash": "95d86d82ad5deb2984a3a26c1600af25ac754de335aa89d0c64f799a58a8c137",
+          "text": "Gotowy na pierwszy raz"
+        },
+        "/stats.today": {
+          "sourceHash": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+          "text": "Dzisiaj"
+        },
+        "/stats.totalActiveTime": {
+          "sourceHash": "2cde9c5fcd09cea8f31128ce4f010fbb3f9cedeb923c07fb6e7052af362d1e2b",
+          "text": "Całkowity czas aktywności"
+        },
+        "/week.lastSevenDays": {
+          "sourceHash": "0603deca4fcb660f1c06a02621423721bd48084970ecf2b2de0e326dc783d191",
+          "text": "Ostatnie 7 dni"
+        },
+        "/week.summary": {
+          "sourceHash": "bdc75740cfc0170c822c6dc2ed68a941dcc0a57d79aa3fda269c275d641229d7",
+          "text": "{count} z 7 dni"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Esercizi di respirazione prima di un intervento: timer gratis",
+    "description": "Prova 2 minuti di respirazione quadrata prima di un intervento. Il timer gratuito ti guida passo passo. Segui sempre le indicazioni dell’équipe sanitaria.",
+    "socialTitle": "Esercizi di respirazione prima di un intervento: calma l'ansia",
+    "socialDescription": "Calma l'ansia preoperatoria con esercizi usati negli ospedali di tutto il mondo. Preparati all'intervento con un timer gratuito.",
+    "twitterTitle": "Esercizi di respirazione prima di un intervento: calma l'ansia",
+    "twitterDescription": "Esercizi di respirazione consigliati dagli ospedali per calmare l'ansia prima di un intervento. Prova il timer gratuito in sala d'attesa.",
+    "imageAlt": "Esercizi di respirazione per calmare l'ansia prima di un intervento"
+  },
+  "runtime": {
+    "modeDisplayName": "Respirazione quadrata"
+  },
+  "schema": {
+    "breadcrumbHome": "Pagina iniziale",
+    "breadcrumbCurrent": "Esercizi di respirazione prima di un intervento",
+    "articleHeadline": "Esercizi di respirazione prima di un intervento: calma l'ansia",
+    "articleDescription": "Esercizi di respirazione consigliati dagli ospedali per alleviare l'ansia preoperatoria. La respirazione quadrata ti aiuta ad arrivare all'intervento con calma.",
+    "authorName": "Abi Abiassi",
+    "publisherName": "Deep Breathing Exercises",
+    "faq": [
+      {
+        "question": "Quali esercizi di respirazione aiutano prima di un intervento?",
+        "answer": "La respirazione quadrata (schema 4-4-4-4) è adatta perché calma l'ansia senza dare sonnolenza. Inspira contando fino a 4, trattieni per 4, espira per 4 e trattieni per 4. Fai 5-10 minuti in sala d'attesa o nell'area preoperatoria. Molti ospedali insegnano questa tecnica a chi deve sottoporsi a un intervento."
+      },
+      {
+        "question": "Quando iniziare gli esercizi di respirazione prima di un intervento?",
+        "answer": "Inizia a praticare 2-3 giorni prima per prendere confidenza con la tecnica. Il giorno dell'intervento fai 5-10 minuti di esercizi a casa prima di uscire e poi di nuovo in sala d'attesa. Continua finché ti accompagnano nell'area preoperatoria. L'effetto calmante dura 15-30 minuti."
+      },
+      {
+        "question": "Posso fare gli esercizi di respirazione nell'area preoperatoria?",
+        "answer": "Sì. Di' al personale infermieristico che vorresti fare qualche esercizio di respirazione. Probabilmente ti incoraggerà. Puoi praticare sulla barella o su una sedia. Respira piano e in silenzio. Se hai una flebo, tieni fermo quel braccio e concentrati sulla respirazione diaframmatica."
+      }
+    ]
+  },
+  "loading": {
+    "ariaLabel": "Caricamento dell'esercizio di respirazione"
+  },
+  "hero": {
+    "eyebrow": "CALMA PRIMA DELL'INTERVENTO",
+    "title": "Esercizi di respirazione prima di un intervento",
+    "intro": "Ti preoccupa un intervento imminente? Questi esercizi, consigliati dagli ospedali, calmano l'ansia preoperatoria in 2-5 minuti. Provali ora e usali in sala d'attesa il giorno dell'intervento."
+  },
+  "updated": "Ultimo aggiornamento: 27 gennaio 2026",
+  "starterGrid": {
+    "starter": {
+      "title": "Timer di respirazione prima dell'intervento",
+      "body": "La respirazione quadrata calma l'ansia senza dare sonnolenza ed è adatta a prima di un intervento.",
+      "primaryAction": "Apri il timer per la respirazione quadrata",
+      "secondaryAction": "Calma in 30 s"
+    },
+    "protocol": {
+      "title": "Schema per il giorno dell'intervento",
+      "items": [
+        {
+          "label": "A casa:",
+          "body": "5-10 minuti prima di uscire"
+        },
+        {
+          "label": "In sala d'attesa:",
+          "body": "5-10 minuti mentre aspetti"
+        },
+        {
+          "label": "Nell'area preoperatoria:",
+          "body": "Respira con delicatezza finché il personale è pronto"
+        },
+        {
+          "label": "Schema:",
+          "body": "Respirazione quadrata (inspira per 4 s, trattieni per 4 s, espira per 4 s, trattieni per 4 s)"
+        }
+      ]
+    }
+  },
+  "prose": {
+    "title": "Perché fare esercizi di respirazione prima di un intervento",
+    "paragraphs": [
+      {
+        "text": "È normale avere ansia prima di un intervento. Gli studi mostrano che il 60-80% delle persone prova un'ansia significativa prima di una procedura. Il sistema nervoso percepisce l'intervento come una minaccia e innesca la stessa risposta di attacco o fuga che proteggeva i nostri antenati dai pericoli."
+      },
+      {
+        "before": "Gli esercizi di respirazione funzionano perché",
+        "strong": "contrastano direttamente questa risposta allo stress",
+        "after": ". Un ritmo lento e comodo può aiutarti a distendere le spalle e a rivolgere l’attenzione al respiro mentre aspetti. L’effetto su battito e pressione varia da persona a persona."
+      },
+      {
+        "text": "Gli studi mostrano che chi fa esercizi di respirazione prima di un intervento ha livelli di ansia inferiori, richiede meno sedazione e riferisce un'esperienza complessivamente migliore. Molti ospedali includono ormai queste tecniche nei protocolli preoperatori."
+      }
+    ]
+  },
+  "timelineCards": {
+    "title": "Esercizi di respirazione in preparazione all'intervento",
+    "cards": [
+      {
+        "title": "2-3 giorni prima dell'intervento",
+        "body": "Fai 5 minuti di respirazione quadrata due volte al giorno. Prenderai confidenza con la tecnica e ti verrà naturale il giorno dell'intervento."
+      },
+      {
+        "title": "La mattina dell'intervento",
+        "body": "Fai 5-10 minuti di respirazione quadrata a casa prima di uscire. Prenditi il tempo per prepararti con calma: la fretta aumenta l'ansia."
+      },
+      {
+        "title": "In sala d'attesa",
+        "body": "Usa il timer sul telefono con le cuffie, se vuoi, oppure conta a mente. 5-10 minuti di respirazione tranquilla fanno passare il tempo e aiutano a mantenere la calma."
+      },
+      {
+        "title": "Nell'area preoperatoria",
+        "body": "Di' al personale infermieristico che vorresti fare qualche esercizio di respirazione. Apprezzerà che tu stia gestendo l'ansia. Continua a respirare con delicatezza finché il personale è pronto."
+      }
+    ]
+  },
+  "numberedSteps": {
+    "title": "Respirazione quadrata per il giorno dell'intervento, passo per passo",
+    "steps": [
+      {
+        "title": "Mettiti comodo",
+        "body": "Siediti su una sedia o sdraiati. Abbassa le spalle e rilassa la mascella."
+      },
+      {
+        "title": "Inspira lentamente contando fino a 4",
+        "body": "Respira dal naso. Lascia che l'addome si espanda piano."
+      },
+      {
+        "title": "Trattieni il respiro contando fino a 4",
+        "body": "Resta a tuo agio, senza irrigidirti. Se 4 tempi ti sembrano troppi, prova 3."
+      },
+      {
+        "title": "Espira lentamente contando fino a 4",
+        "body": "Espira dal naso o dalla bocca. Lascia andare la tensione mentre butti fuori l'aria."
+      },
+      {
+        "title": "Trattieni a polmoni vuoti contando fino a 4",
+        "body": "Fai una pausa prima di inspirare di nuovo. Mantieni un ritmo calmo e comodo."
+      },
+      {
+        "title": "Ripeti per 5-10 minuti",
+        "body": "Continua finché avverti più calma. Non c'è fretta."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Domande frequenti",
+    "items": [
+      {
+        "question": "Quali esercizi di respirazione aiutano prima di un intervento?",
+        "answer": "La respirazione quadrata (schema 4-4-4-4) è adatta perché calma l'ansia senza dare sonnolenza. Inspira contando fino a 4, trattieni per 4, espira per 4 e trattieni per 4. Fai 5-10 minuti in sala d'attesa o nell'area preoperatoria. Molti ospedali insegnano questa tecnica a chi deve sottoporsi a un intervento."
+      },
+      {
+        "question": "Quando iniziare gli esercizi di respirazione prima di un intervento?",
+        "answer": "Inizia a praticare 2-3 giorni prima per prendere confidenza con la tecnica. Il giorno dell'intervento fai 5-10 minuti a casa prima di uscire e poi di nuovo in sala d'attesa. Continua finché ti accompagnano nell'area preoperatoria."
+      },
+      {
+        "question": "Posso fare gli esercizi di respirazione nell'area preoperatoria?",
+        "answer": "Sì. Di' al personale infermieristico che vorresti fare qualche esercizio di respirazione. Probabilmente ti incoraggerà. Puoi praticare sulla barella o su una sedia. Respira piano e in silenzio."
+      }
+    ]
+  },
+  "related": {
+    "label": "Guide correlate",
+    "cards": [
+      {
+        "title": "Sollievo dall'ansia",
+        "body": "Tecniche di respirazione per l'ansia in ogni situazione",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Guida alla respirazione quadrata",
+        "body": "La guida completa alla tecnica 4-4-4-4",
+        "action": "Scopri di più →"
+      },
+      {
+        "title": "Calma in 30 s",
+        "body": "La tecnica più rapida quando l'ansia sale all'improvviso",
+        "action": "Scopri di più →"
+      }
+    ]
+  },
+  "footer": {
+    "safety": "Segui sempre le indicazioni preoperatorie del personale sanitario. Gli esercizi di respirazione possono integrare le cure mediche, senza sostituirle.",
+    "links": [
+      "Tecniche",
+      "Guide",
+      "App",
+      "Chi siamo",
+      "Chi è Abi",
+      "Widget"
+    ]
+  }
+}

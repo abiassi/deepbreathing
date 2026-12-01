@@ -59,16 +59,9 @@ Canonical language prefixes:
 - [French](https://deepbreathingexercises.com/fr)
 - [German](https://deepbreathingexercises.com/de)
 - [Japanese](https://deepbreathingexercises.com/ja)
+- [Italian](https://deepbreathingexercises.com/it)
+- [Dutch](https://deepbreathingexercises.com/nl)
+- [Polish](https://deepbreathingexercises.com/pl)
+- [Swedish](https://deepbreathingexercises.com/sv)
 
-For the five languages above, append the language prefix to a canonical exercise or guide path, for example `/es/breathe/box` or `/pt/for/sleep`.
-
-Italian is available on a smaller set of pages. Use these explicit destinations:
-
-- [Italian home](https://deepbreathingexercises.com/it)
-- [Italian breathing techniques](https://deepbreathingexercises.com/it/breathe)
-- [Respirazione diaframmatica](https://deepbreathingexercises.com/it/breathe/belly)
-- [Respirazione quadrata](https://deepbreathingexercises.com/it/breathe/box)
-- [Timer respirazione 4-7-8](https://deepbreathingexercises.com/it/4-7-8-breathing-timer)
-- [Coerenza cardiaca](https://deepbreathingexercises.com/it/breathe/coherent)
-
-Do not infer Italian versions of other exercise or guide URLs. The [language directory](https://deepbreathingexercises.com/languages) links to available translations.
+For all nine languages above, append the language prefix to a canonical exercise or guide path, for example `/es/breathe/box`, `/it/breathe/belly`, or `/nl/breathing-visualizer`. The [language directory](https://deepbreathingexercises.com/languages) links to available translations.

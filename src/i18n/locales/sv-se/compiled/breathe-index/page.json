@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Andningstekniker – från fyrkantsandning till 4-7-8-andning",
+    "description": "Prova guidade andningstekniker gratis. Välj fyrkantsandning, 4-7-8-andning, koherent andning, fysiologisk suck eller Wim Hof-andning. Inget konto behövs.",
+    "socialTitle": "Andningstekniker med gratis visuell guidning",
+    "socialDescription": "Prova fyrkantsandning, 4-7-8-andning, koherent andning, fysiologisk suck och Wim Hof-andning. Visuell guidning, gratis och utan konto.",
+    "twitterDescription": "Gratis visuell guidning för fyrkantsandning, 4-7-8-andning, koherent andning, fysiologisk suck och Wim Hof-andning."
+  },
+  "breadcrumb": {
+    "home": "Hem",
+    "techniques": "Andningstekniker"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Andningstekniker",
+    "description": "Välj en teknik och tryck på Starta. Guiden visar rytmen, och du kan själv ställa in tempot. Alla pass är gratis."
+  },
+  "cards": {
+    "box": {
+      "title": "Guidad fyrkantsandning (4-4-4-4)",
+      "subtitle": "Följ en jämn rytm med lika lång tid för varje fas."
+    },
+    "4-7-8": {
+      "title": "Guidad 4-7-8-andning",
+      "subtitle": "En längre utandning hjälper dig att snabbt varva ner."
+    },
+    "coherent": {
+      "title": "Träna koherent andning",
+      "subtitle": "Andas in och ut lika länge i en jämn rytm på cirka 0,1 Hz."
+    },
+    "physiological-sigh": {
+      "title": "Fysiologisk suck vid akut stress",
+      "subtitle": "Prova en dubbel inandning och en lång utandning i 30 sekunder."
+    },
+    "wim-hof": {
+      "title": "Wim Hof-andning",
+      "subtitle": "Kraftiga andetag i omgångar med pauser emellan."
+    },
+    "pursed-lip": {
+      "title": "Sluten läppandning",
+      "subtitle": "Andas långsamt ut genom lätt slutna läppar när du känner dig andfådd."
+    },
+    "nadi-shodhana": {
+      "title": "Växelandning",
+      "subtitle": "En yogaövning där du andas växelvis genom höger och vänster näsborre."
+    },
+    "ujjayi": {
+      "title": "Ujjayi-andning med havsljud",
+      "subtitle": "En yogaandning som låter som havsvågor och hjälper dig att hitta lugn och fokus."
+    },
+    "belly": {
+      "title": "Magandning med diafragman",
+      "subtitle": "Lägg märke till hur magen rör sig när du andas med diafragman."
+    },
+    "buteyko": {
+      "title": "Buteyko-metoden för lugn näsandning",
+      "subtitle": "Små, mjuka andetag genom näsan. Läs om metoden och hur den används som komplement vid astma."
+    },
+    "tummo": {
+      "title": "Tummo-andning: den tibetanska tekniken för inre värme",
+      "subtitle": "Lär dig den avancerade tibetanska tekniken, vad den kan ge och hur du övar säkert."
+    },
+    "breath-of-fire": {
+      "title": "Eldandning inom kundaliniyoga",
+      "subtitle": "Korta, rytmiska utandningar i en övning från kundaliniyogan."
+    },
+    "9d-breathwork": {
+      "title": "Så fungerar 9D breathwork",
+      "subtitle": "Själva andningen är gratis. Prova direkt och se vad som gör ett pass till 9D."
+    },
+    "hope-cartel-9d-breathwork": {
+      "title": "Hope Cartel 9D breathwork",
+      "subtitle": "Läs om den australiska arrangörens 9D-pass, hur mycket de kostar och vad deltagarna tycker."
+    }
+  },
+  "cardAction": "Starta passet →",
+  "guides": {
+    "title": "Guider efter mål",
+    "description": "Söker du en övning för ett visst tillfälle? Hitta guider för sömn, ångest, panik, fokus och prestation.",
+    "action": "Se alla guider →"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "locale": "nl-nl",
+  "terms": {
+    "Breathing exercise": {
+      "preferredTranslation": "ademhalingsoefening"
+    },
+    "Breathwork": {
+      "preferredTranslation": "breathwork"
+    },
+    "Inhale": {
+      "preferredTranslation": "inademen"
+    },
+    "Exhale": {
+      "preferredTranslation": "uitademen"
+    },
+    "Breath hold": {
+      "preferredTranslation": "adem vasthouden"
+    },
+    "Box breathing": {
+      "preferredTranslation": "box breathing"
+    },
+    "4-7-8 breathing": {
+      "preferredTranslation": "4-7-8-ademhaling"
+    },
+    "Coherent breathing": {
+      "preferredTranslation": "coherente ademhaling"
+    },
+    "Physiological sigh": {
+      "preferredTranslation": "fysiologische zucht"
+    },
+    "Belly breathing": {
+      "preferredTranslation": "buikademhaling"
+    },
+    "Pursed-lip breathing": {
+      "preferredTranslation": "ademen met getuite lippen"
+    },
+    "Breath of fire": {
+      "preferredTranslation": "vuurademhaling"
+    },
+    "Wim Hof breathing": {
+      "preferredTranslation": "Wim Hof-ademhaling"
+    },
+    "Nadi Shodhana": {
+      "preferredTranslation": "nadi shodhana"
+    },
+    "Ujjayi breathing": {
+      "preferredTranslation": "ujjayi-ademhaling"
+    },
+    "Buteyko breathing": {
+      "preferredTranslation": "Buteyko-methode"
+    },
+    "Tummo breathing": {
+      "preferredTranslation": "tummo-ademhaling"
+    }
+  }
+}

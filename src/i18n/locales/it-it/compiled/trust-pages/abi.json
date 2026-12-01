@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "title": "Fondatore di Deep Breathing Exercises: Abi Abiassi",
+    "description": "Abi Abiassi, fondatore di Deep Breathing Exercises, racconta come la fotografia e la pratica del respiro hanno ispirato il visualizzatore gratuito.",
+    "socialTitle": "Abi Abiassi, fondatore di Deep Breathing Exercises",
+    "socialDescription": "Ho creato questo visualizzatore gratuito per le tecniche di respirazione che uso ogni giorno. Mi occupo di fotografia e ho fondato il progetto.",
+    "twitterTitle": "Chi è Abi Abiassi",
+    "twitterDescription": "Ho creato questo visualizzatore gratuito per le tecniche di respirazione che uso ogni giorno."
+  },
+  "hero": {
+    "imageAlt": "Abi Abiassi",
+    "eyebrow": "ESERCIZI DI RESPIRAZIONE PROFONDA",
+    "title": "Chi è Abi",
+    "intro": "Mi occupo di fotografia. Ho creato questo sito per avere sempre a portata di mano le tecniche di respirazione che uso ogni giorno."
+  },
+  "story": {
+    "family": "In famiglia si è sempre praticata la meditazione, ma ho iniziato a dedicarmi al respiro solo più avanti. Mi sono accorto di quanto mi aiutasse nella vita di tutti i giorni, anche mentre fotografo.",
+    "visualizer": "Ho iniziato a studiarle e a organizzarle per conto mio. Ho pensato che un visualizzatore che ti accompagna in ogni esercizio fosse più utile di una ricerca interminabile tra video su YouTube e siti poco chiari.",
+    "hope": "Spero che questo sito sia utile a te quanto lo è stato a me."
+  },
+  "elsewhere": {
+    "title": "Dove trovarmi",
+    "personalSite": "abiassi.com (il mio sito personale, separato da questo progetto) →",
+    "linkedin": "LinkedIn →",
+    "twitter": "X / Twitter (@abiassi_) →"
+  },
+  "methodology": {
+    "title": "Metodologia",
+    "intro": "Per ogni tecnica del sito seguiamo lo stesso metodo di ricerca, in quest'ordine.",
+    "steps": {
+      "coverage": {
+        "title": "Scegliere le tecniche.",
+        "body": "Ci occupiamo delle tecniche che le persone cercano e praticano davvero: respirazione quadrata, 4-7-8, respirazione coerente, sospiro fisiologico, metodo Wim Hof, varianti del pranayama e tecniche legate alla BPCO come la respirazione a labbra socchiuse e il metodo Buteyko. Esaminiamo anche gli obiettivi per cui vengono usate: ansia, sonno, concentrazione e pressione arteriosa."
+      },
+      "lineage": {
+        "title": "Risalire alle origini.",
+        "beforeBook": "Cerchiamo chi ha ideato o diffuso la tecnica. Mark Divine per la respirazione quadrata, Andrew Weil per la 4-7-8, Wim Hof e Konstantin Buteyko per i rispettivi metodi. Per le pratiche yoga più antiche citiamo il primo testo di cui abbiamo notizia (il trattato del 15º secolo",
+        "bookTitle": "Hatha Yoga Pradipika",
+        "afterBook": "per la respirazione a narici alternate (Nadi Shodhana) e Kapalabhati). Indichiamo quando non c'è un unico ideatore, come per la respirazione a labbra socchiuse o quella diaframmatica."
+      },
+      "research": {
+        "title": "Cercare gli studi.",
+        "body": "Consultiamo PubMed, i registri DOI e Cochrane. Diamo precedenza alle revisioni sistematiche e agli studi controllati randomizzati rispetto a singoli studi. Indichiamo chiaramente gli studi sui meccanismi, soprattutto quelli sui topi, perché non vengano confusi con prove cliniche."
+      },
+      "verification": {
+        "title": "Verificare ogni fonte.",
+        "body": "Verifichiamo che ogni link alle fonti funzioni e rimandi allo studio giusto prima di pubblicarlo. Se lo studio è a pagamento, rimandiamo alla versione gratuita su PubMed Central."
+      },
+      "evidence": {
+        "title": "Usare un linguaggio proporzionato alle prove.",
+        "body": "Se le prove sono solide, lo diciamo chiaramente. Per gli studi più piccoli scriviamo «la ricerca suggerisce». Segnaliamo risultati deboli, controversi o nulli. Per l'umore, il metodo Wim Hof non è più efficace della respirazione lenta. La costrizione della gola nella respirazione Ujjayi non migliora il baroriflesso più della semplice respirazione lenta."
+      },
+      "sources": {
+        "title": "Citare le fonti dove servono.",
+        "body": "Inseriamo da uno a tre link a studi sottoposti a revisione paritaria per pagina, direttamente sull'affermazione pertinente. Basta selezionare la frase per aprire lo studio, senza note numerate o bibliografie in coda."
+      }
+    },
+    "disclaimer": "Non sono un professionista sanitario. Se hai una patologia, consulta il tuo medico prima di iniziare una nuova pratica di respirazione.",
+    "policyLink": "Leggi la politica editoriale completa →"
+  },
+  "contact": {
+    "title": "Contatti",
+    "beforeEmail": "Hai trovato un errore o vuoi suggerire una funzionalità? Scrivimi a",
+    "email": "hi@abiassi.com",
+    "afterEmail": ". Il messaggio arriva direttamente a me."
+  },
+  "footer": {
+    "about": "Chi siamo",
+    "editorialPolicy": "Politica editoriale",
+    "techniques": "Tecniche",
+    "guides": "Guide",
+    "embed": "Widget",
+    "privacy": "Privacy"
+  }
+}

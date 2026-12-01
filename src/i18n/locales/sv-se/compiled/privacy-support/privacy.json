@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "title": "Integritetspolicy | Deep Breathing Exercises",
+    "description": "Integritetspolicy för Deep Breathing Exercises. Läs om frivilliga konton, synkronisering av andningspass, webbanalys och radering.",
+    "socialTitle": "Integritetspolicy",
+    "socialDescription": "Integritetspolicy för Deep Breathing Exercises.",
+    "twitterTitle": "Integritetspolicy",
+    "twitterDescription": "Integritetspolicy för Deep Breathing Exercises.",
+    "imageAlt": "Integritetspolicy"
+  },
+  "breadcrumb": {
+    "home": "Hem",
+    "current": "Integritet"
+  },
+  "hero": {
+    "eyebrow": "DEEP BREATHING EXERCISES",
+    "title": "Integritetspolicy för Deep Breathing Exercises",
+    "intro": "Du kan göra andningsövningarna utan konto. Om du väljer att logga in använder vi bara dina uppgifter för att tillhandahålla och förbättra tjänsten.",
+    "lastUpdated": "Senast uppdaterad den 11 juli 2026."
+  },
+  "sections": {
+    "collection": {
+      "title": "Vilka uppgifter vi samlar in",
+      "body": "Som gäst kan du öva utan att uppge namn eller e-postadress. När du startar mobilappen första gången ber den om samtycke till användningsanalys. Innan du samtycker skickar appen inga analyshändelser och skapar inget analys-ID. Om du samtycker skickar appen grundläggande användningshändelser via vår server till GA4, till exempel när pass startar och slutar, passets längd, andningsläge och plattform. Appen använder ett slumpmässigt ID för varje installation. Du kan återkalla ditt samtycke under Integritet i appen. Då upphör framtida analys och ID:t tas bort. Appen använder inte enhetens annonsidentifierare och ber inte om tillstånd att spåra dig."
+    },
+    "accounts": {
+      "title": "Frivilliga konton och synkronisering",
+      "body": "Om du loggar in med Apple eller Google får vi ditt konto-ID, din e-postadress och eventuellt ditt namn, om leverantören delar det. Vi sparar dina genomförda andningspass, din sammanlagda övningstid, hur många dagar i rad du har övat och dina inställningar, så att de kan synkroniseras mellan webbplatsen och telefonen. Pass som sparas utan inloggning ligger kvar på enheten tills du väljer att logga in."
+    },
+    "useAndShare": {
+      "title": "Så använder och delar vi uppgifterna",
+      "body": "Vi använder uppgifterna för appens funktioner, kontosupport, användningsanalys, prestandaövervakning och felrättningar. Vi behandlar analysuppgifter från mobilappen först när du samtycker. Om du återkallar ditt samtycke upphör framtida analys och installationens ID försvinner. Tjänsteleverantörer hjälper oss med inloggning, e-post, analys, webbdrift och databaslagring. Vi säljer inga personuppgifter och använder inte dina andningsdata för reklam."
+    },
+    "deletion": {
+      "title": "Dina val och radering",
+      "beforeAction": "Du kan använda de grundläggande andningsövningarna som gäst. Om du är inloggad kan du öppna kontomenyn i appen eller sidan Min andningsstatistik på webbplatsen och välja",
+      "action": "Radera konto.",
+      "afterAction": "När du har bekräftat raderar vi kontot och dina synkroniserade övningsdata permanent. Du kan ta bort lokala data genom att radera appen eller rensa webbplatsdata i webbläsaren."
+    },
+    "device": {
+      "title": "Enhetens funktioner",
+      "body": "Ljud och vibrationer skapas eller spelas upp på din enhet. Vi använder varken mikrofonen, HealthKit, exakt platsinformation, kontakter, bilder eller annonsidentifieraren."
+    },
+    "thirdParty": {
+      "title": "Länkar till andra webbplatser",
+      "body": "Vissa sidor länkar till extern forskning eller andra resurser. De webbplatserna har egna integritetspolicyer."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "intro": "Om du har frågor om integritet kan du kontakta oss via:",
+      "abiassiLabel": "Abiassi",
+      "darkmatterLabel": "Amorim Abiassi Ferreira",
+      "backLink": "Tillbaka till andningsguiden →"
+    }
+  }
+}

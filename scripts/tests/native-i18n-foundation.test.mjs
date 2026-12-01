@@ -20,7 +20,7 @@ import {
 
 const SITE_URL = "https://deepbreathingexercises.com";
 
-test("locale registry defines the seven native locales in display order", () => {
+test("locale registry defines the ten native locales in display order", () => {
   assert.deepEqual(SUPPORTED_LOCALES, [
     "en-US",
     "es-ES",
@@ -29,13 +29,16 @@ test("locale registry defines the seven native locales in display order", () => 
     "de-DE",
     "ja-JP",
     "it-IT",
+    "nl-NL",
+    "pl-PL",
+    "sv-SE",
   ]);
   assert.equal(DEFAULT_LOCALE, "en-US");
-  assert.equal(LOCALES.length, 7);
-  assert.equal(TRANSLATED_LOCALES.length, 6);
+  assert.equal(LOCALES.length, 10);
+  assert.equal(TRANSLATED_LOCALES.length, 9);
   assert.deepEqual(
     LOCALES.map(({ routePrefix }) => routePrefix),
-    ["", "es", "pt", "fr", "de", "ja", "it"]
+    ["", "es", "pt", "fr", "de", "ja", "it", "nl", "pl", "sv"]
   );
 });
 
@@ -47,7 +50,7 @@ test("locale definitions own labels, direction, HTML language, and hreflang", ()
     label: "Portuguese (Brazil)",
     nativeLabel: "Português (Brasil)",
     shortLabel: "PT",
-    hreflang: "pt-BR",
+    hreflang: "pt",
     htmlLang: "pt-BR",
     direction: "ltr",
     nativePublicationDefault: true,
@@ -55,7 +58,10 @@ test("locale definitions own labels, direction, HTML language, and hreflang", ()
   assert.equal(getLocale("ja-JP").nativeLabel, "日本語");
   assert.ok(LOCALES.every(({ direction }) => direction === "ltr"));
   assert.equal(getLocale("it-IT").direction, "ltr");
-  assert.equal(getLocale("it-IT").nativePublicationDefault, false);
+  assert.equal(getLocale("it-IT").nativePublicationDefault, true);
+  assert.equal(getLocale("nl-NL").hreflang, "nl");
+  assert.equal(getLocale("pl-PL").hreflang, "pl");
+  assert.equal(getLocale("sv-SE").hreflang, "sv");
 });
 
 test("locale resolution accepts tags, legacy casing, primary codes, and prefixes", () => {
@@ -108,21 +114,24 @@ test("absolute localized URLs have canonical homepage slash behavior", () => {
 
 test("hreflang alternates share one canonical path and include x-default", () => {
   assert.deepEqual(buildHreflangAlternates(SITE_URL, "/es/breathe/box"), {
-    "en-US": `${SITE_URL}/breathe/box`,
+    en: `${SITE_URL}/breathe/box`,
     "x-default": `${SITE_URL}/breathe/box`,
-    "es-ES": `${SITE_URL}/es/breathe/box`,
-    "pt-BR": `${SITE_URL}/pt/breathe/box`,
-    "fr-FR": `${SITE_URL}/fr/breathe/box`,
-    "de-DE": `${SITE_URL}/de/breathe/box`,
-    "ja-JP": `${SITE_URL}/ja/breathe/box`,
-    "it-IT": `${SITE_URL}/it/breathe/box`,
+    es: `${SITE_URL}/es/breathe/box`,
+    pt: `${SITE_URL}/pt/breathe/box`,
+    fr: `${SITE_URL}/fr/breathe/box`,
+    de: `${SITE_URL}/de/breathe/box`,
+    ja: `${SITE_URL}/ja/breathe/box`,
+    it: `${SITE_URL}/it/breathe/box`,
+    nl: `${SITE_URL}/nl/breathe/box`,
+    pl: `${SITE_URL}/pl/breathe/box`,
+    sv: `${SITE_URL}/sv/breathe/box`,
   });
 
   assert.deepEqual(buildHreflangAlternates(SITE_URL, "/", ["it-IT", "ja-JP"].filter(isLocaleCode)), {
-    "en-US": `${SITE_URL}/`,
+    en: `${SITE_URL}/`,
     "x-default": `${SITE_URL}/`,
-    "it-IT": `${SITE_URL}/it`,
-    "ja-JP": `${SITE_URL}/ja`,
+    it: `${SITE_URL}/it`,
+    ja: `${SITE_URL}/ja`,
   });
 });
 

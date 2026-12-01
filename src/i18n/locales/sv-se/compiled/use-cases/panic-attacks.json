@@ -1,0 +1,252 @@
+{
+  "content": {
+    "slug": "panic-attacks",
+    "mode": "Physiological Sigh",
+    "breathingPageSlug": "physiological-sigh",
+    "hero": {
+      "title": "Andning vid panikattack – prova en fysiologisk suck i 30 sekunder",
+      "subtitle": "En fysiologisk suck är en dubbel inandning följd av en lång utandning. Tekniken har studerats vid Stanford.",
+      "intro": "När hjärtat rusar, händerna sticker och det känns svårt att få luft kan du bli rädd för att något allvarligt händer. Så kan en panikattack kännas. Sök akut hjälp vid nya eller svåra symtom. Vid en panikattack du känner igen kan en fysiologisk suck hjälpa dig att sakta ner andningen."
+    },
+    "meta": {
+      "title": "Andning vid panikattack – guidad övning på 30 sekunder",
+      "description": "Andning vid panikattack när hjärtat rusar. Prova en fysiologisk suck i 30 sekunder med en gratis guide. Tekniken har studerats vid Stanford.",
+      "ogTitle": "Andning vid panikattack – prova en fysiologisk suck i 30 sekunder",
+      "ogDescription": "Prova en guidad andningsövning i 30 sekunder om det känns bra att fokusera på andningen. Läs om fysiologiska suckar och vad forskningen visar.",
+      "twitterTitle": "Andning vid panikattack – prova en fysiologisk suck i 30 sekunder",
+      "twitterDescription": "Prova en fysiologisk suck med en gratis timer. Läs hur övningen går till och när du bör söka vård.",
+      "author": "Abi Abiassi",
+      "datePublished": "2025-12-07",
+      "dateModified": "2025-12-07"
+    },
+    "keywords": [
+      "andning vid panikattacker",
+      "andningsövning vid panikattack",
+      "andningsteknik vid panikattack",
+      "hur man stoppar en panikattack",
+      "andas under panikattack",
+      "lugn andning vid panikattack",
+      "fysiologisk suck vid panik",
+      "hyperventilation vid panikattack",
+      "andningsövning vid panikkänslor",
+      "andning vid akut panik"
+    ],
+    "problem": {
+      "heading": "Vad händer vid en panikattack?",
+      "content": "Vid en panikattack aktiveras kroppens stressreaktion kraftigt. Pulsen stiger, och [om du börjar andas snabbt och ytligt kan du andas ut för mycket CO₂](https://doi.org/10.1037/a0019552). En låg halt CO₂ kan göra dig yr, ge stickningar och få det att kännas svårt att få luft. Känslorna kan i sin tur göra att du andas ännu snabbare.",
+      "symptoms": [
+        "Hjärtklappning eller snabb puls",
+        "Snabb, ytlig andning",
+        "Känner att du inte kan få tillräckligt med luft (lufthunger)",
+        "Stickningar eller domningar i händer/ansikte (parestesi)",
+        "Yrsel eller en känsla av att du ska svimma",
+        "Smärta eller tryck i bröstet",
+        "Rädsla för att dö, tappa kontrollen eller \"bli galen\"",
+        "Overklighetskänslor, som om omgivningen känns främmande",
+        "Svettas, darrar eller skakar",
+        "Illamående eller magbesvär"
+      ]
+    },
+    "solution": {
+      "heading": "Fysiologisk suck: två inandningar och en lugn utandning",
+      "content": "En fysiologisk suck kan komma spontant när du är stressad, till exempel som två korta inandningar efter varandra. Mönstret har studerats vid Stanford. Hur snabbt du andas påverkar mängden CO₂ du andas ut. Om du känner igen symtomen från tidigare panikattacker kan du prova en lång, mjuk utandning som ett sätt att sakta ner andningen.",
+      "whyThisPattern": "Den andra, mindre inandningen kan hjälpa till att öppna små lungblåsor. Låt sedan utandningen ta 6–10 sekunder utan att pressa ut luften. En lång utandning kan påverka vagusnervens aktivitet och hjälpa pulsen att sjunka. Du behöver inte hålla andan som vid fyrkantsandning. I stället kan du rikta uppmärksamheten mot den lugna utandningen."
+    },
+    "science": {
+      "heading": "Vad vet vi om fysiologiska suckar vid stress och panik?",
+      "points": [
+        {
+          "mechanism": "Andning och CO₂",
+          "explanation": "Vid hyperventilation sjunker halten CO₂ i blodet. Låg halt av CO₂ kan bidra till yrsel och stickningar. Om det känns bekvämt kan du låta utandningen ta 6–10 sekunder. Hur snabbt halten CO₂ återgår till det normala varierar."
+        },
+        {
+          "mechanism": "Andning och puls",
+          "explanation": "Pulsen sjunker ofta något när du andas ut. I en studie från Stanford 2023 undersökte Balban och kollegor hur regelbundna andningsövningar påverkade bland annat sinnesstämning och andningsfrekvens. Studien prövade inte behandling av akuta panikattacker."
+        },
+        {
+          "mechanism": "Suckens roll för lungblåsorna",
+          "explanation": "En spontan suck hjälper till att hålla lungblåsorna öppna. Att det känns svårt att få luft under en panikattack innebär inte i sig att lungblåsorna har fallit ihop."
+        },
+        {
+          "mechanism": "Ger dig kontroll under kaos",
+          "explanation": "Om du känner igen symtomen kan en lugn utandning ge dig något konkret att rikta uppmärksamheten mot medan paniken klingar av. Välj något annat att fokusera på om andningen gör dig mer orolig."
+        }
+      ]
+    },
+    "howTo": {
+      "steps": [
+        {
+          "name": "Lägg märke till vad du känner",
+          "instruction": "Om du känner igen symtomen från tidigare panikattacker, sätt ord på upplevelsen. Påminn dig om att paniken brukar avta även om den känns skrämmande. Vid nya eller svåra symtom, sök akut hjälp.",
+          "timing": "5 sekunder"
+        },
+        {
+          "name": "Andas först in genom näsan",
+          "instruction": "Andas in lugnt genom näsan tills lungorna känns ungefär 80 % fyllda. Ta inte i.",
+          "timing": "3 sekunder"
+        },
+        {
+          "name": "Ta en liten extra inandning",
+          "instruction": "Ta en andra, mindre inandning genom näsan utan att andas ut emellan. Den extra inandningen kan hjälpa till att öppna små lungblåsor.",
+          "timing": "1-2 sekunder"
+        },
+        {
+          "name": "Lång, långsam utandning (genom munnen)",
+          "instruction": "Andas ut långsamt genom lätt slutna läppar eller öppen mun. Om det känns bekvämt, låt utandningen ta 6–10 sekunder. Undvik att pressa ut luften.",
+          "timing": "6-10 sekunder"
+        },
+        {
+          "name": "Upprepa 3-5 gånger",
+          "instruction": "Prova 3–5 omgångar och lägg märke till om andningen blir lugnare. Avbryt om det känns sämre. Sök akut hjälp vid nya eller svåra symtom.",
+          "timing": "1-2 minuter totalt"
+        },
+        {
+          "name": "Återgå till din vanliga andning",
+          "instruction": "När det känns bättre kan du släppa övningen och andas som vanligt. Sätt eller lägg dig om du är yr.",
+          "timing": "Efter behov"
+        }
+      ],
+      "tips": [
+        "Låt utandningen ta lite längre tid än inandningen om det känns bekvämt.",
+        "Är du täppt i näsan går det bra att andas genom munnen.",
+        "Om två inandningar känns obehagliga kan du nöja dig med en mjuk inandning och sedan andas ut lugnt.",
+        "Prova gärna övningen när du känner dig lugn, så känner du igen rytmen.",
+        "Rikta uppmärksamheten mot omgivningen. Lägg märke till 5 saker du ser, 4 du kan röra vid och 3 ljud du hör."
+      ]
+    },
+    "references": [
+      {
+        "title": "Balban et al., 2023 - Cyklisk suckning minskar ångest bättre än meditation",
+        "source": "Cell Reports Medicine (RCT)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+        "summary": "En månadslång randomiserad studie som jämförde breathwork med mindfulness fann att cyklisk suckning (fysiologiskt suckmönster) gav de största förbättringarna i humör och andningsfrekvens, bättre än fyrkantsandning och meditation."
+      },
+      {
+        "title": "Li et al., 2016 - Hjärnstamskretsar för suck",
+        "source": "Nature (Mechanism Study)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26855425/",
+        "summary": "Identifierade de peptiderga nervcellerna i hjärnstammen som styr generering av suck. Suckar blåser upp kollapsade alveoler och bibehåller lungkompliance, vilket förklarar varför de känner sig så lättande under stress."
+      },
+      {
+        "title": "Meuret et al., 2010 - Hyperventilation och panikångest",
+        "source": "Depression and Anxiety (Clinical Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19798748/",
+        "summary": "Hyperventilation är ett centralt inslag i panikattacker, sänker CO₂ och skapar fysiska symtom (yrsel, stickningar). Att sakta ner andningen för att normalisera CO₂ är ett förstahands beteendeintervention."
+      },
+      {
+        "title": "Severs et al., 2022 - Suckningens fysiologi",
+        "source": "Biological Psychology (Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35288214/",
+        "summary": "Suckar förhindrar alveolär kollaps och ökar vid stress/hypoxi. PreBötzinger-komplexet i hjärnstammen styr suckfrekvensen, vilket ger automatiskt lungunderhåll och känslomässig reglering."
+      },
+      {
+        "title": "Craske & Barlow, 2014 - Behandling av panikångest",
+        "source": "Annual Review of Clinical Psychology (Review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24387234/",
+        "summary": "Kognitiv beteendeterapi för panikångest inkluderar interoceptiv exponering (lära sig att tolerera fysiska förnimmelser) och andningsträning för att minska hyperventilationskänsligheten."
+      }
+    ],
+    "disclaimer": "En panikattack kan ge symtom som liknar en hjärtinfarkt. Ring 112 vid svår bröstsmärta, uttalad andnöd eller andra tecken på akut sjukdom, även om du har haft panikattacker tidigare. Kontakta vårdcentralen om attackerna återkommer. Kognitiv beteendeterapi (KBT) kan hjälpa vid paniksyndrom.",
+    "relatedTechnique": {
+      "slug": "physiological-sigh",
+      "callToAction": "Lär dig den fullständiga fysiologiska sucken med forskning, tips och guidad timer"
+    },
+    "relatedUseCases": [
+      {
+        "slug": "anxiety",
+        "teaser": "Kronisk ångest istället för akut panik? Prova fyrkantsandning för pågående reglering av nervsystemet"
+      },
+      {
+        "slug": "public-speaking",
+        "teaser": "Panik före tal? Använd denna teknik 60 sekunder innan du kliver upp på scenen"
+      },
+      {
+        "slug": "holiday-stress",
+        "teaser": "Semestersammankomster utlöser panik? Samma teknik fungerar diskret vid bordet"
+      }
+    ],
+    "relatedGuides": [
+      {
+        "href": "/physiological-sigh-panic-attack",
+        "title": "Fysiologisk suck för panikattacker",
+        "teaser": "Följ en fysiologisk suck i 30 sekunder och läs vad forskningen säger om övningen."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Vad är skillnaden mellan en panikattack och ångest?",
+        "answer": "Ångest är som en sjudande gryta, pågående oro, muskelspänningar och vaksamhet som kan pågå i timmar, dagar eller veckor. En panikattack är som att grytan kokar över, en plötslig, intensiv våg av överväldigande rädsla med fysiska symtom (hjärtat rasande, hyperventilering, känsla av att du dör) som når sin topp inom 10 minuter. Panikattacker är akuta episoder; ångest är ett kroniskt tillstånd. Använd den fysiologiska sucken för panikattacker (akut lindring). Använd fyrkantsandning för pågående ångest (ihållande reglering)."
+      },
+      {
+        "question": "Kan jag använda detta under en panikattack, eller kommer det att göra det värre?",
+        "answer": "Du kan prova försiktigt om du känner igen symtomen. Låt utandningen ta 6–10 sekunder om det känns bekvämt. Hoppa över den extra inandningen om den gör dig mer orolig, och avbryt om du mår sämre."
+      },
+      {
+        "question": "Hur skiljer sig detta från fyrkantsandning för panik?",
+        "answer": "Fyrkantsandning (4-4-4-4) kan ge struktur vid ångest. Pauserna kan kännas obehagliga vid en panikattack, särskilt när du redan andas snabbt. En fysiologisk suck har ingen andhållning. Du fokuserar på en lång, mjuk utandning. I Balbans studie från 2023 förbättrades humöret mer vid upprepade fysiologiska suckar än vid fyrkantsandning."
+      },
+      {
+        "question": "Jag kände stickningar i händerna och ansiktet. Är det normalt?",
+        "answer": "Stickningar (parestesi) kan uppstå när du andas snabbt och CO₂-nivån sjunker vid en panikattack. Om du känner igen symtomen kan du prova 3–5 fysiologiska suckar och låta varje utandning vara lång och mjuk. En lugnare rytm påverkar hur mycket CO₂ du andas ut. Sök akut hjälp vid nya eller svåra symtom. Andningen kan inte avgöra orsaken till stickningarna."
+      },
+      {
+        "question": "Kan denna teknik förhindra framtida panikattacker?",
+        "answer": "Den fysiologiska sucken är ett \"i-ögonblick\"-verktyg för att stoppa akut panik, inte en förebyggande strategi. För att minska frekvensen av panikattacker behöver du: (1) Daglig andningsövning (fyrkantsandning eller koherent andning) för att träna ditt nervsystem. (2) Kognitiv beteendeterapi (KBT) för att ta itu med tankemönster som utlöser panik. (3) Exponeringsterapi för att minska rädslan för de fysiska förnimmelserna. (4) Livsstilsförändringar (sömn, koffeinminskning, träning). Tänk på den fysiologiska sucken som din nödbroms, inte ditt dagliga förebyggande."
+      },
+      {
+        "question": "Hur gör jag om den extra inandningen känns svår under attacken?",
+        "answer": "Hoppa över den extra inandningen. Andas in mjukt och låt luften strömma ut i en takt som känns behaglig. Om 8–10 sekunder känns för länge, andas ut kortare. Du behöver inte nå en viss tid."
+      }
+    ]
+  },
+  "chrome": {
+    "chrome.shared.brand-eyebrow": "DEEP BREATHING EXERCISES",
+    "chrome.shared.breadcrumb-home": "Hem",
+    "chrome.shared.date-last-updated": "Senast uppdaterad",
+    "chrome.shared.date-reviewed-by": "Granskad av",
+    "chrome.shared.quick-sessions": "Korta övningar",
+    "chrome.shared.quick-sessions-description": "Ont om tid? Prova en kort övning med timer.",
+    "chrome.shared.one-minute": "1 minut",
+    "chrome.shared.two-minutes": "2 minuter",
+    "chrome.shared.five-minutes": "5 minuter",
+    "chrome.shared.share-exercise": "Dela övningen",
+    "chrome.shared.safety-warning": "Avbryt om du blir yr, känner stickningar eller får tryck över bröstet. Prova igen senare med kortare, lättare andetag.",
+    "chrome.shared.footer-techniques": "Andningstekniker",
+    "chrome.shared.footer-guides": "Guider",
+    "chrome.shared.footer-app": "App",
+    "chrome.shared.footer-about": "Om oss",
+    "chrome.shared.footer-about-abi": "Om Abi",
+    "chrome.shared.footer-embed": "Bädda in",
+    "chrome.shared.footer-privacy": "Integritet",
+    "chrome.use-case.breadcrumb-use-cases": "Övningar för olika behov",
+    "chrome.use-case.share-with-someone": "Dela med någon",
+    "chrome.use-case.important": "Viktigt",
+    "chrome.use-case.problem": "Vad händer i kroppen?",
+    "chrome.use-case.common-symptoms": "Vanliga symtom",
+    "chrome.use-case.solution": "En övning att prova",
+    "chrome.use-case.why-this-technique": "Varför den här tekniken?",
+    "chrome.use-case.start-practicing": "Börja öva →",
+    "chrome.use-case.why-it-works": "Därför kan övningen hjälpa",
+    "chrome.use-case.step-by-step": "Steg för steg",
+    "chrome.use-case.how-to-practice": "Så gör du",
+    "chrome.use-case.pro-tips": "Praktiska tips",
+    "chrome.use-case.research-references": "Forskning och referenser",
+    "chrome.use-case.scientific-sources": "Vetenskapliga källor",
+    "chrome.use-case.faq": "Vanliga frågor",
+    "chrome.use-case.common-questions": "Frågor och svar",
+    "chrome.use-case.more-guides": "Fler andningsguider",
+    "chrome.use-case.learn-more-action": "Läs mer →",
+    "chrome.use-case.in-depth-guides": "Fördjupande guider",
+    "chrome.use-case.read-guide-action": "Läs guiden →",
+    "chrome.use-case.ready-to-practice": "Vill du prova övningen?",
+    "chrome.use-case.start-session": "Starta övningen",
+    "chrome.use-case.visualizer-description": "Följ animationen ovan för att hitta rytmen och låta kroppen slappna av.",
+    "chrome.use-case.go-to-visualizer": "Till den visuella guiden →",
+    "chrome.use-case.hero-share-text": "Prova en guidad övning i 30 sekunder och läs om andning vid panikattack.",
+    "chrome.use-case.learn-box-breathing": "Läs mer om fysiologisk suck →",
+    "chrome.use-case.box-breathing-name": "Fysiologisk suck",
+    "chrome.use-case.related-anxiety-title": "Andningsövningar vid ångest – prova fyrkantsandning i 60 sekunder",
+    "chrome.use-case.related-public-speaking-title": "Andningsövningar mot talängslan",
+    "chrome.use-case.related-holiday-title": "Andningsövningar vid julstress – en paus på 30 sekunder"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "title": "Politica editoriale di Deep Breathing Exercises",
+    "description": "Come scegliamo le fonti, verifichiamo le origini delle tecniche di respirazione e aggiorniamo le guide di Deep Breathing Exercises.",
+    "socialTitle": "La nostra politica editoriale",
+    "socialDescription": "Come facciamo ricerca, scriviamo e aggiorniamo le guide. Indichiamo le origini, citiamo studi sottoposti a revisione paritaria e presentiamo le prove con chiarezza.",
+    "twitterTitle": "La nostra politica editoriale",
+    "twitterDescription": "Come scegliamo le fonti, scriviamo le guide e le aggiorniamo quando emergono nuovi studi o ci viene segnalato un errore."
+  },
+  "hero": {
+    "eyebrow": "CHI SIAMO",
+    "title": "Politica editoriale",
+    "intro": "Come scegliamo le fonti, scriviamo le guide e le aggiorniamo quando emergono nuovi studi o ci viene segnalato un errore.",
+    "lastUpdated": "Ultimo aggiornamento: 6 maggio 2026"
+  },
+  "content": {
+    "whatSiteIs": {
+      "title": "A cosa serve il sito",
+      "beforeAbi": "Deep Breathing Exercises è un visualizzatore interattivo gratuito per le tecniche di respirazione, creato da",
+      "abiName": "Abi Abiassi",
+      "afterAbi": "per seguire le tecniche che usa ogni giorno. Il sito è dedicato al benessere. Non siamo professionisti sanitari e non formuliamo diagnosi o piani di cura."
+    },
+    "attribution": {
+      "title": "Come indichiamo le origini delle tecniche",
+      "originators": "Ogni pagina cita chi ha ideato o diffuso la tecnica o la tradizione da cui proviene. Mark Divine per la respirazione quadrata, il dottor Andrew Weil per la 4-7-8, Wim Hof per il suo metodo e la tradizione dell'Hatha Yoga per la respirazione a narici alternate (Nadi Shodhana) e Kapalabhati. Quando non c'è un solo ideatore, come per la respirazione a labbra socchiuse o quella diaframmatica, lo diciamo.",
+      "longerLineage": "Quando il racconto più diffuso semplifica troppo, ricostruiamo le origini della tecnica. Per esempio, la respirazione quadrata risale a prima che venisse associata ai Navy SEAL."
+    },
+    "citations": {
+      "title": "Come citiamo la ricerca",
+      "intro": "Quando un'affermazione poggia su prove solide, rimandiamo agli studi. Ogni pagina include da uno a tre link a studi sottoposti a revisione paritaria, direttamente sulla frase a cui si riferiscono. Evitiamo note numerate fitte e bibliografie alla fine dell'articolo.",
+      "priorityIntro": "Fonti in ordine di priorità:",
+      "priorities": {
+        "reviews": {
+          "title": "Revisioni sistematiche e meta-analisi",
+          "body": "da riviste indicizzate in PubMed (Cochrane, Frontiers, JAMA, Nature, Science)."
+        },
+        "trials": {
+          "title": "Studi controllati randomizzati",
+          "body": "con campioni di dimensioni adeguate e controlli attivi."
+        },
+        "mechanisms": {
+          "title": "Studi sui meccanismi",
+          "body": "che spiegano gli effetti fisiologici della tecnica. Specifichiamo quando si tratta di modelli animali."
+        },
+        "practitioners": {
+          "title": "Fonti degli autori delle tecniche",
+          "body": "(testi di chi ha sviluppato la tecnica) per documentarne le origini."
+        }
+      }
+    },
+    "claims": {
+      "title": "Come formuliamo le affermazioni",
+      "evidence": "Usiamo un linguaggio proporzionato alla solidità delle prove. Se una meta-analisi sostiene un'affermazione, lo diciamo. Se la sostiene un solo piccolo studio controllato randomizzato, scriviamo «la ricerca suggerisce» o «può aiutare».",
+      "scrutiny": "Alcune affermazioni diffuse sulle pratiche di respirazione non reggono a un esame attento. Indichiamo quando le prove sono deboli o controverse, anche se la tecnica è molto pubblicizzata."
+    },
+    "exclusions": {
+      "title": "Limiti delle guide",
+      "diagnoses": "Non forniamo diagnosi mediche o raccomandazioni terapeutiche.",
+      "cures": "Non sosteniamo che le tecniche di respirazione curino malattie o sostituiscano le cure mediche.",
+      "credentials": "Indichiamo qualifiche e revisioni mediche solo se possiamo documentarle.",
+      "overstatement": "Presentiamo i risultati per quello che sono e segnaliamo gli studi preliminari."
+    },
+    "updates": {
+      "title": "Aggiornamenti e correzioni",
+      "beforeEmail": "Ogni pagina riporta la data dell'ultimo aggiornamento. La rivediamo quando escono nuovi studi o quando chi legge segnala un problema. Se trovi un errore, scrivi a",
+      "email": "hi@abiassi.com",
+      "afterEmail": ". Le segnalazioni arrivano direttamente ad Abi."
+    },
+    "whoBuilt": {
+      "title": "Chi ha creato il sito",
+      "beforeAbi": "Deep Breathing Exercises è un progetto di",
+      "abiName": "Abi Abiassi",
+      "beforeDarkmatter": "con",
+      "darkmatterName": "Amorim Abiassi Ferreira",
+      "disclaimer": "Il sito ha finalità educative. Per una valutazione o un trattamento, rivolgiti a un professionista sanitario."
+    }
+  },
+  "footer": {
+    "about": "Chi siamo",
+    "aboutAbi": "Chi è Abi",
+    "techniques": "Tecniche",
+    "guides": "Guide",
+    "embed": "Widget",
+    "privacy": "Privacy"
+  }
+}

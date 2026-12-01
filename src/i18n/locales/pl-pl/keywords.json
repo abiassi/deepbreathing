@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "locale": "pl-pl",
+  "routes": {
+    "/": {
+      "primaryKeyword": "ćwiczenia oddechowe",
+      "secondaryKeywords": [
+        "głębokie oddychanie",
+        "ćwiczenia oddechowe online"
+      ],
+      "notes": "Ogólna fraza pojawia się w podpowiedziach. Dodatek „online” opisuje ćwiczenia prowadzone na stronie."
+    },
+    "/1-minute-breathing-exercise": {
+      "primaryKeyword": "minutowe ćwiczenie oddechowe",
+      "secondaryKeywords": [
+        "ćwiczenie oddechowe 1 minuta"
+      ],
+      "notes": "Sesja trwająca minutę. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/2-minute-breathing-exercise": {
+      "primaryKeyword": "2-minutowe ćwiczenie oddechowe",
+      "secondaryKeywords": [
+        "ćwiczenie oddechowe 2 minuty"
+      ],
+      "notes": "Sesja trwająca dwie minuty. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/4-7-8-breathing-for-insomnia": {
+      "primaryKeyword": "oddychanie 4-7-8 na bezsenność",
+      "secondaryKeywords": [
+        "metoda 4-7-8 na bezsenność"
+      ],
+      "notes": "Poradnik dla osób z trudnościami w zasypianiu, bez obietnic leczenia. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/4-7-8-breathing-timer": {
+      "primaryKeyword": "timer oddechu 4-7-8",
+      "secondaryKeywords": [
+        "oddychanie 4-7-8 online"
+      ],
+      "notes": "Intencja uruchomienia timera. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/5-minute-breathing-exercise": {
+      "primaryKeyword": "5-minutowe ćwiczenie oddechowe",
+      "secondaryKeywords": [
+        "ćwiczenie oddechowe 5 minut"
+      ],
+      "notes": "Sesja trwająca pięć minut. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/about": {
+      "primaryKeyword": "o serwisie Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "Deep Breathing Exercises co to jest"
+      ],
+      "notes": "Informacje o serwisie. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/about/abi": {
+      "primaryKeyword": "twórca Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "o autorze Deep Breathing Exercises"
+      ],
+      "notes": "Intencja poznania osoby stojącej za serwisem. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/about/editorial-policy": {
+      "primaryKeyword": "zasady redakcyjne Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "jak powstają treści Deep Breathing Exercises"
+      ],
+      "notes": "Zasady opracowywania i weryfikacji treści. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/box-breathing-app": {
+      "primaryKeyword": "aplikacja do oddychania pudełkowego",
+      "secondaryKeywords": [
+        "timer oddechu kwadratowego"
+      ],
+      "notes": "Intencja znalezienia aplikacji z timerem 4-4-4-4. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/box-breathing-before-presentation": {
+      "primaryKeyword": "oddychanie pudełkowe przed prezentacją",
+      "secondaryKeywords": [
+        "oddech 4-4-4-4 przed prezentacją"
+      ],
+      "notes": "Konkretna metoda przed prezentacją. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/breathe": {
+      "primaryKeyword": "techniki oddechowe",
+      "secondaryKeywords": [
+        "rodzaje ćwiczeń oddechowych",
+        "techniki oddechowe relaksacyjne"
+      ],
+      "notes": "Google podpowiada oba określenia dotyczące przeglądu technik i frazę o relaksacji."
+    },
+    "/breathe/4-7-8": {
+      "primaryKeyword": "oddychanie 4-7-8",
+      "secondaryKeywords": [
+        "metoda 4-7-8",
+        "na czym polega oddychanie 4-7-8"
+      ],
+      "notes": "Obie główne formy pojawiają się w podpowiedziach. Zapytania o zasypianie mają osobny poradnik."
+    },
+    "/breathe/9d-breathwork": {
+      "primaryKeyword": "oddech 9D",
+      "secondaryKeywords": [
+        "9D Breathwork",
+        "na czym polega oddech 9D",
+        "oddech 9D cena"
+      ],
+      "notes": "Polska i angielska nazwa pojawiają się w podpowiedziach. Polska forma ma rozwinięcia dotyczące przebiegu, ceny i bezpieczeństwa sesji."
+    },
+    "/breathe/belly": {
+      "primaryKeyword": "oddychanie przeponowe",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na przeponę",
+        "jak oddychać przeponą",
+        "oddychanie brzuszne"
+      ],
+      "notes": "Podpowiedzi wskazują chęć wykonania ćwiczeń i porównania oddychania przeponowego z brzusznym."
+    },
+    "/breathe/box": {
+      "primaryKeyword": "oddech kwadratowy",
+      "secondaryKeywords": [
+        "oddychanie pudełkowe",
+        "box breathing",
+        "oddech 4-4-4-4"
+      ],
+      "notes": "„Oddech kwadratowy” pojawił się jako samodzielna podpowiedź. „Oddychanie pudełkowe” pojawiło się w rozwinięciach i pozostaje nazwą w glosariuszu."
+    },
+    "/breathe/breath-of-fire": {
+      "primaryKeyword": "oddech ognia",
+      "secondaryKeywords": [
+        "oddech ognia w jodze kundalini",
+        "jak wykonać oddech ognia"
+      ],
+      "notes": "Podpowiedzi obejmują jogę i instrukcje, ale też filmy i seriale. Frazy dodatkowe doprecyzowują kontekst."
+    },
+    "/breathe/buteyko": {
+      "primaryKeyword": "metoda Butejki",
+      "secondaryKeywords": [
+        "oddychanie metodą Butejki",
+        "ćwiczenia oddechowe metodą Butejki"
+      ],
+      "notes": "Podpowiedzi potwierdzają polską odmianę nazwiska i zainteresowanie ćwiczeniami oraz oddychaniem przez nos."
+    },
+    "/breathe/coherent": {
+      "primaryKeyword": "oddech koherentny",
+      "secondaryKeywords": [
+        "koherencja serca",
+        "ćwiczenia na koherencję serca"
+      ],
+      "notes": "Obie nazwy pojawiają się w podpowiedziach. Fraza główna precyzuje, że strona dotyczy rytmu 5–6 oddechów na minutę."
+    },
+    "/breathe/hope-cartel-9d-breathwork": {
+      "primaryKeyword": "Hope Cartel 9D Breathwork",
+      "secondaryKeywords": [
+        "Hope Cartel 9D Breathwork opinie"
+      ],
+      "notes": "Zapytanie o dostawcę, opinie i ceny."
+    },
+    "/breathe/nadi-shodhana": {
+      "primaryKeyword": "Nadi Shodhana",
+      "secondaryKeywords": [
+        "oddychanie naprzemienne nozdrzami",
+        "naprzemienne oddychanie przez nos"
+      ],
+      "notes": "Pierwsza fraza dodatkowa odpowiada polskiej podpowiedzi Google."
+    },
+    "/breathe/physiological-sigh": {
+      "primaryKeyword": "westchnienie fizjologiczne",
+      "secondaryKeywords": [
+        "fizjologiczne westchnienie ulgi",
+        "podwójny wdech i długi wydech"
+      ],
+      "notes": "Google podpowiada obie nazwy techniki. Trzecia fraza opisuje rytm."
+    },
+    "/breathe/pursed-lip": {
+      "primaryKeyword": "oddychanie przez zaciśnięte usta",
+      "secondaryKeywords": [
+        "wydech przez zasznurowane usta"
+      ],
+      "notes": "Fraza opisuje technikę z wydłużonym wydechem."
+    },
+    "/breathe/tummo": {
+      "primaryKeyword": "oddech Tummo",
+      "secondaryKeywords": [
+        "medytacja Tummo"
+      ],
+      "notes": "Tybetańska technika wewnętrznego ognia."
+    },
+    "/breathe/ujjayi": {
+      "primaryKeyword": "oddech Ujjayi",
+      "secondaryKeywords": [
+        "oddech oceanu"
+      ],
+      "notes": "Nazwa techniki jogicznej i jej obrazowy odpowiednik."
+    },
+    "/breathe/wim-hof": {
+      "primaryKeyword": "oddychanie metodą Wima Hofa",
+      "secondaryKeywords": [
+        "metoda Wima Hofa",
+        "oddychanie metodą Wima Hofa po polsku"
+      ],
+      "notes": "Podpowiedzi dotyczą praktyki po polsku i sesji prowadzonych. Fraza główna wskazuje część oddechową metody."
+    },
+    "/breathing-app": {
+      "primaryKeyword": "aplikacja do ćwiczeń oddechowych",
+      "secondaryKeywords": [
+        "darmowa aplikacja do oddychania"
+      ],
+      "notes": "Intencja znalezienia aplikacji."
+    },
+    "/breathing-exercises-before-surgery": {
+      "primaryKeyword": "ćwiczenia oddechowe przed operacją",
+      "secondaryKeywords": [
+        "jak oddychać przed operacją"
+      ],
+      "notes": "Przygotowanie przed zabiegiem."
+    },
+    "/breathing-exercises-for-labor": {
+      "primaryKeyword": "jak oddychać podczas porodu",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe podczas porodu",
+        "ćwiczenia oddechowe do porodu"
+      ],
+      "notes": "Pytanie ma kilka rozwinięć w Google i odpowiada intencji ćwiczeń na czas porodu."
+    },
+    "/breathing-visualizer": {
+      "primaryKeyword": "wizualizator oddechu",
+      "secondaryKeywords": [
+        "animacja do ćwiczeń oddechowych"
+      ],
+      "notes": "Narzędzie wizualne do śledzenia rytmu. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/coherent-breathing-app": {
+      "primaryKeyword": "aplikacja do oddechu koherentnego",
+      "secondaryKeywords": [
+        "aplikacja do koherencji serca"
+      ],
+      "notes": "Aplikacja do treningu rytmu oddechu w kontekście HRV. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/embed": {
+      "primaryKeyword": "widget do ćwiczeń oddechowych",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na stronę internetową"
+      ],
+      "notes": "Osadzanie ćwiczenia na własnej stronie. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/for": {
+      "primaryKeyword": "ćwiczenia oddechowe według celu",
+      "secondaryKeywords": [
+        "jak dobrać technikę oddechową"
+      ],
+      "notes": "Indeks poradników według potrzeby. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/for/anxiety": {
+      "primaryKeyword": "ćwiczenia oddechowe na lęk",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na lęki",
+        "oddech kwadratowy na lęk"
+      ],
+      "notes": "Google podpowiada obie formy wyrazu „lęk”. Fraza o oddechu kwadratowym wskazuje technikę z poradnika."
+    },
+    "/for/athletes": {
+      "primaryKeyword": "ćwiczenia oddechowe dla sportowców",
+      "secondaryKeywords": [
+        "oddech między seriami"
+      ],
+      "notes": "Regeneracja między seriami i po wysiłku."
+    },
+    "/for/focus": {
+      "primaryKeyword": "ćwiczenia oddechowe na koncentrację",
+      "secondaryKeywords": [
+        "oddech na skupienie"
+      ],
+      "notes": "Oddech koherentny jako ćwiczenie na skupienie."
+    },
+    "/for/high-blood-pressure": {
+      "primaryKeyword": "ćwiczenia oddechowe na nadciśnienie",
+      "secondaryKeywords": [
+        "oddychanie 4-7-8 a ciśnienie krwi"
+      ],
+      "notes": "Związek oddechu z ciśnieniem, bez obietnic leczenia."
+    },
+    "/for/holiday-stress": {
+      "primaryKeyword": "techniki oddechowe na stres świąteczny",
+      "secondaryKeywords": [
+        "jak się uspokoić w święta"
+      ],
+      "notes": "Poradnik o stresie podczas świąt. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/for/huberman": {
+      "primaryKeyword": "ćwiczenia oddechowe Hubermana",
+      "secondaryKeywords": [
+        "protokoły oddechowe Huberman Lab"
+      ],
+      "notes": "Przegląd kilku technik według Huberman Lab. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/for/kids": {
+      "primaryKeyword": "ćwiczenia oddechowe dla dzieci",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na wyciszenie dla dzieci",
+        "przykłady ćwiczeń oddechowych dla dzieci"
+      ],
+      "notes": "Podpowiedź z przykładami odpowiada poradnikowi. Hasła o logopedii i materiałach do druku mają inną intencję."
+    },
+    "/for/lung-capacity": {
+      "primaryKeyword": "ćwiczenia na pojemność płuc",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na pojemność płuc",
+        "jak zwiększyć pojemność płuc"
+      ],
+      "notes": "Google podpowiada wszystkie trzy frazy. Ten temat ma też podpowiedzi związane z grami, więc fraza główna zachowuje słowo „ćwiczenia”."
+    },
+    "/for/meditation": {
+      "primaryKeyword": "ćwiczenia oddechowe do medytacji",
+      "secondaryKeywords": [
+        "medytacja oddechu dla początkujących"
+      ],
+      "notes": "Wprowadzenie do medytacji przez rytmiczny oddech. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/for/panic-attacks": {
+      "primaryKeyword": "ćwiczenia oddechowe na atak paniki",
+      "secondaryKeywords": [
+        "jak oddychać przy ataku paniki"
+      ],
+      "notes": "Ogólna potrzeba opanowania oddechu w trakcie ataku."
+    },
+    "/for/pranayama": {
+      "primaryKeyword": "pranajama",
+      "secondaryKeywords": [
+        "pranajama rodzaje",
+        "jogiczne ćwiczenia oddechowe"
+      ],
+      "notes": "Polska pisownia i zapytania o rodzaje pranajamy pojawiły się w podpowiedziach."
+    },
+    "/for/pregnancy": {
+      "primaryKeyword": "ćwiczenia oddechowe w ciąży",
+      "secondaryKeywords": [
+        "oddychanie przeponowe w ciąży",
+        "oddychanie w ciąży przed porodem"
+      ],
+      "notes": "Podpowiedzi o przeponie i przygotowaniu do porodu pasują do poradnika. Ogólne zapytanie o oddychanie w ciąży obejmuje też objawy duszności."
+    },
+    "/for/public-speaking": {
+      "primaryKeyword": "ćwiczenia oddechowe przed wystąpieniem",
+      "secondaryKeywords": [
+        "jak opanować tremę przed wystąpieniem"
+      ],
+      "notes": "Ćwiczenia przed wystąpieniem publicznym. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/for/running": {
+      "primaryKeyword": "ćwiczenia oddechowe dla biegaczy",
+      "secondaryKeywords": [
+        "jak oddychać przy kolce podczas biegania"
+      ],
+      "notes": "Kolki i regeneracja po biegu."
+    },
+    "/for/singing": {
+      "primaryKeyword": "ćwiczenia oddechowe do śpiewu",
+      "secondaryKeywords": [
+        "podparcie oddechowe w śpiewie"
+      ],
+      "notes": "Ćwiczenie oddechu pod kątem emisji głosu."
+    },
+    "/for/sleep": {
+      "primaryKeyword": "ćwiczenia oddechowe na sen",
+      "secondaryKeywords": [
+        "oddychanie 4-7-8 na zasypianie",
+        "ćwiczenia oddechowe na dobry sen"
+      ],
+      "notes": "Google podpowiada ogólne frazy o śnie. Rytm 4-7-8 doprecyzowuje temat zasypiania."
+    },
+    "/for/stress": {
+      "primaryKeyword": "ćwiczenia oddechowe na stres",
+      "secondaryKeywords": [
+        "oddech na uspokojenie",
+        "ćwiczenia oddechowe na redukcję stresu"
+      ],
+      "notes": "Wszystkie frazy pojawiają się w podpowiedziach. Druga oddaje intencję szybkiego wyciszenia."
+    },
+    "/for/travel-anxiety": {
+      "primaryKeyword": "ćwiczenia oddechowe na lęk przed podróżą",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na lęk przed lataniem"
+      ],
+      "notes": "Lęk w podróży, w tym w samolocie i w tłumie. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/holiday-breathing-exercises": {
+      "primaryKeyword": "świąteczne ćwiczenia oddechowe",
+      "secondaryKeywords": [
+        "ćwiczenia oddechowe na święta"
+      ],
+      "notes": "Zestaw ćwiczeń na okres świąteczny."
+    },
+    "/physiological-sigh-panic-attack": {
+      "primaryKeyword": "westchnienie fizjologiczne przy ataku paniki",
+      "secondaryKeywords": [
+        "podwójny wdech przy ataku paniki"
+      ],
+      "notes": "Zastosowanie jednej konkretnej techniki. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/privacy": {
+      "primaryKeyword": "polityka prywatności Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "ochrona danych Deep Breathing Exercises"
+      ],
+      "notes": "Nawigacja do informacji o danych. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/stats": {
+      "primaryKeyword": "statystyki ćwiczeń oddechowych",
+      "secondaryKeywords": [
+        "historia ćwiczeń oddechowych"
+      ],
+      "notes": "Intencja sprawdzenia własnych postępów. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    },
+    "/support": {
+      "primaryKeyword": "pomoc Deep Breathing Exercises",
+      "secondaryKeywords": [
+        "kontakt Deep Breathing Exercises"
+      ],
+      "notes": "Nawigacja do pomocy technicznej. Google nie zwrócił podpowiedzi dla sprawdzonych fraz."
+    }
+  }
+}
