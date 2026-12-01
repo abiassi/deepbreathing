@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Breathing Visualizer — Title/Meta Tightening + In-Place Start CTA](#2026-12-01-breathing-visualizer--titlemeta-tightening--in-place-start-cta) | 🔄 Implemented |
 | 2026-12-01 | [Language-only hreflang + Full Italian Expansion & Dutch/Polish/Swedish Launch](#2026-12-01-language-only-hreflang--full-italian-expansion--dutchpolishswedish-launch) | 🔄 Implemented |
 | 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | 🔄 Implemented |
 | 2026-12-01 | [Editorial, Support, and About title cleanup](#2026-12-01-editorial-support-and-about-title-cleanup) | 🔄 Implemented |
@@ -30,7 +31,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-07-20 | [Stop Proxy Cache Warming After Native Translation Cutover](#2026-07-20-stop-proxy-cache-warming-after-native-translation-cutover) | ⚪ Inconclusive (superseded 2026-11-09 by warmer removal in PR #84) |
 | 2026-07-20 | [Post-Migration Locale Metadata Hygiene — Translation Leakage + Truncation Corrections](#2026-07-20-post-migration-locale-metadata-hygiene--translation-leakage--truncation-corrections) | ✅ Success (2026-12-01: zero regressions; T+28 localized clicks +85%, impr +80%) |
 | 2026-07-20 | [Localized labels on the /languages crawl hub](#2026-07-20-localized-labels-on-the-languages-crawl-hub) | ✅ Success (2026-12-01: T+28 localized impr 2,837 vs 1,258 guardrail floor) |
-| 2026-07-19 | [FR Coherent Bing CTR — Exercise-Intent Title + Meta Rewrite](#2026-07-19-fr-coherent-bing-ctr--exercise-intent-title--meta-rewrite) | ⚪ Inconclusive (2026-12-01: Bing-only criteria; Bing API key unreachable) |
+| 2026-07-19 | [FR Coherent Bing CTR — Exercise-Intent Title + Meta Rewrite](#2026-07-19-fr-coherent-bing-ctr--exercise-intent-title--meta-rewrite) | ⚪ Inconclusive (2026-12-01 Bing API: T+28 4 clicks / 921 impr / 0.43% CTR / pos 7.8; Nov 7 clicks / 0.75% CTR — keep rewrite) |
 | 2026-07-19 | [Homepage Server-Rendered Content — Fix Full-Page CSR Bailout](#2026-07-19-homepage-server-rendered-content--fix-full-page-csr-bailout) | ⚪ Inconclusive (2026-12-01: T+28 79 impr vs ≥92 bar; AI sessions ≤31/wk; keep fix) |
 | 2026-07-18 | [Post-Translation Migration Audit — Native Routing + GA4 Integrity](#2026-07-18-post-translation-migration-audit--native-routing--ga4-integrity) | 📊 Snapshot |
 | 2026-07-18 | [Hope Cartel Reviews-Intent Capture — Reviews Section + Exact-Match FAQs + Title](#2026-07-18-hope-cartel-reviews-intent-capture--reviews-section--exact-match-faqs--title) | ✅ Success (2026-12-01: T+28 17 clicks / 1.85% CTR vs ≥16 / ≥1.6% bar) |
@@ -92,13 +93,30 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-01-06 | [Navy SEAL Content Expansion](#2026-01-06-navy-seal-content-expansion) | ❌ Failed |
 | 2026-01-06 | [CTR Title Rewrites (Batch 1)](#2026-01-06-ctr-title-rewrites-batch-1) | ✅ Success |
 
-**Roll-up by status (73 entries):** ✅ 14 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 0 Waiting · 🔄 11 Implemented · 📊 10 Snapshot. *(2026-12-01: +Language-only hreflang + full IT/NL/PL/SV expansion 🔄; +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing unreachable], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
+**Roll-up by status (74 entries):** ✅ 14 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 0 Waiting · 🔄 12 Implemented · 📊 10 Snapshot. *(2026-12-01: +Breathing Visualizer title/meta + in-place Start CTA 🔄; updated FR Coherent Bing CTR ⚪ with live Bing API data; +Language-only hreflang + full IT/NL/PL/SV expansion 🔄; +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing API confirmed], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
 
 See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of what worked / failed / strategic insights from the first month of experiments.
 
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Breathing Visualizer — Title/Meta Tightening + In-Place Start CTA
+
+**Context & Hypothesis.** `/breathing-visualizer` is our #1 search landing page across Google and Bing, and the SERP is 100% indie interactive tools (no medical-authority ceiling). Yet its current EN `<title>` (`Free Online Breathing Visualizer (2026): 10 Techniques, No Download | Deep Breathing Exercises`, 94 chars) truncates heavily in search results, carries a `(2026)` year token that goes stale in 30 days, and misses the surging `"visual"` / `"box breathing visual"` query intent on Google and Bing. Tightening the EN `<title>` to `Free Breathing Visualizer: Visual Pacer` (66 chars rendered with brand suffix) and updating the EN meta description to lead with `"Free visual breathing guide"` + `"box breathing"` (without altering winning non-EN locale titles) will lift Google + Bing CTR without losing our pos 1.3 rank on `breathing visualizer`. Separately, replacing the hero's `<a href="/breathe/box">` button with an in-place `data-resonance-start` button inside `<FadingHeroTitle>` fixes the root cause of its weak 25.1% `viewed -> start` funnel (see companion entry in `docs/PRODUCT-EXPERIMENTS.md`).
+
+**Baseline (`pnpm seo:opportunities --page /breathing-visualizer`, matured 28d `2026-11-02..2026-11-29` & 90d queries `2026-09-01..2026-11-29`):**
+- **GSC (28d):** 82 clicks (-27 MoM), 2,681 impressions (+1,745 MoM), **3.1% CTR** (down from 11.6%), avg pos **7.3**. Top 90d queries: `breathing visualizer` (17 clicks, 76 impr, 22.4% CTR, pos 1.3), `deep breath visual` (43 impr, 0% CTR, pos 8.6), `breathing visual` (38 impr, 0% CTR, pos 9.2), `breathing visuals` (32 impr, 0% CTR, pos 12.3).
+- **Bing (28d):** 42 clicks (-21 MoM), 1,127 impressions (-327 MoM), **3.7% CTR**, avg pos **4.7**. Top 90d queries: `box breathing visual` (4 clicks, 228 impr, 1.8% CTR, pos 2.8), `deep breath visual` (50 impr, 0% CTR, pos 3.0), `deep breathing visual` (49 impr, 2.0% CTR, pos 2.3), `breathing visuals` (13 clicks, 41 impr, 31.7% CTR, pos 1.8).
+- **GA4 (28d):** 179 `page_viewed_breathing` -> 45 `breathing_session_start` (**25.1%** vs 38.2% site avg; all-locale `/breathing-visualizer` 80/290 = 27.6%).
+
+**Pre-committed success criteria (evaluate on matured 28d window `2026-12-02..2026-12-29`):**
+- ✅ **Success:** EN GSC CTR ≥ **4.5%** (or ≥110 clicks) OR Bing CTR ≥ **5.0%** (or ≥55 clicks), while preserving pos ≤ 2.5 on `breathing visualizer` in GSC and pos ≤ 3.5 on `box breathing visual` in Bing.
+- ❌ **Failed:** GSC clicks < 65 AND Bing clicks < 32, OR `breathing visualizer` drops below pos 3.5 in GSC → revert the EN title/description rewrite.
+- ⚪ **Inconclusive:** In between (e.g., impression mix shifts further without crossing thresholds).
+- Guardrail: zero changes to winning non-EN locale titles (`es` pos 3.1, `de` pos 4.2, `fr` pos 7.6, `pt` pos 4.7).
+
+**Measure after:** `2026-12-29`. **Status:** 🔄 Implemented.
 
 ### 2026-12-01: Language-only hreflang + Full Italian Expansion & Dutch/Polish/Swedish Launch
 
@@ -387,9 +405,9 @@ Hydrated-browser verification also showed the GA script present on `deepbreathin
 - ⚪ **Inconclusive:** in between, or < 150 impressions in the window
 - Guardrail: `cohérence cardiaque avec minuteur` (pos 2) must not fall out of top 5.
 
-**Result — ⚪ Inconclusive (settled 2026-12-01).** Bing-only measurement surface (`28d post-deploy Bing window for /fr/breathe/coherent`), and Bing Webmaster telemetry is unreachable from this environment (API key lives only on unreachable `orangepi`; Bing MCP OAuth is expired/dead). Revisit if Bing API access is restored.
+**Result — ⚪ Inconclusive (updated 2026-12-01 with live Bing Webmaster API data).** Restored Bing API access (`GetPageStats` + `GetPageQueryStats`) and checked the exact pre-committed T+28 window (`2026-07-20..2026-08-16`): `/fr/breathe/coherent` earned **4 clicks / 921 impressions / 0.43% CTR / avg pos 7.8** (up from 0 clicks / 69 impr in the prior 28d and 0.24% historical CTR, with position holding steady vs the 6–9 baseline — no >2-spot degradation, so not Failed, and below the `≥1.5% CTR or ≥8 clicks` Success bar). In recent `2026-11-02..2026-11-29`, the page reached **7 clicks / 928 impressions / 0.75% CTR / avg pos 7.5** (3× the original 0.24% baseline, led by `cohérence cardiaque 5 minutes` and `exercice cohérence cardiaque gratuit`). Retain the exercise-intent rewrite.
 
-**Measure-after:** 2026-08-16. **Status:** ⚪ Inconclusive (Bing telemetry unavailable).
+**Measure-after:** 2026-08-16. **Status:** ⚪ Inconclusive (verified via Bing API 2026-12-01; keep rewrite).
 
 ---
 

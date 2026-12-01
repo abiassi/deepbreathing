@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { buildNativeAlternates } from "@/lib/seo/native-alternates";
 import { AppStorePromotion } from "@/components/app-store-promotion";
+import { FadingHeroTitle } from "@/components/breathe/fading-hero-title";
 import { BREATHING_PATTERNS } from "@/components/resonance/constants";
 import { ModeName } from "@/components/resonance/types";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -187,31 +188,28 @@ export function BreathingVisualizerPage({
           />
         </Suspense>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex w-full flex-col px-4 pb-20 sm:inset-y-0 sm:left-0 sm:max-w-xl sm:justify-center sm:px-6 sm:py-20 lg:px-8">
-          <div className="pointer-events-auto space-y-4">
-            <p className="text-xs uppercase tracking-[0.35em] text-primary">
-              {content.hero.eyebrow}
-            </p>
-            <h1 className="text-4xl font-semibold text-foreground sm:text-5xl">
-              {content.hero.title}
-            </h1>
-            <p className="max-w-xl text-lg text-muted-foreground">
-              {content.hero.intro}
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={href("/breathe/box")}
-                className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+          <FadingHeroTitle
+            label={content.hero.eyebrow}
+            title={content.hero.title}
+            subtitle={content.hero.intro}
+            headingLevel={1}
+          >
+            <div className="pointer-events-none flex flex-wrap gap-3 pt-2">
+              <button
+                type="button"
+                data-resonance-start
+                className="resonance-accent-cta pointer-events-auto inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {content.hero.startAction}
-              </a>
+              </button>
               <a
                 href={href("#techniques")}
-                className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground"
+                className="pointer-events-auto inline-flex items-center justify-center rounded-full border border-border bg-background/80 px-5 py-3 text-sm font-semibold text-foreground backdrop-blur-sm transition hover:bg-accent"
               >
                 {content.hero.pickAction}
               </a>
             </div>
-          </div>
+          </FadingHeroTitle>
         </div>
       </section>
 

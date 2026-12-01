@@ -24779,14 +24779,14 @@
         },
         "messages": {
           "/content/metadata/title": {
-            "text": "Free Online Breathing Visualizer (2026): 10 Techniques, No Download",
-            "sha256": "a844960b6682a79d53bb8036b0d71694b930350f1242388d1f417755a9d23a35",
+            "text": "Free Breathing Visualizer: Visual Pacer",
+            "sha256": "bcb5ee384221ba345e6b7f3aec8468302d9eb4e8b49c81e9bfffc5364c823121",
             "isSeoTitle": true,
             "maxLength": 70
           },
           "/content/metadata/description": {
-            "text": "Free breathing visualizer with 10 guided techniques: box breathing, 4-7-8, physiological sigh, and more. Adjustable pacing, no download, no signup. Start now.",
-            "sha256": "7bb5f35b22af307cfc8e93b3ee5a69d9884cf4d994e3d72fc81220891a68ae8d",
+            "text": "Free visual breathing guide with 10 interactive patterns: box breathing, 4-7-8, physiological sigh, and more. Adjustable pacing, no download or signup.",
+            "sha256": "15932e2a35a26085c2a68fa2642b1a09ccde8f8c0ef5c32096052b5cd131d2df",
             "isSeoDescription": true,
             "maxLength": 165
           },
