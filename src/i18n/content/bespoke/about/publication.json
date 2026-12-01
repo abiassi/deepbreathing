@@ -32,14 +32,14 @@
       "sha256": "fe1174c0a735f24c0cd6df7507224816c62788db2ea250c0019b269775f2e3db"
     },
     "ja-jp": {
-      "bytes": 2847,
-      "catalogMessages": 26,
+      "bytes": 2889,
+      "catalogMessages": 24,
       "overrideMessages": 2,
       "path": "messages/ja-jp.json",
       "publishable": true,
       "resolvedMessages": 31,
-      "reviewedReplacementMessages": 3,
-      "sha256": "0b8a7be87246009ea7f0ae62d0f0df898825964a5764694c8e04f1ede5c12045"
+      "reviewedReplacementMessages": 5,
+      "sha256": "43df701fc38122edd98700b9a78ac5d599aa3504152dd441ad07baaade9acdd4"
     },
     "pt-br": {
       "bytes": 2848,
