@@ -37,9 +37,9 @@ test("compiles complete about content deterministically", async () => {
 
   for (const locale of ABOUT_LOCALES) {
     const coverage = first.publication.locales[locale];
-    assert.equal(coverage.catalogMessages, locale === "ja-jp" ? 26 : 28);
+    assert.equal(coverage.catalogMessages, locale === "ja-jp" ? 24 : 28);
     assert.equal(coverage.overrideMessages, 2);
-    assert.equal(coverage.reviewedReplacementMessages, locale === "ja-jp" ? 3 : 1);
+    assert.equal(coverage.reviewedReplacementMessages, locale === "ja-jp" ? 5 : 1);
     assert.equal(coverage.resolvedMessages, 31);
     assert.equal(coverage.publishable, true);
     assert.match(coverage.sha256, /^[0-9a-f]{64}$/);
@@ -96,7 +96,13 @@ test("records catalog provenance separately from reviewed overrides and replacem
   }
   assert.deepEqual(
     replacements.replacements.map(({ messagePath }) => messagePath),
-    ["sections.whoBuilt.title", "sections.whoBuilt.afterLink", "sections.credits.darkmatter"],
+    [
+      "sections.whoBuilt.title",
+      "sections.whoBuilt.afterLink",
+      "sections.credits.darkmatter",
+      "metadata.title",
+      "metadata.socialTitle",
+    ],
   );
 
   for (const locale of ABOUT_LOCALES) {
@@ -107,6 +113,8 @@ test("records catalog provenance separately from reviewed overrides and replacem
     if (locale === "ja-jp") {
       assert.equal(provenance["sections.whoBuilt.title"].status, "repo-reviewed-replacement");
       assert.equal(provenance["sections.whoBuilt.afterLink"].status, "repo-reviewed-replacement");
+      assert.equal(provenance["metadata.title"].status, "repo-reviewed-replacement");
+      assert.equal(provenance["metadata.socialTitle"].status, "repo-reviewed-replacement");
     } else {
       assert.equal(provenance["sections.whoBuilt.title"].catalogRoute, "/about/editorial-policy");
       assert.equal(provenance["sections.whoBuilt.title"].status, "route-catalog-unique");

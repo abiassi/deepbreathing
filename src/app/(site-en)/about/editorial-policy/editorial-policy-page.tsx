@@ -25,7 +25,7 @@ export function createEditorialPolicyMetadataFromContent(
 
   return {
     metadataBase: new URL(siteUrl),
-    title: content.metadata.title,
+    title: { absolute: content.metadata.title },
     description: content.metadata.description,
     alternates,
     openGraph: {

@@ -58,7 +58,7 @@
           "path": "messages/support/de-de.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "de7215681a01ba042f0c56400983facd8a574a413426e0f71831e8363319f3d2"
+          "sha256": "166a7929369e56da63b0537466b6564b7350318e4ecfa25ad744a25bbfc44954"
         },
         "es-es": {
           "path": "messages/support/es-es.json",
@@ -76,7 +76,7 @@
           "path": "messages/support/it-it.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "3894b35c3a4a693f92e91085359e8bc42fb5422563b817c95fb9e08af0284746"
+          "sha256": "ce0a1a71c4f4af992f3329decfcf87896c431b8c5fc4466f05d08f1d40df5931"
         },
         "ja-jp": {
           "path": "messages/support/ja-jp.json",
