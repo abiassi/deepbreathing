@@ -11,7 +11,7 @@ Repository-owned native-i18n workflow for adding a full 56-route language or syn
 
 **CRITICAL ORDER: Keywords + Glossary + Regional Safety Pack BEFORE translation.** Pinned keywords drive localized SEO titles, H1s, and meta descriptions; regional safety packs prevent US-only crisis/emergency numbers (`988`, `911`) from leaking into non-US pages.
 
-See [`docs/native-i18n/PIPELINE.md`](../../docs/native-i18n/PIPELINE.md) for the full architecture reference.
+See [`docs/native-i18n/PIPELINE.md`](../../../docs/native-i18n/PIPELINE.md) for the full architecture reference.
 
 ---
 
@@ -84,6 +84,12 @@ See [`docs/native-i18n/PIPELINE.md`](../../docs/native-i18n/PIPELINE.md) for the
     ```
 12. Browser smoke test on top rendered localized routes (`/`, `/breathing-visualizer`, `/breathe/tummo`, `/for/anxiety`, `/languages` switcher) confirming localized HTML, `lang`, self-canonical, reciprocal hreflang, and working controls.
 13. Log the release in `docs/SEO-EXPERIMENTS.md` with pinned launch date, GSC/GA4 baselines, and Day-28 / Day-56 review criteria.
+14. Sync `docs/indexing-queue.md` to the canonical sitemap. Preserve existing **Indexed**, **GSC**, and **Bing** cells. Leave those cells blank for new URLs.
+15. After confirming the rollout in the deployed sitemap, preview an IndexNow batch for the new locales.
+    ```bash
+    pnpm indexnow:submit --locales nl,pl,sv --include-languages --dry-run
+    ```
+    Replace the example prefixes with the ones you launched. For an expansion of an existing locale, use `--urls <file>` with one changed canonical URL per line. Review the batch before running it with `--live` in place of `--dry-run`. Record the result in the release notes.
 
 ---
 
@@ -95,6 +101,10 @@ Whenever English pages or UI strings change:
 pnpm i18n:extract
 pnpm i18n:diff --write
 ```
+
+Check the PR's **Report translation drift** summary for per-locale counts. The
+non-blocking `.github/workflows/i18n-drift-check.yml` workflow also logs affected
+keys where available.
 
 1. Review `tmp/i18n-diff/` for every added, modified, or removed message key across all locales.
 2. Translate ONLY the delta keys into each locale's source files under `src/i18n/locales/<locale-id>/` (preserving existing untouched/locked SEO winners).

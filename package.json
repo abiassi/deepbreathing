@@ -18,6 +18,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "ping:sitemap": "node ./scripts/ping-sitemap.mjs",
+    "indexnow:submit": "node ./scripts/indexnow-submit.mjs",
+    "check:appstore-l10n": "node ./docs/appstore/localizations/validate.mjs",
     "seo:opportunities": "node ./scripts/seo-opportunities.mjs",
     "seo:audit": "node ./scripts/seo-audit-local.mjs",
     "build:og-translations": "node ./scripts/build-og-translations.mjs",

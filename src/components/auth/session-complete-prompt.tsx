@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SignInSheet } from "./sign-in-sheet";
 import { SocialStatsSignInSheet } from "./social-stats-sign-in-sheet";
 import { LossAversionSignInSheet } from "./loss-aversion-sign-in-sheet";
@@ -10,9 +10,9 @@ import { type ConversionVariant, setConversionVariant } from "@/lib/conversion/v
 import { ModeName } from "@/components/resonance/types";
 import { BREATHING_PATTERNS } from "@/components/resonance/constants";
 import {
-  createRuntimePhraseResolver,
   detectRuntimeLocale,
 } from "@/components/resonance/runtime-phrases";
+import { useRuntimePhraseResolver } from "@/components/resonance/runtime-phrases-provider";
 import type { ResonanceRouteClientMessages } from "@/i18n/content/remaining-pages/rw02-route-client/types";
 
 interface SessionCompletePromptProps {
@@ -52,7 +52,7 @@ export function SessionCompletePrompt({
     setLocale(explicitLocale ?? detectRuntimeLocale());
   }, [explicitLocale, open]);
 
-  const phrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
+  const phrases = useRuntimePhraseResolver(locale);
 
   // `?promptui=card|pill` forces the banner for preview; `?promptdemo=1` opens it on mount.
   // Persisting the banner bucket tags this cohort in the existing funnel events.

@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X, Mail, Loader2 } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import {
-  createRuntimePhraseResolver,
+  type RuntimePhraseKey,
   detectRuntimeLocale,
-  RuntimePhraseKey,
 } from "@/components/resonance/runtime-phrases";
+import { useRuntimePhraseResolver } from "@/components/resonance/runtime-phrases-provider";
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
@@ -48,7 +48,7 @@ export function SignInSheet({
     setLocale(explicitLocale ?? detectRuntimeLocale());
   }, [explicitLocale, open]);
 
-  const phrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
+  const phrases = useRuntimePhraseResolver(locale);
   const t = (key: RuntimePhraseKey, vars?: Record<string, string | number>) =>
     phrases.resolve(key, vars).text;
 

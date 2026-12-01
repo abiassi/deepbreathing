@@ -6,7 +6,7 @@ export type PrivacySupportLocale =
   | "fr-fr"
   | "ja-jp"
   | "pt-br"
-  | "it-it" | PipelineLocaleId;
+  | PipelineLocaleId;
 
 export interface PrivacyContent {
   readonly metadata: PageMetadataContent;

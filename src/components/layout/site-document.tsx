@@ -8,6 +8,8 @@ import { GoogleAnalyticsScript } from "@/components/analytics/GoogleAnalyticsScr
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { SeasonalBanner } from "@/components/home/seasonal-banner";
+import { RuntimePhrasesProvider } from "@/components/resonance/runtime-phrases-provider";
+import { getServerRuntimePhraseBundle } from "@/components/resonance/runtime-phrases-server";
 import { GOOGLE_ANALYTICS_INLINE_INIT_SCRIPT } from "@/lib/analytics/google-analytics";
 
 const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -25,6 +27,8 @@ export function SiteDocument({
   direction,
   disableSeasonalBanner = false,
 }: SiteDocumentProps) {
+  const bundle = htmlLang === "en" ? undefined : getServerRuntimePhraseBundle(htmlLang);
+
   return (
     <html lang={htmlLang} dir={direction} suppressHydrationWarning>
       <body className={`${fontSans.variable} min-h-screen bg-background text-foreground`}>
@@ -46,10 +50,12 @@ export function SiteDocument({
           data-key="uzrT/cO760nX502p37kP0g"
           strategy="afterInteractive"
         />
-        <AuthProvider>
-          <SeasonalBanner disabled={disableSeasonalBanner} />
-          {children}
-        </AuthProvider>
+        <RuntimePhrasesProvider bundle={bundle}>
+          <AuthProvider>
+            <SeasonalBanner disabled={disableSeasonalBanner} />
+            {children}
+          </AuthProvider>
+        </RuntimePhrasesProvider>
         <Analytics />
         <SpeedInsights />
       </body>

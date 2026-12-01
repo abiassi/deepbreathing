@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-import { createRuntimePhraseResolver } from "@/components/resonance/runtime-phrases";
+import { useRuntimePhraseResolver } from "@/components/resonance/runtime-phrases-provider";
 import { authClient } from "@/lib/auth-client";
 
 import styles from "./stats.module.css";
@@ -24,7 +24,7 @@ export function DeleteAccount({
   callbackURL: string;
   locale: string;
 }) {
-  const phrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
+  const phrases = useRuntimePhraseResolver(locale);
   const [state, setState] = useState<DeletionState>({ kind: "idle" });
 
   async function requestDeletion() {
