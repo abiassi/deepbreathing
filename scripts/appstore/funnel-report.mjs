@@ -45,7 +45,8 @@ Credential lookup (values are never printed):
   or ~/.config/dbe-ga-visibility-sa.json
 
   ASC_KEY_ID + ASC_ISSUER_ID + ASC_PRIVATE_KEY_PATH
-  (or ASC_PRIVATE_KEY containing the PEM text). ASC_APP_ID is optional.
+  (or ASC_PRIVATE_KEY containing the PEM text), or ASC_CONFIG_FILE /
+  ~/.config/dbe-asc-analytics.json. ASC_APP_ID is optional.
   APPSTORE_CONNECT_* aliases are also accepted.
 
 The Apple provider is read-only. It lists existing requests/reports, reads

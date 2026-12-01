@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { gunzipSync } from "node:zlib";
 import { importPKCS8, SignJWT } from "jose";
 
 const ASC_ENDPOINT = "https://api.appstoreconnect.apple.com/v1";
+const DEFAULT_ASC_CONFIG_PATH = "~/.config/dbe-asc-analytics.json";
 const REQUEST_TIMEOUT_MS = 45_000;
 const RETRY_DELAYS_MS = [250, 750];
 const MAX_COLLECTION_PAGES = 100;
@@ -261,10 +262,21 @@ async function ascCollection(path, token, query = {}) {
 }
 
 function credentials() {
-  const keyId = envValue("ASC_KEY_ID", "APPSTORE_CONNECT_API_KEY_ID");
-  const issuerId = envValue("ASC_ISSUER_ID", "APPSTORE_CONNECT_ISSUER_ID");
-  const privateKeyPath = resolvePath(envValue("ASC_PRIVATE_KEY_PATH", "APPSTORE_CONNECT_PRIVATE_KEY_PATH"));
-  const privateKeyEnv = envValue("ASC_PRIVATE_KEY", "APPSTORE_CONNECT_PRIVATE_KEY");
+  let keyId = envValue("ASC_KEY_ID", "APPSTORE_CONNECT_API_KEY_ID");
+  let issuerId = envValue("ASC_ISSUER_ID", "APPSTORE_CONNECT_ISSUER_ID");
+  let privateKeyPath = resolvePath(envValue("ASC_PRIVATE_KEY_PATH", "APPSTORE_CONNECT_PRIVATE_KEY_PATH"));
+  let privateKeyEnv = envValue("ASC_PRIVATE_KEY", "APPSTORE_CONNECT_PRIVATE_KEY");
+  if (!keyId && !issuerId && !privateKeyPath && !privateKeyEnv && process.env.ASC_CONFIG_FILE !== "") {
+    const configPath = resolvePath(envValue("ASC_CONFIG_FILE") ?? DEFAULT_ASC_CONFIG_PATH);
+    if (configPath && existsSync(configPath)) {
+      let config;
+      try { config = JSON.parse(readFileSync(configPath, "utf8")); } catch { return { error: "config_unreadable" }; }
+      if (typeof config?.keyId === "string" && config.keyId.trim()) keyId = config.keyId.trim();
+      if (typeof config?.issuerId === "string" && config.issuerId.trim()) issuerId = config.issuerId.trim();
+      if (typeof config?.privateKeyPath === "string" && config.privateKeyPath.trim()) privateKeyPath = resolvePath(config.privateKeyPath.trim());
+      if (typeof config?.privateKey === "string" && config.privateKey.trim()) privateKeyEnv = config.privateKey.trim();
+    }
+  }
   let privateKey = privateKeyEnv;
   if (!privateKey && privateKeyPath) {
     try { privateKey = readFileSync(privateKeyPath, "utf8"); } catch { return { error: "private_key_unreadable" }; }

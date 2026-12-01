@@ -138,6 +138,22 @@ mcp__mass-translate-backend__submit_sitemap_bing
 
 ---
 
+## Step 3.5 — App Store Connect (iOS acquisition)
+
+Pull the matured 7-day App Store Connect + GA4 handoff report using the repo CLI (auto-loads `~/.config/dbe-asc-analytics.json` for Individual team key `TL94FATGMB`; backup in 1Password Agent Work item `Deep Breathing - App Store Connect Analytics key TL94FATGMB`):
+
+```bash
+node scripts/appstore/funnel-report.mjs \
+  --start YYYY-MM-DD --end YYYY-MM-DD \
+  --format markdown
+```
+
+- **Maturity clamp:** end the window at `today - 3` days (Apple App Downloads matures in 2 days; Discovery & Engagement in 3 days).
+- **Retention limit:** Apple's `ONGOING` daily instances (`270d7af7-7b5f-4c80-9074-0a408163c9ee`) keep a rolling ~35-day window, so capture weekly totals every refresh.
+- **Capture for the dashboard:** `app_store_promotion_view`, `app_store_click`, promo view → click CTR (GA4), plus Apple all-source first-time downloads, redownloads, and source split (`App Store search`, `Web referrer`, `App referrer`). Keep GA4 clicks and Apple all-source downloads separate — do not compute a cross-provider install rate. See [docs/appstore/funnel-reporting.md](../appstore/funnel-reporting.md) for the full contract.
+
+---
+
 ## Step 4 — Update FUNNEL-DASHBOARD.md
 
 Open [docs/FUNNEL-DASHBOARD.md](../FUNNEL-DASHBOARD.md) and:

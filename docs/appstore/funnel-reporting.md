@@ -22,28 +22,35 @@ deploy anything, or print credential values.
 
 ## Run it
 
-The three-day review uses the existing DBE EAS submission credential in memory:
+After the November 2026 transfer to the Individual Apple team (`7ZCKCVM4C5`), the
+EAS Submit key (`H2UL53B626`) has the `APP_MANAGER` role and returns HTTP 403 on
+the Analytics Reports API, so `scripts/appstore/with-eas-credentials.mjs` (which
+also pinned the retired Reentry Systems key `29XP636685`) is superseded.
 
-```bash
-node scripts/appstore/with-eas-credentials.mjs --start 2026-08-28 --end 2026-09-03 --format json
-```
+Use `scripts/appstore/funnel-report.mjs` directly with the dedicated Individual
+team Analytics API key (`TL94FATGMB`, Admin role, issuer
+`6ba2150b-d566-4f28-a4f4-cbc2ba7e5c75`). It auto-loads
+`~/.config/dbe-asc-analytics.json` (or `ASC_CONFIG_FILE`) when `ASC_*` env vars
+are unset. The key is backed up in 1Password Agent Work under
+`Deep Breathing - App Store Connect Analytics key TL94FATGMB`.
 
-This wrapper verifies the EAS account, app binding, Apple key ID, and issuer. It uses the installed EAS CLI 20.3.0 client and the existing signed-in session. It does not create a key or save a private-key file. If EAS changes its internal client or the session expires, report authentication as blocked and use the direct GA4 CLI plus signed-in Apple browser. Do not print EAS responses or private credentials.
-
-One-time setup is complete. `--enable-reports` is a separate, explicit setup mode and must never be passed by recurring reviews. It checks for an existing ONGOING request before creating one, and reads it back afterwards. The verified active request is `270d7af7-7b5f-4c80-9074-0a408163c9ee`, created on Sep 5 at 10:46 UTC. A repeat call reused that request. Apple report discovery works; no daily instances existed at the verification time.
+The existing `ONGOING` Analytics Report request
+(`270d7af7-7b5f-4c80-9074-0a408163c9ee`, created Sep 5, 2026) carried over to
+the Individual team (`stoppedDueToInactivity: false`, verified Dec 1, 2026).
 
 ```bash
 # Show the CLI contract
 node scripts/appstore/funnel-report.mjs --help
 
-# Machine-readable report from GA4 and the optional Apple discovery pass
+# Machine-readable report from GA4 + App Store Connect (uses ~/.config/dbe-asc-analytics.json)
 node scripts/appstore/funnel-report.mjs \
-  --start 2026-08-25 --end 2026-09-03 \
+  --start 2026-11-21 --end 2026-11-27 \
   --format json
 
 # Human-readable report
 node scripts/appstore/funnel-report.mjs \
-  --source ga4 --format markdown
+  --start 2026-11-21 --end 2026-11-27 \
+  --format markdown
 ```
 
 The default window is 28 inclusive days ending two days before the current
