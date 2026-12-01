@@ -22,6 +22,7 @@
     "check:appstore-l10n": "node ./docs/appstore/localizations/validate.mjs",
     "seo:opportunities": "node ./scripts/seo-opportunities.mjs",
     "seo:audit": "node ./scripts/seo-audit-local.mjs",
+    "analytics:ui": "node ./scripts/analytics-ui/server.mjs",
     "build:og-translations": "node ./scripts/build-og-translations.mjs",
     "og:registry": "node ./scripts/build-og-registry.mjs",
     "check:og-registry": "node ./scripts/build-og-registry.mjs --check",
