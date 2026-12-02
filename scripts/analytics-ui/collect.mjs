@@ -358,13 +358,13 @@ function aggregateBingQueries(rows, start, end) {
     .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks);
 }
 
-async function fetchYouTubeStats(days = 28) {
+async function fetchYouTubeStats() {
   const apiKey = readSecretFromEnvOrFile("YOUTUBE_API_KEY", "YOUTUBE_API_KEY_FILE", DEFAULT_YOUTUBE_KEY_FILE);
   if (!apiKey) {
     return { status: "unavailable", reason: "No ~/.config/dbe-youtube-api-key found" };
   }
   try {
-    const chUrl = `https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&id=${YOUTUBE_CHANNEL_ID}&key=${encodeURIComponent(apiKey)}`;
+    const chUrl = `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${YOUTUBE_CHANNEL_ID}&key=${encodeURIComponent(apiKey)}`;
     const chRes = await fetch(chUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     if (!chRes.ok) throw new Error(`YouTube channels HTTP ${chRes.status}`);
     const chJson = await chRes.json();
@@ -372,52 +372,12 @@ async function fetchYouTubeStats(days = 28) {
     if (!channel) return { status: "error", reason: "Channel not found" };
 
     const stats = channel.statistics ?? {};
-    const uploadsId = channel.contentDetails?.relatedPlaylists?.uploads;
-    const cutoffIso = formatDate(shiftDays(new Date(), -days));
-    let recentVideos = [];
-    if (uploadsId) {
-      const plUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsId)}&maxResults=25&key=${encodeURIComponent(apiKey)}`;
-      const plRes = await fetch(plUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-      if (plRes.ok) {
-        const plJson = await plRes.json();
-        const ids = (plJson.items ?? [])
-          .map((item) => item.contentDetails?.videoId)
-          .filter(Boolean);
-        if (ids.length) {
-          const vidUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${encodeURIComponent(ids.join(","))}&key=${encodeURIComponent(apiKey)}`;
-          const vidRes = await fetch(vidUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-          if (vidRes.ok) {
-            const vidJson = await vidRes.json();
-            recentVideos = (vidJson.items ?? []).map((v) => {
-              const publishedAt = (v.snippet?.publishedAt ?? "").slice(0, 10);
-              return {
-                id: v.id,
-                title: v.snippet?.title ?? "",
-                publishedAt,
-                inWindow: Boolean(publishedAt && publishedAt >= cutoffIso),
-                views: Number(v.statistics?.viewCount ?? 0),
-                likes: Number(v.statistics?.likeCount ?? 0),
-              };
-            });
-          }
-        }
-      }
-    }
-    const videosInWindow = recentVideos.filter((v) => v.inWindow);
-    const publishedInWindowViews = videosInWindow.reduce((sum, v) => sum + v.views, 0);
-    const topRecentVideos = [...recentVideos].sort((a, b) => b.views - a.views).slice(0, 6);
-    const windowVideos = [...videosInWindow].sort((a, b) => b.views - a.views).slice(0, 6);
     return {
       status: "ok",
-      days,
       isAllTimeTotals: true,
       subscribers: Number(stats.subscriberCount ?? 0),
       totalViews: Number(stats.viewCount ?? 0),
       videoCount: Number(stats.videoCount ?? 0),
-      publishedInWindowCount: videosInWindow.length,
-      publishedInWindowViews,
-      windowVideos,
-      topRecentVideos,
     };
   } catch (err) {
     return { status: "error", reason: err.message };
@@ -458,84 +418,141 @@ async function withReadonlyNeonClient(fn) {
   }
 }
 
-async function fetchNeonCohort(days = 28) {
+async function fetchNeonCohort(windows) {
   return withReadonlyNeonClient(async (client, role) => {
-    const prevDays = days * 2;
+    const { start: curStart, end: curEnd } = windows.current;
+    const { start: prevStart, end: prevEnd } = windows.previous;
+
     const headline = await client.query(
       `
-      WITH us AS (
-        SELECT "userId", MAX("updatedAt") AS last_session_at, MIN("createdAt") AS first_login
-        FROM session
-        GROUP BY "userId"
+      WITH bounds AS (
+        SELECT
+          ($1::date)::timestamp AT TIME ZONE 'UTC' AS cur_start,
+          (($2::date + 1)::timestamp AT TIME ZONE 'UTC') AS cur_end_excl,
+          ($3::date)::timestamp AT TIME ZONE 'UTC' AS prev_start,
+          (($4::date + 1)::timestamp AT TIME ZONE 'UTC') AS prev_end_excl
       ),
-      uad AS (
+      practice_days AS (
+        SELECT user_id, day FROM user_active_days
+        UNION
+        SELECT user_id, COALESCE(local_date, started_at::date) AS day
+        FROM session_events
+        WHERE user_id IS NOT NULL
+      ),
+      pd_win AS (
         SELECT
           user_id,
-          MAX(day) AS last_active_day,
-          BOOL_OR(day >= (CURRENT_DATE - ($1::int - 1))) AS active_cur_day,
-          BOOL_OR(day >= (CURRENT_DATE - ($2::int - 1)) AND day < (CURRENT_DATE - ($1::int - 1))) AS active_prev_day
-        FROM user_active_days
+          BOOL_OR(day >= $1::date AND day <= $2::date) AS active_cur_day,
+          BOOL_OR(day >= $3::date AND day <= $4::date) AS active_prev_day
+        FROM practice_days
         GROUP BY user_id
       ),
       se AS (
         SELECT
           user_id,
-          COUNT(*) FILTER (WHERE started_at >= now() - ($1::int * interval '1 day'))::int AS sessions_in_window,
-          COALESCE(SUM(seconds) FILTER (WHERE started_at >= now() - ($1::int * interval '1 day')), 0)::int AS seconds_in_window,
-          MAX(started_at) AS last_event_at
+          COUNT(*) FILTER (WHERE started_at >= b.cur_start AND started_at < b.cur_end_excl)::int AS sessions_in_window,
+          COALESCE(SUM(seconds) FILTER (WHERE started_at >= b.cur_start AND started_at < b.cur_end_excl), 0)::int AS seconds_in_window
         FROM session_events
+        CROSS JOIN bounds b
         WHERE user_id IS NOT NULL
         GROUP BY user_id
+      ),
+      us AS (
+        SELECT "userId", MAX("updatedAt") AS last_session_at
+        FROM session
+        GROUP BY "userId"
       ),
       enriched AS (
         SELECT
           u.id,
           u."createdAt" AS created_at,
-          us."userId" IS NOT NULL AS has_session,
-          GREATEST(us.last_session_at, st.updated_at, se.last_event_at) AS last_active_at,
-          (us.last_session_at::date > u."createdAt"::date OR uad.last_active_day > u."createdAt"::date) AS returned_after_day1,
           COALESCE(st.total_minutes, 0) AS total_minutes,
           COALESCE(st.sessions_completed, 0) AS sessions_completed,
           COALESCE(se.sessions_in_window, 0) AS sessions_in_window,
           COALESCE(se.seconds_in_window, 0) AS seconds_in_window,
           (
-            COALESCE(uad.active_cur_day, false)
-            OR GREATEST(us.last_session_at, st.updated_at, se.last_event_at) >= now() - ($1::int * interval '1 day')
+            COALESCE(pd_win.active_cur_day, false)
+            OR (us.last_session_at >= b.cur_start AND us.last_session_at < b.cur_end_excl)
           ) AS active_in_window,
           (
-            COALESCE(uad.active_prev_day, false)
-            OR (
-              GREATEST(us.last_session_at, st.updated_at, se.last_event_at) >= now() - ($2::int * interval '1 day')
-              AND GREATEST(us.last_session_at, st.updated_at, se.last_event_at) < now() - ($1::int * interval '1 day')
-            )
+            COALESCE(pd_win.active_prev_day, false)
+            OR (us.last_session_at >= b.prev_start AND us.last_session_at < b.prev_end_excl)
           ) AS active_prev_window
         FROM "user" u
+        CROSS JOIN bounds b
+        LEFT JOIN pd_win ON pd_win.user_id = u.id
         LEFT JOIN us ON us."userId" = u.id
-        LEFT JOIN uad ON uad.user_id = u.id
         LEFT JOIN user_stats st ON st.user_id = u.id
         LEFT JOIN se ON se.user_id = u.id
       )
       SELECT
         COUNT(*)::int AS total_users,
-        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day'))::int AS signed_up_in_window,
-        COUNT(*) FILTER (WHERE created_at >= now() - ($2::int * interval '1 day') AND created_at < now() - ($1::int * interval '1 day'))::int AS signed_up_prev_window,
+        COUNT(*) FILTER (WHERE created_at >= b.cur_start AND created_at < b.cur_end_excl)::int AS signed_up_in_window,
+        COUNT(*) FILTER (WHERE created_at >= b.prev_start AND created_at < b.prev_end_excl)::int AS signed_up_prev_window,
+        COUNT(*) FILTER (WHERE created_at >= b.cur_end_excl)::int AS signed_up_recent_48h,
         COUNT(*) FILTER (WHERE active_in_window)::int AS active_in_window,
         COUNT(*) FILTER (WHERE active_prev_window)::int AS active_prev_window,
-        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day') AND returned_after_day1)::int AS cohort_returned_after_day1,
-        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day') AND total_minutes > 0)::int AS cohort_engaged_any_min,
-        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day') AND sessions_completed > 0)::int AS cohort_completed_session,
         COALESCE(SUM(sessions_in_window), 0)::int AS sessions_in_window,
         ROUND(COALESCE(SUM(seconds_in_window), 0) / 60.0)::int AS minutes_in_window,
-        COUNT(*) FILTER (WHERE NOT has_session)::int AS total_no_session_failed,
-        COUNT(*) FILTER (WHERE returned_after_day1)::int AS total_returned_after_day1,
-        COUNT(*) FILTER (WHERE total_minutes > 0)::int AS total_engaged_any_min,
         COUNT(*) FILTER (WHERE total_minutes >= 30)::int AS total_engaged_30plus_min,
         COUNT(*) FILTER (WHERE sessions_completed > 0)::int AS total_has_completed_session
       FROM enriched
+      CROSS JOIN bounds b
     `,
-      [days, prevDays],
+      [curStart, curEnd, prevStart, prevEnd],
     );
-    const providers = await client.query(
+
+    const cohortsRes = await client.query(`
+      WITH u_weeks AS (
+        SELECT
+          u.id,
+          date_trunc('week', u."createdAt" AT TIME ZONE 'UTC')::date AS signup_week,
+          (u."createdAt" AT TIME ZONE 'UTC')::date AS signup_date
+        FROM "user" u
+        WHERE u."createdAt" >= date_trunc('week', now() AT TIME ZONE 'UTC') - interval '9 weeks'
+      ),
+      practice_days AS (
+        SELECT user_id, day FROM user_active_days
+        UNION
+        SELECT user_id, COALESCE(local_date, (started_at AT TIME ZONE 'UTC')::date) AS day
+        FROM session_events
+        WHERE user_id IS NOT NULL
+      )
+      SELECT
+        uw.signup_week::text AS week,
+        COUNT(DISTINCT uw.id)::int AS size,
+        (CURRENT_DATE - (uw.signup_week + 6)) >= 7 AS d7_mature,
+        (CURRENT_DATE - (uw.signup_week + 6)) >= 28 AS d28_mature,
+        COUNT(DISTINCT uw.id) FILTER (
+          WHERE pd.day > uw.signup_date AND pd.day <= uw.signup_date + 7
+        )::int AS practiced_d1_7,
+        COUNT(DISTINCT uw.id) FILTER (
+          WHERE pd.day >= uw.signup_date + 22 AND pd.day <= uw.signup_date + 28
+        )::int AS practiced_d22_28
+      FROM u_weeks uw
+      LEFT JOIN practice_days pd ON pd.user_id = uw.id
+      GROUP BY uw.signup_week
+      ORDER BY uw.signup_week DESC
+      LIMIT 10
+    `);
+
+    const platformsRes = await client.query(
+      `
+      SELECT
+        COALESCE(NULLIF(LOWER(platform), ''), 'web') AS platform,
+        COUNT(*)::int AS sessions,
+        COUNT(*) FILTER (WHERE completed)::int AS completed,
+        ROUND(COALESCE(SUM(seconds), 0) / 60.0)::int AS minutes
+      FROM session_events
+      WHERE started_at >= ($1::date)::timestamp AT TIME ZONE 'UTC'
+        AND started_at < (($2::date + 1)::timestamp AT TIME ZONE 'UTC')
+      GROUP BY 1
+      ORDER BY minutes DESC
+    `,
+      [curStart, curEnd],
+    );
+
+    const providersRes = await client.query(
       `
       WITH acc AS (
         SELECT "userId", string_agg(DISTINCT "providerId", ', ' ORDER BY "providerId") AS provider
@@ -544,21 +561,69 @@ async function fetchNeonCohort(days = 28) {
       )
       SELECT
         COALESCE(acc.provider, 'magic-link') AS provider,
-        COUNT(*) FILTER (WHERE u."createdAt" >= now() - ($1::int * interval '1 day'))::int AS in_window,
+        COUNT(*) FILTER (
+          WHERE u."createdAt" >= ($1::date)::timestamp AT TIME ZONE 'UTC'
+            AND u."createdAt" < (($2::date + 1)::timestamp AT TIME ZONE 'UTC')
+        )::int AS in_window,
         COUNT(*)::int AS total
       FROM "user" u
       LEFT JOIN acc ON acc."userId" = u.id
       GROUP BY 1
       ORDER BY in_window DESC, total DESC
     `,
-      [days],
+      [curStart, curEnd],
     );
+
+    const allCohorts = (cohortsRes.rows ?? []).map((r) => ({
+      week: r.week,
+      size: Number(r.size ?? 0),
+      d7Mature: Boolean(r.d7_mature),
+      d28Mature: Boolean(r.d28_mature),
+      practicedD1to7: Number(r.practiced_d1_7 ?? 0),
+      practicedD22to28: Number(r.practiced_d22_28 ?? 0),
+    }));
+
+    const mature7d = allCohorts.filter((c) => c.d7Mature);
+    const recent4 = mature7d.slice(0, 4);
+    const prev4 = mature7d.slice(4, 8);
+    const sumField = (arr, k) => arr.reduce((s, r) => s + r[k], 0);
+    const curCount = sumField(recent4, "practicedD1to7");
+    const curDenom = sumField(recent4, "size");
+    const prevCount = sumField(prev4, "practicedD1to7");
+    const prevDenom = sumField(prev4, "size");
+
+    const totalPlatMinutes = (platformsRes.rows ?? []).reduce((s, r) => s + Number(r.minutes ?? 0), 0);
+    const platforms = (platformsRes.rows ?? []).map((r) => {
+      const sessions = Number(r.sessions ?? 0);
+      const completed = Number(r.completed ?? 0);
+      const minutes = Number(r.minutes ?? 0);
+      return {
+        platform: r.platform,
+        sessions,
+        completed,
+        completionRate: sessions > 0 ? completed / sessions : null,
+        minutes,
+        minuteShare: totalPlatMinutes > 0 ? minutes / totalPlatMinutes : 0,
+      };
+    });
+
     return {
       status: "ok",
       role,
-      days,
+      days: windows.days,
       headline: headline.rows[0] ?? null,
-      providers: providers.rows ?? [],
+      maturedRepeat7d: {
+        count: curCount,
+        denominator: curDenom,
+        rate: curDenom > 0 ? curCount / curDenom : null,
+        prevCount,
+        prevDenominator: prevDenom,
+        prevRate: prevDenom > 0 ? prevCount / prevDenom : null,
+        weeks: recent4.length,
+      },
+      weeklyCohorts: allCohorts.slice(0, 8),
+      platforms,
+      providers: providersRes.rows ?? [],
     };
   });
 }
@@ -678,30 +743,53 @@ export async function collectUsers({ days = 28, scope = "signed_up", limit = 500
   });
 }
 
+function githubSlug(heading) {
+  return heading
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/ /g, "-");
+}
+
+function looseSlug(heading) {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const UNSHIPPED_STATUS_RE =
+  /\b(locally|pending|unshipped|draft|not shipped|simulator verified)\b/i;
+
 function parseExperimentsFile(relativePath, kind) {
   const fullPath = path.join(REPO_ROOT, relativePath);
   if (!existsSync(fullPath)) return [];
   const text = readFileSync(fullPath, "utf8");
   const lines = text.split("\n");
+  const today = formatDate(new Date());
 
-  // Map heading slug -> measure-after date found inside that section.
-  const measureDates = new Map();
-  let currentSlug = null;
+  // Map both exact GitHub slug and loose slug -> measure-after date inside that section.
+  const measureDatesExact = new Map();
+  const measureDatesLoose = new Map();
+  let curExact = null;
+  let curLoose = null;
   for (const line of lines) {
     if (line.startsWith("### ")) {
-      currentSlug = line
-        .slice(4)
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, "")
-        .trim()
-        .replace(/\s+/g, "-");
+      const heading = line.slice(4).trim();
+      curExact = githubSlug(heading);
+      curLoose = looseSlug(heading);
       continue;
     }
-    if (currentSlug && !measureDates.has(currentSlug)) {
-      const m = line.match(/measure[- ]after[^0-9]*(20\d{2}-\d{2}-\d{2})/i) ||
+    if (curExact && !measureDatesExact.has(curExact)) {
+      const m =
+        line.match(/measure[- ]after[^0-9]*(20\d{2}-\d{2}-\d{2})/i) ||
         line.match(/evaluate[^0-9]*(20\d{2}-\d{2}-\d{2})/i) ||
-        line.match(/checkpoint[^0-9]*(20\d{2}-\d{2}-\d{2})/i);
-      if (m) measureDates.set(currentSlug, m[1]);
+        line.match(/checkpoint[^0-9]*(20\d{2}-\d{2}-\d{2})/i) ||
+        line.match(/(?:first mature read|verdict)[^0-9]*(20\d{2}-\d{2}-\d{2})/i);
+      if (m) {
+        measureDatesExact.set(curExact, m[1]);
+        measureDatesLoose.set(curLoose, m[1]);
+      }
     }
   }
 
@@ -716,12 +804,98 @@ function parseExperimentsFile(relativePath, kind) {
     const title = linkMatch ? linkMatch[1] : rawTitle;
     const anchor = linkMatch ? linkMatch[2] : null;
     const measureAfter =
-      (anchor && measureDates.get(anchor)) ||
+      (anchor && (measureDatesExact.get(anchor) || measureDatesLoose.get(looseSlug(anchor)))) ||
+      measureDatesLoose.get(looseSlug(`${date} ${title}`)) ||
       status.match(/(20\d{2}-\d{2}-\d{2})/)?.[1] ||
       null;
-    active.push({ kind, date, title, status, measureAfter });
+    const unshipped = UNSHIPPED_STATUS_RE.test(status);
+    const bucket = unshipped ? "unshipped" : measureAfter && measureAfter <= today ? "due" : "upcoming";
+    active.push({ kind, date, title, status, measureAfter, bucket });
   }
   return active;
+}
+
+const LIVE_SCORECARD_SPECS = [
+  {
+    id: "breathing-visualizer-cta",
+    title: "/breathing-visualizer In-Place Start CTA",
+    path: "/breathing-visualizer",
+    shipDate: "2026-12-01",
+    checkpointDate: "2026-12-29",
+    baselineStartRate: 0.251,
+    targetStartRate: 0.35,
+    failStartRate: 0.26,
+    minViews: 100,
+    guardrailEndRate: 0.85,
+  },
+];
+
+async function fetchExperimentScorecards(token, maturedEndDate) {
+  const results = [];
+  for (const spec of LIVE_SCORECARD_SPECS) {
+    if (!token) {
+      results.push({ ...spec, status: "unavailable", reason: "No GA4 token" });
+      continue;
+    }
+    if (maturedEndDate < spec.shipDate) {
+      results.push({
+        ...spec,
+        status: "awaiting_maturity",
+        maturedThrough: maturedEndDate,
+        views: 0,
+        starts: 0,
+        ends: 0,
+        startRate: null,
+        endRate: null,
+      });
+      continue;
+    }
+    try {
+      const rows = await ga4RunReport(token, {
+        dateRanges: [{ startDate: spec.shipDate, endDate: maturedEndDate }],
+        dimensions: [{ name: "eventName" }],
+        metrics: [{ name: "totalUsers" }],
+        dimensionFilter: {
+          andGroup: {
+            expressions: [
+              { filter: { fieldName: "pagePath", stringFilter: { matchType: "EXACT", value: spec.path } } },
+              {
+                filter: {
+                  fieldName: "eventName",
+                  inListFilter: {
+                    values: ["page_viewed_breathing", "breathing_session_start", "breathing_session_end"],
+                  },
+                },
+              },
+            ],
+          },
+        },
+      });
+      const counts = { page_viewed_breathing: 0, breathing_session_start: 0, breathing_session_end: 0 };
+      for (const r of rows) {
+        const ev = r.dimensionValues?.[0]?.value;
+        if (ev in counts) counts[ev] += Number(r.metricValues?.[0]?.value ?? 0);
+      }
+      const views = counts.page_viewed_breathing;
+      const starts = counts.breathing_session_start;
+      const ends = counts.breathing_session_end;
+      const startRate = views > 0 ? starts / views : null;
+      const endRate = starts > 0 ? ends / starts : null;
+      results.push({
+        ...spec,
+        status: "ok",
+        maturedThrough: maturedEndDate,
+        views,
+        starts,
+        ends,
+        startRate,
+        endRate,
+      });
+    } catch (err) {
+      results.push({ ...spec, status: "error", reason: err.message });
+    }
+  }
+  return results;
 }
 
 export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
@@ -747,11 +921,26 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
 
   const token = googleAuth.token;
 
+  // Clamp 12-week sparkline to the last completed Saturday <= windows.current.end so the
+  // trailing point is always a full 7-day week (never a 1–2 day cliff drop).
+  const curEndDate = new Date(`${windows.current.end}T00:00:00Z`);
+  const daysBackToSat = (curEndDate.getUTCDay() + 1) % 7;
+  const weeklyEndDate = shiftDays(curEndDate, -daysBackToSat);
+  const weeklyEnd = formatDate(weeklyEndDate);
+  const weeklyStart = formatDate(shiftDays(weeklyEndDate, -83));
+  const weeklyEventFilter = {
+    filter: {
+      fieldName: "eventName",
+      inListFilter: {
+        values: ["page_viewed_breathing", "breathing_session_start", "conversion_signup_completed"],
+      },
+    },
+  };
+
   const [
     gscCurRes,
     gscPrevRes,
     gscDailyRes,
-    gscCountriesRes,
     gscQueryRes,
     ga4TotalsCurRes,
     ga4TotalsPrevRes,
@@ -761,10 +950,12 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
     ga4SiteEventsPrevRes,
     ga4PageTrafficRes,
     ga4PageEventsRes,
+    ga4WeeklyRes,
     bingTrafficRes,
     bingPagesRes,
     youtubeRes,
     neonRes,
+    experimentScorecards,
   ] = await Promise.all([
     token
       ? gscQuery(token, {
@@ -788,14 +979,6 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
           endDate: windows.current.end,
           dimensions: ["date"],
           rowLimit: 500,
-        }).then((data) => ({ ok: true, data })).catch((e) => ({ ok: false, error: e.message }))
-      : Promise.resolve({ ok: false, error: googleAuth.reason }),
-    token
-      ? gscQuery(token, {
-          startDate: windows.current.start,
-          endDate: windows.current.end,
-          dimensions: ["country"],
-          rowLimit: 25,
         }).then((data) => ({ ok: true, data })).catch((e) => ({ ok: false, error: e.message }))
       : Promise.resolve({ ok: false, error: googleAuth.reason }),
     token
@@ -870,6 +1053,15 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
           limit: 5000,
         }).then((data) => ({ ok: true, data })).catch((e) => ({ ok: false, error: e.message }))
       : Promise.resolve({ ok: false, error: googleAuth.reason }),
+    token
+      ? ga4RunReport(token, {
+          dateRanges: [{ startDate: weeklyStart, endDate: weeklyEnd }],
+          dimensions: [{ name: "yearWeek" }, { name: "eventName" }],
+          metrics: [{ name: "totalUsers" }],
+          dimensionFilter: weeklyEventFilter,
+          limit: 200,
+        }).then((data) => ({ ok: true, data })).catch((e) => ({ ok: false, error: e.message }))
+      : Promise.resolve({ ok: false, error: googleAuth.reason }),
     bingApiKey
       ? bingQuery(bingApiKey, "GetRankAndTrafficStats")
           .then((data) => ({ ok: true, data }))
@@ -880,8 +1072,9 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
           .then((data) => ({ ok: true, data }))
           .catch((e) => ({ ok: false, error: e.message }))
       : Promise.resolve({ ok: false, error: "No ~/.config/dbe-bing-api-key found" }),
-    fetchYouTubeStats(days),
-    fetchNeonCohort(days),
+    fetchYouTubeStats(),
+    fetchNeonCohort(windows),
+    fetchExperimentScorecards(token, windows.current.end),
   ]);
 
   const gscCur = gscCurRes.ok ? aggregateGscByPath(gscCurRes.data) : new Map();
@@ -1002,19 +1195,32 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
         .sort((a, b) => b.sessions - a.sessions)
     : [];
 
-  // Countries (GSC)
-  const countries = gscCountriesRes.ok
-    ? gscCountriesRes.data
-        .map((row) => ({
-          country: (row.keys[0] ?? "").toUpperCase(),
-          clicks: row.clicks ?? 0,
-          impressions: row.impressions ?? 0,
-          ctr: row.ctr ?? 0,
-          position: row.position ?? 0,
-        }))
-        .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions)
-        .slice(0, 15)
-    : [];
+  // 12-week weekly trend for viewed -> start and signups
+  const weeklyMap = new Map();
+  if (ga4WeeklyRes.ok) {
+    for (const row of ga4WeeklyRes.data) {
+      const yw = row.dimensionValues[0]?.value;
+      const ev = row.dimensionValues[1]?.value;
+      if (!yw || !ev) continue;
+      let entry = weeklyMap.get(yw);
+      if (!entry) {
+        entry = { week: yw, views: 0, starts: 0, signups: 0 };
+        weeklyMap.set(yw, entry);
+      }
+      const val = Number(row.metricValues[0]?.value ?? 0);
+      if (ev === "page_viewed_breathing") entry.views += val;
+      else if (ev === "breathing_session_start") entry.starts += val;
+      else if (ev === "conversion_signup_completed") entry.signups += val;
+    }
+  }
+  const weeklyTrend = [...weeklyMap.values()]
+    .sort((a, b) => a.week.localeCompare(b.week))
+    .slice(-12)
+    .map((w) => ({
+      ...w,
+      label: `W${w.week.slice(4)}`,
+      startRate: w.views > 0 ? w.starts / w.views : null,
+    }));
 
   // Per-page GA4
   const ga4Pages = new Map();
@@ -1143,28 +1349,51 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
     if (!byBaseRoute.has(p.baseRoute)) byBaseRoute.set(p.baseRoute, new Map());
     byBaseRoute.get(p.baseRoute).set(p.locale, p);
   }
+  const establishedLocales = new Set(["en", "es", "pt", "fr", "de", "ja"]);
   const localeMatrix = [];
+  const localeGaps = [];
   for (const [baseRoute, localeMap] of byBaseRoute.entries()) {
     const entries = [...localeMap.values()];
     const totalClicks = entries.reduce((sum, item) => sum + item.gsc.clicks, 0);
     if (totalClicks < 5) continue;
+    const byLocale = Object.fromEntries(
+      allLocales.map((loc) => {
+        const item = localeMap.get(loc);
+        return [
+          loc,
+          item
+            ? { clicks: item.gsc.clicks, impressions: item.gsc.impressions, position: item.gsc.position }
+            : { clicks: 0, impressions: 0, position: 0 },
+        ];
+      }),
+    );
+    const strongLocales = allLocales.filter((loc) => {
+      if (!establishedLocales.has(loc)) return false;
+      const cell = byLocale[loc];
+      return cell && (cell.clicks >= 5 || (cell.impressions >= 20 && cell.position > 0 && cell.position <= 6));
+    });
+    const missingLocales = allLocales.filter((loc) => {
+      const cell = byLocale[loc];
+      return cell && cell.clicks === 0 && cell.impressions === 0;
+    });
+    if (strongLocales.length >= 2 && missingLocales.length > 0) {
+      localeGaps.push({
+        baseRoute,
+        totalClicks,
+        strongLocales,
+        missingLocales,
+      });
+    }
     localeMatrix.push({
       baseRoute,
       totalClicks,
-      byLocale: Object.fromEntries(
-        allLocales.map((loc) => {
-          const item = localeMap.get(loc);
-          return [
-            loc,
-            item
-              ? { clicks: item.gsc.clicks, impressions: item.gsc.impressions, position: item.gsc.position }
-              : { clicks: 0, impressions: 0, position: 0 },
-          ];
-        }),
-      ),
+      strongLocales,
+      missingLocales,
+      byLocale,
     });
   }
   localeMatrix.sort((a, b) => b.totalClicks - a.totalClicks);
+  localeGaps.sort((a, b) => b.totalClicks - a.totalClicks);
 
   const bingTopPages = bingOk
     ? [...pages]
@@ -1229,8 +1458,8 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
       },
     },
     dailySeries,
+    weeklyTrend,
     channels,
-    countries,
     funnel: {
       byDevice: funnelByDevice,
       previousAll: prevEvents,
@@ -1240,6 +1469,7 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
       strikingDistance,
       lowStartUx,
       localeMatrix: localeMatrix.slice(0, 20),
+      localeGaps: localeGaps.slice(0, 6),
       bingTopPages,
       risers,
       fallers,
@@ -1247,6 +1477,7 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
     youtube: youtubeRes,
     neon: neonRes,
     experiments,
+    experimentScorecards,
   };
 }
 
@@ -1276,30 +1507,101 @@ export async function collectPageDetail({ pagePath, days = 28, queryDays = 90 })
       ? BING_SITE_URL
       : `${BING_SITE_URL.replace(/\/$/, "")}${normalized}`;
 
-  const [gscQueriesRes, bingQueriesRes] = await Promise.all([
+  const pageFilter = [
+    {
+      filters: [
+        {
+          dimension: "page",
+          operator: "equals",
+          expression: normalized === "/" ? BING_SITE_URL : fullUrl,
+        },
+      ],
+    },
+  ];
+
+  const [gscQueriesRes, gscCurPageRes, gscPrevPageRes, ga4PageEvRes, bingQueriesRes] = await Promise.all([
     googleAuth.token
       ? gscQuery(googleAuth.token, {
           startDate: windows.queryLookback.start,
           endDate: windows.queryLookback.end,
           dimensions: ["query"],
-          dimensionFilterGroups: [
-            {
-              filters: [
+          dimensionFilterGroups: pageFilter,
+          rowLimit: 25,
+        }).catch(() => [])
+      : Promise.resolve([]),
+    googleAuth.token
+      ? gscQuery(googleAuth.token, {
+          startDate: windows.current.start,
+          endDate: windows.current.end,
+          dimensions: ["page"],
+          dimensionFilterGroups: pageFilter,
+          rowLimit: 5,
+        }).catch(() => [])
+      : Promise.resolve([]),
+    googleAuth.token
+      ? gscQuery(googleAuth.token, {
+          startDate: windows.previous.start,
+          endDate: windows.previous.end,
+          dimensions: ["page"],
+          dimensionFilterGroups: pageFilter,
+          rowLimit: 5,
+        }).catch(() => [])
+      : Promise.resolve([]),
+    googleAuth.token
+      ? ga4RunReport(googleAuth.token, {
+          dateRanges: [{ startDate: windows.current.start, endDate: windows.current.end }],
+          dimensions: [{ name: "eventName" }],
+          metrics: [{ name: "totalUsers" }],
+          dimensionFilter: {
+            andGroup: {
+              expressions: [
+                { filter: { fieldName: "pagePath", stringFilter: { matchType: "EXACT", value: normalized } } },
                 {
-                  dimension: "page",
-                  operator: "equals",
-                  expression: normalized === "/" ? BING_SITE_URL : fullUrl,
+                  filter: {
+                    fieldName: "eventName",
+                    inListFilter: {
+                      values: ["page_viewed_breathing", "breathing_session_start", "breathing_session_end"],
+                    },
+                  },
                 },
               ],
             },
-          ],
-          rowLimit: 25,
+          },
         }).catch(() => [])
       : Promise.resolve([]),
     bingApiKey
       ? bingQuery(bingApiKey, "GetPageQueryStats", { page: fullUrl }).catch(() => [])
       : Promise.resolve([]),
   ]);
+
+  const sumGsc = (rows) => {
+    let clicks = 0;
+    let impressions = 0;
+    let wPos = 0;
+    for (const r of rows ?? []) {
+      const imp = r.impressions ?? 0;
+      clicks += r.clicks ?? 0;
+      impressions += imp;
+      wPos += (r.position ?? 0) * imp;
+    }
+    return {
+      clicks,
+      impressions,
+      ctr: impressions > 0 ? clicks / impressions : 0,
+      position: impressions > 0 ? wPos / impressions : 0,
+    };
+  };
+  const gscCur = sumGsc(gscCurPageRes);
+  const gscPrev = sumGsc(gscPrevPageRes);
+
+  const evCounts = { page_viewed_breathing: 0, breathing_session_start: 0, breathing_session_end: 0 };
+  for (const r of ga4PageEvRes ?? []) {
+    const ev = r.dimensionValues?.[0]?.value;
+    if (ev in evCounts) evCounts[ev] += Number(r.metricValues?.[0]?.value ?? 0);
+  }
+  const views = evCounts.page_viewed_breathing;
+  const starts = evCounts.breathing_session_start;
+  const ends = evCounts.breathing_session_end;
 
   const gscQueries = gscQueriesRes
     .filter((r) => !/^site:/i.test(String(r.keys?.[0] ?? "").trim()))
@@ -1322,6 +1624,17 @@ export async function collectPageDetail({ pagePath, days = 28, queryDays = 90 })
   return {
     path: normalized,
     windows,
+    summary: {
+      gsc: gscCur,
+      gscPrev,
+      ga4: {
+        views,
+        starts,
+        ends,
+        startRate: views > 0 ? starts / views : null,
+        completionRate: starts > 0 ? ends / starts : null,
+      },
+    },
     gscQueries,
     bingQueries,
   };
