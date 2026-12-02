@@ -25,7 +25,7 @@ See [`docs/native-i18n/PIPELINE.md`](../../../docs/native-i18n/PIPELINE.md) for 
    - `nativePublicationDefault: true` (full 56-route rollout)
    - `source: "pipeline"`
    - `regionalSafety`: `{ country, emergencyNumber, emergencyLabel, crisisHotlineNumber, crisisHotlineName }`
-3. If the language uses a non-Latin script (e.g. Korean Hangul, Traditional Chinese, Arabic), bundle a subset TTF font in `assets/og-fonts/` and wire its script regex in `src/lib/og-fonts-static.ts`. (For `rtl`, audit Tailwind spacing/directional classes and the orb controls.)
+3. For non-Latin scripts: Korean (`ko`) and Traditional Chinese (`zh-TW`) work out of the box via on-demand Google Fonts TTF subset loading in `src/lib/og-fonts.ts` (`selectNotoOgFont` + `fetchNotoOgFontSubset`, with optional local `assets/og-fonts/` override). For other non-Latin scripts (e.g. Arabic, Cyrillic, Thai), wire the script regex in `src/lib/og-fonts.ts` (`selectNotoOgFont`) rather than checking in multi-MiB TTFs into `og-fonts-static.ts`. (For `rtl`, audit Tailwind spacing/directional classes and the orb controls.)
 4. Scaffold locale files:
    ```bash
    pnpm i18n:extract
@@ -82,14 +82,21 @@ See [`docs/native-i18n/PIPELINE.md`](../../../docs/native-i18n/PIPELINE.md) for 
     pnpm exec next build
     pnpm seo:audit --strict
     ```
-12. Browser smoke test on top rendered localized routes (`/`, `/breathing-visualizer`, `/breathe/tummo`, `/for/anxiety`, `/languages` switcher) confirming localized HTML, `lang`, self-canonical, reciprocal hreflang, and working controls.
+12. Browser smoke test and visual proof on top rendered localized routes (`/`, `/breathing-visualizer`, `/breathe/tummo`, `/for/anxiety`, `/languages` switcher) confirming localized HTML, `lang`, self-canonical, reciprocal hreflang, and working controls. Capture and visually inspect a screenshot of at least one localized breathing-orb page (verifying control labels don't wrap or clip at desktop and 375px mobile) and inspect a sampled generated localized OG PNG from `.next`/build output for glyph and diacritic rendering (no tofu or clipping).
 13. Log the release in `docs/SEO-EXPERIMENTS.md` with pinned launch date, GSC/GA4 baselines, and Day-28 / Day-56 review criteria.
 14. Sync `docs/indexing-queue.md` to the canonical sitemap. Preserve existing **Indexed**, **GSC**, and **Bing** cells. Leave those cells blank for new URLs.
-15. After confirming the rollout in the deployed sitemap, preview an IndexNow batch for the new locales.
+15. IndexNow runs automatically on every Vercel `postbuild`. Only run manual `pnpm indexnow:submit` when you want an explicit targeted ping after confirming the rollout in the deployed sitemap:
     ```bash
     pnpm indexnow:submit --locales nl,pl,sv --include-languages --dry-run
     ```
     Replace the example prefixes with the ones you launched. For an expansion of an existing locale, use `--urls <file>` with one changed canonical URL per line. Review the batch before running it with `--live` in place of `--dry-run`. Record the result in the release notes.
+
+### Phase 6: Mobile & App Store Surfaces (when shipping mobile support)
+
+16. Add `mobile.json` + reviewed mode catalog entries alongside the web locale files and regenerate mobile TS modules via `pnpm i18n:compile`.
+17. Update `apps/mobile/app.json` (`expo-localization` `supportedLocales` + `locales` `InfoPlist.strings` JSON).
+18. Add a `noindex` `/<locale>/ios-privacy` route (keeping static `/ios-privacy.html` HTTP 200 for legacy binaries).
+19. Add `docs/appstore/localizations/<asc-locale>.json` (explicitly mapping registry locale → ASC shortcode, e.g. `ja-JP` → `ja`), render CJK-safe 8-bit RGB marketing screenshots, visually inspect them, and only add the locale to `LIVE_LOCALIZED_APP_STORE_LOCALES` in `src/components/app-store-promotion.tsx` once the storefront + binary are live.
 
 ---
 

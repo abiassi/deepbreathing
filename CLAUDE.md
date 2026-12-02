@@ -48,7 +48,8 @@ Before exploring, check whether your task is one of these. Each has a canonical 
 | When you need to… | Canonical path |
 |---|---|
 | Verify the local web UI and capture breathing-session screenshots | skill **`verify-deepbreathing`** |
-| Check users / traffic / signups / funnel health (GA4) | skill **`dbe-analytics`** (or `pnpm seo:opportunities`) |
+| Verify the native iOS mobile app in the simulator | skill **`verify-deepbreathing-mobile`** |
+| Check users / traffic / signups / funnel health (GA4 + App Store) | skill **`dbe-analytics`** (or `pnpm seo:opportunities`) |
 | Open unified local analytics frontend (GSC + Bing + GA4 + App Store + Neon + YouTube) | `pnpm analytics:ui` (`http://127.0.0.1:3333`) |
 | Find SEO / UX page improvements (GSC × GA4 join, headless) | `pnpm seo:opportunities` (see skill **`seo-autoresearch`**) |
 | Run pre-deploy technical SEO audit (canonicals, hreflang, links, schema) | `pnpm exec next build && pnpm seo:audit` |
@@ -89,9 +90,18 @@ When you brief a delegate with support context, pass this rule on.
 ### Merging web PRs: merge once CI passes
 
 Merge a web app PR yourself as soon as every CI check passes, when the change is
-low risk and a revert fully undoes it. Examples: UI, copy, content, docs, i18n,
-tracking events, sound and styling. Do not wait for a human review on these.
-After the merge, verify production as the deploy runbook describes.
+low risk and a revert fully undoes it. Examples: copy, content, docs, i18n,
+tracking events, sound, bugfixes, and narrow styling tweaks. Do not wait for a
+human review on these. After the merge, verify production as the deploy runbook
+describes.
+
+Hold **net-new above-the-fold UI, player chrome, or interactive layout changes**
+for Abi's visual sign-off before merging, unless he explicitly asks to ship
+straight through. Open the PR with desktop + 375px mobile screenshots (and offer
+`localhost:3000` or a `staging` push when motion or hover interaction matters).
+For interactive player/chrome controls (expandable pills, mode steppers, play/pause
+chrome), include smooth, interruptible, `prefers-reduced-motion`-safe transitions
+(using `emil-design-eng`) on the first pass rather than shipping static snaps.
 
 Feature branches get no Vercel preview, so PRs show no "Vercel" check. GitHub
 "Web checks" and the mobile job's `next build` gate the merge. Verify UI on a local
