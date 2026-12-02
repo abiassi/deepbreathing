@@ -34,17 +34,6 @@
       "sha256": "c2f49e54273f9104a5fe8fe873a84e9491555e19aa987e70aeadd92108fced0a",
       "unresolved": 0
     },
-    "it-it": {
-      "catalogExact": 0,
-      "catalogNormalized": 0,
-      "override": 0,
-      "path": "messages/it-it.json",
-      "publishable": true,
-      "replacement": 0,
-      "resolvedMessages": 176,
-      "sha256": "141e0f52bab9e0005a8541153bc4adc7681ecd771b781257e71cfbb048defc86",
-      "unresolved": 0
-    },
     "ja-jp": {
       "catalogExact": 138,
       "catalogNormalized": 15,

@@ -23,12 +23,6 @@
           "resolvedMessages": 32,
           "sha256": "0d95340807920b7d3c62310eb5e6d500937e7467998a1ec3eb18102cd3ab7ab9"
         },
-        "it-it": {
-          "path": "messages/privacy/it-it.json",
-          "publishable": true,
-          "resolvedMessages": 32,
-          "sha256": "cab3adf16449dc975dbed02d42f38299e86e0bf3f9954b7919d6eca420be8299"
-        },
         "ja-jp": {
           "path": "messages/privacy/ja-jp.json",
           "publishable": true,
@@ -71,12 +65,6 @@
           "publishable": true,
           "resolvedMessages": 36,
           "sha256": "40212b413856b855ad4034f9baa77f3442d0e5890966e59a49663ab92f30b69d"
-        },
-        "it-it": {
-          "path": "messages/support/it-it.json",
-          "publishable": true,
-          "resolvedMessages": 36,
-          "sha256": "ce0a1a71c4f4af992f3329decfcf87896c431b8c5fc4466f05d08f1d40df5931"
         },
         "ja-jp": {
           "path": "messages/support/ja-jp.json",

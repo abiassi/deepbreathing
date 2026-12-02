@@ -16,8 +16,6 @@ import { containsUsCrisisNumber } from "../i18n/verify-native-preview-build.mjs"
 const repoRoot = process.cwd();
 const root = path.join(repoRoot, "src/i18n/content/breathe");
 const catalogLocales = ["de-de", "es-es", "fr-fr", "ja-jp", "pt-br"];
-const locales = [...catalogLocales, "it-it"];
-const italianPilotSlugs = new Set(["belly", "box", "coherent"]);
 const slugs = [
   "4-7-8", "9d-breathwork", "belly", "box", "breath-of-fire", "buteyko", "coherent",
   "hope-cartel-9d-breathwork", "nadi-shodhana", "physiological-sigh", "pursed-lip", "tummo",
@@ -157,16 +155,13 @@ test("preview verification does not treat the Tummo year 988 as crisis copy", ()
 
 test("publication covers every structured breathe route with manifest route ids", () => {
   const publication = json(path.join(root, "publication.json"));
-  assert.deepEqual(publication.locales, locales);
+  assert.deepEqual(publication.locales, catalogLocales);
   assert.equal(Object.keys(publication.routes).length, 14);
   for (const slug of slugs) {
     const route = publication.routes[`/breathe/${slug}`];
     assert.ok(route);
     assert.equal(route.routeId, slug === "buteyko" ? "breathe.buteyko" : `breathe-${slug}`);
-    const expectedLocales = italianPilotSlugs.has(slug)
-      ? locales
-      : catalogLocales;
-    assert.deepEqual(Object.keys(route.locales).sort(), [...expectedLocales].sort());
+    assert.deepEqual(Object.keys(route.locales).sort(), catalogLocales);
   }
 });
 
@@ -176,8 +171,8 @@ test("generated loader is server-only and contains literal active-locale imports
   assert.match(loader, /export async function loadBreatheContent/);
   assert.match(loader, /export async function loadBreatheChrome/);
   assert.match(loader, /export async function loadBreatheRoute/);
-  assert.equal((loader.match(/import\("\.\.\/routes\//g) ?? []).length, 73);
-  assert.equal((loader.match(/import\("\.\.\/chrome\//g) ?? []).length, 73);
+  assert.equal((loader.match(/import\("\.\.\/routes\//g) ?? []).length, 70);
+  assert.equal((loader.match(/import\("\.\.\/chrome\//g) ?? []).length, 70);
 });
 
 test("the normal build fails closed when breathe artifacts are stale", () => {

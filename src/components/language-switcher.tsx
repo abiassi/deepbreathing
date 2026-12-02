@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { createRuntimePhraseResolver } from "@/components/resonance/runtime-phrases";
+import { useRuntimePhraseResolver } from "@/components/resonance/runtime-phrases-provider";
 import {
   DEFAULT_LOCALE,
   TRANSLATED_LOCALES,
@@ -141,11 +141,11 @@ export function LanguageSwitcherInline({ basePath, locale }: LanguageSwitcherPro
     return () => document.removeEventListener("mousedown", handleClick);
   }, [open]);
 
+  const phrases = useRuntimePhraseResolver(locale ?? info?.currentLocale ?? DEFAULT_LOCALE);
   if (!info) return null;
 
   const currentShort = getLocale(info.currentLocale).shortLabel;
-  const changeLanguageLabel = createRuntimePhraseResolver(locale ?? info.currentLocale)
-    .resolve("ui.change_language").text;
+  const changeLanguageLabel = phrases.resolve("ui.change_language").text;
 
   return (
     <div ref={ref} className="relative">
@@ -201,12 +201,12 @@ export function LanguageSwitcherFooter({ basePath, locale }: LanguageSwitcherPro
     setInfo(explicitLocaleInfo(locale, basePath) ?? getCurrentLocaleAndPath());
   }, [basePath, locale]);
 
+  const phrases = useRuntimePhraseResolver(locale ?? info?.currentLocale ?? DEFAULT_LOCALE);
   if (!info) return null;
 
   const currentLabel = getLocale(info.currentLocale).nativeLabel;
   const locales = getDisplayedLocales(info.basePath);
-  const changeLanguageLabel = createRuntimePhraseResolver(locale ?? info.currentLocale)
-    .resolve("ui.change_language").text;
+  const changeLanguageLabel = phrases.resolve("ui.change_language").text;
 
   if (!open) {
     return (

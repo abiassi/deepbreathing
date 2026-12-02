@@ -3,6 +3,10 @@
 Tracks the index status of every URL. The **Indexed** column is refreshed from the
 GSC URL Inspection API by `scripts/gsc-index-status.mjs` (see the `daily-indexing` skill).
 
+The queue contains 551 canonical URLs across 10 locales as of 2026-12-01.
+The Italian expansion and Dutch, Polish, and Swedish launches added 212 rows.
+New rows start with blank **Indexed**, **GSC**, and **Bing** cells.
+
 The **GSC** and **Bing** date columns below are historical; preserve them. Record
 new release receipts in the dated release notes instead. Google supports sitemap
 submission and the Search Console browser's Request indexing action. Its general
@@ -49,10 +53,10 @@ have unknown index status; inclusion in a sitemap is not evidence of indexing.
 
 ### 2026-06-18 one-time flush (GSC-outage + retranslation recovery)
 
-Re-submitted **148 URLs** to GSC + Bing via the mass-translate Indexing API (`request_indexing` / `submit_urls_bing`):
+Re-submitted **148 URLs** to GSC and Bing through the integration in use at the time.
 - **20 brand-new locale pages** that were in the live sitemap (325 URLs) but never queued: de/es/fr/ja/pt × {`about/abi`, `about/editorial-policy`, `breathe/9d-breathwork`, `breathe/hope-cartel-9d-breathwork`} — the English parents shipped 2026-06-13 but their translations weren't added here. Added as rows.
 - **128 pages modified 2026-06-13→15** (sitemap `<lastmod>`): the Tummo CTR rewrite (6 pages, 06-13) + the 133-page 06-15 deploy/retranslation batch. Their recrawl signals were lost while **GSC OAuth was blind 2026-06-13→18** (re-authed + app published to production on 06-18, see SEO-EXPERIMENTS/runbook). Already-queued, so dates left as-is.
-- Throttled to ~1 req/sec after hitting the mass-translate key's 429 rate limit. **One-time recovery, not a recurring job.** Queue URLs == sitemap URLs after this run (pending: 0).
+- Throttled to about one request per second after an HTTP 429 response. The queue matched the sitemap after this one-time recovery (pending: 0).
 
 ## Historical state (as of 2026-04-20)
 
@@ -64,8 +68,8 @@ Re-submitted **148 URLs** to GSC + Bing via the mass-translate Indexing API (`re
 
 - **P** — Priority 1 (highest) to 5 (lowest). Work the lowest-numbered pending rows first.
 - **Indexed** — `✓` means confirmed in GSC Page Indexing → Indexed pages. Skip submission for these. Refresh this column weekly by re-pulling the GSC indexed list (see skill doc).
-- **GSC** — ISO date submitted via GSC URL Inspection → Request Indexing or the `mcp__mass-translate-backend__request_indexing` API.
-- **Bing** — ISO date submitted via Bing Webmaster → URL Submission or the `mcp__mass-translate-backend__submit_urls_bing` API.
+- **GSC** records the ISO date of a historical Google indexing request.
+- **Bing** records the ISO date of a historical Bing URL submission.
 
 ## Current submission channels
 
@@ -73,16 +77,17 @@ Re-submitted **148 URLs** to GSC + Bing via the mass-translate Indexing API (`re
    production sitemap is verified. Use browser URL Inspection → Request indexing for
    a small priority cohort, subject to the account's available quota.
 2. Submit the exact changed/new canonical URLs through IndexNow after checking each
-   against the live sitemap and its response. An accepted request does not confirm
-   crawling or indexing. Do not use the retired sitemap ping endpoints.
+   against the live sitemap and its response. Preview the batch with
+   `pnpm indexnow:submit --urls <file>` and add `--live` after verification.
+   An accepted request confirms submission only.
 
 ## Priority rationale
 
 | Priority | Pattern | Why |
 |---|---|---|
 | 1 | Homepage, /languages, `/es/*` matching high-demand patterns | Bing's 53.7K Spanish impressions (técnicas de respiración family) — biggest untapped demand |
-| 2 | Remaining `/es/*` + buteyko/tummo/ujjayi/wim-hof/physiological-sigh in all 5 locales | AI-Overview-affected queries; needs strong fresh signals |
-| 3 | Other translated pages (ja/pt/fr/de) | Moderate demand; indexing accelerates natural rate |
+| 2 | Remaining `/es/*` and translated buteyko, tummo, ujjayi, wim-hof, and physiological-sigh pages | AI-Overview-affected queries |
+| 3 | Other translated pages | Moderate demand |
 | 5 | English pages | Mostly already indexed; low marginal value |
 
 ## Queue
@@ -428,3 +433,215 @@ Re-submitted **148 URLs** to GSC + Bing via the mass-translate Indexing API (`re
 | 5 | https://deepbreathingexercises.com/holiday-breathing-exercises | ✓ |  |  |
 | 5 | https://deepbreathingexercises.com/physiological-sigh-panic-attack | ✓ |  |  |
 | 5 | https://deepbreathingexercises.com/privacy | ✓ |  |  |
+| 3 | https://deepbreathingexercises.com/it/1-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/2-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/4-7-8-breathing-for-insomnia |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/5-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/about |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/about/abi |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/about/editorial-policy |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/box-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/box-breathing-before-presentation |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathe/4-7-8 |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathe/9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathe/breath-of-fire |  |  |  |
+| 2 | https://deepbreathingexercises.com/it/breathe/buteyko |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathe/hope-cartel-9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathe/nadi-shodhana |  |  |  |
+| 2 | https://deepbreathingexercises.com/it/breathe/physiological-sigh |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathe/pursed-lip |  |  |  |
+| 2 | https://deepbreathingexercises.com/it/breathe/tummo |  |  |  |
+| 2 | https://deepbreathingexercises.com/it/breathe/ujjayi |  |  |  |
+| 2 | https://deepbreathingexercises.com/it/breathe/wim-hof |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathing-exercises-before-surgery |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathing-exercises-for-labor |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/breathing-visualizer |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/coherent-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/embed |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/athletes |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/focus |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/high-blood-pressure |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/holiday-stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/huberman |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/kids |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/lung-capacity |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/meditation |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/panic-attacks |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/pranayama |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/pregnancy |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/public-speaking |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/running |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/singing |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/sleep |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/for/travel-anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/holiday-breathing-exercises |  |  |  |
+| 3 | https://deepbreathingexercises.com/it/physiological-sigh-panic-attack |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/1-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/2-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/4-7-8-breathing-for-insomnia |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/4-7-8-breathing-timer |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/5-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/about |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/about/abi |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/about/editorial-policy |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/box-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/box-breathing-before-presentation |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/4-7-8 |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/belly |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/box |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/breath-of-fire |  |  |  |
+| 2 | https://deepbreathingexercises.com/nl/breathe/buteyko |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/coherent |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/hope-cartel-9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/nadi-shodhana |  |  |  |
+| 2 | https://deepbreathingexercises.com/nl/breathe/physiological-sigh |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathe/pursed-lip |  |  |  |
+| 2 | https://deepbreathingexercises.com/nl/breathe/tummo |  |  |  |
+| 2 | https://deepbreathingexercises.com/nl/breathe/ujjayi |  |  |  |
+| 2 | https://deepbreathingexercises.com/nl/breathe/wim-hof |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathing-exercises-before-surgery |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathing-exercises-for-labor |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/breathing-visualizer |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/coherent-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/embed |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/athletes |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/focus |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/high-blood-pressure |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/holiday-stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/huberman |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/kids |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/lung-capacity |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/meditation |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/panic-attacks |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/pranayama |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/pregnancy |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/public-speaking |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/running |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/singing |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/sleep |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/for/travel-anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/holiday-breathing-exercises |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/physiological-sigh-panic-attack |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/privacy |  |  |  |
+| 3 | https://deepbreathingexercises.com/nl/support |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/1-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/2-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/4-7-8-breathing-for-insomnia |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/4-7-8-breathing-timer |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/5-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/about |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/about/abi |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/about/editorial-policy |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/box-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/box-breathing-before-presentation |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/4-7-8 |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/belly |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/box |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/breath-of-fire |  |  |  |
+| 2 | https://deepbreathingexercises.com/pl/breathe/buteyko |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/coherent |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/hope-cartel-9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/nadi-shodhana |  |  |  |
+| 2 | https://deepbreathingexercises.com/pl/breathe/physiological-sigh |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathe/pursed-lip |  |  |  |
+| 2 | https://deepbreathingexercises.com/pl/breathe/tummo |  |  |  |
+| 2 | https://deepbreathingexercises.com/pl/breathe/ujjayi |  |  |  |
+| 2 | https://deepbreathingexercises.com/pl/breathe/wim-hof |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathing-exercises-before-surgery |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathing-exercises-for-labor |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/breathing-visualizer |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/coherent-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/embed |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/athletes |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/focus |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/high-blood-pressure |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/holiday-stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/huberman |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/kids |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/lung-capacity |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/meditation |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/panic-attacks |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/pranayama |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/pregnancy |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/public-speaking |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/running |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/singing |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/sleep |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/for/travel-anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/holiday-breathing-exercises |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/physiological-sigh-panic-attack |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/privacy |  |  |  |
+| 3 | https://deepbreathingexercises.com/pl/support |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/1-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/2-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/4-7-8-breathing-for-insomnia |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/4-7-8-breathing-timer |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/5-minute-breathing-exercise |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/about |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/about/abi |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/about/editorial-policy |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/box-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/box-breathing-before-presentation |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/4-7-8 |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/belly |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/box |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/breath-of-fire |  |  |  |
+| 2 | https://deepbreathingexercises.com/sv/breathe/buteyko |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/coherent |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/hope-cartel-9d-breathwork |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/nadi-shodhana |  |  |  |
+| 2 | https://deepbreathingexercises.com/sv/breathe/physiological-sigh |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathe/pursed-lip |  |  |  |
+| 2 | https://deepbreathingexercises.com/sv/breathe/tummo |  |  |  |
+| 2 | https://deepbreathingexercises.com/sv/breathe/ujjayi |  |  |  |
+| 2 | https://deepbreathingexercises.com/sv/breathe/wim-hof |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathing-exercises-before-surgery |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathing-exercises-for-labor |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/breathing-visualizer |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/coherent-breathing-app |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/embed |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/athletes |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/focus |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/high-blood-pressure |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/holiday-stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/huberman |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/kids |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/lung-capacity |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/meditation |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/panic-attacks |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/pranayama |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/pregnancy |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/public-speaking |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/running |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/singing |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/sleep |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/stress |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/for/travel-anxiety |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/holiday-breathing-exercises |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/physiological-sigh-panic-attack |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/privacy |  |  |  |
+| 3 | https://deepbreathingexercises.com/sv/support |  |  |  |

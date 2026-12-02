@@ -76,9 +76,6 @@ const contentLoaders: Record<string, () => Promise<{ default: unknown }>> = {
   "pt-br:tummo": () => import("../routes/pt-br/tummo.json"),
   "pt-br:ujjayi": () => import("../routes/pt-br/ujjayi.json"),
   "pt-br:wim-hof": () => import("../routes/pt-br/wim-hof.json"),
-  "it-it:belly": () => import("../routes/it-it/belly.json"),
-  "it-it:box": () => import("../routes/it-it/box.json"),
-  "it-it:coherent": () => import("../routes/it-it/coherent.json"),
 };
 
 const chromeLoaders: Record<string, () => Promise<{ default: unknown }>> = {
@@ -152,9 +149,6 @@ const chromeLoaders: Record<string, () => Promise<{ default: unknown }>> = {
   "pt-br:tummo": () => import("../chrome/pt-br/tummo.json"),
   "pt-br:ujjayi": () => import("../chrome/pt-br/ujjayi.json"),
   "pt-br:wim-hof": () => import("../chrome/pt-br/wim-hof.json"),
-  "it-it:belly": () => import("../chrome/it-it/belly.json"),
-  "it-it:box": () => import("../chrome/it-it/box.json"),
-  "it-it:coherent": () => import("../chrome/it-it/coherent.json"),
 };
 
 function assertPublishable(slug: BreatheContentSlug, locale: BreatheContentLocale) {

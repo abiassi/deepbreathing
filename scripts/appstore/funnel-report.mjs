@@ -30,7 +30,7 @@ Usage:
 
 Options:
   --start YYYY-MM-DD             Inclusive report start (default: 28 days before --end)
-  --end YYYY-MM-DD               Inclusive report end (default: today - 2 days)
+  --end YYYY-MM-DD               Inclusive report end (default: today - 3 days for all/apple, today - 2 for ga4)
   --source all|ga4|apple         Providers to query (default: all)
   --format json|markdown         Output format (default: json)
   --output PATH                  Write the report to PATH instead of stdout
@@ -107,7 +107,8 @@ function parseArgs(argv) {
   if (!/^\d+$/.test(args.propertyId)) fail("--property must be numeric");
   if (!/^\d+$/.test(args.appleAppId)) fail("--apple-app-id must be numeric");
 
-  const endDate = args.endDate ?? dateInTimeZone(offsetDate(new Date(), -2), DEFAULT_TIME_ZONE);
+  const defaultLagDays = args.source === "ga4" ? -2 : -3;
+  const endDate = args.endDate ?? dateInTimeZone(offsetDate(new Date(), defaultLagDays), DEFAULT_TIME_ZONE);
   const startDate = args.startDate ?? dateInTimeZone(offsetDate(parseDate(endDate), -27), DEFAULT_TIME_ZONE);
   assertDate(startDate, "--start");
   assertDate(endDate, "--end");

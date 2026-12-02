@@ -184,14 +184,15 @@ function mobileUnits(source, modeNames) {
 
 export async function readLegacyRuntimePhrases() {
   const runtime = await sourceFile("src/components/resonance/runtime-phrases.ts");
-  const labelSource = declaration(runtime, "MODE_LABELS").getText(runtime);
+  const runtimeServer = await sourceFile("src/components/resonance/runtime-phrases-server.ts");
+  const labelSource = declaration(runtimeServer, "MODE_LABELS").getText(runtimeServer);
   const labels = runInNewContext(`(${labelSource})`, {
     PIPELINE_MODE_LABELS: {},
     DEFAULT_MODE_LABELS: literal(runtime, "DEFAULT_MODE_LABELS"),
-    ITALIAN_MODE_LABELS: literal(runtime, "ITALIAN_MODE_LABELS"),
+    ITALIAN_MODE_LABELS: literal(runtimeServer, "ITALIAN_MODE_LABELS"),
   }, { timeout: 1000 });
   return Object.fromEntries(["es", "pt", "fr", "de", "ja"].map((language) => [
-    language, { phrases: literal(runtime, language.toUpperCase()), modeLabels: labels[language] },
+    language, { phrases: literal(runtimeServer, language.toUpperCase()), modeLabels: labels[language] },
   ]));
 }
 

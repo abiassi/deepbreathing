@@ -5,6 +5,7 @@ import test from "node:test";
 
 const repoRoot = new URL("../../", import.meta.url).pathname;
 const contentRoot = join(repoRoot, "src/i18n/content");
+const italianCompiledRoot = join(repoRoot, "src/i18n/locales/it-it/compiled");
 
 async function readJson(path) {
   return JSON.parse(await readFile(join(repoRoot, path), "utf8"));
@@ -34,10 +35,16 @@ function getPath(value, path) {
 }
 
 test("localized runtime metadata contains no known malformed-title patterns", async () => {
+  const [legacyFiles, italianFiles] = await Promise.all([
+    jsonFiles(contentRoot),
+    jsonFiles(italianCompiledRoot),
+  ]);
+  const legacyRuntimeFiles = legacyFiles.filter((file) =>
+    /(?:^|\/)(?:messages|routes)(?:\/|$)/.test(relative(contentRoot, file))
+  );
   const failures = [];
-  for (const file of await jsonFiles(contentRoot)) {
-    const localPath = relative(contentRoot, file);
-    if (!/(?:^|\/)(?:messages|routes)(?:\/|$)/.test(localPath)) continue;
+  for (const file of [...legacyRuntimeFiles, ...italianFiles]) {
+    const localPath = relative(repoRoot, file);
     const value = JSON.parse(await readFile(file, "utf8"));
     for (const [path, text] of stringLeaves(value)) {
       if (!/(?:^|\.)(?:metadata|meta)\.(?:title|socialTitle|twitterTitle)$/.test(path)) continue;

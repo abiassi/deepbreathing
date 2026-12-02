@@ -86,6 +86,9 @@ jobs:
       - name: Check every linked OG image is prerendered
         run: pnpm run check:og-registry
 
+      - name: Run local technical SEO audit on prerendered build
+        run: pnpm seo:audit
+
       - name: Run mobile unit tests
         run: pnpm --filter mobile test
 
@@ -105,3 +108,6 @@ jobs:
 
       - name: Validate iOS release hygiene
         run: node scripts/release/validate-ios-release.mjs
+
+      - name: Validate App Store localization metadata
+        run: pnpm run check:appstore-l10n

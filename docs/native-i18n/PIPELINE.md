@@ -46,6 +46,28 @@ src/i18n/
 | `pnpm i18n:compile` | Validate all pipeline locales, emit compiled bundles, and regenerate TS loaders/phrase tables (`--check` in CI) |
 | `pnpm i18n:check` | Run `extract-english --check` + `compile-locales --check` (wired into `pnpm run check:native-i18n`) |
 | `pnpm i18n:diff [--write]` | Detect added, changed, or removed English strings across all locales and write incremental delta batches |
+| `pnpm indexnow:submit --locales nl,pl,sv --include-languages` | Preview an IndexNow batch for the listed route prefixes and the English `/languages` hub |
+
+## PR translation drift report
+
+The [English translation drift workflow](../../.github/workflows/i18n-drift-check.yml)
+runs `diff-locales.mjs` on PRs that change English page files, shared data, the
+English manifest, the locale registry, or runtime phrases. The workflow summary
+shows counts by locale. The job log includes affected keys where available.
+Drift raises a warning and the report is non-blocking.
+
+## Sitemap and IndexNow
+
+When a release adds canonical URLs, sync [the indexing queue](../indexing-queue.md)
+to the sitemap. Preserve existing status and submission cells. Leave new status
+and submission cells blank.
+
+Use `--urls <file>` for a batch of specific changed URLs. Put one full canonical
+URL on each line. The CLI validates URLs against the repo's published sitemap
+set. Dry run is the default. After verifying the batch against the deployed
+sitemap, add `--live` to submit it. The CLI reads the checked-in public IndexNow
+key by default. Use `--key-file <path>` to read another key that the canonical
+host serves at `/<key>.txt`.
 
 ## Step-by-Step Procedure
 

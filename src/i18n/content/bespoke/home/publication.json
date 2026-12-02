@@ -40,19 +40,6 @@
       "sha256": "a374087ff4c50c1b884989c4f6f0241c4110e2d9d1a3b4801e3139087db9ce5c",
       "unresolved": 0
     },
-    "it-it": {
-      "bytes": 18665,
-      "catalogExact": 0,
-      "catalogNormalized": 0,
-      "overrideMessages": 0,
-      "path": "messages/it-it.json",
-      "publishable": true,
-      "replacementMessages": 0,
-      "resolvedMessages": 159,
-      "reviewedReplacementMessages": 0,
-      "sha256": "531ff0efc3923406de433ceb9d604ab7f5ecd9eeecb0ecc940b3e874bf223cc8",
-      "unresolved": 0
-    },
     "ja-jp": {
       "bytes": 19217,
       "catalogExact": 142,

@@ -238,7 +238,7 @@ export function validateStoreMetadataDirectory(directory = metadataDirectory) {
   const errors = [];
   const data = new Map();
   for (const filename of readdirSync(directory)) {
-    if (!filename.endsWith(".json")) continue;
+    if (!filename.endsWith(".json") || filename === "listings.json") continue;
     const ascLocale = filename.slice(0, -5);
     if (!Object.hasOwn(storefronts, ascLocale)) {
       errors.push(`${filename}: unexpected storefront file`);

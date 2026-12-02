@@ -3,21 +3,31 @@
 // mid-stream on the edge runtime — the response gets HTTP 200 + image/png +
 // 0-byte body, which is the bug we're fixing here.
 
-type InterDescriptor = {
-  name: "Inter";
+export type OgFont = {
+  name: "Inter" | NotoOgFontFamily;
   data: ArrayBuffer;
   weight: 400 | 700;
   style: "normal";
 };
 
-type JpDescriptor = {
-  name: "Noto Sans JP";
-  data: ArrayBuffer;
-  weight: 700;
-  style: "normal";
-};
+type NotoOgFontFamily = "Noto Sans JP" | "Noto Sans KR" | "Noto Sans TC";
+type OgFontOptions = { jpSubset?: string } | { text: string; locale?: string };
 
-export type OgFont = InterDescriptor | JpDescriptor;
+const CJK_TEXT = /\p{scx=Hira}|\p{scx=Kana}|\p{scx=Han}|[\u3000\uFF00-\uFFEF]/u;
+const HANGUL_TEXT = /\p{sc=Hang}/u;
+const BOPOMOFO_TEXT = /\p{sc=Bopo}/u;
+
+export function selectNotoOgFont(text: string, locale?: string): NotoOgFontFamily | undefined {
+  const hasHangul = HANGUL_TEXT.test(text);
+  const hasBopomofo = BOPOMOFO_TEXT.test(text);
+  if (!hasHangul && !hasBopomofo && !CJK_TEXT.test(text)) return undefined;
+
+  const language = locale?.toLowerCase();
+  if (language === "zh-tw") return "Noto Sans TC";
+  if (language === "ko" || language === "ko-kr" || hasHangul) return "Noto Sans KR";
+  if (hasBopomofo) return "Noto Sans TC";
+  return "Noto Sans JP";
+}
 
 // Google Fonts returns TTF when the UA looks like an old desktop browser;
 // modern UAs get WOFF2, which satori can't read.
@@ -48,27 +58,26 @@ async function fetchInterTtf(weight: 400 | 700): Promise<ArrayBuffer> {
   return fetchFontFromCss(`https://fonts.googleapis.com/css2?family=Inter:wght@${weight}`);
 }
 
-// Noto Sans JP via the `text=` param returns a glyph subset — for our use we
-// only need the single word "BREATHE" translated to ja (e.g. 呼吸), so we ship
-// a tiny ~2KB font instead of the full multi-megabyte Japanese set.
-async function fetchNotoSansJpSubset(text: string): Promise<ArrayBuffer> {
-  const params = new URLSearchParams();
-  params.set("family", "Noto Sans JP:wght@700");
-  params.set("text", text);
-  return fetchFontFromCss(`https://fonts.googleapis.com/css2?${params.toString()}`);
+export async function fetchNotoOgFontSubset(
+  name: NotoOgFontFamily,
+  text: string,
+  weight: OgFont["weight"],
+): Promise<OgFont> {
+  const params = new URLSearchParams({ family: `${name}:wght@${weight}`, text });
+  const data = await fetchFontFromCss(`https://fonts.googleapis.com/css2?${params.toString()}`);
+  return { name, data, weight, style: "normal" };
 }
 
-export async function loadOgFonts(options?: { jpSubset?: string }): Promise<OgFont[]> {
+export async function loadOgFonts(options?: OgFontOptions): Promise<OgFont[]> {
   const tasks: Array<Promise<OgFont>> = [
     fetchInterTtf(400).then((data) => ({ name: "Inter", data, weight: 400, style: "normal" } as const)),
     fetchInterTtf(700).then((data) => ({ name: "Inter", data, weight: 700, style: "normal" } as const)),
   ];
-  if (options?.jpSubset) {
-    tasks.push(
-      fetchNotoSansJpSubset(options.jpSubset).then(
-        (data) => ({ name: "Noto Sans JP", data, weight: 700, style: "normal" } as const),
-      ),
-    );
+  if (options && "text" in options) {
+    const name = selectNotoOgFont(options.text, options.locale);
+    if (name) tasks.push(fetchNotoOgFontSubset(name, options.text, 700));
+  } else if (options?.jpSubset) {
+    tasks.push(fetchNotoOgFontSubset("Noto Sans JP", options.jpSubset, 700));
   }
   return Promise.all(tasks);
 }

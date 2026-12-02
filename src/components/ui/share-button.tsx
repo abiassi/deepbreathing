@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { appendShareUtm, getLocalizedShareText, getLocalizedShareTitle } from '@/lib/share-utm';
-import { createRuntimePhraseResolver, type RuntimePhraseKey } from '@/components/resonance/runtime-phrases';
+import type { RuntimePhraseKey } from '@/components/resonance/runtime-phrases';
+import { useRuntimePhraseResolver } from '@/components/resonance/runtime-phrases-provider';
 
 export interface ShareButtonProps {
   url: string;
@@ -54,10 +55,7 @@ export function ShareButton({
   const [embedCopied, setEmbedCopied] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const dismissTimer = useRef<ReturnType<typeof setTimeout>>();
-  const phraseResolver = useMemo(
-    () => createRuntimePhraseResolver(locale ?? "en"),
-    [locale],
-  );
+  const phraseResolver = useRuntimePhraseResolver(locale ?? "en");
   const t = (key: RuntimePhraseKey) => phraseResolver.resolve(key).text;
 
   const embedSnippet = embedSlug
