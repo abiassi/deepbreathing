@@ -87,5 +87,13 @@ See [`features/README.md`](features/README.md) for user-POV verification recipes
 
 ## Verified host gotchas
 
-- **RN version mismatch on pre-installed simulator binary:** If `snapshot -i` reports `React Native version mismatch` (e.g. simulator has an older RN 0.85 binary while JS is 0.88.1), you must install a matching simulator `.app` before driving features.
-- **Local `pod install` / `expo run:ios` toolchain issues on macOS:** If `expo run:ios` rejects the installed Xcode version or Homebrew `pod install` fails under Ruby 4.0 (`activesupport-7.2.3`: `unknown keyword: quirks_mode`), build a matching simulator `.app` with `eas build --platform ios --profile simulator` (or run CocoaPods under Ruby 3.3) and install via `"$AD" install com.deepbreathing.app <path-to-.app>`. Remember that the EAS `simulator` profile is a Release build (`__DEV__ === false`), so it does not require Metro.
+- **RN version mismatch on pre-installed simulator binary:** If `snapshot -i` reports `React Native version mismatch` (e.g. simulator has an older RN binary after an Expo upgrade), uninstall the stale app (`xcrun simctl uninstall <deviceId> com.deepbreathing.app`) and rebuild/install a matching simulator `.app`:
+  ```sh
+  pnpm install --frozen-lockfile
+  pnpm --dir apps/mobile exec expo prebuild --platform ios --clean --no-install
+  (cd apps/mobile/ios && pod install && xcodebuild -workspace DeepBreathing.xcworkspace -scheme DeepBreathing -configuration Debug -sdk iphonesimulator -destination "id=<deviceId>" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build)
+  "$AD" install com.deepbreathing.app "$PWD/apps/mobile/ios/build/Build/Products/Debug-iphonesimulator/DeepBreathing.app"
+  ```
+- **CocoaPods + Ruby 4.0:** `pod install` requires Homebrew CocoaPods `>= 1.17.0` (`brew upgrade cocoapods`) on Ruby 4.0; older CocoaPods `1.16.x` crashes in `activesupport-7.2.3` (`unknown keyword: quirks_mode`).
+- **Stale `node_modules` after rebasing (`cross-spawn`):** Always run `pnpm install --frozen-lockfile` after pulling `main` — a stale `cross-spawn@8` in `node_modules` breaks `@expo/spawn-async` (`cross_spawn_1.default is not a function`), causing both `expo run:ios`'s Xcode check and `[Expo] Configure project` to fail.
+- **EAS `simulator` alternative:** If you prefer a Release simulator binary (`__DEV__ === false`, no Metro needed), build with `eas build --platform ios --profile simulator` and install via `"$AD" install com.deepbreathing.app <path-to-.app>`.
