@@ -8,6 +8,7 @@
  * Usage:
  *   pnpm analytics:ui
  *   node scripts/analytics-ui/server.mjs --port 3333 --open
+ *   node scripts/analytics-ui/server.mjs --listen-fd 3 --idle-timeout 600
  */
 import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -24,7 +25,13 @@ const APPLE_TTL_MS = 15 * 60 * 1000;
 const PAGE_TTL_MS = 5 * 60 * 1000;
 
 function parseArgs(argv) {
-  const opts = { port: Number(process.env.ANALYTICS_UI_PORT || 3333), open: false };
+  const envIdle = Number(process.env.ANALYTICS_UI_IDLE_TIMEOUT || 0);
+  const opts = {
+    port: Number(process.env.ANALYTICS_UI_PORT || 3333),
+    open: false,
+    listenFd: Number(process.env.LISTEN_FDS) >= 1 ? 3 : null,
+    idleTimeoutSec: Number.isFinite(envIdle) && envIdle > 0 ? envIdle : 0,
+  };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--port") {
@@ -33,10 +40,24 @@ function parseArgs(argv) {
         throw new Error(`Invalid --port: ${argv[i]}`);
       }
       opts.port = n;
+    } else if (arg === "--listen-fd") {
+      const n = Number(argv[++i]);
+      if (!Number.isInteger(n) || n < 3) {
+        throw new Error(`Invalid --listen-fd: ${argv[i]}`);
+      }
+      opts.listenFd = n;
+    } else if (arg === "--idle-timeout") {
+      const n = Number(argv[++i]);
+      if (!Number.isFinite(n) || n < 0) {
+        throw new Error(`Invalid --idle-timeout: ${argv[i]}`);
+      }
+      opts.idleTimeoutSec = n;
     } else if (arg === "--open") {
       opts.open = true;
     } else if (arg === "--help" || arg === "-h") {
-      console.log("Usage: node scripts/analytics-ui/server.mjs [--port 3333] [--open]");
+      console.log(
+        "Usage: node scripts/analytics-ui/server.mjs [--port 3333] [--listen-fd 3] [--idle-timeout 600] [--open]",
+      );
       process.exit(0);
     }
   }
@@ -84,8 +105,40 @@ function sendJson(res, status, data) {
 }
 
 const opts = parseArgs(process.argv.slice(2));
+let activeRequests = 0;
+let closing = false;
+let idleTimer = null;
+
+function clearIdleTimer() {
+  if (idleTimer) {
+    clearTimeout(idleTimer);
+    idleTimer = null;
+  }
+}
+
+function armIdleTimer() {
+  clearIdleTimer();
+  if (opts.idleTimeoutSec <= 0 || activeRequests > 0 || closing) return;
+  idleTimer = setTimeout(() => {
+    if (activeRequests > 0 || closing) return;
+    console.log(`Idle for ${opts.idleTimeoutSec}s with no active requests; exiting.`);
+    shutdown();
+  }, opts.idleTimeoutSec * 1000);
+}
 
 const server = http.createServer(async (req, res) => {
+  activeRequests += 1;
+  clearIdleTimer();
+  let released = false;
+  const release = () => {
+    if (released) return;
+    released = true;
+    activeRequests = Math.max(0, activeRequests - 1);
+    if (activeRequests === 0 && !closing) armIdleTimer();
+  };
+  res.on("finish", release);
+  res.on("close", release);
+
   try {
     const url = new URL(req.url || "/", `http://${HOST}:${opts.port}`);
     if (req.method !== "GET") {
@@ -104,7 +157,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname === "/api/health") {
-      sendJson(res, 200, { ok: true, now: new Date().toISOString() });
+      sendJson(res, 200, {
+        ok: true,
+        now: new Date().toISOString(),
+        pid: process.pid,
+        idleTimeoutSec: opts.idleTimeoutSec,
+      });
       return;
     }
 
@@ -156,17 +214,36 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(opts.port, HOST, () => {
-  const url = `http://${HOST}:${opts.port}`;
-  console.log(`Deep Breathing Analytics UI running at ${url}`);
-  console.log("Local-only (127.0.0.1). Press Ctrl+C to stop.");
-  if (opts.open && process.platform === "darwin") {
-    execFile("open", [url], () => {});
+function onListening() {
+  if (opts.listenFd != null) {
+    console.log(
+      `Deep Breathing Analytics UI socket-activated on fd ${opts.listenFd} (pid ${process.pid}, idleTimeout=${opts.idleTimeoutSec}s)`,
+    );
+  } else {
+    const url = `http://${HOST}:${opts.port}`;
+    console.log(`Deep Breathing Analytics UI running at ${url}`);
+    console.log("Local-only (127.0.0.1). Press Ctrl+C to stop.");
+    if (opts.open && process.platform === "darwin") {
+      execFile("open", [url], () => {});
+    }
   }
-});
+  armIdleTimer();
+}
+
+if (opts.listenFd != null) {
+  server.listen({ fd: opts.listenFd }, onListening);
+} else {
+  server.listen(opts.port, HOST, onListening);
+}
 
 function shutdown() {
+  if (closing) return;
+  closing = true;
+  clearIdleTimer();
+  const forceExit = setTimeout(() => process.exit(0), 5000);
+  forceExit.unref();
   server.close(() => process.exit(0));
+  server.closeIdleConnections?.();
 }
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);

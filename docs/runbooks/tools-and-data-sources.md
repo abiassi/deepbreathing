@@ -322,7 +322,7 @@ These have all bitten us before. Document in this file the FIRST time they bite,
 | `seo-autoresearch` skill | Headless SEO cycle (`pnpm seo:opportunities` + `pnpm seo:audit` + SERP diff) |
 | `pnpm seo:opportunities` | GSC × Bing × GA4 page opportunities, locale gaps, single-page deep-dive |
 | `pnpm seo:audit` | Pre-deploy technical SEO audit over `.next/server/app` (replaces Ahrefs Site Audit) |
-| `pnpm analytics:ui` | Local-only unified analytics frontend (`127.0.0.1:3333`) joining GSC, Bing, GA4, App Store Connect, Neon (`dbe_read`), YouTube, and active experiment checkpoints |
+| `pnpm analytics:ui` | Local-only unified analytics frontend (`127.0.0.1:3333`) joining GSC, Bing, GA4, App Store Connect, Neon (`dbe_read`), YouTube, and active experiment checkpoints; supports `--listen-fd 3 --idle-timeout <sec>` with `scripts/analytics-ui/launchd-activate.c` for on-demand macOS `launchd` + Tailscale Serve hosting |
 | `qa-swarm` skill | Parallel browser regression after UI change |
 | `add-language` skill | Onboarding a new translated locale |
 | `seo-keywords` skill | Pinning keywords for a target locale |
