@@ -358,7 +358,7 @@ function aggregateBingQueries(rows, start, end) {
     .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks);
 }
 
-async function fetchYouTubeStats() {
+async function fetchYouTubeStats(days = 28) {
   const apiKey = readSecretFromEnvOrFile("YOUTUBE_API_KEY", "YOUTUBE_API_KEY_FILE", DEFAULT_YOUTUBE_KEY_FILE);
   if (!apiKey) {
     return { status: "unavailable", reason: "No ~/.config/dbe-youtube-api-key found" };
@@ -373,9 +373,10 @@ async function fetchYouTubeStats() {
 
     const stats = channel.statistics ?? {};
     const uploadsId = channel.contentDetails?.relatedPlaylists?.uploads;
+    const cutoffIso = formatDate(shiftDays(new Date(), -days));
     let recentVideos = [];
     if (uploadsId) {
-      const plUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsId)}&maxResults=10&key=${encodeURIComponent(apiKey)}`;
+      const plUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsId)}&maxResults=25&key=${encodeURIComponent(apiKey)}`;
       const plRes = await fetch(plUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
       if (plRes.ok) {
         const plJson = await plRes.json();
@@ -387,32 +388,43 @@ async function fetchYouTubeStats() {
           const vidRes = await fetch(vidUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
           if (vidRes.ok) {
             const vidJson = await vidRes.json();
-            recentVideos = (vidJson.items ?? [])
-              .map((v) => ({
+            recentVideos = (vidJson.items ?? []).map((v) => {
+              const publishedAt = (v.snippet?.publishedAt ?? "").slice(0, 10);
+              return {
                 id: v.id,
                 title: v.snippet?.title ?? "",
-                publishedAt: (v.snippet?.publishedAt ?? "").slice(0, 10),
+                publishedAt,
+                inWindow: Boolean(publishedAt && publishedAt >= cutoffIso),
                 views: Number(v.statistics?.viewCount ?? 0),
                 likes: Number(v.statistics?.likeCount ?? 0),
-              }))
-              .sort((a, b) => b.views - a.views);
+              };
+            });
           }
         }
       }
     }
+    const videosInWindow = recentVideos.filter((v) => v.inWindow);
+    const publishedInWindowViews = videosInWindow.reduce((sum, v) => sum + v.views, 0);
+    const topRecentVideos = [...recentVideos].sort((a, b) => b.views - a.views).slice(0, 6);
+    const windowVideos = [...videosInWindow].sort((a, b) => b.views - a.views).slice(0, 6);
     return {
       status: "ok",
+      days,
+      isAllTimeTotals: true,
       subscribers: Number(stats.subscriberCount ?? 0),
       totalViews: Number(stats.viewCount ?? 0),
       videoCount: Number(stats.videoCount ?? 0),
-      topRecentVideos: recentVideos.slice(0, 5),
+      publishedInWindowCount: videosInWindow.length,
+      publishedInWindowViews,
+      windowVideos,
+      topRecentVideos,
     };
   } catch (err) {
     return { status: "error", reason: err.message };
   }
 }
 
-async function fetchNeonCohort() {
+async function withReadonlyNeonClient(fn) {
   const connStr = readSecretFromEnvOrFile(
     "POSTGRES_URL_READONLY",
     "POSTGRES_URL_READONLY_FILE",
@@ -438,44 +450,232 @@ async function fetchNeonCohort() {
         reason: `Refused non-readonly DB role "${role}" (expected dbe_read)`,
       };
     }
-    const headline = await client.query(`
-      WITH us AS (
-        SELECT "userId", MAX("updatedAt") AS last_active, MIN("createdAt") AS first_login
-        FROM session GROUP BY "userId"
-      )
-      SELECT
-        COUNT(*)::int AS total_users,
-        COUNT(*) FILTER (WHERE u."createdAt" >= now() - interval '28 days')::int AS signed_up_last_28d,
-        COUNT(*) FILTER (WHERE u."createdAt" >= now() - interval '7 days')::int AS signed_up_last_7d,
-        COUNT(*) FILTER (WHERE us."userId" IS NULL)::int AS no_session_failed,
-        COUNT(*) FILTER (WHERE us.last_active::date > u."createdAt"::date)::int AS returned_after_day1,
-        COUNT(*) FILTER (WHERE st.total_minutes > 0)::int AS engaged_any_min,
-        COUNT(*) FILTER (WHERE st.total_minutes >= 30)::int AS engaged_30plus_min,
-        COUNT(*) FILTER (WHERE st.sessions_completed > 0)::int AS has_completed_session,
-        COUNT(*) FILTER (WHERE us.last_active >= now() - interval '7 days')::int AS active_last_7d,
-        COUNT(*) FILTER (WHERE us.last_active >= now() - interval '14 days')::int AS active_last_14d
-      FROM "user" u
-      LEFT JOIN us ON us."userId" = u.id
-      LEFT JOIN user_stats st ON st.user_id = u.id
-    `);
-    const domains = await client.query(`
-      SELECT split_part(email, '@', 2) AS domain, COUNT(*)::int AS users
-      FROM "user"
-      GROUP BY domain
-      ORDER BY users DESC
-      LIMIT 6
-    `);
-    return {
-      status: "ok",
-      role,
-      headline: headline.rows[0] ?? null,
-      topDomains: domains.rows ?? [],
-    };
+    return await fn(client, role);
   } catch (err) {
     return { status: "error", reason: err.message };
   } finally {
     if (client) await client.end().catch(() => {});
   }
+}
+
+async function fetchNeonCohort(days = 28) {
+  return withReadonlyNeonClient(async (client, role) => {
+    const prevDays = days * 2;
+    const headline = await client.query(
+      `
+      WITH us AS (
+        SELECT "userId", MAX("updatedAt") AS last_session_at, MIN("createdAt") AS first_login
+        FROM session
+        GROUP BY "userId"
+      ),
+      uad AS (
+        SELECT
+          user_id,
+          MAX(day) AS last_active_day,
+          BOOL_OR(day >= (CURRENT_DATE - ($1::int - 1))) AS active_cur_day,
+          BOOL_OR(day >= (CURRENT_DATE - ($2::int - 1)) AND day < (CURRENT_DATE - ($1::int - 1))) AS active_prev_day
+        FROM user_active_days
+        GROUP BY user_id
+      ),
+      se AS (
+        SELECT
+          user_id,
+          COUNT(*) FILTER (WHERE started_at >= now() - ($1::int * interval '1 day'))::int AS sessions_in_window,
+          COALESCE(SUM(seconds) FILTER (WHERE started_at >= now() - ($1::int * interval '1 day')), 0)::int AS seconds_in_window,
+          MAX(started_at) AS last_event_at
+        FROM session_events
+        WHERE user_id IS NOT NULL
+        GROUP BY user_id
+      ),
+      enriched AS (
+        SELECT
+          u.id,
+          u."createdAt" AS created_at,
+          us."userId" IS NOT NULL AS has_session,
+          GREATEST(us.last_session_at, st.updated_at, se.last_event_at) AS last_active_at,
+          (us.last_session_at::date > u."createdAt"::date OR uad.last_active_day > u."createdAt"::date) AS returned_after_day1,
+          COALESCE(st.total_minutes, 0) AS total_minutes,
+          COALESCE(st.sessions_completed, 0) AS sessions_completed,
+          COALESCE(se.sessions_in_window, 0) AS sessions_in_window,
+          COALESCE(se.seconds_in_window, 0) AS seconds_in_window,
+          (
+            COALESCE(uad.active_cur_day, false)
+            OR GREATEST(us.last_session_at, st.updated_at, se.last_event_at) >= now() - ($1::int * interval '1 day')
+          ) AS active_in_window,
+          (
+            COALESCE(uad.active_prev_day, false)
+            OR (
+              GREATEST(us.last_session_at, st.updated_at, se.last_event_at) >= now() - ($2::int * interval '1 day')
+              AND GREATEST(us.last_session_at, st.updated_at, se.last_event_at) < now() - ($1::int * interval '1 day')
+            )
+          ) AS active_prev_window
+        FROM "user" u
+        LEFT JOIN us ON us."userId" = u.id
+        LEFT JOIN uad ON uad.user_id = u.id
+        LEFT JOIN user_stats st ON st.user_id = u.id
+        LEFT JOIN se ON se.user_id = u.id
+      )
+      SELECT
+        COUNT(*)::int AS total_users,
+        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day'))::int AS signed_up_in_window,
+        COUNT(*) FILTER (WHERE created_at >= now() - ($2::int * interval '1 day') AND created_at < now() - ($1::int * interval '1 day'))::int AS signed_up_prev_window,
+        COUNT(*) FILTER (WHERE active_in_window)::int AS active_in_window,
+        COUNT(*) FILTER (WHERE active_prev_window)::int AS active_prev_window,
+        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day') AND returned_after_day1)::int AS cohort_returned_after_day1,
+        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day') AND total_minutes > 0)::int AS cohort_engaged_any_min,
+        COUNT(*) FILTER (WHERE created_at >= now() - ($1::int * interval '1 day') AND sessions_completed > 0)::int AS cohort_completed_session,
+        COALESCE(SUM(sessions_in_window), 0)::int AS sessions_in_window,
+        ROUND(COALESCE(SUM(seconds_in_window), 0) / 60.0)::int AS minutes_in_window,
+        COUNT(*) FILTER (WHERE NOT has_session)::int AS total_no_session_failed,
+        COUNT(*) FILTER (WHERE returned_after_day1)::int AS total_returned_after_day1,
+        COUNT(*) FILTER (WHERE total_minutes > 0)::int AS total_engaged_any_min,
+        COUNT(*) FILTER (WHERE total_minutes >= 30)::int AS total_engaged_30plus_min,
+        COUNT(*) FILTER (WHERE sessions_completed > 0)::int AS total_has_completed_session
+      FROM enriched
+    `,
+      [days, prevDays],
+    );
+    const providers = await client.query(
+      `
+      WITH acc AS (
+        SELECT "userId", string_agg(DISTINCT "providerId", ', ' ORDER BY "providerId") AS provider
+        FROM account
+        GROUP BY "userId"
+      )
+      SELECT
+        COALESCE(acc.provider, 'magic-link') AS provider,
+        COUNT(*) FILTER (WHERE u."createdAt" >= now() - ($1::int * interval '1 day'))::int AS in_window,
+        COUNT(*)::int AS total
+      FROM "user" u
+      LEFT JOIN acc ON acc."userId" = u.id
+      GROUP BY 1
+      ORDER BY in_window DESC, total DESC
+    `,
+      [days],
+    );
+    return {
+      status: "ok",
+      role,
+      days,
+      headline: headline.rows[0] ?? null,
+      providers: providers.rows ?? [],
+    };
+  });
+}
+
+export async function collectUsers({ days = 28, scope = "signed_up", limit = 500 } = {}) {
+  const safeScope = scope === "active" || scope === "all" ? scope : "signed_up";
+  const safeLimit = Math.min(1000, Math.max(1, Number(limit) || 500));
+  return withReadonlyNeonClient(async (client, role) => {
+    const res = await client.query(
+      `
+      WITH acc AS (
+        SELECT "userId", string_agg(DISTINCT "providerId", ', ' ORDER BY "providerId") AS provider
+        FROM account
+        GROUP BY "userId"
+      ),
+      us AS (
+        SELECT "userId", MAX("updatedAt") AS last_session_at
+        FROM session
+        GROUP BY "userId"
+      ),
+      se AS (
+        SELECT
+          user_id,
+          COUNT(*) FILTER (WHERE started_at >= now() - ($1::int * interval '1 day'))::int AS sessions_in_window,
+          ROUND(COALESCE(SUM(seconds) FILTER (WHERE started_at >= now() - ($1::int * interval '1 day')), 0) / 60.0)::int AS minutes_in_window,
+          MAX(started_at) AS last_event_at,
+          string_agg(DISTINCT platform, ', ' ORDER BY platform) FILTER (WHERE platform IS NOT NULL AND platform <> '') AS platforms
+        FROM session_events
+        WHERE user_id IS NOT NULL
+        GROUP BY user_id
+      ),
+      uad AS (
+        SELECT
+          user_id,
+          BOOL_OR(day >= (CURRENT_DATE - ($1::int - 1))) AS active_cur_day
+        FROM user_active_days
+        GROUP BY user_id
+      ),
+      base AS (
+        SELECT
+          u.id,
+          u.name,
+          u.email,
+          u."emailVerified" AS email_verified,
+          u."createdAt" AS created_at,
+          COALESCE(acc.provider, 'magic-link') AS provider,
+          GREATEST(us.last_session_at, st.updated_at, se.last_event_at) AS last_active,
+          COALESCE(se.sessions_in_window, 0) AS sessions_in_window,
+          COALESCE(se.minutes_in_window, 0) AS minutes_in_window,
+          COALESCE(st.sessions_completed, 0) AS total_sessions,
+          COALESCE(st.total_minutes, 0) AS total_minutes,
+          COALESCE(st.current_streak, 0) AS current_streak,
+          st.last_session_date,
+          setg.mode AS preferred_mode,
+          se.platforms,
+          es.reason AS suppressed_reason,
+          (
+            COALESCE(uad.active_cur_day, false)
+            OR GREATEST(us.last_session_at, st.updated_at, se.last_event_at) >= now() - ($1::int * interval '1 day')
+          ) AS active_in_window
+        FROM "user" u
+        LEFT JOIN acc ON acc."userId" = u.id
+        LEFT JOIN us ON us."userId" = u.id
+        LEFT JOIN se ON se.user_id = u.id
+        LEFT JOIN uad ON uad.user_id = u.id
+        LEFT JOIN user_stats st ON st.user_id = u.id
+        LEFT JOIN user_settings setg ON setg.user_id = u.id
+        LEFT JOIN email_suppressions es ON lower(es.email) = lower(u.email)
+      )
+      SELECT
+        *,
+        COUNT(*) OVER()::int AS matching_count
+      FROM base
+      WHERE
+        CASE
+          WHEN $2 = 'signed_up' THEN created_at >= now() - ($1::int * interval '1 day')
+          WHEN $2 = 'active' THEN active_in_window
+          ELSE true
+        END
+      ORDER BY
+        CASE WHEN $2 = 'active' THEN last_active END DESC NULLS LAST,
+        created_at DESC
+      LIMIT $3
+    `,
+      [days, safeScope, safeLimit],
+    );
+    const totalRes = await client.query(`SELECT COUNT(*)::int AS total FROM "user"`);
+    const totalAllTime = totalRes.rows[0]?.total ?? 0;
+    const rows = res.rows ?? [];
+    const totalMatching = rows[0]?.matching_count ?? 0;
+    return {
+      status: "ok",
+      role,
+      generatedAt: new Date().toISOString(),
+      days,
+      scope: safeScope,
+      totalMatching,
+      totalAllTime,
+      users: rows.map((r) => ({
+        id: r.id,
+        name: r.name ?? "",
+        email: r.email ?? "",
+        emailVerified: Boolean(r.email_verified),
+        provider: r.provider,
+        createdAt: r.created_at ? new Date(r.created_at).toISOString() : null,
+        lastActive: r.last_active ? new Date(r.last_active).toISOString() : null,
+        sessionsInWindow: Number(r.sessions_in_window ?? 0),
+        minutesInWindow: Number(r.minutes_in_window ?? 0),
+        totalSessions: Number(r.total_sessions ?? 0),
+        totalMinutes: Number(r.total_minutes ?? 0),
+        currentStreak: Number(r.current_streak ?? 0),
+        preferredMode: r.preferred_mode ?? null,
+        platforms: r.platforms ?? null,
+        suppressedReason: r.suppressed_reason ?? null,
+      })),
+    };
+  });
 }
 
 function parseExperimentsFile(relativePath, kind) {
@@ -680,8 +880,8 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
           .then((data) => ({ ok: true, data }))
           .catch((e) => ({ ok: false, error: e.message }))
       : Promise.resolve({ ok: false, error: "No ~/.config/dbe-bing-api-key found" }),
-    fetchYouTubeStats(),
-    fetchNeonCohort(),
+    fetchYouTubeStats(days),
+    fetchNeonCohort(days),
   ]);
 
   const gscCur = gscCurRes.ok ? aggregateGscByPath(gscCurRes.data) : new Map();

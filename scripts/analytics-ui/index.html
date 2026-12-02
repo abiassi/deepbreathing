@@ -500,7 +500,7 @@
         <div class="card kpi-card"><div class="kpi-label">GA4 Users &amp; AI</div><div class="skeleton"></div></div>
         <div class="card kpi-card"><div class="kpi-label">Breathing Funnel</div><div class="skeleton"></div></div>
         <div class="card kpi-card"><div class="kpi-label">iOS App Store</div><div class="skeleton"></div></div>
-        <div class="card kpi-card"><div class="kpi-label">Accounts &amp; YouTube</div><div class="skeleton"></div></div>
+        <div class="card kpi-card"><div class="kpi-label">New Signups</div><div class="skeleton"></div></div>
       </section>
 
       <section class="grid-2">
@@ -578,10 +578,30 @@
         <div class="table-scroll" id="oppTableWrap"></div>
       </section>
 
+      <section class="card" id="usersSection">
+        <div class="card-header">
+          <div>
+            <h2>Users <span class="hint" id="usersCountHint" style="font-weight:500;margin-left:6px">Loading...</span></h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="seg" id="usersScopeControl">
+              <button data-scope="signed_up" class="active" id="scopeSignedUpBtn">Signed up (28d)</button>
+              <button data-scope="active" id="scopeActiveBtn">Active (28d)</button>
+              <button data-scope="all">All-time total</button>
+            </div>
+            <input id="usersFilter" class="search-input" type="search" placeholder="Filter name, email, auth, mode..." />
+            <button class="btn" id="exportUsersCsvBtn">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-scroll" style="max-height:360px;overflow-y:auto" id="usersTableWrap">
+          <div class="skeleton" style="height:84px"></div>
+        </div>
+      </section>
+
       <section class="grid-3">
         <div class="card">
           <div class="card-header">
-            <h2>iOS App Store Connect</h2>
+            <h2 id="appleCardTitle">iOS App Store Connect</h2>
             <span class="hint" id="appleStatusHint">Loading...</span>
           </div>
           <div id="applePanel"><div class="skeleton"></div></div>
@@ -589,8 +609,8 @@
 
         <div class="card">
           <div class="card-header">
-            <h2>Neon Accounts &amp; YouTube</h2>
-            <span class="hint">Read-only cohort + channel</span>
+            <h2>Neon Cohort &amp; YouTube</h2>
+            <span class="hint" id="neonYoutubeHint">Filtered cohort + all-time channel</span>
           </div>
           <div id="neonYoutubePanel"><div class="skeleton"></div></div>
         </div>
@@ -623,8 +643,11 @@
         device: "all",
         tab: "striking",
         filter: "",
+        usersScope: "signed_up",
+        usersFilter: "",
         overview: null,
         apple: null,
+        users: null,
         seriesVisible: { gscClicks: true, bingClicks: true, ga4Users: true },
       };
 
@@ -651,12 +674,38 @@
         return `<span class="delta ${cls}">${sign}${fmtInt(diff)}${pct !== null ? ` (${sign}${pct}%)` : ""}</span>`;
       }
 
+      function updateWindowedLabels() {
+        document.getElementById("scopeSignedUpBtn").textContent = `Signed up (${state.days}d)`;
+        document.getElementById("scopeActiveBtn").textContent = `Active (${state.days}d)`;
+        document.getElementById("appleCardTitle").textContent = `iOS App Store Connect (${state.days}d)`;
+      }
+
+      async function loadUsers(refresh = false) {
+        updateWindowedLabels();
+        const wrap = document.getElementById("usersTableWrap");
+        document.getElementById("usersCountHint").textContent = "Loading…";
+        try {
+          const res = await fetch(
+            `/api/users?days=${state.days}&scope=${encodeURIComponent(state.usersScope)}${refresh ? "&refresh=1" : ""}`,
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.users = await res.json();
+          renderUsers();
+        } catch (err) {
+          state.users = { status: "error", reason: err.message };
+          renderUsers();
+        }
+      }
+
       async function loadAll(refresh = false) {
         const refreshBtn = document.getElementById("refreshBtn");
         refreshBtn.disabled = true;
         refreshBtn.textContent = "Loading...";
         state.apple = null;
+        updateWindowedLabels();
         renderSourcesBar();
+
+        const usersPromise = loadUsers(refresh);
 
         try {
           const q = `?days=${state.days}${refresh ? "&refresh=1" : ""}`;
@@ -679,6 +728,7 @@
               renderSourcesBar();
               renderApplePanel();
             });
+          await usersPromise;
         } catch (err) {
           document.getElementById("windowLabel").textContent = `Error: ${err.message}`;
         } finally {
@@ -752,44 +802,54 @@
         }
 
         const neonHeadline = d.neon?.status === "ok" ? d.neon.headline : null;
-        const yt = d.youtube?.status === "ok" ? d.youtube : null;
+        const winLabel = `${d.windows.days}d`;
+
+        const signupMain = neonHeadline
+          ? fmtInt(neonHeadline.signed_up_in_window)
+          : fmtInt(fAll.conversion_signup_completed);
+        const signupDelta = neonHeadline
+          ? deltaBadge(neonHeadline.signed_up_in_window, neonHeadline.signed_up_prev_window)
+          : deltaBadge(fAll.conversion_signup_completed, fPrev.conversion_signup_completed);
+        const signupSub = neonHeadline
+          ? `Active (${winLabel}): ${fmtInt(neonHeadline.active_in_window)} · Total accounts: ${fmtInt(neonHeadline.total_users)}`
+          : `GA4 signups (Neon DB unavailable)`;
 
         document.getElementById("kpiGrid").innerHTML = `
           <div class="card kpi-card">
-            <div class="kpi-label">Google Search</div>
+            <div class="kpi-label">Google Search (${winLabel})</div>
             <div class="kpi-value num">${fmtInt(gsc.current.clicks)}</div>
             <div class="kpi-meta">${deltaBadge(gsc.current.clicks, gsc.previous.clicks)}</div>
             <div class="kpi-meta">${fmtInt(gsc.current.impressions)} impr · ${fmtPct(gsc.current.ctr)} CTR · pos ${fmtPos(gsc.current.position)}</div>
           </div>
           <div class="card kpi-card">
-            <div class="kpi-label">Bing Search</div>
+            <div class="kpi-label">Bing Search (${winLabel})</div>
             <div class="kpi-value num">${bing ? fmtInt(bing.current.clicks) : "—"}</div>
             <div class="kpi-meta">${bing ? deltaBadge(bing.current.clicks, bing.previous.clicks) : esc(d.sources.bing.reason || "unavailable")}</div>
             <div class="kpi-meta">${bing ? `${fmtInt(bing.current.impressions)} impr · ${fmtPct(bing.current.ctr)} CTR` : "Add ~/.config/dbe-bing-api-key"}</div>
           </div>
           <div class="card kpi-card">
-            <div class="kpi-label">GA4 Active Users</div>
+            <div class="kpi-label">GA4 Active Users (${winLabel})</div>
             <div class="kpi-value num">${ga4.current ? fmtInt(ga4.current.activeUsers) : "—"}</div>
             <div class="kpi-meta">${ga4.current && ga4.previous ? deltaBadge(ga4.current.activeUsers, ga4.previous.activeUsers) : ""}</div>
             <div class="kpi-meta">${ga4.current ? `${fmtInt(ga4.current.sessions)} sess · ${fmtPct(ga4.current.engagementRate)} eng · AI: ${fmtInt(ga4.aiAssistantSessions)}` : ""}</div>
           </div>
           <div class="card kpi-card">
-            <div class="kpi-label">Viewed → Start</div>
+            <div class="kpi-label">Viewed → Start (${winLabel})</div>
             <div class="kpi-value num">${fmtPct(ga4.siteStartRate)}</div>
             <div class="kpi-meta">${deltaBadge(ga4.siteStartRate, ga4.prevStartRate, true)}</div>
-            <div class="kpi-meta">${fmtInt(fAll.breathing_session_start)}/${fmtInt(fAll.page_viewed_breathing)} starts · ${fmtInt(fAll.conversion_signup_completed)} signups ${deltaBadge(fAll.conversion_signup_completed, fPrev.conversion_signup_completed)}</div>
+            <div class="kpi-meta">${fmtInt(fAll.breathing_session_start)}/${fmtInt(fAll.page_viewed_breathing)} starts · ${fmtInt(fAll.conversion_signup_completed)} GA4 signups</div>
           </div>
           <div class="card kpi-card">
-            <div class="kpi-label">iOS App Store</div>
+            <div class="kpi-label">iOS App Store (${winLabel})</div>
             <div class="kpi-value num">${esc(appleMain)}</div>
             <div class="kpi-meta">${esc(appleSub)}</div>
             <div class="kpi-meta">Web promo: ${fmtInt(fAll.app_store_promotion_view)} views → ${fmtInt(fAll.app_store_click)} clicks</div>
           </div>
           <div class="card kpi-card">
-            <div class="kpi-label">${neonHeadline ? "Neon Accounts" : "YouTube Channel"}</div>
-            <div class="kpi-value num">${neonHeadline ? fmtInt(neonHeadline.total_users) : yt ? fmtInt(yt.totalViews) : "—"}</div>
-            <div class="kpi-meta">${neonHeadline ? `+${fmtInt(neonHeadline.signed_up_last_28d)} (28d) · +${fmtInt(neonHeadline.signed_up_last_7d)} (7d)` : yt ? `${fmtInt(yt.subscribers)} subs · ${fmtInt(yt.videoCount)} videos` : "—"}</div>
-            <div class="kpi-meta">${neonHeadline && yt ? `YT: ${fmtInt(yt.subscribers)} subs / ${fmtInt(yt.totalViews)} views` : "Neon: set POSTGRES_URL_READONLY"}</div>
+            <div class="kpi-label">New Signups (${winLabel})</div>
+            <div class="kpi-value num">${signupMain}</div>
+            <div class="kpi-meta">${signupDelta}</div>
+            <div class="kpi-meta">${esc(signupSub)}</div>
           </div>
         `;
       }
@@ -1112,37 +1172,135 @@
 
       function renderNeonYoutube() {
         const d = state.overview;
+        const winLabel = `${d.windows.days}d`;
         const wrap = document.getElementById("neonYoutubePanel");
         let html = "";
 
         if (d.neon?.status === "ok" && d.neon.headline) {
           const h = d.neon.headline;
-          const total = Math.max(1, h.total_users);
-          html += `<table><tbody>
-            <tr><td>Total accounts (Neon dbe_read)</td><td class="r num"><strong>${fmtInt(h.total_users)}</strong></td></tr>
-            <tr><td>Signups (7d / 28d)</td><td class="r num">${fmtInt(h.signed_up_last_7d)} / ${fmtInt(h.signed_up_last_28d)}</td></tr>
-            <tr><td>Returned after day 1</td><td class="r num">${fmtInt(h.returned_after_day1)} (${fmtPct(h.returned_after_day1 / total)})</td></tr>
-            <tr><td>Logged ≥30 min / any min</td><td class="r num">${fmtInt(h.engaged_30plus_min)} / ${fmtInt(h.engaged_any_min)}</td></tr>
-            <tr><td>Active last 7d / 14d</td><td class="r num">${fmtInt(h.active_last_7d)} / ${fmtInt(h.active_last_14d)}</td></tr>
-          </tbody></table>`;
+          const cohortBase = Math.max(1, h.signed_up_in_window);
+          const totalBase = Math.max(1, h.total_users);
+          const providerSummary = (d.neon.providers || [])
+            .map((p) => `${p.provider}: ${fmtInt(p.in_window)} (${fmtInt(p.total)} total)`)
+            .join(" · ");
+          html += `<div class="kpi-label" style="margin-bottom:6px">Neon Accounts (${winLabel} live)</div>
+          <table><tbody>
+            <tr><td>New signups (${winLabel})</td><td class="r num"><strong>${fmtInt(h.signed_up_in_window)}</strong> ${deltaBadge(h.signed_up_in_window, h.signed_up_prev_window)}</td></tr>
+            <tr><td>Active accounts (${winLabel})</td><td class="r num"><strong>${fmtInt(h.active_in_window)}</strong> ${deltaBadge(h.active_in_window, h.active_prev_window)}</td></tr>
+            <tr><td>Logged sessions / min (${winLabel})</td><td class="r num">${fmtInt(h.sessions_in_window)} / ${fmtInt(h.minutes_in_window)}m</td></tr>
+            <tr><td>${winLabel} cohort D1 return / engaged</td><td class="r num">${fmtInt(h.cohort_returned_after_day1)} (${fmtPct(h.cohort_returned_after_day1 / cohortBase)}) · ${fmtInt(h.cohort_engaged_any_min)}</td></tr>
+            <tr><td style="color:var(--muted)">Total accounts (all-time)</td><td class="r num" style="color:var(--muted)"><strong>${fmtInt(h.total_users)}</strong> · D1: ${fmtPct(h.total_returned_after_day1 / totalBase)} · ≥30m: ${fmtInt(h.total_engaged_30plus_min)}</td></tr>
+          </tbody></table>
+          ${providerSummary ? `<div class="hint" style="margin-top:6px">Auth (${winLabel}): ${esc(providerSummary)}</div>` : ""}`;
         } else {
           html += `<div class="empty-state" style="margin-bottom:12px">Neon DB: ${esc(d.neon?.reason || "unavailable")}</div>`;
         }
 
         if (d.youtube?.status === "ok") {
           const yt = d.youtube;
-          html += `<div style="margin-top:12px">
-            <div class="kpi-label" style="margin-bottom:6px">YouTube (@deepbreathingexercises)</div>
-            <div style="font-size:13px;margin-bottom:8px"><strong>${fmtInt(yt.subscribers)}</strong> subscribers · <strong>${fmtInt(yt.totalViews)}</strong> total views · ${fmtInt(yt.videoCount)} videos</div>
-            <table><tbody>${(yt.topRecentVideos || [])
+          const vids = yt.windowVideos?.length ? yt.windowVideos : yt.topRecentVideos || [];
+          const vidHeader = yt.windowVideos?.length
+            ? `Videos published in last ${winLabel} (cumulative views)`
+            : `Top recent uploads (cumulative views — 0 published in last ${winLabel})`;
+          html += `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <div class="kpi-label" style="margin-bottom:6px">YouTube (@deepbreathingexercises · All-time totals)</div>
+            <div style="font-size:13px;margin-bottom:4px"><strong>${fmtInt(yt.totalViews)}</strong> total views (all-time) · <strong>${fmtInt(yt.subscribers)}</strong> total subs · ${fmtInt(yt.videoCount)} total videos</div>
+            <div class="hint" style="margin-bottom:8px">Published in last ${winLabel}: <strong>${fmtInt(yt.publishedInWindowCount)}</strong> videos (${fmtInt(yt.publishedInWindowViews)} total views). Data API keys only expose cumulative views.</div>
+            <div class="hint" style="margin-bottom:4px;font-weight:600">${esc(vidHeader)}</div>
+            <table><tbody>${vids
               .slice(0, 4)
-              .map((v) => `<tr><td>${esc(v.title.slice(0, 44))}${v.title.length > 44 ? "…" : ""}</td><td class="r num">${fmtInt(v.views)} views</td></tr>`)
+              .map((v) => `<tr><td>${esc(v.title.slice(0, 38))}${v.title.length > 38 ? "…" : ""} <span class="hint">${esc(v.publishedAt)}</span></td><td class="r num">${fmtInt(v.views)} total</td></tr>`)
               .join("")}</tbody></table>
           </div>`;
         } else {
           html += `<div class="empty-state">YouTube: ${esc(d.youtube?.reason || "unavailable")}</div>`;
         }
         wrap.innerHTML = html;
+      }
+
+      function getFilteredUsers() {
+        const list = state.users?.users || [];
+        const q = state.usersFilter.trim().toLowerCase();
+        if (!q) return list;
+        return list.filter((u) =>
+          [u.name, u.email, u.provider, u.preferredMode, u.platforms, u.suppressedReason]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(q),
+        );
+      }
+
+      function fmtDate(iso) {
+        return iso ? String(iso).slice(0, 10) : "—";
+      }
+
+      function renderUsers() {
+        const wrap = document.getElementById("usersTableWrap");
+        const hint = document.getElementById("usersCountHint");
+        const payload = state.users;
+        if (!payload) {
+          hint.textContent = "Loading…";
+          wrap.innerHTML = `<div class="skeleton" style="height:84px"></div>`;
+          return;
+        }
+        if (payload.status !== "ok") {
+          hint.textContent = payload.status;
+          wrap.innerHTML = `<div class="empty-state">Users list unavailable: ${esc(payload.reason || payload.status)}</div>`;
+          return;
+        }
+        const rows = getFilteredUsers();
+        const winLabel = `${payload.days}d`;
+        const scopeLabel =
+          payload.scope === "signed_up"
+            ? `signed up in last ${winLabel}`
+            : payload.scope === "active"
+              ? `active in last ${winLabel}`
+              : "all-time total";
+        hint.textContent = `${fmtInt(rows.length)} shown (${fmtInt(payload.totalMatching)} ${scopeLabel} · ${fmtInt(payload.totalAllTime)} total accounts)`;
+
+        if (!rows.length) {
+          wrap.innerHTML = `<div class="empty-state">No users match this filter (${esc(scopeLabel)}).</div>`;
+          return;
+        }
+
+        wrap.innerHTML = `<table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Auth</th>
+              <th>Signed Up</th>
+              <th>Last Active</th>
+              <th class="r">Sessions (${winLabel} / Total)</th>
+              <th class="r">Minutes (${winLabel} / Total)</th>
+              <th class="r">Streak</th>
+              <th>Mode / Platform</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map((u) => {
+                const nameLine = u.name
+                  ? `<strong>${esc(u.name)}</strong><div class="hint mono" style="font-size:11.5px">${esc(u.email)}</div>`
+                  : `<span class="mono">${esc(u.email)}</span>`;
+                const supBadge = u.suppressedReason
+                  ? ` <span class="badge overdue">${esc(u.suppressedReason)}</span>`
+                  : "";
+                const meta = [u.preferredMode, u.platforms].filter(Boolean).join(" · ") || "—";
+                return `<tr>
+                  <td>${nameLine}${supBadge}</td>
+                  <td><span class="badge flat">${esc(u.provider)}</span></td>
+                  <td class="num">${esc(fmtDate(u.createdAt))}</td>
+                  <td class="num">${esc(fmtDate(u.lastActive))}</td>
+                  <td class="r num"><strong>${fmtInt(u.sessionsInWindow)}</strong> <span class="hint">/ ${fmtInt(u.totalSessions)}</span></td>
+                  <td class="r num"><strong>${fmtInt(u.minutesInWindow)}m</strong> <span class="hint">/ ${fmtInt(u.totalMinutes)}m</span></td>
+                  <td class="r num">${u.currentStreak > 0 ? `${fmtInt(u.currentStreak)}d` : "—"}</td>
+                  <td class="mono" style="font-size:12px">${esc(meta)}</td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>`;
       }
 
       function renderExperiments() {
@@ -1237,6 +1395,44 @@
       document.getElementById("oppFilter").oninput = (e) => {
         state.filter = e.target.value;
         renderOppTable();
+      };
+      document.getElementById("usersScopeControl").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll("#usersScopeControl button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.usersScope = btn.dataset.scope;
+          loadUsers(false);
+        };
+      });
+      document.getElementById("usersFilter").oninput = (e) => {
+        state.usersFilter = e.target.value;
+        renderUsers();
+      };
+      document.getElementById("exportUsersCsvBtn").onclick = () => {
+        const rows = getFilteredUsers();
+        if (!rows.length) return;
+        const cols = [
+          "name",
+          "email",
+          "provider",
+          "createdAt",
+          "lastActive",
+          "sessionsInWindow",
+          "totalSessions",
+          "minutesInWindow",
+          "totalMinutes",
+          "currentStreak",
+          "preferredMode",
+          "platforms",
+          "suppressedReason",
+        ];
+        const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [cols.join(","), ...rows.map((r) => cols.map((c) => csvEsc(r[c])).join(","))];
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `dbe-users-${state.usersScope}-${state.days}d.csv`;
+        a.click();
       };
       document.getElementById("refreshBtn").onclick = () => loadAll(true);
       document.getElementById("exportBtn").onclick = () => {

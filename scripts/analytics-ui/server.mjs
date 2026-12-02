@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { collectAnalytics, collectApple, collectPageDetail } from "./collect.mjs";
+import { collectAnalytics, collectApple, collectPageDetail, collectUsers } from "./collect.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HTML_PATH = path.join(__dirname, "index.html");
@@ -23,6 +23,7 @@ const HOST = "127.0.0.1";
 const OVERVIEW_TTL_MS = 5 * 60 * 1000;
 const APPLE_TTL_MS = 15 * 60 * 1000;
 const PAGE_TTL_MS = 5 * 60 * 1000;
+const USERS_TTL_MS = 2 * 60 * 1000;
 
 function parseArgs(argv) {
   const envIdle = Number(process.env.ANALYTICS_UI_IDLE_TIMEOUT || 0);
@@ -203,6 +204,22 @@ const server = http.createServer(async (req, res) => {
         PAGE_TTL_MS,
         refresh,
         () => collectPageDetail({ pagePath, days, queryDays }),
+      );
+      sendJson(res, 200, data);
+      return;
+    }
+
+    if (url.pathname === "/api/users") {
+      const days = parseDays(url.searchParams.get("days"), 28);
+      const rawScope = url.searchParams.get("scope") || "signed_up";
+      const scope = rawScope === "active" || rawScope === "all" ? rawScope : "signed_up";
+      const limit = Math.min(1000, Math.max(1, Number(url.searchParams.get("limit")) || 500));
+      const refresh = url.searchParams.get("refresh") === "1";
+      const data = await cached(
+        `users:${days}:${scope}:${limit}`,
+        USERS_TTL_MS,
+        refresh,
+        () => collectUsers({ days, scope, limit }),
       );
       sendJson(res, 200, data);
       return;
