@@ -23,97 +23,133 @@ const rawRoot = path.join(root, "raw");
 const uploadRoot = path.join(root, "marketing", "asc-upload");
 const fontRoot = new URL("../../../assets/og-fonts/", import.meta.url);
 
-const CREAM = "#fdf8f2";
-const INK = "#26150f";
-const MUTED = "#6d5950";
-const RED = "#ed1d49";
+// Canon theme surfaces and mode palettes from packages/domain/src/{patterns,sensory}.ts
+// and apps/mobile/src/components/breathing-web/styles/source.css.
+const LIGHT_SURFACE = "#fdf8f2";
+const LIGHT_INK = "#291c14";
+const LIGHT_MUTED = "#6e5645";
+const DARK_SURFACE = "#221711";
+const DARK_INK = "#fbf1e7";
+const DARK_MUTED = "#d4bca8";
+
+const CANON_MODES = {
+  box: {
+    color: "#e11d48",
+    orbAccent: "#fb7185",
+    particle: "#fda4af",
+    darkBackground: "#14070b",
+    darkAccent: "#3b0b18",
+  },
+  relax: {
+    color: "#4f46e5",
+    orbAccent: "#818cf8",
+    particle: "#a5b4fc",
+    darkBackground: "#070716",
+    darkAccent: "#1e1b4b",
+  },
+  belly: {
+    color: "#f59e0b",
+    orbAccent: "#fcd34d",
+    particle: "#fde68a",
+    darkBackground: "#1a0e02",
+    darkAccent: "#78350f",
+  },
+  coherent: {
+    color: "#059669",
+    orbAccent: "#34d399",
+    particle: "#6ee7b7",
+    darkBackground: "#031410",
+    darkAccent: "#064e3b",
+  },
+};
 
 const shots = [
-  {
-    id: "01-active-box-session",
-    tilt: 1.1,
-    screenTop: 555,
-    screenWidth: 930,
-    theme: "light",
-    baseGradient: "linear-gradient(168deg, #fdf6ef 0%, #faeae1 52%, #f4ded5 100%)",
-    primaryGlow: "radial-gradient(ellipse 1360px 1680px at 50% 58%, rgba(237, 29, 73, .34) 0%, rgba(244, 114, 140, .18) 38%, rgba(253, 246, 239, 0) 76%)",
-    secondaryGlow: "radial-gradient(circle 760px at 84% 24%, rgba(255, 180, 152, .34) 0%, rgba(255, 180, 152, 0) 72%)",
-    accentGlow: "radial-gradient(circle 680px at 14% 82%, rgba(237, 29, 73, .22) 0%, rgba(237, 29, 73, 0) 70%)",
-    ringStroke: "rgba(237, 29, 73, .13)",
-    ringCenterY: 1580,
-    shadowRgb: "92, 28, 38",
-  },
-  {
-    id: "02-mode-library-sheet",
-    tilt: -1.3,
-    screenTop: 555,
-    screenWidth: 950,
-    theme: "light",
-    baseGradient: "linear-gradient(168deg, #f9f6fd 0%, #f0eaf9 52%, #e6def5 100%)",
-    primaryGlow: "radial-gradient(ellipse 1380px 1680px at 50% 56%, rgba(79, 70, 229, .28) 0%, rgba(129, 140, 248, .17) 40%, rgba(249, 246, 253, 0) 76%)",
-    secondaryGlow: "radial-gradient(circle 720px at 16% 24%, rgba(237, 29, 73, .15) 0%, rgba(237, 29, 73, 0) 70%)",
-    accentGlow: "radial-gradient(circle 720px at 88% 82%, rgba(99, 102, 241, .24) 0%, rgba(99, 102, 241, 0) 72%)",
-    ringStroke: "rgba(79, 70, 229, .12)",
-    ringCenterY: 1460,
-    shadowRgb: "45, 36, 98",
-  },
-  {
-    id: "03-duration-selector",
-    tilt: -0.9,
-    screenTop: 555,
-    screenWidth: 930,
-    theme: "light",
-    baseGradient: "linear-gradient(168deg, #fdf6ee 0%, #f8ebdc 54%, #f1dcc7 100%)",
-    primaryGlow: "radial-gradient(ellipse 1360px 1680px at 50% 58%, rgba(227, 108, 76, .30) 0%, rgba(245, 158, 11, .16) 40%, rgba(253, 246, 238, 0) 76%)",
-    secondaryGlow: "radial-gradient(circle 740px at 86% 26%, rgba(244, 162, 97, .30) 0%, rgba(244, 162, 97, 0) 72%)",
-    accentGlow: "radial-gradient(circle 680px at 14% 80%, rgba(237, 29, 73, .18) 0%, rgba(237, 29, 73, 0) 70%)",
-    ringStroke: "rgba(184, 93, 60, .13)",
-    ringCenterY: 1620,
-    shadowRgb: "94, 48, 30",
-  },
-  {
-    id: "04-speed-settings",
-    tilt: 1.2,
-    screenTop: 555,
-    screenWidth: 950,
-    theme: "light",
-    baseGradient: "linear-gradient(168deg, #f5faf8 0%, #e9f3f0 52%, #ddebe6 100%)",
-    primaryGlow: "radial-gradient(ellipse 1380px 1680px at 50% 56%, rgba(13, 148, 136, .26) 0%, rgba(45, 212, 191, .14) 40%, rgba(245, 250, 248, 0) 76%)",
-    secondaryGlow: "radial-gradient(circle 700px at 84% 22%, rgba(237, 29, 73, .15) 0%, rgba(237, 29, 73, 0) 70%)",
-    accentGlow: "radial-gradient(circle 720px at 14% 82%, rgba(13, 148, 136, .22) 0%, rgba(13, 148, 136, 0) 72%)",
-    ringStroke: "rgba(13, 148, 136, .12)",
-    ringCenterY: 1560,
-    shadowRgb: "19, 74, 70",
-  },
-  {
-    id: "05-completion-summary",
-    tilt: -0.8,
-    screenTop: 560,
-    screenWidth: 950,
-    theme: "light",
-    baseGradient: "linear-gradient(168deg, #fdf6ee 0%, #fae8d8 52%, #f4d8c8 100%)",
-    primaryGlow: "radial-gradient(ellipse 1380px 1680px at 50% 58%, rgba(237, 29, 73, .28) 0%, rgba(245, 158, 11, .18) 42%, rgba(253, 246, 238, 0) 76%)",
-    secondaryGlow: "radial-gradient(circle 760px at 16% 24%, rgba(245, 158, 11, .26) 0%, rgba(245, 158, 11, 0) 72%)",
-    accentGlow: "radial-gradient(circle 700px at 86% 80%, rgba(237, 29, 73, .22) 0%, rgba(237, 29, 73, 0) 70%)",
-    ringStroke: "rgba(217, 119, 6, .13)",
-    ringCenterY: 1520,
-    shadowRgb: "98, 42, 34",
-  },
-  {
-    id: "06-dark-mode-session",
-    tilt: 1.0,
-    screenTop: 555,
-    screenWidth: 930,
-    theme: "dark",
-    baseGradient: "linear-gradient(172deg, #21120e 0%, #170c09 52%, #0e0706 100%)",
-    primaryGlow: "radial-gradient(ellipse 1460px 1760px at 50% 58%, rgba(237, 29, 73, .62) 0%, rgba(190, 24, 93, .32) 42%, rgba(23, 12, 9, 0) 78%)",
-    secondaryGlow: "radial-gradient(circle 820px at 84% 24%, rgba(227, 108, 76, .24) 0%, rgba(227, 108, 76, 0) 70%)",
-    accentGlow: "radial-gradient(circle 780px at 16% 84%, rgba(225, 29, 72, .30) 0%, rgba(225, 29, 72, 0) 72%)",
-    ringStroke: "rgba(255, 138, 162, .16)",
-    ringCenterY: 1580,
-    shadowRgb: "0, 0, 0",
-  },
+  { id: "01-active-box-session", tilt: 1.1, screenTop: 555, screenWidth: 930, theme: "light", mode: "box", ringCenterY: 1580, seed: 101 },
+  { id: "02-mode-library-sheet", tilt: -1.3, screenTop: 555, screenWidth: 950, theme: "light", mode: "relax", ringCenterY: 1460, seed: 202 },
+  { id: "03-duration-selector", tilt: -0.9, screenTop: 555, screenWidth: 930, theme: "light", mode: "belly", ringCenterY: 1620, seed: 303 },
+  { id: "04-speed-settings", tilt: 1.2, screenTop: 555, screenWidth: 950, theme: "light", mode: "coherent", ringCenterY: 1560, seed: 404 },
+  { id: "05-completion-summary", tilt: -0.8, screenTop: 560, screenWidth: 950, theme: "light", mode: "box", ringCenterY: 1520, seed: 505 },
+  { id: "06-dark-mode-session", tilt: 1.0, screenTop: 555, screenWidth: 930, theme: "dark", mode: "box", ringCenterY: 1580, seed: 606 },
 ];
+
+function parseHex(hex) {
+  const clean = hex.replace("#", "");
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function blendHex(baseHex, tintHex, ratio) {
+  const [br, bg, bb] = parseHex(baseHex);
+  const [tr, tg, tb] = parseHex(tintHex);
+  const mix = (a, b) => Math.round(a + (b - a) * ratio).toString(16).padStart(2, "0");
+  return `#${mix(br, tr)}${mix(bg, tg)}${mix(bb, tb)}`;
+}
+
+function hexToRgba(hex, alpha) {
+  const [r, g, b] = parseHex(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function mulberry32(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function renderParticlesSvg(shot, mode, isDark) {
+  const rand = mulberry32(shot.seed);
+  const circles = [];
+  const total = 115;
+  const cx = WIDTH / 2;
+  const cy = shot.ringCenterY;
+
+  for (let i = 0; i < total; i += 1) {
+    let x;
+    let y;
+    // Concentrate roughly half of the field in the visible bands around the phone
+    // and top/bottom atmosphere so particles echo ParticleBackground.tsx cleanly.
+    const band = rand();
+    if (band < 0.32) {
+      x = rand() * 235;
+      y = 320 + rand() * (HEIGHT - 380);
+    } else if (band < 0.64) {
+      x = WIDTH - rand() * 235;
+      y = 320 + rand() * (HEIGHT - 380);
+    } else if (band < 0.84) {
+      x = 40 + rand() * (WIDTH - 80);
+      y = 48 + rand() * 540;
+    } else {
+      x = 40 + rand() * (WIDTH - 80);
+      y = HEIGHT - 280 + rand() * 250;
+    }
+
+    // Keep the headline and subtitle zone uncluttered while letting soft dots frame the edges.
+    if (y < 410 && x > 210 && x < WIDTH - 210) {
+      continue;
+    }
+
+    const dist = Math.hypot(x - cx, y - cy);
+    const proximity = Math.max(0, 1 - dist / 1550);
+    // Mirrors ParticleBackground.tsx (1..4 CSS px scaled ~3x to 1284px canvas).
+    const r = +(2.8 + rand() * 7.4 + proximity * 1.8).toFixed(1);
+    const baseAlpha = 0.14 + rand() * 0.42 + proximity * 0.12;
+    const headerFade = y < 480 ? 0.58 : 1;
+    const alpha = Math.min(isDark ? 0.72 : 0.56, +(baseAlpha * headerFade).toFixed(3));
+    const fill = isDark
+      ? (rand() < 0.65 ? mode.color : mode.orbAccent)
+      : (rand() < 0.78 ? mode.color : mode.orbAccent);
+    circles.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" opacity="${alpha}" />`);
+  }
+
+  return circles.join("");
+}
 
 function escapeHtml(text) {
   const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -141,22 +177,44 @@ function marketingMarkup(shot, caption, locale, fontCss, source) {
   const subtitle = escapeHtml(caption.subtitle);
   const dataUri = `data:image/png;base64,${source.toString("base64")}`;
   const isDark = shot.theme === "dark";
-  const ink = isDark ? "#fdf8f2" : INK;
-  const muted = isDark ? "#ceb6a8" : MUTED;
-  const accent = isDark ? "#ff426b" : RED;
-  const canvasFallback = isDark ? "#150b09" : CREAM;
-  const rimHighlight = isDark ? "rgba(255, 232, 222, .30)" : "rgba(255, 255, 255, .24)";
+  const mode = CANON_MODES[shot.mode];
+  const baseSurface = isDark ? DARK_SURFACE : LIGHT_SURFACE;
+  const ink = isDark ? DARK_INK : LIGHT_INK;
+  const muted = isDark ? DARK_MUTED : LIGHT_MUTED;
+  // Keep strong WCAG headline contrast using canon Box crimson on light cards and canon Box orbAccent on dark.
+  const accent = isDark ? CANON_MODES.box.orbAccent : CANON_MODES.box.color;
+
+  // Derive the canvas wash strictly from canon surfaces + canon mode palette (same blendHex approach as index.tsx).
+  const washTop = isDark ? DARK_SURFACE : LIGHT_SURFACE;
+  const washMid = isDark ? blendHex(DARK_SURFACE, mode.darkAccent, 0.45) : blendHex(LIGHT_SURFACE, mode.color, 0.08);
+  const washBottom = isDark ? mode.darkBackground : blendHex(LIGHT_SURFACE, mode.color, 0.16);
+  const baseGradient = `linear-gradient(170deg, ${washTop} 0%, ${washMid} 52%, ${washBottom} 100%)`;
+
+  const primaryGlow = isDark
+    ? `radial-gradient(ellipse 1460px 1760px at 50% 58%, ${hexToRgba(mode.color, 0.56)} 0%, ${hexToRgba(mode.darkAccent, 0.45)} 44%, ${hexToRgba(mode.darkBackground, 0)} 78%)`
+    : `radial-gradient(ellipse 1380px 1680px at 50% 58%, ${hexToRgba(mode.color, 0.30)} 0%, ${hexToRgba(mode.orbAccent, 0.20)} 42%, ${hexToRgba(LIGHT_SURFACE, 0)} 76%)`;
+  const secondaryGlow = isDark
+    ? `radial-gradient(circle 800px at 84% 24%, ${hexToRgba(mode.orbAccent, 0.18)} 0%, ${hexToRgba(mode.orbAccent, 0)} 72%)`
+    : `radial-gradient(circle 760px at 84% 24%, ${hexToRgba(mode.orbAccent, 0.28)} 0%, ${hexToRgba(mode.orbAccent, 0)} 72%)`;
+  const accentGlow = isDark
+    ? `radial-gradient(circle 760px at 16% 84%, ${hexToRgba(mode.color, 0.28)} 0%, ${hexToRgba(mode.color, 0)} 72%)`
+    : `radial-gradient(circle 720px at 14% 82%, ${hexToRgba(mode.color, 0.20)} 0%, ${hexToRgba(mode.color, 0)} 72%)`;
+
+  const shadowHex = isDark ? mode.darkBackground : blendHex(LIGHT_INK, mode.color, 0.35);
+  const ringStroke = hexToRgba(isDark ? mode.particle : mode.color, isDark ? 0.15 : 0.13);
+  const rimHighlight = isDark ? hexToRgba(DARK_INK, 0.28) : "rgba(255, 255, 255, .24)";
   const deviceShadow = isDark
     ? "0 48px 90px rgba(0, 0, 0, .62), 0 22px 36px rgba(0, 0, 0, .44)"
-    : `0 44px 78px rgba(${shot.shadowRgb}, .22), 0 18px 28px rgba(${shot.shadowRgb}, .15)`;
+    : `0 44px 78px ${hexToRgba(shadowHex, 0.22)}, 0 18px 28px ${hexToRgba(shadowHex, 0.15)}`;
   const groundShadowTop = Math.min(HEIGHT - 96, shot.screenTop + screenHeight + 56 - 18);
-  const groundShadowColor = isDark ? "rgba(0, 0, 0, .58)" : `rgba(${shot.shadowRgb}, .24)`;
+  const groundShadowColor = isDark ? "rgba(0, 0, 0, .58)" : hexToRgba(shadowHex, 0.24);
+  const particlesSvg = renderParticlesSvg(shot, mode, isDark);
   const grainSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/></filter><rect width="240" height="240" filter="url(%23n)" opacity="0.5"/></svg>')}`;
   return `<!doctype html>
 <html lang="${escapeHtml(locale)}"><head><meta charset="utf-8"><style>
   ${fontCss}
   * { box-sizing: border-box; }
-  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; margin: 0; overflow: hidden; background: ${canvasFallback}; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; margin: 0; overflow: hidden; background: ${baseSurface}; }
   body {
     color: ${ink};
     font-family: "Capture Inter", "Capture Japanese", sans-serif;
@@ -168,16 +226,16 @@ function marketingMarkup(shot, caption, locale, fontCss, source) {
     height: ${HEIGHT}px;
     overflow: hidden;
     background:
-      ${shot.primaryGlow},
-      ${shot.secondaryGlow},
-      ${shot.accentGlow},
-      ${shot.baseGradient};
+      ${primaryGlow},
+      ${secondaryGlow},
+      ${accentGlow},
+      ${baseGradient};
   }
   .art::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 140% 110% at 50% 42%, transparent 52%, ${isDark ? "rgba(6, 2, 2, .48)" : `rgba(${shot.shadowRgb}, .07)`} 100%);
+    background: radial-gradient(ellipse 140% 110% at 50% 42%, transparent 52%, ${isDark ? hexToRgba(mode.darkBackground, 0.56) : hexToRgba(shadowHex, 0.08)} 100%);
     pointer-events: none;
   }
   .art::after {
@@ -190,7 +248,7 @@ function marketingMarkup(shot, caption, locale, fontCss, source) {
     mix-blend-mode: soft-light;
     pointer-events: none;
   }
-  .rings {
+  .atmosphere {
     position: absolute;
     inset: 0;
     width: ${WIDTH}px;
@@ -252,7 +310,7 @@ function marketingMarkup(shot, caption, locale, fontCss, source) {
     height: ${screenHeight}px;
     overflow: hidden;
     border-radius: 86px;
-    background: ${canvasFallback};
+    background: ${baseSurface};
     box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .68);
   }
   .screen img {
@@ -274,11 +332,12 @@ function marketingMarkup(shot, caption, locale, fontCss, source) {
   }
 </style></head><body>
   <main class="art">
-    <svg class="rings" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none" aria-hidden="true">
-      <circle cx="642" cy="${shot.ringCenterY}" r="560" stroke="${shot.ringStroke}" stroke-width="2.5" />
-      <circle cx="642" cy="${shot.ringCenterY}" r="760" stroke="${shot.ringStroke}" stroke-width="2" opacity=".78" />
-      <circle cx="642" cy="${shot.ringCenterY}" r="980" stroke="${shot.ringStroke}" stroke-width="1.5" opacity=".52" />
-      <circle cx="642" cy="${shot.ringCenterY}" r="1220" stroke="${shot.ringStroke}" stroke-width="1.5" opacity=".30" />
+    <svg class="atmosphere" viewBox="0 0 ${WIDTH} ${HEIGHT}" fill="none" aria-hidden="true">
+      <circle cx="642" cy="${shot.ringCenterY}" r="560" stroke="${ringStroke}" stroke-width="2.5" />
+      <circle cx="642" cy="${shot.ringCenterY}" r="760" stroke="${ringStroke}" stroke-width="2" opacity=".78" />
+      <circle cx="642" cy="${shot.ringCenterY}" r="980" stroke="${ringStroke}" stroke-width="1.5" opacity=".52" />
+      <circle cx="642" cy="${shot.ringCenterY}" r="1220" stroke="${ringStroke}" stroke-width="1.5" opacity=".30" />
+      ${particlesSvg}
     </svg>
     <header><h1>${title}</h1><p class="subtitle">${subtitle}</p></header>
     <div class="ground-shadow"></div>
