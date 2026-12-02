@@ -477,15 +477,65 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 12px 16px;
+        padding: 12px 16px 10px;
+        position: relative;
+      }
+      .spark-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .spark-title {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .spark-range {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .spark-chart-wrap {
+        position: relative;
+        width: 100%;
+        height: 62px;
+      }
+      .spark-svg {
+        width: 100%;
+        height: 62px;
+        display: block;
+        overflow: visible;
+      }
+      .spark-foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 10px;
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+        flex-wrap: wrap;
       }
-      .spark-meta { min-width: 0; }
-      .spark-val { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-      .spark-svg { width: 150px; height: 38px; flex-shrink: 0; overflow: visible; }
+      .spark-foot strong {
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .spark-tip {
+        position: absolute;
+        top: 0;
+        pointer-events: none;
+        background: #231f1a;
+        color: #fff;
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+        display: none;
+        z-index: 5;
+      }
       .scorecard-box {
         background: #fbf7f0;
         border: 1px solid #e6dbc9;
@@ -913,6 +963,23 @@
         renderFooterYoutube();
       }
 
+      const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      function fmtShortDate(iso) {
+        if (!iso || iso.length < 10) return iso || "—";
+        const m = Number(iso.slice(5, 7)) - 1;
+        const d = Number(iso.slice(8, 10));
+        return `${SHORT_MONTHS[m] || ""} ${d}`;
+      }
+      function fmtWeekSpan(startIso, endIso) {
+        if (!startIso || !endIso) return "";
+        const sm = startIso.slice(5, 7);
+        const em = endIso.slice(5, 7);
+        const sd = Number(startIso.slice(8, 10));
+        const ed = Number(endIso.slice(8, 10));
+        if (sm === em) return `${SHORT_MONTHS[Number(sm) - 1]} ${sd}–${ed}`;
+        return `${fmtShortDate(startIso)} – ${fmtShortDate(endIso)}`;
+      }
+
       function renderSparklines() {
         const wrap = document.getElementById("sparkStrip");
         const weeks = state.overview?.weeklyTrend || [];
@@ -920,55 +987,104 @@
           wrap.innerHTML = "";
           return;
         }
-        const buildSpark = (values, color, labelFormatter) => {
-          const W = 150, H = 38, pad = 4;
+        const fullRange = `${fmtShortDate(weeks[0].startDate)} – ${fmtShortDate(weeks[weeks.length - 1].endDate)}`;
+
+        const renderOne = ({ id, title, values, color, fillColor, fmtVal, tipDetail }) => {
+          const W = 460, H = 62, padL = 6, padR = 6, padT = 8, padB = 8;
           const nums = values.map((v) => (v == null ? 0 : v));
           const min = Math.min(...nums);
           const max = Math.max(...nums);
-          const span = max - min || 1;
-          const pts = nums.map((v, i) => {
-            const x = pad + (i / (nums.length - 1)) * (W - pad * 2);
-            const y = H - pad - ((v - min) / span) * (H - pad * 2);
-            return [x, y, v];
-          });
-          const poly = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-          const last = pts[pts.length - 1];
           const avg = nums.reduce((s, n) => s + n, 0) / nums.length;
-          return {
-            svg: `<svg class="spark-svg" viewBox="0 0 ${W} ${H}">
-              <polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${poly}" />
-              <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="${color}" />
-            </svg>`,
-            latest: labelFormatter(nums[nums.length - 1]),
-            avg: labelFormatter(avg),
-            range: `${labelFormatter(min)}–${labelFormatter(max)}`,
-          };
+          const span = max - min || 1;
+          const xFor = (i) => padL + (i / (nums.length - 1)) * (W - padL - padR);
+          const yFor = (v) => padT + (H - padT - padB) - ((v - min) / span) * (H - padT - padB);
+          const pts = nums.map((v, i) => [xFor(i), yFor(v)]);
+          const poly = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+          const area = `${padL},${H - padB} ${poly} ${(W - padR).toFixed(1)},${H - padB}`;
+          const avgY = yFor(avg).toFixed(1);
+          const last = pts[pts.length - 1];
+          const colW = (W - padL - padR) / nums.length;
+
+          const hitRects = nums
+            .map((_, i) => `<rect x="${(xFor(i) - colW / 2).toFixed(1)}" y="0" width="${colW.toFixed(1)}" height="${H}" fill="transparent" data-spark="${id}" data-idx="${i}" style="cursor:crosshair" />`)
+            .join("");
+
+          return `<div class="spark-card" id="sparkCard-${id}">
+            <div class="spark-head">
+              <span class="spark-title">${esc(title)}</span>
+              <span class="spark-range">${esc(fullRange)}</span>
+            </div>
+            <div class="spark-chart-wrap">
+              <div class="spark-tip" id="sparkTip-${id}"></div>
+              <svg class="spark-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+                <polygon points="${area}" fill="${fillColor}" />
+                <line x1="${padL}" y1="${avgY}" x2="${W - padR}" y2="${avgY}" stroke="#c9bfb0" stroke-width="1" stroke-dasharray="3 3" />
+                <polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${poly}" />
+                <circle id="sparkHoverDot-${id}" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.5" fill="${color}" stroke="#fff" stroke-width="1.5" />
+                ${hitRects}
+              </svg>
+            </div>
+            <div class="spark-foot">
+              <span>Last week (${esc(fmtWeekSpan(weeks[weeks.length - 1].startDate, weeks[weeks.length - 1].endDate))}): <strong class="num">${esc(fmtVal(nums[nums.length - 1]))}</strong></span>
+              <span class="num">12-wk avg <strong>${esc(fmtVal(avg))}</strong> · range ${esc(fmtVal(min))}–${esc(fmtVal(max))}</span>
+            </div>
+          </div>`;
         };
 
-        const startRates = weeks.map((w) => w.startRate ?? 0);
-        const signups = weeks.map((w) => w.signups ?? 0);
-        const srSpark = buildSpark(startRates, "#d95d39", (v) => fmtPct(v));
-        const suSpark = buildSpark(signups, "#2b7a5b", (v) => fmtInt(v));
-        const rangeLabel = `${weeks[0].label}–${weeks[weeks.length - 1].label} (${weeks.length} full weeks)`;
+        const configs = [
+          {
+            id: "startRate",
+            title: "12-Week Trend · Viewed → Start",
+            values: weeks.map((w) => w.startRate ?? 0),
+            color: "#d95d39",
+            fillColor: "rgba(217, 93, 57, 0.08)",
+            fmtVal: (v) => fmtPct(v),
+            tipDetail: (w) => `${fmtWeekSpan(w.startDate, w.endDate)}: ${fmtPct(w.startRate)} (${fmtInt(w.starts)}/${fmtInt(w.views)})`,
+          },
+          {
+            id: "signups",
+            title: "12-Week Trend · Weekly Signups (GA4)",
+            values: weeks.map((w) => w.signups ?? 0),
+            color: "#2b7a5b",
+            fillColor: "rgba(43, 122, 91, 0.09)",
+            fmtVal: (v) => fmtInt(v),
+            tipDetail: (w) => `${fmtWeekSpan(w.startDate, w.endDate)}: ${fmtInt(w.signups)} signups`,
+          },
+        ];
 
-        wrap.innerHTML = `
-          <div class="spark-card">
-            <div class="spark-meta">
-              <div class="kpi-label">Viewed → Start (12w weekly)</div>
-              <div class="spark-val num">${srSpark.latest} <span class="hint" style="font-weight:500">latest · 12w avg ${srSpark.avg} (${srSpark.range})</span></div>
-              <div class="hint">${esc(rangeLabel)}</div>
-            </div>
-            ${srSpark.svg}
-          </div>
-          <div class="spark-card">
-            <div class="spark-meta">
-              <div class="kpi-label">Weekly Signups (12w GA4)</div>
-              <div class="spark-val num">${suSpark.latest} <span class="hint" style="font-weight:500">latest · 12w avg ${suSpark.avg} (${suSpark.range})</span></div>
-              <div class="hint">${esc(rangeLabel)}</div>
-            </div>
-            ${suSpark.svg}
-          </div>
-        `;
+        wrap.innerHTML = configs.map(renderOne).join("");
+
+        for (const cfg of configs) {
+          const card = document.getElementById(`sparkCard-${cfg.id}`);
+          const tip = document.getElementById(`sparkTip-${cfg.id}`);
+          const dot = document.getElementById(`sparkHoverDot-${cfg.id}`);
+          const nums = cfg.values.map((v) => (v == null ? 0 : v));
+          const min = Math.min(...nums);
+          const max = Math.max(...nums);
+          const span = max - min || 1;
+          const W = 460, H = 62, padL = 6, padR = 6, padT = 8, padB = 8;
+          const xFor = (i) => padL + (i / (nums.length - 1)) * (W - padL - padR);
+          const yFor = (v) => padT + (H - padT - padB) - ((v - min) / span) * (H - padT - padB);
+
+          card.querySelectorAll(`rect[data-spark="${cfg.id}"]`).forEach((rect) => {
+            rect.onmouseenter = () => {
+              const i = Number(rect.dataset.idx);
+              dot.setAttribute("cx", xFor(i).toFixed(1));
+              dot.setAttribute("cy", yFor(nums[i]).toFixed(1));
+              tip.textContent = cfg.tipDetail(weeks[i]);
+              tip.style.display = "block";
+              const pctX = (i / (nums.length - 1)) * 100;
+              tip.style.left = pctX > 65 ? "auto" : `${Math.max(0, pctX - 6)}%`;
+              tip.style.right = pctX > 65 ? "0" : "auto";
+            };
+          });
+          card.onmouseleave = () => {
+            const lastIdx = nums.length - 1;
+            dot.setAttribute("cx", xFor(lastIdx).toFixed(1));
+            dot.setAttribute("cy", yFor(nums[lastIdx]).toFixed(1));
+            tip.style.display = "none";
+          };
+        }
       }
 
       function renderKpis() {
@@ -1427,7 +1543,7 @@
             const d7 = c.d7Mature ? `${c.practicedD1to7}/${c.size} (${fmtPct(c.size ? c.practicedD1to7 / c.size : 0, 0)})` : "—";
             const d28 = c.d28Mature ? `${c.practicedD22to28}/${c.size} (${fmtPct(c.size ? c.practicedD22to28 / c.size : 0, 0)})` : "—";
             return `<tr>
-              <td class="mono">${esc(c.week.slice(5))}</td>
+              <td>${esc(fmtShortDate(c.week))}</td>
               <td class="r num">${fmtInt(c.size)}</td>
               <td class="r num">${c.d7Mature ? `<strong>${esc(d7)}</strong>` : `<span class="hint">—</span>`}</td>
               <td class="r num">${c.d28Mature ? esc(d28) : `<span class="hint">—</span>`}</td>

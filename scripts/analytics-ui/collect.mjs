@@ -1213,14 +1213,21 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
       else if (ev === "conversion_signup_completed") entry.signups += val;
     }
   }
+  const weeklyStartDate = shiftDays(weeklyEndDate, -83);
   const weeklyTrend = [...weeklyMap.values()]
     .sort((a, b) => a.week.localeCompare(b.week))
     .slice(-12)
-    .map((w) => ({
-      ...w,
-      label: `W${w.week.slice(4)}`,
-      startRate: w.views > 0 ? w.starts / w.views : null,
-    }));
+    .map((w, idx, arr) => {
+      const offsetWeeks = idx + (12 - arr.length);
+      const start = formatDate(shiftDays(weeklyStartDate, offsetWeeks * 7));
+      const end = formatDate(shiftDays(weeklyStartDate, offsetWeeks * 7 + 6));
+      return {
+        ...w,
+        startDate: start,
+        endDate: end,
+        startRate: w.views > 0 ? w.starts / w.views : null,
+      };
+    });
 
   // Per-page GA4
   const ga4Pages = new Map();
