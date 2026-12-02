@@ -30,7 +30,7 @@
     },
     "ja-jp": {
       "contentPath": "messages/ja-jp.json",
-      "contentSha256": "086171d563af07febdd767919d33cef5620d92f9280906771c484f1629db541d",
+      "contentSha256": "cc4c9648c02e8fdf4b394794d794db238f14505a6163db10dcf11da486b5086e",
       "publishable": true,
       "resolvedRouteClientMessages": 12,
       "resolvedServerMessages": 112,

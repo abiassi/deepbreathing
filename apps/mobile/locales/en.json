@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs."
+}

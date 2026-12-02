@@ -3,6 +3,7 @@
 import React, { useMemo } from 'react';
 import { Pause } from '../icons';
 import { BreathingPhase } from '../types';
+import { createRuntimePhraseResolver } from '../runtime-phrases';
 
 // Play triangle matching the desktop site's lucide 0.471 `Play` polygon
 // (points "6 3 20 12 6 21 6 3"), with a SMALL corner radius (stroke round
@@ -35,6 +36,7 @@ interface VisualizerProps {
   scale: number;
   color: string;
   label: string;
+  locale: string;
   instructions: string;
   isRunning: boolean;
   onClick: () => void;
@@ -46,7 +48,9 @@ interface VisualizerProps {
   statusId?: string;
 }
 
-const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress, reduceMotion = false, statusId }) => {
+const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress, reduceMotion = false, statusId }) => {
+  const { language, resolve } = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
+  const japanese = language === 'ja';
   const blobScale = 0.6 + scale * 0.4;
   const glowScale = 0.65 + scale * 0.5;
 
@@ -144,7 +148,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, instructio
           onClick={onClick}
           className="pointer-events-auto absolute z-20 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
           style={{ ...orbStyle, ...orbTransformStyle }}
-          aria-label={isRunning ? 'Pause Session' : 'Start Session'}
+          aria-label={resolve(isRunning ? 'ui.pause_session' : 'ui.start_session').text}
           aria-pressed={isRunning}
           aria-describedby={statusId}
         />
@@ -160,11 +164,12 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, instructio
         <div
           className={`absolute flex flex-col items-center justify-center transition-all duration-300 ${isRunning ? 'opacity-100' : 'opacity-0'
             }`}
+          style={{ width: '60%' }}
         >
-          <div className="flex flex-col items-center transition-opacity duration-300">
+          <div className="flex w-full flex-col items-center transition-opacity duration-300">
             <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-widest text-white opacity-90 drop-shadow-sm text-center px-4"
-              style={{ transform: 'translateX(0.05em)' }}
+              className={`text-2xl sm:text-3xl md:text-4xl font-bold ${japanese ? 'tracking-normal' : 'uppercase tracking-widest'} text-white opacity-90 drop-shadow-sm text-center`}
+              style={{ maxWidth: '100%', overflowWrap: 'anywhere', hyphens: 'auto', letterSpacing: japanese ? 'normal' : undefined }}
             >
               {label}
             </h2>
@@ -178,7 +183,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, instructio
                 were abandoning because the orb had no visual cue it's clickable. */}
             <div className="mt-4 flex items-center gap-1.5 text-white opacity-60 group-hover:opacity-95 transition-opacity">
               <Pause size={14} className="fill-current" />
-              <span className="text-xs uppercase tracking-wider">Tap to pause</span>
+              <span className="text-xs uppercase tracking-wider">{resolve('ui.tap_to_pause').text}</span>
             </div>
           </div>
         </div>

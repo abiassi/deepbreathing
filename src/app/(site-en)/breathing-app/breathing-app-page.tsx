@@ -105,7 +105,7 @@ export function BreathingAppPage({
         </p>
       </header>
 
-      {!renderContext ? <AppStorePromotion variant="landing" /> : null}
+      <AppStorePromotion variant="landing" locale={renderContext?.locale} />
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="glow-card rounded-[32px] border border-border bg-card p-6">

@@ -1,6 +1,7 @@
 import { join } from "node:path";
 
-import { assert, englishPath, groups, json, localeRoot, readJson, readLocales, requireLocale, routePaths, runCli, writeArtifact } from "./model.mjs";
+import { readLegacyRuntimePhrases } from "./extract-english.mjs";
+import { assert, englishPath, familyUnits, json, localeGroups, localeRoot, pointer, readJson, readLocales, requireLocale, routePaths, runCli, writeArtifact } from "./model.mjs";
 
 export const domainTerms = [
   "Breathing exercise",
@@ -22,8 +23,7 @@ export const domainTerms = [
   "Tummo breathing",
 ];
 
-export async function initializeLocale(locale, manifest) {
-  const directory = join(localeRoot, locale.id);
+async function initializeEditorialFiles(locale, manifest, directory) {
   const routes = [...routePaths(manifest)].sort();
 
   const glossaryPath = join(directory, "glossary.json");
@@ -43,20 +43,30 @@ export async function initializeLocale(locale, manifest) {
       route, oldKeywords.routes[route] ?? { primaryKeyword: null, secondaryKeywords: [], notes: "" },
     ])),
   }));
+}
 
-  for (const [group, families] of Object.entries(groups)) {
+export async function initializeLocale(locale, manifest) {
+  const directory = join(localeRoot, locale.id);
+  if (locale.source === "pipeline") await initializeEditorialFiles(locale, manifest, directory);
+  const legacyRuntime = locale.source === "legacy-catalog" ? (await readLegacyRuntimePhrases())[locale.language] : undefined;
+
+  for (const [group, families] of Object.entries(localeGroups(locale))) {
     const path = join(directory, `${group}.json`);
     const previous = await readJson(path, { families: {} });
     const output = {};
     for (const family of families) {
       output[family] = {};
-      for (const [unit, { messages }] of Object.entries(manifest.families[family])) {
+      for (const [unit, { messages }] of Object.entries(familyUnits(manifest, family, locale))) {
         const previousEntries = previous.families[family]?.[unit] ?? {};
+        const seed = family === "runtime-phrases" && legacyRuntime
+          ? Object.fromEntries(Object.entries(legacyRuntime[unit]).map(([key, text]) => [pointer([key]), text]))
+          : undefined;
         output[family][unit] = Object.fromEntries(Object.entries(messages).map(([key, source]) => {
           const entry = previousEntries[key];
+          const text = (seed ? seed[key] : entry?.text) ?? null;
           return [key, {
-            sourceHash: entry?.text != null ? entry.sourceHash : source.sha256,
-            text: entry?.text ?? null,
+            sourceHash: text !== null && entry?.text === text ? entry.sourceHash : source.sha256,
+            text,
           }];
         }));
       }

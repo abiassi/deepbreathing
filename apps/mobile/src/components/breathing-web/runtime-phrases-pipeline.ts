@@ -29,6 +29,15 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.duration_sec": "{n} s",
     "ui.duration_min": "{n} min",
     "ui.settings": "Impostazioni",
+    "ui.tap_to_pause": "Tocca per mettere in pausa",
+    "ui.safety": "Sicurezza",
+    "ui.safety_disclaimer": "Respira sempre senza sforzo. Fermati se hai capogiri o ti senti male. Questa app offre indicazioni generali sulla respirazione e non fornisce consigli medici.",
+    "ui.close_settings": "Chiudi impostazioni",
+    "ui.toggle_theme": "Passa dal tema chiaro a quello scuro e viceversa",
+    "ui.session_duration_aria": "Durata della sessione: {label}",
+    "ui.speed_valuetext": "Velocità pari a {n} volte quella normale",
+    "ui.language": "Lingua",
+    "ui.use_device_language": "Usa la lingua del dispositivo",
     "ui.quick_controls": "Controlli rapidi",
     "ui.sound": "Audio",
     "ui.sound_preset_off": "Disattivato",
@@ -59,7 +68,7 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.calibrate_try_again": "Riprova",
     "ui.calibrate_pause_first": "Metti in pausa per calibrare",
     "ui.back": "Indietro",
-    "ui.mode": "Mode",
+    "ui.mode": "Modalità",
     "ui.system": "Sistema",
     "ui.sound_off": "Audio disattivato",
     "ui.sound_on": "Audio attivato",
@@ -182,6 +191,15 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.duration_sec": "{n} s",
     "ui.duration_min": "{n} min",
     "ui.settings": "Instellingen",
+    "ui.tap_to_pause": "Tik om te pauzeren",
+    "ui.safety": "Veiligheid",
+    "ui.safety_disclaimer": "Adem steeds op een manier die prettig voelt. Stop als je duizelig wordt of je niet goed voelt. Deze app geeft algemene ademhalingsinstructies en biedt geen medisch advies.",
+    "ui.close_settings": "Instellingen sluiten",
+    "ui.toggle_theme": "Wisselen tussen licht en donker thema",
+    "ui.session_duration_aria": "Sessieduur: {label}",
+    "ui.speed_valuetext": "{n} keer de normale snelheid",
+    "ui.language": "Taal",
+    "ui.use_device_language": "Taal van het apparaat gebruiken",
     "ui.quick_controls": "Snelle instellingen",
     "ui.sound": "Geluid",
     "ui.sound_preset_off": "Uit",
@@ -212,7 +230,7 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.calibrate_try_again": "Probeer opnieuw",
     "ui.calibrate_pause_first": "Pauzeer je sessie om je tempo te meten",
     "ui.back": "Terug",
-    "ui.mode": "Mode",
+    "ui.mode": "Modus",
     "ui.system": "Systeem",
     "ui.sound_off": "Geluid uit",
     "ui.sound_on": "Geluid aan",
@@ -335,6 +353,15 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.duration_sec": "{n} s",
     "ui.duration_min": "{n} min",
     "ui.settings": "Ustawienia",
+    "ui.tap_to_pause": "Dotknij, aby wstrzymać",
+    "ui.safety": "Bezpieczeństwo",
+    "ui.safety_disclaimer": "Oddychaj swobodnie, bez wysiłku. Przerwij, jeśli zakręci ci się w głowie lub poczujesz się źle. Ta aplikacja zawiera ogólne wskazówki dotyczące oddychania i nie udziela porad medycznych.",
+    "ui.close_settings": "Zamknij ustawienia",
+    "ui.toggle_theme": "Przełącz między jasnym a ciemnym motywem",
+    "ui.session_duration_aria": "Czas trwania sesji: {label}",
+    "ui.speed_valuetext": "{n} razy normalna prędkość",
+    "ui.language": "Język",
+    "ui.use_device_language": "Użyj języka urządzenia",
     "ui.quick_controls": "Szybkie ustawienia",
     "ui.sound": "Dźwięk",
     "ui.sound_preset_off": "Wył.",
@@ -365,7 +392,7 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.calibrate_try_again": "Spróbuj ponownie",
     "ui.calibrate_pause_first": "Wstrzymaj sesję, by dobrać tempo",
     "ui.back": "Wstecz",
-    "ui.mode": "Mode",
+    "ui.mode": "Tryb",
     "ui.system": "Systemowe",
     "ui.sound_off": "Dźwięk wyłączony",
     "ui.sound_on": "Dźwięk włączony",
@@ -488,6 +515,15 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.duration_sec": "{n} s",
     "ui.duration_min": "{n} min",
     "ui.settings": "Inställningar",
+    "ui.tap_to_pause": "Tryck för att pausa",
+    "ui.safety": "Säkerhet",
+    "ui.safety_disclaimer": "Andas på ett sätt som känns bekvämt hela tiden. Avbryt om du blir yr eller mår dåligt. Appen ger allmän vägledning om andning och ger inga medicinska råd.",
+    "ui.close_settings": "Stäng inställningarna",
+    "ui.toggle_theme": "Växla mellan ljust och mörkt tema",
+    "ui.session_duration_aria": "Sessionens längd: {label}",
+    "ui.speed_valuetext": "{n} gånger normal hastighet",
+    "ui.language": "Språk",
+    "ui.use_device_language": "Använd enhetens språk",
     "ui.quick_controls": "Snabbinställningar",
     "ui.sound": "Ljud",
     "ui.sound_preset_off": "Av",
@@ -518,7 +554,7 @@ export const PIPELINE_RUNTIME_PHRASES: Readonly<Record<string, PipelinePhraseTab
     "ui.calibrate_try_again": "Försök igen",
     "ui.calibrate_pause_first": "Pausa passet för att justera tempot",
     "ui.back": "Tillbaka",
-    "ui.mode": "Mode",
+    "ui.mode": "Läge",
     "ui.system": "System",
     "ui.sound_off": "Ljud av",
     "ui.sound_on": "Ljud på",
@@ -706,6 +742,15 @@ type PipelinePhraseTable = Readonly<Record<"session.ready_to_start"
   | "ui.duration_sec"
   | "ui.duration_min"
   | "ui.settings"
+  | "ui.tap_to_pause"
+  | "ui.safety"
+  | "ui.safety_disclaimer"
+  | "ui.close_settings"
+  | "ui.toggle_theme"
+  | "ui.session_duration_aria"
+  | "ui.speed_valuetext"
+  | "ui.language"
+  | "ui.use_device_language"
   | "ui.quick_controls"
   | "ui.sound"
   | "ui.sound_preset_off"

@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathing non registra audio e non chiede l’accesso al microfono. Questa nota è obbligatoria perché il sistema di riproduzione audio usa una libreria che fa riferimento alle API del microfono."
+}

@@ -236,7 +236,7 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `next.config.js:96` | Claims the www host and redirects it to the apex; the comment records that www bypasses the Cloudflare layer. Locale-prefix stripping was removed with the proxy serving mode. |
-| `src/lib/seo/sitemap-routes.mjs:28` | Owns the five proxy prefixes, manufactures locale URLs/hreflang, and keeps `/languages` English-only. |
+| `src/lib/seo/sitemap-routes.mjs:29` | Owns the five proxy prefixes, manufactures locale URLs/hreflang, and keeps `/languages` English-only. |
 | `src/lib/seo/sitemap-routes.ts:6` | Typed adapter exposes proxy-specific sitemap constants and URL classification. |
 | `scripts/ping-sitemap.mjs:11` | Builds the canonical URL allowlist used to fail closed when deriving changed-route IndexNow submissions; the legacy-named constant now represents the five published native locale prefixes. |
 | `src/app/robots.ts:8` | Carries `/api/proxy/` crawl cleanup and query-parameter rules created for proxy canonical behavior. |
@@ -248,8 +248,8 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `src/components/language-switcher.tsx:23` | Reads the injected proxy global, duplicates locale/path logic, and delays links until hydration to avoid rewritten double-prefix URLs. |
-| `src/components/resonance/runtime-phrases.ts:1538` | Uses the injected language as the first locale signal for the existing interactive phrase catalog. |
-| `apps/mobile/src/components/breathing-web/runtime-phrases.ts:509` | Mobile web-content copy mirrors the same injected-global locale detection. |
+| `src/components/resonance/runtime-phrases.ts:1619` | Uses the injected language as the first locale signal for the existing interactive phrase catalog. |
+| `apps/mobile/src/components/breathing-web/runtime-phrases.ts:29` | Mobile web-content copy mirrors the same injected-global locale detection. |
 | `src/components/resonance/Resonance.tsx:22` | Consumes the runtime phrase resolver and reports fallback misses; native routing must provide its locale explicitly. |
 | `src/components/auth/sign-in-sheet.tsx:9` | Detects the proxy-backed runtime locale before resolving sign-in copy. |
 | `src/components/auth/session-complete-prompt.tsx:14` | Detects the proxy-backed runtime locale before resolving conversion-prompt copy. |
@@ -263,7 +263,7 @@ The groups below separate live coupling from migration provenance and historical
 | `src/lib/auth-client.ts:10` | Forces browser auth calls to the origin host because the apex proxy mangles responses. |
 | `src/lib/auth.ts:4` | Retains proxy-driven Better Auth workarounds and trusts the origin host for cross-subdomain callbacks. |
 | `src/app/api/auth/[...all]/route.ts:11` | Allows the origin host in the auth route CORS contract. |
-| `apps/mobile/src/auth/auth-client.ts:5` | Pins native-app auth to the proxy-bypass origin host. |
+| `apps/mobile/src/auth/auth-client.ts:6` | Pins native-app auth to the proxy-bypass origin host. |
 | `apps/mobile/src/breathing/ga4-mp.ts:22` | Pins consent-gated native analytics to the first-party origin endpoint so no Google Measurement Protocol secret is shipped in the app. |
 | `src/app/api/auth/[...all]/route.test.ts:38` | Pins the origin-host Expo authorization proxy rejection path without exercising a live identity provider. |
 | `src/app/api/v1/analytics/route.test.ts:25` | Pins the first-party analytics relay contract while keeping Measurement Protocol credentials server-side. |

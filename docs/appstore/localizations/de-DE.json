@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "de-DE",
+  "webLocale": "de-DE",
+  "playLocale": "de-DE",
+  "appInfo": {
+    "name": "Deep Breathing: Atemübungen",
+    "subtitle": "Box, 4-7-8 & Ruhe vorm Schlaf",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/de/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Mach eine Atempause und folge der animierten Kugel. Töne und sanfte Vibrationen geben den Takt vor. Übe im Boxrhythmus oder mit 4-7-8.",
+    "description": "Nimm dir ein paar Minuten zum Atmen. In Deep Breathing zeigt dir eine animierte Kugel, wann du einatmest, den Atem anhältst und ausatmest. Du kannst direkt ohne Konto starten.\n\nSieben geführte Atemübungen\n• Boxatmung (4-4-4-4): Vier gleich lange Phasen mit Einatmen, Anhalten, Ausatmen und erneutem Anhalten.\n• 4-7-8-Atmung: Atme länger aus, zum Beispiel als Teil deiner Abendroutine.\n• Kohärente Atmung: Atme langsam und gleichmäßig ein und aus.\n• Physiologischer Seufzer: Atme zweimal ein und anschließend langsam aus.\n• Du kannst auch Ujjayi, Bauchatmung oder die Lippenbremse wählen.\n\nWähle eine Übungsdauer von 1, 3, 5 oder 10 Minuten und passe das Tempo an. Dauertöne, binaurale Beats und rosa Rauschen begleiten dich auf Wunsch. Kurze Signaltöne und sanfte Vibrationen markieren jeden Wechsel. Lass den Bildschirm beim Üben eingeschaltet, wähle den hellen oder dunklen Modus und sieh deine absolvierten Übungen und Minuten auf deinem Gerät.\n\nAtmung und Gesundheit\nDiese App ist kein Medizinprodukt. Sie diagnostiziert, behandelt oder verhindert keine Erkrankungen. Die Erfahrungen können individuell unterschiedlich sein. Wende dich an medizinisches Fachpersonal, bevor du mit einer neuen Atemübung beginnst, besonders bei Atemwegs- oder Herz-Kreislauf-Erkrankungen oder während der Schwangerschaft.\n\nDatenschutz unter iOS\nDie iOS-App erfasst keine Nutzungsanalysedaten und verfolgt dich nicht über Apps oder Websites anderer Unternehmen hinweg. Du kannst die App ohne Konto nutzen oder dich mit Apple oder Google anmelden, um deine Übungen und Einstellungen zu synchronisieren. Datenschutzerklärung für iOS: https://deepbreathingexercises.com/de/ios-privacy",
+    "keywords": "meditation,achtsamkeit,entspannung,stress,konzentration,bauchatmung,atemtraining,auszeit",
+    "whatsNew": "Die App-Texte sind jetzt in weiteren Sprachen verfügbar. Geführte Übungen kannst du ohne Anmeldung starten.",
+    "supportUrl": "https://deepbreathingexercises.com/de/support",
+    "marketingUrl": "https://deepbreathingexercises.com/de"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Folge der Kugel",
+      "accent": "Kugel",
+      "subtitle": "Sie zeigt dir jede Phase der Atmung."
+    },
+    "02-mode-library-sheet": {
+      "title": "Sieben geführte Übungen",
+      "accent": "Sieben",
+      "subtitle": "Boxatmung, 4-7-8 und mehr."
+    },
+    "03-duration-selector": {
+      "title": "Wähle deine Übungsdauer",
+      "accent": "Übungsdauer",
+      "subtitle": "Atme 1, 3, 5 oder 10 Minuten."
+    },
+    "04-speed-settings": {
+      "title": "Atme in deinem Tempo",
+      "accent": "Tempo",
+      "subtitle": "Passe die Geschwindigkeit an."
+    },
+    "05-completion-summary": {
+      "title": "Dein Übungsverlauf",
+      "accent": "Übungsverlauf",
+      "subtitle": "Sieh deine Übungen und Minuten."
+    },
+    "06-dark-mode-session": {
+      "title": "Atme im Dunkelmodus",
+      "accent": "Dunkelmodus",
+      "subtitle": "Folge der Kugel vor dunklem Hintergrund."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Atemübungen",
+    "shortDescription": "Geführte Atemübungen mit animierter Kugel, Tönen und einstellbarem Tempo.",
+    "fullDescription": "Nimm dir ein paar Minuten zum Atmen. In Deep Breathing zeigt dir eine animierte Kugel, wann du einatmest, den Atem anhältst und ausatmest. Du kannst direkt ohne Konto starten.\n\nSieben geführte Atemübungen\n• Boxatmung (4-4-4-4): Vier gleich lange Phasen mit Einatmen, Anhalten, Ausatmen und erneutem Anhalten.\n• 4-7-8-Atmung: Atme länger aus, zum Beispiel als Teil deiner Abendroutine.\n• Kohärente Atmung: Atme langsam und gleichmäßig ein und aus.\n• Physiologischer Seufzer: Atme zweimal ein und anschließend langsam aus.\n• Du kannst auch Ujjayi, Bauchatmung oder die Lippenbremse wählen.\n\nWähle eine Übungsdauer von 1, 3, 5 oder 10 Minuten und passe das Tempo an. Dauertöne, binaurale Beats und rosa Rauschen begleiten dich auf Wunsch. Kurze Signaltöne und sanfte Vibrationen markieren jeden Wechsel. Lass den Bildschirm beim Üben eingeschaltet, wähle den hellen oder dunklen Modus und sieh deine absolvierten Übungen und Minuten auf deinem Gerät.\n\nAtmung und Gesundheit\nDiese App ist kein Medizinprodukt. Sie diagnostiziert, behandelt oder verhindert keine Erkrankungen. Die Erfahrungen können individuell unterschiedlich sein. Wende dich an medizinisches Fachpersonal, bevor du mit einer neuen Atemübung beginnst, besonders bei Atemwegs- oder Herz-Kreislauf-Erkrankungen oder während der Schwangerschaft."
+  }
+}

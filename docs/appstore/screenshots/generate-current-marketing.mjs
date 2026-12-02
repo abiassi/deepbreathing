@@ -1,83 +1,75 @@
 #!/usr/bin/env node
 
 /**
- * Rebuild three provisional marketing compositions from checked-in captures.
+ * Rebuild six provisional marketing compositions per selected storefront.
+ * The raw simulator captures are scaled and framed with localized captions.
+ * Follow ../submission-checklist.md before using these previews in App Store Connect.
  *
- * The source images are the committed, real simulator captures in raw/. This
- * script only scales them and places them in a deterministic composition; it never redraws
- * or edits the UI copy inside a capture. As of the Build 18 correction pass, these outputs
- * are fidelity references, not final App Store assets. Do not upload them until the physical-
- * device gate in ../submission-checklist.md passes and a fresh capture is approved.
- *
- * Usage (from the repository root):
- *   node docs/appstore/screenshots/generate-current-marketing.mjs
- *
- * Only marketing/asc-upload/02, 04, and 05 are written. The raw inputs are never overwritten,
- * so a fresh checkout can reproduce the provisional compositions. This command intentionally
- * does not generate the final Build 18 screenshot set.
+ * Usage: node docs/appstore/screenshots/generate-current-marketing.mjs [--locale en-US | --all-locales]
+ * Output: marketing/asc-upload/<ascLocale>/. This does not generate the final Build 18 screenshot set.
  */
 
-import { chromium } from "playwright";
-import { mkdir, readFile, stat } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { metadataDirectory, selectLocales } from "../../../scripts/appstore/asc-client.mjs";
+import { inspectScreenshot, SCREENSHOT_WIDTH as WIDTH, SCREENSHOT_HEIGHT as HEIGHT } from "../../../scripts/appstore/sync-asc-screenshots.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outputRoot = path.join(__dirname);
-const rawRoot = path.join(outputRoot, "raw");
-const uploadRoot = path.join(outputRoot, "marketing", "asc-upload");
+const { chromium } = createRequire(new URL("../../../apps/mobile/package.json", import.meta.url))("playwright");
+const root = path.dirname(fileURLToPath(import.meta.url));
+const rawRoot = path.join(root, "raw");
+const uploadRoot = path.join(root, "marketing", "asc-upload");
+const fontRoot = new URL("../../../assets/og-fonts/", import.meta.url);
 
-const WIDTH = 1284;
-const HEIGHT = 2778;
 const CREAM = "#fdf8f2";
 const INK = "#26150f";
 const MUTED = "#77655d";
 const RED = "#ed1d49";
 
 const shots = [
-  {
-    id: "02-mode-library-sheet",
-    title: '<span class="accent">7</span> science-backed<br>techniques',
-    subtitle: "Box, 4-7-8, Coherent, Physiological Sigh &amp; more",
-    tilt: -1.4,
-    screenTop: 535,
-    screenWidth: 1040,
-  },
-  {
-    id: "04-speed-settings",
-    title: 'Tune it to <span class="accent">your pace</span>',
-    subtitle: "Make each session feel like your own",
-    tilt: 1.2,
-    screenTop: 545,
-    screenWidth: 1020,
-  },
-  {
-    id: "05-completion-summary",
-    title: 'A small pause. <span class="accent">A real reset.</span>',
-    subtitle: "Finish a session, then carry the calm with you",
-    tilt: -0.8,
-    screenTop: 555,
-    screenWidth: 1020,
-  },
+  { id: "01-active-box-session", tilt: 0.8, screenTop: 515, screenWidth: 1000 },
+  { id: "02-mode-library-sheet", tilt: -1.4, screenTop: 535, screenWidth: 1040 },
+  { id: "03-duration-selector", tilt: -0.8, screenTop: 530, screenWidth: 1000 },
+  { id: "04-speed-settings", tilt: 1.2, screenTop: 545, screenWidth: 1020 },
+  { id: "05-completion-summary", tilt: -0.8, screenTop: 555, screenWidth: 1020 },
+  { id: "06-dark-mode-session", tilt: 0.8, screenTop: 515, screenWidth: 1000 },
 ];
 
-function asDataUri(buffer) {
-  return `data:image/png;base64,${buffer.toString("base64")}`;
+function escapeHtml(text) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return text.replace(/[&<>"']/g, (character) => entities[character]);
 }
 
-function escapeCss(value) {
-  return String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+function headline({ title, accent }, shotId) {
+  if (typeof title !== "string" || typeof accent !== "string" || !accent || !title.includes(accent)) {
+    throw new Error(`${shotId} must have a title containing its accent text.`);
+  }
+  const start = title.indexOf(accent);
+  return `${escapeHtml(title.slice(0, start))}<span class="accent">${escapeHtml(accent)}</span>${escapeHtml(title.slice(start + accent.length))}`;
 }
 
-function marketingMarkup(shot, dataUri) {
-  const screenHeight = Math.round(shot.screenWidth * HEIGHT / WIDTH);
+async function fontFace(family, file, weight) {
+  const bytes = await readFile(new URL(file, fontRoot));
+  return `@font-face { font-family: "${family}"; src: url(data:font/ttf;base64,${bytes.toString("base64")}) format("truetype"); font-weight: ${weight}; font-display: block; }`;
+}
+
+function marketingMarkup(shot, caption, locale, fontCss, source) {
+  const sourceWidth = source.readUInt32BE(16);
+  const sourceHeight = source.readUInt32BE(20);
+  const screenHeight = Math.round(shot.screenWidth * sourceHeight / sourceWidth);
+  const title = headline(caption, shot.id);
+  const subtitle = escapeHtml(caption.subtitle);
+  const dataUri = `data:image/png;base64,${source.toString("base64")}`;
   return `<!doctype html>
-<html><head><meta charset="utf-8"><style>
+<html lang="${escapeHtml(locale)}"><head><meta charset="utf-8"><style>
+  ${fontCss}
   * { box-sizing: border-box; }
   html, body { width: ${WIDTH}px; height: ${HEIGHT}px; margin: 0; overflow: hidden; background: ${CREAM}; }
   body {
     color: ${INK};
-    font-family: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Capture Inter", "Capture Japanese", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .art {
@@ -113,18 +105,26 @@ function marketingMarkup(shot, dataUri) {
     margin: 0;
     color: ${INK};
     font-size: 86px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -3.7px;
-    line-height: .98;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  :lang(ja) h1 {
+    font-size: 76px;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    word-break: keep-all;
   }
   h1 .accent { color: ${RED}; }
   .subtitle {
     margin: 30px auto 0;
     color: ${MUTED};
     font-size: 31px;
-    font-weight: 650;
+    font-weight: 400;
     letter-spacing: -.45px;
-    line-height: 1.2;
+    line-height: 1.25;
+    text-wrap: balance;
   }
   .device {
     position: absolute;
@@ -133,7 +133,7 @@ function marketingMarkup(shot, dataUri) {
     left: 50%;
     width: ${shot.screenWidth + 56}px;
     height: ${screenHeight + 56}px;
-    transform: translateX(-50%) rotate(${escapeCss(shot.tilt)}deg);
+    transform: translateX(-50%) rotate(${shot.tilt}deg);
     padding: 28px;
     border-radius: 116px;
     background: linear-gradient(135deg, #090807 0%, #25211e 47%, #080706 100%);
@@ -192,35 +192,84 @@ function marketingMarkup(shot, dataUri) {
   }
 </style></head><body>
   <main class="art">
-    <header><h1>${shot.title}</h1><p class="subtitle">${shot.subtitle}</p></header>
+    <header><h1>${title}</h1><p class="subtitle">${subtitle}</p></header>
     <div class="ground-shadow"></div>
     <div class="device"><div class="screen"><img src="${dataUri}" alt="Authentic Deep Breathing app capture"></div></div>
   </main>
 </body></html>`;
 }
 
-async function render(page, markup, outputPath) {
+async function readCapture(locale, id) {
+  try {
+    return await readFile(path.join(rawRoot, locale, `${id}.png`));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    console.log(`[fallback raw] ${locale}/${id}.png → raw/${id}.png`);
+    return readFile(path.join(rawRoot, `${id}.png`));
+  }
+}
+
+async function render(page, markup, outputPath, label) {
   await page.setContent(markup, { waitUntil: "load" });
-  await page.screenshot({ path: outputPath, type: "png", animations: "disabled" });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await document.querySelector(".screen img").decode();
+    const header = document.querySelector("header");
+    const title = header.querySelector("h1");
+    const device = document.querySelector(".device");
+    const text = document.createRange();
+    text.selectNodeContents(title);
+    const fits = () => {
+      const area = header.getBoundingClientRect();
+      return area.bottom + 52 <= device.getBoundingClientRect().top
+        && [...text.getClientRects()].every(({ left, right }) => left >= area.left - 1 && right <= area.right + 1);
+    };
+    for (let size = parseInt(getComputedStyle(title).fontSize, 10); size > 56 && !fits(); size -= 2) {
+      title.style.fontSize = `${size - 2}px`;
+    }
+    if (!fits()) throw new Error("Caption does not fit above the phone bezel.");
+  });
+  const image = await page.screenshot({ type: "png", animations: "disabled", omitBackground: false });
+  inspectScreenshot(image, label);
+  await writeFile(outputPath, image);
 }
 
 async function main() {
-  await mkdir(uploadRoot, { recursive: true });
+  const { values } = parseArgs({
+    options: {
+      locale: { type: "string" },
+      "all-locales": { type: "boolean" },
+      "legacy-flat": { type: "boolean" },
+    },
+  });
+  if (values.locale && values["all-locales"]) throw new Error("Choose either --locale or --all-locales.");
+  const locales = selectLocales(metadataDirectory, values["all-locales"] ? undefined : [values.locale ?? "en-US"]);
+  if (values["legacy-flat"]) console.log("Legacy flat files are preserved. Writing locale folders only.");
+
+  const inter = (await Promise.all([
+    fontFace("Capture Inter", "Inter-Bold.ttf", 700),
+    fontFace("Capture Inter", "Inter-Regular.ttf", 400),
+  ])).join("\n");
+  const japanese = locales.includes("ja") ? await fontFace("Capture Japanese", "NotoSansJP-Regular-NoInter.ttf", 400) : "";
 
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
-
   try {
-    for (const shot of shots) {
-      const sourcePath = path.join(rawRoot, `${shot.id}.png`);
-      const source = await readFile(sourcePath);
-      const dataUri = asDataUri(source);
-      const uploadPath = path.join(uploadRoot, `${shot.id}.png`);
-
-      await render(page, marketingMarkup(shot, dataUri), uploadPath);
-
-      const [rawStat, uploadStat] = await Promise.all([stat(sourcePath), stat(uploadPath)]);
-      console.log(`${shot.id}: read raw ${rawStat.size} bytes; wrote asc-upload ${uploadStat.size} bytes`);
+    const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
+    for (const locale of locales) {
+      const { screenshots } = JSON.parse(await readFile(new URL(`${locale}.json`, metadataDirectory), "utf8"));
+      const output = path.join(uploadRoot, locale);
+      await mkdir(output, { recursive: true });
+      const fontCss = locale === "ja" ? `${inter}\n${japanese}` : inter;
+      for (const shot of shots) {
+        const source = await readCapture(locale, shot.id);
+        const label = `${locale}/${shot.id}.png`;
+        try {
+          await render(page, marketingMarkup(shot, screenshots[shot.id], locale, fontCss, source), path.join(output, `${shot.id}.png`), label);
+        } catch (error) {
+          throw new Error(`${label}: ${error.message}`, { cause: error });
+        }
+        console.log(`[wrote] ${label}`);
+      }
     }
   } finally {
     await browser.close();
@@ -228,6 +277,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error);
+  console.error(error.message);
   process.exitCode = 1;
 });

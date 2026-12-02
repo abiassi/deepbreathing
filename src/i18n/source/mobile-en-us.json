@@ -1,0 +1,201 @@
+{
+  "modes": {
+    "Box Breathing": {
+      "name": "Box Breathing",
+      "phaseLabel": "4-4-4-4",
+      "use": "Focused breathing break",
+      "description": "Focused breathing break (4-4-4-4)"
+    },
+    "4-7-8 Relax": {
+      "name": "4-7-8 Relax",
+      "phaseLabel": "4-7-8",
+      "use": "Wind-down breathing pattern",
+      "description": "Wind-down breathing pattern (4-7-8)"
+    },
+    "Coherent Breathing": {
+      "name": "Coherent Breathing",
+      "phaseLabel": "5.5-5.5",
+      "use": "Slow, even breathing rhythm",
+      "description": "Slow, even breathing rhythm (5.5-5.5)"
+    },
+    "Physiological Sigh": {
+      "name": "Physiological Sigh",
+      "phaseLabel": "Double inhale",
+      "use": "Brief pattern for tense moments",
+      "description": "Brief pattern for tense moments (double inhale)"
+    },
+    "Ujjayi Breathing": {
+      "name": "Ujjayi Breathing",
+      "phaseLabel": "4-6",
+      "use": "Ocean breath for yoga & focus",
+      "description": "Ocean breath for yoga & focus (4-6)"
+    },
+    "Belly Breathing": {
+      "name": "Belly Breathing",
+      "phaseLabel": "4-6",
+      "use": "Diaphragmatic breathing foundation",
+      "description": "Diaphragmatic breathing foundation (4-6)"
+    },
+    "Pursed Lip Breathing": {
+      "name": "Pursed Lip Breathing",
+      "phaseLabel": "2-4",
+      "use": "Gentle longer-exhale practice",
+      "description": "Gentle longer-exhale practice (2-4)"
+    },
+    "Nadi Shodhana": {
+      "name": "Nadi Shodhana",
+      "phaseLabel": "Alternate nostrils",
+      "use": "Alternating nasal breathing pattern",
+      "description": "Alternating nasal breathing pattern (Alternate nostrils)"
+    },
+    "Buteyko Breathing": {
+      "name": "Buteyko Breathing",
+      "phaseLabel": "Gentle pauses",
+      "use": "Quiet nasal breathing practice",
+      "description": "Quiet nasal breathing practice (Gentle pauses)"
+    },
+    "Tummo Breathing": {
+      "name": "Tummo Breathing",
+      "phaseLabel": "Rhythmic breaths",
+      "use": "Traditional breathing pattern",
+      "description": "Traditional breathing pattern (Rhythmic breaths)"
+    },
+    "Breath of Fire": {
+      "name": "Breath of Fire",
+      "phaseLabel": "Rhythmic exhales",
+      "use": "Short, rhythmic breathing pattern",
+      "description": "Short, rhythmic breathing pattern (Rhythmic exhales)"
+    },
+    "Wim Hof Breathing": {
+      "name": "Unavailable breathing pattern",
+      "phaseLabel": "Unavailable",
+      "use": "Unavailable in this app",
+      "description": "Unavailable in this app"
+    }
+  },
+  "shell": {
+    "modes": "Modes",
+    "mode_library_open": "Open mode library",
+    "mode_library_collapse": "Collapse mode library",
+    "mode_library_handle": "Mode library handle",
+    "mode_library_handle_hint": "Swipe up to show breathing modes, or swipe down to hide the library",
+    "mode_library_collapse_hint": "Double-tap to return to the mode tab",
+    "mode_library_choose_hint": "Double-tap to choose a breathing mode",
+    "mode_library_switch_hint": "Double-tap to switch breathing mode",
+    "mode_library_row_aria": "{name}, {phaseLabel}, {use}",
+    "mode_selected": "Selected",
+    "mode_not_selected": "Not selected",
+    "practice_saved": "Practice saved",
+    "practice_synced": "{duration} synced to your account",
+    "practice_saved_announcement": "Practice saved. {duration} synced to your account.",
+    "session_complete_announcement": "Session complete. {headline}",
+    "save_progress_question": "Save your progress?",
+    "practice_saved_dismiss": "Dismiss practice saved banner",
+    "keep_practice_dismiss": "Dismiss keep practice prompt",
+    "double_tap_dismiss": "Double-tap to dismiss",
+    "session_complete": "Session complete",
+    "just_now": "Just now",
+    "session_meta": "{duration} · {time}",
+    "practice_local_only": "Saved on this device only. A free account keeps it, and every minute after, on any screen you pick up.",
+    "account_open": "Open account",
+    "sign_in_to_sync": "Sign in to sync",
+    "account_portrait": "Account portrait",
+    "account_sheet_dismiss": "Dismiss account sheet",
+    "account_sheet_close": "Close account sheet",
+    "double_tap_close": "Double-tap to close",
+    "account_sheet_handle": "Account sheet handle",
+    "account_sheet_handle_hint": "Swipe down to close the account sheet",
+    "your_practice": "Your practice",
+    "keep_it_with_you": "Keep it with you",
+    "your_account": "Your account",
+    "synced_web_phone": "Synced across web and phone",
+    "stat_minutes": "Minutes",
+    "stat_sessions": "Sessions",
+    "stat_day_streak": "Day streak",
+    "practice_last_28_days": "Last 28 days",
+    "practice_garden": "Your breath garden",
+    "practice_garden_aria": "Practice activity for the last 28 days",
+    "practice_day_active": "{date}: practiced",
+    "practice_day_rest": "{date}: rest",
+    "current_pattern": "Current pattern",
+    "fresh_start": "Fresh start",
+    "first_practice_day": "One completed breath plants your first day here.",
+    "practice_loading": "Loading your practice",
+    "sign_out": "Sign out",
+    "signing_out": "Signing out",
+    "signed_out": "Signed out.",
+    "delete_account_permanently": "Permanently delete account",
+    "delete_account_start_title": "Permanently delete account?",
+    "delete_account_confirm_title": "Confirm account deletion",
+    "delete_account_body": "This permanently deletes your account and all synced practice data. This cannot be undone.",
+    "delete_account": "Delete account",
+    "cancel": "Cancel",
+    "delete_account_hint": "Opens a confirmation dialog",
+    "delete_account_requesting": "Requesting account deletion",
+    "delete_account_check_email": "Check your email to confirm permanent deletion.",
+    "delete_account_done_title": "Account deleted",
+    "delete_account_done_body": "Your account and synced practice data have been permanently deleted.",
+    "delete_account_failed_title": "Could not delete account",
+    "guest_sync_body": "Continue to carry sessions, streaks, and settings between this phone and the web.",
+    "guest_account_optional": "Breathing always works without an account.",
+    "privacy_policy": "Privacy Policy",
+    "privacy_policy_open": "Open Privacy Policy",
+    "privacy_policy_hint": "Opens the privacy policy in your browser",
+    "continue_with_apple": "Continue with Apple",
+    "continue_with_google": "Continue with Google",
+    "signing_in_apple": "Signing in with Apple",
+    "signing_in_google": "Signing in with Google",
+    "signed_in_apple": "Signed in with Apple.",
+    "signed_in_google": "Signed in with Google.",
+    "sign_in_apple_hint": "Uses your Apple ID to sync your practice",
+    "sign_in_google_hint": "Uses your Google account to sync your practice",
+    "sign_in_failed_announcement": "Sign in failed. {error}",
+    "auth_apple_failed": "Could not sign in with Apple. Please try again.",
+    "auth_google_failed": "Could not sign in with Google. Please try again.",
+    "auth_apple_missing_token": "Apple did not return an identity token. Please try again.",
+    "auth_apple_missing_code": "Apple did not return an authorization code. Please try again.",
+    "auth_sign_out_failed": "Could not sign out. Please try again.",
+    "auth_delete_start_failed": "Could not start account deletion. Please try again.",
+    "auth_delete_confirm_failed": "Keep the app open, make sure you are signed in, and try the email link again.",
+    "auth_network_error": "Check your connection and try again.",
+    "auth_generic_error": "Something went wrong. Please try again.",
+    "privacy": "Privacy",
+    "privacy_choices": "Privacy choices",
+    "privacy_choices_open": "Open privacy choices",
+    "analytics_consent_body": "Allow optional, pseudonymous usage analytics (session starts and ends, mode, duration, and platform) to help us improve Deep Breathing. This is optional: the breathing experience works fully either way. You can change this choice anytime from Privacy.",
+    "analytics_allow_usage": "Allow usage analytics",
+    "analytics_allow": "Allow analytics",
+    "analytics_keep_on": "Keep analytics on",
+    "analytics_turn_off": "Turn analytics off",
+    "analytics_keep_off": "Keep analytics off",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "stop_session": "Stop session",
+    "duration_minutes": "Duration (min)",
+    "no_timer": "No timer",
+    "breathing_pace": "Breathing pace",
+    "muted": "Muted",
+    "duration_seconds_short": "{n}s",
+    "duration_minutes_short": "{n} min"
+  },
+  "plurals": {
+    "minutes_of_calm": {
+      "one": "{n} minute of calm",
+      "other": "{n} minutes of calm"
+    },
+    "sessions_count": {
+      "one": "{n} session",
+      "other": "{n} sessions"
+    },
+    "sessions_keep_headline": {
+      "one": "That's {n} session of calm, keep it?",
+      "other": "That's {n} sessions of calm, keep it?"
+    }
+  },
+  "infoPlist": {
+    "CFBundleDisplayName": "Deep Breathing",
+    "NSMicrophoneUsageDescription": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs."
+  }
+}

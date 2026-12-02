@@ -257,7 +257,7 @@ export function PatternPage({
       </section>
 
       <section className="relative z-10 mx-auto mt-6 w-full max-w-6xl space-y-12 rounded-t-[48px] bg-background/95 px-4 pb-20 pt-16 backdrop-blur-sm sm:px-6 lg:px-8">
-        {!renderContext ? <AppStorePromotion variant="strip" /> : null}
+        <AppStorePromotion variant="strip" locale={renderContext?.locale} />
 
         {page.meta.dateModified && (
           <p className="text-xs text-muted-foreground -mt-6" data-i18n="credentials">

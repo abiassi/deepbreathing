@@ -15,6 +15,7 @@ import BottomSheet, {
   BottomSheetScrollView,
   useScrollEventsHandlersDefault,
   type BottomSheetBackdropProps,
+  type BottomSheetBackgroundProps,
   type BottomSheetHandleProps,
 } from '@gorhom/bottom-sheet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,22 +23,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ModeName, BREATHING_PATTERNS } from './breathing-web/constants';
+import { useMobileLocale } from '../i18n/useMobileLocale';
 
-interface ModeEntry {
-  name: ModeName;
-  color: string;
-  phaseLabel: string;
-  use: string;
-}
-
-const SHIPPED_MODES: ModeEntry[] = [
-  { name: ModeName.Box, color: BREATHING_PATTERNS[ModeName.Box].color, phaseLabel: '4-4-4-4', use: 'Focus & stress reduction' },
-  { name: ModeName.Relax, color: BREATHING_PATTERNS[ModeName.Relax].color, phaseLabel: '4-7-8', use: 'Sleep & deep relaxation' },
-  { name: ModeName.Coherent, color: BREATHING_PATTERNS[ModeName.Coherent].color, phaseLabel: '5.5-5.5', use: 'HRV & heart-rate balance' },
-  { name: ModeName.Sigh, color: BREATHING_PATTERNS[ModeName.Sigh].color, phaseLabel: 'Double inhale', use: 'Stress reset' },
-  { name: ModeName.Ujjayi, color: BREATHING_PATTERNS[ModeName.Ujjayi].color, phaseLabel: '4-6', use: 'Yoga & ocean breath focus' },
-  { name: ModeName.Belly, color: BREATHING_PATTERNS[ModeName.Belly].color, phaseLabel: '4-6', use: 'Diaphragmatic breathing foundation' },
-  { name: ModeName.PursedLip, color: BREATHING_PATTERNS[ModeName.PursedLip].color, phaseLabel: '2-4', use: 'Gentle longer-exhale practice' },
+const SHIPPED_MODES = [
+  ModeName.Box,
+  ModeName.Relax,
+  ModeName.Coherent,
+  ModeName.Sigh,
+  ModeName.Ujjayi,
+  ModeName.Belly,
+  ModeName.PursedLip,
 ];
 
 interface Props {
@@ -50,6 +45,10 @@ interface Props {
 const ROW_HEIGHT = 62;
 const HANDLE_HEIGHT = 24;
 const DRAWER_LABEL_HEIGHT = 44;
+
+function ModeLibraryBackground({ pointerEvents, style }: BottomSheetBackgroundProps) {
+  return <View pointerEvents={pointerEvents} style={[style, styles.sheetBackground]} aria-hidden />;
+}
 
 function relativeLuminance(hex: string) {
   const channels = hex.slice(1).match(/../g)?.map((value) => Number.parseInt(value, 16) / 255);
@@ -75,6 +74,7 @@ function accessibleTint(color: string, background: string) {
 }
 
 export default function ModeLibrarySheet({ theme, hidden = false, activeModeName, onSelectMode }: Props) {
+  const { bcp47, modeInfo, tShell } = useMobileLocale();
   const insets = useSafeAreaInsets();
   const { height: windowHeight, fontScale } = useWindowDimensions();
   const scrollY = useSharedValue(0);
@@ -152,11 +152,12 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
         pressBehavior={0}
         accessible
         accessibilityRole="button"
-        accessibilityLabel="Collapse mode library"
-        accessibilityHint="Double-tap to return to the mode tab"
+        accessibilityLanguage={bcp47}
+        accessibilityLabel={tShell('mode_library_collapse')}
+        accessibilityHint={tShell('mode_library_collapse_hint')}
       />
     ),
-    [],
+    [bcp47, tShell],
   );
   const renderHandle = useCallback(
     (props: BottomSheetHandleProps) => (
@@ -166,11 +167,12 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
         accessibilityElementsHidden={contentHidden}
         importantForAccessibility={contentHidden ? 'no-hide-descendants' : 'yes'}
         accessibilityRole="adjustable"
-        accessibilityLabel="Mode library handle"
-        accessibilityHint="Swipe up to show breathing modes, or swipe down to hide the library"
+        accessibilityLanguage={bcp47}
+        accessibilityLabel={tShell('mode_library_handle')}
+        accessibilityHint={tShell('mode_library_handle_hint')}
       />
     ),
-    [contentHidden],
+    [bcp47, contentHidden, tShell],
   );
   const handleRowPress = useCallback((mode: ModeName) => {
     onSelectMode(mode);
@@ -199,10 +201,13 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
       enableContentPanningGesture
       enableHandlePanningGesture
       backdropComponent={renderBackdrop}
+      backgroundComponent={ModeLibraryBackground}
       handleComponent={renderHandle}
       onAnimate={(_fromIndex, toIndex) => setSheetIndex(toIndex)}
       onChange={setSheetIndex}
       accessible={false}
+      accessibilityRole={null}
+      accessibilityLabel={null}
       backgroundStyle={{ backgroundColor: bg, borderColor: border, borderWidth: StyleSheet.hairlineWidth }}
       handleIndicatorStyle={{ backgroundColor: handleColor, width: 42 }}
       style={styles.sheet}
@@ -230,12 +235,13 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
             if (sheetIndex === 1) setLabelHeight(event.nativeEvent.layout.height);
           }}
           accessibilityRole="button"
-          accessibilityLabel={sheetIndex === 1 ? 'Collapse mode library' : 'Open mode library'}
-          accessibilityHint={sheetIndex === 1 ? 'Double-tap to return to the mode tab' : 'Double-tap to choose a breathing mode'}
+          accessibilityLanguage={bcp47}
+          accessibilityLabel={tShell(sheetIndex === 1 ? 'mode_library_collapse' : 'mode_library_open')}
+          accessibilityHint={tShell(sheetIndex === 1 ? 'mode_library_collapse_hint' : 'mode_library_choose_hint')}
           accessibilityState={{ expanded: sheetIndex === 1 }}
           onAccessibilityEscape={closeSheet}
         >
-          <Text style={[styles.drawerLabelText, { color: subtle }]}>Modes</Text>
+          <Text style={[styles.drawerLabelText, { color: subtle }]}>{tShell('modes')}</Text>
         </Pressable>
         <View style={styles.scrollContainer} onLayout={(event) => viewportHeight.set(event.nativeEvent.layout.height)}>
           <BottomSheetScrollView
@@ -251,30 +257,33 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
               accessibilityElementsHidden={rowsHidden}
               importantForAccessibility={rowsHidden ? 'no-hide-descendants' : 'yes'}
             >
-              {SHIPPED_MODES.map((entry, index) => {
-                const active = activeModeName === entry.name || (activeModeName === null && entry.name === ModeName.Box);
-                const checkColor = accessibleTint(entry.color, bg);
+              {SHIPPED_MODES.map((mode, index) => {
+                const { name, phaseLabel, use } = modeInfo(mode);
+                const { color } = BREATHING_PATTERNS[mode];
+                const active = (activeModeName ?? ModeName.Box) === mode;
+                const checkColor = accessibleTint(color, bg);
                 return (
                   <Pressable
-                    key={entry.name}
+                    key={mode}
                     style={({ pressed }) => [
                       styles.row,
                       index < SHIPPED_MODES.length - 1 && { borderBottomColor: rowSep, borderBottomWidth: StyleSheet.hairlineWidth },
                       pressed && styles.pressed,
                     ]}
-                    onPress={() => handleRowPress(entry.name)}
+                    onPress={() => handleRowPress(mode)}
                     accessibilityRole="radio"
-                    accessibilityLabel={`${entry.name}, ${entry.phaseLabel}, ${entry.use}`}
-                    accessibilityHint="Double-tap to switch breathing mode"
-                    accessibilityState={{ selected: active }}
-                    accessibilityValue={{ text: active ? 'Selected' : 'Not selected' }}
+                    accessibilityLanguage={bcp47}
+                    accessibilityLabel={tShell('mode_library_row_aria', { name, phaseLabel, use })}
+                    accessibilityHint={tShell('mode_library_switch_hint')}
+                    aria-checked={active}
+                    accessibilityValue={{ text: tShell(active ? 'mode_selected' : 'mode_not_selected') }}
                   >
                     <View style={styles.rowText} accessible={false}>
                       <View style={styles.titleRow}>
-                        <View style={[styles.dot, { backgroundColor: entry.color, marginTop: Math.max(0, (18 * fontScale - 12) / 2) }]} />
-                        <Text style={[styles.modeName, { color: text }]}>{entry.name}</Text>
+                        <View style={[styles.dot, { backgroundColor: color, marginTop: Math.max(0, (18 * fontScale - 12) / 2) }]} />
+                        <Text style={[styles.modeName, { color: text }]}>{name}</Text>
                       </View>
-                      <Text style={[styles.modeDetail, { color: subtle }]}>{entry.phaseLabel} · {entry.use}</Text>
+                      <Text style={[styles.modeDetail, { color: subtle }]}>{phaseLabel} · {use}</Text>
                     </View>
                     {active ? <Text style={[styles.check, { color: checkColor }]} accessible={false}>✓</Text> : null}
                   </Pressable>
@@ -296,6 +305,7 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
 
 const styles = StyleSheet.create({
   sheet: { zIndex: 90 },
+  sheetBackground: { borderRadius: 15 },
   rowList: { paddingHorizontal: 20 },
   scrollContainer: { flex: 1 },
   fade: { position: 'absolute', left: 0, right: 0, height: 24 },

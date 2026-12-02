@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
 | 2026-12-01 | [Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay](#2026-12-01-breathing-visualizer-in-place-start-cta-and-fading-hero-overlay) | 🔄 Implemented |
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
 | 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
@@ -69,6 +70,22 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-01: Mobile App & App Store Localization (Option A: 9 non-EN in-app, Wave 1 7 storefronts)
+
+**Hypothesis.** Localizing the iPhone app in nine non-English languages and releasing localized listings in seven Wave 1 storefronts will increase first-time downloads in those territories. Localized web promotions will generate clicks once the matching App Store listing and app binary are live.
+
+**Baseline, November 2 to 29, 2026.**
+
+- **GA4.** 2,361 visitors, 556 promotion viewers, and 38 clickers. All 38 clickers were on English pages (100%). Non-English pages had 0 clickers.
+- **App Store.** 52 first-time downloads overall and 5 across Wave 1 territories. ES had 3, BR had 1, FR had 1, and JP, DE, IT, and MX each had 0.
+
+**Pre-committed success criteria.** Evaluate the first 28 days after the Wave 1 release. Both criteria must pass.
+
+- Across ES, BR, FR, JP, DE, IT, and MX, App Store first-time downloads reach at least 15 and account for at least 25% of all first-time downloads.
+- Non-English web promotions have more than 0 clickers and at least 4% view-to-click CTR. Divide unique clickers by unique promotion viewers on non-English pages in the same GA4 window.
+
+The website uses one Apple campaign token, `ct=dbe_website`. Read web engagement by GA4 page locale and App Store downloads by Apple territory.
 
 ### 2026-12-01: Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay
 

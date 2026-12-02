@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathing no graba audio ni solicita acceso al micrófono. Este aviso es obligatorio porque el motor de reproducción de audio usa una biblioteca que hace referencia a las interfaces del micrófono."
+}

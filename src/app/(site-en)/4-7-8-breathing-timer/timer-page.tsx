@@ -192,9 +192,11 @@ export function TimerPage({
       </section>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl rounded-t-[48px] bg-background/95 px-4 pb-16 pt-16 backdrop-blur-sm sm:px-6 lg:px-8">
-        {!renderContext ? (
-          <AppStorePromotion className="mb-12" variant="strip" />
-        ) : null}
+        <AppStorePromotion
+          className="mb-12"
+          variant="strip"
+          locale={renderContext?.locale}
+        />
 
         <p className="mb-6 text-xs text-muted-foreground">{copy("updated")}</p>
         <div className="mb-8 glow-card rounded-[32px] border border-border bg-card p-6">

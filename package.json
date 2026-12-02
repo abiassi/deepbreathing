@@ -64,6 +64,7 @@
     "verify:native-i18n-preview": "node ./scripts/i18n/verify-native-preview-build.mjs",
     "test:i18n-content-quality": "node --test ./scripts/tests/native-i18n-content-quality.test.mjs",
     "check:email-contract": "node --test ./scripts/tests/email-reply-address.test.mjs",
+    "check:store-metadata": "node ./scripts/appstore/validate-store-metadata.mjs",
     "check:email-dns": "CHECK_EMAIL_DNS=1 node --test ./scripts/tests/email-reply-address.test.mjs",
     "check:production-source": "node ./scripts/release/verify-production-source.mjs",
     "test": "node --test ./scripts/tests/*.test.mjs",

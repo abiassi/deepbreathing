@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "fr-FR",
+  "webLocale": "fr-FR",
+  "playLocale": "fr-FR",
+  "appInfo": {
+    "name": "Deep Breathing: Respiration",
+    "subtitle": "Carrée, 4-7-8 et détente",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/fr/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Faites une pause pour respirer. Suivez la sphère, les sons ou les vibrations. Essayez la respiration carrée ou le rythme 4-7-8 en fin de journée.",
+    "description": "Prenez quelques minutes pour respirer. Ouvrez Deep Breathing et suivez le mouvement de la sphère pour savoir quand inspirer, retenir votre souffle et expirer. Vous pouvez commencer sans créer de compte.\n\nSept techniques guidées\n• Respiration carrée (4-4-4-4). Inspirez, retenez votre souffle, expirez et marquez une pause, sur quatre temps égaux.\n• Respiration 4-7-8. Prolongez l’expiration, par exemple dans votre routine du soir.\n• Cohérence respiratoire. Inspirez et expirez lentement à intervalles réguliers.\n• Soupir physiologique. Inspirez deux fois de suite, puis expirez lentement.\n• Essayez aussi la respiration ujjayi, abdominale ou à lèvres pincées.\n\nChoisissez une séance de 1, 3, 5 ou 10 minutes et ajustez la vitesse. Les signaux sonores et les vibrations douces indiquent les changements de phase. Pour le fond sonore, choisissez des sons continus, des battements binauraux ou du bruit rose. Gardez l’écran allumé pendant la pratique, passez du mode clair au mode sombre et retrouvez vos totaux de séances et de minutes sur votre appareil.\n\nRespiration et santé\nCette application n’est pas un dispositif médical. Elle ne sert pas à diagnostiquer, traiter ou prévenir une maladie. L’expérience varie d’une personne à l’autre. Consultez un professionnel de santé qualifié avant de commencer une nouvelle pratique respiratoire, surtout si vous avez une affection respiratoire ou cardiovasculaire, ou si vous êtes enceinte.\n\nConfidentialité sur iOS\nL’application iOS ne collecte pas de statistiques d’utilisation et ne suit pas votre activité sur les applications ou sites d’autres entreprises. Utilisez l’application sans compte ou connectez-vous avec Apple ou Google pour synchroniser vos séances et vos réglages. Politique de confidentialité pour iOS : https://deepbreathingexercises.com/fr/ios-privacy",
+    "keywords": "méditation,sommeil,relaxation,stress,concentration,pleine conscience,cohérence,pause",
+    "whatsNew": "L’application est disponible dans davantage de langues. Lancez une séance guidée sans vous connecter.",
+    "supportUrl": "https://deepbreathingexercises.com/fr/support",
+    "marketingUrl": "https://deepbreathingexercises.com/fr"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Suivez la sphère",
+      "accent": "sphère",
+      "subtitle": "Inspirez, retenez votre souffle, expirez."
+    },
+    "02-mode-library-sheet": {
+      "title": "Sept techniques guidées",
+      "accent": "Sept",
+      "subtitle": "Respiration carrée, 4-7-8 et bien plus."
+    },
+    "03-duration-selector": {
+      "title": "Choisissez votre durée",
+      "accent": "durée",
+      "subtitle": "Pratiquez 1, 3, 5 ou 10 minutes."
+    },
+    "04-speed-settings": {
+      "title": "Respirez à votre rythme",
+      "accent": "rythme",
+      "subtitle": "Réglez la vitesse de chaque exercice."
+    },
+    "05-completion-summary": {
+      "title": "Retrouvez vos séances",
+      "accent": "séances",
+      "subtitle": "Consultez vos totaux de séances et de minutes."
+    },
+    "06-dark-mode-session": {
+      "title": "Respirez en mode sombre",
+      "accent": "mode sombre",
+      "subtitle": "Suivez la sphère sur un fond sombre."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Respiration",
+    "shortDescription": "Exercices guidés avec sphère animée, sons et rythme réglable.",
+    "fullDescription": "Prenez quelques minutes pour respirer. Ouvrez Deep Breathing et suivez le mouvement de la sphère pour savoir quand inspirer, retenir votre souffle et expirer. Vous pouvez commencer sans créer de compte.\n\nSept techniques guidées\n• Respiration carrée (4-4-4-4). Inspirez, retenez votre souffle, expirez et marquez une pause, sur quatre temps égaux.\n• Respiration 4-7-8. Prolongez l’expiration, par exemple dans votre routine du soir.\n• Cohérence respiratoire. Inspirez et expirez lentement à intervalles réguliers.\n• Soupir physiologique. Inspirez deux fois de suite, puis expirez lentement.\n• Essayez aussi la respiration ujjayi, abdominale ou à lèvres pincées.\n\nChoisissez une séance de 1, 3, 5 ou 10 minutes et ajustez la vitesse. Les signaux sonores et les vibrations douces indiquent les changements de phase. Pour le fond sonore, choisissez des sons continus, des battements binauraux ou du bruit rose. Gardez l’écran allumé pendant la pratique, passez du mode clair au mode sombre et retrouvez vos totaux de séances et de minutes sur votre appareil.\n\nRespiration et santé\nCette application n’est pas un dispositif médical. Elle ne sert pas à diagnostiquer, traiter ou prévenir une maladie. L’expérience varie d’une personne à l’autre. Consultez un professionnel de santé qualifié avant de commencer une nouvelle pratique respiratoire, surtout si vous avez une affection respiratoire ou cardiovasculaire, ou si vous êtes enceinte."
+  }
+}

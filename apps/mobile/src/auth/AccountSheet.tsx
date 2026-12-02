@@ -17,6 +17,7 @@ import BottomSheet, {
   BottomSheetHandle,
   BottomSheetScrollView,
   type BottomSheetBackdropProps,
+  type BottomSheetBackgroundProps,
   type BottomSheetHandleProps,
 } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
@@ -29,11 +30,11 @@ import {
 } from '../sync/session-sync-client';
 import AuthActions from './AuthActions';
 import { accountAvatarUri } from './account-avatar';
-import { authClient, signOut } from './auth-client';
+import { accountDeletionFetchOptions, authClient, signOut } from './auth-client';
+import { ModeName } from '../components/breathing-web/types';
+import { useMobileLocale } from '../i18n/useMobileLocale';
 
-const PRIVACY_POLICY_URL = Platform.OS === 'ios'
-  ? 'https://deepbreathingexercises.com/ios-privacy.html'
-  : 'https://deepbreathingexercises.com/privacy';
+type AccountMessage = 'auth_sign_out_failed' | 'auth_delete_start_failed' | 'delete_account_check_email';
 
 interface AccountUser {
   id?: string | null;
@@ -48,6 +49,10 @@ interface Props {
   user: AccountUser | null;
   practice: AccountPracticeSummary | null;
   onClose: () => void;
+}
+
+function AccountSheetBackground({ pointerEvents, style }: BottomSheetBackgroundProps) {
+  return <View pointerEvents={pointerEvents} style={[style, styles.sheetBackground]} aria-hidden />;
 }
 
 function dateKey(date: Date) {
@@ -70,7 +75,8 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
   const sheetRef = useRef<BottomSheet>(null);
   const titleRef = useRef<TextInstance>(null);
   const insets = useSafeAreaInsets();
-  const [message, setMessage] = useState<string | null>(null);
+  const { bcp47, modeInfo, privacyPolicyUrl, tShell } = useMobileLocale();
+  const [message, setMessage] = useState<AccountMessage | null>(null);
   const [sheetIndex, setSheetIndex] = useState(-1);
   const [pendingAction, setPendingAction] = useState<'signOut' | 'delete' | null>(null);
   const dark = theme === 'dark';
@@ -84,6 +90,12 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
   const days = useMemo(() => recentDays(28), []);
   const activeDays = useMemo(() => new Set(practice?.activeDays ?? []), [practice?.activeDays]);
   const sheetVisible = open && sheetIndex >= 0;
+  const currentMode = Object.values(ModeName).find((mode) => mode === practice?.currentMode);
+  const numberFormat = useMemo(() => new Intl.NumberFormat(bcp47), [bcp47]);
+  const dateFormat = useMemo(
+    () => new Intl.DateTimeFormat(bcp47, { dateStyle: 'long' }),
+    [bcp47],
+  );
 
   const closeSheet = useCallback(() => {
     sheetRef.current?.close();
@@ -102,13 +114,13 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
 
   useEffect(() => {
     if (pendingAction === 'signOut') {
-      AccessibilityInfo.announceForAccessibility('Signing out.');
+      AccessibilityInfo.announceForAccessibility(tShell('signing_out'));
     } else if (pendingAction === 'delete') {
-      AccessibilityInfo.announceForAccessibility('Requesting account deletion.');
+      AccessibilityInfo.announceForAccessibility(tShell('delete_account_requesting'));
     } else if (message) {
-      AccessibilityInfo.announceForAccessibility(message);
+      AccessibilityInfo.announceForAccessibility(tShell(message));
     }
-  }, [message, pendingAction]);
+  }, [message, pendingAction, tShell]);
 
   // Plain BottomSheet (not BottomSheetModal): present() on the modal variant
   // no-ops silently under reanimated 4 / RN new architecture, which left the
@@ -128,11 +140,12 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
         pressBehavior="close"
         accessible
         accessibilityRole="button"
-        accessibilityLabel="Dismiss account sheet"
-        accessibilityHint="Double-tap to close"
+        accessibilityLanguage={bcp47}
+        accessibilityLabel={tShell('account_sheet_dismiss')}
+        accessibilityHint={tShell('double_tap_close')}
       />
     ),
-    [],
+    [bcp47, tShell],
   );
 
   const renderHandle = useCallback(
@@ -143,42 +156,41 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
         accessibilityElementsHidden={!sheetVisible}
         importantForAccessibility={sheetVisible ? 'yes' : 'no-hide-descendants'}
         accessibilityRole="adjustable"
-        accessibilityLabel="Account sheet handle"
-        accessibilityHint="Swipe down to close the account sheet"
+        accessibilityLanguage={bcp47}
+        accessibilityLabel={tShell('account_sheet_handle')}
+        accessibilityHint={tShell('account_sheet_handle_hint')}
       />
     ),
-    [sheetVisible],
+    [bcp47, sheetVisible, tShell],
   );
 
   const requestDeletion = useCallback(async () => {
     setPendingAction('delete');
     setMessage(null);
     try {
-      const result = await authClient.deleteUser({ callbackURL: '/' });
-      setMessage(result.error
-        ? result.error.message ?? 'Could not start account deletion.'
-        : 'Check your email to confirm permanent deletion.');
+      const result = await authClient.deleteUser({ callbackURL: '/' }, accountDeletionFetchOptions(bcp47));
+      setMessage(result.error ? 'auth_delete_start_failed' : 'delete_account_check_email');
     } catch {
-      setMessage('Could not start account deletion.');
+      setMessage('auth_delete_start_failed');
     } finally {
       setPendingAction(null);
     }
-  }, []);
+  }, [bcp47]);
 
   const confirmDeletion = useCallback(() => {
     Alert.alert(
-      'Permanently delete account?',
-      'This removes your account and all synced practice data. This cannot be undone.',
+      tShell('delete_account_start_title'),
+      tShell('delete_account_body'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: tShell('cancel'), style: 'cancel' },
         {
-          text: 'Delete account',
+          text: tShell('delete_account'),
           style: 'destructive',
           onPress: () => void requestDeletion(),
         },
       ],
     );
-  }, [requestDeletion]);
+  }, [requestDeletion, tShell]);
 
   const signOutAccount = useCallback(async () => {
     setPendingAction('signOut');
@@ -186,18 +198,19 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
     try {
       const result = await signOut();
       if (result && 'error' in result && result.error) {
-        throw new Error(result.error.message ?? 'Could not sign out.');
+        setMessage('auth_sign_out_failed');
+        return;
       }
       const guestId = await getOrCreateGuestId();
       await prepareStorageOwner({ kind: 'guest', id: guestId });
-      AccessibilityInfo.announceForAccessibility('Signed out.');
+      AccessibilityInfo.announceForAccessibility(tShell('signed_out'));
       closeSheet();
     } catch {
-      setMessage('Could not sign out. Please try again.');
+      setMessage('auth_sign_out_failed');
     } finally {
       setPendingAction(null);
     }
-  }, [closeSheet]);
+  }, [closeSheet, tShell]);
 
   return (
     <BottomSheet
@@ -210,10 +223,13 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
       enableContentPanningGesture
       enableHandlePanningGesture
       backdropComponent={renderBackdrop}
+      backgroundComponent={AccountSheetBackground}
       handleComponent={renderHandle}
       onChange={setSheetIndex}
       onClose={onClose}
       accessible={false}
+      accessibilityRole={null}
+      accessibilityLabel={null}
       style={styles.sheet}
       backgroundStyle={{ backgroundColor: background, borderColor: border, borderWidth: StyleSheet.hairlineWidth }}
       handleIndicatorStyle={{ backgroundColor: dark ? '#745746' : '#c9aa94', width: 42 }}
@@ -233,21 +249,22 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
         >
           <View style={styles.header}>
             <View style={styles.headerCopy} accessible={false}>
-              <Text style={[styles.eyebrow, { color: subtle }]}>YOUR PRACTICE</Text>
+              <Text style={[styles.eyebrow, { color: subtle }]}>{tShell('your_practice')}</Text>
               <Text
                 ref={titleRef}
                 style={[styles.title, { color: text }]}
                 accessible
                 accessibilityRole="header"
               >
-                {user ? 'Your practice' : 'Keep it with you'}
+                {tShell(user ? 'your_practice' : 'keep_it_with_you')}
               </Text>
             </View>
             <Pressable
               onPress={closeSheet}
               accessibilityRole="button"
-              accessibilityLabel="Close account sheet"
-              accessibilityHint="Double-tap to close"
+              accessibilityLanguage={bcp47}
+              accessibilityLabel={tShell('account_sheet_close')}
+              accessibilityHint={tShell('double_tap_close')}
               accessibilityState={{ disabled: false }}
               onAccessibilityEscape={closeSheet}
               style={styles.close}
@@ -259,11 +276,11 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
           {user ? (
             <View style={styles.accountBody}>
               <View style={[styles.identity, { backgroundColor: card, borderColor: border }]}>
-                <Image source={accountAvatarUri(user)} style={styles.avatar} contentFit="cover" alt="Account portrait" />
+                <Image source={accountAvatarUri(user)} style={styles.avatar} contentFit="cover" alt={tShell('account_portrait')} />
                 <View style={styles.identityCopy}>
-                  <Text style={[styles.accountName, { color: text }]} selectable>{user.name || 'Your account'}</Text>
+                  <Text style={[styles.accountName, { color: text }]} selectable>{user.name || tShell('your_account')}</Text>
                   <Text style={[styles.email, { color: subtle }]} selectable numberOfLines={1}>{user.email}</Text>
-                  <Text style={[styles.syncing, { color: subtle }]}>Synced across web and phone</Text>
+                  <Text style={[styles.syncing, { color: subtle }]}>{tShell('synced_web_phone')}</Text>
                 </View>
               </View>
 
@@ -271,32 +288,35 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
                 <>
                   <View style={styles.statsRow}>
                     <View style={[styles.stat, { backgroundColor: card, borderColor: border }]}>
-                      <Text style={[styles.statValue, { color: text }]} selectable>{practice.totalMinutes}</Text>
-                      <Text style={[styles.statLabel, { color: subtle }]}>Minutes</Text>
+                      <Text style={[styles.statValue, { color: text }]} selectable>{numberFormat.format(practice.totalMinutes)}</Text>
+                      <Text style={[styles.statLabel, { color: subtle }]} numberOfLines={2} adjustsFontSizeToFit>{tShell('stat_minutes')}</Text>
                     </View>
                     <View style={[styles.stat, { backgroundColor: card, borderColor: border }]}>
-                      <Text style={[styles.statValue, { color: text }]} selectable>{practice.sessionsCompleted}</Text>
-                      <Text style={[styles.statLabel, { color: subtle }]}>Sessions</Text>
+                      <Text style={[styles.statValue, { color: text }]} selectable>{numberFormat.format(practice.sessionsCompleted)}</Text>
+                      <Text style={[styles.statLabel, { color: subtle }]} numberOfLines={2} adjustsFontSizeToFit>{tShell('stat_sessions')}</Text>
                     </View>
                     <View style={[styles.stat, { backgroundColor: card, borderColor: border }]}>
-                      <Text style={[styles.statValue, { color: text }]} selectable>{practice.currentStreak}</Text>
-                      <Text style={[styles.statLabel, { color: subtle }]}>Day streak</Text>
+                      <Text style={[styles.statValue, { color: text }]} selectable>{numberFormat.format(practice.currentStreak)}</Text>
+                      <Text style={[styles.statLabel, { color: subtle }]} numberOfLines={2} adjustsFontSizeToFit>{tShell('stat_day_streak')}</Text>
                     </View>
                   </View>
 
                   {practice.sessionsCompleted > 0 ? (
                     <View style={[styles.gardenCard, { backgroundColor: card, borderColor: border }]}>
                       <View style={styles.sectionHeader}>
-                        <Text style={[styles.sectionTitle, { color: text }]} accessibilityRole="header">Last 28 days</Text>
-                        <Text style={[styles.sectionMeta, { color: subtle }]}>Your breath garden</Text>
+                        <Text style={[styles.sectionTitle, { color: text }]} accessibilityRole="header">{tShell('practice_last_28_days')}</Text>
+                        <Text style={[styles.sectionMeta, { color: subtle }]}>{tShell('practice_garden')}</Text>
                       </View>
-                      <View style={styles.garden} accessibilityLabel="Practice activity for the last 28 days">
+                      <View style={styles.garden} accessibilityLabel={tShell('practice_garden_aria')}>
                         {days.map((day) => (
                           <View
                             key={day}
                             accessible
                             accessibilityRole="image"
-                            accessibilityLabel={`${day}: ${activeDays.has(day) ? 'practiced' : 'rest'}`}
+                            accessibilityLanguage={bcp47}
+                            accessibilityLabel={tShell(activeDays.has(day) ? 'practice_day_active' : 'practice_day_rest', {
+                              date: dateFormat.format(new Date(`${day}T00:00:00`)),
+                            })}
                             style={[
                               styles.gardenDay,
                               activeDays.has(day)
@@ -306,10 +326,10 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
                           />
                         ))}
                       </View>
-                      {practice.currentMode ? (
+                      {currentMode ? (
                         <View style={[styles.patternRow, { borderTopColor: border }]}>
-                          <Text style={[styles.patternLabel, { color: subtle }]}>Current pattern</Text>
-                          <Text style={[styles.patternValue, { color: text }]} numberOfLines={1}>{practice.currentMode}</Text>
+                          <Text style={[styles.patternLabel, { color: subtle }]}>{tShell('current_pattern')}</Text>
+                          <Text style={[styles.patternValue, { color: text }]} numberOfLines={1}>{modeInfo(currentMode).name}</Text>
                         </View>
                       ) : null}
                     </View>
@@ -317,16 +337,16 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
                     <View style={[styles.freshStart, { backgroundColor: card, borderColor: border }]}>
                       <View style={[styles.freshOrb, { backgroundColor: accent }]} accessible={false} />
                       <View style={styles.freshCopy}>
-                        <Text style={[styles.sectionTitle, { color: text }]}>Fresh start</Text>
-                        <Text style={[styles.freshBody, { color: subtle }]}>One completed breath plants your first day here.</Text>
+                        <Text style={[styles.sectionTitle, { color: text }]}>{tShell('fresh_start')}</Text>
+                        <Text style={[styles.freshBody, { color: subtle }]}>{tShell('first_practice_day')}</Text>
                       </View>
                     </View>
                   )}
                 </>
               ) : (
                 <View style={styles.loadingPractice}>
-                  <ActivityIndicator color={accent} accessibilityLabel="Loading your practice" />
-                  <Text style={[styles.loadingText, { color: subtle }]} accessibilityLiveRegion="polite">Loading your practice…</Text>
+                  <ActivityIndicator color={accent} accessibilityLabel={tShell('practice_loading')} />
+                  <Text style={[styles.loadingText, { color: subtle }]} accessibilityLiveRegion="polite">{tShell('practice_loading')}</Text>
                 </View>
               )}
 
@@ -335,41 +355,43 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
                 onPress={() => void signOutAccount()}
                 disabled={pendingAction !== null}
                 accessibilityRole="button"
-                accessibilityLabel={pendingAction === 'signOut' ? 'Signing out' : 'Sign out'}
+                accessibilityLabel={tShell(pendingAction === 'signOut' ? 'signing_out' : 'sign_out')}
                 accessibilityState={{ disabled: pendingAction !== null, busy: pendingAction === 'signOut' }}
               >
-                {pendingAction === 'signOut' ? <ActivityIndicator color={accent} accessibilityLabel="Signing out" /> : <Text style={[styles.actionText, { color: text }]}>Sign out</Text>}
+                {pendingAction === 'signOut' ? <ActivityIndicator color={accent} accessibilityLabel={tShell('signing_out')} /> : <Text style={[styles.actionText, { color: text }]}>{tShell('sign_out')}</Text>}
               </Pressable>
               <Pressable
                 style={styles.deleteAction}
                 onPress={confirmDeletion}
                 disabled={pendingAction !== null}
                 accessibilityRole="button"
-                accessibilityLabel="Permanently delete account"
-                accessibilityHint="Opens a confirmation dialog"
+                accessibilityLanguage={bcp47}
+                accessibilityLabel={tShell('delete_account_permanently')}
+                accessibilityHint={tShell('delete_account_hint')}
                 accessibilityState={{ disabled: pendingAction !== null, busy: pendingAction === 'delete' }}
               >
-                {pendingAction === 'delete' ? <ActivityIndicator color={dark ? '#f0a08c' : '#9f352b'} accessibilityLabel="Requesting account deletion" /> : <Text style={[styles.deleteText, { color: dark ? '#f0a08c' : '#9f352b' }]}>Permanently delete account</Text>}
+                {pendingAction === 'delete' ? <ActivityIndicator color={dark ? '#f0a08c' : '#9f352b'} accessibilityLabel={tShell('delete_account_requesting')} /> : <Text style={[styles.deleteText, { color: dark ? '#f0a08c' : '#9f352b' }]}>{tShell('delete_account_permanently')}</Text>}
               </Pressable>
-              {pendingAction === 'delete' ? <Text style={[styles.message, { color: subtle }]} accessibilityRole="alert" accessibilityLiveRegion="polite">Requesting account deletion…</Text> : null}
-              {message ? <Text style={[styles.message, { color: subtle }]} accessibilityRole="alert" accessibilityLiveRegion="polite" selectable>{message}</Text> : null}
+              {pendingAction === 'delete' ? <Text style={[styles.message, { color: subtle }]} accessibilityRole="alert" accessibilityLiveRegion="polite">{tShell('delete_account_requesting')}</Text> : null}
+              {message ? <Text style={[styles.message, { color: subtle }]} accessibilityRole="alert" accessibilityLiveRegion="polite" selectable>{tShell(message)}</Text> : null}
             </View>
           ) : (
             <View style={styles.guestBody}>
-              <Text style={[styles.bodyCopy, { color: subtle }]}>Continue to carry sessions, streaks, and settings between this phone and the web.</Text>
+              <Text style={[styles.bodyCopy, { color: subtle }]}>{tShell('guest_sync_body')}</Text>
               <AuthActions theme={theme} onAuthenticated={closeSheet} />
-              <Text style={[styles.privacy, { color: subtle }]}>Breathing always works without an account.</Text>
+              <Text style={[styles.privacy, { color: subtle }]}>{tShell('guest_account_optional')}</Text>
             </View>
           )}
           <View style={styles.privacyFooter}>
             <Pressable
               style={styles.privacyLinkButton}
-              onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)}
+              onPress={() => void Linking.openURL(privacyPolicyUrl(Platform.OS))}
               accessibilityRole="link"
-              accessibilityLabel="Open Privacy Policy"
-              accessibilityHint="Opens the privacy policy in your browser"
+              accessibilityLanguage={bcp47}
+              accessibilityLabel={tShell('privacy_policy_open')}
+              accessibilityHint={tShell('privacy_policy_hint')}
             >
-              <Text style={[styles.privacyLink, { color: accent }]}>Privacy Policy</Text>
+              <Text style={[styles.privacyLink, { color: accent }]}>{tShell('privacy_policy')}</Text>
             </Pressable>
           </View>
         </BottomSheetScrollView>
@@ -380,11 +402,12 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
 
 const styles = StyleSheet.create({
   sheet: { zIndex: 100 },
+  sheetBackground: { borderRadius: 15 },
   accessibilityContainer: { flex: 1 },
   content: { paddingHorizontal: 24, paddingTop: 8 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 },
   headerCopy: { flex: 1, minWidth: 0 },
-  eyebrow: { fontSize: 11, letterSpacing: 2.2, fontWeight: '700' },
+  eyebrow: { fontSize: 11, letterSpacing: 2.2, fontWeight: '700', textTransform: 'uppercase' },
   title: { fontSize: 30, lineHeight: 36, fontWeight: '700', marginTop: 6, letterSpacing: -0.5 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginTop: -6, marginRight: -8 },
   closeText: { fontSize: 32, lineHeight: 34 },
@@ -404,7 +427,7 @@ const styles = StyleSheet.create({
   statsRow: { flexDirection: 'row', gap: 9 },
   stat: { flex: 1, minHeight: 82, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
   statValue: { fontSize: 24, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  statLabel: { fontSize: 10, marginTop: 4, textTransform: 'uppercase', letterSpacing: 0.7 },
+  statLabel: { fontSize: 10, marginTop: 4, paddingHorizontal: 4, textAlign: 'center', textTransform: 'uppercase', letterSpacing: 0.7 },
   gardenCard: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, padding: 16 },
   sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
   sectionTitle: { fontSize: 16, fontWeight: '700' },

@@ -8,7 +8,7 @@ import { classifyLeaf } from "../audit-structured-i18n-mapping.mjs";
 import { DURATION_CONTENT_ROUTES } from "../bespoke/compile-duration-content.mjs";
 import { RESONANCE_GUIDE_ROUTES } from "../bespoke/compile-resonance-guide-content.mjs";
 import { RW03_APP_ROUTES } from "../bespoke/compile-rw03-app-pages.mjs";
-import { assert, englishPath, hash, i18nRoot, json, pointer, readJson, root, runCli, writeArtifact } from "./model.mjs";
+import { assert, englishPath, exactKeys, hash, i18nRoot, json, mobileEnglishPath, pointer, readJson, root, runCli, writeArtifact } from "./model.mjs";
 
 const bespokeRoot = join(i18nRoot, "content/bespoke");
 
@@ -110,14 +110,17 @@ function bindingTexts(bindings) {
   return Object.fromEntries(Object.entries(bindings).map(([field, binding]) => [field, binding.sourceText]));
 }
 
-function unit(source, { route, sharedChrome, structured = false } = {}) {
+function unit(source, { route, sharedChrome, structured = false, allStrings = false } = {}) {
   const messages = {};
   function visit(value, parts) {
     if (Array.isArray(value)) return value.map((child, index) => visit(child, [...parts, index]));
     if (value && typeof value === "object") {
       return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, visit(child, [...parts, key])]));
     }
-    if (typeof value !== "string" || !value.trim()) return value;
+    if (typeof value !== "string" || !value.trim()) {
+      assert(!allStrings, `${pointer(parts)}: expected non-empty text`);
+      return value;
+    }
 
     const field = String(parts.at(-1));
     const semanticParts = field.split(".");
@@ -125,18 +128,20 @@ function unit(source, { route, sharedChrome, structured = false } = {}) {
     if (structured && parts[0] === "content" && !["content", "keyword"].includes(classifyLeaf(parts.slice(1), value))) {
       return value;
     }
-    if (structuralFields.has(leaf)
-      || /^(?:(?:https?:\/\/|mailto:|\/)[^\s]+|#[\da-f]{3,8}|[\w.%+-]+@[\w.-]+\.[a-z]{2,})$/i.test(value)) {
+    if (!allStrings && (structuralFields.has(leaf)
+      || /^(?:(?:https?:\/\/|mailto:|\/)[^\s]+|#[\da-f]{3,8}|[\w.%+-]+@[\w.-]+\.[a-z]{2,})$/i.test(value))) {
       return value;
     }
 
     const record = { text: value, sha256: hash(value) };
-    const parent = semanticParts.length > 1 ? semanticParts.at(-2) : parts.at(-2);
-    if ((parent === "meta" || parent === "metadata") && leaf === "title") {
-      Object.assign(record, { isSeoTitle: true, maxLength: 70 });
-    }
-    if ((parent === "meta" || parent === "metadata") && leaf === "description") {
-      Object.assign(record, { isSeoDescription: true, maxLength: 165 });
+    if (!allStrings) {
+      const parent = semanticParts.length > 1 ? semanticParts.at(-2) : parts.at(-2);
+      if ((parent === "meta" || parent === "metadata") && leaf === "title") {
+        Object.assign(record, { isSeoTitle: true, maxLength: 70 });
+      }
+      if ((parent === "meta" || parent === "metadata") && leaf === "description") {
+        Object.assign(record, { isSeoDescription: true, maxLength: 165 });
+      }
     }
     if (leaf === "disclaimer" && route === "/for/anxiety") record.regionalSafety = "crisis";
     if (leaf === "disclaimer" && route === "/for/panic-attacks") record.regionalSafety = "emergency";
@@ -150,6 +155,44 @@ function unit(source, { route, sharedChrome, structured = false } = {}) {
     template: visit(source, []),
     messages,
   };
+}
+
+function mobileUnits(source, modeNames) {
+  exactKeys(source, ["modes", "shell", "plurals", "infoPlist"], "mobile-en-us.json");
+  exactKeys(source.modes, Object.values(modeNames), "mobile-en-us.json:modes");
+  for (const [mode, entry] of Object.entries(source.modes)) {
+    const label = `mobile-en-us.json:modes:${mode}`;
+    exactKeys(entry, ["name", "phaseLabel", "use", "description"], label);
+    assert(Object.values(entry).every((text) => typeof text === "string"), `${label}: expected text fields`);
+  }
+  exactKeys(source.plurals, ["minutes_of_calm", "sessions_count", "sessions_keep_headline"], "mobile-en-us.json:plurals");
+  for (const [key, variants] of Object.entries(source.plurals)) {
+    exactKeys(variants, ["one", "other"], `mobile-en-us.json:plurals:${key}`);
+    assert(Object.values(variants).every((text) => typeof text === "string" && text.includes("{n}")),
+      `mobile-en-us.json:plurals:${key}: expected a {n} placeholder in every variant`);
+  }
+  exactKeys(source.infoPlist, ["CFBundleDisplayName", "NSMicrophoneUsageDescription"], "mobile-en-us.json:infoPlist");
+  assert(source.infoPlist.CFBundleDisplayName === "Deep Breathing", "mobile-en-us.json: app name must be Deep Breathing");
+  assert(typeof source.infoPlist.NSMicrophoneUsageDescription === "string",
+    "mobile-en-us.json: microphone explanation must be text");
+  assert(source.shell && typeof source.shell === "object" && !Array.isArray(source.shell)
+    && Object.keys(source.shell).length > 0 && Object.values(source.shell).every((text) => typeof text === "string"),
+  "mobile-en-us.json:shell must map message keys to text");
+
+  return Object.fromEntries(Object.entries(source).map(([name, value]) => [name, unit(value, { allStrings: true })]));
+}
+
+export async function readLegacyRuntimePhrases() {
+  const runtime = await sourceFile("src/components/resonance/runtime-phrases.ts");
+  const labelSource = declaration(runtime, "MODE_LABELS").getText(runtime);
+  const labels = runInNewContext(`(${labelSource})`, {
+    PIPELINE_MODE_LABELS: {},
+    DEFAULT_MODE_LABELS: literal(runtime, "DEFAULT_MODE_LABELS"),
+    ITALIAN_MODE_LABELS: literal(runtime, "ITALIAN_MODE_LABELS"),
+  }, { timeout: 1000 });
+  return Object.fromEntries(["es", "pt", "fr", "de", "ja"].map((language) => [
+    language, { phrases: literal(runtime, language.toUpperCase()), modeLabels: labels[language] },
+  ]));
 }
 
 export async function extractEnglish() {
@@ -204,9 +247,10 @@ export async function extractEnglish() {
 
   const runtime = await sourceFile("src/components/resonance/runtime-phrases.ts");
   families["runtime-phrases"] = {
-    phrases: unit(literal(runtime, "EN")),
-    modeLabels: unit(literal(runtime, "DEFAULT_MODE_LABELS")),
+    phrases: unit(literal(runtime, "EN"), { allStrings: true }),
+    modeLabels: unit(literal(runtime, "DEFAULT_MODE_LABELS"), { allStrings: true }),
   };
+  families.mobile = mobileUnits(await readJson(mobileEnglishPath), modeNames);
 
   const languages = await sourceFile("src/app/(site-en)/languages/page.tsx");
   families["languages-page"] = {

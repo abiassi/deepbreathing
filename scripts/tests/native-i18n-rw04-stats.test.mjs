@@ -58,9 +58,9 @@ test("R-W04 stats bundles are complete and deterministic", async () => {
           first.publication.coverage[locale].reviewedReplacements,
       },
       {
-        externalBindings: 24,
+        externalBindings: 22,
         gapReplacements: 5,
-        reviewedReplacements: 33,
+        reviewedReplacements: 35,
       },
     );
   }

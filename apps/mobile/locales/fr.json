@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathing n’enregistre pas de son et ne demande pas l’accès au microphone. Cette mention est obligatoire parce que le système de lecture audio utilise une bibliothèque qui fait référence aux API du microphone."
+}

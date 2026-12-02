@@ -5,6 +5,10 @@ import test from "node:test";
 
 const ROOT = process.cwd();
 const authSource = fs.readFileSync(path.join(ROOT, "src/lib/auth.ts"), "utf8");
+const emailTemplatesSource = fs.readFileSync(
+  path.join(ROOT, "src/i18n/emails.ts"),
+  "utf8",
+);
 const appleAuthSource = fs.readFileSync(
   path.join(ROOT, "src/lib/apple-auth.ts"),
   "utf8",
@@ -33,7 +37,11 @@ test("account deletion revokes stored Apple tokens without blocking deletion", (
   assert.match(appleAuthSource, /if \(response\.ok\)/);
   assert.match(appleAuthSource, /must not block account deletion/);
   assert.match(authSource, /\[apple-revocation\] deletion cleanup incomplete/);
-  assert.match(authSource, /remove Deep Breathing Exercises from your Apple ID settings/);
+  assert.match(authSource, /renderAccountDeletionEmail/);
+  assert.match(
+    emailTemplatesSource,
+    /remove Deep Breathing Exercises from your Apple ID settings/,
+  );
 });
 
 test("account deletion verification is never suppressed and surfaces mail errors", () => {
@@ -62,8 +70,14 @@ test("native deletion emails use a deep-link handoff while web keeps HTTPS", () 
 test("native deletion deep links require explicit confirmation and retry safely", () => {
   assert.match(nativeHomeSource, /Linking\.getInitialURL\(\)/);
   assert.match(nativeHomeSource, /Linking\.addEventListener\('url'/);
-  assert.match(nativeHomeSource, /Alert\.alert\(\s*'Confirm account deletion'/s);
-  assert.match(nativeHomeSource, /authClient\.deleteUser\(\{ token \}\)/);
+  assert.match(
+    nativeHomeSource,
+    /Alert\.alert\(\s*tShell\('delete_account_confirm_title'\)/s,
+  );
+  assert.match(
+    nativeHomeSource,
+    /authClient\.deleteUser\(\{ token \},\s*accountDeletionFetchOptions\(bcp47\)\)/,
+  );
   assert.match(nativeHomeSource, /handledDeletionTokensRef\.current\.delete\(token\)/);
-  assert.match(nativeHomeSource, /Could not delete account/);
+  assert.match(nativeHomeSource, /tShell\('delete_account_failed_title'\)/);
 });

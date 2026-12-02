@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "replacements": [
     {
+      "messagePath": "techniques.items.physiological-sigh.description",
+      "sourceText": "Panic Reset (Double Inhale)",
+      "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+      "reason": "Correct the Japanese description of the exercise and its double inhale.",
+      "translations": {
+        "de-de": "Panik-Reset (Doppel-Inhale)",
+        "es-es": "Reinicio ante el pánico (Doble inhalación)",
+        "fr-fr": "Réinitialisation en cas de panique (double inspiration)",
+        "ja-jp": "ストレスリセット（2回吸気）",
+        "pt-br": "Reset de Pânico (Inalação Dupla)"
+      }
+    },
+    {
+      "messagePath": "techniques.items.pursed-lip.name",
+      "sourceText": "Pursed Lip Breathing",
+      "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+      "reason": "Use the established Japanese name for pursed lip breathing.",
+      "translations": {
+        "de-de": "Gepresste Lippenatmung",
+        "es-es": "Respiración con labios fruncidos",
+        "fr-fr": "Respiration à lèvres pincées",
+        "ja-jp": "口すぼめ呼吸",
+        "pt-br": "Respiração com Lábios Fruncidos"
+      }
+    },
+    {
       "messagePath": "schema.howToName",
       "sourceText": "How to use a breathing visualizer",
       "reviewedSourceHash": "5f2b7d29d64574b522ab44f86aefc15f7c9c5ae4a4cb2479c344d7c465b9ee62",

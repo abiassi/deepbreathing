@@ -37,7 +37,7 @@ test("mobile: ONE speed measure — no per-phase sliders, no toggle pill", () =>
   assert.doesNotMatch(exp, /paceOpen/, "pace toggle state must not return");
   assert.doesNotMatch(exp, /Adjust breath pace/, "toggle pill button must not return");
   assert.match(exp, /\{isRunning && \(/, "bare slider is limited to active playback");
-  assert.match(exp, /<PaceSlider\n\s+value=\{speedMultiplier\}/, "pace panel/slider binds the single measure");
+  assert.match(exp, /<PaceSlider[\s\S]*?value=\{speedMultiplier\}/, "pace panel/slider binds the single measure");
   assert.match(exp, /minimal/, "bare (label-less) slider mode exists");
 });
 

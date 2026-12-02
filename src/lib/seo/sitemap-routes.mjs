@@ -23,6 +23,7 @@ export const DEFAULT_EXCLUDED_ROUTES = [
   '/sensory-studio',
   '/stats',
   '/recommend',
+  '/ios-privacy',
 ];
 export const DEFAULT_LOCALE_PREFIXES = [];
 export const EDGE_PROXY_LOCALE_PREFIXES = translatedLocales

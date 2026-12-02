@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathingは音声を録音せず、マイクへのアクセスも要求しません。音声再生エンジンがマイクのAPIを参照するライブラリを使用しているため、この記載が必要です。"
+}

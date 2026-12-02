@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathing spelar inte in ljud och begär inte åtkomst till mikrofonen. Den här informationen krävs eftersom ljuduppspelningen använder ett bibliotek som hänvisar till mikrofonens API:er."
+}

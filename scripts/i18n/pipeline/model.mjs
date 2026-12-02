@@ -6,17 +6,38 @@ import { fileURLToPath } from "node:url";
 export const root = fileURLToPath(new URL("../../../", import.meta.url));
 export const i18nRoot = join(root, "src/i18n");
 export const englishPath = join(i18nRoot, "source/en-us.json");
+export const mobileEnglishPath = join(i18nRoot, "source/mobile-en-us.json");
 export const localeRoot = join(i18nRoot, "locales");
 
-export const groups = {
+const sharedGroups = { "runtime-phrases": ["runtime-phrases"], mobile: ["mobile"] };
+const webGroups = {
   core: ["home", "breathe-index", "for-index", "timer-4-7-8", "about", "trust-pages", "privacy-support", "stats"],
   breathe: ["breathe"],
   "use-cases": ["use-cases"],
   guides: ["duration-exercises", "insomnia-4-7-8", "resonance-guides", "rw02-route-client", "holiday-breathing"],
   tools: ["breathing-visualizer", "embed", "rw03-app-pages"],
-  "runtime-phrases": ["runtime-phrases"],
   "languages-page": ["languages-page"],
 };
+
+export function localeGroups(locale) {
+  return locale.source === "pipeline" ? { ...webGroups, ...sharedGroups } : sharedGroups;
+}
+
+export function familyUnits(manifest, family, locale) {
+  const units = manifest.families[family];
+  if (family !== "mobile") return units;
+
+  const { plurals } = units;
+  const categories = new Intl.PluralRules(locale.code).resolvedOptions().pluralCategories;
+  const template = Object.fromEntries(Object.keys(plurals.template).map((key) => [
+    key, Object.fromEntries(categories.map((category) => [category, null])),
+  ]));
+  const messages = Object.fromEntries(Object.keys(template).flatMap((key) => categories.map((category) => {
+    const path = pointer([key, category]);
+    return [path, plurals.messages[path] ?? plurals.messages[pointer([key, "other"])]];
+  })));
+  return { ...units, plurals: { template, messages } };
+}
 
 export function assert(condition, message) {
   if (!condition) throw new Error(message);

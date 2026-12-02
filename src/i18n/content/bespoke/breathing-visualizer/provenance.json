@@ -821,10 +821,8 @@
           "status": "explicit-source-alias"
         },
         "techniques.items.physiological-sigh.description": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-          "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "status": "reviewed-replacement"
         },
         "techniques.items.physiological-sigh.name": {
           "catalogRoute": "/breathing-visualizer",
@@ -845,10 +843,8 @@
           "status": "route-catalog-exact"
         },
         "techniques.items.pursed-lip.name": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-          "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "status": "reviewed-replacement"
         },
         "techniques.items.tummo.action": {
           "catalogRoute": "/breathing-visualizer",
@@ -1476,10 +1472,8 @@
           "status": "explicit-source-alias"
         },
         "techniques.items.physiological-sigh.description": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-          "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "status": "reviewed-replacement"
         },
         "techniques.items.physiological-sigh.name": {
           "catalogRoute": "/breathing-visualizer",
@@ -1500,10 +1494,8 @@
           "status": "route-catalog-exact"
         },
         "techniques.items.pursed-lip.name": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-          "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "status": "reviewed-replacement"
         },
         "techniques.items.tummo.action": {
           "catalogRoute": "/breathing-visualizer",
@@ -2131,10 +2123,8 @@
           "status": "explicit-source-alias"
         },
         "techniques.items.physiological-sigh.description": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-          "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "status": "reviewed-replacement"
         },
         "techniques.items.physiological-sigh.name": {
           "catalogRoute": "/breathing-visualizer",
@@ -2155,10 +2145,8 @@
           "status": "route-catalog-exact"
         },
         "techniques.items.pursed-lip.name": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-          "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "status": "reviewed-replacement"
         },
         "techniques.items.tummo.action": {
           "catalogRoute": "/breathing-visualizer",
@@ -2786,10 +2774,8 @@
           "status": "explicit-source-alias"
         },
         "techniques.items.physiological-sigh.description": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-          "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "status": "reviewed-replacement"
         },
         "techniques.items.physiological-sigh.name": {
           "catalogRoute": "/breathing-visualizer",
@@ -2810,10 +2796,8 @@
           "status": "route-catalog-exact"
         },
         "techniques.items.pursed-lip.name": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-          "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "status": "reviewed-replacement"
         },
         "techniques.items.tummo.action": {
           "catalogRoute": "/breathing-visualizer",
@@ -3441,10 +3425,8 @@
           "status": "explicit-source-alias"
         },
         "techniques.items.physiological-sigh.description": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-          "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
+          "status": "reviewed-replacement"
         },
         "techniques.items.physiological-sigh.name": {
           "catalogRoute": "/breathing-visualizer",
@@ -3465,10 +3447,8 @@
           "status": "route-catalog-exact"
         },
         "techniques.items.pursed-lip.name": {
-          "catalogRoute": "/breathing-visualizer",
-          "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-          "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255",
-          "status": "route-catalog-exact"
+          "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "status": "reviewed-replacement"
         },
         "techniques.items.tummo.action": {
           "catalogRoute": "/breathing-visualizer",
