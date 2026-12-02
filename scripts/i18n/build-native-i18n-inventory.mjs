@@ -345,11 +345,6 @@ export const DEPENDENCY_GROUPS = Object.freeze([
         detail: "Still contains MassTranslate GSC/Bing synchronization commands and OAuth recovery steps.",
       },
       {
-        file: "docs/indexing-queue.md",
-        marker: "mass-translate",
-        detail: "Contains operational and historical references to MassTranslate URL-submission tools.",
-      },
-      {
         file: "docs/FUNNEL-DASHBOARD.md",
         marker: "mass-translate",
         detail: "A dated dashboard snapshot names MassTranslate as a prior GSC data source.",

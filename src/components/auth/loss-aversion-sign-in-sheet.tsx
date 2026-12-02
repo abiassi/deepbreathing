@@ -8,14 +8,14 @@
  * proof, no fake streak. One rollback line: CHALLENGER_SHARE=0 in variant.ts.
  */
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { X, Check, Loader2, Activity } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import {
-  createRuntimePhraseResolver,
   type RuntimePhraseKey,
 } from "@/components/resonance/runtime-phrases";
+import { useRuntimePhraseResolver } from "@/components/resonance/runtime-phrases-provider";
 
 function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
   if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
@@ -56,7 +56,7 @@ export function LossAversionSignInSheet({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [emailOpen, setEmailOpen] = useState(false);
   const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const phrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
+  const phrases = useRuntimePhraseResolver(locale);
   const t = (key: RuntimePhraseKey, vars?: Record<string, string | number>) =>
     phrases.resolve(key, vars).text;
   // Preserve the reviewed English Prompt C copy while giving every other

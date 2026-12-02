@@ -246,7 +246,7 @@ export function generatedModules(allLocales, compiled, manifest) {
   }
 
   const recordType = "Readonly<Record<string, Readonly<Record<string, string>>>>";
-  const runtimeModule = header +
+  const runtimeModule =
     exportRecord("PIPELINE_RUNTIME_PHRASES", runtime, "Readonly<Record<string, PipelinePhraseTable>>") +
     exportRecord("PIPELINE_MODE_LABELS", modes, "Readonly<Record<string, PipelineModeLabels>>") +
     exportRecord("PIPELINE_RUNTIME_LOCALE_ALIASES", Object.fromEntries(aliases), "Readonly<Record<string, string>>") +
@@ -258,8 +258,8 @@ export function generatedModules(allLocales, compiled, manifest) {
     [join(i18nRoot, "generated/locale-codes.ts"), header +
       `export const GENERATED_LOCALE_CODES = ${JSON.stringify(allLocales.map(({ code }) => code))} as const;\n` +
       "export type LocaleCode = (typeof GENERATED_LOCALE_CODES)[number];\n"],
-    [join(i18nRoot, "generated/runtime-phrases-pipeline.ts"), runtimeModule],
-    [join(root, "apps/mobile/src/components/breathing-web/runtime-phrases-pipeline.ts"), runtimeModule],
+    [join(i18nRoot, "generated/runtime-phrases-pipeline.ts"), header + 'import "server-only";\n\n' + runtimeModule],
+    [join(root, "apps/mobile/src/components/breathing-web/runtime-phrases-pipeline.ts"), header + runtimeModule],
     [join(i18nRoot, "generated/languages-page-labels.ts"), header + exportRecord("PIPELINE_LANGUAGES_PAGE_LABELS", languages, recordType)],
     ...mobileArtifacts(allLocales, compiled, manifest),
   ]);

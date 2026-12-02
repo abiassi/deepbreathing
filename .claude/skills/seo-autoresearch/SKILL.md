@@ -17,9 +17,8 @@ One cycle of the research-and-ledger loop agreed 2026-07-18 (refreshed 2026-12-0
 
 1. **Read first (non-negotiable):** `docs/SEO-EXPERIMENTS.md` index + Key Learnings, `docs/FUNNEL-DASHBOARD.md`, `docs/runbooks/tools-and-data-sources.md`.
 2. **Settle verdicts.** Find entries whose measure-after date has passed. Apply the pre-committed criteria — do not relitigate. Data sources:
-   - `pnpm seo:opportunities --page /path` (or `mcp__gsc__search_analytics` via the durable `ga-visibility` SA) for exact page + query GSC metrics and GA4 funnel events.
+   - `pnpm seo:opportunities --page /path` (or `mcp__gsc__search_analytics` via the durable `ga-visibility` SA) for exact page + query GSC metrics, Bing stats/queries (`GetRankAndTrafficStats`, `GetPageStats`, `GetPageQueryStats` via `~/.config/dbe-bing-api-key`), and GA4 funnel events.
    - `GSC_SA_KEY_FILE=~/.config/dbe-ga-visibility-sa.json node scripts/gsc-index-status.mjs` for indexing/canonical checks.
-   - Bing Webmaster API (`GetRankAndTrafficStats`, when reachable) for Bing-scoped experiments.
    - Update entry body + index row + roll-up counts.
 3. **Harvest opportunities (headless, zero paid subscriptions).**
    - Run `pnpm seo:opportunities` (default 28d matured window vs previous 28d + 90d query matrix). Inspect:
@@ -43,7 +42,7 @@ One cycle of the research-and-ledger loop agreed 2026-07-18 (refreshed 2026-12-0
 ## Gotchas
 
 - Both `pnpm seo:opportunities` and `mcp__gsc__*` use `~/.config/dbe-ga-visibility-sa.json` (headless, never expires). Both clamp windows to `today - 2` so GSC and GA4 `engagedSessions` are matured.
-- Changing any page title changes its prerendered OG image hash: run `pnpm exec next build && pnpm og:registry` and commit `src/data/og-images.json` (CI `check:og-registry` enforces this).
+- Changing any page title changes its prerendered OG image hash: run `pnpm og:sync` (which runs `next build && pnpm og:registry && next build && pnpm run check:og-registry`) and commit `src/data/og-images.json`. If you also edited bespoke localized copy (e.g. under `src/i18n/locales/`), run `pnpm run i18n:compile && node scripts/i18n/build-native-i18n-inventory.mjs` first.
 - GSC drilldown deep-links in the web UI 400 — prefer `pnpm seo:opportunities --page /path`, or navigate to the Pages report and click rows.
 - URL Inspection `coverageState` drifts between reads; don't treat one read as fact.
 - Every locale is a native Next.js route rendered server-side; verify rendered HTML directly without cache warming or bot UA spoofing.

@@ -187,6 +187,16 @@ instance. Missing rows, privacy-withheld rows, invalid segments, and dates
 that are not yet complete are reported as `missing` or `partial`, never as
 zeroes.
 
+### Historical retention & backfill
+
+Apple retains only a rolling **~35-day daily window** for `ONGOING` analytics
+report instances. For history older than ~35 days, use either:
+1. A `ONE_TIME_SNAPSHOT` Analytics Report request (takes ~24–48h for Apple to
+   generate daily CSVs), or
+2. 90-day topline totals from the App Store Connect Analytics Overview UI
+   (`/analytics/app/d90/6786431781/overview` — SPA cards require
+   `document.body.innerText` rather than accessibility snapshots).
+
 ### Integrity, retries, and deterministic reads
 
 Each instance is atomic. A failed segment, invalid row, or wrong app identifier

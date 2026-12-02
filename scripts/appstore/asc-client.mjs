@@ -32,7 +32,7 @@ export function parseSyncArgs(args) {
 }
 
 export function selectLocales(directory, requested) {
-  const available = readdirSync(directory).filter((name) => name.endsWith(".json"))
+  const available = readdirSync(directory).filter((name) => name.endsWith(".json") && name !== "listings.json")
     .map((name) => name.slice(0, -5)).sort();
   if (!available.length) throw new Error("No local storefront JSON files found.");
   if (!requested) return available;

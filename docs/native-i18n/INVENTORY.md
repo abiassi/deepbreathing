@@ -248,11 +248,11 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `src/components/language-switcher.tsx:23` | Reads the injected proxy global, duplicates locale/path logic, and delays links until hydration to avoid rewritten double-prefix URLs. |
-| `src/components/resonance/runtime-phrases.ts:1619` | Uses the injected language as the first locale signal for the existing interactive phrase catalog. |
+| `src/components/resonance/runtime-phrases.ts:566` | Uses the injected language as the first locale signal for the existing interactive phrase catalog. |
 | `apps/mobile/src/components/breathing-web/runtime-phrases.ts:29` | Mobile web-content copy mirrors the same injected-global locale detection. |
 | `src/components/resonance/Resonance.tsx:22` | Consumes the runtime phrase resolver and reports fallback misses; native routing must provide its locale explicitly. |
 | `src/components/auth/sign-in-sheet.tsx:9` | Detects the proxy-backed runtime locale before resolving sign-in copy. |
-| `src/components/auth/session-complete-prompt.tsx:14` | Detects the proxy-backed runtime locale before resolving conversion-prompt copy. |
+| `src/components/auth/session-complete-prompt.tsx:13` | Detects the proxy-backed runtime locale before resolving conversion-prompt copy. |
 | `src/lib/share-utm.ts:21` | Reads proxy-mutated `document.title` and `<html lang>` because localized meta descriptions are unavailable. |
 | `src/lib/render-inline-links.tsx:10` | Assumes the proxy preserves citation link URLs; this is compatibility coupling rather than locale detection. |
 
@@ -275,7 +275,7 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `scripts/build-og-translations.mjs:2` | Scrapes localized apex pages and treats proxy-produced `og:title` as authoritative. |
-| `package.json:23` | Exposes the proxy-scraping OG translation build command. |
+| `package.json:26` | Exposes the proxy-scraping OG translation build command. |
 | `src/data/og-translations.json:3` | Checked-in localized OG-title artifact produced by live-site scraping. |
 | `src/app/og/route.tsx:3` | Consumes the proxy-derived OG-title artifact for query-based images. |
 | `src/app/og/[slug]/route.tsx:3` | Consumes the proxy-derived OG-title artifact for slug-based images. |
@@ -308,19 +308,18 @@ The groups below separate live coupling from migration provenance and historical
 
 | Evidence | Dependency / cutover implication |
 |---|---|
-| `CLAUDE.md:147` | Canonical project guidance still documents proxy URL semantics and old OAuth context. |
+| `CLAUDE.md:158` | Canonical project guidance still documents proxy URL semantics and old OAuth context. |
 | `AGENTS.md:21` | Project environment declares the origin application endpoint. |
 | `.claude/skills/daily-indexing/SKILL.md:19` | Correctly states that MassTranslate submission/OAuth paths are retired for indexing; keep this negative dependency true. |
 | `docs/runbooks/tools-and-data-sources.md:71` | Primary live runbook for proxy cache, signed-webhook bypass, URL semantics, and remaining GSC/Bing fallbacks. |
 | `docs/runbooks/weekly-funnel-refresh.md:78` | Still contains MassTranslate GSC/Bing synchronization commands and OAuth recovery steps. |
-| `docs/indexing-queue.md:52` | Contains operational and historical references to MassTranslate URL-submission tools. |
 | `docs/FUNNEL-DASHBOARD.md:250` | A dated dashboard snapshot names MassTranslate as a prior GSC data source. |
 
 ### App Store submission notes (active)
 
 | Evidence | Dependency / cutover implication |
 |---|---|
-| `docs/appstore/submission-checklist.md:241` | Records that Google sign-in's first page is the origin subdomain, which reviewers see as a domain handoff; documentation only, no runtime dependency. |
+| `docs/appstore/submission-checklist.md:251` | Records that Google sign-in's first page is the origin subdomain, which reviewers see as a domain handoff; documentation only, no runtime dependency. |
 
 ### Historical evidence only (preserve; do not treat as a live dependency)
 
@@ -334,7 +333,7 @@ The groups below separate live coupling from migration provenance and historical
 
 ### Explicit-marker coverage audit
 
-The deterministic marker scan found 47 files with explicit MassTranslate/proxy/origin coupling. All must be classified above.
+The deterministic marker scan found 46 files with explicit MassTranslate/proxy/origin coupling. All must be classified above.
 
 Unclassified marker files: none.
 

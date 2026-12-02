@@ -18,10 +18,14 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "ping:sitemap": "node ./scripts/ping-sitemap.mjs",
+    "indexnow:submit": "node ./scripts/indexnow-submit.mjs",
+    "check:appstore-l10n": "node ./docs/appstore/localizations/validate.mjs",
     "seo:opportunities": "node ./scripts/seo-opportunities.mjs",
     "seo:audit": "node ./scripts/seo-audit-local.mjs",
+    "analytics:ui": "node ./scripts/analytics-ui/server.mjs",
     "build:og-translations": "node ./scripts/build-og-translations.mjs",
     "og:registry": "node ./scripts/build-og-registry.mjs",
+    "og:sync": "pnpm exec next build && pnpm og:registry && pnpm exec next build && pnpm run check:og-registry",
     "check:og-registry": "node ./scripts/build-og-registry.mjs --check",
     "build:native-i18n-about": "node ./scripts/i18n/bespoke/compile-about-content.mjs",
     "check:native-i18n-about": "node ./scripts/i18n/bespoke/compile-about-content.mjs --check",
@@ -116,7 +120,7 @@
   },
   "pnpm": {
     "overrides": {
-      "cross-spawn": ">=7.1.0",
+      "cross-spawn": "^7.1.2",
       "lightningcss": "1.30.2",
       "shell-quote": "1.11.0",
       "@isaacs/brace-expansion": "5.0.1",

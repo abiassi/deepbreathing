@@ -94,7 +94,7 @@ The `page=!URL` syntax means "exact URL match." Replace the page URL portion to 
 
 ### Pull Bing Webmaster Tools data
 
-**Tool (preferred):** the Bing Webmaster **API key** — stored locally at `~/.config/dbe-bing-api-key` (`chmod 600`) and in 1Password Agent Work (`Deep Breathing - Bing Webmaster API Key`, item `z7p7z52q3sfm22kjzjpx3nkrge`; also mirrored on orangepi at `~/automations/deepbreathing-visibility/task/.search-credentials` → `BING_WEBMASTER_API_KEY`). Durable, no OAuth. `pnpm seo:opportunities` reads `BING_WEBMASTER_API_KEY` or `~/.config/dbe-bing-api-key` automatically (`GetRankAndTrafficStats`, `GetPageStats`, and `GetPageQueryStats` in `--page` mode). Direct API calls return ~11 months of daily clicks/impressions; date fields arrive as `/Date(1767168000000)/` — parse with `re.search("Date[(](-?[0-9]+)", raw)`.
+**Tool (preferred):** the Bing Webmaster **API key** — stored locally at `~/.config/dbe-bing-api-key` (`chmod 600`) and in 1Password Agent Work (`Deep Breathing - Bing Webmaster API Key`, item `z7p7z52q3sfm22kjzjpx3nkrge`; also mirrored on orangepi at `~/automations/deepbreathing-visibility/task/.search-credentials` → `BING_WEBMASTER_API_KEY`). Durable, no OAuth. To inspect the existing key in Bing Webmaster Tools, open **Settings → API access → View API Key** — **never click Regenerate** (that breaks `orangepi` and other consumers). `pnpm seo:opportunities` reads `BING_WEBMASTER_API_KEY` or `~/.config/dbe-bing-api-key` automatically (`GetRankAndTrafficStats`, `GetPageStats`, and `GetPageQueryStats` in `--page` mode). Direct API calls return ~11 months of daily clicks/impressions; date fields arrive as `/Date(1767168000000)/` — parse with `re.search("Date[(](-?[0-9]+)", raw)`.
 **Gotcha:** `mcp__mass-translate-backend__get_bing_search_performance` **times out** (verified 2026-07-26, every range including a 26-day window). Don't burn calls retrying it; go straight to the API key above.
 **Gotcha:** Bing OAuth was bricked once (May 5) and re-authed. If 401 errors appear, `mcp__mass-translate-backend__start_bing_oauth`.
 
@@ -134,7 +134,7 @@ The paid Ahrefs subscription ended (Dec 2026). Existing-page SEO and technical h
   - Topline 28d vs previous 28d GSC + GA4 funnel health
   - Striking-distance SEO wins (pos 3.5–20, ≥50 impressions) with top 90d GSC queries
   - High-traffic, low-start pages (UX > SEO: below site `viewed -> start` average)
-  - Cross-locale replication gaps (`en`, `es`, `pt`, `fr`, `de`, `ja`, `it`)
+  - Cross-locale replication gaps (across all locales in `src/i18n/locales.json`)
   - Biggest risers & fallers
   - Single-page deep-dive: `pnpm seo:opportunities --page /breathe/hope-cartel-9d-breathwork` (also `--days N`, `--query-days N`, `--json`)
 - **Pre-deploy technical SEO audit:** `pnpm exec next build && pnpm seo:audit` (`scripts/seo-audit-local.mjs`) audits all prerendered HTML routes in `.next/server/app` for canonicals, hreflang reciprocity, duplicate/doubled/truncated titles & descriptions, H1s, noindex-in-sitemap, JSON-LD errors, broken internal links, and `?duration=` links missing `rel="nofollow"`. Pass `--strict` to fail on warnings or `--json` for machine output.
@@ -238,8 +238,12 @@ mcp__scheduled-tasks__create_scheduled_task \
 
 ### Run a browser smoke test after deploy
 
-**Tool:** Chrome MCP — navigate prod URL, click through a session start, verify no console errors.
-**Skill:** `qa-swarm` (parallel Sonnet subagents) for broader regression after a UI change.
+**Tool:** `agent-browser` (isolated session, never Abi's main Chrome) or `.claude/skills/verify-deepbreathing/SKILL.md` — navigate the cache-busted prod URL (`?cb=$(date +%s%N)`), verify 0 console/page errors across desktop (`1280×800`), mobile (`375×812`), and a localized route (`/es`), and click through a session start.
+**Local/staging preview:** Feature branches get no Vercel preview; for interactive PRs held for visual review, preview locally via `scripts/dev/setup-local-db.sh` + `pnpm dev` (or push to `staging`).
+
+### App Store Connect analytics script contract
+
+`scripts/appstore/apple-reports.mjs` expects `{ startDate, endDate }` (not `{ start, end }`) and takes ~10–30s per live pull. Interactive callers (such as `scripts/analytics-ui/`) should load it asynchronously rather than blocking initial render.
 
 ---
 
@@ -320,8 +324,9 @@ These have all bitten us before. Document in this file the FIRST time they bite,
 | `mcp__2dbd7705-...__*` | Vercel deploys |
 | `mcp__scheduled-tasks__*` | Recurring/one-off tasks |
 | `seo-autoresearch` skill | Headless SEO cycle (`pnpm seo:opportunities` + `pnpm seo:audit` + SERP diff) |
-| `pnpm seo:opportunities` | GSC × GA4 page opportunities, locale gaps, single-page deep-dive |
+| `pnpm seo:opportunities` | GSC × Bing × GA4 page opportunities, locale gaps, single-page deep-dive |
 | `pnpm seo:audit` | Pre-deploy technical SEO audit over `.next/server/app` (replaces Ahrefs Site Audit) |
+| `pnpm analytics:ui` | Local-only unified analytics frontend (`127.0.0.1:3333`) joining GSC, Bing, GA4, App Store Connect, Neon (`dbe_read`), YouTube, and active experiment checkpoints; supports `--listen-fd 3 --idle-timeout <sec>` with `scripts/analytics-ui/launchd-activate.c` for on-demand macOS `launchd` + Tailscale Serve hosting |
 | `qa-swarm` skill | Parallel browser regression after UI change |
 | `add-language` skill | Onboarding a new translated locale |
 | `seo-keywords` skill | Pinning keywords for a target locale |
