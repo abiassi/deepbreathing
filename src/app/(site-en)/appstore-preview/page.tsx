@@ -34,7 +34,7 @@ interface StorefrontLocalizationFile {
 async function listAvailableLocales(): Promise<string[]> {
   const entries = await readdir(LOCALIZATIONS_DIR);
   return entries
-    .filter((name) => name.endsWith(".json"))
+    .filter((name) => name.endsWith(".json") && name !== "listings.json")
     .map((name) => name.replace(/\.json$/, ""))
     .sort();
 }
