@@ -32,6 +32,10 @@ interface AppStorePreviewClientProps {
   items: AppStoreShotRenderData[];
 }
 
+// Extruded 3D titanium shell slices (in CSS px along -Z). Identical border-radius across
+// every slice extrudes curved corners cleanly in CSS 3D without square-edge gaps.
+const CHASSIS_DEPTH_SLICES = Array.from({ length: 16 }, (_, index) => index + 1);
+
 function renderHeadlineParts(title: string, accent: string) {
   if (!accent || !title.includes(accent)) {
     return { before: title, match: "", after: "" };
@@ -60,13 +64,18 @@ function CaptureCard({
   const isDark = shot.theme === "dark";
   const isJapanese = locale === "ja" || locale.startsWith("ja-");
   const screenHeight = Math.round((shot.screenWidth * sourceHeight) / sourceWidth);
-  const deviceWidth = shot.screenWidth + 18;
-  const deviceHeight = screenHeight + 18;
-  const groundShadowTop = Math.min(APPSTORE_STAGE_HEIGHT - 32, shot.screenTop + deviceHeight - 6);
+  const bezelPad = 9;
+  const deviceWidth = shot.screenWidth + bezelPad * 2;
+  const deviceHeight = screenHeight + bezelPad * 2;
+  const outerRadius = 40;
+  const screenRadius = 31;
+  const showRightButtons = shot.rotateY <= -8;
+  const showLeftButtons = shot.rotateY >= 8;
+  const shadowTop = Math.min(APPSTORE_STAGE_HEIGHT - 44, shot.screenTop + deviceHeight + 28);
   const immersiveColor = hexToRgba(modeColor, 0.3);
   const baseBg = isDark ? "hsl(20 34% 10%)" : "hsl(32 72% 97%)";
   const inkColor = isDark ? "hsl(33 80% 95%)" : "hsl(24 33% 12%)";
-  const mutedColor = isDark ? "hsla(33, 80%, 95%, 0.76)" : "hsla(24, 33%, 12%, 0.72)";
+  const mutedColor = isDark ? "hsla(33, 80%, 95%, 0.78)" : "hsla(24, 33%, 12%, 0.72)";
   const accentColor = isDark
     ? getDarkAccentColor()
     : `color-mix(in srgb, ${modeColor} 76%, #291c14)`;
@@ -133,6 +142,18 @@ function CaptureCard({
         ].join(", "),
       };
 
+  const titaniumSideFill = (slice: number) => {
+    const shade = slice / CHASSIS_DEPTH_SLICES.length;
+    if (isDark) {
+      return shade < 0.25 || shade > 0.78
+        ? "linear-gradient(180deg, #625b55 0%, #8f8880 28%, #58524d 58%, #857e76 85%, #4b4642 100%)"
+        : "linear-gradient(180deg, #9f9890 0%, #c9c2ba 22%, #78726b 52%, #b5aea6 82%, #68625c 100%)";
+    }
+    return shade < 0.25 || shade > 0.78
+      ? "linear-gradient(180deg, #756e68 0%, #aba39b 28%, #6d6660 58%, #9f988f 85%, #5c5651 100%)"
+      : "linear-gradient(180deg, #bfb8b0 0%, #dfd9d2 24%, #8d867f 54%, #ccc5bd 82%, #7b746d 100%)";
+  };
+
   return (
     <div
       data-appstore-stage={shot.id}
@@ -160,7 +181,7 @@ function CaptureCard({
         data-appstore-header
         style={{
           position: "absolute",
-          zIndex: 2,
+          zIndex: 3,
           top: "38px",
           left: "22px",
           right: "22px",
@@ -201,62 +222,224 @@ function CaptureCard({
         </p>
       </header>
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          zIndex: 1,
-          top: `${groundShadowTop}px`,
-          left: "76px",
-          width: "276px",
-          height: "26px",
-          borderRadius: "50%",
-          background: isDark ? "rgba(0, 0, 0, 0.56)" : "rgba(41, 28, 20, 0.22)",
-          filter: "blur(9px)",
-        }}
-      />
+      {shot.floatingShadow ? (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            zIndex: 1,
+            top: `${shadowTop}px`,
+            left: "50%",
+            width: "242px",
+            height: "24px",
+            transform: `translateX(calc(-50% + ${shot.offsetX}px))`,
+            borderRadius: "50%",
+            background: isDark ? "rgba(0, 0, 0, 0.62)" : "rgba(41, 28, 20, 0.24)",
+            filter: "blur(11px)",
+          }}
+        />
+      ) : null}
 
       <div
-        data-appstore-device
         style={{
           position: "absolute",
           zIndex: 2,
-          top: `${shot.screenTop}px`,
-          left: "50%",
-          width: `${deviceWidth}px`,
-          height: `${deviceHeight}px`,
-          transform: `translateX(-50%) rotate(${shot.tilt}deg)`,
-          padding: "9px",
-          borderRadius: "38px",
-          background: "linear-gradient(135deg, #141210 0%, #2a2521 47%, #0d0b0a 100%)",
-          boxShadow: isDark
-            ? "0 16px 30px rgba(0, 0, 0, 0.62), 0 7px 12px rgba(0, 0, 0, 0.44), inset 0 0 0 0.75px rgba(251, 241, 231, 0.28)"
-            : "0 15px 26px rgba(41, 28, 20, 0.22), 0 6px 10px rgba(41, 28, 20, 0.14), inset 0 0 0 0.75px rgba(255, 255, 255, 0.24)",
+          inset: 0,
+          perspective: "1150px",
+          perspectiveOrigin: "50% 54%",
+          pointerEvents: "none",
         }}
       >
         <div
+          data-appstore-device
           style={{
-            position: "relative",
-            width: `${shot.screenWidth}px`,
-            height: `${screenHeight}px`,
-            overflow: "hidden",
-            borderRadius: "29px",
-            background: baseBg,
-            boxShadow: "inset 0 0 0 0.75px rgba(0, 0, 0, 0.68)",
+            position: "absolute",
+            top: `${shot.screenTop}px`,
+            left: "50%",
+            width: `${deviceWidth}px`,
+            height: `${deviceHeight}px`,
+            transformStyle: "preserve-3d",
+            transform: `translateX(calc(-50% + ${shot.offsetX}px)) rotateY(${shot.rotateY}deg) rotateX(${shot.rotateX}deg) rotateZ(${shot.rotateZ}deg) scale(${shot.scale})`,
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={imgRef}
-            src={imageDataUri}
-            alt="Authentic Deep Breathing app capture"
+          {/* Ambient soft cast shadow behind the tilted 3D chassis */}
+          <div
+            aria-hidden="true"
             style={{
-              display: "block",
-              width: `${shot.screenWidth}px`,
-              height: `${screenHeight}px`,
-              objectFit: "fill",
+              position: "absolute",
+              inset: "4px",
+              borderRadius: `${outerRadius}px`,
+              transform: "translateZ(-22px) translateY(14px)",
+              background: isDark ? "rgba(0, 0, 0, 0.56)" : "rgba(41, 28, 20, 0.24)",
+              filter: "blur(22px)",
             }}
           />
+
+          {/* Extruded brushed titanium 3D frame thickness */}
+          {CHASSIS_DEPTH_SLICES.map((slice) => (
+            <div
+              key={slice}
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: "-1.5px",
+                borderRadius: `${outerRadius + 1.5}px`,
+                transform: `translateZ(${-slice * 1.15}px)`,
+                background: titaniumSideFill(slice),
+                boxShadow:
+                  slice === CHASSIS_DEPTH_SLICES.length
+                    ? "inset 0 0 0 1px rgba(0, 0, 0, 0.35)"
+                    : undefined,
+              }}
+            />
+          ))}
+
+          {/* Hardware buttons mounted on the visible extruded titanium rail */}
+          {showRightButtons ? (
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                right: "-3.5px",
+                top: "148px",
+                width: "3.5px",
+                height: "66px",
+                borderRadius: "2px",
+                transform: "translateZ(-9px) rotateY(90deg)",
+                background: "linear-gradient(180deg, #d7d0c8 0%, #867f78 52%, #bfb8b0 100%)",
+                boxShadow: "0 0 0 0.75px rgba(32, 27, 23, 0.45)",
+              }}
+            />
+          ) : null}
+
+          {showLeftButtons ? (
+            <>
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-3.5px",
+                  top: "98px",
+                  width: "3.5px",
+                  height: "24px",
+                  borderRadius: "2px",
+                  transform: "translateZ(-9px) rotateY(-90deg)",
+                  background: "linear-gradient(180deg, #d7d0c8 0%, #867f78 52%, #bfb8b0 100%)",
+                  boxShadow: "0 0 0 0.75px rgba(32, 27, 23, 0.45)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-3.5px",
+                  top: "136px",
+                  width: "3.5px",
+                  height: "44px",
+                  borderRadius: "2px",
+                  transform: "translateZ(-9px) rotateY(-90deg)",
+                  background: "linear-gradient(180deg, #d7d0c8 0%, #867f78 52%, #bfb8b0 100%)",
+                  boxShadow: "0 0 0 0.75px rgba(32, 27, 23, 0.45)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-3.5px",
+                  top: "190px",
+                  width: "3.5px",
+                  height: "44px",
+                  borderRadius: "2px",
+                  transform: "translateZ(-9px) rotateY(-90deg)",
+                  background: "linear-gradient(180deg, #d7d0c8 0%, #867f78 52%, #bfb8b0 100%)",
+                  boxShadow: "0 0 0 0.75px rgba(32, 27, 23, 0.45)",
+                }}
+              />
+            </>
+          ) : null}
+
+          {/* Front glass + black bezel face */}
+          <div
+            style={{
+              position: "relative",
+              width: `${deviceWidth}px`,
+              height: `${deviceHeight}px`,
+              padding: `${bezelPad}px`,
+              borderRadius: `${outerRadius}px`,
+              transform: "translateZ(0.5px)",
+              background: "linear-gradient(145deg, #1b1816 0%, #0d0c0b 55%, #231f1c 100%)",
+              boxShadow:
+                "inset 0 0 0 1.4px rgba(214, 206, 198, 0.48), inset 0 0 0 2.6px rgba(10, 9, 8, 0.92)",
+            }}
+          >
+            <div
+              style={{
+                position: "relative",
+                width: `${shot.screenWidth}px`,
+                height: `${screenHeight}px`,
+                overflow: "hidden",
+                borderRadius: `${screenRadius}px`,
+                background: baseBg,
+                boxShadow: "inset 0 0 0 0.75px rgba(0, 0, 0, 0.65)",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                ref={imgRef}
+                src={imageDataUri}
+                alt="Authentic Deep Breathing app capture"
+                style={{
+                  display: "block",
+                  width: `${shot.screenWidth}px`,
+                  height: `${screenHeight}px`,
+                  objectFit: "fill",
+                }}
+              />
+
+              {shot.showDynamicIsland ? (
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "9px",
+                    left: "50%",
+                    width: "76px",
+                    height: "22px",
+                    transform: "translateX(-50%)",
+                    borderRadius: "999px",
+                    background: "#070707",
+                    boxShadow: "inset 0 0 0 0.75px rgba(255, 255, 255, 0.08)",
+                  }}
+                >
+                  <div
+                    style={{
+                      position: "absolute",
+                      right: "9px",
+                      top: "50%",
+                      width: "8px",
+                      height: "8px",
+                      transform: "translateY(-50%)",
+                      borderRadius: "50%",
+                      background: "radial-gradient(circle at 35% 35%, #2b3c6b 0%, #0d1324 60%, #05070c 100%)",
+                    }}
+                  />
+                </div>
+              ) : null}
+
+              {/* Subtle diagonal studio glass reflection */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background:
+                    "linear-gradient(128deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 52%)",
+                  pointerEvents: "none",
+                }}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -300,7 +483,7 @@ export function AppStorePreviewClient({
           <div>
             <h1 className="text-2xl font-bold tracking-tight">App Store Screenshot Studio</h1>
             <p className="text-sm text-muted-foreground">
-              Live web app immersive backgrounds + ParticleBackground canvas (captured at 428×926 @ 3x = 1284×2778).
+              Live web app immersive backgrounds + ParticleBackground canvas + 3D titanium iPhone poses (428×926 @ 3x = 1284×2778).
             </p>
           </div>
           <nav className="flex flex-wrap gap-2" aria-label="Storefront locale">
