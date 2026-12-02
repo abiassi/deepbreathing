@@ -1,6 +1,16 @@
 import { assert, exactKeys } from "./model.mjs";
 
 const forbiddenHtml = /<\s*\/?\s*(script|style|iframe|object|embed)\b/i;
+const forbiddenCalques = /\b(tum[oö]randning|respirazione\s+tumorale|hoppas\s+kartell|andningsskydd)\b/iu;
+const nonLatinLanguages = new Set(["ja", "ko", "zh", "ar", "he", "ru", "th", "hi"]);
+const protectedProperNouns = [
+  ["Tummo", /\bTummo\b/i, /\bTummo\b/i],
+  ["Hope Cartel", /\bHope\s+Cartel\b/i, /\bHope\s+Cartel\b/i],
+  ["Wim Hof", /\bWim\s+Hof\b/i, /\bWim\w*\s+Hof\w*\b/i],
+  ["Buteyko", /\bButeyko\b/i, /\bBute[jy]k\w*\b/i],
+  ["Huberman", /\bHuberman\b/i, /\bHuberman\w*\b/i],
+  ["9D", /\b9D\b/i, /\b9D\b/i],
+];
 const protectedTokens = [
   ["interpolation", /\{\{\s*[\w.:-]+\s*\}\}|\{[\w.:-]+\}|%(?:\d+\$)?s/g],
   ["protected symbols", /[→←%₀-₉ₐ-ₜ]/gu],
@@ -56,6 +66,19 @@ export function validateTranslation(source, entry, locale, label, warn) {
     assert(sameTokens(matchTokens(normalizeArrows(source.text), pattern), matchTokens(normalizeArrows(text), pattern)), `${label}: ${name} differ`);
   }
   assert(sameTokens(markdownUrls(source.text), markdownUrls(text)), `${label}: markdown link URLs differ`);
+
+  assert(!forbiddenCalques.test(text), `${label}: contains forbidden machine-translation calque`);
+  if (source.isSeoTitle && !label.includes("-index/")) {
+    if (!nonLatinLanguages.has(locale.language)) {
+      for (const [noun, sourcePattern, targetPattern] of protectedProperNouns) {
+        if (sourcePattern.test(source.text)) {
+          assert(targetPattern.test(text), `${label}: protected proper noun "${noun}" missing from SEO title`);
+        }
+      }
+    } else if (/\b9D\b/i.test(source.text)) {
+      assert(/\b9D\b/i.test(text), `${label}: protected token "9D" missing from SEO title`);
+    }
+  }
 
   if (source.regionalSafety) {
     validateRegionalNumbers(source, text, locale, label);

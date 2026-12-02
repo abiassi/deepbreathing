@@ -1,11 +1,18 @@
 ---
 name: dbe-analytics
-description: Pull user analytics, new-account signups, and funnel health for deepbreathingexercises.com from Google Analytics 4. Use when asked to check users, traffic, new accounts/signups, conversions, or "how the funnel is doing" for DBE. Drives GA4 via the claude-in-chrome (/chrome) browser tools — the user is already authenticated.
+description: Pull web (GA4) and iOS (App Store Connect) analytics, new-account signups, and funnel health for deepbreathingexercises.com and the iOS app. Use when asked to check users, traffic, App Store downloads/impressions, new accounts/signups, conversions, or "how the funnel is doing" for DBE. Prefers headless CLI (`pnpm seo:opportunities`, `scripts/appstore/funnel-report.mjs`, `pnpm analytics:ui`) with OpenCode Browse (`browse`) fallback for saved GA4 Explorations or Admin UI checks.
 ---
 
-# DBE Analytics (GA4)
+# DBE Analytics (GA4 + App Store Connect)
 
-deepbreathingexercises.com's product analytics (users, new accounts, funnel) live in **Google Analytics 4**, not in Search Console/Bing. For fast headless reads (totals, per-page views/starts/signups, and GSC × GA4 joins), prefer the `ga-visibility` service account via `pnpm seo:opportunities` or direct GA4 Data API `runReport` calls. Use the browser path below for saved Funnel Explorations or Admin/Key-event checks.
+deepbreathingexercises.com's web product analytics live in **Google Analytics 4**, and iOS acquisition/downloads live in **App Store Connect** (in-app iOS GA4 is intentionally disabled in `apps/mobile/src/breathing/ga4-mp.ios.ts` for App Review Guideline 5.1.2(i)).
+
+- **Headless (preferred, fast, no browser):**
+  - Web GA4 + GSC + Bing: `pnpm seo:opportunities` (or direct GA4 Data API `runReport` via `~/.config/dbe-ga-visibility-sa.json`).
+  - iOS App Store acquisition: `node scripts/appstore/funnel-report.mjs` (auto-loads `~/.config/dbe-asc-analytics.json`; see `docs/appstore/funnel-reporting.md`).
+  - Unified multi-source UI: `pnpm analytics:ui` (`http://127.0.0.1:3333`, or the on-demand `mbp16` Tailscale URL).
+- **Browser fallback (`browse`):** Use OpenCode Browse only for saved GA4 Funnel Explorations or Admin/Key-event UI checks (the user's Chrome is already signed in).
+- **Bot/datacenter inflation gotcha:** When ranking countries or languages from GA4, weight by **engaged sessions / engagement rate**, not raw user counts (several countries show heavy datacenter/bot traffic with <20% engagement).
 
 ## Property
 

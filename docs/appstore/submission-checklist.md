@@ -1,6 +1,16 @@
-# App Store Submission Checklist — Build 18 correction
+# App Store Submission Checklist
 
-End-to-end ordered checklist from Apple account setup to a manually held Build 18 submission.
+> **Live version/build rule (do not rely on historical "Build 18" notes below):**
+> Before acting on any release step, check live `apps/mobile/app.json` and run
+> `eas build:list --platform ios --limit 5` to confirm the current App Store
+> version and build number. On a Mac with Xcode, prefer
+> `eas build --platform ios --profile production --local` to avoid the ~3-hour
+> Expo cloud queue. Because App Store Connect is set to **manual release**,
+> building and uploading to TestFlight is reversible — an agent with EAS access
+> should build and upload to TestFlight itself before handing off the
+> physical-device check.
+
+End-to-end ordered checklist (historical Build 18 baseline retained below for audit reference).
 Status key: ✅ Done | ⏳ Pending | 🔲 Not started | 🚫 Blocked
 
 > **Build 18 is a new candidate, not a production action.** Build 17 is historical evidence

@@ -19,7 +19,7 @@ This skill used to submit URLs to Google and Bing daily. Most of that was ineffe
 | Bing via `submit_urls_bing` (mass-translate MCP) | **Not needed** | `postbuild` already submits every sitemap URL to IndexNow on each production deploy. See `scripts/ping-sitemap-lib.mjs`. |
 | IndexNow | **Active, automatic** (since 2026-07-10) | Runs on every Vercel build. Covers Bing and Yandex; Google does not participate. NB: before 2026-07-10 it silently never ran — the CI gate checked `CI === "true"` but Vercel sets `CI=1`. |
 
-**Do not reintroduce URL submission to Google.** There is no supported API for it on general pages. Google discovers pages through the sitemap (auto-discovered via `robots.txt`) and the `/languages` crawl hub. What we control is discoverability and page quality, not submission.
+**Do not reintroduce the dead Google Indexing API.** There is no supported API for general-page URL submission. Google discovers pages through `sitemap.xml` (auto-discovered via `robots.txt`) and the `/languages` crawl hub. For major new-locale launches, you may re-submit `sitemap.xml` in the Search Console UI; if using `browse` for Search Console URL Inspection, send **1 URL per call** so Google's index-retrieval overlay stays under the 60s execute timeout. What we control long-term is discoverability and page quality, not daily submissions.
 
 This also means the `mass-translate-backend` OAuth is no longer needed for indexing. It expired roughly every two weeks and cost several sessions. Nothing here depends on it.
 
