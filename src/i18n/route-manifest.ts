@@ -212,6 +212,13 @@ export const NATIVE_ROUTE_MANIFEST = Object.freeze([
     translatedStatus: "cutover-ready",
   }),
   defineRoute({
+    id: "appstore-preview",
+    path: "/appstore-preview",
+    indexable: false,
+    catalogAvailable: false,
+    publication: "none",
+  }),
+  defineRoute({
     id: "box-breathing-app",
     path: "/box-breathing-app",
     translatedStatus: "cutover-ready",

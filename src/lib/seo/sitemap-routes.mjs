@@ -21,6 +21,7 @@ export const DEFAULT_EXCLUDED_ROUTES = [
   '/og-preview',
   '/brand-lab',
   '/sensory-studio',
+  '/appstore-preview',
   '/stats',
   '/recommend',
   '/ios-privacy',

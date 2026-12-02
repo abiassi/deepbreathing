@@ -16,14 +16,14 @@ This is a repository snapshot only. It does not change routing, metadata, sitema
 
 | Measure | Count |
 |---|---:|
-| Static English page routes in the app | 61 |
+| Static English page routes in the app | 62 |
 | Dynamic page patterns outside the static inventory | 1 |
 | English sitemap URLs | 56 |
 | English-only sitemap routes | 1 |
 | English routes with all five locale variants | 55 |
 | Sitemap URLs total | 331 |
-| Explicit noindex static routes | 5 |
-| Static routes excluded from the sitemap | 5 |
+| Explicit noindex static routes | 6 |
+| Static routes excluded from the sitemap | 6 |
 | MassTranslate catalog pages | 59 |
 | Catalog route artifacts | 295 |
 | Current source placements | 7012 |
@@ -48,6 +48,7 @@ The current multiplier is therefore 55 translated English routes × 5 locale var
 
 | Route | Robots | Sitemap | Locale publication | Catalog | Why it matters |
 |---|---|---|---|---|---|
+| `/appstore-preview` | noindex | excluded | none | no | sitemap-excluded; not in catalog |
 | `/brand-lab` | noindex | excluded | none | yes | sitemap-excluded |
 | `/languages` | index (explicit) | included | none | yes | English-only; catalog has unpublished locale files |
 | `/og-preview` | noindex | excluded | none | yes | sitemap-excluded |
@@ -70,6 +71,7 @@ The current multiplier is therefore 55 translated English routes × 5 locale var
 | `/about` | `src/app/(site-en)/about/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/about/abi` | `src/app/(site-en)/about/abi/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/about/editorial-policy` | `src/app/(site-en)/about/editorial-policy/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
+| `/appstore-preview` | `src/app/(site-en)/appstore-preview/page.tsx` | noindex | no | no | no | no | no | no | no | sitemap-excluded; not in catalog |
 | `/box-breathing-app` | `src/app/(site-en)/box-breathing-app/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/box-breathing-before-presentation` | `src/app/(site-en)/box-breathing-before-presentation/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/brand-lab` | `src/app/(site-en)/brand-lab/page.tsx` | noindex | no | no | no | no | no | no | yes | sitemap-excluded |
@@ -211,7 +213,7 @@ A `yes` in the route matrix means an artifact exists, not that every placement t
 
 ## App, sitemap, and catalog discrepancies
 
-- App static routes absent from the catalog: `/recommend`, `/sensory-studio`.
+- App static routes absent from the catalog: `/appstore-preview`, `/recommend`, `/sensory-studio`.
 - Catalog routes absent from the static app: none.
 - English sitemap routes absent from the catalog: none.
 - Catalog routes absent from the English sitemap: `/brand-lab`, `/og-preview`, `/stats`.
@@ -236,7 +238,7 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `next.config.js:96` | Claims the www host and redirects it to the apex; the comment records that www bypasses the Cloudflare layer. Locale-prefix stripping was removed with the proxy serving mode. |
-| `src/lib/seo/sitemap-routes.mjs:29` | Owns the five proxy prefixes, manufactures locale URLs/hreflang, and keeps `/languages` English-only. |
+| `src/lib/seo/sitemap-routes.mjs:30` | Owns the five proxy prefixes, manufactures locale URLs/hreflang, and keeps `/languages` English-only. |
 | `src/lib/seo/sitemap-routes.ts:6` | Typed adapter exposes proxy-specific sitemap constants and URL classification. |
 | `scripts/ping-sitemap.mjs:11` | Builds the canonical URL allowlist used to fail closed when deriving changed-route IndexNow submissions; the legacy-named constant now represents the five published native locale prefixes. |
 | `src/app/robots.ts:8` | Carries `/api/proxy/` crawl cleanup and query-parameter rules created for proxy canonical behavior. |

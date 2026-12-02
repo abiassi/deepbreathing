@@ -60,7 +60,7 @@ test('sitemap includes translated locale-prefixed URLs when configured', () => {
 test('sitemap excludes every noindex route and localized variants', () => {
   const pathnames = new Set(getEntries().map((entry) => new URL(entry.url).pathname));
 
-  for (const route of ['/og-preview', '/brand-lab', '/sensory-studio', '/stats']) {
+  for (const route of ['/og-preview', '/brand-lab', '/sensory-studio', '/appstore-preview', '/stats']) {
     assert.equal(pathnames.has(route), false, `${route} must not be in the sitemap`);
     for (const locale of EDGE_PROXY_LOCALE_PREFIXES) {
       assert.equal(

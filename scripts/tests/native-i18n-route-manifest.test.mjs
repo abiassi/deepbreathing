@@ -46,9 +46,9 @@ const COMPLETE_TRANSLATED_LOCALES = TRANSLATED_LOCALES.filter(
   ({ nativePublicationDefault }) => nativePublicationDefault,
 );
 
-test("manifest pins the 61 static routes and dynamic embed exception", () => {
-  assert.equal(NATIVE_ROUTE_MANIFEST.length, 62);
-  assert.equal(STATIC_ROUTES.length, 61);
+test("manifest pins the 62 static routes and dynamic embed exception", () => {
+  assert.equal(NATIVE_ROUTE_MANIFEST.length, 63);
+  assert.equal(STATIC_ROUTES.length, 62);
   assert.deepEqual(
     DYNAMIC_ROUTES.map(({ path, kind, indexable }) => ({
       path,
@@ -106,7 +106,7 @@ test("publication intent preserves the complete public route matrix", () => {
     STATIC_ROUTES.filter((route) =>
       SUPPORTED_LOCALES.every((locale) => !route.publicationIntent[locale]),
     ).map(({ path }) => path),
-    ["/brand-lab", "/og-preview", "/sensory-studio"],
+    ["/appstore-preview", "/brand-lab", "/og-preview", "/sensory-studio"],
   );
 
   const languages = getNativeRouteByPath("/languages");
@@ -122,7 +122,7 @@ test("publication intent preserves the complete public route matrix", () => {
 test("manifest records indexability independently of public route availability", () => {
   assert.deepEqual(
     STATIC_ROUTES.filter((route) => !route.indexable).map(({ path }) => path),
-    ["/brand-lab", "/og-preview", "/recommend", "/sensory-studio", "/stats"],
+    ["/appstore-preview", "/brand-lab", "/og-preview", "/recommend", "/sensory-studio", "/stats"],
   );
 
   const stats = getNativeRouteById("stats");
@@ -137,12 +137,13 @@ test("manifest records indexability independently of public route availability",
   assert.equal(
     STATIC_ROUTES.filter((route) => route.localizedHandler === "catch-all")
       .length,
-    58,
+    59,
   );
-  assert.ok(
+  assert.equal(
     COMPLETE_TRANSLATED_LOCALES.every(
       ({ code }) => stats.publicationIntent[code],
     ),
+    true,
   );
   assert.equal(stats.publicationIntent["it-IT"], true);
 });
@@ -156,7 +157,7 @@ test("catalog facts cover 59 static routes and every translated sitemap route", 
     STATIC_ROUTES.filter((route) => !route.catalogAvailable).map(
       ({ path }) => path,
     ),
-    ["/recommend", "/sensory-studio"],
+    ["/appstore-preview", "/recommend", "/sensory-studio"],
   );
   assert.equal(getNativeRouteByPath("/embed/box")?.catalogAvailable, false);
 

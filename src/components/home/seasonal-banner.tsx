@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 const HOLIDAY_PATHS = [
   '/embed',
+  '/appstore-preview',
   '/holiday-breathing-exercises',
   '/for/holiday-stress',
   '/for/travel-anxiety',
