@@ -142,28 +142,6 @@ function marketingMarkup(shot, caption, locale, fontCss, source) {
       0 18px 25px rgba(57, 31, 22, .15),
       inset 0 0 0 2px rgba(255, 255, 255, .21);
   }
-  .device::before {
-    content: "";
-    position: absolute;
-    top: 34px;
-    bottom: 34px;
-    left: 10px;
-    width: 4px;
-    border-radius: 4px;
-    background: linear-gradient(#75706b, #252321 30%, #75706b 52%, #2b2927 82%, #6e6964);
-    opacity: .8;
-  }
-  .device::after {
-    content: "";
-    position: absolute;
-    top: 34px;
-    bottom: 34px;
-    right: 10px;
-    width: 3px;
-    border-radius: 4px;
-    background: linear-gradient(#57514e, #171513 46%, #5f5955);
-    opacity: .7;
-  }
   .screen {
     position: relative;
     width: ${shot.screenWidth}px;
