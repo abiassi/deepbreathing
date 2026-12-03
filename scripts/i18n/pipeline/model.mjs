@@ -23,12 +23,17 @@ export function localeGroups(locale) {
   return locale.source === "pipeline" ? { ...webGroups, ...sharedGroups } : sharedGroups;
 }
 
+const PLURAL_CATEGORY_ORDER = ["zero", "one", "two", "few", "many", "other"];
+
 export function familyUnits(manifest, family, locale) {
   const units = manifest.families[family];
   if (family !== "mobile") return units;
 
   const { plurals } = units;
-  const categories = new Intl.PluralRules(locale.code).resolvedOptions().pluralCategories;
+  const categories = [...new Intl.PluralRules(locale.code).resolvedOptions().pluralCategories].sort((a, b) => {
+    const orderDiff = PLURAL_CATEGORY_ORDER.indexOf(a) - PLURAL_CATEGORY_ORDER.indexOf(b);
+    return orderDiff !== 0 ? orderDiff : a.localeCompare(b, "en");
+  });
   const template = Object.fromEntries(Object.keys(plurals.template).map((key) => [
     key, Object.fromEntries(categories.map((category) => [category, null])),
   ]));
