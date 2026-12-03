@@ -307,4 +307,37 @@ describe('scoped session outbox', () => {
     const accountBStats = client.getOwnerStorageKeys({ kind: 'account', id: 'user-b' }).stats;
     expect(mocks.values.has(accountBStats)).toBe(false);
   });
+
+  it('preserves updated guest mirror settings across cold relaunch for the same guest owner', async () => {
+    mocks.cookie = null;
+    const firstBoot = await loadClient();
+    const guest = { kind: 'guest' as const, id: 'guest-id' };
+    const guestKeys = firstBoot.getOwnerStorageKeys(guest);
+
+    mocks.values.set(
+      'resonance_settings',
+      JSON.stringify({ mode: 'Coherent Breathing', color: '#059669', duration: 60 }),
+    );
+    await firstBoot.prepareStorageOwner(guest);
+
+    // User switches mode in the app, which updates the global mirror key.
+    mocks.values.set(
+      'resonance_settings',
+      JSON.stringify({ mode: 'Box Breathing', color: '#e11d48', duration: 60 }),
+    );
+
+    // Cold relaunch: module state resets, active owner is read from AsyncStorage.
+    vi.resetModules();
+    const secondBoot = await loadClient();
+    await secondBoot.prepareStorageOwner(guest);
+
+    expect(JSON.parse(mocks.values.get('resonance_settings') ?? '{}')).toMatchObject({
+      mode: 'Box Breathing',
+      color: '#e11d48',
+    });
+    expect(JSON.parse(mocks.values.get(guestKeys.settings) ?? '{}')).toMatchObject({
+      mode: 'Box Breathing',
+      color: '#e11d48',
+    });
+  });
 });

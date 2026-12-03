@@ -117,6 +117,80 @@ html, body {
   will-change: opacity, transform;
 }
 
+@keyframes native-launch-atmosphere {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+@keyframes native-launch-particles {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes native-launch-orb {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes native-launch-chrome {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-native-launch='waiting'] [data-launch-atmosphere] {
+  opacity: 0.72;
+  will-change: opacity;
+}
+
+[data-native-launch='entering'] [data-launch-atmosphere] {
+  animation: native-launch-atmosphere 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  will-change: opacity;
+}
+
+[data-native-launch='waiting'] [data-launch-particles] {
+  opacity: 0.35;
+  will-change: opacity;
+}
+
+[data-native-launch='entering'] [data-launch-particles] {
+  animation: native-launch-particles 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  will-change: opacity;
+}
+
+[data-native-launch='waiting'] [data-launch-orb] {
+  opacity: 0;
+  transform: scale(0.86);
+  will-change: opacity, transform;
+}
+
+[data-native-launch='entering'] [data-launch-orb] {
+  animation: native-launch-orb 350ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  will-change: opacity, transform;
+}
+
+[data-native-launch='waiting'] [data-launch-chrome] {
+  opacity: 0;
+  transform: translateY(6px);
+  will-change: opacity, transform;
+}
+
+[data-native-launch='entering'] [data-launch-chrome] {
+  animation: native-launch-chrome 300ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+  will-change: opacity, transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-blob,
   .animate-hue,
@@ -124,10 +198,30 @@ html, body {
     animation: none !important;
     transition: none !important;
   }
+
+  [data-launch-atmosphere],
+  [data-launch-particles],
+  [data-launch-orb],
+  [data-launch-chrome] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 [data-reduced-motion='true'] .pace-bar {
   transition: none !important;
+}
+
+[data-reduced-motion='true'] [data-launch-atmosphere],
+[data-reduced-motion='true'] [data-launch-particles],
+[data-reduced-motion='true'] [data-launch-orb],
+[data-reduced-motion='true'] [data-launch-chrome] {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* Keep keyboard focus visible even though the visualizer is an immersive

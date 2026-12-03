@@ -539,6 +539,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const [phaseAnnouncementSequence, setPhaseAnnouncementSequence] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(Boolean(reduceMotionOverride));
+  const [nativeLaunchStage, setNativeLaunchStage] = useState<'waiting' | 'entering' | 'settled'>(() =>
+    !isNativeApp || reduceMotionOverride ? 'settled' : 'waiting',
+  );
+  const nativeLaunchReadySentRef = useRef(false);
 
   const audioServiceRef = useRef<AudioService | null>(null);
   const soundHintTimeoutRef = useRef<number | null>(null);
@@ -1280,6 +1284,40 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     applyThemePreference(activeTheme);
     onEvent?.('theme_change', { theme: activeTheme });
   }, [activeTheme, applyThemePreference, onEvent]);
+
+  useEffect(() => {
+    if (!isNativeApp) return;
+    if (prefersReducedMotion) {
+      setNativeLaunchStage((current) => (current === 'settled' ? current : 'settled'));
+    }
+  }, [isNativeApp, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!isNativeApp || !mounted || nativeLaunchReadySentRef.current) return;
+    const frame = window.requestAnimationFrame(() => {
+      if (nativeLaunchReadySentRef.current) return;
+      nativeLaunchReadySentRef.current = true;
+      const systemReduced =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion || systemReduced) {
+        setNativeLaunchStage('settled');
+      } else {
+        setNativeLaunchStage('entering');
+      }
+      onEvent?.('native_launch_ready', { mode: activeMode, theme: activeTheme });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeMode, activeTheme, isNativeApp, mounted, onEvent, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!isNativeApp || nativeLaunchStage !== 'entering') return;
+    const timeout = window.setTimeout(() => {
+      setNativeLaunchStage('settled');
+    }, 720);
+    return () => window.clearTimeout(timeout);
+  }, [isNativeApp, nativeLaunchStage]);
 
   // Tailwind's rem-based classes resolve against the document root, so a
   // font-size on the experience descendant does not scale Dynamic Type. Apply
@@ -2023,6 +2061,93 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   const paceBarIsVisible = isRunning && paceBarVisible;
 
+  const particleBackgroundNode = (
+    <ParticleBackground
+      phase={phase}
+      color={themeColor}
+      speedMultiplier={speedMultiplier}
+      orbRef={orbBallRef}
+      rippleRef={orbRippleRef}
+    />
+  );
+
+  const settingsButtonNode = (
+    <button
+      ref={settingsTriggerRef}
+      onClick={(event) => {
+        settingsPreviouslyFocusedRef.current = event.currentTarget;
+        setControlsOpen(true);
+      }}
+      type="button"
+      tabIndex={isRunning ? -1 : 0}
+      className="inline-flex items-center justify-center rounded-full border border-border/60 bg-card/80 p-3 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:bg-card dark:border-border/40 dark:bg-card/40 dark:text-card-foreground"
+      style={{ minWidth: 44, minHeight: 44 }}
+      aria-label={t('ui.settings')}
+    >
+      <SettingsIcon size={18} />
+    </button>
+  );
+
+  const visualizerNode = (
+    <Visualizer
+      dragRef={orbBallRef}
+      glowRef={glowRef}
+      ringRef={ringLayerRef}
+      phase={phase}
+      locale={runtimePhrases.locale}
+      scale={scale}
+      color={themeColor}
+      label={
+        isProtocolMode && protocolState.phase === ProtocolPhase.PowerBreathe
+          ? phaseLabel
+          : instructionText || phaseLabel
+      }
+      instructions={
+        isProtocolMode && isRunning && protocolState.phase === ProtocolPhase.PowerBreathe
+          ? t('ui.power_breath')
+          : ''
+      }
+      progress={0}
+      sessionProgress={sessionId !== null && typeof selectedDuration === 'number' ? sessionProgress : null}
+      isRunning={isRunning}
+      reduceMotion={prefersReducedMotion}
+      statusId="breathing-phase-status"
+      onClick={handleTogglePlay}
+    />
+  );
+
+  const durationControlsNode = (
+    <div
+      className={`mt-5 flex items-center gap-1.5 transition-all duration-700 ease-out ${
+        isRunning ? 'pointer-events-none translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
+      }`}
+      aria-hidden={isRunning}
+      data-duration-controls
+    >
+      {durationOptions.filter(o => o.value !== null).map((option) => {
+        const isSelected = selectedDuration === option.value;
+        return (
+          <button
+            key={option.value ?? 'open'}
+            onClick={() => handleDurationSelect(option.value)}
+            type="button"
+            tabIndex={isRunning ? -1 : 0}
+            aria-pressed={isSelected}
+            aria-label={t('ui.session_duration_aria', { label: option.label })}
+            style={{ minWidth: 44, minHeight: 44 }}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
+              isSelected
+                ? 'bg-card/80 text-card-foreground shadow-sm backdrop-blur'
+                : 'text-muted-foreground hover:text-card-foreground'
+            }`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div
       className={`relative flex h-full w-full flex-col overflow-hidden ${backgroundVariant === 'winter-blue' ? '' : 'bg-background'} transition-colors duration-1000 ${className}`}
@@ -2036,6 +2161,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       dir={direction}
       data-reduced-motion={prefersReducedMotion ? 'true' : 'false'}
       data-large-text={resolvedFontScale > 1 ? 'true' : undefined}
+      data-native-launch={isNativeApp ? nativeLaunchStage : undefined}
     >
 
       <div
@@ -2064,20 +2190,29 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         <span key={phaseAnnouncementSequence}>{phaseAnnouncement ? t(phaseAnnouncement) : ''}</span>
       </div>
 
+      {isNativeApp && (
+        <div
+          data-launch-atmosphere
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background: `radial-gradient(circle at 50% 44%, ${toRgba(themeColor, activeTheme === 'dark' ? 0.16 : 0.09)} 0%, ${toRgba(themeColor, activeTheme === 'dark' ? 0.05 : 0.03)} 42%, transparent 72%)`,
+          }}
+        />
+      )}
+
       {snowMode ? (
         <SnowBackground
           tone={activeTheme}
           speedMultiplier={speedMultiplier}
           phase={phase}
         />
+      ) : isNativeApp ? (
+        <div data-launch-particles className="pointer-events-none absolute inset-0 z-0">
+          {particleBackgroundNode}
+        </div>
       ) : (
-        <ParticleBackground
-          phase={phase}
-          color={themeColor}
-          speedMultiplier={speedMultiplier}
-          orbRef={orbBallRef}
-          rippleRef={orbRippleRef}
-        />
+        particleBackgroundNode
       )}
 
       <header
@@ -2091,20 +2226,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           paddingLeft: safeAreaInsets.left + 24,
         }}
       >
-          <button
-            ref={settingsTriggerRef}
-            onClick={(event) => {
-              settingsPreviouslyFocusedRef.current = event.currentTarget;
-              setControlsOpen(true);
-            }}
-            type="button"
-            tabIndex={isRunning ? -1 : 0}
-            className="inline-flex items-center justify-center rounded-full border border-border/60 bg-card/80 p-3 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:bg-card dark:border-border/40 dark:bg-card/40 dark:text-card-foreground"
-            style={{ minWidth: 44, minHeight: 44 }}
-            aria-label={t('ui.settings')}
-          >
-            <SettingsIcon size={18} />
-          </button>
+          {isNativeApp ? (
+            <div data-launch-chrome className="inline-flex">
+              {settingsButtonNode}
+            </div>
+          ) : (
+            settingsButtonNode
+          )}
         </header>
 
       <main
@@ -2124,63 +2252,23 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           </div>
         )}
 
-        <Visualizer
-          dragRef={orbBallRef}
-          glowRef={glowRef}
-          ringRef={ringLayerRef}
-          phase={phase}
-          locale={runtimePhrases.locale}
-          scale={scale}
-          color={themeColor}
-          label={
-            isProtocolMode && protocolState.phase === ProtocolPhase.PowerBreathe
-              ? phaseLabel
-              : instructionText || phaseLabel
-          }
-          instructions={
-            isProtocolMode && isRunning && protocolState.phase === ProtocolPhase.PowerBreathe
-              ? t('ui.power_breath')
-              : ''
-          }
-          progress={0}
-          sessionProgress={sessionId !== null && typeof selectedDuration === 'number' ? sessionProgress : null}
-          isRunning={isRunning}
-          reduceMotion={prefersReducedMotion}
-          statusId="breathing-phase-status"
-          onClick={handleTogglePlay}
-        />
+        {isNativeApp ? (
+          <div data-launch-orb className="relative z-10 flex items-center justify-center">
+            {visualizerNode}
+          </div>
+        ) : (
+          visualizerNode
+        )}
 
         {/* Duration chips — fade out on session start. Stays mounted so the
             layout doesn't reflow and shift the visualizer mid-transition. */}
-        <div
-          className={`mt-5 flex items-center gap-1.5 transition-all duration-700 ease-out ${
-            isRunning ? 'pointer-events-none translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
-          }`}
-          aria-hidden={isRunning}
-          data-duration-controls
-        >
-          {durationOptions.filter(o => o.value !== null).map((option) => {
-            const isSelected = selectedDuration === option.value;
-            return (
-              <button
-                key={option.value ?? 'open'}
-                onClick={() => handleDurationSelect(option.value)}
-                type="button"
-                tabIndex={isRunning ? -1 : 0}
-                aria-pressed={isSelected}
-                aria-label={t('ui.session_duration_aria', { label: option.label })}
-                style={{ minWidth: 44, minHeight: 44 }}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
-                  isSelected
-                    ? 'bg-card/80 text-card-foreground shadow-sm backdrop-blur'
-                    : 'text-muted-foreground hover:text-card-foreground'
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
+        {isNativeApp ? (
+          <div data-launch-chrome>
+            {durationControlsNode}
+          </div>
+        ) : (
+          durationControlsNode
+        )}
 
         {isProtocolMode && protocolState.phase === ProtocolPhase.RetentionHold && protocolState.retentionTime >= WIM_HOF_PROTOCOL.retentionHoldMin && (
           <button

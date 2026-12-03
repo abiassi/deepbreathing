@@ -43,7 +43,13 @@ export default function BreathingExperienceDom({
   onEvent,
 }: BreathingExperienceDomProps) {
   return (
-    <div style={{ width: '100%', height: '100dvh' }}>
+    <div
+      style={{
+        width: '100%',
+        height: '100dvh',
+        backgroundColor: forcedTheme === 'dark' ? '#221711' : '#fdf8f2',
+      }}
+    >
       <BreathingExperience
         locale={locale}
         localeOverride={localeOverride}

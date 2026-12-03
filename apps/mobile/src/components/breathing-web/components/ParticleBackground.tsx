@@ -297,23 +297,27 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     let lastTimestamp = 0;
 
     let resizeTimeout: ReturnType<typeof setTimeout>;
+    const applyCanvasSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      displayWidth = rect.width || window.innerWidth;
+      displayHeight = rect.height || window.innerHeight;
+
+      const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+      if (displayWidth === 0) displayWidth = 1;
+      if (displayHeight === 0) displayHeight = 1;
+
+      canvas.width = displayWidth * ratio;
+      canvas.height = displayHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      initParticles();
+      lastTimestamp = 0;
+    };
+
     const resize = () => {
       lastActivityTimeRef.current = Date.now();
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(() => {
-        const rect = canvas.getBoundingClientRect();
-        displayWidth = rect.width || window.innerWidth;
-        displayHeight = rect.height || window.innerHeight;
-
-        const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
-        if (displayWidth === 0) displayWidth = 1;
-        if (displayHeight === 0) displayHeight = 1;
-
-        canvas.width = displayWidth * ratio;
-        canvas.height = displayHeight * ratio;
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        initParticles();
-        lastTimestamp = 0;
+        applyCanvasSize();
         if (idlePausedRef.current) {
           idlePausedRef.current = false;
           animationFrameId = requestAnimationFrame(animate);
@@ -323,7 +327,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     };
 
     window.addEventListener('resize', resize, { passive: true });
-    resize();
+    applyCanvasSize();
 
     // --- Interaction listeners (window-level: canvas stays pointer-events
     //     none so the orb/chips keep their taps, but every touch on the
