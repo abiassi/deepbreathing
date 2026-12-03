@@ -5,6 +5,7 @@ import { expo } from "@better-auth/expo";
 import { Pool } from "pg";
 import { Resend } from "resend";
 import { importPKCS8, SignJWT } from "jose";
+import { renderAccountDeletionEmail, resolveEmailLocale } from "@/i18n/emails";
 import {
   symmetricDecrypt,
   type SecretConfig,
@@ -199,20 +200,6 @@ function accountDeletionEmailURL(
   return `deepbreathing:///?accountDeletionToken=${encodeURIComponent(token)}`;
 }
 
-function escapeEmailHTML(value: string): string {
-  return value.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[character] ?? character,
-  );
-}
-
 function createAuth() {
   return betterAuth({
     baseURL: process.env.BETTER_AUTH_URL,
@@ -248,19 +235,14 @@ function createAuth() {
       deleteUser: {
         enabled: true,
         sendDeleteAccountVerification: async ({ user, url, token }, request) => {
-          const confirmationURL = escapeEmailHTML(
+          const confirmationEmail = renderAccountDeletionEmail(
+            resolveEmailLocale(request),
             accountDeletionEmailURL(url, token, request),
           );
           const result = await getResend().emails.send({
             from: "Deep Breathing Exercises <noreply@deepbreathingexercises.com>",
             to: user.email,
-            subject: "Confirm account deletion",
-            html: `<div style="font-family: system-ui, -apple-system, sans-serif; max-width: 400px; margin: 0 auto; padding: 40px 20px; color: #333;">
-  <p style="font-size: 16px; line-height: 1.7;">Use this link to permanently delete your Deep Breathing Exercises account and synced practice data:</p>
-  <a href="${confirmationURL}" style="display: inline-block; background: #7a2f24; color: white; padding: 12px 24px; border-radius: 12px; text-decoration: none; font-weight: 600; margin: 12px 0;">Delete my account</a>
-  <p style="font-size: 13px; color: #777; margin-top: 20px;">If you used Sign in with Apple, you can also remove Deep Breathing Exercises from your Apple ID settings after deletion.</p>
-  <p style="font-size: 13px; color: #777; margin-top: 20px;">If you did not request this, ignore this email and your account will remain intact.</p>
-</div>`,
+            ...confirmationEmail,
           });
           if (result.error) {
             throw new Error("Failed to send account deletion verification email");

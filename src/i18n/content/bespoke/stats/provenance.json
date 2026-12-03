@@ -148,10 +148,8 @@
         "sourceHash": "ca1422343154b5484798e41defa719e20604e8e6800961dba8decee1f558d333"
       },
       "pattern.physiologicalSigh.description": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-        "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1"
       },
       "pattern.physiologicalSigh.name": {
         "catalogRoute": "/breathing-visualizer",
@@ -170,10 +168,8 @@
         "sourceHash": "6b865432e75cfeef9de289b1531c31c0827a3c1dac233e4effbf8540e7b47515"
       },
       "pattern.pursedLip.name": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-        "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069"
       },
       "pattern.relax478.description": {
         "catalogRoute": "/breathing-visualizer",
@@ -461,10 +457,8 @@
         "sourceHash": "ca1422343154b5484798e41defa719e20604e8e6800961dba8decee1f558d333"
       },
       "pattern.physiologicalSigh.description": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-        "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1"
       },
       "pattern.physiologicalSigh.name": {
         "catalogRoute": "/breathing-visualizer",
@@ -483,10 +477,8 @@
         "sourceHash": "6b865432e75cfeef9de289b1531c31c0827a3c1dac233e4effbf8540e7b47515"
       },
       "pattern.pursedLip.name": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-        "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069"
       },
       "pattern.relax478.description": {
         "catalogRoute": "/breathing-visualizer",
@@ -774,10 +766,8 @@
         "sourceHash": "ca1422343154b5484798e41defa719e20604e8e6800961dba8decee1f558d333"
       },
       "pattern.physiologicalSigh.description": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-        "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1"
       },
       "pattern.physiologicalSigh.name": {
         "catalogRoute": "/breathing-visualizer",
@@ -796,10 +786,8 @@
         "sourceHash": "6b865432e75cfeef9de289b1531c31c0827a3c1dac233e4effbf8540e7b47515"
       },
       "pattern.pursedLip.name": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-        "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069"
       },
       "pattern.relax478.description": {
         "catalogRoute": "/breathing-visualizer",
@@ -1087,10 +1075,8 @@
         "sourceHash": "ca1422343154b5484798e41defa719e20604e8e6800961dba8decee1f558d333"
       },
       "pattern.physiologicalSigh.description": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-        "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1"
       },
       "pattern.physiologicalSigh.name": {
         "catalogRoute": "/breathing-visualizer",
@@ -1109,10 +1095,8 @@
         "sourceHash": "6b865432e75cfeef9de289b1531c31c0827a3c1dac233e4effbf8540e7b47515"
       },
       "pattern.pursedLip.name": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-        "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069"
       },
       "pattern.relax478.description": {
         "catalogRoute": "/breathing-visualizer",
@@ -1400,10 +1384,8 @@
         "sourceHash": "ca1422343154b5484798e41defa719e20604e8e6800961dba8decee1f558d333"
       },
       "pattern.physiologicalSigh.description": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9",
-        "sourceHash": "c48fb413fc31115ab4368c7ae7c414887853285d95faf63fc0c0e6a966c0d983"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1"
       },
       "pattern.physiologicalSigh.name": {
         "catalogRoute": "/breathing-visualizer",
@@ -1422,10 +1404,8 @@
         "sourceHash": "6b865432e75cfeef9de289b1531c31c0827a3c1dac233e4effbf8540e7b47515"
       },
       "pattern.pursedLip.name": {
-        "catalogRoute": "/breathing-visualizer",
-        "kind": "catalog-external",
-        "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11",
-        "sourceHash": "56ab9f0b15e7cb2ceec3b5b985ace9ed42769efbeb03878658026fcc1300f255"
+        "kind": "reviewed-replacement",
+        "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069"
       },
       "pattern.relax478.description": {
         "catalogRoute": "/breathing-visualizer",

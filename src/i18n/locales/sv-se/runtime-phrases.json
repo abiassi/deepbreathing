@@ -116,6 +116,42 @@
           "sourceHash": "74a883a037bc227f91891ab654a753d3a99f31ab06ae5b5d2b6e594a692b41f8",
           "text": "Inställningar"
         },
+        "/ui.tap_to_pause": {
+          "sourceHash": "bfc412b91362c8464ac2330c7239dd75ebb8d1dc47efaefd276a191ab24a8ef0",
+          "text": "Tryck för att pausa"
+        },
+        "/ui.safety": {
+          "sourceHash": "726d11bd5b230253cc5f795cfcb3268117267cb11fee8df060a472e6448abc56",
+          "text": "Säkerhet"
+        },
+        "/ui.safety_disclaimer": {
+          "sourceHash": "04c3e7c9c3601b534b679e3bcd15dac806777ede30b54b22b6c7ebe3521f57b8",
+          "text": "Andas på ett sätt som känns bekvämt hela tiden. Avbryt om du blir yr eller mår dåligt. Appen ger allmän vägledning om andning och ger inga medicinska råd."
+        },
+        "/ui.close_settings": {
+          "sourceHash": "0ccfef82895026e2194c1ba779b823e355aed510833e5200390f8e5f1ae316bf",
+          "text": "Stäng inställningarna"
+        },
+        "/ui.toggle_theme": {
+          "sourceHash": "bc2c2bd1e7b19a8729cd6e666ed51b37fb5142bac55b0912c86badb00ec43907",
+          "text": "Växla mellan ljust och mörkt tema"
+        },
+        "/ui.session_duration_aria": {
+          "sourceHash": "05715a4d90585f3f7f224ad16aaa40e1b168ef5a8665f08abd135c44bca7e6d3",
+          "text": "Sessionens längd: {label}"
+        },
+        "/ui.speed_valuetext": {
+          "sourceHash": "6d75c85433aef351b778907a2dcc094f08d3afe591fb8496bf13d63500e896b2",
+          "text": "{n} gånger normal hastighet"
+        },
+        "/ui.language": {
+          "sourceHash": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+          "text": "Språk"
+        },
+        "/ui.use_device_language": {
+          "sourceHash": "3fb007ba653383a275e53f0c1704ecc098621532f14dcf96fd62aca2c68102d2",
+          "text": "Använd enhetens språk"
+        },
         "/ui.quick_controls": {
           "sourceHash": "4b79a9d934d0c153f78f5a3fd0a39e0fa99d04e4ec8ecc6d6c621ef1a4e9d43c",
           "text": "Snabbinställningar"
@@ -235,6 +271,10 @@
         "/ui.back": {
           "sourceHash": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769",
           "text": "Tillbaka"
+        },
+        "/ui.mode": {
+          "sourceHash": "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff",
+          "text": "Läge"
         },
         "/ui.system": {
           "sourceHash": "6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a",

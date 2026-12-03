@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "locale": "de-de",
+  "families": {
+    "runtime-phrases": {
+      "phrases": {
+        "/session.ready_to_start": {
+          "sourceHash": "fd27954c03ceb36f4c4dcf1db39fbf6506c41e4e13c88b4499c43697f2587f37",
+          "text": "Bereit zum Start?"
+        },
+        "/session.paused": {
+          "sourceHash": "e159b06187d369a0615f66ce577582b5c983d4ea59b3a62b702049f61753f0bf",
+          "text": "Pausiert"
+        },
+        "/session.tap_enable_sound": {
+          "sourceHash": "102c71d5f11c659cfb597c875e4e060a07d12c4adaaf825faed5bf4643feedd3",
+          "text": "Einmal tippen, um Sound zu aktivieren"
+        },
+        "/session.complete": {
+          "sourceHash": "06d56ae60a380ddf4f56539902bc3d04fb2a262d2a9f33c61662ed4c86526873",
+          "text": "Sitzung abgeschlossen"
+        },
+        "/instruction.inhale_slowly": {
+          "sourceHash": "0776cec2d231e52940ccf9c817f4ea86294b85b36554ff4917b76772fb533a85",
+          "text": "Langsam einatmen..."
+        },
+        "/instruction.inhale_again": {
+          "sourceHash": "b019b8424121887709b1be3795747b17c7544d0721d3584458e586b600450678",
+          "text": "Noch einmal einatmen..."
+        },
+        "/instruction.exhale": {
+          "sourceHash": "ea978ab1e7227dc0521efcdb9fa7020fc540630ef6f83ea9e3d345b27ac8393e",
+          "text": "Ausatmen..."
+        },
+        "/instruction.exhale_fully": {
+          "sourceHash": "09a7938c69788f58b33e5825168214f3b4ff6d986f6491f0a7d8600167240547",
+          "text": "Vollständig ausatmen..."
+        },
+        "/instruction.inhale": {
+          "sourceHash": "b41cd871eb0ea7d187d10f5388227d05aaa768758a21a5429c2092422038ef42",
+          "text": "Einatmen..."
+        },
+        "/instruction.hold_your_breath": {
+          "sourceHash": "ca7898ecb524313727d75f58efd22b7c9a284dfe00592049cb489b74896287ba",
+          "text": "Atem anhalten..."
+        },
+        "/instruction.deep_breath_in": {
+          "sourceHash": "c9d745fb2d3967570971f04e5d5e4f7107da834e3fbbf0351f5aa6f1a39e41ab",
+          "text": "Tief einatmen"
+        },
+        "/instruction.hold": {
+          "sourceHash": "8e685d5409b3a543b1cadcc35b095d64847867539c12b21a36d55991ca0cdce1",
+          "text": "Halten"
+        },
+        "/phase.ready": {
+          "sourceHash": "5fa7aac5375c5815787fba3f49559f9b45b14023147ce0652803387974144e5f",
+          "text": "Bereit"
+        },
+        "/phase.hold": {
+          "sourceHash": "8e685d5409b3a543b1cadcc35b095d64847867539c12b21a36d55991ca0cdce1",
+          "text": "Halten"
+        },
+        "/phase.inhale_again": {
+          "sourceHash": "15eb4137551424ca75811bccfaaaffbf60176f5d849ba96493c94bd159a69097",
+          "text": "Nochmals einatmen"
+        },
+        "/phase.inhale": {
+          "sourceHash": "a98c8351a6cce155e66374e8f6653d89d35e73bafa1c9d80d1bd18e566a892fd",
+          "text": "Einatmen"
+        },
+        "/phase.exhale": {
+          "sourceHash": "e88a77f4628f356a7be4f00a2a34d4e78c049e91f344fe84d86a92f78fb48906",
+          "text": "Ausatmen"
+        },
+        "/protocol.power_breathe": {
+          "sourceHash": "d43def8d8c523ae3045fbfea636321d6e94614ff8298e18ab911cffc07cfbde3",
+          "text": "Kraftatmung"
+        },
+        "/protocol.round_complete": {
+          "sourceHash": "ec991f60e4f1c63d94a09333ba6dc58c680d805f66c9d81e1478275ad28c3ec4",
+          "text": "Runde {round} abgeschlossen"
+        },
+        "/protocol.complete": {
+          "sourceHash": "9c58e497e9051192f99e3908e66da7a97e44c7f3759c231a9f1f76f250aa85e7",
+          "text": "Protokoll abgeschlossen!"
+        },
+        "/ui.power_breath": {
+          "sourceHash": "46c6d36db907252f435ae48ef8443a23171751d2d549dc324edcb4a9c1a542b8",
+          "text": "Kraftatmung"
+        },
+        "/ui.round_of": {
+          "sourceHash": "074e0e26e67479c832044c9f05fb34a6abbbd424cc541155c3126454eafc79e6",
+          "text": "Runde {current} von {total}"
+        },
+        "/ui.breath_of": {
+          "sourceHash": "39f6ede30328c5eb896224c4c87f7a9be1a2a62f7e3df6ea259c36aff0246814",
+          "text": "Atemzug {current} von {total}"
+        },
+        "/ui.end_hold_recovery": {
+          "sourceHash": "bab5966bca35f9afaf338bb182e1e6dade49b76b148fe5085e0000a655ee0759",
+          "text": "Halten beenden → Erholungsatemzug"
+        },
+        "/ui.sound_hint_no_audio": {
+          "sourceHash": "00714dadd04fcd0da6d1eb1627d65030686a6f92eb6491b315bfffde699b626a",
+          "text": "Wenn du keinen Ton hörst, stelle sicher, dass dein Telefon nicht stummgeschaltet ist."
+        },
+        "/ui.duration_sec": {
+          "sourceHash": "592b40a0b87f04229a435336c6ae5e79be6a759281b5a8c8612211fd96e8246e",
+          "text": "{n} s"
+        },
+        "/ui.duration_min": {
+          "sourceHash": "913185ba21fbe409494debb11eaeaad2fea9ccc97bc227f813f3884faf0d317d",
+          "text": "{n} Min."
+        },
+        "/ui.settings": {
+          "sourceHash": "74a883a037bc227f91891ab654a753d3a99f31ab06ae5b5d2b6e594a692b41f8",
+          "text": "Einstellungen"
+        },
+        "/ui.tap_to_pause": {
+          "sourceHash": "bfc412b91362c8464ac2330c7239dd75ebb8d1dc47efaefd276a191ab24a8ef0",
+          "text": "Zum Pausieren tippen"
+        },
+        "/ui.safety": {
+          "sourceHash": "726d11bd5b230253cc5f795cfcb3268117267cb11fee8df060a472e6448abc56",
+          "text": "Sicherheit"
+        },
+        "/ui.safety_disclaimer": {
+          "sourceHash": "04c3e7c9c3601b534b679e3bcd15dac806777ede30b54b22b6c7ebe3521f57b8",
+          "text": "Atme so, dass sich jeder Atemzug angenehm anfühlt. Höre auf, wenn dir schwindelig oder unwohl wird. Diese App bietet allgemeine Atemanleitungen und keine medizinische Beratung."
+        },
+        "/ui.close_settings": {
+          "sourceHash": "0ccfef82895026e2194c1ba779b823e355aed510833e5200390f8e5f1ae316bf",
+          "text": "Einstellungen schließen"
+        },
+        "/ui.toggle_theme": {
+          "sourceHash": "bc2c2bd1e7b19a8729cd6e666ed51b37fb5142bac55b0912c86badb00ec43907",
+          "text": "Zwischen hellem und dunklem Design wechseln"
+        },
+        "/ui.session_duration_aria": {
+          "sourceHash": "05715a4d90585f3f7f224ad16aaa40e1b168ef5a8665f08abd135c44bca7e6d3",
+          "text": "Sitzungsdauer: {label}"
+        },
+        "/ui.speed_valuetext": {
+          "sourceHash": "6d75c85433aef351b778907a2dcc094f08d3afe591fb8496bf13d63500e896b2",
+          "text": "{n}-fache Geschwindigkeit"
+        },
+        "/ui.language": {
+          "sourceHash": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+          "text": "Sprache"
+        },
+        "/ui.use_device_language": {
+          "sourceHash": "3fb007ba653383a275e53f0c1704ecc098621532f14dcf96fd62aca2c68102d2",
+          "text": "Gerätesprache verwenden"
+        },
+        "/ui.quick_controls": {
+          "sourceHash": "4b79a9d934d0c153f78f5a3fd0a39e0fa99d04e4ec8ecc6d6c621ef1a4e9d43c",
+          "text": "Schnellsteuerung"
+        },
+        "/ui.sound": {
+          "sourceHash": "46124e023603420f8670526e3eb9a603935e8916cb8e0428ea84bbe42d85d297",
+          "text": "Klang"
+        },
+        "/ui.sound_preset_off": {
+          "sourceHash": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1",
+          "text": "Aus"
+        },
+        "/ui.sound_preset_chimes": {
+          "sourceHash": "23374d45fbc34100f707b78222e0b5997cbc64ec78e18d236d5f3c961581cca7",
+          "text": "Signale"
+        },
+        "/ui.sound_preset_ambient": {
+          "sourceHash": "44bb0e5fb3702293c83edb7bdaefd20b9521497b1648f0db735696698e8950de",
+          "text": "Ambient"
+        },
+        "/ui.sound_preset_deep": {
+          "sourceHash": "c54e3625467b4fdecbd75968fc2fa16fff1e6ad1359e37d32604cadcc8947d5e",
+          "text": "Tief"
+        },
+        "/ui.sound_desc_off": {
+          "sourceHash": "dd74bd1f31a5ac3c062d5109454b7fd6929a927a1ce5af51200065c250192a36",
+          "text": "Nur visuell — lautlose Sitzung."
+        },
+        "/ui.sound_desc_chimes": {
+          "sourceHash": "156ada204c4905755ed40c9380077ea75c5e65a8acd396ff8c08d1a7d354af41",
+          "text": "Nur sanfte Phasensignale."
+        },
+        "/ui.sound_desc_ambient": {
+          "sourceHash": "75d6b6660e7f891bb2582bf8692cc6f3fa75b6893f28f80445f507b2b53e70bc",
+          "text": "Warmer Klangteppich und Phasensignale."
+        },
+        "/ui.sound_desc_deep": {
+          "sourceHash": "0e79ffbfdfa87b9bf468292e7edf5b1f7701d3a7bbd185c897b6bc7023aed356",
+          "text": "Ambient + binaurale Beats (am besten mit Kopfhörern)."
+        },
+        "/ui.volume": {
+          "sourceHash": "b10fb966d72063f534774c7c6b404f4decca76ac283093ae65fef78d07c1b75e",
+          "text": "Lautstärke"
+        },
+        "/ui.previous_mode": {
+          "sourceHash": "e9dcfced4c1a80268edb9f59c137725773926470a588a89a9d8c9fb2ddac32f4",
+          "text": "Vorheriger Atemmodus"
+        },
+        "/ui.next_mode": {
+          "sourceHash": "ac9184d8ed9a8b307bb425b5b653198dfd7f16350fd993e99089ca621045e8f1",
+          "text": "Nächster Atemmodus"
+        },
+        "/ui.pace": {
+          "sourceHash": "9582b504fec0a9c1b2c9b1812be3b1aa08732622bced0cb1f45dd013571f50dc",
+          "text": "Tempo"
+        },
+        "/ui.pace_easier": {
+          "sourceHash": "67636e7895c73f8340107a5d3817cff62ee16ae14d515cbf95cf25004a2fb796",
+          "text": "Sanfter"
+        },
+        "/ui.pace_standard": {
+          "sourceHash": "ef6691545d2c5523efed00424407cb261aeb0037d165ca5792f7f8bac3381362",
+          "text": "Standard"
+        },
+        "/ui.pace_deeper": {
+          "sourceHash": "e0064f3827703a37f4859291d28e17bc756152f63a8ce9dd0d829226e6a262b2",
+          "text": "Tiefer"
+        },
+        "/ui.fine_tune": {
+          "sourceHash": "f86315eb2e7cc0292382bdf5191a8c89afc901b70b89441ed024fb13ccec2cbc",
+          "text": "Feinjustieren"
+        },
+        "/ui.calibrate_breath": {
+          "sourceHash": "bd3119aaa0c6f39d5875586f6a2f9ceedb9d0b68436e8dd3a929e8c546599dd0",
+          "text": "Meinen Atem kalibrieren"
+        },
+        "/ui.calibrate_title": {
+          "sourceHash": "fc0cd39b91ac999eacd2cd181111604a4384d080fb568398b1d01fb25f7dc026",
+          "text": "Tempo kalibrieren"
+        },
+        "/ui.calibrate_instruction": {
+          "sourceHash": "a6640f66d8198b71dd0c65a633b4267e9474e5c4d501e4c29262acf6b49df2f0",
+          "text": "Atme natürlich ein und halte gedrückt, während du entspannt ausatmest."
+        },
+        "/ui.calibrate_hold_cta": {
+          "sourceHash": "e8b20bed3ca43f53e9aa43576aaf77e2601c7478970716d11f5ff7a894e46ed2",
+          "text": "Zum Ausatmen gedrückt halten"
+        },
+        "/ui.calibrate_holding": {
+          "sourceHash": "a152115032ddcd0f6b2e22a560c42b9b3d72d2d61d9f53ebfa0935b57c13cff8",
+          "text": "Beim Ausatmen gedrückt halten..."
+        },
+        "/ui.calibrate_space_hint": {
+          "sourceHash": "ca0c30ad76f956d80773aeb54da53a8a8b6a3abfb057567c4853396a6c1e5b4e",
+          "text": "Oder Leertaste halten"
+        },
+        "/ui.calibrate_too_short": {
+          "sourceHash": "885ab2ee7a4f21bba26a8be4d4e2d58ed678d50ca44b3c24d6d5713cbaf36ad3",
+          "text": "Halte mindestens 1,5 s gedrückt, während du entspannt ausatmest."
+        },
+        "/ui.calibrate_result_label": {
+          "sourceHash": "36706cd39a2a635a0aca714b7dcac36f8fe585a141c2aba285d45a047b2ea141",
+          "text": "Entspanntes Ausatmen: {n} s"
+        },
+        "/ui.calibrate_apply": {
+          "sourceHash": "9a10859cb82b618e198248454d9e856da8ac44413d61423da263659f9b1d58fe",
+          "text": "Tempo übernehmen"
+        },
+        "/ui.calibrate_try_again": {
+          "sourceHash": "d8b8392e2c542950ca64867168e4ef87d4ad606882d5898f826b51c6d553988f",
+          "text": "Erneut versuchen"
+        },
+        "/ui.calibrate_pause_first": {
+          "sourceHash": "11e4846a26fed02c1109ce8fd12fd6a68abdf68a450e0a5a08c4832fa40f0771",
+          "text": "Zum Kalibrieren pausieren"
+        },
+        "/ui.back": {
+          "sourceHash": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769",
+          "text": "Zurück"
+        },
+        "/ui.mode": {
+          "sourceHash": "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff",
+          "text": "Modus"
+        },
+        "/ui.system": {
+          "sourceHash": "6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a",
+          "text": "System"
+        },
+        "/ui.sound_off": {
+          "sourceHash": "b2dfefd6f83d571e4976d9f15ff2246e4c196ecd7a7788db49d03ebc3e966024",
+          "text": "Ton aus"
+        },
+        "/ui.sound_on": {
+          "sourceHash": "d8e27285a8db5e0b7713daf8cdea606770095aff030ecacda986a065fce93ead",
+          "text": "Ton an"
+        },
+        "/ui.sound_pill_on": {
+          "sourceHash": "8c477e13ad004984e8610a03af64e170c8fbd26af481f4fc3c2337e0cfee052a",
+          "text": "Ton an"
+        },
+        "/ui.sound_visual_only": {
+          "sourceHash": "0e150315d48e6b80b377a1cb3a1ad0c21b5a748989e4c6b72fe7a730d9180fb5",
+          "text": "Nur visuell · Stumm"
+        },
+        "/ui.session_length": {
+          "sourceHash": "c0c996d9022f90640367e757d85e44e90130a4d0fc8f60fa2095fa0d8de4b888",
+          "text": "Sitzungsdauer"
+        },
+        "/ui.open": {
+          "sourceHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+          "text": "Ohne Limit"
+        },
+        "/ui.pause_to_change": {
+          "sourceHash": "67c6cc102fa8eb138a1e7e4934e94e466f3f030d40b3aa79dede282f64cc0b69",
+          "text": "Pausiere, um die Sitzungsdauer zu ändern."
+        },
+        "/ui.pause_session_to_switch": {
+          "sourceHash": "c094fac21979c599116d32d9f885258e960604ef0a506e68d9a6e5e6558bf0df",
+          "text": "Pausiere die Sitzung, um den Modus, das Tempo oder die Dauer zu ändern."
+        },
+        "/ui.binaural_beats": {
+          "sourceHash": "11915a4d00bc294e53af05b96a9bad44147e00389215edea3b4e35e233908cad",
+          "text": "Binaurale Beats"
+        },
+        "/ui.alpha_waves": {
+          "sourceHash": "f78fa55e7f94ca19920d12b4d77c3ca32a6029754f89666e47cf0b758f29470a",
+          "text": "Alphawellen (10 Hz)"
+        },
+        "/ui.flow_state": {
+          "sourceHash": "8ff821532c6c95bb17f8a4082e86c81aa16cf0067456b03944e409eae4345c8f",
+          "text": "Flow-Zustand"
+        },
+        "/ui.drone_synth": {
+          "sourceHash": "46ad69f4f1bcabc933de9bb7f434b4b66a84e1a2bae4db0acbd0cf92793bfe13",
+          "text": "Drone-Synthesizer"
+        },
+        "/ui.audio_8d": {
+          "sourceHash": "6fc60f060f79defc1752e32acd88794954d093e97faf3fe0fc83e6c47875eb1b",
+          "text": "8D-Audio"
+        },
+        "/ui.rounds": {
+          "sourceHash": "e9af9cdec8eb574aa84bc53e9f6a338b06abee3a381af19f4494281b63f36fd4",
+          "text": "Runden"
+        },
+        "/ui.breaths": {
+          "sourceHash": "a9a864acea3a2fbc6f8036a0bd486b885441c32d0614ff2e260d33c8ff7aefe2",
+          "text": "Atemzüge"
+        },
+        "/ui.duration": {
+          "sourceHash": "4fc52a3c4c558b517c463b22d86d0e3b9cfd4255c98fe3510f9075b37ab419c9",
+          "text": "Dauer"
+        },
+        "/ui.beta_waves": {
+          "sourceHash": "e8705f313c5cb7d5c95f5db459f852bfe54ce93e7b87d831e453ced419afb404",
+          "text": "Betawellen ({n} Hz)"
+        },
+        "/ui.alertness": {
+          "sourceHash": "202f86845400b653e14525dfb2d3254272543fdebd1fe2e60cb68216baf33593",
+          "text": "Wachheit"
+        },
+        "/ui.delta_waves": {
+          "sourceHash": "a8b0822c984a6c7cfd94df799897fc19d60cbc32fc3a40d5a1739742528c152c",
+          "text": "Deltawellen ({n} Hz)"
+        },
+        "/ui.deep_sleep": {
+          "sourceHash": "7e027eb954ed78712b7e7c10036cff5d313414110689c0971538a651f5678862",
+          "text": "Tiefer Schlaf"
+        },
+        "/ui.pink_noise_rain": {
+          "sourceHash": "1972dbad7f047929a8caabf6d0fdb60498c1e0566be6d3a6ba053fee0d1e0522",
+          "text": "Rosa Rauschen (Regen)"
+        },
+        "/ui.account_menu": {
+          "sourceHash": "7fb5995bca43a6a35bc82297e0fc95758a4cd662220e240c0f09163a28f8551c",
+          "text": "Kontomenü"
+        },
+        "/ui.account": {
+          "sourceHash": "7e1b0d5641f2640ce9a953ec231eea2c27a2a7633f7d3c273e5735e2b30c10b7",
+          "text": "Konto"
+        },
+        "/ui.your_practice": {
+          "sourceHash": "7a23c0d6159cceadd3891c12b2bbcec9a72b37203e65b50286e9d80ebd364693",
+          "text": "Deine Atemübungen"
+        },
+        "/ui.delete_account_confirm": {
+          "sourceHash": "1548a01d19434ad4899a9045152b5e9e37f5537250e246e557e53b10f932d0d1",
+          "text": "Konto und alle synchronisierten Übungsdaten dauerhaft löschen? Dies kann nicht rückgängig gemacht werden."
+        },
+        "/ui.delete_account_start_error": {
+          "sourceHash": "f464bad2fb36461090345e9d691dc785a9f36b3f2d9091290575b97eb7384978",
+          "text": "Die Kontolöschung konnte nicht gestartet werden."
+        },
+        "/ui.delete_account_check_email": {
+          "sourceHash": "d135450a6b116ac74c6a7091bd07b85440fee160c62ea55bc8528f2091159d3b",
+          "text": "Prüfe deine E-Mail, um die dauerhafte Kontolöschung zu bestätigen."
+        },
+        "/ui.delete_account": {
+          "sourceHash": "a2e20a33570001ae083b4667b54c433a7246897eba226b258a680cf46089c0b0",
+          "text": "Konto löschen"
+        },
+        "/ui.settings_description": {
+          "sourceHash": "50ffe6cc5f09bdd6c6e5e805d0f0eb51d51f01d4ea273fa72244bbda54da8e20",
+          "text": "Modi, Tempo und Personalisierung anpassen."
+        },
+        "/ui.session": {
+          "sourceHash": "6959b4159575d8dd76d9f3bbe2c6437904f861e7860c35abd18deffb1c3425a0",
+          "text": "Sitzung"
+        },
+        "/ui.on": {
+          "sourceHash": "130011756125313c72f2cab730db4347e2841526d236a89cb25f38789fa49229",
+          "text": "Ein"
+        },
+        "/ui.off": {
+          "sourceHash": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1",
+          "text": "Aus"
+        },
+        "/ui.binaural_help": {
+          "sourceHash": "452f784004eea0b55f1ad1be52e57d7a4204725e8b6d5da9bc3ab0e7852b3efe",
+          "text": "Am besten mit Kopfhörern. Lautsprecher mischen beide Kanäle in der Luft, wodurch der binaurale Effekt verloren geht."
+        },
+        "/ui.appearance": {
+          "sourceHash": "3907fa7f80722a6fc58cd8c1bd30abf7638095d6774f183b6e831b7093957d1b",
+          "text": "Erscheinungsbild"
+        },
+        "/ui.auto_dark": {
+          "sourceHash": "b9131836bfecfd118d26a66a46472978b14d3d4280a02d637ccdb7f122c8be20",
+          "text": "Automatisch (dunkel)"
+        },
+        "/ui.auto_light": {
+          "sourceHash": "3529bb0018eaff7e4c62f30d6bbdee84208ae377c3ce6cf560c5ac523cf1d3bf",
+          "text": "Automatisch (hell)"
+        },
+        "/ui.dark": {
+          "sourceHash": "60acc53f13a5d1bf115878c4a785e9a43e8286c4139a8402a6ac7d23966f9153",
+          "text": "Dunkel"
+        },
+        "/ui.light": {
+          "sourceHash": "dbcd5e7bb7a0f538810de44c3efbd813037ee3fa358747bb71fa58e157af45f7",
+          "text": "Hell"
+        },
+        "/ui.following_device": {
+          "sourceHash": "9e3352ba2d35b356366e4e696ae25fec918e69812033522fdfec4015d4603581",
+          "text": "Geräteeinstellung wird verwendet."
+        },
+        "/ui.pattern": {
+          "sourceHash": "4288ade73ff9d32824e931c858f11acab4e0a323e6b1da9bfbe124473a13ac5a",
+          "text": "Atemmuster"
+        },
+        "/ui.speed": {
+          "sourceHash": "c372fee9b4566b85a592ae6e98e571f3929c8e262cf2feff7acba63a65a50f14",
+          "text": "Geschwindigkeit"
+        },
+        "/ui.speed_multiplier": {
+          "sourceHash": "b7a9f589ac86fbdacda55f2091c9aa82bf09ad15a0c23736c0c6b99fe3591988",
+          "text": "{n}×"
+        },
+        "/ui.seconds_per_phase": {
+          "sourceHash": "7d0c6a3f3b6e6d52d388af5cef53c44f404dbec054aeaf92a5bd5ec6ee6b9cb6",
+          "text": "{n} s pro Phase"
+        },
+        "/ui.breath_speed": {
+          "sourceHash": "d0557c3da780cf3d3f5b9bcd8c0d3ae5e978ab585b425e8d15e07e178b0f1821",
+          "text": "Atemgeschwindigkeit"
+        },
+        "/ui.ai_suggestion": {
+          "sourceHash": "d8feccb8454887a2199999590de6cd9bf75a05e21c072af9c05293a14bcc0985",
+          "text": "KI-Vorschlag"
+        },
+        "/ui.pause_session": {
+          "sourceHash": "d907ce125a77a85f518e36b19581b5aed165965975e3a03fd2c4f28ddce83144",
+          "text": "Sitzung pausieren"
+        },
+        "/ui.start_session": {
+          "sourceHash": "ce29715a2f70bf726477227e4ae94f561303d02142283c172b8abe96d7cfed4f",
+          "text": "Sitzung starten"
+        },
+        "/ui.sign_up": {
+          "sourceHash": "5e2b8e96503d722e7ebf61b9bc3e9988e1ec7fd4eabcf25a52577f845125b31e",
+          "text": "Registrieren"
+        },
+        "/ui.sign_out": {
+          "sourceHash": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
+          "text": "Abmelden"
+        },
+        "/ui.match_system_default": {
+          "sourceHash": "df9a15ada731f8f4c5d6acc2cf80ca992789e4a7eb03b127ea5989f4b469356a",
+          "text": "Systemeinstellung verwenden"
+        },
+        "/ui.dismiss": {
+          "sourceHash": "48845bff334a50a59aaecf499f28a7a24c3b4b891b8b18a9f1169ad8e8a6b261",
+          "text": "Schließen"
+        },
+        "/ui.close": {
+          "sourceHash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+          "text": "Schließen"
+        },
+        "/ui.link": {
+          "sourceHash": "a6a32dbc5618ea39f6df5b0f9808e3588b19e00d5f6f96c69492e40386e5aeab",
+          "text": "Link"
+        },
+        "/ui.copy": {
+          "sourceHash": "e21f935f11d7e966dbbae78da9daa378fe8142a14e7c0cd7434183005faa6c5c",
+          "text": "Kopieren"
+        },
+        "/ui.copied": {
+          "sourceHash": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "text": "Kopiert"
+        },
+        "/ui.embed_on_site": {
+          "sourceHash": "b01b07859ef04bf98978b38bf2a77ed9a1596359b5c8493da3e349ee63de94ab",
+          "text": "Auf Ihrer Website einbetten"
+        },
+        "/ui.copy_snippet": {
+          "sourceHash": "968d0a9d24a6a69fcbd19a5ff374bc860eb842faf16426e3ef858bb5ba6538ff",
+          "text": "Code kopieren"
+        },
+        "/ui.browse_embeds": {
+          "sourceHash": "c79dbf71ec22651d45c975cef6dec456f512174675cd6468f144ddc421299ac7",
+          "text": "Alle Einbettungen ansehen →"
+        },
+        "/ui.change_language": {
+          "sourceHash": "009ed110badf6e7bb1d9dc5e70d1dbf1d3dcb8283c23508477ee7cb2b730f07d",
+          "text": "Sprache ändern"
+        },
+        "/auth.create_free_account": {
+          "sourceHash": "ade7ad07a94d4bb6da1e0322d4c9fa1a9816cafcc76933ebd80569b9735a73e3",
+          "text": "Kostenloses Konto erstellen"
+        },
+        "/auth.save_progress": {
+          "sourceHash": "5a28a896c17fbec24a44937243e86dbea1e64c4efea422795b8574c9ba5d1ac8",
+          "text": "Fortschritt speichern"
+        },
+        "/auth.save_settings": {
+          "sourceHash": "045a309d07849c2d141feb63cafba40dd0362a513ac4f9e8aae9b522cceae306",
+          "text": "Einstellungen geräteübergreifend speichern"
+        },
+        "/auth.sign_in_to_save": {
+          "sourceHash": "c487a158e6baaffbf74bf28f8286d12cbcf8fbb9201e459d42f3adda82addcf0",
+          "text": "Zum Speichern anmelden"
+        },
+        "/auth.save_progress_question": {
+          "sourceHash": "ab6c81a5edc6e1f67c3df392894e756f274068feed0ea7661a5dceebf57e0c9e",
+          "text": "Fortschritt speichern?"
+        },
+        "/auth.sync_subtitle": {
+          "sourceHash": "461eb77b6c1bfa0d73670a03703212b71293e6c3e7007af565eb676d4e2d1cd6",
+          "text": "Synchronisiere deine Atemsitzungen und Einstellungen auf allen Geräten."
+        },
+        "/auth.save_and_sync": {
+          "sourceHash": "9e64aebec3085d4cc7b947709c4311d4106c9f52ceab23d5a35c3fd07c2fab8e",
+          "text": "Speichere deinen Fortschritt und synchronisiere ihn auf allen Geräten."
+        },
+        "/auth.nice_session": {
+          "sourceHash": "6c3e737a58ed904081831e6fb599f63729e490600b18b47048b1d9c69f3d717d",
+          "text": "Gute Sitzung"
+        },
+        "/auth.minutes_of_calm": {
+          "sourceHash": "5102e614d188f67ed01add805ba27d55248ff9894c6c73c10e8beaa4e8a6720b",
+          "text": "{n} Minuten Ruhe"
+        },
+        "/auth.total_minutes": {
+          "sourceHash": "913185ba21fbe409494debb11eaeaad2fea9ccc97bc227f813f3884faf0d317d",
+          "text": "{n} Min."
+        },
+        "/auth.of_breathing_logged": {
+          "sourceHash": "4f866c338d3cec8228040d872b6991cfdcc7ac2320ad1283bb6c4744c50a4a7e",
+          "text": "Atmung protokolliert"
+        },
+        "/auth.continue_google": {
+          "sourceHash": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e",
+          "text": "Mit Google fortfahren"
+        },
+        "/auth.one_tap_no_password": {
+          "sourceHash": "2d05edde2700731b408e66b88b0625ab0122322c3850062c075f16eb43b7d349",
+          "text": "Ein Tipp. Kein Passwort."
+        },
+        "/auth.continue_apple": {
+          "sourceHash": "340ac4c3fd1f01233e46a45276a529a4fa607074b0efe745ffc11f9cf152d27c",
+          "text": "Mit Apple fortfahren"
+        },
+        "/auth.or": {
+          "sourceHash": "7175517a370b5cd2e664e3fd29c4ea9db5ce17058eb9772fe090a5485e49dad6",
+          "text": "oder"
+        },
+        "/auth.you": {
+          "sourceHash": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2",
+          "text": "du"
+        },
+        "/auth.just_now": {
+          "sourceHash": "7ddb44d8a533a7535d85cedddf35d7f3414632ad4e10a0d7ca697723e1d97993",
+          "text": "gerade eben"
+        },
+        "/auth.sessions_keep": {
+          "sourceHash": "275779e9aa18bdca8704713b6f04a82144d3d1de22f212f394d0e646f7edfb37",
+          "text": "Das sind {n} Sitzungen voller Ruhe. Möchtest du sie behalten?"
+        },
+        "/auth.streak_keep": {
+          "sourceHash": "9c7f82f2494554b04e1c4abbb06ddc38a19f4db72fa801c6e43c3962227c62f6",
+          "text": "Das ist eine {n}-Tage-Serie. Möchtest du sie behalten?"
+        },
+        "/auth.session_count": {
+          "sourceHash": "bfcc1508da32320c556b765c0d20919fb9aedb3d82b44d4e3f3a1dd9f9dca3d0",
+          "text": "{n} Sitzung"
+        },
+        "/auth.sessions_count": {
+          "sourceHash": "665eeb6fe1b627b26b90fde8dc2c72e72a0763f31221631262bdfb26a1c5c1d4",
+          "text": "{n} Sitzungen"
+        },
+        "/auth.local_only": {
+          "sourceHash": "8279c90d28ef16520bf049a90f2b74a39952b54d9838ec35e7027850b7318d4a",
+          "text": "Dein Fortschritt wird nur auf diesem Gerät gespeichert. Mit einem kostenlosen Konto kannst du ihn auf jedem Gerät abrufen."
+        },
+        "/auth.email_address": {
+          "sourceHash": "f2488fd4ef4adbc6ac61300083f2c33980e48bb4bbf3c540ad760d61fc36f420",
+          "text": "E-Mail-Adresse"
+        },
+        "/auth.send_link": {
+          "sourceHash": "b386634c8b4382c837083126db57b819a9ec415563057903646df6121dd026d1",
+          "text": "Link senden"
+        },
+        "/auth.save_with_email": {
+          "sourceHash": "392502efc3a96ad2eeca901c39fcd6a82f02115ae5fe1018f0bb198d27a6438e",
+          "text": "oder mit E-Mail speichern"
+        },
+        "/auth.enter_email": {
+          "sourceHash": "2837f6fa1c84ecc9f4d745b5df455c27db84dba89d167eb2863ae293994736b5",
+          "text": "E-Mail eingeben"
+        },
+        "/auth.send_magic_link": {
+          "sourceHash": "eecdb042105cd4eaf97adebf5500a443ad1b3c03f4e14af63769a70733e14c52",
+          "text": "Magic Link senden"
+        },
+        "/auth.sending_link": {
+          "sourceHash": "d8743f8c61c7a318c43d87cfae553e971ace6fdb1ead3eaf2b22cdffaa2c18dd",
+          "text": "Link wird gesendet..."
+        },
+        "/auth.not_now": {
+          "sourceHash": "a0e63d7c7125d29af84d6919af5550529be77c327324940c98c4b2cb13a99c8c",
+          "text": "Nicht jetzt"
+        },
+        "/auth.check_email": {
+          "sourceHash": "7732287944e204a9b51ad6c271126f3e0140974f66936e21caed22f0d9c792fd",
+          "text": "E-Mail prüfen"
+        },
+        "/auth.sent_link_to": {
+          "sourceHash": "a868226c00e1d4d742553754edb1f378657514ee1e6da4281d5ca7ca73db6537",
+          "text": "Wir haben einen Anmeldelink an"
+        },
+        "/auth.something_went_wrong": {
+          "sourceHash": "3ccd9d6586ef9143f1e1cc09831532fc2342c50ee76e5cb3c151190acbc50b51",
+          "text": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+        }
+      },
+      "modeLabels": {
+        "/Box Breathing": {
+          "sourceHash": "512fd3c6042cd1d9150d46fa59b5911a1f97b8275d73eb0a841daa31e93bd349",
+          "text": "Box"
+        },
+        "/4-7-8 Relax": {
+          "sourceHash": "b7828a394d01e8b7596df9f2cca26428e28a14fb0a675c39834ff118c2eb0abb",
+          "text": "4-7-8"
+        },
+        "/Coherent Breathing": {
+          "sourceHash": "6a24540ac06a7d5db2055b38e27fc024c1f11aaeb4f9347ebeb7f0d560538671",
+          "text": "Kohärent"
+        },
+        "/Physiological Sigh": {
+          "sourceHash": "b0f46e449e40e34240bc233e7932f03b1b670351f68b30bfa6a467118e368be5",
+          "text": "Seufzer"
+        },
+        "/Wim Hof Breathing": {
+          "sourceHash": "b4ae51ed63bb57758736e0ee724c9de00dde6bdf0ae4c94741e0ce78f782034c",
+          "text": "Wim Hof"
+        },
+        "/Pursed Lip Breathing": {
+          "sourceHash": "7efd993de78396ebedd79020ff8ae5f32cca41a42ef0a607dac0f6325f0cc407",
+          "text": "Lippenbremse"
+        },
+        "/Nadi Shodhana": {
+          "sourceHash": "a99a14c9ba1c4dd0015ee37acfd4fb5db790c0c5de07943053b37bb7d40f0a9e",
+          "text": "Nadi"
+        },
+        "/Ujjayi Breathing": {
+          "sourceHash": "091965dc8c107798852a9c750a63986c2ff17c81824912a8c649e6afd9889c04",
+          "text": "Ujjayi"
+        },
+        "/Belly Breathing": {
+          "sourceHash": "763503a6c964a73d39127ddd4b29861d9c225611c7aea67e385850cda915d117",
+          "text": "Bauch"
+        },
+        "/Buteyko Breathing": {
+          "sourceHash": "e7c45f389a4c81f0bf9f8916babf213ecb5cda101ed9fe84566211f939d58b75",
+          "text": "Buteyko"
+        },
+        "/Tummo Breathing": {
+          "sourceHash": "292cf066c7a955769124250fd4c5eb0e6aa6dd1a5b0cf94892c70b6213be042f",
+          "text": "Tummo"
+        },
+        "/Breath of Fire": {
+          "sourceHash": "c141faa80e43a11909f5736d1e767f12e1468aa06dadd446081746934e875fc3",
+          "text": "Feuer"
+        }
+      }
+    }
+  }
+}

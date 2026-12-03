@@ -16,14 +16,14 @@ This is a repository snapshot only. It does not change routing, metadata, sitema
 
 | Measure | Count |
 |---|---:|
-| Static English page routes in the app | 61 |
+| Static English page routes in the app | 62 |
 | Dynamic page patterns outside the static inventory | 1 |
 | English sitemap URLs | 56 |
 | English-only sitemap routes | 1 |
 | English routes with all five locale variants | 55 |
 | Sitemap URLs total | 331 |
-| Explicit noindex static routes | 5 |
-| Static routes excluded from the sitemap | 5 |
+| Explicit noindex static routes | 6 |
+| Static routes excluded from the sitemap | 6 |
 | MassTranslate catalog pages | 59 |
 | Catalog route artifacts | 295 |
 | Current source placements | 7012 |
@@ -48,6 +48,7 @@ The current multiplier is therefore 55 translated English routes × 5 locale var
 
 | Route | Robots | Sitemap | Locale publication | Catalog | Why it matters |
 |---|---|---|---|---|---|
+| `/appstore-preview` | noindex | excluded | none | no | sitemap-excluded; not in catalog |
 | `/brand-lab` | noindex | excluded | none | yes | sitemap-excluded |
 | `/languages` | index (explicit) | included | none | yes | English-only; catalog has unpublished locale files |
 | `/og-preview` | noindex | excluded | none | yes | sitemap-excluded |
@@ -70,6 +71,7 @@ The current multiplier is therefore 55 translated English routes × 5 locale var
 | `/about` | `src/app/(site-en)/about/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/about/abi` | `src/app/(site-en)/about/abi/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/about/editorial-policy` | `src/app/(site-en)/about/editorial-policy/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
+| `/appstore-preview` | `src/app/(site-en)/appstore-preview/page.tsx` | noindex | no | no | no | no | no | no | no | sitemap-excluded; not in catalog |
 | `/box-breathing-app` | `src/app/(site-en)/box-breathing-app/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/box-breathing-before-presentation` | `src/app/(site-en)/box-breathing-before-presentation/page.tsx` | index (default) | yes | yes | yes | yes | yes | yes | yes | - |
 | `/brand-lab` | `src/app/(site-en)/brand-lab/page.tsx` | noindex | no | no | no | no | no | no | yes | sitemap-excluded |
@@ -211,7 +213,7 @@ A `yes` in the route matrix means an artifact exists, not that every placement t
 
 ## App, sitemap, and catalog discrepancies
 
-- App static routes absent from the catalog: `/recommend`, `/sensory-studio`.
+- App static routes absent from the catalog: `/appstore-preview`, `/recommend`, `/sensory-studio`.
 - Catalog routes absent from the static app: none.
 - English sitemap routes absent from the catalog: none.
 - Catalog routes absent from the English sitemap: `/brand-lab`, `/og-preview`, `/stats`.
@@ -236,7 +238,7 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `next.config.js:96` | Claims the www host and redirects it to the apex; the comment records that www bypasses the Cloudflare layer. Locale-prefix stripping was removed with the proxy serving mode. |
-| `src/lib/seo/sitemap-routes.mjs:28` | Owns the five proxy prefixes, manufactures locale URLs/hreflang, and keeps `/languages` English-only. |
+| `src/lib/seo/sitemap-routes.mjs:30` | Owns the five proxy prefixes, manufactures locale URLs/hreflang, and keeps `/languages` English-only. |
 | `src/lib/seo/sitemap-routes.ts:6` | Typed adapter exposes proxy-specific sitemap constants and URL classification. |
 | `scripts/ping-sitemap.mjs:11` | Builds the canonical URL allowlist used to fail closed when deriving changed-route IndexNow submissions; the legacy-named constant now represents the five published native locale prefixes. |
 | `src/app/robots.ts:8` | Carries `/api/proxy/` crawl cleanup and query-parameter rules created for proxy canonical behavior. |
@@ -248,8 +250,8 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `src/components/language-switcher.tsx:23` | Reads the injected proxy global, duplicates locale/path logic, and delays links until hydration to avoid rewritten double-prefix URLs. |
-| `src/components/resonance/runtime-phrases.ts:539` | Uses the injected language as the first locale signal for the existing interactive phrase catalog. |
-| `apps/mobile/src/components/breathing-web/runtime-phrases.ts:509` | Mobile web-content copy mirrors the same injected-global locale detection. |
+| `src/components/resonance/runtime-phrases.ts:566` | Uses the injected language as the first locale signal for the existing interactive phrase catalog. |
+| `apps/mobile/src/components/breathing-web/runtime-phrases.ts:29` | Mobile web-content copy mirrors the same injected-global locale detection. |
 | `src/components/resonance/Resonance.tsx:22` | Consumes the runtime phrase resolver and reports fallback misses; native routing must provide its locale explicitly. |
 | `src/components/auth/sign-in-sheet.tsx:9` | Detects the proxy-backed runtime locale before resolving sign-in copy. |
 | `src/components/auth/session-complete-prompt.tsx:13` | Detects the proxy-backed runtime locale before resolving conversion-prompt copy. |
@@ -263,7 +265,7 @@ The groups below separate live coupling from migration provenance and historical
 | `src/lib/auth-client.ts:10` | Forces browser auth calls to the origin host because the apex proxy mangles responses. |
 | `src/lib/auth.ts:4` | Retains proxy-driven Better Auth workarounds and trusts the origin host for cross-subdomain callbacks. |
 | `src/app/api/auth/[...all]/route.ts:11` | Allows the origin host in the auth route CORS contract. |
-| `apps/mobile/src/auth/auth-client.ts:5` | Pins native-app auth to the proxy-bypass origin host. |
+| `apps/mobile/src/auth/auth-client.ts:6` | Pins native-app auth to the proxy-bypass origin host. |
 | `apps/mobile/src/breathing/ga4-mp.ts:22` | Pins consent-gated native analytics to the first-party origin endpoint so no Google Measurement Protocol secret is shipped in the app. |
 | `src/app/api/auth/[...all]/route.test.ts:38` | Pins the origin-host Expo authorization proxy rejection path without exercising a live identity provider. |
 | `src/app/api/v1/analytics/route.test.ts:25` | Pins the first-party analytics relay contract while keeping Measurement Protocol credentials server-side. |

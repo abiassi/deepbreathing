@@ -97,14 +97,6 @@
       "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:12"
     },
     {
-      "messageId": "pattern.physiologicalSigh.description",
-      "reason": "Reuse the approved breathing-visualizer catalog value for the same pattern label shown on authenticated stats.",
-      "reviewedSourceHash": "e1e84863be1d6d0ea6a4e3bccf32c7985a3a671e0e6ab327794cf59ad11d1de1",
-      "sourceText": "Panic Reset (Double Inhale)",
-      "catalogRoute": "/breathing-visualizer",
-      "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:9"
-    },
-    {
       "messageId": "pattern.physiologicalSigh.name",
       "reason": "Reuse the approved breathing-visualizer catalog value for the same pattern label shown on authenticated stats.",
       "reviewedSourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
@@ -119,14 +111,6 @@
       "sourceText": "Respiratory Health (2-4 exhale ratio)",
       "catalogRoute": "/breathing-visualizer",
       "occurrenceKey": "sel:p.mt-2.text-sm:ctx:p:pos:11"
-    },
-    {
-      "messageId": "pattern.pursedLip.name",
-      "reason": "Reuse the approved breathing-visualizer catalog value for the same pattern label shown on authenticated stats.",
-      "reviewedSourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
-      "sourceText": "Pursed Lip Breathing",
-      "catalogRoute": "/breathing-visualizer",
-      "occurrenceKey": "sel:h3.text-lg.font-semibold:ctx:heading:pos:11"
     },
     {
       "messageId": "pattern.relax478.description",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "locale": "en-us",
   "routeCount": 56,
-  "stringCount": 5875,
+  "stringCount": 6046,
   "families": {
     "breathe": {
       "_shared": {
@@ -36073,6 +36073,15 @@
           "ui.duration_sec": null,
           "ui.duration_min": null,
           "ui.settings": null,
+          "ui.tap_to_pause": null,
+          "ui.safety": null,
+          "ui.safety_disclaimer": null,
+          "ui.close_settings": null,
+          "ui.toggle_theme": null,
+          "ui.session_duration_aria": null,
+          "ui.speed_valuetext": null,
+          "ui.language": null,
+          "ui.use_device_language": null,
           "ui.quick_controls": null,
           "ui.sound": null,
           "ui.sound_preset_off": null,
@@ -36103,7 +36112,7 @@
           "ui.calibrate_try_again": null,
           "ui.calibrate_pause_first": null,
           "ui.back": null,
-          "ui.mode": "Mode",
+          "ui.mode": null,
           "ui.system": null,
           "ui.sound_off": null,
           "ui.sound_on": null,
@@ -36310,6 +36319,42 @@
             "text": "Settings",
             "sha256": "74a883a037bc227f91891ab654a753d3a99f31ab06ae5b5d2b6e594a692b41f8"
           },
+          "/ui.tap_to_pause": {
+            "text": "Tap to pause",
+            "sha256": "bfc412b91362c8464ac2330c7239dd75ebb8d1dc47efaefd276a191ab24a8ef0"
+          },
+          "/ui.safety": {
+            "text": "Safety",
+            "sha256": "726d11bd5b230253cc5f795cfcb3268117267cb11fee8df060a472e6448abc56"
+          },
+          "/ui.safety_disclaimer": {
+            "text": "Keep every breath comfortable. Stop if you feel dizzy or unwell. This app provides general breathing guidance, not medical advice.",
+            "sha256": "04c3e7c9c3601b534b679e3bcd15dac806777ede30b54b22b6c7ebe3521f57b8"
+          },
+          "/ui.close_settings": {
+            "text": "Close settings",
+            "sha256": "0ccfef82895026e2194c1ba779b823e355aed510833e5200390f8e5f1ae316bf"
+          },
+          "/ui.toggle_theme": {
+            "text": "Toggle light or dark theme",
+            "sha256": "bc2c2bd1e7b19a8729cd6e666ed51b37fb5142bac55b0912c86badb00ec43907"
+          },
+          "/ui.session_duration_aria": {
+            "text": "Session duration {label}",
+            "sha256": "05715a4d90585f3f7f224ad16aaa40e1b168ef5a8665f08abd135c44bca7e6d3"
+          },
+          "/ui.speed_valuetext": {
+            "text": "{n} times speed",
+            "sha256": "6d75c85433aef351b778907a2dcc094f08d3afe591fb8496bf13d63500e896b2"
+          },
+          "/ui.language": {
+            "text": "Language",
+            "sha256": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1"
+          },
+          "/ui.use_device_language": {
+            "text": "Use device language",
+            "sha256": "3fb007ba653383a275e53f0c1704ecc098621532f14dcf96fd62aca2c68102d2"
+          },
           "/ui.quick_controls": {
             "text": "Quick controls",
             "sha256": "4b79a9d934d0c153f78f5a3fd0a39e0fa99d04e4ec8ecc6d6c621ef1a4e9d43c"
@@ -36429,6 +36474,10 @@
           "/ui.back": {
             "text": "Back",
             "sha256": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769"
+          },
+          "/ui.mode": {
+            "text": "Mode",
+            "sha256": "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff"
           },
           "/ui.system": {
             "text": "System",
@@ -36863,6 +36912,867 @@
           "/Breath of Fire": {
             "text": "Fire",
             "sha256": "c141faa80e43a11909f5736d1e767f12e1468aa06dadd446081746934e875fc3"
+          }
+        }
+      }
+    },
+    "mobile": {
+      "modes": {
+        "template": {
+          "Box Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "4-7-8 Relax": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Coherent Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Physiological Sigh": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Ujjayi Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Belly Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Pursed Lip Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Nadi Shodhana": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Buteyko Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Tummo Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Breath of Fire": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          },
+          "Wim Hof Breathing": {
+            "name": null,
+            "phaseLabel": null,
+            "use": null,
+            "description": null
+          }
+        },
+        "messages": {
+          "/Box Breathing/name": {
+            "text": "Box Breathing",
+            "sha256": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095"
+          },
+          "/Box Breathing/phaseLabel": {
+            "text": "4-4-4-4",
+            "sha256": "8aaf429cd85503b6e09121063c358327b7970bc8320fb530bd540a4aadde2eb5"
+          },
+          "/Box Breathing/use": {
+            "text": "Focused breathing break",
+            "sha256": "2e950ae4533154e12b0100646cf38bbd457e18049c9bce5c074f3ff509ff38e0"
+          },
+          "/Box Breathing/description": {
+            "text": "Focused breathing break (4-4-4-4)",
+            "sha256": "591ba018caf351b5712c25009da01646fe7e17c85e2d5e81c0abc7a14bc45045"
+          },
+          "/4-7-8 Relax/name": {
+            "text": "4-7-8 Relax",
+            "sha256": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5"
+          },
+          "/4-7-8 Relax/phaseLabel": {
+            "text": "4-7-8",
+            "sha256": "b7828a394d01e8b7596df9f2cca26428e28a14fb0a675c39834ff118c2eb0abb"
+          },
+          "/4-7-8 Relax/use": {
+            "text": "Wind-down breathing pattern",
+            "sha256": "92dd2d8e03209eecc0490f9faf4be9645206c934da5dc6cc3c82507e8e75aba6"
+          },
+          "/4-7-8 Relax/description": {
+            "text": "Wind-down breathing pattern (4-7-8)",
+            "sha256": "e8e9bbc325e9ebfe1b533c9e4d60caf927aaa0ed3f6f394e697d599a1220f2b5"
+          },
+          "/Coherent Breathing/name": {
+            "text": "Coherent Breathing",
+            "sha256": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea"
+          },
+          "/Coherent Breathing/phaseLabel": {
+            "text": "5.5-5.5",
+            "sha256": "9bede36ded592fe403168da528bf423bbe28ca6eee0f4b7910d1ad558c670da8"
+          },
+          "/Coherent Breathing/use": {
+            "text": "Slow, even breathing rhythm",
+            "sha256": "81b2f25824917e23d6174e6f029afb69e3a971966c71f73261bac8b0ed704f7d"
+          },
+          "/Coherent Breathing/description": {
+            "text": "Slow, even breathing rhythm (5.5-5.5)",
+            "sha256": "c522e22d4e7dc6b5b0b786004e5bcab0540b1a5cbd3db78ddd88b5ef475ec25e"
+          },
+          "/Physiological Sigh/name": {
+            "text": "Physiological Sigh",
+            "sha256": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f"
+          },
+          "/Physiological Sigh/phaseLabel": {
+            "text": "Double inhale",
+            "sha256": "e00ced0a56777a44f7de186e4c486ce853c3180f4a958335d55f02ba7f10c1ab"
+          },
+          "/Physiological Sigh/use": {
+            "text": "Brief pattern for tense moments",
+            "sha256": "5d52270b8e7f8c49134ecafff7dea832d0733550fd30f6cff227885e59c6d77b"
+          },
+          "/Physiological Sigh/description": {
+            "text": "Brief pattern for tense moments (double inhale)",
+            "sha256": "b122bda8c3ef78d5f830f25b57a198f675b76810e2936ce77be1aa7fc5022b48"
+          },
+          "/Ujjayi Breathing/name": {
+            "text": "Ujjayi Breathing",
+            "sha256": "d1e630b829cc12bd5818e66f2e5ca2691dba923e7fe7d48d2be6e4a4abf0be01"
+          },
+          "/Ujjayi Breathing/phaseLabel": {
+            "text": "4-6",
+            "sha256": "9983f17a347c88dda20032a3e57fdd106e2a3702a320719dd30956a8f9762fae"
+          },
+          "/Ujjayi Breathing/use": {
+            "text": "Ocean breath for yoga & focus",
+            "sha256": "478bdd8846652ffc50960908ccc904050498c9cd2114856e20c41bb4fcf50e71"
+          },
+          "/Ujjayi Breathing/description": {
+            "text": "Ocean breath for yoga & focus (4-6)",
+            "sha256": "09a3efb4c26176dbb1251f6b71d61d8f9df76750537b3d77a4027655c25adf48"
+          },
+          "/Belly Breathing/name": {
+            "text": "Belly Breathing",
+            "sha256": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a"
+          },
+          "/Belly Breathing/phaseLabel": {
+            "text": "4-6",
+            "sha256": "9983f17a347c88dda20032a3e57fdd106e2a3702a320719dd30956a8f9762fae"
+          },
+          "/Belly Breathing/use": {
+            "text": "Diaphragmatic breathing foundation",
+            "sha256": "5da2181a6c34288208f7abd73b3244eccd88ea22e08d024aa72b613e4b0aaa08"
+          },
+          "/Belly Breathing/description": {
+            "text": "Diaphragmatic breathing foundation (4-6)",
+            "sha256": "c885214597846504f67cd1cfadf90ad5b260f0595e98c7a993df60c0ef9e22dc"
+          },
+          "/Pursed Lip Breathing/name": {
+            "text": "Pursed Lip Breathing",
+            "sha256": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069"
+          },
+          "/Pursed Lip Breathing/phaseLabel": {
+            "text": "2-4",
+            "sha256": "673bf336fb633658248b3ea40f7991354bc2c07066ce85cfe00c1fd98513e6d7"
+          },
+          "/Pursed Lip Breathing/use": {
+            "text": "Gentle longer-exhale practice",
+            "sha256": "c4dc3270a8bca2692dc69869902e39663ebb3188a40605a4a2b5b5f98587e563"
+          },
+          "/Pursed Lip Breathing/description": {
+            "text": "Gentle longer-exhale practice (2-4)",
+            "sha256": "63779882de7c6afa7e12d9a69d690ad5bb280fc132e475119160d137295ea002"
+          },
+          "/Nadi Shodhana/name": {
+            "text": "Nadi Shodhana",
+            "sha256": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420"
+          },
+          "/Nadi Shodhana/phaseLabel": {
+            "text": "Alternate nostrils",
+            "sha256": "65360002d09f21c4deff9349b3652bc76cc16c7fe0fbbaa804d4fc3fe02d43d7"
+          },
+          "/Nadi Shodhana/use": {
+            "text": "Alternating nasal breathing pattern",
+            "sha256": "c7b6f3915b143259f387c634d55d9a01bf7433f166051dd7f3950eb75d27523b"
+          },
+          "/Nadi Shodhana/description": {
+            "text": "Alternating nasal breathing pattern (Alternate nostrils)",
+            "sha256": "cf3303c0f377d98093cf5652c67b632bee2789b3c9cb0b9bbded104bb8e2e394"
+          },
+          "/Buteyko Breathing/name": {
+            "text": "Buteyko Breathing",
+            "sha256": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15"
+          },
+          "/Buteyko Breathing/phaseLabel": {
+            "text": "Gentle pauses",
+            "sha256": "5f6387a76b1e0e9f90a4cde100a372bd3e775e51e4bb241a0b39e472332c4a55"
+          },
+          "/Buteyko Breathing/use": {
+            "text": "Quiet nasal breathing practice",
+            "sha256": "4b422a88cc007e45436d65e9b331777f7b146fad7c04108adad8ca72f07119dd"
+          },
+          "/Buteyko Breathing/description": {
+            "text": "Quiet nasal breathing practice (Gentle pauses)",
+            "sha256": "5d0c76b2446d858212a3653f75c4436ce6923ee825fe2b704aff0d9da43eb1eb"
+          },
+          "/Tummo Breathing/name": {
+            "text": "Tummo Breathing",
+            "sha256": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a"
+          },
+          "/Tummo Breathing/phaseLabel": {
+            "text": "Rhythmic breaths",
+            "sha256": "5c44b7f450d608202a11def4ed2b8f9e772e2205e116ccf41c94e2a00620ebc4"
+          },
+          "/Tummo Breathing/use": {
+            "text": "Traditional breathing pattern",
+            "sha256": "fb732e89ccd641f0fd846e4b2b721f5af83526480b57ee689e74be3bc7d99ed5"
+          },
+          "/Tummo Breathing/description": {
+            "text": "Traditional breathing pattern (Rhythmic breaths)",
+            "sha256": "3167ee56b7ed0a9456216b43a16a52d5bda9e7345d68600045ca88a00b856862"
+          },
+          "/Breath of Fire/name": {
+            "text": "Breath of Fire",
+            "sha256": "5fb28125b2b9c2ab47833de780c06b0765cc962559e09159f3349f3217383e47"
+          },
+          "/Breath of Fire/phaseLabel": {
+            "text": "Rhythmic exhales",
+            "sha256": "144ac4f952abd0c70e935420d91f73d7ffbc52ea043fca7e0ec3d61c993fc01a"
+          },
+          "/Breath of Fire/use": {
+            "text": "Short, rhythmic breathing pattern",
+            "sha256": "d54a47d789741c293d91a36af9a7439fc3e5aa708ef0bf6d12b03ead5a2a8dfb"
+          },
+          "/Breath of Fire/description": {
+            "text": "Short, rhythmic breathing pattern (Rhythmic exhales)",
+            "sha256": "a597cde8d5e05642c9eddcfe429ac661729ff05e5648183cd533e9ee8a2c679d"
+          },
+          "/Wim Hof Breathing/name": {
+            "text": "Unavailable breathing pattern",
+            "sha256": "87c706002706e06ec2b294c6317d2f926ea0df00bcde6b3f6d4cdbeb3e81b115"
+          },
+          "/Wim Hof Breathing/phaseLabel": {
+            "text": "Unavailable",
+            "sha256": "ca184496974204a0bd3fd4925e0540bc4b0df6fcc232994d29754272b7183812"
+          },
+          "/Wim Hof Breathing/use": {
+            "text": "Unavailable in this app",
+            "sha256": "04389cbf1264442aa1c06df809b6f40ecbdac1c16936c2f533d7c5fb8dc00f20"
+          },
+          "/Wim Hof Breathing/description": {
+            "text": "Unavailable in this app",
+            "sha256": "04389cbf1264442aa1c06df809b6f40ecbdac1c16936c2f533d7c5fb8dc00f20"
+          }
+        }
+      },
+      "shell": {
+        "template": {
+          "modes": null,
+          "mode_library_open": null,
+          "mode_library_collapse": null,
+          "mode_library_handle": null,
+          "mode_library_handle_hint": null,
+          "mode_library_collapse_hint": null,
+          "mode_library_choose_hint": null,
+          "mode_library_switch_hint": null,
+          "mode_library_row_aria": null,
+          "mode_selected": null,
+          "mode_not_selected": null,
+          "practice_saved": null,
+          "practice_synced": null,
+          "practice_saved_announcement": null,
+          "session_complete_announcement": null,
+          "save_progress_question": null,
+          "practice_saved_dismiss": null,
+          "keep_practice_dismiss": null,
+          "double_tap_dismiss": null,
+          "session_complete": null,
+          "just_now": null,
+          "session_meta": null,
+          "practice_local_only": null,
+          "account_open": null,
+          "sign_in_to_sync": null,
+          "account_portrait": null,
+          "account_sheet_dismiss": null,
+          "account_sheet_close": null,
+          "double_tap_close": null,
+          "account_sheet_handle": null,
+          "account_sheet_handle_hint": null,
+          "your_practice": null,
+          "keep_it_with_you": null,
+          "your_account": null,
+          "synced_web_phone": null,
+          "stat_minutes": null,
+          "stat_sessions": null,
+          "stat_day_streak": null,
+          "practice_last_28_days": null,
+          "practice_garden": null,
+          "practice_garden_aria": null,
+          "practice_day_active": null,
+          "practice_day_rest": null,
+          "current_pattern": null,
+          "fresh_start": null,
+          "first_practice_day": null,
+          "practice_loading": null,
+          "sign_out": null,
+          "signing_out": null,
+          "signed_out": null,
+          "delete_account_permanently": null,
+          "delete_account_start_title": null,
+          "delete_account_confirm_title": null,
+          "delete_account_body": null,
+          "delete_account": null,
+          "cancel": null,
+          "delete_account_hint": null,
+          "delete_account_requesting": null,
+          "delete_account_check_email": null,
+          "delete_account_done_title": null,
+          "delete_account_done_body": null,
+          "delete_account_failed_title": null,
+          "guest_sync_body": null,
+          "guest_account_optional": null,
+          "privacy_policy": null,
+          "privacy_policy_open": null,
+          "privacy_policy_hint": null,
+          "continue_with_apple": null,
+          "continue_with_google": null,
+          "signing_in_apple": null,
+          "signing_in_google": null,
+          "signed_in_apple": null,
+          "signed_in_google": null,
+          "sign_in_apple_hint": null,
+          "sign_in_google_hint": null,
+          "sign_in_failed_announcement": null,
+          "auth_apple_failed": null,
+          "auth_google_failed": null,
+          "auth_apple_missing_token": null,
+          "auth_apple_missing_code": null,
+          "auth_sign_out_failed": null,
+          "auth_delete_start_failed": null,
+          "auth_delete_confirm_failed": null,
+          "auth_network_error": null,
+          "auth_generic_error": null,
+          "privacy": null,
+          "privacy_choices": null,
+          "privacy_choices_open": null,
+          "analytics_consent_body": null,
+          "analytics_allow_usage": null,
+          "analytics_allow": null,
+          "analytics_keep_on": null,
+          "analytics_turn_off": null,
+          "analytics_keep_off": null,
+          "start": null,
+          "pause": null,
+          "resume": null,
+          "stop": null,
+          "stop_session": null,
+          "duration_minutes": null,
+          "no_timer": null,
+          "breathing_pace": null,
+          "muted": null,
+          "duration_seconds_short": null,
+          "duration_minutes_short": null
+        },
+        "messages": {
+          "/modes": {
+            "text": "Modes",
+            "sha256": "e9c29ff50cc72eb5c20c2db8e1f0e9b20c0612b046a312bc55c8c010e797c528"
+          },
+          "/mode_library_open": {
+            "text": "Open mode library",
+            "sha256": "5744181878373072024be398ceb5c55dcbbdcf9bdc5bbbf9caa55dec7f329cbd"
+          },
+          "/mode_library_collapse": {
+            "text": "Collapse mode library",
+            "sha256": "3eb582924c7a110cc414e05cbabc02e168640c6c8251021511907296df4d2fe8"
+          },
+          "/mode_library_handle": {
+            "text": "Mode library handle",
+            "sha256": "6ace0360d399660cb0a4ae340b6c69662cd715bc75f30a5df60bcb30c4a7f28d"
+          },
+          "/mode_library_handle_hint": {
+            "text": "Swipe up to show breathing modes, or swipe down to hide the library",
+            "sha256": "a9858c8413fc04a64a07670286e5824f7ead43d5a8bd0b93e470a88925851e26"
+          },
+          "/mode_library_collapse_hint": {
+            "text": "Double-tap to return to the mode tab",
+            "sha256": "2c0adb70b79f4690d6b30659a09d3d454b8bc119b4d84d1c949419f31f9d501e"
+          },
+          "/mode_library_choose_hint": {
+            "text": "Double-tap to choose a breathing mode",
+            "sha256": "4a64b6b025378bab3cd4d0799bea311b9ed10248cd14f1413d9e88b904523c19"
+          },
+          "/mode_library_switch_hint": {
+            "text": "Double-tap to switch breathing mode",
+            "sha256": "fd939ea897f947ed66849908ba038b75d911050a04a78bc62829f0624d89f1d6"
+          },
+          "/mode_library_row_aria": {
+            "text": "{name}, {phaseLabel}, {use}",
+            "sha256": "f5150b781693d1c45a5fa4359d58c52439a802fcaefb043f09034b275d9df4da"
+          },
+          "/mode_selected": {
+            "text": "Selected",
+            "sha256": "57fd7a0cf33f2666eede69e44f8857159653f2f28e4fd7482a5e16d4af628d2a"
+          },
+          "/mode_not_selected": {
+            "text": "Not selected",
+            "sha256": "df12aeba9bb9f9b0715262a5f063d442b9d3d4ba600443229b77f3ccab124840"
+          },
+          "/practice_saved": {
+            "text": "Practice saved",
+            "sha256": "a4ae220293ffb51c053d4d46ec6efca384473193b113809a355c3aed56d99bb5"
+          },
+          "/practice_synced": {
+            "text": "{duration} synced to your account",
+            "sha256": "f091c1a64c721e507e8fb5bad352d9b378257183f13bab485c4682e29068fdc3"
+          },
+          "/practice_saved_announcement": {
+            "text": "Practice saved. {duration} synced to your account.",
+            "sha256": "0f036d72a59dd2de8412f89d1b4eccd0bca93abff8d4d92e3d1a44201f64bf3c"
+          },
+          "/session_complete_announcement": {
+            "text": "Session complete. {headline}",
+            "sha256": "0a72ef5c872061219fec74dcde9353b5dcaf424b5e85fb549fb2477697147d02"
+          },
+          "/save_progress_question": {
+            "text": "Save your progress?",
+            "sha256": "ab6c81a5edc6e1f67c3df392894e756f274068feed0ea7661a5dceebf57e0c9e"
+          },
+          "/practice_saved_dismiss": {
+            "text": "Dismiss practice saved banner",
+            "sha256": "ecc45a9fd54be1f0d1de9737f6dd96cb6167053dd92a1bb7b6a7643ecf8e84a9"
+          },
+          "/keep_practice_dismiss": {
+            "text": "Dismiss keep practice prompt",
+            "sha256": "5c5a7c76d22ddaf091fa543e18837e1ffa70574289b5dd634d4bd1b1b7478745"
+          },
+          "/double_tap_dismiss": {
+            "text": "Double-tap to dismiss",
+            "sha256": "c2140c2a8821bfc42a9842258f2b619ddd15a40c1ff43501a37c45139a58f6ce"
+          },
+          "/session_complete": {
+            "text": "Session complete",
+            "sha256": "06d56ae60a380ddf4f56539902bc3d04fb2a262d2a9f33c61662ed4c86526873"
+          },
+          "/just_now": {
+            "text": "Just now",
+            "sha256": "66f53417d3b7797ae3d8ca9b26bf4b5b3cb7e42e5ef29d9ba449f9d3ae8d0e84"
+          },
+          "/session_meta": {
+            "text": "{duration} · {time}",
+            "sha256": "c4e602d961e0420db1e82270b8e3626e18060bfe30df8cb131871a4e107087de"
+          },
+          "/practice_local_only": {
+            "text": "Saved on this device only. A free account keeps it, and every minute after, on any screen you pick up.",
+            "sha256": "66151df9b42fb6934d6e11a2698c47e2ef17a16649fa7cd7a9a4e6539e7bdaba"
+          },
+          "/account_open": {
+            "text": "Open account",
+            "sha256": "81046a4ce8a6e00910f61063ee70fdb02a27497f79b76b02d546a537f7ae3485"
+          },
+          "/sign_in_to_sync": {
+            "text": "Sign in to sync",
+            "sha256": "821a78fb20443cc1ae6e0feee6b4e61678bb14ff3b4d5ba6829b3b4ea69a9540"
+          },
+          "/account_portrait": {
+            "text": "Account portrait",
+            "sha256": "a78c98919dc064c542ece5bf83545c0336e2359a551aa060c74fe0630b7f5cb8"
+          },
+          "/account_sheet_dismiss": {
+            "text": "Dismiss account sheet",
+            "sha256": "97d4852f05d6af17b03714bd2679ec7944eaa6e14e59ed23dcfd6fae16056346"
+          },
+          "/account_sheet_close": {
+            "text": "Close account sheet",
+            "sha256": "3313b27c5473a19c02fe2eb0c7a662972ac84aba883fbb361228c76db92d33ec"
+          },
+          "/double_tap_close": {
+            "text": "Double-tap to close",
+            "sha256": "62890d058d7b8239c302b3f688f0e04cae82ebc1e3c8441a8b7df1848de017f3"
+          },
+          "/account_sheet_handle": {
+            "text": "Account sheet handle",
+            "sha256": "072636a21725e50c454e97e7f6cb83ad61bf68fb42ab542a05140fc777ca92cd"
+          },
+          "/account_sheet_handle_hint": {
+            "text": "Swipe down to close the account sheet",
+            "sha256": "264153ca068b278e6b309f644e4abd55131f9a2517a0a8c610dd9f4b44e2d96d"
+          },
+          "/your_practice": {
+            "text": "Your practice",
+            "sha256": "7a23c0d6159cceadd3891c12b2bbcec9a72b37203e65b50286e9d80ebd364693"
+          },
+          "/keep_it_with_you": {
+            "text": "Keep it with you",
+            "sha256": "53479270d9704392aa840ae84390fd06eb4a9ab4410348f3bf884a66d625d381"
+          },
+          "/your_account": {
+            "text": "Your account",
+            "sha256": "dbb5f6371b6a2a677f09c24d17fdc581132a41881a818469a92b58588e8764bc"
+          },
+          "/synced_web_phone": {
+            "text": "Synced across web and phone",
+            "sha256": "2cff9aeb208521f93f59a219c37bec7978ab2cc7a8f7d043bb0ef1a9a2def773"
+          },
+          "/stat_minutes": {
+            "text": "Minutes",
+            "sha256": "4f846a84e7fc9ef6e68468c270c9153c20204641bd7b839ad4b8e5233e1c86d0"
+          },
+          "/stat_sessions": {
+            "text": "Sessions",
+            "sha256": "6fa3cbf451b2a1d54159d42c3ea5ab8725b0c8620d831f8c1602676b38ab00e6"
+          },
+          "/stat_day_streak": {
+            "text": "Day streak",
+            "sha256": "4575171b4873ea0c62c3a5187abdeab21f3fc1acecf792c189dc6cdf5e2b5326"
+          },
+          "/practice_last_28_days": {
+            "text": "Last 28 days",
+            "sha256": "6f08e236da571e502d4386ec7ca1024f0a9448ff1f13bb7f65f213378bff5aeb"
+          },
+          "/practice_garden": {
+            "text": "Your breath garden",
+            "sha256": "f2c54e7ee7813fdcd7b63cf1231b2ee29610f3a2a2f40f90bd857ddc841d49fc"
+          },
+          "/practice_garden_aria": {
+            "text": "Practice activity for the last 28 days",
+            "sha256": "a9ea0abbcde51d5e38a764f41660bc107916506182928522ba1d8f96d2151320"
+          },
+          "/practice_day_active": {
+            "text": "{date}: practiced",
+            "sha256": "58b1d8e383058ae60cf0d460eb8d23cd460e0a50876b3bf810413cc0dfeb6de9"
+          },
+          "/practice_day_rest": {
+            "text": "{date}: rest",
+            "sha256": "33fc7fd4a5a16dd400b47a47688f6dc03d6bcb20d53c309c50adb75b71cb4c9c"
+          },
+          "/current_pattern": {
+            "text": "Current pattern",
+            "sha256": "794333316564f0746441a827dd50e752dc2a33f729535d5f7beeefbaa9d0e160"
+          },
+          "/fresh_start": {
+            "text": "Fresh start",
+            "sha256": "47016c34c794cc92a9e5b6f6a4f52f5c794b6e65df304567d3d20a545fd285b8"
+          },
+          "/first_practice_day": {
+            "text": "One completed breath plants your first day here.",
+            "sha256": "6a68855599c54ca5d7f35c1d2a01bddc2c33919a17361b5acb55efa42cbe2fe4"
+          },
+          "/practice_loading": {
+            "text": "Loading your practice",
+            "sha256": "9f04f210f7e1b174974f771344de08ad3360c807177a16770d4fc09ae3d1ac61"
+          },
+          "/sign_out": {
+            "text": "Sign out",
+            "sha256": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0"
+          },
+          "/signing_out": {
+            "text": "Signing out",
+            "sha256": "ca9c32c53e90f63f26def7bf7855df6f79f5283a239edf17b0f391c7b4712ad6"
+          },
+          "/signed_out": {
+            "text": "Signed out.",
+            "sha256": "c99a647715b4d444682dea0624d0323e01b13205a8403d6033492f50411faf6f"
+          },
+          "/delete_account_permanently": {
+            "text": "Permanently delete account",
+            "sha256": "66db4b15b2495c188cfcf40ee22a315182550ba31d79a1d603301decf7376c1e"
+          },
+          "/delete_account_start_title": {
+            "text": "Permanently delete account?",
+            "sha256": "01aed4b2ca2059054b11cc272612a12122bf60e93e5f9cb0a0dc898dabcc1ee7"
+          },
+          "/delete_account_confirm_title": {
+            "text": "Confirm account deletion",
+            "sha256": "61e3fb9ff07a0de4c362272e2eb5053be70bbdcdd516f144b65762c0429c2ead"
+          },
+          "/delete_account_body": {
+            "text": "This permanently deletes your account and all synced practice data. This cannot be undone.",
+            "sha256": "1917ffe3905293651768d8ec06798dc4953e133f2e6ba0f2d6a9d5eb362637d8"
+          },
+          "/delete_account": {
+            "text": "Delete account",
+            "sha256": "a2e20a33570001ae083b4667b54c433a7246897eba226b258a680cf46089c0b0"
+          },
+          "/cancel": {
+            "text": "Cancel",
+            "sha256": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27"
+          },
+          "/delete_account_hint": {
+            "text": "Opens a confirmation dialog",
+            "sha256": "57fe86bb0bc5d70f6853a33e170fe402a4aa86fb4c01c462a0bbfe8c346ed70d"
+          },
+          "/delete_account_requesting": {
+            "text": "Requesting account deletion",
+            "sha256": "5a7e1e6d8d6af4ced874da72db00bca4472712341126ff34213c7d2b722ba6e0"
+          },
+          "/delete_account_check_email": {
+            "text": "Check your email to confirm permanent deletion.",
+            "sha256": "0a365af499520c311c95398db83804078502189bca7fa1ebae718e08759ab297"
+          },
+          "/delete_account_done_title": {
+            "text": "Account deleted",
+            "sha256": "5d670c14e5b1964725e22f1130c5bf15611d41d5668e7da420e421837e4eafed"
+          },
+          "/delete_account_done_body": {
+            "text": "Your account and synced practice data have been permanently deleted.",
+            "sha256": "b1eac49e17d3ef1c078a683447af45685e8497245b49169b3f9dd6d6f9964cb3"
+          },
+          "/delete_account_failed_title": {
+            "text": "Could not delete account",
+            "sha256": "b84566165d4b9f2fcfff335954ec69e4b0e3d873d5ef35b399a890089f0348f2"
+          },
+          "/guest_sync_body": {
+            "text": "Continue to carry sessions, streaks, and settings between this phone and the web.",
+            "sha256": "d407a6420b6ef286d5bd556f1cec344d079c2a1183bb180bdb486bca9a47b9c4"
+          },
+          "/guest_account_optional": {
+            "text": "Breathing always works without an account.",
+            "sha256": "53995a221e6a73d606f3d2d78f71c6be35c11626133d102460ca43195c784517"
+          },
+          "/privacy_policy": {
+            "text": "Privacy Policy",
+            "sha256": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a"
+          },
+          "/privacy_policy_open": {
+            "text": "Open Privacy Policy",
+            "sha256": "bf3f155f65a0148d642496c1d3ce619943bd0abf2957dbe606d56ec79617718c"
+          },
+          "/privacy_policy_hint": {
+            "text": "Opens the privacy policy in your browser",
+            "sha256": "af4033ce62557d2f83ad3463932cb05ddf8f82929a5977091f199e51c90459b9"
+          },
+          "/continue_with_apple": {
+            "text": "Continue with Apple",
+            "sha256": "340ac4c3fd1f01233e46a45276a529a4fa607074b0efe745ffc11f9cf152d27c"
+          },
+          "/continue_with_google": {
+            "text": "Continue with Google",
+            "sha256": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e"
+          },
+          "/signing_in_apple": {
+            "text": "Signing in with Apple",
+            "sha256": "17444398ca1bfdb3b76ce012f156248c31b0c0d84ebe9d98bb8ca22f477b0d12"
+          },
+          "/signing_in_google": {
+            "text": "Signing in with Google",
+            "sha256": "910516662023c96549f3e0092efff41f44feae0490e1ac7569c1ffdf69fa97eb"
+          },
+          "/signed_in_apple": {
+            "text": "Signed in with Apple.",
+            "sha256": "54773100ecaa1fbc6769cdb2d4d254c672e42a3fc3d63b8ae7f875c743fdda0a"
+          },
+          "/signed_in_google": {
+            "text": "Signed in with Google.",
+            "sha256": "1c445d0fb91c60616cb61eb7f2e997d3182004d48b5dd28fe7cb7e678e002d6d"
+          },
+          "/sign_in_apple_hint": {
+            "text": "Uses your Apple ID to sync your practice",
+            "sha256": "6f0dd28dacaa6e3302a41d6e9e8c5564e8976ae9b7d588f2715920102d1b7d39"
+          },
+          "/sign_in_google_hint": {
+            "text": "Uses your Google account to sync your practice",
+            "sha256": "b478790b1287599794e21b06c06904148ff865e0f1dbd58cc1f8370a9d6c68fe"
+          },
+          "/sign_in_failed_announcement": {
+            "text": "Sign in failed. {error}",
+            "sha256": "69062c489295ae345853472d87ea2797013114ad346007623a2ee2baa3f08fb8"
+          },
+          "/auth_apple_failed": {
+            "text": "Could not sign in with Apple. Please try again.",
+            "sha256": "4d5b43264d2160dfc141878834e08d16b9d869b4c073267b50631bd3d9f97059"
+          },
+          "/auth_google_failed": {
+            "text": "Could not sign in with Google. Please try again.",
+            "sha256": "c24c9cb21079133b0ae762d603c0bd808b293c05fab416979dd3dbf84c354611"
+          },
+          "/auth_apple_missing_token": {
+            "text": "Apple did not return an identity token. Please try again.",
+            "sha256": "6cb7186d4214bf60833c5e8f760df2a407d6420eb24557b74d12f93ee89ba259"
+          },
+          "/auth_apple_missing_code": {
+            "text": "Apple did not return an authorization code. Please try again.",
+            "sha256": "e14cd52585c4a0649c8a63e20b8d85c2efcf50a140d5ca42c0daaed7981d6428"
+          },
+          "/auth_sign_out_failed": {
+            "text": "Could not sign out. Please try again.",
+            "sha256": "27ae196c23b9b6e8ae54fe593b4d2ecfbcba3b0b344f305aa9ec0c8f44c0999a"
+          },
+          "/auth_delete_start_failed": {
+            "text": "Could not start account deletion. Please try again.",
+            "sha256": "e9a96c8ca811841b4797444974e579c599dbc67178779ae7bf9292ad5665027e"
+          },
+          "/auth_delete_confirm_failed": {
+            "text": "Keep the app open, make sure you are signed in, and try the email link again.",
+            "sha256": "b4f44271b62b0d91aa400b457274eaf3205f65ba961c6f215ff11075c2ba727b"
+          },
+          "/auth_network_error": {
+            "text": "Check your connection and try again.",
+            "sha256": "481859b689b0d0d9de1e27b3a0a25004f32d7624f412f8f80e0188cb3e3d54f2"
+          },
+          "/auth_generic_error": {
+            "text": "Something went wrong. Please try again.",
+            "sha256": "3ccd9d6586ef9143f1e1cc09831532fc2342c50ee76e5cb3c151190acbc50b51"
+          },
+          "/privacy": {
+            "text": "Privacy",
+            "sha256": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5"
+          },
+          "/privacy_choices": {
+            "text": "Privacy choices",
+            "sha256": "fa1a9c947c799077e5cd14daaa06628723d8c8e4a10530224b1399eeba17ad7c"
+          },
+          "/privacy_choices_open": {
+            "text": "Open privacy choices",
+            "sha256": "72583076a32acb51a1d405557315efa4683823b5960fef3b28928764506831f2"
+          },
+          "/analytics_consent_body": {
+            "text": "Allow optional, pseudonymous usage analytics (session starts and ends, mode, duration, and platform) to help us improve Deep Breathing. This is optional: the breathing experience works fully either way. You can change this choice anytime from Privacy.",
+            "sha256": "400a3a4d0199d18a4a3327276b06f5583ce5c0f2cff9e7147a9d605bc1e88daf"
+          },
+          "/analytics_allow_usage": {
+            "text": "Allow usage analytics",
+            "sha256": "4dba2af20eac80e9f8b15c4b628f5530d7c85995dc4991262e8edabbc24cd043"
+          },
+          "/analytics_allow": {
+            "text": "Allow analytics",
+            "sha256": "13e555e4eb46a1de5c2fb88ecdc98c70f8df02d43e8d6c170eff9ec82e6ecd85"
+          },
+          "/analytics_keep_on": {
+            "text": "Keep analytics on",
+            "sha256": "fe9b6b63a2a5121a9ae996725d4eec6d4c2633f634747620e31ead80ac0537ce"
+          },
+          "/analytics_turn_off": {
+            "text": "Turn analytics off",
+            "sha256": "116f917e305088b831e32dcb346540a6886e104578100b063d666a7ef871bbe4"
+          },
+          "/analytics_keep_off": {
+            "text": "Keep analytics off",
+            "sha256": "ff7802419b6d4693e5e33981091189ca392527e3783409726ae17054a842e02f"
+          },
+          "/start": {
+            "text": "Start",
+            "sha256": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644"
+          },
+          "/pause": {
+            "text": "Pause",
+            "sha256": "858e4ba7a29fd38b630ed73a79e2738333b3fc6778fafa90252f5556c1262fdc"
+          },
+          "/resume": {
+            "text": "Resume",
+            "sha256": "d640c7421da066618a39daf4266da5f61f66a9b1afcd626481b831a17064965d"
+          },
+          "/stop": {
+            "text": "Stop",
+            "sha256": "cae7d57bc067a514b8e34c9589631a95c7dc051638ddd2a190773269279a99df"
+          },
+          "/stop_session": {
+            "text": "Stop session",
+            "sha256": "e4d1dad5c74ad296c45ca01ac7e9e7fedffc7478a3556f8962465760b98c5391"
+          },
+          "/duration_minutes": {
+            "text": "Duration (min)",
+            "sha256": "120d2efd7a8ce6b88c470addc1de1a16f5dd1eb25a49dba787309c6519690559"
+          },
+          "/no_timer": {
+            "text": "No timer",
+            "sha256": "f7392805c4d7ae8d08c84e9491f2e16df163f3c4e57510d6c6503c62f5b91d5e"
+          },
+          "/breathing_pace": {
+            "text": "Breathing pace",
+            "sha256": "9be7184a16e2ab735bf584b3dcdb9a1e3f4b38164c05d1e436d168b1858ebac3"
+          },
+          "/muted": {
+            "text": "Muted",
+            "sha256": "2346f214ad56b180a07802e162dd7c9c8f9c77ad344ee37050a1a57488d67fc1"
+          },
+          "/duration_seconds_short": {
+            "text": "{n}s",
+            "sha256": "592b40a0b87f04229a435336c6ae5e79be6a759281b5a8c8612211fd96e8246e"
+          },
+          "/duration_minutes_short": {
+            "text": "{n} min",
+            "sha256": "913185ba21fbe409494debb11eaeaad2fea9ccc97bc227f813f3884faf0d317d"
+          }
+        }
+      },
+      "plurals": {
+        "template": {
+          "minutes_of_calm": {
+            "one": null,
+            "other": null
+          },
+          "sessions_count": {
+            "one": null,
+            "other": null
+          },
+          "sessions_keep_headline": {
+            "one": null,
+            "other": null
+          }
+        },
+        "messages": {
+          "/minutes_of_calm/one": {
+            "text": "{n} minute of calm",
+            "sha256": "4875a742f6f3a5ad615fea62d7406cea1220e07a8ba6a28f87682303ee434b8c"
+          },
+          "/minutes_of_calm/other": {
+            "text": "{n} minutes of calm",
+            "sha256": "5102e614d188f67ed01add805ba27d55248ff9894c6c73c10e8beaa4e8a6720b"
+          },
+          "/sessions_count/one": {
+            "text": "{n} session",
+            "sha256": "bfcc1508da32320c556b765c0d20919fb9aedb3d82b44d4e3f3a1dd9f9dca3d0"
+          },
+          "/sessions_count/other": {
+            "text": "{n} sessions",
+            "sha256": "665eeb6fe1b627b26b90fde8dc2c72e72a0763f31221631262bdfb26a1c5c1d4"
+          },
+          "/sessions_keep_headline/one": {
+            "text": "That's {n} session of calm, keep it?",
+            "sha256": "d569c3bd268ca9ef880bfddac8dcb9fa8a1f23418af47e6b3ba91627679edc59"
+          },
+          "/sessions_keep_headline/other": {
+            "text": "That's {n} sessions of calm, keep it?",
+            "sha256": "275779e9aa18bdca8704713b6f04a82144d3d1de22f212f394d0e646f7edfb37"
+          }
+        }
+      },
+      "infoPlist": {
+        "template": {
+          "CFBundleDisplayName": null,
+          "NSMicrophoneUsageDescription": null
+        },
+        "messages": {
+          "/CFBundleDisplayName": {
+            "text": "Deep Breathing",
+            "sha256": "b0f46754515f0ba98b5c022cd5669b6e7f7e93a1e518f2262253333c5a853b2e"
+          },
+          "/NSMicrophoneUsageDescription": {
+            "text": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs.",
+            "sha256": "f79044e883fa1c776f2a8b9df4bf86c6782de735269f751ca016e236a33ad375"
           }
         }
       }

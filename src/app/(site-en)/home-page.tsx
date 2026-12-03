@@ -284,7 +284,7 @@ export function HomePage({
       </section>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-16 sm:px-6 lg:px-8">
-        {!renderContext ? <AppStorePromotion variant="strip" /> : null}
+        <AppStorePromotion variant="strip" locale={renderContext?.locale} />
 
         <section className="text-center">
           <h2 className="text-3xl font-semibold text-card-foreground">

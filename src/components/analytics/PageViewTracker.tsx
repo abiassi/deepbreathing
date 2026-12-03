@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 type Gtag = (command: "event", name: "page_view", params: Record<string, string>) => void;
 
-const INTERNAL_ROUTES = new Set(["/sensory-studio"]);
+const INTERNAL_ROUTES = new Set(["/sensory-studio", "/appstore-preview"]);
 const PRODUCTION_HOSTNAMES = new Set([
   "deepbreathingexercises.com",
   "www.deepbreathingexercises.com",

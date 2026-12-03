@@ -4,7 +4,7 @@ import { createHash, generateKeyPairSync } from "node:crypto";
 import { gzipSync } from "node:zlib";
 
 import { readApple } from "../appstore/apple-reports.mjs";
-import { buildNormalizedReport, renderMarkdown } from "../appstore/funnel-report.mjs";
+import { buildNormalizedReport, renderMarkdown, summarizeLocaleBreakdown } from "../appstore/funnel-report.mjs";
 
 import {
   APP_STORE_URL,
@@ -115,6 +115,28 @@ test("Apple acquisition requires complete verified segments", async (t) => {
           extra[3] = type;
           extra[11] = count;
           rows.push(extra);
+        }
+      }
+      if (options.territories && day === 0 && part === 0) {
+        row[10] = " PT ";
+        if (report === "discovery") {
+          for (const [territory, event, count] of [["PT", "Impression", "4"], ["PT", "Page view", "3"], [" PT ", "Tap", "0"], ["JP", "Impression", "7"], [" ", "Impression", "99"]]) {
+            const extra = [...row];
+            extra[3] = event;
+            extra[5] = "iPad";
+            extra[10] = territory;
+            extra[11] = count;
+            rows.push(extra);
+          }
+        } else {
+          for (const [territory, type, count] of [["JP", "First-time Download", "5"], [" ", "First-time Download", "99"]]) {
+            const extra = [...row];
+            extra[3] = type;
+            extra[10] = territory;
+            extra[11] = count;
+            rows.push(extra);
+          }
+          if (options.withheldRedownload) rows.find((values) => values[3] === "Redownload")[11] = "";
         }
       }
       if (options.correction && day === 1 && part === 0) {
@@ -323,6 +345,101 @@ test("Apple acquisition requires complete verified segments", async (t) => {
     assert.equal(report.downloads.metrics.totalDownloads.value, null);
     assert.equal(report.downloads.metrics.totalDownloads.status, "partial");
   });
+
+  await t.test("territory rows group trimmed codes and sum download and discovery event counts", async (context) => {
+    source(context, { territories: true });
+    const apple = await readApple(args);
+    const { downloads, discovery } = apple.territoryBreakdown;
+    assert.equal(downloads.status, "ok");
+    assert.equal(discovery.status, "ok");
+    assert.deepEqual(downloads.rows.map((row) => row.territory), ["JP", "PT"]);
+    assert.deepEqual(discovery.rows.map((row) => row.territory), ["JP", "PT"]);
+    const [jp, pt] = downloads.rows;
+    assert.deepEqual(jp.firstTimeDownloads, { value: 5, status: "observed" });
+    assert.equal(jp.redownloads.status, "missing");
+    assert.equal(jp.redownloads.value, null);
+    assert.equal(jp.totalDownloads.status, "partial");
+    assert.equal(jp.totalDownloads.value, null);
+    assert.deepEqual(pt.firstTimeDownloads, { value: 8, status: "observed" });
+    assert.deepEqual(pt.redownloads, { value: 2, status: "observed" });
+    assert.deepEqual(pt.totalDownloads, { value: 10, status: "observed" });
+    assert.deepEqual(discovery.rows[1].events, {
+      Impression: { value: 12, status: "observed" },
+      "Page view": { value: 3, status: "observed" },
+      Tap: { value: 0, status: "zero" },
+    });
+    assert.equal(discovery.rows[0].events.Tap.status, "missing");
+    const report = buildNormalizedReport(args, { status: "unavailable" }, apple);
+    assert.deepEqual(report.territoryAttribution, apple.territoryBreakdown);
+    const markdown = renderMarkdown(report);
+    assert.match(markdown, /## Apple downloads by territory/);
+    assert.match(markdown, /\| JP \| 5 \| n\/a \(missing\) \| n\/a \(partial\) \|/);
+    assert.match(markdown, /\| PT \| 8 \| 2 \| 10 \|/);
+    assert.match(markdown, /## Apple discovery by territory/);
+    assert.match(markdown, /\| PT \| 12 \| 3 \| 0 \|/);
+  });
+
+  await t.test("a withheld redownload prevents numeric territory totals for the incomplete window", async (context) => {
+    source(context, { territories: true, withheldRedownload: true });
+    const { downloads, discovery } = (await readApple(args)).territoryBreakdown;
+    assert.equal(downloads.status, "partial");
+    assert.equal(downloads.missingReason, "partial_daily_data_or_withheld_counts");
+    for (const { redownloads, totalDownloads } of downloads.rows) {
+      assert.equal(redownloads.status, "partial");
+      assert.equal(redownloads.value, null);
+      assert.equal(totalDownloads.status, "partial");
+      assert.equal(totalDownloads.value, null);
+    }
+    assert.equal(discovery.status, "ok");
+  });
+});
+
+test("GA4 locale rows sum events and count distinct returned paths", () => {
+  const views = "app_store_promotion_view";
+  const clicks = "app_store_click";
+  const pageBreakdown = { status: "ok", rows: [
+    [views, "/ja/a", 7], [views, "/ja/b", 3], [clicks, "/ja/a", 2],
+    [views, "/es", 4], [clicks, "/es/a", 1], [views, "/de/a", 5],
+    [views, "/", 2], [views, "/japan", 3], [clicks, "/", 0], [views, "(not set)", 1],
+  ].map(([eventName, pagePath, value]) => ({
+    eventName, pagePath, users: { value: 1, status: "observed" }, events: { value, status: value === 0 ? "zero" : "observed" },
+  })) };
+  const localeBreakdown = summarizeLocaleBreakdown(pageBreakdown, false);
+  assert.equal(localeBreakdown.status, "ok");
+  assert.deepEqual(localeBreakdown.rows.map(({ locale, pageCount, events }) => [locale, pageCount, events[views].value, events[clicks].value]), [
+    ["de", 1, 5, null], ["en", 2, 6, 0], ["es", 2, 4, 1], ["ja", 2, 10, 2],
+  ]);
+  assert.equal(localeBreakdown.rows[0].events[clicks].status, "missing");
+  assert.equal(localeBreakdown.rows[1].events[clicks].status, "zero");
+  assert.equal(localeBreakdown.rows.some((row) => "users" in row), false);
+  const args = { startDate: "2026-09-15", endDate: "2026-09-18" };
+  const ga4 = { status: "ok", events: {}, campaignAttribution: { status: "missing", rows: [] }, localeBreakdown };
+  const report = buildNormalizedReport(args, ga4, { status: "unavailable" });
+  assert.deepEqual(report.webLocaleBreakdown, localeBreakdown);
+  const markdown = renderMarkdown(report);
+  assert.match(markdown, /## GA4 website events by locale/);
+  assert.match(markdown, /\| ja \| 10 \| 2 \| 2 \|/);
+  assert.match(markdown, /\| en \| 6 \| 0 \| 2 \|/);
+  assert.match(markdown, /\| de \| 5 \| n\/a \(missing\) \| 1 \|/);
+});
+
+test("GA4 locale event totals stay unknown for truncated or incomplete rows", () => {
+  const eventName = "app_store_promotion_view";
+  const pageBreakdown = { status: "ok", rows: [
+    { eventName, pagePath: "/ja/a", events: { value: 4, status: "observed" } },
+    { eventName, pagePath: "/ja/b", events: { value: null, status: "missing" } },
+  ] };
+  const incomplete = summarizeLocaleBreakdown(pageBreakdown, false);
+  assert.equal(incomplete.rows[0].events[eventName].status, "partial");
+  assert.equal(incomplete.rows[0].events[eventName].value, null);
+
+  const truncated = summarizeLocaleBreakdown(pageBreakdown, true);
+  assert.equal(truncated.status, "partial");
+  assert.equal(truncated.missingReason, "ga4_rows_truncated");
+  assert.equal(truncated.rows[0].pageCount, 2);
+  for (const count of Object.values(truncated.rows[0].events)) {
+    assert.deepEqual(count, { value: null, status: "partial", missingReason: "ga4_rows_truncated" });
+  }
 });
 
 test("normalized output surfaces truncation and never computes ratios from partial metrics", () => {

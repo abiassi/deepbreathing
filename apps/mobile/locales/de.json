@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Deep Breathing",
+  "NSMicrophoneUsageDescription": "Deep Breathing zeichnet keinen Ton auf und fordert keinen Mikrofonzugriff an. Dieser Hinweis ist erforderlich, weil das Audiowiedergabesystem eine Bibliothek verwendet, die auf Mikrofon-APIs verweist."
+}

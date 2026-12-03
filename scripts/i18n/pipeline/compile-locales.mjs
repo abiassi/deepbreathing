@@ -1,9 +1,10 @@
 import { readdir, unlink } from "node:fs/promises";
 import { join, relative } from "node:path";
 
+import { readLegacyRuntimePhrases } from "./extract-english.mjs";
 import { generatedModules } from "./generate-modules.mjs";
 import { domainTerms } from "./init-locale.mjs";
-import { assert, englishPath, exactKeys, groups, json, localeRoot, materialize, readJson, readLocales, root, routePaths, runCli, writeArtifact } from "./model.mjs";
+import { assert, englishPath, exactKeys, familyUnits, json, localeGroups, localeRoot, materialize, readJson, readLocales, root, routePaths, runCli, writeArtifact } from "./model.mjs";
 import { validateTranslation } from "./validate.mjs";
 
 function localeFile(record, locale, field, label) {
@@ -38,16 +39,16 @@ async function validateEditorialFiles(directory, manifest, locale) {
 
 export async function compileLocale(locale, manifest, warn = console.warn) {
   const directory = join(localeRoot, locale.id);
-  await validateEditorialFiles(directory, manifest, locale);
+  if (locale.source === "pipeline") await validateEditorialFiles(directory, manifest, locale);
   const compiled = {};
   const errors = [];
   let invalidCount = 0;
-  for (const [group, families] of Object.entries(groups)) {
+  for (const [group, families] of Object.entries(localeGroups(locale))) {
     const file = `${group}.json`;
     const source = localeFile(await readJson(join(directory, file)), locale, "families", file);
     exactKeys(source, families, file);
     for (const family of families) {
-      const sourceUnits = manifest.families[family];
+      const sourceUnits = familyUnits(manifest, family, locale);
       exactKeys(source[family], Object.keys(sourceUnits), `${file}:${family}`);
       const units = {};
       let sharedChrome;
@@ -58,7 +59,13 @@ export async function compileLocale(locale, manifest, warn = console.warn) {
         const previousInvalidCount = invalidCount;
         for (const [path, message] of Object.entries(unit.messages)) {
           try {
-            validateTranslation(message, entries[path], locale, label + path, warn);
+            const entry = entries[path];
+            const isJapanesePerPhase = locale.id === "ja-jp" && locale.source === "legacy-catalog"
+              && family === "runtime-phrases" && key === "phrases" && path === "/ui.seconds_per_phase";
+            const normalizedEntry = isJapanesePerPhase && typeof entry?.text === "string"
+              ? { ...entry, text: entry.text.replace(/^1(?=フェーズあたり)/u, "") }
+              : entry;
+            validateTranslation(message, normalizedEntry, locale, label + path, warn);
           } catch (error) {
             invalidCount++;
             if (errors.length < 25) errors.push(error.message);
@@ -73,6 +80,15 @@ export async function compileLocale(locale, manifest, warn = console.warn) {
     }
   }
   assert(!invalidCount, `${locale.id}: ${invalidCount} invalid translations\n${errors.join("\n")}`);
+  assert(compiled.mobile.infoPlist.CFBundleDisplayName === "Deep Breathing", `${locale.id}/mobile.json: app name must be Deep Breathing`);
+  if (locale.source === "legacy-catalog") {
+    const legacy = (await readLegacyRuntimePhrases())[locale.language];
+    for (const [unit, entries] of Object.entries(compiled["runtime-phrases"])) {
+      exactKeys(legacy[unit], Object.keys(entries), `${locale.id}: legacy runtime ${unit}`);
+      assert(Object.entries(entries).every(([key, text]) => legacy[unit][key] === text),
+        `${locale.id}/runtime-phrases.json differs from the web catalog. Run pnpm i18n:init ${locale.id}.`);
+    }
+  }
   return compiled;
 }
 
@@ -92,18 +108,19 @@ runCli(import.meta.url, async () => {
   assert(args.length === 0 || (args.length === 1 && args[0] === "--check"), "Usage: compile-locales.mjs [--check]");
   const check = args.includes("--check");
   const [allLocales, manifest] = await Promise.all([readLocales(), readJson(englishPath)]);
-  const locales = allLocales.filter(({ source }) => source === "pipeline");
   const compiled = new Map();
-  for (const locale of locales) compiled.set(locale.id, await compileLocale(locale, manifest));
+  for (const locale of allLocales.filter(({ source }) => source !== "english")) {
+    compiled.set(locale.id, await compileLocale(locale, manifest));
+  }
   const artifacts = generatedModules(allLocales, compiled, manifest);
 
   let bundles = 0;
   const obsolete = [];
-  for (const [id, families] of compiled) {
+  for (const { id } of allLocales.filter(({ source }) => source === "pipeline")) {
     const directory = join(localeRoot, id, "compiled");
-    for (const [family, units] of Object.entries(families)) {
-      if (family === "runtime-phrases" || family === "languages-page") continue;
+    for (const [family, units] of Object.entries(compiled.get(id))) {
       for (const [key, content] of Object.entries(units)) {
+        if (!manifest.families[family][key].route) continue;
         artifacts.set(join(directory, family, `${key}.json`), json(content));
         bundles++;
       }
@@ -118,5 +135,5 @@ runCli(import.meta.url, async () => {
   if (check) stale.push(...obsolete.map((path) => relative(root, path)));
   else for (const path of obsolete) await unlink(path);
   assert(!stale.length, `Stale artifacts. Run pnpm i18n:compile.\n${stale.join("\n")}`);
-  console.log(`Pipeline: ${locales.length} locales, ${bundles} runtime bundles, 5 TypeScript modules.`);
+  console.log(`Pipeline: ${allLocales.length} mobile locales, ${bundles} web runtime bundles, ${artifacts.size - bundles} shared and mobile artifacts.`);
 });

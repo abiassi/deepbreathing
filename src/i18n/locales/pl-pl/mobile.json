@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "locale": "pl-pl",
+  "families": {
+    "mobile": {
+      "modes": {
+        "/Box Breathing/name": {
+          "sourceHash": "a0b153534ad2dfdc223a7ee7d53c3645a933c945fd87d48f08450d7b74e41095",
+          "text": "Oddychanie kwadratowe"
+        },
+        "/Box Breathing/phaseLabel": {
+          "sourceHash": "8aaf429cd85503b6e09121063c358327b7970bc8320fb530bd540a4aadde2eb5",
+          "text": "4-4-4-4"
+        },
+        "/Box Breathing/use": {
+          "sourceHash": "2e950ae4533154e12b0100646cf38bbd457e18049c9bce5c074f3ff509ff38e0",
+          "text": "Przerwa na skupienie się na oddechu"
+        },
+        "/Box Breathing/description": {
+          "sourceHash": "591ba018caf351b5712c25009da01646fe7e17c85e2d5e81c0abc7a14bc45045",
+          "text": "Przerwa na skupienie się na oddechu (4-4-4-4)"
+        },
+        "/4-7-8 Relax/name": {
+          "sourceHash": "1a97b917fd6867b3617fd65c0d13e146b0473307ff270ce925a69aa3d7d003d5",
+          "text": "Oddychanie 4-7-8"
+        },
+        "/4-7-8 Relax/phaseLabel": {
+          "sourceHash": "b7828a394d01e8b7596df9f2cca26428e28a14fb0a675c39834ff118c2eb0abb",
+          "text": "4-7-8"
+        },
+        "/4-7-8 Relax/use": {
+          "sourceHash": "92dd2d8e03209eecc0490f9faf4be9645206c934da5dc6cc3c82507e8e75aba6",
+          "text": "Rytm oddechu na wyciszenie"
+        },
+        "/4-7-8 Relax/description": {
+          "sourceHash": "e8e9bbc325e9ebfe1b533c9e4d60caf927aaa0ed3f6f394e697d599a1220f2b5",
+          "text": "Rytm oddechu na wyciszenie (4-7-8)"
+        },
+        "/Coherent Breathing/name": {
+          "sourceHash": "f10268a765bb0ecf0afdfae16a75bb2587e2c730d3f1f1b776a4cafc877308ea",
+          "text": "Oddychanie koherentne"
+        },
+        "/Coherent Breathing/phaseLabel": {
+          "sourceHash": "9bede36ded592fe403168da528bf423bbe28ca6eee0f4b7910d1ad558c670da8",
+          "text": "5,5-5,5"
+        },
+        "/Coherent Breathing/use": {
+          "sourceHash": "81b2f25824917e23d6174e6f029afb69e3a971966c71f73261bac8b0ed704f7d",
+          "text": "Powolny, równomierny rytm oddechu"
+        },
+        "/Coherent Breathing/description": {
+          "sourceHash": "c522e22d4e7dc6b5b0b786004e5bcab0540b1a5cbd3db78ddd88b5ef475ec25e",
+          "text": "Powolny, równomierny rytm oddechu (5,5-5,5)"
+        },
+        "/Physiological Sigh/name": {
+          "sourceHash": "1cde030524a13eec11bbc07ca1eb2cde30d596421cf7980304622815ba81f60f",
+          "text": "Westchnienie fizjologiczne"
+        },
+        "/Physiological Sigh/phaseLabel": {
+          "sourceHash": "e00ced0a56777a44f7de186e4c486ce853c3180f4a958335d55f02ba7f10c1ab",
+          "text": "Podwójny wdech"
+        },
+        "/Physiological Sigh/use": {
+          "sourceHash": "5d52270b8e7f8c49134ecafff7dea832d0733550fd30f6cff227885e59c6d77b",
+          "text": "Krótki rytm oddechu na chwile napięcia"
+        },
+        "/Physiological Sigh/description": {
+          "sourceHash": "b122bda8c3ef78d5f830f25b57a198f675b76810e2936ce77be1aa7fc5022b48",
+          "text": "Krótki rytm oddechu na chwile napięcia (Podwójny wdech)"
+        },
+        "/Ujjayi Breathing/name": {
+          "sourceHash": "d1e630b829cc12bd5818e66f2e5ca2691dba923e7fe7d48d2be6e4a4abf0be01",
+          "text": "Oddychanie ujjayi"
+        },
+        "/Ujjayi Breathing/phaseLabel": {
+          "sourceHash": "9983f17a347c88dda20032a3e57fdd106e2a3702a320719dd30956a8f9762fae",
+          "text": "4-6"
+        },
+        "/Ujjayi Breathing/use": {
+          "sourceHash": "478bdd8846652ffc50960908ccc904050498c9cd2114856e20c41bb4fcf50e71",
+          "text": "Oddech oceanu do jogi i skupienia"
+        },
+        "/Ujjayi Breathing/description": {
+          "sourceHash": "09a3efb4c26176dbb1251f6b71d61d8f9df76750537b3d77a4027655c25adf48",
+          "text": "Oddech oceanu do jogi i skupienia (4-6)"
+        },
+        "/Belly Breathing/name": {
+          "sourceHash": "14d35bc6474aed9ec9a54f70bb6ae2532b4a214d790df0733877147014ea521a",
+          "text": "Oddychanie brzuszne"
+        },
+        "/Belly Breathing/phaseLabel": {
+          "sourceHash": "9983f17a347c88dda20032a3e57fdd106e2a3702a320719dd30956a8f9762fae",
+          "text": "4-6"
+        },
+        "/Belly Breathing/use": {
+          "sourceHash": "5da2181a6c34288208f7abd73b3244eccd88ea22e08d024aa72b613e4b0aaa08",
+          "text": "Wprowadzenie do oddychania przeponowego"
+        },
+        "/Belly Breathing/description": {
+          "sourceHash": "c885214597846504f67cd1cfadf90ad5b260f0595e98c7a993df60c0ef9e22dc",
+          "text": "Wprowadzenie do oddychania przeponowego (4-6)"
+        },
+        "/Pursed Lip Breathing/name": {
+          "sourceHash": "eeef18570cefea9a3e886a54c649bef58fb6503cd530b16c3f981a6ca4d3a069",
+          "text": "Oddychanie przez lekko przymknięte usta"
+        },
+        "/Pursed Lip Breathing/phaseLabel": {
+          "sourceHash": "673bf336fb633658248b3ea40f7991354bc2c07066ce85cfe00c1fd98513e6d7",
+          "text": "2-4"
+        },
+        "/Pursed Lip Breathing/use": {
+          "sourceHash": "c4dc3270a8bca2692dc69869902e39663ebb3188a40605a4a2b5b5f98587e563",
+          "text": "Łagodne ćwiczenie z dłuższym wydechem"
+        },
+        "/Pursed Lip Breathing/description": {
+          "sourceHash": "63779882de7c6afa7e12d9a69d690ad5bb280fc132e475119160d137295ea002",
+          "text": "Łagodne ćwiczenie z dłuższym wydechem (2-4)"
+        },
+        "/Nadi Shodhana/name": {
+          "sourceHash": "62093b8b8d59db7b2a2c7dd4ee6f9268bc78440b3a4fd6dffcca574a73cd9420",
+          "text": "Nadi śodhana"
+        },
+        "/Nadi Shodhana/phaseLabel": {
+          "sourceHash": "65360002d09f21c4deff9349b3652bc76cc16c7fe0fbbaa804d4fc3fe02d43d7",
+          "text": "Naprzemiennie przez nozdrza"
+        },
+        "/Nadi Shodhana/use": {
+          "sourceHash": "c7b6f3915b143259f387c634d55d9a01bf7433f166051dd7f3950eb75d27523b",
+          "text": "Rytm oddechu przez jedno i drugie nozdrze"
+        },
+        "/Nadi Shodhana/description": {
+          "sourceHash": "cf3303c0f377d98093cf5652c67b632bee2789b3c9cb0b9bbded104bb8e2e394",
+          "text": "Rytm oddechu przez jedno i drugie nozdrze (Naprzemiennie przez nozdrza)"
+        },
+        "/Buteyko Breathing/name": {
+          "sourceHash": "e0819f5a9eff8dffd64446781bf123b8b2070e9f27c6cf650f79debb76efbf15",
+          "text": "Oddychanie metodą Butejki"
+        },
+        "/Buteyko Breathing/phaseLabel": {
+          "sourceHash": "5f6387a76b1e0e9f90a4cde100a372bd3e775e51e4bb241a0b39e472332c4a55",
+          "text": "Łagodne pauzy"
+        },
+        "/Buteyko Breathing/use": {
+          "sourceHash": "4b422a88cc007e45436d65e9b331777f7b146fad7c04108adad8ca72f07119dd",
+          "text": "Ćwiczenie spokojnego oddychania przez nos"
+        },
+        "/Buteyko Breathing/description": {
+          "sourceHash": "5d0c76b2446d858212a3653f75c4436ce6923ee825fe2b704aff0d9da43eb1eb",
+          "text": "Ćwiczenie spokojnego oddychania przez nos (Łagodne pauzy)"
+        },
+        "/Tummo Breathing/name": {
+          "sourceHash": "b990522457ff0c458333e5fd6f51844631f0e7a4159e66c3b12186af5b30615a",
+          "text": "Oddychanie tummo"
+        },
+        "/Tummo Breathing/phaseLabel": {
+          "sourceHash": "5c44b7f450d608202a11def4ed2b8f9e772e2205e116ccf41c94e2a00620ebc4",
+          "text": "Rytmiczne oddechy"
+        },
+        "/Tummo Breathing/use": {
+          "sourceHash": "fb732e89ccd641f0fd846e4b2b721f5af83526480b57ee689e74be3bc7d99ed5",
+          "text": "Tradycyjny rytm oddechu"
+        },
+        "/Tummo Breathing/description": {
+          "sourceHash": "3167ee56b7ed0a9456216b43a16a52d5bda9e7345d68600045ca88a00b856862",
+          "text": "Tradycyjny rytm oddechu (Rytmiczne oddechy)"
+        },
+        "/Breath of Fire/name": {
+          "sourceHash": "5fb28125b2b9c2ab47833de780c06b0765cc962559e09159f3349f3217383e47",
+          "text": "Oddech ognia"
+        },
+        "/Breath of Fire/phaseLabel": {
+          "sourceHash": "144ac4f952abd0c70e935420d91f73d7ffbc52ea043fca7e0ec3d61c993fc01a",
+          "text": "Rytmiczne wydechy"
+        },
+        "/Breath of Fire/use": {
+          "sourceHash": "d54a47d789741c293d91a36af9a7439fc3e5aa708ef0bf6d12b03ead5a2a8dfb",
+          "text": "Krótki, rytmiczny schemat oddechu"
+        },
+        "/Breath of Fire/description": {
+          "sourceHash": "a597cde8d5e05642c9eddcfe429ac661729ff05e5648183cd533e9ee8a2c679d",
+          "text": "Krótki, rytmiczny schemat oddechu (Rytmiczne wydechy)"
+        },
+        "/Wim Hof Breathing/name": {
+          "sourceHash": "87c706002706e06ec2b294c6317d2f926ea0df00bcde6b3f6d4cdbeb3e81b115",
+          "text": "Niedostępny rytm oddechu"
+        },
+        "/Wim Hof Breathing/phaseLabel": {
+          "sourceHash": "ca184496974204a0bd3fd4925e0540bc4b0df6fcc232994d29754272b7183812",
+          "text": "Niedostępny"
+        },
+        "/Wim Hof Breathing/use": {
+          "sourceHash": "04389cbf1264442aa1c06df809b6f40ecbdac1c16936c2f533d7c5fb8dc00f20",
+          "text": "Niedostępny w tej aplikacji"
+        },
+        "/Wim Hof Breathing/description": {
+          "sourceHash": "04389cbf1264442aa1c06df809b6f40ecbdac1c16936c2f533d7c5fb8dc00f20",
+          "text": "Niedostępny w tej aplikacji"
+        }
+      },
+      "shell": {
+        "/modes": {
+          "sourceHash": "e9c29ff50cc72eb5c20c2db8e1f0e9b20c0612b046a312bc55c8c010e797c528",
+          "text": "Tryby"
+        },
+        "/mode_library_open": {
+          "sourceHash": "5744181878373072024be398ceb5c55dcbbdcf9bdc5bbbf9caa55dec7f329cbd",
+          "text": "Otwórz bibliotekę trybów"
+        },
+        "/mode_library_collapse": {
+          "sourceHash": "3eb582924c7a110cc414e05cbabc02e168640c6c8251021511907296df4d2fe8",
+          "text": "Zwiń bibliotekę trybów"
+        },
+        "/mode_library_handle": {
+          "sourceHash": "6ace0360d399660cb0a4ae340b6c69662cd715bc75f30a5df60bcb30c4a7f28d",
+          "text": "Uchwyt biblioteki trybów"
+        },
+        "/mode_library_handle_hint": {
+          "sourceHash": "a9858c8413fc04a64a07670286e5824f7ead43d5a8bd0b93e470a88925851e26",
+          "text": "Przesuń w górę, aby wyświetlić tryby oddychania, lub w dół, aby ukryć bibliotekę"
+        },
+        "/mode_library_collapse_hint": {
+          "sourceHash": "2c0adb70b79f4690d6b30659a09d3d454b8bc119b4d84d1c949419f31f9d501e",
+          "text": "Stuknij dwukrotnie, aby wrócić do karty trybów"
+        },
+        "/mode_library_choose_hint": {
+          "sourceHash": "4a64b6b025378bab3cd4d0799bea311b9ed10248cd14f1413d9e88b904523c19",
+          "text": "Stuknij dwukrotnie, aby wybrać tryb oddychania"
+        },
+        "/mode_library_switch_hint": {
+          "sourceHash": "fd939ea897f947ed66849908ba038b75d911050a04a78bc62829f0624d89f1d6",
+          "text": "Stuknij dwukrotnie, aby zmienić tryb oddychania"
+        },
+        "/mode_library_row_aria": {
+          "sourceHash": "f5150b781693d1c45a5fa4359d58c52439a802fcaefb043f09034b275d9df4da",
+          "text": "{name}, {phaseLabel}, {use}"
+        },
+        "/mode_selected": {
+          "sourceHash": "57fd7a0cf33f2666eede69e44f8857159653f2f28e4fd7482a5e16d4af628d2a",
+          "text": "Wybrany"
+        },
+        "/mode_not_selected": {
+          "sourceHash": "df12aeba9bb9f9b0715262a5f063d442b9d3d4ba600443229b77f3ccab124840",
+          "text": "Niewybrany"
+        },
+        "/practice_saved": {
+          "sourceHash": "a4ae220293ffb51c053d4d46ec6efca384473193b113809a355c3aed56d99bb5",
+          "text": "Praktyka zapisana"
+        },
+        "/practice_synced": {
+          "sourceHash": "f091c1a64c721e507e8fb5bad352d9b378257183f13bab485c4682e29068fdc3",
+          "text": "Zsynchronizowano z kontem: {duration}"
+        },
+        "/practice_saved_announcement": {
+          "sourceHash": "0f036d72a59dd2de8412f89d1b4eccd0bca93abff8d4d92e3d1a44201f64bf3c",
+          "text": "Praktyka zapisana. Zsynchronizowano z kontem: {duration}."
+        },
+        "/session_complete_announcement": {
+          "sourceHash": "0a72ef5c872061219fec74dcde9353b5dcaf424b5e85fb549fb2477697147d02",
+          "text": "Sesja zakończona. {headline}"
+        },
+        "/save_progress_question": {
+          "sourceHash": "ab6c81a5edc6e1f67c3df392894e756f274068feed0ea7661a5dceebf57e0c9e",
+          "text": "Zapisać postępy?"
+        },
+        "/practice_saved_dismiss": {
+          "sourceHash": "ecc45a9fd54be1f0d1de9737f6dd96cb6167053dd92a1bb7b6a7643ecf8e84a9",
+          "text": "Zamknij powiadomienie o zapisanej praktyce"
+        },
+        "/keep_practice_dismiss": {
+          "sourceHash": "5c5a7c76d22ddaf091fa543e18837e1ffa70574289b5dd634d4bd1b1b7478745",
+          "text": "Zamknij pytanie o zapisanie praktyki"
+        },
+        "/double_tap_dismiss": {
+          "sourceHash": "c2140c2a8821bfc42a9842258f2b619ddd15a40c1ff43501a37c45139a58f6ce",
+          "text": "Stuknij dwukrotnie, aby zamknąć"
+        },
+        "/session_complete": {
+          "sourceHash": "06d56ae60a380ddf4f56539902bc3d04fb2a262d2a9f33c61662ed4c86526873",
+          "text": "Sesja zakończona"
+        },
+        "/just_now": {
+          "sourceHash": "66f53417d3b7797ae3d8ca9b26bf4b5b3cb7e42e5ef29d9ba449f9d3ae8d0e84",
+          "text": "Przed chwilą"
+        },
+        "/session_meta": {
+          "sourceHash": "c4e602d961e0420db1e82270b8e3626e18060bfe30df8cb131871a4e107087de",
+          "text": "{duration} · {time}"
+        },
+        "/practice_local_only": {
+          "sourceHash": "66151df9b42fb6934d6e11a2698c47e2ef17a16649fa7cd7a9a4e6539e7bdaba",
+          "text": "Zapisano tylko na tym urządzeniu. Dzięki bezpłatnemu kontu ta i kolejne sesje będą dostępne na wszystkich twoich urządzeniach."
+        },
+        "/account_open": {
+          "sourceHash": "81046a4ce8a6e00910f61063ee70fdb02a27497f79b76b02d546a537f7ae3485",
+          "text": "Otwórz konto"
+        },
+        "/sign_in_to_sync": {
+          "sourceHash": "821a78fb20443cc1ae6e0feee6b4e61678bb14ff3b4d5ba6829b3b4ea69a9540",
+          "text": "Zaloguj się, aby synchronizować"
+        },
+        "/account_portrait": {
+          "sourceHash": "a78c98919dc064c542ece5bf83545c0336e2359a551aa060c74fe0630b7f5cb8",
+          "text": "Zdjęcie profilowe"
+        },
+        "/account_sheet_dismiss": {
+          "sourceHash": "97d4852f05d6af17b03714bd2679ec7944eaa6e14e59ed23dcfd6fae16056346",
+          "text": "Ukryj panel konta"
+        },
+        "/account_sheet_close": {
+          "sourceHash": "3313b27c5473a19c02fe2eb0c7a662972ac84aba883fbb361228c76db92d33ec",
+          "text": "Zamknij panel konta"
+        },
+        "/double_tap_close": {
+          "sourceHash": "62890d058d7b8239c302b3f688f0e04cae82ebc1e3c8441a8b7df1848de017f3",
+          "text": "Stuknij dwukrotnie, aby zamknąć"
+        },
+        "/account_sheet_handle": {
+          "sourceHash": "072636a21725e50c454e97e7f6cb83ad61bf68fb42ab542a05140fc777ca92cd",
+          "text": "Uchwyt panelu konta"
+        },
+        "/account_sheet_handle_hint": {
+          "sourceHash": "264153ca068b278e6b309f644e4abd55131f9a2517a0a8c610dd9f4b44e2d96d",
+          "text": "Przesuń w dół, aby zamknąć panel konta"
+        },
+        "/your_practice": {
+          "sourceHash": "7a23c0d6159cceadd3891c12b2bbcec9a72b37203e65b50286e9d80ebd364693",
+          "text": "Twoja praktyka"
+        },
+        "/keep_it_with_you": {
+          "sourceHash": "53479270d9704392aa840ae84390fd06eb4a9ab4410348f3bf884a66d625d381",
+          "text": "Zabierz swoją praktykę ze sobą"
+        },
+        "/your_account": {
+          "sourceHash": "dbb5f6371b6a2a677f09c24d17fdc581132a41881a818469a92b58588e8764bc",
+          "text": "Twoje konto"
+        },
+        "/synced_web_phone": {
+          "sourceHash": "2cff9aeb208521f93f59a219c37bec7978ab2cc7a8f7d043bb0ef1a9a2def773",
+          "text": "Synchronizacja między stroną a telefonem"
+        },
+        "/stat_minutes": {
+          "sourceHash": "4f846a84e7fc9ef6e68468c270c9153c20204641bd7b839ad4b8e5233e1c86d0",
+          "text": "Minuty"
+        },
+        "/stat_sessions": {
+          "sourceHash": "6fa3cbf451b2a1d54159d42c3ea5ab8725b0c8620d831f8c1602676b38ab00e6",
+          "text": "Sesje"
+        },
+        "/stat_day_streak": {
+          "sourceHash": "4575171b4873ea0c62c3a5187abdeab21f3fc1acecf792c189dc6cdf5e2b5326",
+          "text": "Dni z rzędu"
+        },
+        "/practice_last_28_days": {
+          "sourceHash": "6f08e236da571e502d4386ec7ca1024f0a9448ff1f13bb7f65f213378bff5aeb",
+          "text": "Ostatnie 28 dni"
+        },
+        "/practice_garden": {
+          "sourceHash": "f2c54e7ee7813fdcd7b63cf1231b2ee29610f3a2a2f40f90bd857ddc841d49fc",
+          "text": "Twój ogród oddechu"
+        },
+        "/practice_garden_aria": {
+          "sourceHash": "a9ea0abbcde51d5e38a764f41660bc107916506182928522ba1d8f96d2151320",
+          "text": "Aktywność z ostatnich 28 dni"
+        },
+        "/practice_day_active": {
+          "sourceHash": "58b1d8e383058ae60cf0d460eb8d23cd460e0a50876b3bf810413cc0dfeb6de9",
+          "text": "{date}: dzień z praktyką"
+        },
+        "/practice_day_rest": {
+          "sourceHash": "33fc7fd4a5a16dd400b47a47688f6dc03d6bcb20d53c309c50adb75b71cb4c9c",
+          "text": "{date}: odpoczynek"
+        },
+        "/current_pattern": {
+          "sourceHash": "794333316564f0746441a827dd50e752dc2a33f729535d5f7beeefbaa9d0e160",
+          "text": "Obecny rytm oddechu"
+        },
+        "/fresh_start": {
+          "sourceHash": "47016c34c794cc92a9e5b6f6a4f52f5c794b6e65df304567d3d20a545fd285b8",
+          "text": "Nowy początek"
+        },
+        "/first_practice_day": {
+          "sourceHash": "6a68855599c54ca5d7f35c1d2a01bddc2c33919a17361b5acb55efa42cbe2fe4",
+          "text": "Ukończ jeden pełny oddech, by zasadzić tu pierwszy dzień praktyki."
+        },
+        "/practice_loading": {
+          "sourceHash": "9f04f210f7e1b174974f771344de08ad3360c807177a16770d4fc09ae3d1ac61",
+          "text": "Wczytywanie twojej praktyki"
+        },
+        "/sign_out": {
+          "sourceHash": "48f0d3d397d49f135f116d947a805b49f084f637154a8e9913e7233a11dc16a0",
+          "text": "Wyloguj się"
+        },
+        "/signing_out": {
+          "sourceHash": "ca9c32c53e90f63f26def7bf7855df6f79f5283a239edf17b0f391c7b4712ad6",
+          "text": "Wylogowywanie"
+        },
+        "/signed_out": {
+          "sourceHash": "c99a647715b4d444682dea0624d0323e01b13205a8403d6033492f50411faf6f",
+          "text": "Wylogowano."
+        },
+        "/delete_account_permanently": {
+          "sourceHash": "66db4b15b2495c188cfcf40ee22a315182550ba31d79a1d603301decf7376c1e",
+          "text": "Trwale usuń konto"
+        },
+        "/delete_account_start_title": {
+          "sourceHash": "01aed4b2ca2059054b11cc272612a12122bf60e93e5f9cb0a0dc898dabcc1ee7",
+          "text": "Czy trwale usunąć konto?"
+        },
+        "/delete_account_confirm_title": {
+          "sourceHash": "61e3fb9ff07a0de4c362272e2eb5053be70bbdcdd516f144b65762c0429c2ead",
+          "text": "Potwierdź usunięcie konta"
+        },
+        "/delete_account_body": {
+          "sourceHash": "1917ffe3905293651768d8ec06798dc4953e133f2e6ba0f2d6a9d5eb362637d8",
+          "text": "Twoje konto i wszystkie zsynchronizowane dane praktyki zostaną trwale usunięte. Tej czynności nie można cofnąć."
+        },
+        "/delete_account": {
+          "sourceHash": "a2e20a33570001ae083b4667b54c433a7246897eba226b258a680cf46089c0b0",
+          "text": "Usuń konto"
+        },
+        "/cancel": {
+          "sourceHash": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+          "text": "Anuluj"
+        },
+        "/delete_account_hint": {
+          "sourceHash": "57fe86bb0bc5d70f6853a33e170fe402a4aa86fb4c01c462a0bbfe8c346ed70d",
+          "text": "Otwiera okno potwierdzenia"
+        },
+        "/delete_account_requesting": {
+          "sourceHash": "5a7e1e6d8d6af4ced874da72db00bca4472712341126ff34213c7d2b722ba6e0",
+          "text": "Wysyłanie prośby o usunięcie konta"
+        },
+        "/delete_account_check_email": {
+          "sourceHash": "0a365af499520c311c95398db83804078502189bca7fa1ebae718e08759ab297",
+          "text": "Sprawdź pocztę, aby potwierdzić trwałe usunięcie."
+        },
+        "/delete_account_done_title": {
+          "sourceHash": "5d670c14e5b1964725e22f1130c5bf15611d41d5668e7da420e421837e4eafed",
+          "text": "Konto usunięte"
+        },
+        "/delete_account_done_body": {
+          "sourceHash": "b1eac49e17d3ef1c078a683447af45685e8497245b49169b3f9dd6d6f9964cb3",
+          "text": "Twoje konto i zsynchronizowane dane praktyki zostały trwale usunięte."
+        },
+        "/delete_account_failed_title": {
+          "sourceHash": "b84566165d4b9f2fcfff335954ec69e4b0e3d873d5ef35b399a890089f0348f2",
+          "text": "Nie udało się usunąć konta"
+        },
+        "/guest_sync_body": {
+          "sourceHash": "d407a6420b6ef286d5bd556f1cec344d079c2a1183bb180bdb486bca9a47b9c4",
+          "text": "Kontynuuj, aby synchronizować sesje, serie i ustawienia między tym telefonem a stroną internetową."
+        },
+        "/guest_account_optional": {
+          "sourceHash": "53995a221e6a73d606f3d2d78f71c6be35c11626133d102460ca43195c784517",
+          "text": "Z ćwiczeń oddechowych zawsze możesz korzystać bez konta."
+        },
+        "/privacy_policy": {
+          "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+          "text": "Polityka prywatności"
+        },
+        "/privacy_policy_open": {
+          "sourceHash": "bf3f155f65a0148d642496c1d3ce619943bd0abf2957dbe606d56ec79617718c",
+          "text": "Otwórz politykę prywatności"
+        },
+        "/privacy_policy_hint": {
+          "sourceHash": "af4033ce62557d2f83ad3463932cb05ddf8f82929a5977091f199e51c90459b9",
+          "text": "Otwiera politykę prywatności w przeglądarce"
+        },
+        "/continue_with_apple": {
+          "sourceHash": "340ac4c3fd1f01233e46a45276a529a4fa607074b0efe745ffc11f9cf152d27c",
+          "text": "Kontynuuj z Apple"
+        },
+        "/continue_with_google": {
+          "sourceHash": "cce937e891444a7417c696cdd80c0eed11deb383f3c42bdb8b591d5dfcaa398e",
+          "text": "Kontynuuj z Google"
+        },
+        "/signing_in_apple": {
+          "sourceHash": "17444398ca1bfdb3b76ce012f156248c31b0c0d84ebe9d98bb8ca22f477b0d12",
+          "text": "Logowanie przez Apple"
+        },
+        "/signing_in_google": {
+          "sourceHash": "910516662023c96549f3e0092efff41f44feae0490e1ac7569c1ffdf69fa97eb",
+          "text": "Logowanie przez Google"
+        },
+        "/signed_in_apple": {
+          "sourceHash": "54773100ecaa1fbc6769cdb2d4d254c672e42a3fc3d63b8ae7f875c743fdda0a",
+          "text": "Zalogowano przez Apple."
+        },
+        "/signed_in_google": {
+          "sourceHash": "1c445d0fb91c60616cb61eb7f2e997d3182004d48b5dd28fe7cb7e678e002d6d",
+          "text": "Zalogowano przez Google."
+        },
+        "/sign_in_apple_hint": {
+          "sourceHash": "6f0dd28dacaa6e3302a41d6e9e8c5564e8976ae9b7d588f2715920102d1b7d39",
+          "text": "Używa twojego Apple ID do synchronizacji praktyki"
+        },
+        "/sign_in_google_hint": {
+          "sourceHash": "b478790b1287599794e21b06c06904148ff865e0f1dbd58cc1f8370a9d6c68fe",
+          "text": "Używa twojego konta Google do synchronizacji praktyki"
+        },
+        "/sign_in_failed_announcement": {
+          "sourceHash": "69062c489295ae345853472d87ea2797013114ad346007623a2ee2baa3f08fb8",
+          "text": "Nie udało się zalogować. {error}"
+        },
+        "/auth_apple_failed": {
+          "sourceHash": "4d5b43264d2160dfc141878834e08d16b9d869b4c073267b50631bd3d9f97059",
+          "text": "Nie udało się zalogować przez Apple. Spróbuj ponownie."
+        },
+        "/auth_google_failed": {
+          "sourceHash": "c24c9cb21079133b0ae762d603c0bd808b293c05fab416979dd3dbf84c354611",
+          "text": "Nie udało się zalogować przez Google. Spróbuj ponownie."
+        },
+        "/auth_apple_missing_token": {
+          "sourceHash": "6cb7186d4214bf60833c5e8f760df2a407d6420eb24557b74d12f93ee89ba259",
+          "text": "Apple nie zwróciło tokena tożsamości. Spróbuj ponownie."
+        },
+        "/auth_apple_missing_code": {
+          "sourceHash": "e14cd52585c4a0649c8a63e20b8d85c2efcf50a140d5ca42c0daaed7981d6428",
+          "text": "Apple nie zwróciło kodu autoryzacji. Spróbuj ponownie."
+        },
+        "/auth_sign_out_failed": {
+          "sourceHash": "27ae196c23b9b6e8ae54fe593b4d2ecfbcba3b0b344f305aa9ec0c8f44c0999a",
+          "text": "Nie udało się wylogować. Spróbuj ponownie."
+        },
+        "/auth_delete_start_failed": {
+          "sourceHash": "e9a96c8ca811841b4797444974e579c599dbc67178779ae7bf9292ad5665027e",
+          "text": "Nie udało się rozpocząć usuwania konta. Spróbuj ponownie."
+        },
+        "/auth_delete_confirm_failed": {
+          "sourceHash": "b4f44271b62b0d91aa400b457274eaf3205f65ba961c6f215ff11075c2ba727b",
+          "text": "Pozostaw aplikację otwartą, upewnij się, że jesteś zalogowany, i ponownie otwórz link z wiadomości."
+        },
+        "/auth_network_error": {
+          "sourceHash": "481859b689b0d0d9de1e27b3a0a25004f32d7624f412f8f80e0188cb3e3d54f2",
+          "text": "Sprawdź połączenie i spróbuj ponownie."
+        },
+        "/auth_generic_error": {
+          "sourceHash": "3ccd9d6586ef9143f1e1cc09831532fc2342c50ee76e5cb3c151190acbc50b51",
+          "text": "Coś poszło nie tak. Spróbuj ponownie."
+        },
+        "/privacy": {
+          "sourceHash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
+          "text": "Prywatność"
+        },
+        "/privacy_choices": {
+          "sourceHash": "fa1a9c947c799077e5cd14daaa06628723d8c8e4a10530224b1399eeba17ad7c",
+          "text": "Opcje prywatności"
+        },
+        "/privacy_choices_open": {
+          "sourceHash": "72583076a32acb51a1d405557315efa4683823b5960fef3b28928764506831f2",
+          "text": "Otwórz opcje prywatności"
+        },
+        "/analytics_consent_body": {
+          "sourceHash": "400a3a4d0199d18a4a3327276b06f5583ce5c0f2cff9e7147a9d605bc1e88daf",
+          "text": "Pomóż nam ulepszać Deep Breathing, zezwalając na opcjonalną analizę pseudonimizowanych danych o użyciu: rozpoczęcie i zakończenie sesji, tryb, czas trwania oraz platforma. Ćwiczenia działają niezależnie od tej decyzji. Zawsze możesz zmienić wybór w sekcji Prywatność."
+        },
+        "/analytics_allow_usage": {
+          "sourceHash": "4dba2af20eac80e9f8b15c4b628f5530d7c85995dc4991262e8edabbc24cd043",
+          "text": "Zezwól na analizę użycia"
+        },
+        "/analytics_allow": {
+          "sourceHash": "13e555e4eb46a1de5c2fb88ecdc98c70f8df02d43e8d6c170eff9ec82e6ecd85",
+          "text": "Zezwól na analizę"
+        },
+        "/analytics_keep_on": {
+          "sourceHash": "fe9b6b63a2a5121a9ae996725d4eec6d4c2633f634747620e31ead80ac0537ce",
+          "text": "Pozostaw analizę włączoną"
+        },
+        "/analytics_turn_off": {
+          "sourceHash": "116f917e305088b831e32dcb346540a6886e104578100b063d666a7ef871bbe4",
+          "text": "Wyłącz analizę"
+        },
+        "/analytics_keep_off": {
+          "sourceHash": "ff7802419b6d4693e5e33981091189ca392527e3783409726ae17054a842e02f",
+          "text": "Pozostaw analizę wyłączoną"
+        },
+        "/start": {
+          "sourceHash": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+          "text": "Rozpocznij"
+        },
+        "/pause": {
+          "sourceHash": "858e4ba7a29fd38b630ed73a79e2738333b3fc6778fafa90252f5556c1262fdc",
+          "text": "Wstrzymaj"
+        },
+        "/resume": {
+          "sourceHash": "d640c7421da066618a39daf4266da5f61f66a9b1afcd626481b831a17064965d",
+          "text": "Wznów"
+        },
+        "/stop": {
+          "sourceHash": "cae7d57bc067a514b8e34c9589631a95c7dc051638ddd2a190773269279a99df",
+          "text": "Zakończ"
+        },
+        "/stop_session": {
+          "sourceHash": "e4d1dad5c74ad296c45ca01ac7e9e7fedffc7478a3556f8962465760b98c5391",
+          "text": "Zakończ sesję"
+        },
+        "/duration_minutes": {
+          "sourceHash": "120d2efd7a8ce6b88c470addc1de1a16f5dd1eb25a49dba787309c6519690559",
+          "text": "Czas trwania (min)"
+        },
+        "/no_timer": {
+          "sourceHash": "f7392805c4d7ae8d08c84e9491f2e16df163f3c4e57510d6c6503c62f5b91d5e",
+          "text": "Bez minutnika"
+        },
+        "/breathing_pace": {
+          "sourceHash": "9be7184a16e2ab735bf584b3dcdb9a1e3f4b38164c05d1e436d168b1858ebac3",
+          "text": "Tempo oddychania"
+        },
+        "/muted": {
+          "sourceHash": "2346f214ad56b180a07802e162dd7c9c8f9c77ad344ee37050a1a57488d67fc1",
+          "text": "Wyciszono"
+        },
+        "/duration_seconds_short": {
+          "sourceHash": "592b40a0b87f04229a435336c6ae5e79be6a759281b5a8c8612211fd96e8246e",
+          "text": "{n} s"
+        },
+        "/duration_minutes_short": {
+          "sourceHash": "913185ba21fbe409494debb11eaeaad2fea9ccc97bc227f813f3884faf0d317d",
+          "text": "{n} min"
+        }
+      },
+      "plurals": {
+        "/minutes_of_calm/few": {
+          "sourceHash": "5102e614d188f67ed01add805ba27d55248ff9894c6c73c10e8beaa4e8a6720b",
+          "text": "{n} minuty spokoju"
+        },
+        "/minutes_of_calm/many": {
+          "sourceHash": "5102e614d188f67ed01add805ba27d55248ff9894c6c73c10e8beaa4e8a6720b",
+          "text": "{n} minut spokoju"
+        },
+        "/minutes_of_calm/one": {
+          "sourceHash": "4875a742f6f3a5ad615fea62d7406cea1220e07a8ba6a28f87682303ee434b8c",
+          "text": "{n} minuta spokoju"
+        },
+        "/minutes_of_calm/other": {
+          "sourceHash": "5102e614d188f67ed01add805ba27d55248ff9894c6c73c10e8beaa4e8a6720b",
+          "text": "{n} minuty spokoju"
+        },
+        "/sessions_count/few": {
+          "sourceHash": "665eeb6fe1b627b26b90fde8dc2c72e72a0763f31221631262bdfb26a1c5c1d4",
+          "text": "{n} sesje"
+        },
+        "/sessions_count/many": {
+          "sourceHash": "665eeb6fe1b627b26b90fde8dc2c72e72a0763f31221631262bdfb26a1c5c1d4",
+          "text": "{n} sesji"
+        },
+        "/sessions_count/one": {
+          "sourceHash": "bfcc1508da32320c556b765c0d20919fb9aedb3d82b44d4e3f3a1dd9f9dca3d0",
+          "text": "{n} sesja"
+        },
+        "/sessions_count/other": {
+          "sourceHash": "665eeb6fe1b627b26b90fde8dc2c72e72a0763f31221631262bdfb26a1c5c1d4",
+          "text": "{n} sesji"
+        },
+        "/sessions_keep_headline/few": {
+          "sourceHash": "275779e9aa18bdca8704713b6f04a82144d3d1de22f212f394d0e646f7edfb37",
+          "text": "To {n} sesje spokojnego oddechu. Zapisać postępy?"
+        },
+        "/sessions_keep_headline/many": {
+          "sourceHash": "275779e9aa18bdca8704713b6f04a82144d3d1de22f212f394d0e646f7edfb37",
+          "text": "To {n} sesji spokojnego oddechu. Zapisać postępy?"
+        },
+        "/sessions_keep_headline/one": {
+          "sourceHash": "d569c3bd268ca9ef880bfddac8dcb9fa8a1f23418af47e6b3ba91627679edc59",
+          "text": "To {n} sesja spokojnego oddechu. Chcesz ją zapisać?"
+        },
+        "/sessions_keep_headline/other": {
+          "sourceHash": "275779e9aa18bdca8704713b6f04a82144d3d1de22f212f394d0e646f7edfb37",
+          "text": "To {n} sesji spokojnego oddechu. Zapisać postępy?"
+        }
+      },
+      "infoPlist": {
+        "/CFBundleDisplayName": {
+          "sourceHash": "b0f46754515f0ba98b5c022cd5669b6e7f7e93a1e518f2262253333c5a853b2e",
+          "text": "Deep Breathing"
+        },
+        "/NSMicrophoneUsageDescription": {
+          "sourceHash": "f79044e883fa1c776f2a8b9df4bf86c6782de735269f751ca016e236a33ad375",
+          "text": "Deep Breathing nie nagrywa dźwięku ani nie prosi o dostęp do mikrofonu. To wyjaśnienie jest wymagane, ponieważ silnik odtwarzania dźwięku korzysta z biblioteki odwołującej się do interfejsów API mikrofonu."
+        }
+      }
+    }
+  }
+}

@@ -179,13 +179,13 @@
       },
       "physiological-sigh": {
         "action": "セッションを開始 →",
-        "description": "パニックリセット（ダブルインハイル）",
+        "description": "ストレスリセット（2回吸気）",
         "name": "生理的ため息"
       },
       "pursed-lip": {
         "action": "セッションを開始 →",
         "description": "呼吸器の健康 (2-4吐き出す比率)",
-        "name": "酔った唇での呼吸"
+        "name": "口すぼめ呼吸"
       },
       "tummo": {
         "action": "セッションを開始 →",

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "en-US",
+  "webLocale": "en-US",
+  "playLocale": "en-US",
+  "appInfo": {
+    "name": "Deep Breathing: Calm & Sleep",
+    "subtitle": "Box, 4-7-8 & Calm Breathing",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/ios-privacy.html"
+  },
+  "version": {
+    "promotionalText": "Follow a guided breathing session with an animated orb, audio cues, and gentle haptics. Try box breathing or wind down with 4-7-8.",
+    "description": "Take a breathing break with Deep Breathing. Open the app and follow an animated orb that expands and contracts with each phase. Start a session without signing in.\n\nSeven guided breathing patterns\n• Box breathing (4-4-4-4): inhale, hold, exhale, and hold for equal counts.\n• 4-7-8: a longer exhale for your wind-down routine.\n• Coherent breathing: breathe in and out at a slow, even pace.\n• Physiological sigh: inhale twice, then exhale slowly.\n• Also available: Ujjayi, belly breathing, and pursed-lip breathing.\n\nChoose a 1, 3, 5, or 10 minute session and adjust the pace to suit you. Follow the orb, listen for a tone at each transition, or use gentle vibrations with your eyes closed. Choose from drone tones, binaural beats, and pink noise. Keep the screen awake during practice, switch between light and dark modes, and see your session and minute totals on your device.\n\nBreathing and your health\nDeep Breathing is not a medical device and does not diagnose, treat, or prevent any condition. Individual results are not guaranteed. Consult a qualified healthcare provider before starting a new breathing practice, especially if you have a respiratory or cardiovascular condition or are pregnant.\n\nPrivacy on iOS\nThe iOS app does not collect usage analytics or track you across other companies’ apps and websites. Use the app without an account, or sign in with Apple or Google to sync your practice sessions and settings. iOS privacy policy: https://deepbreathingexercises.com/ios-privacy.html",
+    "keywords": "meditation,relaxation,stress,focus,mindfulness,coherent,pranayama,haptics,visualizer",
+    "whatsNew": "This update brings localized app text to more languages. Guided sessions are available without signing in.",
+    "supportUrl": "https://deepbreathingexercises.com/support",
+    "marketingUrl": "https://deepbreathingexercises.com"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Follow the orb",
+      "accent": "orb",
+      "subtitle": "See when to inhale, hold, and exhale."
+    },
+    "02-mode-library-sheet": {
+      "title": "Seven guided patterns",
+      "accent": "Seven",
+      "subtitle": "Try box breathing, 4-7-8, and more."
+    },
+    "03-duration-selector": {
+      "title": "Make time to breathe",
+      "accent": "time",
+      "subtitle": "Choose 1, 3, 5, or 10 minutes."
+    },
+    "04-speed-settings": {
+      "title": "Find your pace",
+      "accent": "pace",
+      "subtitle": "Adjust the speed of each pattern."
+    },
+    "05-completion-summary": {
+      "title": "See your progress",
+      "accent": "progress",
+      "subtitle": "Review your sessions and minutes."
+    },
+    "06-dark-mode-session": {
+      "title": "Breathe in dark mode",
+      "accent": "dark mode",
+      "subtitle": "Follow the orb on a darker screen."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Calm & Sleep",
+    "shortDescription": "Guided breathing with an animated orb, audio cues, and adjustable pace.",
+    "fullDescription": "Take a breathing break with Deep Breathing. Open the app and follow an animated orb that expands and contracts with each phase. Start a session without signing in.\n\nSeven guided breathing patterns\n• Box breathing (4-4-4-4): inhale, hold, exhale, and hold for equal counts.\n• 4-7-8: a longer exhale for your wind-down routine.\n• Coherent breathing: breathe in and out at a slow, even pace.\n• Physiological sigh: inhale twice, then exhale slowly.\n• Also available: Ujjayi, belly breathing, and pursed-lip breathing.\n\nChoose a 1, 3, 5, or 10 minute session and adjust the pace to suit you. Follow the orb, listen for a tone at each transition, or use gentle vibrations with your eyes closed. Choose from drone tones, binaural beats, and pink noise. Keep the screen awake during practice, switch between light and dark modes, and see your session and minute totals on your device.\n\nBreathing and your health\nDeep Breathing is not a medical device and does not diagnose, treat, or prevent any condition. Individual results are not guaranteed. Consult a qualified healthcare provider before starting a new breathing practice, especially if you have a respiratory or cardiovascular condition or are pregnant."
+  }
+}

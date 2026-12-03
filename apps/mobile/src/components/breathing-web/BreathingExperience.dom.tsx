@@ -4,10 +4,12 @@ import './breathing-web.css';
 import BreathingExperience from './BreathingExperience';
 import type { ModeName } from './types';
 import type { ResonancePersistedSnapshot } from '../../breathing/resonance-mirror';
+import type { MobileLocaleId } from '../../i18n/generated-translations';
 
 interface BreathingExperienceDomProps {
   dom: import('expo/dom').DOMProps;
   locale?: string;
+  localeOverride?: MobileLocaleId | null;
   forcedTheme?: 'light' | 'dark';
   initialMode?: ModeName;
   initialDuration?: number | null;
@@ -27,6 +29,7 @@ interface BreathingExperienceDomProps {
 
 export default function BreathingExperienceDom({
   locale,
+  localeOverride,
   forcedTheme,
   initialMode,
   initialDuration,
@@ -43,6 +46,7 @@ export default function BreathingExperienceDom({
     <div style={{ width: '100%', height: '100dvh' }}>
       <BreathingExperience
         locale={locale}
+        localeOverride={localeOverride}
         forcedTheme={forcedTheme}
         initialMode={initialMode}
         initialDuration={initialDuration}

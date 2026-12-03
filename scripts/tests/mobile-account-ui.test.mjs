@@ -10,7 +10,7 @@ test("native auth actions present Apple before Google", () => {
   assert.ok(fs.existsSync(file), "missing native auth actions");
   const source = fs.readFileSync(file, "utf8");
   const apple = source.indexOf("AppleAuthenticationButton");
-  const google = source.indexOf("Continue with Google");
+  const google = source.indexOf("continue_with_google");
   assert.ok(apple >= 0, "missing native Apple button");
   assert.ok(google > apple, "Google must be secondary to Apple");
   assert.match(source, /identityToken/);
@@ -25,10 +25,10 @@ test("account sheet supports sign out and verified deletion", () => {
   assert.match(source, /signOut/);
   assert.match(source, /deleteUser/);
   assert.match(source, /Alert\.alert/);
-  assert.match(source, /permanently/i);
+  assert.match(source, /delete_account_permanently/);
   assert.match(source, /BottomSheetModal/);
   assert.match(source, /enablePanDownToClose/);
-  assert.match(source, /Your breath garden/);
+  assert.match(source, /practice_garden/);
   assert.match(source, /practice\.sessionsCompleted/);
 });
 
@@ -38,8 +38,8 @@ test("completion UI branches between guest receipt and registered banner", () =>
     "utf8"
   );
   assert.match(source, /isAuthenticated/);
-  assert.match(source, /Save your progress\?/);
-  assert.match(source, /SESSION COMPLETE/);
+  assert.match(source, /save_progress_question/);
+  assert.match(source, /session_complete/);
   assert.match(source, /sessionMode/);
   assert.doesNotMatch(source, /activityRing/);
   assert.doesNotMatch(source, /Not now/);
@@ -89,10 +89,17 @@ test("native account sheet exposes the public privacy policy", () => {
     path.join(ROOT, "apps/mobile/src/auth/AccountSheet.tsx"),
     "utf8"
   );
-  assert.match(source, /https:\/\/deepbreathingexercises\.com\/privacy/);
-  assert.match(source, /Linking\.openURL\(PRIVACY_POLICY_URL\)/);
+  const localeHook = fs.readFileSync(
+    path.join(ROOT, "apps/mobile/src/i18n/useMobileLocale.tsx"),
+    "utf8"
+  );
+  assert.match(localeHook, /https:\/\/deepbreathingexercises\.com/);
+  assert.match(localeHook, /ios-privacy\.html/);
+  assert.match(localeHook, /ios-privacy/);
+  assert.match(localeHook, /privacy/);
+  assert.match(source, /Linking\.openURL\(privacyPolicyUrl\(Platform\.OS\)\)/);
   assert.match(source, /accessibilityRole="link"/);
-  assert.match(source, />Privacy Policy<\/Text>/);
+  assert.match(source, /tShell\('privacy_policy'\)/);
 });
 
 test("native status bar follows the light loader and in-app theme", () => {

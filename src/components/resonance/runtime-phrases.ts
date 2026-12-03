@@ -31,6 +31,15 @@ export type RuntimePhraseKey =
   | 'ui.duration_sec'
   | 'ui.duration_min'
   | 'ui.settings'
+  | 'ui.tap_to_pause'
+  | 'ui.safety'
+  | 'ui.safety_disclaimer'
+  | 'ui.close_settings'
+  | 'ui.toggle_theme'
+  | 'ui.session_duration_aria'
+  | 'ui.speed_valuetext'
+  | 'ui.language'
+  | 'ui.use_device_language'
   | 'ui.quick_controls'
   | 'ui.sound'
   | 'ui.sound_preset_off'
@@ -193,6 +202,15 @@ const EN: LocaleTable = {
   'ui.duration_sec': '{n}s',
   'ui.duration_min': '{n} min',
   'ui.settings': 'Settings',
+  'ui.tap_to_pause': 'Tap to pause',
+  'ui.safety': 'Safety',
+  'ui.safety_disclaimer': 'Keep every breath comfortable. Stop if you feel dizzy or unwell. This app provides general breathing guidance, not medical advice.',
+  'ui.close_settings': 'Close settings',
+  'ui.toggle_theme': 'Toggle light or dark theme',
+  'ui.session_duration_aria': 'Session duration {label}',
+  'ui.speed_valuetext': '{n} times speed',
+  'ui.language': 'Language',
+  'ui.use_device_language': 'Use device language',
   'ui.quick_controls': 'Quick controls',
   'ui.sound': 'Sound',
   'ui.sound_preset_off': 'Off',
@@ -347,6 +365,15 @@ const NEUTRAL_FALLBACKS: Record<RuntimePhraseKey, string> = {
   'ui.duration_sec': '...',
   'ui.duration_min': '...',
   'ui.settings': '...',
+  'ui.tap_to_pause': '...',
+  'ui.safety': '...',
+  'ui.safety_disclaimer': '...',
+  'ui.close_settings': '...',
+  'ui.toggle_theme': '...',
+  'ui.session_duration_aria': '...',
+  'ui.speed_valuetext': '...',
+  'ui.language': '...',
+  'ui.use_device_language': '...',
   'ui.quick_controls': '...',
   'ui.sound': '...',
   'ui.sound_preset_off': '...',

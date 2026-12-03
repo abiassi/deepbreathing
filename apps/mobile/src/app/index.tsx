@@ -4,7 +4,7 @@
 // app-background -> audio-suspend, and sets up the audio session.
 //
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
   Alert,
   Animated,
@@ -22,7 +22,6 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Image } from 'expo-image';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import * as Localization from 'expo-localization';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
@@ -50,7 +49,9 @@ import { BREATHING_PATTERNS, ModeName } from '../components/breathing-web/consta
 import { BreathingPhase } from '../components/breathing-web/types';
 import type { BreathingMode, SessionEndReason } from '@resonance/domain';
 import { randomUUID } from 'expo-crypto';
-import { authClient, useSession } from '../auth/auth-client';
+import { accountDeletionFetchOptions, authClient, useSession } from '../auth/auth-client';
+import { isMobileLocaleId } from '../i18n/locale-storage';
+import { useMobileLocale } from '../i18n/useMobileLocale';
 import {
   claimAccountDeletionPrompt,
   parseAccountDeletionDeepLink,
@@ -116,7 +117,7 @@ export default function HomeScreen() {
   const { fontScale } = useWindowDimensions();
   const theme: 'light' | 'dark' = colorScheme === 'light' ? 'light' : 'dark';
   const [experienceTheme, setExperienceTheme] = useState<'light' | 'dark'>(theme);
-  const locale = Localization.getLocales()[0]?.languageCode ?? 'en';
+  const { locale, bcp47, override, ready, setOverride, tShell } = useMobileLocale();
   const safeAreaInsets = useSafeAreaInsets();
 
   const [appState, setAppState] = useState<'active' | 'background'>(
@@ -148,8 +149,14 @@ export default function HomeScreen() {
   }, []);
   const edgeGlowOpacity = useRef(new Animated.Value(0)).current;
   const accountButtonOpacity = useRef(new Animated.Value(1)).current;
-  const soundscape = useNativeSoundscape();
-  const { onSessionComplete } = soundscape;
+  const {
+    onAppState,
+    onAudioState,
+    onBinauralEnabled,
+    onPhase,
+    onSessionComplete,
+    onSpeedMultiplier,
+  } = useNativeSoundscape();
 
   const [summaryData, setSummaryData] = useState<CompletionSummaryData | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -218,28 +225,25 @@ export default function HomeScreen() {
       handledDeletionTokensRef.current.add(token);
       deletionInFlightRef.current = true;
       try {
-        const result = await authClient.deleteUser({ token });
-        if (result.error) throw new Error(result.error.message ?? 'Account deletion failed.');
-        Alert.alert(
-          'Account deleted',
-          'Your account and synced practice data have been permanently deleted.',
-        );
+        const result = await authClient.deleteUser({ token }, accountDeletionFetchOptions(bcp47));
+        if (result.error) throw new Error('auth_delete_confirm_failed');
+        Alert.alert(tShell('delete_account_done_title'), tShell('delete_account_done_body'));
       } catch {
         // Keep a failed/cancelled token retryable without ever showing the
         // bearer token in an error message or log.
         handledDeletionTokensRef.current.delete(token);
         Alert.alert(
-          'Could not delete account',
-          'Keep the app open, make sure you are signed in, and try the email link again.',
+          tShell('delete_account_failed_title'),
+          tShell('auth_delete_confirm_failed'),
         );
       } finally {
         deletionInFlightRef.current = false;
       }
     },
-    [],
+    [bcp47, tShell],
   );
 
-  const handleAccountDeletionURL = useCallback(
+  const handleAccountDeletionURL = useEffectEvent(
     (rawURL: string | null) => {
       const request = parseAccountDeletionDeepLink(rawURL);
       if (!request || deletionInFlightRef.current) return;
@@ -253,11 +257,11 @@ export default function HomeScreen() {
         return;
       }
       Alert.alert(
-        'Confirm account deletion',
-        'This permanently deletes your account and all synced practice data. This cannot be undone.',
+        tShell('delete_account_confirm_title'),
+        tShell('delete_account_body'),
         [
           {
-            text: 'Cancel',
+            text: tShell('cancel'),
             style: 'cancel',
             onPress: () =>
               releaseAccountDeletionPrompt(
@@ -266,20 +270,20 @@ export default function HomeScreen() {
               ),
           },
           {
-            text: 'Delete account',
+            text: tShell('delete_account'),
             style: 'destructive',
             onPress: () => void confirmAccountDeletion(request.token),
           },
         ],
       );
     },
-    [confirmAccountDeletion],
   );
 
   // Account deletion emails opened in Safari hand off to this app-root URL.
   // GET/listener handling never mutates state; only the explicit Alert action
   // calls Better Auth's existing token-confirmation branch.
   useEffect(() => {
+    if (!ready) return;
     let disposed = false;
     const receive = (url: string | null | undefined) => {
       if (!disposed) handleAccountDeletionURL(url ?? null);
@@ -290,11 +294,11 @@ export default function HomeScreen() {
       disposed = true;
       subscription.remove();
     };
-  }, [handleAccountDeletionURL]);
+  }, [ready]);
 
   useEffect(() => {
-    soundscape.onAppState(appState);
-  }, [appState, soundscape]);
+    onAppState(appState);
+  }, [appState, onAppState]);
 
   useEffect(() => {
     Animated.timing(edgeGlowOpacity, {
@@ -559,6 +563,11 @@ export default function HomeScreen() {
   // owner transition, even if the old bridge callback fires late.
   const eventOwnerGeneration = domOwnerGeneration;
   const handleEvent = useCallback(async (name: string, params?: Record<string, any>) => {
+    if (name === 'locale_change') {
+      const next: unknown = params?.locale;
+      if (next === null || isMobileLocaleId(next)) await setOverride(next);
+      return;
+    }
     const eventOwnerGenerationAccepted =
       eventOwnerGeneration === acceptedDomOwnerGenerationRef.current;
     const ownerTransitionPending = acceptedDomOwnerGenerationRef.current === null;
@@ -587,7 +596,7 @@ export default function HomeScreen() {
       setSummaryData(null);
     }
     if (name === 'phase_haptic') {
-      soundscape.onPhase(params?.phase, params?.color);
+      onPhase(params?.phase, params?.color);
       edgeGlowOpacity.stopAnimation();
       edgeGlowOpacity.setValue(0.32);
       Animated.timing(edgeGlowOpacity, {
@@ -620,7 +629,7 @@ export default function HomeScreen() {
       return;
     }
     if (name === 'audio_state') {
-      soundscape.onAudioState(params ?? {});
+      onAudioState(params ?? {});
       return;
     }
     if (name === 'breathing_session_start') {
@@ -688,10 +697,10 @@ export default function HomeScreen() {
             setActiveModeName(parsed.mode);
           }
           if (typeof parsed.speed === 'number') {
-            soundscape.onSpeedMultiplier(parsed.speed);
+            onSpeedMultiplier(parsed.speed);
           }
           if (typeof parsed.binauralEnabled === 'boolean') {
-            soundscape.onBinauralEnabled(parsed.binauralEnabled);
+            onBinauralEnabled(parsed.binauralEnabled);
           }
         } catch {
         }
@@ -713,7 +722,16 @@ export default function HomeScreen() {
     if (GA4_FORWARDED_EVENTS.has(name)) {
       fireGA4Event(name, params ?? {});
     }
-  }, [authSession?.user.id, edgeGlowOpacity, eventOwnerGeneration, soundscape]);
+  }, [
+    authSession?.user.id,
+    edgeGlowOpacity,
+    eventOwnerGeneration,
+    onAudioState,
+    onBinauralEnabled,
+    onPhase,
+    onSpeedMultiplier,
+    setOverride,
+  ]);
 
   // Match the native safe-area backdrop to the experience's --background token
   // (light: cream 32 72% 97%, dark: warm 20 34% 10%) so there's no black strip.
@@ -729,7 +747,7 @@ export default function HomeScreen() {
   const statusBarStyle: 'light' | 'dark' =
     !experienceReady || experienceTheme === 'light' ? 'dark' : 'light';
   const analyticsConsentSheetVisible =
-    USAGE_ANALYTICS_AVAILABLE && (analyticsConsent === null || privacyChoicesOpen);
+    ready && USAGE_ANALYTICS_AVAILABLE && (analyticsConsent === null || privacyChoicesOpen);
 
   const handleDismissSummary = useCallback(() => {
     setSummaryData(null);
@@ -779,7 +797,7 @@ export default function HomeScreen() {
         style={[StyleSheet.absoluteFill, { backgroundColor: modeColor, opacity: edgeGlowOpacity }]}
       />
       <SafeAreaView style={styles.safeArea} edges={[]}>
-        {snapshotReady ? (
+        {snapshotReady && ready ? (
           <BreathingExperienceDom
             key={snapshotVersion}
             dom={{
@@ -790,6 +808,7 @@ export default function HomeScreen() {
               contentInset: { top: 0, right: 0, bottom: 0, left: 0 },
             }}
             locale={locale}
+            localeOverride={override}
             forcedTheme={theme}
             reduceMotion={reduceMotion}
             fontScale={fontScale}
@@ -837,7 +856,8 @@ export default function HomeScreen() {
           <Pressable
             onPress={handleOpenAccount}
             accessibilityRole="button"
-            accessibilityLabel={authSession?.user ? 'Open account' : 'Sign in to sync'}
+            accessibilityLanguage={bcp47}
+            accessibilityLabel={tShell(authSession?.user ? 'account_open' : 'sign_in_to_sync')}
             accessibilityElementsHidden={!overlaysVisible}
             style={[
               styles.accountButton,
@@ -852,7 +872,7 @@ export default function HomeScreen() {
                 source={accountAvatarUri(authSession.user)}
                 style={styles.accountImage}
                 contentFit="cover"
-                alt="Account portrait"
+                alt={tShell('account_portrait')}
               />
             ) : (
               <View style={styles.guestPortrait}>
@@ -869,7 +889,8 @@ export default function HomeScreen() {
           <Pressable
             onPress={() => setPrivacyChoicesOpen(true)}
             accessibilityRole="button"
-            accessibilityLabel="Open privacy choices"
+            accessibilityLanguage={bcp47}
+            accessibilityLabel={tShell('privacy_choices_open')}
             accessibilityElementsHidden={!overlaysVisible}
             style={[
               styles.privacyButton,
@@ -888,7 +909,7 @@ export default function HomeScreen() {
                 { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
               ]}
             >
-              Privacy
+              {tShell('privacy')}
             </Text>
           </Pressable>
         </View>}
@@ -926,7 +947,7 @@ export default function HomeScreen() {
                   { color: experienceTheme === 'dark' ? '#f0dac8' : '#3b2418' },
                 ]}
               >
-                Privacy choices
+                {tShell('privacy_choices')}
               </Text>
               <Text
                 style={[
@@ -934,31 +955,28 @@ export default function HomeScreen() {
                   { color: experienceTheme === 'dark' ? '#e5cfc1' : '#654b3b' },
                 ]}
               >
-                Allow optional, pseudonymous usage analytics (session starts and ends, mode,
-                duration, and platform) to help us improve Deep Breathing. This
-                is optional: the breathing experience works fully either way.
-                You can change this choice anytime from Privacy.
+                {tShell('analytics_consent_body')}
               </Text>
               <Pressable
                 onPress={() => void handleAnalyticsConsent('granted')}
                 accessibilityRole="button"
-                accessibilityLabel="Allow usage analytics"
+                accessibilityLanguage={bcp47}
+                accessibilityLabel={tShell(analyticsConsent === 'granted' ? 'analytics_keep_on' : 'analytics_allow_usage')}
                 style={[
                   styles.analyticsConsentPrimary,
                   { backgroundColor: experienceTheme === 'dark' ? '#e58f6e' : '#b85d3c' },
                 ]}
               >
                 <Text style={styles.analyticsConsentPrimaryLabel}>
-                  {analyticsConsent === 'granted' ? 'Keep analytics on' : 'Allow analytics'}
+                  {tShell(analyticsConsent === 'granted' ? 'analytics_keep_on' : 'analytics_allow')}
                 </Text>
               </Pressable>
               <Pressable
                 onPress={() => void handleAnalyticsConsent('denied')}
                 accessibilityRole="button"
+                accessibilityLanguage={bcp47}
                 accessibilityLabel={
-                  analyticsConsent === 'granted'
-                    ? 'Turn analytics off'
-                    : 'Keep analytics off'
+                  tShell(analyticsConsent === 'granted' ? 'analytics_turn_off' : 'analytics_keep_off')
                 }
                 style={styles.analyticsConsentSecondary}
               >
@@ -968,9 +986,7 @@ export default function HomeScreen() {
                     { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
                   ]}
                 >
-                  {analyticsConsent === 'granted'
-                    ? 'Turn analytics off'
-                    : 'Keep analytics off'}
+                  {tShell(analyticsConsent === 'granted' ? 'analytics_turn_off' : 'analytics_keep_off')}
                 </Text>
               </Pressable>
             </View>

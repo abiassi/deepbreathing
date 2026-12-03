@@ -43,11 +43,12 @@ function nowIso() {
 }
 
 function unavailableSource(provider, reason, extra = {}) {
-  return { provider, status: "unavailable", reason, ...extra };
+  return { provider, status: "unavailable", reason, territoryBreakdown: emptyTerritoryBreakdown("unavailable", reason), ...extra };
 }
 
 function errorSource(provider, error, extra = {}) {
-  return { provider, status: "error", reason: issueReason(error), ...extra };
+  const reason = issueReason(error);
+  return { provider, status: "error", reason, territoryBreakdown: emptyTerritoryBreakdown("error", reason), ...extra };
 }
 
 class ReportError extends Error {
@@ -443,6 +444,35 @@ function campaignAttribution(dataset) {
   return { status: dataset.status === "ok" ? rows.length ? "ok" : "missing" : dataset.status, rows, ingestion: ingestionSummary(dataset), missingReason: dataset.status !== "ok" ? dataset.reason : rows.length ? undefined : "No campaign-valued rows were returned; Apple may withhold low-volume rows" };
 }
 
+function discoveryEventMetrics(dataset, rows = dataset.rows) {
+  return Object.fromEntries(["Impression", "Page view", "Tap"].map((event) => [
+    event,
+    datasetMetric(dataset, (row) => String(row.Event ?? "").trim().toLowerCase() === event.toLowerCase(), `No ${event} discovery row was returned; Apple may withhold low-volume rows`, rows),
+  ]));
+}
+
+function territoryBreakdown(dataset, reportName, summarize) {
+  if (!dataset) return { status: "missing", rows: [], missingReason: `No ${reportName} report was selected` };
+  const grouped = new Map();
+  for (const row of dataset.rows) {
+    const territory = String(row.Territory ?? "").trim();
+    if (!territory) continue;
+    if (!grouped.has(territory)) grouped.set(territory, []);
+    grouped.get(territory).push(row);
+  }
+  const rows = [...grouped.keys()].sort().map((territory) => ({ territory, ...summarize(dataset, grouped.get(territory)) }));
+  if (dataset.status !== "ok") return { status: dataset.status, rows, missingReason: dataset.reason };
+  if (!rows.length) return { status: "missing", rows, missingReason: "No territory-valued rows were returned; Apple may withhold low-volume rows" };
+  return { status: "ok", rows };
+}
+
+function emptyTerritoryBreakdown(status, missingReason) {
+  return {
+    downloads: { status, rows: [], missingReason },
+    discovery: { status, rows: [], missingReason },
+  };
+}
+
 function discoveryData(dataset) {
   if (!dataset) return { status: "missing", rows: [], events: {}, missingReason: "No App Store Discovery and Engagement report was selected" };
   const rows = dataset.rows.map((row) => ({
@@ -451,7 +481,7 @@ function discoveryData(dataset) {
     platformVersion: row["Platform Version"] || null, territory: row.Territory || null,
     counts: metric(row._count, "Apple Discovery row count was withheld or invalid"), uniqueCounts: metric(row._uniqueCount, "Apple Discovery unique count was withheld or invalid"),
   }));
-  const events = Object.fromEntries(["Impression", "Page view", "Tap"].map((event) => [event, datasetMetric(dataset, (row) => String(row.Event ?? "").trim().toLowerCase() === event.toLowerCase(), `No ${event} discovery row was returned; Apple may withhold low-volume rows`)]));
+  const events = discoveryEventMetrics(dataset);
   return { status: dataset.status, reason: dataset.reason, rows, events, rowCount: rows.length, coverage: dataset.coverage, instances: dataset.instances, issues: dataset.issues, warnings: dataset.warnings, missingReason: rows.length ? undefined : "No Discovery rows were returned; Apple may withhold low-volume rows" };
 }
 
@@ -529,6 +559,10 @@ export async function readApple(args) {
         report: selectedReport, detailedReport, ingestion: ingestionSummary(datasets.downloads), provenance,
       },
       discovery: discoveryData(datasets.discovery),
+      territoryBreakdown: {
+        downloads: territoryBreakdown(datasets.downloads, "App Downloads", downloadMetrics),
+        discovery: territoryBreakdown(datasets.discovery, "App Store Discovery and Engagement", (dataset, rows) => ({ events: discoveryEventMetrics(dataset, rows) })),
+      },
       ingestion: Object.fromEntries(Object.entries(datasets).map(([name, dataset]) => [name, ingestionSummary(dataset)])),
       campaignAttribution: { ...campaignAttribution(downloadsDetailedData), provenance },
       provenance,

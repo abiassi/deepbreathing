@@ -19,7 +19,12 @@ import { type ModePreset, sanitizeModePresets } from './presets';
 import Visualizer from './components/Visualizer';
 import ParticleBackground from './components/ParticleBackground';
 import SnowBackground from './components/SnowBackground';
-import { createRuntimePhraseResolver, RuntimePhraseKey } from './runtime-phrases';
+import {
+  createRuntimePhraseResolver,
+  type MobileMessageVariables,
+  type RuntimePhraseKey,
+} from './runtime-phrases';
+import { MOBILE_LOCALES, type MobileLocaleId } from '../../i18n/generated-translations';
 import {
   parsePersistedJson,
   resolvePersistedItem,
@@ -45,6 +50,7 @@ interface BreathingExperienceProps {
   initialMode?: ModeName;
   initialDuration?: number | null;
   locale?: string;
+  localeOverride?: MobileLocaleId | null;
   forcedTheme?: 'light' | 'dark';
   immersive?: boolean;
   snowMode?: boolean;
@@ -181,7 +187,23 @@ const toRgba = (hex: string, alpha: number) => {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
+type RuntimeInstruction = { key: RuntimePhraseKey; vars?: MobileMessageVariables } | string;
+type TranslateRuntime = (key: RuntimePhraseKey, vars?: MobileMessageVariables) => string;
+
+function phasePhraseKey(phase: BreathingPhase): RuntimePhraseKey {
+  switch (phase) {
+    case BreathingPhase.Inhale: return 'phase.inhale';
+    case BreathingPhase.Inhale2: return 'phase.inhale_again';
+    case BreathingPhase.Exhale: return 'phase.exhale';
+    case BreathingPhase.HoldIn:
+    case BreathingPhase.HoldOut: return 'phase.hold';
+    case BreathingPhase.Idle: return 'phase.ready';
+  }
+}
+
 interface PaceSliderProps {
+  t: TranslateRuntime;
+  formatDecimal: (number: number) => string;
   value: number;
   onChange: (value: number) => void;
   accent: string;
@@ -191,6 +213,8 @@ interface PaceSliderProps {
 }
 
 const PaceSlider: React.FC<PaceSliderProps> = ({
+  t,
+  formatDecimal,
   value,
   onChange,
   accent,
@@ -207,6 +231,7 @@ const PaceSlider: React.FC<PaceSliderProps> = ({
     if (!visible) sliderRef.current?.blur();
   }, [visible]);
 
+  const speedLabel = formatDecimal(speedOf(value));
   const sliderValue = multiplierToSlider(value);
   const pct = sliderFillPercent(sliderValue);
   const track = `linear-gradient(to right, ${toRgba(accent, 0.5)} 0%, ${toRgba(accent, 0.5)} ${pct}%, ${toRgba(accent, 0.12)} ${pct}%, ${toRgba(accent, 0.12)} 100%)`;
@@ -234,11 +259,11 @@ const PaceSlider: React.FC<PaceSliderProps> = ({
         // recommended 44pt hit target.
         minHeight: 44,
       }}
-      aria-label="Breath speed"
+      aria-label={t('ui.breath_speed')}
       aria-valuemin={speedOf(SLIDER_MAX)}
       aria-valuemax={speedOf(SLIDER_MIN)}
       aria-valuenow={speedOf(value)}
-      aria-valuetext={`${speedOf(value).toFixed(1)} times speed`}
+      aria-valuetext={t('ui.speed_valuetext', { n: speedLabel })}
       aria-hidden={visible ? undefined : true}
       tabIndex={visible ? 0 : -1}
     />
@@ -247,7 +272,7 @@ const PaceSlider: React.FC<PaceSliderProps> = ({
     return (
       <div className="space-y-1.5">
         <span className="block text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-muted-foreground/70">
-          Speed
+          {t('ui.speed')}
         </span>
         {slider}
       </div>
@@ -256,9 +281,9 @@ const PaceSlider: React.FC<PaceSliderProps> = ({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground/90">Speed</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground/90">{t('ui.speed')}</span>
         <span className="text-sm font-semibold tabular-nums" style={{ color: accent }}>
-          {speedOf(value).toFixed(1)}×
+          {t('ui.speed_multiplier', { n: speedLabel })}
         </span>
       </div>
       {slider}
@@ -272,6 +297,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   initialMode,
   initialDuration,
   locale = 'en',
+  localeOverride,
   forcedTheme = 'dark',
   immersive = false,
   snowMode = false,
@@ -501,12 +527,16 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   const [scale, setScale] = useState(0);
   const [sessionProgress, setSessionProgress] = useState(0);
-  const [runtimeLocale] = useState(locale);
-  const runtimePhrases = useMemo(() => createRuntimePhraseResolver(runtimeLocale), [runtimeLocale]);
-  const [instruction, setInstruction] = useState(() => runtimePhrases.resolve('session.ready_to_start').text);
-  const [phaseAnnouncement, setPhaseAnnouncement] = useState('');
+  const runtimePhrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
+  const { code, direction, translations } = runtimePhrases;
+  const t = useCallback<TranslateRuntime>((key, vars) => runtimePhrases.resolve(key, vars).text, [runtimePhrases]);
+  const formatDecimal = useMemo(() => new Intl.NumberFormat(code, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format, [code]);
+  const [instruction, setInstruction] = useState<RuntimeInstruction>({ key: 'session.ready_to_start' });
+  const [phaseAnnouncement, setPhaseAnnouncement] = useState<RuntimePhraseKey | null>(null);
   const [phaseAnnouncementSequence, setPhaseAnnouncementSequence] = useState(0);
-  const [runtimeFallbackCount, setRuntimeFallbackCount] = useState(0);
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(Boolean(reduceMotionOverride));
 
@@ -514,9 +544,11 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const soundHintTimeoutRef = useRef<number | null>(null);
   const soundHintUnmountRef = useRef<number | null>(null);
   const paceBarHideTimeoutRef = useRef<number | null>(null);
-  const lastSafeRuntimeTextRef = useRef<Partial<Record<RuntimePhraseKey, string>>>({
-    'session.ready_to_start': runtimePhrases.resolve('session.ready_to_start').text
-  });
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.lang = code;
+    document.documentElement.dir = direction;
+  }, [code, direction]);
 
   const clearPaceBarHideTimer = useCallback(() => {
     if (paceBarHideTimeoutRef.current !== null) {
@@ -942,57 +974,28 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     }
   }, []);
 
-  const resolvePhrase = useCallback((key: RuntimePhraseKey, vars?: Record<string, string | number>) => {
-    const resolved = runtimePhrases.resolve(key, vars);
-    if (resolved.source === 'fallback_en' && runtimePhrases.locale !== 'en') {
-      setRuntimeFallbackCount(prev => prev + 1);
-    }
-    return resolved;
-  }, [runtimePhrases]);
-
-  const getSafePhrase = useCallback((key: RuntimePhraseKey, vars?: Record<string, string | number>) => {
-    const resolved = resolvePhrase(key, vars);
-    if (resolved.source === 'fallback_en' && runtimePhrases.locale !== 'en') {
-      return lastSafeRuntimeTextRef.current[key] || runtimePhrases.neutral(key);
-    }
-    lastSafeRuntimeTextRef.current[key] = resolved.text;
-    return resolved.text;
-  }, [resolvePhrase, runtimePhrases]);
-
   const durationOptions = useMemo(() => {
     const labelFor = (seconds: number) =>
       seconds < 60
-        ? getSafePhrase('ui.duration_sec', { n: seconds })
-        : getSafePhrase('ui.duration_min', { n: seconds / 60 });
+        ? t('ui.duration_sec', { n: seconds })
+        : t('ui.duration_min', { n: seconds / 60 });
     return [
-      { label: getSafePhrase('ui.open'), value: null as number | null },
+      { label: t('ui.open'), value: null as number | null },
       ...VALID_DURATIONS.map((duration) => ({
         label: labelFor(duration),
         value: duration
       }))
     ];
-  }, [getSafePhrase]);
+  }, [t]);
 
-  const setInstructionKey = useCallback((key: RuntimePhraseKey, vars?: Record<string, string | number>) => {
-    setInstruction(getSafePhrase(key, vars));
-  }, [getSafePhrase]);
+  const setInstructionKey = useCallback((key: RuntimePhraseKey, vars?: MobileMessageVariables) => {
+    setInstruction({ key, vars });
+  }, []);
 
   const announcePhase = useCallback((nextPhase: BreathingPhase) => {
-    const key: RuntimePhraseKey =
-      nextPhase === BreathingPhase.Inhale2
-        ? 'phase.inhale_again'
-        : nextPhase === BreathingPhase.Inhale
-          ? 'phase.inhale'
-          : nextPhase === BreathingPhase.Exhale
-            ? 'phase.exhale'
-            : nextPhase === BreathingPhase.HoldIn || nextPhase === BreathingPhase.HoldOut
-              ? 'phase.hold'
-              : 'phase.ready';
-    setPhaseAnnouncement(getSafePhrase(key));
-    // Incrementing a keyed live node makes repeated “Inhale”/“Exhale” cycles
-    // announce reliably even when the text is identical to the previous one.
+    setPhaseAnnouncement(phasePhraseKey(nextPhase));
     setPhaseAnnouncementSequence((sequence) => sequence + 1);
-  }, [getSafePhrase]);
+  }, []);
 
   useEffect(() => {
     getAudioService().setThemeColor(themeColor);
@@ -1301,8 +1304,6 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       else root.dataset.resonanceLargeText = previousMarker;
     };
   }, [resolvedFontScale]);
-
-  const currentPattern = BREATHING_PATTERNS[activeMode];
 
   const handleDurationSelect = useCallback((value: number | null) => {
     setSelectedDuration(value);
@@ -1919,19 +1920,15 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const getPhaseLabel = (p: BreathingPhase) => {
-    if (p === BreathingPhase.Idle) return getSafePhrase('phase.ready');
-    if (p === BreathingPhase.HoldIn || p === BreathingPhase.HoldOut) return getSafePhrase('phase.hold');
-    if (p === BreathingPhase.Inhale2) return getSafePhrase('phase.inhale_again');
-    if (p === BreathingPhase.Inhale) return getSafePhrase('phase.inhale');
-    if (p === BreathingPhase.Exhale) return getSafePhrase('phase.exhale');
-    return getSafePhrase('phase.ready');
-  };
+  const phaseLabel = t(phasePhraseKey(phase));
+  const instructionText = typeof instruction === 'string' ? instruction : t(instruction.key, instruction.vars);
 
   const renderStats = () => {
     const p = BREATHING_PATTERNS[activeMode];
     const isRelax = activeMode === ModeName.Relax;
     const isWimHof = activeMode === ModeName.WimHof;
+    const phaseDuration = (seconds: number) =>
+      t('ui.duration_sec', { n: formatDecimal(seconds * speedMultiplier) });
 
     if (isWimHof) {
       return (
@@ -1939,58 +1936,59 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           <div className="grid grid-cols-3 gap-2 text-center divide-x divide-border/60">
             <div>
               <span className="block font-bold text-card-foreground">{WIM_HOF_PROTOCOL.rounds}</span>
-              <span className="text-[10px] uppercase tracking-wide">Rounds</span>
+              <span className="text-[10px] uppercase tracking-wide">{t('ui.rounds')}</span>
             </div>
             <div>
               <span className="block font-bold text-card-foreground">{WIM_HOF_PROTOCOL.powerBreathCount}</span>
-              <span className="text-[10px] uppercase tracking-wide">Breaths</span>
+              <span className="text-[10px] uppercase tracking-wide">{t('ui.breaths')}</span>
             </div>
             <div>
-              <span className="block font-bold text-card-foreground">~15min</span>
-              <span className="text-[10px] uppercase tracking-wide">Duration</span>
+              <span className="block font-bold text-card-foreground">~{t('ui.duration_min', { n: 15 })}</span>
+              <span className="text-[10px] uppercase tracking-wide">{t('ui.duration')}</span>
             </div>
           </div>
           <div className="border-t border-border/60 pt-2 space-y-1">
             <div className="flex items-center gap-2">
               <Activity size={12} className="text-primary" />
-              <span className="font-semibold text-card-foreground">Beta Waves (15Hz)</span>
-              <span className="ml-auto text-muted-foreground">Alertness</span>
+              <span className="font-semibold text-card-foreground">{t('ui.beta_waves', { n: 15 })}</span>
+              <span className="ml-auto text-muted-foreground">{t('ui.alertness')}</span>
             </div>
             <div className="flex items-center gap-2">
               <Waves size={12} className="text-primary" />
-              <span className="font-medium text-card-foreground">Drone Synth</span>
-              <span className="ml-auto text-muted-foreground">8D Audio</span>
+              <span className="font-medium text-card-foreground">{t('ui.drone_synth')}</span>
+              <span className="ml-auto text-muted-foreground">{t('ui.audio_8d')}</span>
             </div>
           </div>
         </div>
       );
     }
 
-    const waveType = isRelax ? "Delta Waves (2Hz)" : "Alpha Waves (10Hz)";
-    const waveDesc = isRelax ? "Deep Sleep" : "Flow State";
-    const ambienceType = (activeMode === ModeName.Relax || activeMode === ModeName.Coherent) ? "Pink Noise (Rain)" : "Drone Synth";
+    const waveType = isRelax ? t('ui.delta_waves', { n: 2 }) : t('ui.alpha_waves');
+    const waveDesc = t(isRelax ? 'ui.deep_sleep' : 'ui.flow_state');
+    const hasRain = isRelax || activeMode === ModeName.Coherent;
+    const ambienceType = t(hasRain ? 'ui.pink_noise_rain' : 'ui.drone_synth');
 
     return (
       <div className="mt-4 rounded-lg bg-card/70 p-3 text-xs text-muted-foreground shadow-inner backdrop-blur supports-[backdrop-filter]:bg-card/60 dark:bg-card/30">
         <div className="grid grid-cols-4 gap-2 text-center divide-x divide-border/60">
           <div>
-            <span className="block font-bold text-card-foreground">{(p.inhale * speedMultiplier).toFixed(1)}s</span>
-            <span className="text-[10px] uppercase tracking-wide">Inhale</span>
+            <span className="block font-bold text-card-foreground">{phaseDuration(p.inhale)}</span>
+            <span className="text-[10px] uppercase tracking-wide">{t('phase.inhale')}</span>
           </div>
           {p.holdIn > 0 && (
             <div>
-              <span className="block font-bold text-card-foreground">{(p.holdIn * speedMultiplier).toFixed(1)}s</span>
-              <span className="text-[10px] uppercase tracking-wide">Hold</span>
+              <span className="block font-bold text-card-foreground">{phaseDuration(p.holdIn)}</span>
+              <span className="text-[10px] uppercase tracking-wide">{t('phase.hold')}</span>
             </div>
           )}
           <div>
-            <span className="block font-bold text-card-foreground">{(p.exhale * speedMultiplier).toFixed(1)}s</span>
-            <span className="text-[10px] uppercase tracking-wide">Exhale</span>
+            <span className="block font-bold text-card-foreground">{phaseDuration(p.exhale)}</span>
+            <span className="text-[10px] uppercase tracking-wide">{t('phase.exhale')}</span>
           </div>
           {p.holdOut > 0 && (
             <div>
-              <span className="block font-bold text-card-foreground">{(p.holdOut * speedMultiplier).toFixed(1)}s</span>
-              <span className="text-[10px] uppercase tracking-wide">Hold</span>
+              <span className="block font-bold text-card-foreground">{phaseDuration(p.holdOut)}</span>
+              <span className="text-[10px] uppercase tracking-wide">{t('phase.hold')}</span>
             </div>
           )}
         </div>
@@ -2002,9 +2000,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             <span className="ml-auto text-muted-foreground">{waveDesc}</span>
           </div>
           <div className="flex items-center gap-2">
-            {ambienceType.includes("Rain") ? <Wind size={12} className="text-primary" /> : <Waves size={12} className="text-primary" />}
+            {hasRain ? <Wind size={12} className="text-primary" /> : <Waves size={12} className="text-primary" />}
             <span className="font-medium text-card-foreground">{ambienceType}</span>
-            <span className="ml-auto text-muted-foreground">8D Audio</span>
+            <span className="ml-auto text-muted-foreground">{t('ui.audio_8d')}</span>
           </div>
         </div>
       </div>
@@ -2033,7 +2031,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         '--resonance-font-scale': resolvedFontScale,
       } as React.CSSProperties}
       data-runtime-locale={runtimePhrases.locale}
-      data-runtime-fallback-count={runtimeFallbackCount}
+      data-runtime-fallback-count={0}
+      lang={code}
+      dir={direction}
       data-reduced-motion={prefersReducedMotion ? 'true' : 'false'}
       data-large-text={resolvedFontScale > 1 ? 'true' : undefined}
     >
@@ -2061,7 +2061,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           border: 0,
         }}
       >
-        <span key={phaseAnnouncementSequence}>{phaseAnnouncement}</span>
+        <span key={phaseAnnouncementSequence}>{phaseAnnouncement ? t(phaseAnnouncement) : ''}</span>
       </div>
 
       {snowMode ? (
@@ -2101,7 +2101,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             tabIndex={isRunning ? -1 : 0}
             className="inline-flex items-center justify-center rounded-full border border-border/60 bg-card/80 p-3 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:bg-card dark:border-border/40 dark:bg-card/40 dark:text-card-foreground"
             style={{ minWidth: 44, minHeight: 44 }}
-            aria-label={getSafePhrase('ui.settings')}
+            aria-label={t('ui.settings')}
           >
             <SettingsIcon size={18} />
           </button>
@@ -2114,11 +2114,11 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         {isProtocolMode && isRunning && (
           <div className="absolute top-8 left-0 right-0 z-20 flex flex-col items-center gap-2">
             <div className="rounded-full bg-card/80 px-4 py-2 text-sm font-medium text-card-foreground backdrop-blur">
-              {getSafePhrase('ui.round_of', { current: protocolState.currentRound, total: WIM_HOF_PROTOCOL.rounds })}
+              {t('ui.round_of', { current: protocolState.currentRound, total: WIM_HOF_PROTOCOL.rounds })}
             </div>
             {protocolState.phase === ProtocolPhase.PowerBreathe && (
               <div className="text-xs text-muted-foreground">
-                {getSafePhrase('ui.breath_of', { current: protocolState.currentBreathIndex, total: WIM_HOF_PROTOCOL.powerBreathCount })}
+                {t('ui.breath_of', { current: protocolState.currentBreathIndex, total: WIM_HOF_PROTOCOL.powerBreathCount })}
               </div>
             )}
           </div>
@@ -2129,16 +2129,17 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           glowRef={glowRef}
           ringRef={ringLayerRef}
           phase={phase}
+          locale={runtimePhrases.locale}
           scale={scale}
           color={themeColor}
           label={
             isProtocolMode && protocolState.phase === ProtocolPhase.PowerBreathe
-              ? getPhaseLabel(phase)
-              : instruction || getPhaseLabel(phase)
+              ? phaseLabel
+              : instructionText || phaseLabel
           }
           instructions={
             isProtocolMode && isRunning && protocolState.phase === ProtocolPhase.PowerBreathe
-              ? getSafePhrase('ui.power_breath')
+              ? t('ui.power_breath')
               : ''
           }
           progress={0}
@@ -2167,7 +2168,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                 type="button"
                 tabIndex={isRunning ? -1 : 0}
                 aria-pressed={isSelected}
-                aria-label={`Session duration ${option.label}`}
+                aria-label={t('ui.session_duration_aria', { label: option.label })}
                 style={{ minWidth: 44, minHeight: 44 }}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                   isSelected
@@ -2188,7 +2189,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             className="mt-6 rounded-full bg-card/90 px-6 py-3 text-sm font-semibold text-card-foreground shadow-lg backdrop-blur transition-all hover:bg-card hover:scale-105 active:scale-95"
             style={{ borderColor: themeColor, borderWidth: 2, minHeight: 44 }}
           >
-            {getSafePhrase('ui.end_hold_recovery')}
+            {t('ui.end_hold_recovery')}
           </button>
         )}
       </main>
@@ -2208,7 +2209,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           >
             <div className="flex items-center gap-2">
               <Volume2 size={18} className="shrink-0" style={{ color: themeColor }} />
-              <span>{getSafePhrase('ui.sound_hint_no_audio')}</span>
+              <span>{t('ui.sound_hint_no_audio')}</span>
             </div>
           </div>
         </div>
@@ -2227,6 +2228,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         >
           <div className={`${paceBarIsVisible ? 'pointer-events-auto' : 'pointer-events-none'} w-full max-w-[12rem]`}>
             <PaceSlider
+              t={t}
+              formatDecimal={formatDecimal}
               value={speedMultiplier}
               onChange={handlePaceSliderChange}
               accent={themeColor}
@@ -2257,14 +2260,14 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           }}
         >
             <div className="mb-6 flex items-start justify-between">
-              <h2 id="breathing-settings-title" className="text-xl font-semibold text-card-foreground">{getSafePhrase('ui.settings')}</h2>
+              <h2 id="breathing-settings-title" className="text-xl font-semibold text-card-foreground">{t('ui.settings')}</h2>
               <button
                 ref={settingsCloseRef}
                 onClick={() => setControlsOpen(false)}
                 type="button"
                 className="inline-flex items-center justify-center rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors"
                 style={{ minWidth: 44, minHeight: 44 }}
-                aria-label="Close settings"
+                aria-label={t('ui.close_settings')}
               >
                 <X size={20} />
               </button>
@@ -2272,7 +2275,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             <div className="flex-1 space-y-6 overflow-y-auto pb-12 min-h-0">
               <div className="flex flex-col gap-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Session</p>
+                  <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{t('ui.session')}</p>
                   <p className="text-3xl font-semibold text-card-foreground tabular-nums">
                     {Math.floor(sessionSeconds / 60)}:{String(sessionSeconds % 60).padStart(2, '0')}
                   </p>
@@ -2286,7 +2289,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                     className={`flex flex-1 items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition ${muted ? 'bg-foreground text-background' : 'bg-card text-card-foreground'
                       }`}
                   >
-                    {muted ? getSafePhrase('ui.sound_off') : getSafePhrase('ui.sound_on')}
+                    {muted ? t('ui.sound_off') : t('ui.sound_on')}
                   </button>
                   <button
                     onClick={() => setThemeOverride(activeTheme === 'dark' ? 'light' : 'dark')}
@@ -2294,32 +2297,57 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                     aria-pressed={themeOverride !== null}
                     style={{ minHeight: 44 }}
                     className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-card px-3 py-2 text-sm font-medium text-card-foreground transition"
-                    aria-label="Toggle light or dark theme"
+                    aria-label={t('ui.toggle_theme')}
                   >
                     {activeTheme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-                    {activeTheme === 'dark' ? 'Light' : 'Dark'}
+                    {t(activeTheme === 'dark' ? 'ui.light' : 'ui.dark')}
                   </button>
                 </div>
               </div>
 
               <div className="space-y-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Pattern</p>
-                  <p className="text-base text-card-foreground">{currentPattern.description}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('ui.pattern')}</p>
+                  <p className="text-base text-card-foreground">{translations.modes[activeMode].description}</p>
                 </div>
                 <PaceSlider
+                  t={t}
+                  formatDecimal={formatDecimal}
                   value={speedMultiplier}
                   onChange={handlePaceSliderChange}
                   accent={themeColor}
                 />
               </div>
 
+              {localeOverride !== undefined && (
+                <div className="space-y-2 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
+                  <label htmlFor="breathing-language" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    {t('ui.language')}
+                  </label>
+                  <select
+                    id="breathing-language"
+                    className="w-full rounded-xl border border-border/60 bg-card px-3 py-2 text-base text-card-foreground"
+                    style={{ minHeight: 44 }}
+                    value={localeOverride ?? ''}
+                    onChange={(event) => {
+                      const option = MOBILE_LOCALES.find(({ id }) => id === event.currentTarget.value);
+                      onEvent?.('locale_change', { locale: option?.id ?? null });
+                    }}
+                  >
+                    <option value="">{t('ui.use_device_language')}</option>
+                    {MOBILE_LOCALES.map(({ id, code: optionLanguage, nativeLabel }) => (
+                      <option key={id} lang={optionLanguage} value={id}>{nativeLabel}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               {renderStats()}
 
               <div className="rounded-2xl border border-border/60 bg-background/50 p-4 text-sm text-muted-foreground dark:border-border/40 dark:bg-background/20">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-card-foreground">Safety</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-card-foreground">{t('ui.safety')}</p>
                 <p>
-                  Keep every breath comfortable. Stop if you feel dizzy or unwell. This app provides general breathing guidance, not medical advice.
+                  {t('ui.safety_disclaimer')}
                 </p>
               </div>
             </div>

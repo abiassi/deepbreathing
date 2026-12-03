@@ -149,6 +149,17 @@ JSON is the normalized format. Important top-level fields are:
 - `campaignAttribution.ga4` and `campaignAttribution.apple`, intentionally
   separate. GA4 session campaigns are not treated as Apple `ct` campaign
   tokens.
+- `territoryAttribution.downloads` and `territoryAttribution.discovery` group
+  Apple counts by territory. The download rows use the same completeness and
+  redownload rules as the funnel. The discovery rows sum `Counts` per event.
+  Apple `Unique Counts` stay at the source row level.
+- `webLocaleBreakdown` groups the GA4 `pagePath` rows by their leading locale
+  segment. The recognized segments are `es`, `pt`, `fr`, `de`, `ja`, `it`, `nl`,
+  `pl`, and `sv`. Other paths fall into `en`. The locale rows sum `eventCount`
+  for promotion views and App Store clicks. `totalUsers` stays at the page-path
+  level to avoid counting the same user more than once. `pageCount` counts
+  distinct returned paths and excludes `(not set)`. If GA4 truncates the query, the
+  locale event totals are `partial` and their values are `null`.
 
 Every numeric metric carries a status:
 

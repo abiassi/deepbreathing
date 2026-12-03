@@ -368,7 +368,7 @@ export function UseCasePage({
             : undefined
         }
       >
-        {!renderContext ? <AppStorePromotion variant="strip" /> : null}
+        <AppStorePromotion variant="strip" locale={renderContext?.locale} />
 
         {isHolidayPage && (
           <div className="-mt-4 mb-2">

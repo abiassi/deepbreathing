@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "pt-BR",
+  "webLocale": "pt-BR",
+  "playLocale": "pt-BR",
+  "appInfo": {
+    "name": "Deep Breathing: Respiração",
+    "subtitle": "Quadrada, 4-7-8 e calma",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/pt/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Faça uma pausa para respirar. Acompanhe a esfera com sinais sonoros ou vibrações suaves. Experimente o ritmo 4-7-8 na sua rotina da noite.",
+    "description": "Reserve alguns minutos para respirar. Abra o Deep Breathing e acompanhe a esfera animada para saber quando inspirar, segurar o ar e expirar. Você pode começar sem criar uma conta.\n\nSete técnicas guiadas\n• Respiração quadrada (4-4-4-4): inspire, segure, expire e faça uma pausa em quatro etapas de mesma duração.\n• Respiração 4-7-8: solte o ar mais devagar, por exemplo, ao se preparar para dormir.\n• Respiração coerente: inspire e expire devagar em um ritmo constante.\n• Suspiro fisiológico: inspire duas vezes e depois solte o ar lentamente.\n• O app também oferece ujjayi, respiração abdominal e respiração com os lábios semicerrados.\n\nEscolha uma sessão de 1, 3, 5 ou 10 minutos e ajuste a velocidade. Sinais sonoros e vibrações suaves indicam as mudanças de fase. Para acompanhar a prática, escolha sons contínuos, batidas binaurais ou ruído rosa. Mantenha a tela acesa durante a sessão, alterne entre os modos claro e escuro e consulte seus totais de sessões e minutos no próprio aparelho.\n\nRespiração e saúde\nEste app não é um dispositivo médico e não diagnostica, trata nem previne doenças. Cada pessoa pode ter uma experiência diferente. Consulte um profissional de saúde qualificado antes de iniciar uma nova prática de respiração, principalmente se você tiver uma condição respiratória ou cardiovascular ou estiver grávida.\n\nPrivacidade no iOS\nO app para iOS não coleta dados de análise de uso nem rastreia você em apps ou sites de outras empresas. Use o app sem conta ou entre com a Apple ou o Google para sincronizar suas sessões e configurações. Política de privacidade para iOS: https://deepbreathingexercises.com/pt/ios-privacy",
+    "keywords": "meditação,relaxamento,sono,estresse,foco,atenção plena,coerente,diafragma,pausa",
+    "whatsNew": "O app agora tem textos em mais idiomas. Comece uma sessão guiada sem precisar entrar em uma conta.",
+    "supportUrl": "https://deepbreathingexercises.com/pt/support",
+    "marketingUrl": "https://deepbreathingexercises.com/pt"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Acompanhe a esfera",
+      "accent": "esfera",
+      "subtitle": "Veja quando inspirar, segurar e expirar."
+    },
+    "02-mode-library-sheet": {
+      "title": "Sete técnicas guiadas",
+      "accent": "Sete",
+      "subtitle": "Experimente a quadrada, 4-7-8 e outras."
+    },
+    "03-duration-selector": {
+      "title": "Escolha a duração",
+      "accent": "duração",
+      "subtitle": "Pratique por 1, 3, 5 ou 10 minutos."
+    },
+    "04-speed-settings": {
+      "title": "Respire no seu ritmo",
+      "accent": "ritmo",
+      "subtitle": "Ajuste a velocidade de cada técnica."
+    },
+    "05-completion-summary": {
+      "title": "Veja suas sessões",
+      "accent": "sessões",
+      "subtitle": "Confira seus totais de sessões e minutos."
+    },
+    "06-dark-mode-session": {
+      "title": "Respire no modo escuro",
+      "accent": "modo escuro",
+      "subtitle": "Acompanhe a esfera com fundo escuro."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Respiração",
+    "shortDescription": "Respiração guiada com esfera animada, sinais sonoros e ritmo ajustável.",
+    "fullDescription": "Reserve alguns minutos para respirar. Abra o Deep Breathing e acompanhe a esfera animada para saber quando inspirar, segurar o ar e expirar. Você pode começar sem criar uma conta.\n\nSete técnicas guiadas\n• Respiração quadrada (4-4-4-4): inspire, segure, expire e faça uma pausa em quatro etapas de mesma duração.\n• Respiração 4-7-8: solte o ar mais devagar, por exemplo, ao se preparar para dormir.\n• Respiração coerente: inspire e expire devagar em um ritmo constante.\n• Suspiro fisiológico: inspire duas vezes e depois solte o ar lentamente.\n• O app também oferece ujjayi, respiração abdominal e respiração com os lábios semicerrados.\n\nEscolha uma sessão de 1, 3, 5 ou 10 minutos e ajuste a velocidade. Sinais sonoros e vibrações suaves indicam as mudanças de fase. Para acompanhar a prática, escolha sons contínuos, batidas binaurais ou ruído rosa. Mantenha a tela acesa durante a sessão, alterne entre os modos claro e escuro e consulte seus totais de sessões e minutos no próprio aparelho.\n\nRespiração e saúde\nEste app não é um dispositivo médico e não diagnostica, trata nem previne doenças. Cada pessoa pode ter uma experiência diferente. Consulte um profissional de saúde qualificado antes de iniciar uma nova prática de respiração, principalmente se você tiver uma condição respiratória ou cardiovascular ou estiver grávida."
+  }
+}

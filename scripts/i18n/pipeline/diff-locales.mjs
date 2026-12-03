@@ -3,14 +3,16 @@ import { parseArgs } from "node:util";
 import { join } from "node:path";
 
 import { extractEnglish } from "./extract-english.mjs";
-import { englishPath, groups, i18nRoot, json, localeRoot, readJson, readLocales, requireLocale, root, runCli, writeArtifact } from "./model.mjs";
+import { englishPath, familyUnits, i18nRoot, json, localeGroups, localeRoot, readJson, readLocales, requireLocale, root, runCli, writeArtifact } from "./model.mjs";
 
-function sourceEntries(manifest) {
-  return new Map(Object.entries(manifest.families).flatMap(([family, units]) =>
-    Object.entries(units).flatMap(([unit, { route, messages }]) =>
+function sourceEntries(manifest, locale) {
+  const families = locale ? Object.values(localeGroups(locale)).flat() : Object.keys(manifest.families);
+  return new Map(families.flatMap((family) => {
+    const units = locale ? familyUnits(manifest, family, locale) : manifest.families[family];
+    return Object.entries(units).flatMap(([unit, { route, messages }]) =>
       Object.entries(messages).map(([path, message]) => [`${family}/${unit}${path}`, { family, unit, route, ...message }]),
-    ),
-  ));
+    );
+  }));
 }
 
 function compareSources(before, after) {
@@ -29,7 +31,7 @@ function compareSources(before, after) {
 
 async function localeEntries(locale) {
   const entries = new Map();
-  for (const [group, families] of Object.entries(groups)) {
+  for (const [group, families] of Object.entries(localeGroups(locale))) {
     const file = await readJson(join(localeRoot, locale.id, `${group}.json`), { families: {} });
     for (const [family, units] of Object.entries(file.families)) {
       if (!families.includes(family)) continue;
@@ -112,11 +114,13 @@ runCli(import.meta.url, async () => {
   const selection = values.locale ? [requireLocale(locales, values.locale)] : locales;
   for (const locale of selection) {
     if (locale.source === "english") continue;
+    const sources = sourceEntries(live, locale);
+    const translations = compareLocale(await localeEntries(locale), sources);
+    const currentCount = sources.size - translations.added.length - translations.modified.length - translations.untranslated.length;
+    printChanges(`${locale.id} (${currentCount}/${sources.size} current translations)`, translations);
     let delta;
     if (locale.source === "pipeline") {
-      delta = compareLocale(await localeEntries(locale), after);
-      const current = after.size - delta.added.length - delta.modified.length - delta.untranslated.length;
-      printChanges(`${locale.id} (${current}/${after.size} current translations)`, delta);
+      delta = translations;
     } else {
       const current = await legacyCoverage(locale.id, live);
       const previous = await legacyCoverage(locale.id, checked);
@@ -132,6 +136,7 @@ runCli(import.meta.url, async () => {
       ]));
       const coverage = [...current.values()].filter(Boolean).length;
       printChanges(`${locale.id} (${coverage}/${live.routeCount} routes with legacy bundles, English drift on covered routes)`, delta, false);
+      delta.shared = translations;
     }
     if (values.write) {
       await writeArtifact(join(root, "tmp/i18n-diff", `${locale.id}.json`), json({ locale: locale.id, ...delta }));

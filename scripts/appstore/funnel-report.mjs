@@ -21,6 +21,7 @@ const APP_ACQUISITION_EVENTS = [
   "app_store_promotion_view",
   "app_store_click",
 ];
+const LOCALE_SEGMENT = /^\/(es|pt|fr|de|ja|it|nl|pl|sv)(?:\/|$)/;
 
 const HELP = `Read-only app acquisition funnel report for Deep Breathing.
 
@@ -241,6 +242,36 @@ function rowMetric(row, index) {
   return row.metricValues?.[index]?.value ?? null;
 }
 
+function localeEventCount(rows, eventName, truncated) {
+  if (truncated) return { value: null, status: "partial", missingReason: "ga4_rows_truncated" };
+  const counts = rows.filter((row) => row.eventName === eventName).map((row) => row.events.value);
+  const validCounts = counts.filter((value) => Number.isSafeInteger(value) && value >= 0);
+  if (!validCounts.length) return metric(null, { missingReason: `No ${eventName} event count was returned for this locale` });
+  if (validCounts.length !== counts.length) return { value: null, status: "partial", missingReason: "One or more GA4 page-path event counts were missing or invalid" };
+  const total = validCounts.reduce((sum, count) => sum + count, 0);
+  if (!Number.isSafeInteger(total)) return errorMetric("GA4 locale event count exceeds the safe integer range");
+  return metric(total);
+}
+
+export function summarizeLocaleBreakdown(pageBreakdown, truncated) {
+  const byLocale = new Map();
+  for (const row of pageBreakdown.rows) {
+    const locale = row.pagePath.match(LOCALE_SEGMENT)?.[1] ?? "en";
+    if (!byLocale.has(locale)) byLocale.set(locale, []);
+    byLocale.get(locale).push(row);
+  }
+  const rows = [...byLocale.keys()].sort().map((locale) => {
+    const pageRows = byLocale.get(locale);
+    return {
+      locale,
+      pageCount: new Set(pageRows.map((row) => row.pagePath).filter((path) => path !== "(not set)")).size,
+      events: Object.fromEntries(APP_ACQUISITION_EVENTS.map((eventName) => [eventName, localeEventCount(pageRows, eventName, truncated)])),
+    };
+  });
+  if (truncated) return { status: "partial", rows, missingReason: "ga4_rows_truncated" };
+  return { status: pageBreakdown.status, rows, missingReason: pageBreakdown.missingReason };
+}
+
 function inListFilter(fieldName, values) {
   return {
     filter: {
@@ -399,21 +430,31 @@ async function readGa4(args, reportMeta) {
           eventName: rowDimension(row, 0),
           pagePath: rowDimension(row, 1) || "(not set)",
           users: metric(rowMetric(row, 0)),
-          events: metric(rowMetric(row, 1)),
+          events: metric(String(rowMetric(row, 1) ?? "").trim() || null),
         }))
       : [];
+    const pageBreakdown = {
+      status: pagePaths ? (pagePathRows.length ? "ok" : "missing") : "unavailable",
+      rows: pagePathRows,
+      missingReason: pagePaths
+        ? pagePathRows.length
+          ? undefined
+          : "No pagePath rows were returned for the selected App Store events"
+        : "GA4 pagePath dimension is unavailable for this report",
+    };
+    const dataQuality = Object.fromEntries(Object.entries({ totals, platforms, campaigns, website, placement, pagePaths }).map(([name, response]) => [name, response ? {
+      ...(response.metadata ?? {}),
+      returnedRows: response.rows?.length ?? 0,
+      rowCount: response.rowCount ?? 0,
+      truncated: (response.rowCount ?? 0) > (response.rows?.length ?? 0),
+    } : { status: "unavailable" }]));
 
     return {
       provider: "ga4",
       status: "ok",
       provenance,
       websiteUsers: metric(rowMetric(website.rows?.[0] ?? {}, 0)),
-      dataQuality: Object.fromEntries(Object.entries({ totals, platforms, campaigns, website, placement, pagePaths }).map(([name, response]) => [name, response ? {
-        ...(response.metadata ?? {}),
-        returnedRows: response.rows?.length ?? 0,
-        rowCount: response.rowCount ?? 0,
-        truncated: (response.rowCount ?? 0) > (response.rows?.length ?? 0),
-      } : { status: "unavailable" }])),
+      dataQuality,
       events,
       platformBreakdown: platformRows,
       campaignAttribution: {
@@ -430,15 +471,8 @@ async function readGa4(args, reportMeta) {
             : "No placement rows were returned for the selected App Store events"
           : "GA4 custom dimension app_store_placement is not registered or is unavailable",
       },
-      pageBreakdown: {
-        status: pagePaths ? (pagePathRows.length ? "ok" : "missing") : "unavailable",
-        rows: pagePathRows,
-        missingReason: pagePaths
-          ? pagePathRows.length
-            ? undefined
-            : "No pagePath rows were returned for the selected App Store events"
-          : "GA4 pagePath dimension is unavailable for this report",
-      },
+      pageBreakdown,
+      localeBreakdown: summarizeLocaleBreakdown(pageBreakdown, dataQuality.pagePaths.truncated),
       query: {
         eventNames: APP_ACQUISITION_EVENTS,
         metrics: ["totalUsers", "eventCount"],
@@ -494,6 +528,7 @@ export function buildNormalizedReport(args, ga4, apple) {
     if (dataset && dataset.status !== "ok") warnings.push({ source: "apple", report: name, status: dataset.status, reason: dataset.reason, issues: dataset.issues, warnings: dataset.warnings, missingDates: dataset.coverage?.missingDates, verifiedSegmentCount: dataset.instances?.verifiedSegmentCount, segmentCount: dataset.instances?.segmentCount, allRequiredSegmentsVerified: dataset.instances?.allRequiredSegmentsVerified });
   }
   if (apple?.status === "error") warnings.push({ source: "apple", reason: apple.reason });
+  const missingTerritories = { status: apple?.status === "error" ? "error" : "unavailable", rows: [], missingReason: apple?.reason ?? "Apple Analytics Reports source unavailable" };
 
   return {
     schemaVersion: 1,
@@ -518,6 +553,8 @@ export function buildNormalizedReport(args, ga4, apple) {
       ga4: ga4?.status === "ok" ? ga4.campaignAttribution : { status: ga4?.status ?? "unavailable", rows: [], missingReason: "GA4 source unavailable" },
       apple: apple?.campaignAttribution ?? { status: apple?.status ?? "unavailable", rows: [], missingReason: "Apple Analytics Reports source unavailable" },
     },
+    territoryAttribution: apple?.territoryBreakdown ?? { downloads: missingTerritories, discovery: missingTerritories },
+    webLocaleBreakdown: ga4?.localeBreakdown ?? { status: ga4?.status === "error" ? "error" : "unavailable", rows: [], missingReason: ga4?.reason ?? "GA4 pagePath breakdown unavailable" },
     provenance: {
       generatedAt: nowIso(),
       sources: [ga4?.provenance, apple?.provenance].filter(Boolean),
@@ -569,6 +606,46 @@ export function renderMarkdown(report) {
   }
   for (const row of report.campaignAttribution.apple.rows ?? []) {
     lines.push(`| Apple | ${row.campaign} | ${formatMetric(row.totalDownloads)} |`);
+  }
+  const { downloads, discovery } = report.territoryAttribution;
+  const locales = report.webLocaleBreakdown;
+  lines.push(
+    "",
+    "## Apple downloads by territory",
+    "",
+    `Status: ${downloads.status}${downloads.missingReason ? ` (${downloads.missingReason})` : ""}`,
+    "",
+    "| Territory | First-time downloads | Redownloads | Total downloads |",
+    "| --- | ---: | ---: | ---: |",
+  );
+  for (const row of downloads.rows) {
+    lines.push(`| ${row.territory} | ${formatMetric(row.firstTimeDownloads)} | ${formatMetric(row.redownloads)} | ${formatMetric(row.totalDownloads)} |`);
+  }
+  lines.push(
+    "",
+    "## Apple discovery by territory",
+    "",
+    `Status: ${discovery.status}${discovery.missingReason ? ` (${discovery.missingReason})` : ""}`,
+    "",
+    "| Territory | Impressions | Page views | Taps |",
+    "| --- | ---: | ---: | ---: |",
+  );
+  for (const { territory, events } of discovery.rows) {
+    lines.push(`| ${territory} | ${formatMetric(events.Impression)} | ${formatMetric(events["Page view"])} | ${formatMetric(events.Tap)} |`);
+  }
+  lines.push(
+    "",
+    "## GA4 website events by locale",
+    "",
+    `Status: ${locales.status}${locales.missingReason ? ` (${locales.missingReason})` : ""}`,
+    "",
+    "Event counts are summed by page-path locale. User counts stay at the page-path level.",
+    "",
+    "| Locale | Promotion view events | App Store click events | Returned paths |",
+    "| --- | ---: | ---: | ---: |",
+  );
+  for (const { locale, events, pageCount } of locales.rows) {
+    lines.push(`| ${locale} | ${formatMetric(events.app_store_promotion_view)} | ${formatMetric(events.app_store_click)} | ${pageCount} |`);
   }
   lines.push(
     "",

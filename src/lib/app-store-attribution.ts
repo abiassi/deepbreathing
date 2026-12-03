@@ -1,5 +1,4 @@
-export const APP_STORE_URL =
-  "https://apps.apple.com/us/app/deep-breathing-calm-sleep/id6786431781";
+export const APP_STORE_URL = "https://apps.apple.com/app/id6786431781";
 
 export type AppStorePromotionVariant = "landing" | "strip";
 

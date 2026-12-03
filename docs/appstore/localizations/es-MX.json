@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "es-MX",
+  "webLocale": "es-ES",
+  "playLocale": "es-419",
+  "appInfo": {
+    "name": "Deep Breathing: Respiración",
+    "subtitle": "4-7-8, caja y relajación",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/es/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Date un momento para respirar. La esfera, el sonido y las vibraciones te marcan el ritmo, ya sea en una pausa del día o antes de dormir.",
+    "description": "Haz un espacio en tu día para respirar con calma. Abre Deep Breathing en tu celular y sigue la esfera. Verás cuándo inhalar, sostener el aire y exhalar. No necesitas una cuenta para practicar.\n\nEscoge entre siete técnicas guiadas\n• Respiración en caja (4-4-4-4): inhala, sostén el aire, exhala y vuelve a sostener durante el mismo tiempo.\n• 4-7-8: alarga la exhalación cuando te prepares para dormir.\n• Respiración coherente: inhala y exhala con un ritmo lento y parejo.\n• Suspiro fisiológico: inhala dos veces y suelta el aire despacio.\n• Explora también la técnica ujjayi, la respiración abdominal y la respiración con labios fruncidos.\n\nPon el temporizador en 1, 3, 5 o 10 minutos y ajusta el ritmo a tu gusto. Prueba tonos continuos, pulsos binaurales o ruido rosa. Si prefieres cerrar los ojos, puedes seguir los cambios con sonidos breves o vibraciones ligeras. Mantén la pantalla encendida durante la práctica, elige el modo claro u oscuro y revisa cuántas sesiones y minutos llevas en tu celular.\n\nRespiración y salud\nLa app no es un dispositivo médico y no diagnostica, trata ni previene ninguna enfermedad. Cada persona puede tener una experiencia distinta. Consulta a un profesional de la salud calificado antes de comenzar una práctica de respiración, en especial si tienes una condición respiratoria o cardiovascular o si estás embarazada.\n\nPrivacidad en iOS\nLa app de iOS no recopila datos de análisis de uso ni rastrea tu actividad en apps o sitios web de otras compañías. Úsala sin cuenta o inicia sesión con Apple o Google para sincronizar tus sesiones y la configuración. Aviso de privacidad de iOS: https://deepbreathingexercises.com/es/ios-privacy",
+    "keywords": "respirar,meditación,pausa activa,bienestar,estrés,concentración,descanso,temporizador",
+    "whatsNew": "Ahora puedes leer los textos de la app en más idiomas. Empieza una sesión guiada sin tener que iniciar sesión.",
+    "supportUrl": "https://deepbreathingexercises.com/es/support",
+    "marketingUrl": "https://deepbreathingexercises.com/es"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Respira con la esfera",
+      "accent": "esfera",
+      "subtitle": "Inhala, sostén el aire y exhala."
+    },
+    "02-mode-library-sheet": {
+      "title": "Elige entre siete técnicas",
+      "accent": "siete",
+      "subtitle": "Encuentra la respiración en caja, 4-7-8 y más."
+    },
+    "03-duration-selector": {
+      "title": "Date unos minutos",
+      "accent": "minutos",
+      "subtitle": "Escoge 1, 3, 5 o 10 minutos."
+    },
+    "04-speed-settings": {
+      "title": "Ajusta tu ritmo",
+      "accent": "ritmo",
+      "subtitle": "Cambia la velocidad a tu gusto."
+    },
+    "05-completion-summary": {
+      "title": "Revisa lo que llevas",
+      "accent": "llevas",
+      "subtitle": "Ve cuántas sesiones y minutos has hecho."
+    },
+    "06-dark-mode-session": {
+      "title": "Prueba el modo oscuro",
+      "accent": "modo oscuro",
+      "subtitle": "Sigue la esfera en una pantalla más oscura."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Respiración",
+    "shortDescription": "Guía tu respiración con una esfera, señales de audio y un ritmo ajustable.",
+    "fullDescription": "Haz un espacio en tu día para respirar con calma. Abre Deep Breathing en tu celular y sigue la esfera. Verás cuándo inhalar, sostener el aire y exhalar. No necesitas una cuenta para practicar.\n\nEscoge entre siete técnicas guiadas\n• Respiración en caja (4-4-4-4): inhala, sostén el aire, exhala y vuelve a sostener durante el mismo tiempo.\n• 4-7-8: alarga la exhalación cuando te prepares para dormir.\n• Respiración coherente: inhala y exhala con un ritmo lento y parejo.\n• Suspiro fisiológico: inhala dos veces y suelta el aire despacio.\n• Explora también la técnica ujjayi, la respiración abdominal y la respiración con labios fruncidos.\n\nPon el temporizador en 1, 3, 5 o 10 minutos y ajusta el ritmo a tu gusto. Prueba tonos continuos, pulsos binaurales o ruido rosa. Si prefieres cerrar los ojos, puedes seguir los cambios con sonidos breves o vibraciones ligeras. Mantén la pantalla encendida durante la práctica, elige el modo claro u oscuro y revisa cuántas sesiones y minutos llevas en tu celular.\n\nRespiración y salud\nLa app no es un dispositivo médico y no diagnostica, trata ni previene ninguna enfermedad. Cada persona puede tener una experiencia distinta. Consulta a un profesional de la salud calificado antes de comenzar una práctica de respiración, en especial si tienes una condición respiratoria o cardiovascular o si estás embarazada."
+  }
+}

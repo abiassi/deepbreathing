@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import AuthActions from '../auth/AuthActions';
 import { BREATHING_PATTERNS, ModeName } from './breathing-web/constants';
+import { useMobileLocale } from '../i18n/useMobileLocale';
 
 export interface CompletionSummaryData {
   sessionSeconds: number;
@@ -37,6 +38,7 @@ export default function CompletionSummary({
   safeAreaTop,
   onDismiss,
 }: Props) {
+  const { bcp47, formatPlural, modeInfo, tRuntime, tShell } = useMobileLocale();
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(isAuthenticated ? -18 : 16)).current;
   const insets = useSafeAreaInsets();
@@ -45,7 +47,8 @@ export default function CompletionSummary({
   const text = dark ? '#f5dfcc' : '#452b1d';
   const subtle = dark ? '#bf9b82' : '#8e6b53';
   const border = dark ? '#654638' : '#e5cbb7';
-  const modeColor = BREATHING_PATTERNS[data.sessionMode as ModeName]?.color ?? '#e36c4c';
+  const mode = Object.values(ModeName).find((name) => name === data.sessionMode);
+  const modeColor = mode ? BREATHING_PATTERNS[mode].color : '#e36c4c';
   const bannerCheckColor = (() => {
     const channels = modeColor.slice(1).match(/../g)?.map((value) => Number.parseInt(value, 16) / 255);
     if (!channels || channels.length !== 3) return '#fff';
@@ -93,28 +96,30 @@ export default function CompletionSummary({
   );
 
   const minutes = Math.floor(data.sessionSeconds / 60);
-  const sessionLabel = minutes < 1 ? `${data.sessionSeconds}s` : `${minutes} min`;
-  const durationLabel = `${Math.floor(data.sessionSeconds / 60)}:${String(data.sessionSeconds % 60).padStart(2, '0')}`;
+  const sessionLabel = minutes < 1
+    ? tShell('duration_seconds_short', { n: data.sessionSeconds })
+    : tShell('duration_minutes_short', { n: minutes });
+  const durationLabel = `${minutes}:${String(data.sessionSeconds % 60).padStart(2, '0')}`;
   const headline =
     data.sessionsCompleted != null && data.sessionsCompleted >= 2
-      ? `That's ${data.sessionsCompleted} sessions of calm, keep it?`
-      : 'Save your progress?';
+      ? formatPlural('sessions_keep_headline', data.sessionsCompleted)
+      : tShell('save_progress_question');
   const progressStats = [
     data.totalMinutes != null
-      ? `${Math.max(data.totalMinutes, 1)} ${Math.max(data.totalMinutes, 1) === 1 ? 'minute' : 'minutes'} of calm`
+      ? formatPlural('minutes_of_calm', Math.max(data.totalMinutes, 1))
       : null,
     data.sessionsCompleted != null && data.sessionsCompleted >= 2
-      ? `${data.sessionsCompleted} sessions`
+      ? formatPlural('sessions_count', data.sessionsCompleted)
       : null,
   ].filter(Boolean).join(' · ');
 
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(
       isAuthenticated
-        ? `Practice saved. ${sessionLabel} synced to your account.`
-        : `Session complete. ${headline}`,
+        ? tShell('practice_saved_announcement', { duration: sessionLabel })
+        : tShell('session_complete_announcement', { headline }),
     );
-  }, [headline, isAuthenticated, sessionLabel]);
+  }, [headline, isAuthenticated, sessionLabel, tShell]);
 
   if (isAuthenticated) {
     return (
@@ -135,14 +140,15 @@ export default function CompletionSummary({
       >
         <View style={[styles.bannerIcon, { backgroundColor: modeColor }]} accessible={false}><Text style={[styles.bannerCheck, { color: bannerCheckColor }]} accessible={false}>✓</Text></View>
         <View style={styles.bannerCopy}>
-          <Text style={[styles.bannerTitle, { color: text }]}>Practice saved</Text>
-          <Text style={[styles.bannerSubtitle, { color: subtle }]}>{sessionLabel} synced to your account</Text>
+          <Text style={[styles.bannerTitle, { color: text }]}>{tShell('practice_saved')}</Text>
+          <Text style={[styles.bannerSubtitle, { color: subtle }]}>{tShell('practice_synced', { duration: sessionLabel })}</Text>
         </View>
         <Pressable
           onPress={dismiss}
           accessibilityRole="button"
-          accessibilityLabel="Dismiss practice saved banner"
-          accessibilityHint="Double-tap to dismiss"
+          accessibilityLanguage={bcp47}
+          accessibilityLabel={tShell('practice_saved_dismiss')}
+          accessibilityHint={tShell('double_tap_dismiss')}
           onAccessibilityEscape={dismiss}
           style={styles.bannerDismiss}
         >
@@ -178,8 +184,9 @@ export default function CompletionSummary({
             style={styles.receiptClose}
             onPress={dismiss}
             accessibilityRole="button"
-            accessibilityLabel="Dismiss keep practice prompt"
-            accessibilityHint="Double-tap to dismiss"
+            accessibilityLanguage={bcp47}
+            accessibilityLabel={tShell('keep_practice_dismiss')}
+            accessibilityHint={tShell('double_tap_dismiss')}
             onAccessibilityEscape={dismiss}
           >
             <Text style={[styles.dismissX, { color: subtle }]} accessible={false}>×</Text>
@@ -189,15 +196,15 @@ export default function CompletionSummary({
               <SymbolView name="waveform.path.ecg" tintColor={modeColor} size={20} />
             </View>
             <View style={styles.sessionCopy}>
-              <Text style={[styles.eyebrow, { color: subtle }]}>✓ SESSION COMPLETE</Text>
-              <Text style={[styles.sessionMode, { color: text }]}>{data.sessionMode}</Text>
-              <Text style={[styles.sessionMeta, { color: subtle }]}>{durationLabel} · just now</Text>
+              <Text style={[styles.eyebrow, { color: subtle }]}>✓ {tShell('session_complete')}</Text>
+              <Text style={[styles.sessionMode, { color: text }]}>{mode ? modeInfo(mode).name : tRuntime('ui.mode')}</Text>
+              <Text style={[styles.sessionMeta, { color: subtle }]}>{tShell('session_meta', { duration: durationLabel, time: tShell('just_now') })}</Text>
             </View>
           </View>
           <Text style={[styles.receiptTitle, { color: text }]}>{headline}</Text>
           {progressStats ? <Text style={[styles.progressStats, { color: text }]}>{progressStats}</Text> : null}
           <Text style={[styles.receiptBody, { color: subtle }]}>
-            Saved on this device only. A free account keeps it, and every minute after, on any screen you pick up.
+            {tShell('practice_local_only')}
           </Text>
           <AuthActions theme={theme} />
         </Animated.View>
@@ -232,7 +239,7 @@ const styles = StyleSheet.create({
   sessionCard: { width: '100%', minHeight: 74, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center' },
   progressRing: { width: 46, height: 46, borderRadius: 23, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   sessionCopy: { flex: 1, minWidth: 0, marginLeft: 13 },
-  eyebrow: { fontSize: 10, letterSpacing: 1.2, fontWeight: '800' },
+  eyebrow: { fontSize: 10, letterSpacing: 1.2, fontWeight: '800', textTransform: 'uppercase' },
   sessionMode: { fontSize: 15, lineHeight: 20, fontWeight: '700', marginTop: 2 },
   sessionMeta: { fontSize: 12, marginTop: 2, fontVariant: ['tabular-nums'] },
   receiptTitle: { width: '100%', fontSize: 24, lineHeight: 29, fontWeight: '700', marginTop: 20, letterSpacing: -0.35 },
