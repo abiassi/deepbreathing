@@ -35,6 +35,104 @@ interface AppStorePreviewClientProps {
 // Extruded 3D titanium shell slices (in CSS px along -Z). Identical border-radius across
 // every slice extrudes curved corners cleanly in CSS 3D without square-edge gaps.
 const CHASSIS_DEPTH_SLICES = Array.from({ length: 16 }, (_, index) => index + 1);
+const HEADER_SAFE_TOP = 32;
+const HEADER_SAFE_SIDE = 28;
+const HEADER_BEZEL_GAP = 18;
+const MAX_HEADLINE_LINES = 2;
+const MAX_SUBTITLE_LINES = 2;
+
+function countRenderedLines(element: HTMLElement): number {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const tops: number[] = [];
+  for (const rect of range.getClientRects()) {
+    if (rect.width < 0.5 || rect.height < 0.5) continue;
+    if (!tops.some((top) => Math.abs(top - rect.top) < 4)) {
+      tops.push(rect.top);
+    }
+  }
+  return Math.max(1, tops.length);
+}
+
+function hasHorizontalOverflow(element: HTMLElement, container: HTMLElement): boolean {
+  const bounds = container.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  for (const rect of range.getClientRects()) {
+    if (rect.width < 0.5 || rect.height < 0.5) continue;
+    if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1) {
+      return true;
+    }
+  }
+  return element.scrollWidth > container.clientWidth + 1;
+}
+
+function fitHeaderTypography({
+  stage,
+  header,
+  title,
+  subtitle,
+  device,
+  isJapanese,
+}: {
+  stage: HTMLElement;
+  header: HTMLElement;
+  title: HTMLElement;
+  subtitle: HTMLElement;
+  device: HTMLElement;
+  isJapanese: boolean;
+}) {
+  const stageRect = stage.getBoundingClientRect();
+  const scale = stageRect.width > 0 ? stageRect.width / APPSTORE_STAGE_WIDTH : 1;
+  const deviceTopLogical = (device.getBoundingClientRect().top - stageRect.top) / scale;
+  const maxBottomLogical = Math.max(120, deviceTopLogical - HEADER_BEZEL_GAP);
+  const availableHeight = Math.max(84, maxBottomLogical - HEADER_SAFE_TOP);
+
+  const maxTitleSize = isJapanese ? 38 : 44;
+  const minTitleSize = isJapanese ? 22 : 24;
+  const maxSubtitleSize = isJapanese ? 14.5 : 15.5;
+  const minSubtitleSize = 12;
+
+  let chosenTitle = minTitleSize;
+  let chosenSubtitle = minSubtitleSize;
+  let fitted = false;
+
+  for (let subSize = maxSubtitleSize; subSize >= minSubtitleSize && !fitted; subSize -= 0.5) {
+    subtitle.style.fontSize = `${subSize}px`;
+    if (
+      countRenderedLines(subtitle) > MAX_SUBTITLE_LINES ||
+      hasHorizontalOverflow(subtitle, header)
+    ) {
+      continue;
+    }
+
+    for (let titleSize = maxTitleSize; titleSize >= minTitleSize; titleSize -= 0.5) {
+      title.style.fontSize = `${titleSize}px`;
+      const lines = countRenderedLines(title);
+      const overflowsX = hasHorizontalOverflow(title, header);
+      const headerHeightLogical = header.getBoundingClientRect().height / scale;
+
+      if (lines <= MAX_HEADLINE_LINES && !overflowsX && headerHeightLogical <= availableHeight) {
+        chosenTitle = titleSize;
+        chosenSubtitle = subSize;
+        fitted = true;
+        break;
+      }
+    }
+  }
+
+  title.style.fontSize = `${chosenTitle}px`;
+  subtitle.style.fontSize = `${chosenSubtitle}px`;
+
+  // Center the fitted headline + subtitle vertically inside the safe zone above the phone bezel.
+  const finalHeightLogical = header.getBoundingClientRect().height / scale;
+  const slack = Math.max(0, availableHeight - finalHeightLogical);
+  const centeredTop = Math.round(HEADER_SAFE_TOP + slack * 0.48);
+  header.style.top = `${centeredTop}px`;
+  header.dataset.headlineLines = String(countRenderedLines(title));
+  header.dataset.titleSize = String(chosenTitle);
+  header.dataset.subtitleSize = String(chosenSubtitle);
+}
 
 function renderHeadlineParts(title: string, accent: string) {
   if (!accent || !title.includes(accent)) {
@@ -80,7 +178,48 @@ function CaptureCard({
     ? getDarkAccentColor()
     : `color-mix(in srgb, ${modeColor} 76%, #291c14)`;
   const parts = renderHeadlineParts(title, accent);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const deviceRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const runFit = () => {
+      if (
+        !stageRef.current ||
+        !headerRef.current ||
+        !titleRef.current ||
+        !subtitleRef.current ||
+        !deviceRef.current
+      ) {
+        return;
+      }
+      fitHeaderTypography({
+        stage: stageRef.current,
+        header: headerRef.current,
+        title: titleRef.current,
+        subtitle: subtitleRef.current,
+        device: deviceRef.current,
+        isJapanese,
+      });
+    };
+
+    runFit();
+    let cancelled = false;
+    const onRefit = () => {
+      if (!cancelled) runFit();
+    };
+    window.addEventListener("appstore-preview:refit", onRefit);
+    void document.fonts?.ready.then(() => {
+      if (!cancelled) runFit();
+    });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("appstore-preview:refit", onRefit);
+    };
+  }, [isJapanese, locale, shot.id, subtitle, title]);
 
   useEffect(() => {
     if (!fullScreen) return;
@@ -156,6 +295,7 @@ function CaptureCard({
 
   return (
     <div
+      ref={stageRef}
       data-appstore-stage={shot.id}
       data-theme={shot.theme}
       lang={locale}
@@ -178,25 +318,27 @@ function CaptureCard({
       />
 
       <header
+        ref={headerRef}
         data-appstore-header
         style={{
           position: "absolute",
           zIndex: 3,
-          top: "38px",
-          left: "22px",
-          right: "22px",
+          top: `${HEADER_SAFE_TOP}px`,
+          left: `${HEADER_SAFE_SIDE}px`,
+          right: `${HEADER_SAFE_SIDE}px`,
           textAlign: "center",
         }}
       >
         <h1
+          ref={titleRef}
           data-appstore-title
           style={{
             margin: 0,
             color: inkColor,
-            fontSize: isJapanese ? "25.5px" : "28.5px",
+            fontSize: isJapanese ? "38px" : "44px",
             fontWeight: 700,
-            letterSpacing: isJapanese ? "-0.015em" : "-0.04em",
-            lineHeight: isJapanese ? 1.16 : 1.07,
+            letterSpacing: isJapanese ? "-0.015em" : "-0.038em",
+            lineHeight: isJapanese ? 1.14 : 1.05,
             wordBreak: isJapanese ? "keep-all" : "normal",
             textWrap: "balance",
           }}
@@ -208,13 +350,15 @@ function CaptureCard({
           {parts.after}
         </h1>
         <p
+          ref={subtitleRef}
+          data-appstore-subtitle
           style={{
-            margin: "9px auto 0",
+            margin: "10px auto 0",
             color: mutedColor,
-            fontSize: "11px",
+            fontSize: isJapanese ? "14.5px" : "15.5px",
             fontWeight: 500,
-            letterSpacing: "-0.015em",
-            lineHeight: 1.28,
+            letterSpacing: "-0.012em",
+            lineHeight: 1.25,
             textWrap: "balance",
           }}
         >
@@ -251,6 +395,7 @@ function CaptureCard({
         }}
       >
         <div
+          ref={deviceRef}
           data-appstore-device
           style={{
             position: "absolute",

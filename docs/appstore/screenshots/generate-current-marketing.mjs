@@ -145,6 +145,9 @@ async function captureShot(browser, { baseUrl, locale, shot, fontCss, outputPath
 
     await page.evaluate(async () => {
       await document.fonts.ready;
+      window.dispatchEvent(new Event("appstore-preview:refit"));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+
       const header = document.querySelector("[data-appstore-header]");
       const title = document.querySelector("[data-appstore-title]");
       const device = document.querySelector("[data-appstore-device]");
@@ -154,18 +157,25 @@ async function captureShot(browser, { baseUrl, locale, shot, fontCss, outputPath
 
       const range = document.createRange();
       range.selectNodeContents(title);
-      const fits = () => {
-        const area = header.getBoundingClientRect();
-        return (
-          area.bottom + 16 <= device.getBoundingClientRect().top &&
-          [...range.getClientRects()].every(({ left, right }) => left >= area.left - 1 && right <= area.right + 1)
-        );
-      };
-
-      for (let size = parseFloat(getComputedStyle(title).fontSize); size > 18 && !fits(); size -= 0.75) {
-        title.style.fontSize = `${size - 0.75}px`;
+      const area = header.getBoundingClientRect();
+      const deviceRect = device.getBoundingClientRect();
+      const lineTops = [];
+      for (const rect of range.getClientRects()) {
+        if (rect.width < 0.5 || rect.height < 0.5) continue;
+        if (rect.left < area.left - 1 || rect.right > area.right + 1) {
+          throw new Error("Headline overflows horizontal safe margins.");
+        }
+        if (!lineTops.some((top) => Math.abs(top - rect.top) < 4)) {
+          lineTops.push(rect.top);
+        }
       }
-      if (!fits()) {
+      if (lineTops.length > 2) {
+        throw new Error(`Headline wrapped to ${lineTops.length} lines (max 2).`);
+      }
+      if (area.top < 28) {
+        throw new Error("Caption violates top safe margin.");
+      }
+      if (area.bottom + 14 > deviceRect.top) {
         throw new Error("Caption does not fit above the phone bezel.");
       }
 
