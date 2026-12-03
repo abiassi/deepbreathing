@@ -316,3 +316,36 @@ input:focus-visible {
   outline: 3px solid hsl(var(--ring));
   outline-offset: 3px;
 }
+
+.settings-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-padding-top: 96px;
+}
+
+.settings-scroll-native {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.settings-scroll-native::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.settings-header {
+  background-color: hsl(var(--background) / 0.96);
+  backdrop-filter: blur(18px);
+}
+
+.settings-header-fade {
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--background) / 0.96) 0%,
+    hsl(var(--background) / 0.72) 38%,
+    hsl(var(--background) / 0.25) 72%,
+    hsl(var(--background) / 0) 100%
+  );
+}

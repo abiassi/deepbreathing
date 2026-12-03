@@ -1116,6 +1116,8 @@ export default function HomeScreen() {
               contentInsetAdjustmentBehavior: 'never',
               automaticallyAdjustContentInsets: false,
               automaticallyAdjustsScrollIndicatorInsets: false,
+              showsVerticalScrollIndicator: false,
+              showsHorizontalScrollIndicator: false,
               contentInset: { top: 0, right: 0, bottom: 0, left: 0 },
             }}
             locale={locale}

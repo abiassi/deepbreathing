@@ -2385,28 +2385,47 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           aria-labelledby="breathing-settings-title"
           tabIndex={-1}
           data-settings-dialog
-          className="fixed inset-0 z-50 flex flex-col bg-background text-foreground"
-          style={{
-            paddingTop: safeAreaInsets.top + 20,
-            paddingBottom: safeAreaInsets.bottom + 16,
-            paddingLeft: safeAreaInsets.left + 24,
-            paddingRight: safeAreaInsets.right + 24,
-          }}
+          className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-background text-foreground"
         >
-            <div className="mb-6 flex items-start justify-between">
-              <h2 id="breathing-settings-title" className="text-xl font-semibold text-card-foreground">{t('ui.settings')}</h2>
+          <div
+            data-settings-scroll
+            className={`settings-scroll flex-1 min-h-0 overflow-y-auto${isNativeApp ? ' settings-scroll-native' : ''}`}
+          >
+            <div
+              data-settings-header
+              className="settings-header sticky top-0 z-20 flex items-center justify-between gap-3"
+              style={{
+                paddingTop: safeAreaInsets.top + 16,
+                paddingBottom: 12,
+                paddingLeft: safeAreaInsets.left + 24,
+                paddingRight: safeAreaInsets.right + 24,
+              }}
+            >
+              <h2 id="breathing-settings-title" className="min-w-0 text-xl font-semibold text-card-foreground">{t('ui.settings')}</h2>
               <button
                 ref={settingsCloseRef}
                 onClick={() => setControlsOpen(false)}
                 type="button"
-                className="inline-flex items-center justify-center rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors"
+                className="inline-flex shrink-0 items-center justify-center rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors"
                 style={{ minWidth: 44, minHeight: 44 }}
                 aria-label={t('ui.close_settings')}
               >
                 <X size={20} />
               </button>
+              <div
+                aria-hidden="true"
+                className="settings-header-fade pointer-events-none absolute inset-x-0 top-full"
+              />
             </div>
-            <div className="flex-1 space-y-6 overflow-y-auto pb-12 min-h-0">
+            <div
+              className="space-y-6"
+              style={{
+                paddingTop: 22,
+                paddingBottom: safeAreaInsets.bottom + 40,
+                paddingLeft: safeAreaInsets.left + 24,
+                paddingRight: safeAreaInsets.right + 24,
+              }}
+            >
               <div className="flex flex-col gap-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
                 <div>
                   <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{t('ui.session')}</p>
@@ -2485,6 +2504,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                 </p>
               </div>
             </div>
+          </div>
         </div>
       )}
     </div>
