@@ -10,6 +10,7 @@ import {
   Animated,
   AccessibilityInfo,
   AppState,
+  Easing,
   Linking,
   Pressable,
   StyleSheet,
@@ -21,11 +22,13 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
 import BreathingExperienceDom from '../components/breathing-web/BreathingExperience.dom';
+import { parsePersistedJson } from '../breathing/persist-seed';
 import {
   beginMirrorOwnerTransition,
   loadPersistedSnapshot,
@@ -46,6 +49,12 @@ import { useNativeSoundscape } from '../breathing/native-soundscape';
 import CompletionSummary, { type CompletionSummaryData } from '../components/CompletionSummary';
 import ModeLibrarySheet from '../components/ModeLibrarySheet';
 import { BREATHING_PATTERNS, ModeName } from '../components/breathing-web/constants';
+import {
+  LAUNCH_CURVES,
+  LAUNCH_TIMING,
+  remainingLaunchDelayMs,
+  scaleLaunchMs,
+} from '../components/breathing-web/launch-choreography';
 import { BreathingPhase } from '../components/breathing-web/types';
 import type { BreathingMode, SessionEndReason } from '@resonance/domain';
 import { randomUUID } from 'expo-crypto';
@@ -101,6 +110,64 @@ const firePhaseHaptic = (phase: unknown) => {
 const toBreathingAppState = (status: typeof AppState.currentState): 'active' | 'background' =>
   status === 'active' ? 'active' : 'background';
 
+const MODE_VALUES = Object.values(ModeName) as ModeName[];
+
+const LEGACY_MODE_ALIASES: Record<string, ModeName> = {
+  box: ModeName.Box,
+  boxbreathing: ModeName.Box,
+  relax: ModeName.Relax,
+  '478': ModeName.Relax,
+  '478relax': ModeName.Relax,
+  coherent: ModeName.Coherent,
+  coherentbreathing: ModeName.Coherent,
+  sigh: ModeName.Sigh,
+  physiologicalsigh: ModeName.Sigh,
+  wimhof: ModeName.WimHof,
+  wimhofbreathing: ModeName.WimHof,
+  pursedlip: ModeName.PursedLip,
+  pursedlipbreathing: ModeName.PursedLip,
+  nadishodhana: ModeName.NadiShodhana,
+  ujjayi: ModeName.Ujjayi,
+  belly: ModeName.Belly,
+  bellybreathing: ModeName.Belly,
+  buteyko: ModeName.Buteyko,
+  tummo: ModeName.Tummo,
+  breathoffire: ModeName.BreathOfFire,
+};
+
+function resolvePersistedMode(raw: unknown): ModeName | null {
+  if (typeof raw !== 'string') return null;
+  if (MODE_VALUES.includes(raw as ModeName)) return raw as ModeName;
+  const normalized = raw.trim().toLowerCase().replace(/[\s_-]+/g, '');
+  return LEGACY_MODE_ALIASES[normalized] ?? null;
+}
+
+function normalizeHexColor(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (/^#[0-9a-f]{6}$/i.test(trimmed)) return trimmed;
+  if (/^#[0-9a-f]{3}$/i.test(trimmed)) {
+    return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`;
+  }
+  return null;
+}
+
+function resolveSnapshotAppearance(snapshot: ResonancePersistedSnapshot): {
+  mode: ModeName | null;
+  tintColor: string | null;
+} {
+  const parsed = parsePersistedJson(snapshot[RESONANCE_STORAGE_KEYS.SETTINGS]);
+  if (!parsed) return { mode: null, tintColor: null };
+  const mode = resolvePersistedMode(
+    parsed.mode ?? parsed.selectedMode ?? parsed.pattern,
+  );
+  const persistedColor = normalizeHexColor(parsed.color ?? parsed.themeColor);
+  return {
+    mode,
+    tintColor: persistedColor ?? (mode ? BREATHING_PATTERNS[mode].color : null),
+  };
+}
+
 function blendHex(base: string, tint: string, amount: number) {
   const channel = (hex: string, offset: number) => Number.parseInt(hex.slice(offset, offset + 2), 16);
   const mixed = [1, 3, 5].map((offset) =>
@@ -115,7 +182,7 @@ export default function HomeScreen() {
   const { data: authSession } = useSession();
   const colorScheme = useColorScheme();
   const { fontScale } = useWindowDimensions();
-  const theme: 'light' | 'dark' = colorScheme === 'light' ? 'light' : 'dark';
+  const theme: 'light' | 'dark' = colorScheme === 'dark' ? 'dark' : 'light';
   const [experienceTheme, setExperienceTheme] = useState<'light' | 'dark'>(theme);
   const { locale, bcp47, override, ready, setOverride, tShell } = useMobileLocale();
   const safeAreaInsets = useSafeAreaInsets();
@@ -148,7 +215,15 @@ export default function HomeScreen() {
     setDomOwnerGeneration(generation);
   }, []);
   const edgeGlowOpacity = useRef(new Animated.Value(0)).current;
-  const accountButtonOpacity = useRef(new Animated.Value(1)).current;
+  const accountButtonOpacity = useRef(new Animated.Value(0)).current;
+  const launchBackdropOpacity = useRef(new Animated.Value(1)).current;
+  const initialChromeSettledRef = useRef(false);
+  const splashHiddenRef = useRef(false);
+  const launchT0Ref = useRef<number | null>(null);
+  const launchSnappedRef = useRef(false);
+  const launchReadyFallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const topChromeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const modesTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const {
     onAppState,
     onAudioState,
@@ -202,10 +277,22 @@ export default function HomeScreen() {
   // overlays (mode drawer, account button) hide so they don't float above it.
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // Keep the native-to-WebView handoff visually identical to the launch screen.
-  // The DOM experience emits page_viewed_breathing once its client has mounted;
-  // until then, show the light loader instead of briefly exposing the host theme.
+  // Keep the native-to-WebView handoff seamless on one shared launch t0 clock.
+  // The DOM experience emits native_launch_ready on its first painted frame (with
+  // page_viewed_breathing as a fallback), then native dissolves its identical
+  // plain backdrop and schedules native chrome from t0.
   const [experienceReady, setExperienceReady] = useState(false);
+  const experienceReadyRef = useRef(false);
+  experienceReadyRef.current = experienceReady;
+  const [launchBackdropDone, setLaunchBackdropDone] = useState(false);
+  const launchBackdropDoneRef = useRef(false);
+  launchBackdropDoneRef.current = launchBackdropDone;
+  const [topChromeRevealed, setTopChromeRevealed] = useState(false);
+  const topChromeRevealedRef = useRef(false);
+  topChromeRevealedRef.current = topChromeRevealed;
+  const [modesRevealed, setModesRevealed] = useState(false);
+  const modesRevealedRef = useRef(false);
+  modesRevealedRef.current = modesRevealed;
   const [reduceMotion, setReduceMotion] = useState(false);
 
   // Analytics is opt-in. `undefined` means the persisted choice is still
@@ -217,6 +304,7 @@ export default function HomeScreen() {
   const [privacyChoicesOpen, setPrivacyChoicesOpen] = useState(false);
 
   const [activeModeName, setActiveModeName] = useState<string | null>(null);
+  const [launchTintColor, setLaunchTintColor] = useState<string | null>(null);
 
   const confirmAccountDeletion = useCallback(
     async (token: string) => {
@@ -301,6 +389,115 @@ export default function HomeScreen() {
   }, [appState, onAppState]);
 
   useEffect(() => {
+    if (!experienceReady) {
+      setExperienceTheme(theme);
+    }
+  }, [experienceReady, theme]);
+
+  useEffect(() => {
+    if (!experienceReadyRef.current && launchReadyFallbackTimerRef.current) {
+      clearTimeout(launchReadyFallbackTimerRef.current);
+      launchReadyFallbackTimerRef.current = null;
+    }
+  }, [snapshotVersion]);
+
+  useEffect(() => {
+    return () => {
+      if (launchReadyFallbackTimerRef.current) {
+        clearTimeout(launchReadyFallbackTimerRef.current);
+        launchReadyFallbackTimerRef.current = null;
+      }
+      if (topChromeTimerRef.current) {
+        clearTimeout(topChromeTimerRef.current);
+        topChromeTimerRef.current = null;
+      }
+      if (modesTimerRef.current) {
+        clearTimeout(modesTimerRef.current);
+        modesTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const hideNativeSplash = useCallback(() => {
+    if (splashHiddenRef.current) return;
+    splashHiddenRef.current = true;
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!snapshotReady || !ready || splashHiddenRef.current) return;
+    const frameId = requestAnimationFrame(() => {
+      hideNativeSplash();
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [hideNativeSplash, ready, snapshotReady]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      hideNativeSplash();
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [hideNativeSplash]);
+
+  useEffect(() => {
+    if (!experienceReady) return;
+    if (reduceMotion) {
+      launchBackdropOpacity.setValue(0);
+      setLaunchBackdropDone(true);
+      if (!topChromeRevealedRef.current) {
+        topChromeRevealedRef.current = true;
+        setTopChromeRevealed(true);
+      }
+      if (!modesRevealedRef.current) {
+        modesRevealedRef.current = true;
+        setModesRevealed(true);
+      }
+      return;
+    }
+
+    let backdropAnim: Animated.CompositeAnimation | null = null;
+    if (!launchBackdropDoneRef.current) {
+      backdropAnim = Animated.timing(launchBackdropOpacity, {
+        toValue: 0,
+        duration: scaleLaunchMs(LAUNCH_TIMING.BACKDROP_DISSOLVE_MS),
+        easing: Easing.linear,
+        useNativeDriver: true,
+      });
+      backdropAnim.start(({ finished }) => {
+        if (finished) setLaunchBackdropDone(true);
+      });
+    }
+
+    if (!topChromeRevealedRef.current) {
+      topChromeTimerRef.current = setTimeout(() => {
+        topChromeTimerRef.current = null;
+        topChromeRevealedRef.current = true;
+        setTopChromeRevealed(true);
+      }, remainingLaunchDelayMs(launchT0Ref.current, LAUNCH_TIMING.CHROME_TOP_DELAY_MS));
+    }
+
+    if (!modesRevealedRef.current) {
+      modesTimerRef.current = setTimeout(() => {
+        modesTimerRef.current = null;
+        modesRevealedRef.current = true;
+        setModesRevealed(true);
+      }, remainingLaunchDelayMs(launchT0Ref.current, LAUNCH_TIMING.CHROME_MODES_DELAY_MS));
+    }
+
+    return () => {
+      backdropAnim?.stop();
+      if (topChromeTimerRef.current) {
+        clearTimeout(topChromeTimerRef.current);
+        topChromeTimerRef.current = null;
+      }
+      if (modesTimerRef.current) {
+        clearTimeout(modesTimerRef.current);
+        modesTimerRef.current = null;
+      }
+    };
+  }, [experienceReady, launchBackdropOpacity, reduceMotion]);
+
+  useEffect(() => {
     Animated.timing(edgeGlowOpacity, {
       toValue: isSessionRunning ? 0.18 : 0,
       duration: 420,
@@ -308,16 +505,44 @@ export default function HomeScreen() {
     }).start();
   }, [edgeGlowOpacity, isSessionRunning]);
 
-  // Native overlays fade instead of popping out when a session starts or the
-  // full-page settings covers the screen (matches the webview's own fades).
-  const overlaysVisible = experienceReady && !isSessionRunning && !settingsOpen;
+  // Native chrome enters on opacity only from the shared launch t0 clock, then
+  // fades smoothly when a session starts or the full-page settings covers the screen.
+  const topChromeVisible =
+    experienceReady && topChromeRevealed && !isSessionRunning && !settingsOpen;
   useEffect(() => {
-    Animated.timing(accountButtonOpacity, {
-      toValue: overlaysVisible ? 1 : 0,
+    if (!initialChromeSettledRef.current) {
+      if (!topChromeVisible) return;
+      initialChromeSettledRef.current = true;
+      if (launchSnappedRef.current) {
+        accountButtonOpacity.setValue(1);
+        return;
+      }
+      const anim = Animated.timing(accountButtonOpacity, {
+        toValue: 1,
+        duration: scaleLaunchMs(
+          reduceMotion
+            ? LAUNCH_TIMING.REDUCED_MOTION_FADE_MS
+            : LAUNCH_TIMING.CHROME_DURATION_MS,
+        ),
+        easing: Easing.bezier(...LAUNCH_CURVES.CHROME_FADE),
+        useNativeDriver: true,
+      });
+      anim.start();
+      return () => anim.stop();
+    }
+
+    if (reduceMotion) {
+      accountButtonOpacity.setValue(topChromeVisible ? 1 : 0);
+      return;
+    }
+    const anim = Animated.timing(accountButtonOpacity, {
+      toValue: topChromeVisible ? 1 : 0,
       duration: 420,
       useNativeDriver: true,
-    }).start();
-  }, [accountButtonOpacity, overlaysVisible]);
+    });
+    anim.start();
+    return () => anim.stop();
+  }, [accountButtonOpacity, reduceMotion, topChromeVisible]);
 
   // Load analytics choice before any event can be forwarded. The GA4 module
   // also fails closed, so this remains safe if storage is unavailable.
@@ -362,27 +587,29 @@ export default function HomeScreen() {
       if (transitionToken !== ownerTransitionTokenRef.current) return;
       const snapshot = await loadPersistedSnapshot();
       if (transitionToken !== ownerTransitionTokenRef.current) return;
+      const { mode, tintColor } = resolveSnapshotAppearance(snapshot);
       setPersistedSnapshot(snapshot);
+      if (mode) setActiveModeName(mode);
+      if (tintColor) setLaunchTintColor(tintColor);
       commitDomOwnerGeneration(transitionGeneration, { kind: 'guest', id: guestId });
       setSnapshotReady(true);
-      // Snapshot values are encodeURIComponent-encoded (see resonance-mirror.ts).
-      const rawSettings = snapshot[RESONANCE_STORAGE_KEYS.SETTINGS];
-      if (rawSettings) {
-        try {
-          const parsed = JSON.parse(decodeURIComponent(rawSettings)) as Record<string, unknown>;
-          if (typeof parsed.mode === 'string') setActiveModeName(parsed.mode);
-        } catch {
-        }
-      }
     }).catch(() => {
       if (transitionToken !== ownerTransitionTokenRef.current) return;
       // A storage failure must not block the breathing surface; the existing
       // mirror loader remains best-effort and will supply an empty snapshot.
-      void Promise.all([loadPersistedSnapshot(), getOrCreateGuestId()]).then(([snapshot, guestId]) => {
+      void Promise.all([
+        loadPersistedSnapshot().catch(() => ({} as ResonancePersistedSnapshot)),
+        getOrCreateGuestId().catch(() => null),
+      ]).then(([snapshot, guestId]) => {
         if (transitionToken !== ownerTransitionTokenRef.current) return;
-        guestIdRef.current = guestId;
-        commitDomOwnerGeneration(transitionGeneration, { kind: 'guest', id: guestId });
+        const { mode, tintColor } = resolveSnapshotAppearance(snapshot);
+        if (guestId) {
+          guestIdRef.current = guestId;
+          commitDomOwnerGeneration(transitionGeneration, { kind: 'guest', id: guestId });
+        }
         setPersistedSnapshot(snapshot);
+        setActiveModeName(mode);
+        setLaunchTintColor(tintColor);
         setSnapshotReady(true);
       });
     });
@@ -422,7 +649,10 @@ export default function HomeScreen() {
           const snapshot = await loadPersistedSnapshot();
           if (transitionToken !== ownerTransitionTokenRef.current) return;
           if (isSessionRunningRef.current) return;
+          const { mode, tintColor } = resolveSnapshotAppearance(snapshot);
           setPersistedSnapshot(snapshot);
+          setActiveModeName(mode);
+          setLaunchTintColor(tintColor);
           commitDomOwnerGeneration(transitionGeneration, { kind: 'guest', id: guestId });
           setSnapshotReady(true);
           setSnapshotVersion((version) => version + 1);
@@ -470,7 +700,10 @@ export default function HomeScreen() {
         // account's settings visible.
         const isolatedSnapshot = await loadPersistedSnapshot();
         if (transitionToken !== ownerTransitionTokenRef.current) return false;
+        const { mode, tintColor } = resolveSnapshotAppearance(isolatedSnapshot);
         setPersistedSnapshot(isolatedSnapshot);
+        setActiveModeName(mode);
+        setLaunchTintColor(tintColor);
         setSnapshotReady(true);
         if (!isSessionRunningRef.current) {
           commitDomOwnerGeneration(transitionGeneration, { kind: 'account', id: userId });
@@ -483,7 +716,10 @@ export default function HomeScreen() {
         if (transitionToken !== ownerTransitionTokenRef.current || isSessionRunningRef.current) return;
         const snapshot = await loadPersistedSnapshot();
         if (transitionToken !== ownerTransitionTokenRef.current) return;
+        const { mode, tintColor } = resolveSnapshotAppearance(snapshot);
         setPersistedSnapshot(snapshot);
+        setActiveModeName(mode);
+        setLaunchTintColor(tintColor);
         commitDomOwnerGeneration(transitionGeneration, { kind: 'account', id: userId });
         setSnapshotVersion((version) => version + 1);
         setSnapshotReady(true);
@@ -581,8 +817,69 @@ export default function HomeScreen() {
     ) {
       return;
     }
-    if (name === 'page_viewed_breathing') {
+    if (name === 'native_launch_ready') {
+      if (!eventOwnerGenerationAccepted) return;
+      const t0 =
+        typeof params?.t0 === 'number' && Number.isFinite(params.t0)
+          ? params.t0
+          : Date.now();
+      if (launchT0Ref.current === null) {
+        launchT0Ref.current = t0;
+      }
+      if (launchReadyFallbackTimerRef.current) {
+        clearTimeout(launchReadyFallbackTimerRef.current);
+        launchReadyFallbackTimerRef.current = null;
+      }
       setExperienceReady(true);
+      return;
+    }
+    if (name === 'native_launch_settled') {
+      if (!eventOwnerGenerationAccepted) return;
+      if (launchReadyFallbackTimerRef.current) {
+        clearTimeout(launchReadyFallbackTimerRef.current);
+        launchReadyFallbackTimerRef.current = null;
+      }
+      if (topChromeTimerRef.current) {
+        clearTimeout(topChromeTimerRef.current);
+        topChromeTimerRef.current = null;
+      }
+      if (modesTimerRef.current) {
+        clearTimeout(modesTimerRef.current);
+        modesTimerRef.current = null;
+      }
+      if (launchT0Ref.current === null) {
+        launchT0Ref.current = Date.now();
+      }
+      launchBackdropOpacity.stopAnimation();
+      launchBackdropOpacity.setValue(0);
+      setLaunchBackdropDone(true);
+      if (!experienceReadyRef.current) {
+        setExperienceReady(true);
+      }
+      launchSnappedRef.current = true;
+      if (!topChromeRevealedRef.current) {
+        topChromeRevealedRef.current = true;
+        setTopChromeRevealed(true);
+      } else if (!isSessionRunningRef.current) {
+        accountButtonOpacity.stopAnimation();
+        accountButtonOpacity.setValue(1);
+      }
+      if (!modesRevealedRef.current) {
+        modesRevealedRef.current = true;
+        setModesRevealed(true);
+      }
+      return;
+    }
+    if (name === 'page_viewed_breathing') {
+      if (!experienceReadyRef.current && !launchReadyFallbackTimerRef.current) {
+        launchReadyFallbackTimerRef.current = setTimeout(() => {
+          launchReadyFallbackTimerRef.current = null;
+          if (launchT0Ref.current === null) {
+            launchT0Ref.current = Date.now();
+          }
+          setExperienceReady(true);
+        }, 500);
+      }
     }
     if (name === 'theme_change' && (params?.theme === 'light' || params?.theme === 'dark')) {
       setExperienceTheme(params.theme);
@@ -619,6 +916,9 @@ export default function HomeScreen() {
       // Derive session running state from keep_awake so the mode tab hides
       // while a session is active. active=true on start/resume, false on
       // pause/stop/complete — confirmed via BreathingExperience.tsx:422-424.
+      if (params?.active === true) {
+        initialChromeSettledRef.current = true;
+      }
       setIsSessionRunning(params?.active === true);
       try {
         if (params?.active) await activateKeepAwakeAsync(KEEP_AWAKE_TAG);
@@ -691,10 +991,21 @@ export default function HomeScreen() {
         eventOwnerGenerationAccepted &&
         eventOwnerMatchesAuth
       ) {
-        try {
-          const parsed = JSON.parse(value) as Record<string, unknown>;
-          if (typeof parsed.mode === 'string') {
+        const parsed = parsePersistedJson(value);
+        if (parsed) {
+          const resolvedMode = resolvePersistedMode(
+            parsed.mode ?? parsed.selectedMode ?? parsed.pattern,
+          );
+          if (resolvedMode) {
+            setActiveModeName(resolvedMode);
+          } else if (typeof parsed.mode === 'string') {
             setActiveModeName(parsed.mode);
+          }
+          const persistedColor = normalizeHexColor(parsed.color ?? parsed.themeColor);
+          if (persistedColor) {
+            setLaunchTintColor(persistedColor);
+          } else if (resolvedMode) {
+            setLaunchTintColor(BREATHING_PATTERNS[resolvedMode].color);
           }
           if (typeof parsed.speed === 'number') {
             onSpeedMultiplier(parsed.speed);
@@ -702,7 +1013,6 @@ export default function HomeScreen() {
           if (typeof parsed.binauralEnabled === 'boolean') {
             onBinauralEnabled(parsed.binauralEnabled);
           }
-        } catch {
         }
       }
       await mirrorPersist(params.key, value, eventOwnerGeneration);
@@ -723,9 +1033,11 @@ export default function HomeScreen() {
       fireGA4Event(name, params ?? {});
     }
   }, [
+    accountButtonOpacity,
     authSession?.user.id,
     edgeGlowOpacity,
     eventOwnerGeneration,
+    launchBackdropOpacity,
     onAudioState,
     onBinauralEnabled,
     onPhase,
@@ -736,18 +1048,16 @@ export default function HomeScreen() {
   // Match the native safe-area backdrop to the experience's --background token
   // (light: cream 32 72% 97%, dark: warm 20 34% 10%) so there's no black strip.
   const baseBackdrop = experienceTheme === 'light' ? '#fdf8f2' : '#221711';
-  const modeColor = BREATHING_PATTERNS[
-    (activeModeName as ModeName | null) ?? ModeName.Box
-  ]?.color ?? BREATHING_PATTERNS[ModeName.Box].color;
+  const resolvedActiveMode = resolvePersistedMode(activeModeName) ?? ModeName.Box;
+  const modeColor = launchTintColor ?? BREATHING_PATTERNS[resolvedActiveMode].color;
   const backdrop = isSessionRunning ? blendHex(baseBackdrop, modeColor, 0.16) : baseBackdrop;
-  const screenBackdrop = experienceReady ? backdrop : '#fdf8f2';
-  // The launch overlay is always light, even when the device is in dark mode.
-  // Keep the system indicators readable while the WebView theme is handed off,
-  // then follow the user's in-app theme once the experience is ready.
-  const statusBarStyle: 'light' | 'dark' =
-    !experienceReady || experienceTheme === 'light' ? 'dark' : 'light';
+  const screenBackdrop = backdrop;
+  const statusBarStyle: 'light' | 'dark' = experienceTheme === 'light' ? 'dark' : 'light';
   const analyticsConsentSheetVisible =
-    ready && USAGE_ANALYTICS_AVAILABLE && (analyticsConsent === null || privacyChoicesOpen);
+    ready &&
+    experienceReady &&
+    USAGE_ANALYTICS_AVAILABLE &&
+    (analyticsConsent === null || privacyChoicesOpen);
 
   const handleDismissSummary = useCallback(() => {
     setSummaryData(null);
@@ -786,6 +1096,7 @@ export default function HomeScreen() {
     // Update local checkmark immediately so the sheet reflects the choice
     // before the webview's next persist flush.
     setActiveModeName(mode);
+    setLaunchTintColor(BREATHING_PATTERNS[mode].color);
   }, [activeModeName]);
 
   return (
@@ -801,7 +1112,7 @@ export default function HomeScreen() {
           <BreathingExperienceDom
             key={snapshotVersion}
             dom={{
-              style: { flex: 1 },
+              style: { flex: 1, backgroundColor: baseBackdrop },
               contentInsetAdjustmentBehavior: 'never',
               automaticallyAdjustContentInsets: false,
               automaticallyAdjustsScrollIndicatorInsets: false,
@@ -824,15 +1135,15 @@ export default function HomeScreen() {
             onEvent={handleEvent}
           />
         ) : null}
-        {!experienceReady && (
-          <View pointerEvents="none" style={styles.launchLoader}>
-            <Image
-              source={require('../../assets/images/splash-icon.png')}
-              style={styles.launchLoaderOrb}
-              contentFit="contain"
-              alt=""
-            />
-          </View>
+        {!launchBackdropDone && (
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              StyleSheet.absoluteFill,
+              styles.launchBackdrop,
+              { backgroundColor: baseBackdrop, opacity: launchBackdropOpacity },
+            ]}
+          />
         )}
         {summaryData != null && (
           <CompletionSummary
@@ -844,13 +1155,16 @@ export default function HomeScreen() {
           />
         )}
         <Animated.View
-          pointerEvents={overlaysVisible ? 'auto' : 'none'}
+          pointerEvents={topChromeVisible ? 'auto' : 'none'}
           style={[
             styles.accountButtonWrap,
             // Mirror the webview header geometry (paddingTop: safeArea.top + 24,
             // horizontal inset 24) so this native button aligns with the
             // webview-rendered settings button in the opposite corner.
-            { top: safeAreaInsets.top + 24, opacity: accountButtonOpacity },
+            {
+              top: safeAreaInsets.top + 24,
+              opacity: accountButtonOpacity,
+            },
           ]}
         >
           <Pressable
@@ -858,7 +1172,7 @@ export default function HomeScreen() {
             accessibilityRole="button"
             accessibilityLanguage={bcp47}
             accessibilityLabel={tShell(authSession?.user ? 'account_open' : 'sign_in_to_sync')}
-            accessibilityElementsHidden={!overlaysVisible}
+            accessibilityElementsHidden={!topChromeVisible}
             style={[
               styles.accountButton,
               {
@@ -882,40 +1196,58 @@ export default function HomeScreen() {
             )}
           </Pressable>
         </Animated.View>
-        {USAGE_ANALYTICS_AVAILABLE && <View
-          pointerEvents={overlaysVisible ? 'auto' : 'none'}
-          style={[styles.privacyButtonWrap, { top: safeAreaInsets.top + 78 }]}
-        >
-          <Pressable
-            onPress={() => setPrivacyChoicesOpen(true)}
-            accessibilityRole="button"
-            accessibilityLanguage={bcp47}
-            accessibilityLabel={tShell('privacy_choices_open')}
-            accessibilityElementsHidden={!overlaysVisible}
+        {USAGE_ANALYTICS_AVAILABLE && (
+          <Animated.View
+            pointerEvents={topChromeVisible ? 'auto' : 'none'}
             style={[
-              styles.privacyButton,
+              styles.privacyButtonWrap,
               {
-                backgroundColor:
-                  experienceTheme === 'dark'
-                    ? 'rgba(49,31,24,0.78)'
-                    : 'rgba(255,249,243,0.82)',
-                borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
+                top: safeAreaInsets.top + 78,
+                opacity: accountButtonOpacity,
               },
             ]}
           >
-            <Text
+            <Pressable
+              onPress={() => setPrivacyChoicesOpen(true)}
+              accessibilityRole="button"
+              accessibilityLanguage={bcp47}
+              accessibilityLabel={tShell('privacy_choices_open')}
+              accessibilityElementsHidden={!topChromeVisible}
               style={[
-                styles.privacyButtonLabel,
-                { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
+                styles.privacyButton,
+                {
+                  backgroundColor:
+                    experienceTheme === 'dark'
+                      ? 'rgba(49,31,24,0.78)'
+                      : 'rgba(255,249,243,0.82)',
+                  borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
+                },
               ]}
             >
-              {tShell('privacy')}
-            </Text>
-          </Pressable>
-        </View>}
+              <Text
+                style={[
+                  styles.privacyButtonLabel,
+                  { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
+                ]}
+              >
+                {tShell('privacy')}
+              </Text>
+            </Pressable>
+          </Animated.View>
+        )}
         <ModeLibrarySheet
           theme={experienceTheme}
-          hidden={!overlaysVisible}
+          hidden={isSessionRunning || settingsOpen}
+          launchRevealed={experienceReady && modesRevealed}
+          launchFadeDurationMs={
+            launchSnappedRef.current
+              ? 0
+              : scaleLaunchMs(
+                  reduceMotion
+                    ? LAUNCH_TIMING.REDUCED_MOTION_FADE_MS
+                    : LAUNCH_TIMING.CHROME_DURATION_MS,
+                )
+          }
           activeModeName={activeModeName}
           onSelectMode={handleSelectMode}
         />
@@ -1000,18 +1332,9 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#000' },
   safeArea: { flex: 1 },
-  launchLoader: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
+  launchBackdrop: {
     zIndex: 200,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#fdf8f2',
   },
-  launchLoaderOrb: { width: 220, height: 220 },
   accountButtonWrap: {
     position: 'absolute',
     left: 24,

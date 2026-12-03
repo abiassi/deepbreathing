@@ -102,13 +102,13 @@ test("native account sheet exposes the public privacy policy", () => {
   assert.match(source, /tShell\('privacy_policy'\)/);
 });
 
-test("native status bar follows the light loader and in-app theme", () => {
+test("native status bar follows the active theme across launch and session", () => {
   const source = fs.readFileSync(
     path.join(ROOT, "apps/mobile/src/app/index.tsx"),
     "utf8"
   );
   assert.match(source, /import \{ StatusBar \} from 'expo-status-bar'/);
-  assert.match(source, /!experienceReady \|\| experienceTheme === 'light'/);
+  assert.match(source, /const statusBarStyle: 'light' \| 'dark' = experienceTheme === 'light' \? 'dark' : 'light'/);
   assert.match(source, /<StatusBar style=\{statusBarStyle\} animated \/>/);
 });
 

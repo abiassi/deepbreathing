@@ -723,6 +723,8 @@ async function applyStorageOwner(
   }
 
   if (owner.kind === 'guest') {
+    const shouldCaptureCurrentMirror = ownerMatches(previousOwner, owner);
+    if (shouldCaptureCurrentMirror) await captureMirrorIntoOwner(owner);
     const migration = await readGuestMigration();
     const state = await loadOwnerState(owner, {
       // Global mirror keys are legacy guest state only on a cold install. When

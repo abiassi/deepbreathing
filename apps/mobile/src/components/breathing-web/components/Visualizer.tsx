@@ -46,9 +46,10 @@ interface VisualizerProps {
   sessionProgress?: number | null;
   reduceMotion?: boolean;
   statusId?: string;
+  isNativeLaunch?: boolean;
 }
 
-const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress, reduceMotion = false, statusId }) => {
+const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress, reduceMotion = false, statusId, isNativeLaunch = false }) => {
   const { language, resolve } = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
   const japanese = language === 'ja';
   const blobScale = 0.6 + scale * 0.4;
@@ -107,18 +108,23 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
   return (
     <div className="group relative z-10 flex h-64 w-64 flex-col items-center justify-center sm:h-80 sm:w-80 md:h-96 md:w-96">
       <div
-        ref={ringRef}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-10 will-change-transform"
-        style={{ touchAction: 'none' }}
+        data-launch-orb-ring={isNativeLaunch ? '' : undefined}
+        className="pointer-events-none absolute inset-0 z-10"
       >
         <div
-          className="absolute inset-0 rounded-full border opacity-30"
-          style={ringStyle}
+          ref={ringRef}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 will-change-transform"
+          style={{ touchAction: 'none' }}
         >
-          {/* Session-progress dot — travels clockwise along the ring border.
-              Hidden for open-ended (no-duration) sessions. */}
-          <span data-session-dot aria-hidden className="absolute rounded-full will-change-[left,top]" style={dotStyle} />
+          <div
+            className="absolute inset-0 rounded-full border opacity-30"
+            style={ringStyle}
+          >
+            {/* Session-progress dot — travels clockwise along the ring border.
+                Hidden for open-ended (no-duration) sessions. */}
+            <span data-session-dot aria-hidden className="absolute rounded-full will-change-[left,top]" style={dotStyle} />
+          </div>
         </div>
       </div>
 
@@ -134,31 +140,46 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
         style={{ touchAction: 'none' }}
       >
         <div
-          ref={glowRef}
-          className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none will-change-transform"
-          data-orb-glow
-          aria-hidden
-          style={{ opacity: 0.32 }}
+          data-launch-orb-glow={isNativeLaunch ? '' : undefined}
+          className="pointer-events-none absolute inset-0 z-0"
         >
-          <span className="block rounded-full" style={glowStyle} />
+          <div
+            ref={glowRef}
+            className="absolute inset-0 flex items-center justify-center pointer-events-none will-change-transform"
+            data-orb-glow
+            aria-hidden
+            style={{ opacity: 0.32 }}
+          >
+            <span className="block rounded-full" style={glowStyle} />
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClick}
-          className="pointer-events-auto absolute z-20 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
-          style={{ ...orbStyle, ...orbTransformStyle }}
-          aria-label={resolve(isRunning ? 'ui.pause_session' : 'ui.start_session').text}
-          aria-pressed={isRunning}
-          aria-describedby={statusId}
-        />
+        <div
+          data-launch-orb-body={isNativeLaunch ? '' : undefined}
+          className="pointer-events-none absolute inset-0 z-20"
+        >
+          <button
+            type="button"
+            onClick={onClick}
+            className="pointer-events-auto absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
+            style={{ ...orbStyle, ...orbTransformStyle }}
+            aria-label={resolve(isRunning ? 'ui.pause_session' : 'ui.start_session').text}
+            aria-pressed={isRunning}
+            aria-describedby={statusId}
+          />
+        </div>
 
         <div className="pointer-events-none absolute z-30 flex h-full w-full flex-col items-center justify-center">
         <div
           className={`absolute flex items-center justify-center transition-all duration-500 ${!isRunning ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
             }`}
         >
-          <PlayTriangle size={64} className="ml-2 fill-white text-white opacity-90 drop-shadow-md" />
+          <div
+            data-launch-orb-play={isNativeLaunch ? '' : undefined}
+            className="flex items-center justify-center"
+          >
+            <PlayTriangle size={64} className="ml-2 fill-white text-white opacity-90 drop-shadow-md" />
+          </div>
         </div>
 
         <div

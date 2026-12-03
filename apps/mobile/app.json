@@ -121,14 +121,10 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#fdf8f2",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 220,
           "dark": {
-            "backgroundColor": "#fdf8f2"
+            "backgroundColor": "#221711"
           },
           "android": {
-            "image": "./assets/images/splash-icon.png",
-            "imageWidth": 220,
             "backgroundColor": "#fdf8f2",
             "dark": {
               "backgroundColor": "#221711"
@@ -136,6 +132,7 @@
           }
         }
       ],
+      "./plugins/withCleanSplashStoryboard",
       [
         "expo-audio",
         {

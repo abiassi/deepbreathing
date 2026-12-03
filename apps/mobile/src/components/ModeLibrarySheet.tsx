@@ -23,6 +23,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ModeName, BREATHING_PATTERNS } from './breathing-web/constants';
+import { LAUNCH_CURVES, LAUNCH_TIMING, scaleLaunchMs } from './breathing-web/launch-choreography';
 import { useMobileLocale } from '../i18n/useMobileLocale';
 
 const SHIPPED_MODES = [
@@ -38,6 +39,8 @@ const SHIPPED_MODES = [
 interface Props {
   theme: 'light' | 'dark';
   hidden?: boolean;
+  launchRevealed?: boolean;
+  launchFadeDurationMs?: number;
   activeModeName: string | null;
   onSelectMode: (mode: ModeName) => void;
 }
@@ -73,18 +76,27 @@ function accessibleTint(color: string, background: string) {
   return relativeLuminance(background) > 0.5 ? '#8a4b1b' : '#e8d5b7';
 }
 
-export default function ModeLibrarySheet({ theme, hidden = false, activeModeName, onSelectMode }: Props) {
+export default function ModeLibrarySheet({
+  theme,
+  hidden = false,
+  launchRevealed = true,
+  launchFadeDurationMs = scaleLaunchMs(LAUNCH_TIMING.CHROME_DURATION_MS),
+  activeModeName,
+  onSelectMode,
+}: Props) {
   const { bcp47, modeInfo, tShell } = useMobileLocale();
   const insets = useSafeAreaInsets();
   const { height: windowHeight, fontScale } = useWindowDimensions();
   const scrollY = useSharedValue(0);
   const contentHeight = useSharedValue(0);
   const viewportHeight = useSharedValue(0);
+  const launchOpacity = useSharedValue(launchRevealed ? 1 : 0);
   const [rowsHeight, setRowsHeight] = useState(ROW_HEIGHT * SHIPPED_MODES.length);
   const [labelHeight, setLabelHeight] = useState(DRAWER_LABEL_HEIGHT);
   const sheetRef = useRef<BottomSheet>(null);
   const drawerLabelRef = useRef<ViewInstance>(null);
-  const [sheetIndex, setSheetIndex] = useState(hidden ? -1 : 0);
+  const prevHiddenRef = useRef(hidden);
+  const [sheetIndex, setSheetIndex] = useState(0);
   const collapsedHeight = HANDLE_HEIGHT + DRAWER_LABEL_HEIGHT + insets.bottom;
   const expandedHeight = Math.max(
     collapsedHeight + 1,
@@ -109,6 +121,9 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
   const bottomFadeStyle = useAnimatedStyle(() => ({
     opacity: withTiming(contentHeight.get() - viewportHeight.get() - Math.max(scrollY.get(), 0) > 1 ? 1 : 0, fadeTiming),
   }));
+  const launchOpacityStyle = useAnimatedStyle(() => ({
+    opacity: launchOpacity.get(),
+  }));
   const snapPoints = useMemo(
     () => [collapsedHeight, expandedHeight],
     [collapsedHeight, expandedHeight],
@@ -121,7 +136,7 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
   const border = light ? '#e8d5b7' : '#3a2a1a';
   const rowSep = light ? '#e8d5b7cc' : '#3a2a1a99';
   const handleColor = light ? '#c4a882' : '#5a4030';
-  const contentHidden = hidden || sheetIndex < 0;
+  const contentHidden = !launchRevealed || hidden || sheetIndex < 0;
   const rowsHidden = contentHidden || sheetIndex !== 1;
 
   const closeSheet = useCallback(() => {
@@ -137,10 +152,10 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
   }, []);
 
   useEffect(() => {
-    if (hidden || sheetIndex !== 1) return;
+    if (!launchRevealed || hidden || sheetIndex !== 1) return;
     const timer = setTimeout(focusDrawerLabel, 260);
     return () => clearTimeout(timer);
-  }, [focusDrawerLabel, hidden, sheetIndex]);
+  }, [focusDrawerLabel, hidden, launchRevealed, sheetIndex]);
 
   const renderBackdrop = useCallback(
     (props: BottomSheetBackdropProps) => (
@@ -184,42 +199,66 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
   }, []);
 
   useEffect(() => {
+    if (!launchRevealed) {
+      launchOpacity.set(0);
+      return;
+    }
+    if (launchFadeDurationMs <= 0) {
+      launchOpacity.set(1);
+      return;
+    }
+    launchOpacity.set(
+      withTiming(1, {
+        duration: launchFadeDurationMs,
+        easing: Easing.bezier(...LAUNCH_CURVES.CHROME_FADE),
+        reduceMotion: ReduceMotion.Never,
+      }),
+    );
+  }, [launchFadeDurationMs, launchOpacity, launchRevealed]);
+
+  useEffect(() => {
+    if (prevHiddenRef.current === hidden) return;
+    prevHiddenRef.current = hidden;
     if (hidden) sheetRef.current?.close();
     else sheetRef.current?.snapToIndex(0);
   }, [hidden]);
 
-  // Visible state starts at index={0}; closed state is -1 so assistive
-  // technologies never see the sheet during the host's initial hide.
+  // Mount at index={0} inside the opacity-gated wrapper so launch fades in
+  // cleanly without a 75pt slide; runtime hidden transitions still close/snap.
   return (
-    <BottomSheet
-      ref={sheetRef}
-      index={hidden ? -1 : 0}
-      snapPoints={snapPoints}
-      animateOnMount={false}
-      enableDynamicSizing={false}
-      enablePanDownToClose={false}
-      enableContentPanningGesture
-      enableHandlePanningGesture
-      backdropComponent={renderBackdrop}
-      backgroundComponent={ModeLibraryBackground}
-      handleComponent={renderHandle}
-      onAnimate={(_fromIndex, toIndex) => setSheetIndex(toIndex)}
-      onChange={setSheetIndex}
-      accessible={false}
-      accessibilityRole={null}
-      accessibilityLabel={null}
-      backgroundStyle={{ backgroundColor: bg, borderColor: border, borderWidth: StyleSheet.hairlineWidth }}
-      handleIndicatorStyle={{ backgroundColor: handleColor, width: 42 }}
-      style={styles.sheet}
+    <Animated.View
+      pointerEvents={launchRevealed && !hidden ? 'box-none' : 'none'}
+      style={[StyleSheet.absoluteFill, styles.sheetContainer, launchOpacityStyle]}
     >
-      <View
-        style={{ height: expandedHeight - HANDLE_HEIGHT }}
+      <BottomSheet
+        ref={sheetRef}
+        index={0}
+        snapPoints={snapPoints}
+        animateOnMount={false}
+        enableDynamicSizing={false}
+        enablePanDownToClose={false}
+        enableContentPanningGesture
+        enableHandlePanningGesture
+        backdropComponent={renderBackdrop}
+        backgroundComponent={ModeLibraryBackground}
+        handleComponent={renderHandle}
+        onAnimate={(_fromIndex, toIndex) => setSheetIndex(toIndex)}
+        onChange={setSheetIndex}
         accessible={false}
-        accessibilityElementsHidden={contentHidden}
-        importantForAccessibility={contentHidden ? 'no-hide-descendants' : 'yes'}
-        accessibilityViewIsModal={sheetIndex === 1 && !hidden}
-        onAccessibilityEscape={closeSheet}
+        accessibilityRole={null}
+        accessibilityLabel={null}
+        backgroundStyle={{ backgroundColor: bg, borderColor: border, borderWidth: StyleSheet.hairlineWidth }}
+        handleIndicatorStyle={{ backgroundColor: handleColor, width: 42 }}
+        style={styles.sheet}
       >
+        <View
+          style={{ height: expandedHeight - HANDLE_HEIGHT }}
+          accessible={false}
+          accessibilityElementsHidden={contentHidden}
+          importantForAccessibility={contentHidden ? 'no-hide-descendants' : 'yes'}
+          accessibilityViewIsModal={sheetIndex === 1 && !hidden && launchRevealed}
+          onAccessibilityEscape={closeSheet}
+        >
         <Pressable
           ref={drawerLabelRef}
           onPress={() => {
@@ -299,11 +338,13 @@ export default function ModeLibrarySheet({ theme, hidden = false, activeModeName
           </Animated.View>
         </View>
       </View>
-    </BottomSheet>
+      </BottomSheet>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
+  sheetContainer: { zIndex: 90 },
   sheet: { zIndex: 90 },
   sheetBackground: { borderRadius: 15 },
   rowList: { paddingHorizontal: 20 },

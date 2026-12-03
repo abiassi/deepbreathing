@@ -27,6 +27,7 @@
   --card-glow: rgba(255, 195, 211, 0.15);
   --card-glow-soft: rgba(255, 255, 255, 0.06);
   --immersive-color: rgba(0, 0, 0, 0);
+  --launch-pace: 1;
 }
 
 :root[data-theme='light'] {
@@ -117,6 +118,133 @@ html, body {
   will-change: opacity, transform;
 }
 
+@keyframes native-launch-atmosphere {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes native-launch-orb-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes native-launch-orb-body-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes native-launch-orb-body-scale-light {
+  from { transform: scale(0.94); }
+  to { transform: scale(1); }
+}
+
+@keyframes native-launch-orb-body-scale-dark {
+  from { transform: scale(0.96); }
+  to { transform: scale(1); }
+}
+
+@keyframes native-launch-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes native-launch-reduced-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-native-launch='waiting'] [data-launch-atmosphere] {
+  opacity: 0;
+  transform: scale(0.92);
+  will-change: opacity, transform;
+}
+
+[data-native-launch='entering'] [data-launch-atmosphere] {
+  animation: native-launch-atmosphere calc(1400ms * var(--launch-pace, 1)) cubic-bezier(0.37, 0, 0.63, 1) 0ms both;
+  will-change: opacity, transform;
+}
+
+[data-native-launch='waiting'] [data-launch-orb-glow] {
+  opacity: 0;
+  transform: scale(0.85);
+  will-change: opacity, transform;
+}
+
+[data-native-launch='entering'] [data-launch-orb-glow] {
+  animation: native-launch-orb-glow calc(1200ms * var(--launch-pace, 1)) cubic-bezier(0.37, 0, 0.63, 1) calc(200ms * var(--launch-pace, 1)) both;
+  will-change: opacity, transform;
+}
+
+[data-native-launch='waiting'] [data-launch-orb-body] {
+  opacity: 0;
+  transform: scale(0.94);
+  will-change: opacity, transform;
+}
+
+[data-native-launch='waiting'][data-native-theme='dark'] [data-launch-orb-body] {
+  transform: scale(0.96);
+}
+
+[data-native-launch='entering'] [data-launch-orb-body] {
+  animation:
+    native-launch-orb-body-opacity calc(900ms * var(--launch-pace, 1)) cubic-bezier(0.45, 0, 0.55, 1) calc(450ms * var(--launch-pace, 1)) both,
+    native-launch-orb-body-scale-light calc(1400ms * var(--launch-pace, 1)) cubic-bezier(0.33, 0, 0.2, 1) calc(450ms * var(--launch-pace, 1)) both;
+  will-change: opacity, transform;
+}
+
+[data-native-launch='entering'][data-native-theme='dark'] [data-launch-orb-body] {
+  animation:
+    native-launch-orb-body-opacity calc(1000ms * var(--launch-pace, 1)) cubic-bezier(0.45, 0, 0.55, 1) calc(550ms * var(--launch-pace, 1)) both,
+    native-launch-orb-body-scale-dark calc(1400ms * var(--launch-pace, 1)) cubic-bezier(0.33, 0, 0.2, 1) calc(550ms * var(--launch-pace, 1)) both;
+}
+
+[data-native-launch='waiting'] [data-launch-orb-ring] {
+  opacity: 0;
+  will-change: opacity;
+}
+
+[data-native-launch='entering'] [data-launch-orb-ring] {
+  animation: native-launch-opacity calc(800ms * var(--launch-pace, 1)) cubic-bezier(0.37, 0, 0.63, 1) calc(700ms * var(--launch-pace, 1)) both;
+  will-change: opacity;
+}
+
+[data-native-launch='waiting'] [data-launch-orb-play] {
+  opacity: 0;
+  will-change: opacity;
+}
+
+[data-native-launch='entering'] [data-launch-orb-play] {
+  animation: native-launch-opacity calc(500ms * var(--launch-pace, 1)) cubic-bezier(0.45, 0, 0.55, 1) calc(900ms * var(--launch-pace, 1)) both;
+  will-change: opacity;
+}
+
+[data-native-launch='waiting'] [data-launch-chrome] {
+  opacity: 0;
+  will-change: opacity;
+}
+
+[data-native-launch='entering'] [data-launch-chrome='top'] {
+  animation: native-launch-opacity calc(600ms * var(--launch-pace, 1)) cubic-bezier(0.4, 0, 0.6, 1) calc(1100ms * var(--launch-pace, 1)) both;
+  will-change: opacity;
+}
+
+[data-native-launch='entering'] [data-launch-chrome='durations'] {
+  animation: native-launch-opacity calc(600ms * var(--launch-pace, 1)) cubic-bezier(0.4, 0, 0.6, 1) calc(1180ms * var(--launch-pace, 1)) both;
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-blob,
   .animate-hue,
@@ -124,10 +252,61 @@ html, body {
     animation: none !important;
     transition: none !important;
   }
+
+  [data-native-launch='waiting'] [data-launch-atmosphere],
+  [data-native-launch='waiting'] [data-launch-orb-glow],
+  [data-native-launch='waiting'] [data-launch-orb-body],
+  [data-native-launch='waiting'] [data-launch-orb-ring],
+  [data-native-launch='waiting'] [data-launch-orb-play],
+  [data-native-launch='waiting'] [data-launch-chrome] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+  }
+
+  [data-native-launch='entering'] [data-launch-atmosphere],
+  [data-native-launch='entering'] [data-launch-orb-glow],
+  [data-native-launch='entering'] [data-launch-orb-body],
+  [data-native-launch='entering'] [data-launch-orb-ring],
+  [data-native-launch='entering'] [data-launch-orb-play],
+  [data-native-launch='entering'] [data-launch-chrome] {
+    animation: native-launch-reduced-fade calc(300ms * var(--launch-pace, 1)) cubic-bezier(0.4, 0, 0.6, 1) 0ms both !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+[data-reduced-motion='true'] .animate-blob,
+[data-reduced-motion='true'] .animate-hue {
+  animation: none !important;
 }
 
 [data-reduced-motion='true'] .pace-bar {
   transition: none !important;
+}
+
+[data-reduced-motion='true'][data-native-launch='waiting'] [data-launch-atmosphere],
+[data-reduced-motion='true'][data-native-launch='waiting'] [data-launch-orb-glow],
+[data-reduced-motion='true'][data-native-launch='waiting'] [data-launch-orb-body],
+[data-reduced-motion='true'][data-native-launch='waiting'] [data-launch-orb-ring],
+[data-reduced-motion='true'][data-native-launch='waiting'] [data-launch-orb-play],
+[data-reduced-motion='true'][data-native-launch='waiting'] [data-launch-chrome] {
+  animation: none !important;
+  transition: none !important;
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+[data-reduced-motion='true'][data-native-launch='entering'] [data-launch-atmosphere],
+[data-reduced-motion='true'][data-native-launch='entering'] [data-launch-orb-glow],
+[data-reduced-motion='true'][data-native-launch='entering'] [data-launch-orb-body],
+[data-reduced-motion='true'][data-native-launch='entering'] [data-launch-orb-ring],
+[data-reduced-motion='true'][data-native-launch='entering'] [data-launch-orb-play],
+[data-reduced-motion='true'][data-native-launch='entering'] [data-launch-chrome] {
+  animation: native-launch-reduced-fade calc(300ms * var(--launch-pace, 1)) cubic-bezier(0.4, 0, 0.6, 1) 0ms both !important;
+  transition: none !important;
+  transform: none !important;
 }
 
 /* Keep keyboard focus visible even though the visualizer is an immersive
