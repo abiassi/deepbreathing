@@ -116,7 +116,7 @@ async function ensureWebServer(requestedBaseUrl) {
   }
 }
 
-async function captureShot(browser, { baseUrl, locale, shot, fontCss, outputPath, label }) {
+async function captureShot(browser, { baseUrl, locale, shot, fontCss, outputPath, label, strictRaw }) {
   const context = await browser.newContext({
     viewport: { width: LOGICAL_WIDTH, height: LOGICAL_HEIGHT },
     deviceScaleFactor: SCALE_FACTOR,
@@ -138,7 +138,8 @@ async function captureShot(browser, { baseUrl, locale, shot, fontCss, outputPath
     // Block third-party analytics scripts during capture so renders never stall offline.
     await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => route.abort());
 
-    const url = `${baseUrl}/appstore-preview?capture=1&locale=${encodeURIComponent(locale)}&shot=${encodeURIComponent(shot.id)}`;
+    const strictParam = strictRaw ? "&strictRaw=1" : "";
+    const url = `${baseUrl}/appstore-preview?capture=1${strictParam}&locale=${encodeURIComponent(locale)}&shot=${encodeURIComponent(shot.id)}`;
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.addStyleTag({ content: fontCss });
     await page.waitForSelector('main[data-capture-ready="true"]', { timeout: 15_000 });
@@ -199,13 +200,28 @@ async function main() {
       locale: { type: "string" },
       "all-locales": { type: "boolean" },
       "base-url": { type: "string" },
+      "strict-raw": { type: "boolean" },
       "legacy-flat": { type: "boolean" },
     },
   });
   if (values.locale && values["all-locales"]) {
     throw new Error("Choose either --locale or --all-locales.");
   }
+  const strictRaw = Boolean(values["strict-raw"]);
   const locales = selectLocales(metadataDirectory, values["all-locales"] ? undefined : [values.locale ?? "en-US"]);
+  if (strictRaw) {
+    const rawRoot = path.join(root, "raw");
+    const missing = [];
+    for (const locale of locales) {
+      for (const shot of shots) {
+        const candidate = path.join(rawRoot, locale, `${shot.id}.png`);
+        if (!existsSync(candidate)) missing.push(`${locale}/${shot.id}.png`);
+      }
+    }
+    if (missing.length) {
+      throw new Error(`Missing localized raw simulator screenshots under docs/appstore/screenshots/raw/:\n- ${missing.join("\n- ")}`);
+    }
+  }
   if (values["legacy-flat"]) {
     console.log("Legacy flat files are preserved. Writing locale folders only.");
   }
@@ -237,6 +253,7 @@ async function main() {
             fontCss,
             outputPath: path.join(output, `${shot.id}.png`),
             label,
+            strictRaw,
           });
         } catch (error) {
           throw new Error(`${label}: ${error.message}`, { cause: error });

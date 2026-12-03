@@ -56,7 +56,7 @@ export const APPSTORE_SHOTS: readonly AppStoreShotSpec[] = [
     rotateZ: 2.5,
     scale: 1.0,
     floatingShadow: true,
-    showDynamicIsland: false,
+    showDynamicIsland: true,
     seed: 202,
   },
   // 03: Dynamic close-up crop tilted clockwise (cropping lower-right, highlighting Settings & Duration)
@@ -72,7 +72,7 @@ export const APPSTORE_SHOTS: readonly AppStoreShotSpec[] = [
     rotateZ: -12,
     scale: 1.12,
     floatingShadow: false,
-    showDynamicIsland: false,
+    showDynamicIsland: true,
     seed: 303,
   },
   // 04: Opposing close-up crop tilted counter-clockwise (cropping lower-left, highlighting Pattern & Speed)
@@ -88,7 +88,7 @@ export const APPSTORE_SHOTS: readonly AppStoreShotSpec[] = [
     rotateZ: 12,
     scale: 1.12,
     floatingShadow: false,
-    showDynamicIsland: false,
+    showDynamicIsland: true,
     seed: 404,
   },
   // 05: Clean symmetrical straight front float (centered completion summary)

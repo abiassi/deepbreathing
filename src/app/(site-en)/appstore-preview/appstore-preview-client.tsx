@@ -549,11 +549,11 @@ function CaptureCard({
                     position: "absolute",
                     top: "9px",
                     left: "50%",
-                    width: "76px",
-                    height: "22px",
+                    width: "90px",
+                    height: "25px",
                     transform: "translateX(-50%)",
                     borderRadius: "999px",
-                    background: "#070707",
+                    background: "#050505",
                     boxShadow: "inset 0 0 0 0.75px rgba(255, 255, 255, 0.08)",
                   }}
                 >
