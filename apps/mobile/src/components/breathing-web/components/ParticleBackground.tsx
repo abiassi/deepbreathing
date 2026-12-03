@@ -2,6 +2,9 @@
 
 import React, { useEffect, useRef, type RefObject } from 'react';
 import { BreathingPhase } from '../types';
+import { LAUNCH_TIMING, scaleLaunchMs } from '../launch-choreography';
+
+export type NativeLaunchStage = 'waiting' | 'entering' | 'settled';
 
 interface ParticleProps {
   phase: BreathingPhase;
@@ -9,6 +12,9 @@ interface ParticleProps {
   speedMultiplier: number;
   orbRef?: RefObject<HTMLDivElement | null>;
   rippleRef?: RefObject<{ t: number } | null>;
+  nativeLaunchStage?: NativeLaunchStage;
+  nativeLaunchT0?: number | null;
+  reduceMotion?: boolean;
 }
 
 interface PointerState {
@@ -53,20 +59,77 @@ class Particle {
   speedX: number;
   speedY: number;
   alpha: number;
+  targetAlpha: number;
+  launchDelayMs: number;
+  launchFadeDurationMs: number;
+  launchFading: boolean;
   vx: number;
   vy: number;
   heat: number;
 
-  constructor(w: number, h: number) {
+  constructor(w: number, h: number, staggerLaunch = false) {
     this.x = Math.random() * w;
     this.y = Math.random() * h;
     this.size = Math.random() * 3 + 1;
     this.speedX = Math.random() * 0.5 - 0.25;
     this.speedY = Math.random() * 0.5 - 0.25;
-    this.alpha = Math.random() * 0.5 + 0.1;
+    this.targetAlpha = Math.random() * 0.5 + 0.1;
+    if (staggerLaunch) {
+      this.alpha = 0;
+      this.launchDelayMs = scaleLaunchMs(
+        LAUNCH_TIMING.PARTICLE_BASE_DELAY_MS + Math.random() * LAUNCH_TIMING.PARTICLE_JITTER_MS,
+      );
+      this.launchFadeDurationMs = scaleLaunchMs(LAUNCH_TIMING.PARTICLE_FADE_DURATION_MS);
+      this.launchFading = true;
+    } else {
+      this.alpha = this.targetAlpha;
+      this.launchDelayMs = 0;
+      this.launchFadeDurationMs = 0;
+      this.launchFading = false;
+    }
     this.vx = 0;
     this.vy = 0;
     this.heat = 0;
+  }
+
+  applyLaunchFade(
+    stage: NativeLaunchStage | undefined,
+    t0: number | null,
+    nowMs: number,
+    reducedMotion: boolean,
+  ) {
+    if (!this.launchFading) return;
+
+    if (stage === 'waiting' || t0 == null) {
+      this.alpha = 0;
+      return;
+    }
+
+    if (stage === 'settled' || stage === undefined) {
+      this.alpha = this.targetAlpha;
+      this.launchFading = false;
+      return;
+    }
+
+    // stage === 'entering'
+    const elapsed = nowMs - t0;
+    if (reducedMotion) {
+      const dur = Math.max(1, scaleLaunchMs(LAUNCH_TIMING.REDUCED_MOTION_FADE_MS));
+      const progress = Math.min(1, Math.max(0, elapsed / dur));
+      this.alpha = this.targetAlpha * progress;
+      if (progress >= 1) this.launchFading = false;
+      return;
+    }
+
+    if (elapsed < this.launchDelayMs) {
+      this.alpha = 0;
+      return;
+    }
+
+    const dur = Math.max(1, this.launchFadeDurationMs);
+    const progress = Math.min(1, (elapsed - this.launchDelayMs) / dur);
+    this.alpha = this.targetAlpha * progress;
+    if (progress >= 1) this.launchFading = false;
   }
 
   resetToEdge(w: number, h: number) {
@@ -98,7 +161,7 @@ class Particle {
     reducedMotion: boolean,
   ) {
     const dt = deltaTime;
-    if (this.alpha < 0.5) this.alpha += 0.01;
+    if (!this.launchFading && this.alpha < 0.5) this.alpha += 0.01;
 
     const cx = w / 2;
     const cy = centerY;
@@ -197,7 +260,9 @@ class Particle {
   }
 
   draw(ctx: CanvasRenderingContext2D, colorHex: string) {
-    const a = Math.min(this.alpha + this.heat * 0.45, 0.92);
+    if (this.launchFading && this.alpha <= 0) return;
+    const a = Math.max(0, Math.min(this.alpha + this.heat * 0.45, 0.92));
+    if (a <= 0.001) return;
     ctx.fillStyle = colorHex + Math.floor(a * 255).toString(16).padStart(2, '0');
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size + this.heat * 1.4, 0, Math.PI * 2);
@@ -205,7 +270,16 @@ class Particle {
   }
 }
 
-const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultiplier, orbRef, rippleRef }) => {
+const ParticleBackground: React.FC<ParticleProps> = ({
+  phase,
+  color,
+  speedMultiplier,
+  orbRef,
+  rippleRef,
+  nativeLaunchStage,
+  nativeLaunchT0,
+  reduceMotion,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
   const smoothedRadialSpeedRef = useRef<number>(0);
@@ -226,11 +300,45 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
   const orbRefRef = useRef(orbRef);
   const orbStateRef = useRef({ x: 0, y: 0, vx: 0, vy: 0, lastX: 0, lastY: 0 });
   const rippleRefRef = useRef(rippleRef);
-  const reducedMotionRef = useRef(false);
+  const mediaReducedMotionRef = useRef(false);
+  const reducedMotionRef = useRef(Boolean(reduceMotion));
+  const nativeLaunchStageRef = useRef<NativeLaunchStage | undefined>(nativeLaunchStage);
+  const nativeLaunchT0Ref = useRef<number | null>(nativeLaunchT0 ?? null);
+  const reduceMotionOverrideRef = useRef<boolean | undefined>(reduceMotion);
+  const isReducedMotion = () => Boolean(reduceMotionOverrideRef.current || mediaReducedMotionRef.current);
   const idlePausedRef = useRef(false);
   const lastActivityTimeRef = useRef(Date.now());
   const animFrameIdRef = useRef<number | null>(null);
   const animateRef = useRef<((timestamp: number) => void) | null>(null);
+
+  useEffect(() => {
+    const prevStage = nativeLaunchStageRef.current;
+    const nextT0 = nativeLaunchT0 ?? null;
+    const t0Changed = nativeLaunchT0Ref.current !== nextT0;
+    nativeLaunchStageRef.current = nativeLaunchStage;
+    nativeLaunchT0Ref.current = nextT0;
+    reduceMotionOverrideRef.current = reduceMotion;
+    reducedMotionRef.current = Boolean(reduceMotion || mediaReducedMotionRef.current);
+
+    const stageChanged = prevStage !== nativeLaunchStage;
+    if (stageChanged || (t0Changed && nativeLaunchStage === 'entering')) {
+      lastActivityTimeRef.current = Date.now();
+      if (nativeLaunchStage === 'settled') {
+        particles.current.forEach(p => {
+          if (p.launchFading) {
+            p.alpha = p.targetAlpha;
+            p.launchFading = false;
+          }
+        });
+      }
+      if (idlePausedRef.current) {
+        idlePausedRef.current = false;
+        if (animateRef.current) {
+          animFrameIdRef.current = requestAnimationFrame(animateRef.current);
+        }
+      }
+    }
+  }, [nativeLaunchStage, nativeLaunchT0, reduceMotion]);
 
   useEffect(() => {
     const colorChanged = colorRef.current !== color;
@@ -258,9 +366,11 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    reducedMotionRef.current = mq.matches;
+    mediaReducedMotionRef.current = mq.matches;
+    reducedMotionRef.current = Boolean(reduceMotionOverrideRef.current || mq.matches);
     const onChange = (e: MediaQueryListEvent) => {
-      reducedMotionRef.current = e.matches;
+      mediaReducedMotionRef.current = e.matches;
+      reducedMotionRef.current = Boolean(reduceMotionOverrideRef.current || e.matches);
       // Reflect on the canvas element for test assertions.
       const canvas = canvasRef.current;
       if (canvas) {
@@ -290,7 +400,13 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       const isMobile = displayWidth < 768 || window.innerHeight < 768;
       const baseCount = isMobile ? 50 : 80;
       const particleCount = reducedMotionRef.current ? Math.floor(baseCount / 2) : baseCount;
-      particles.current = Array.from({ length: particleCount }, () => new Particle(displayWidth, displayHeight));
+      const staggerLaunch =
+        nativeLaunchStageRef.current !== undefined &&
+        nativeLaunchStageRef.current !== 'settled';
+      particles.current = Array.from(
+        { length: particleCount },
+        () => new Particle(displayWidth, displayHeight, staggerLaunch),
+      );
     };
 
     let animationFrameId: number;
@@ -346,7 +462,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
         animFrameIdRef.current = animationFrameId;
         return;
       }
-      if (reducedMotionRef.current) return;
+      if (isReducedMotion()) return;
       const p = toLocal(e);
       const state = pointerRef.current;
       state.active = true;
@@ -368,7 +484,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
         animFrameIdRef.current = animationFrameId;
       }
       const state = pointerRef.current;
-      if (!state.active || reducedMotionRef.current) return;
+      if (!state.active || isReducedMotion()) return;
       const p = toLocal(e);
       state.px = state.x;
       state.py = state.y;
@@ -400,7 +516,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
         animationFrameId = requestAnimationFrame(animate);
         animFrameIdRef.current = animationFrameId;
       }
-      if (reducedMotionRef.current) return;
+      if (isReducedMotion()) return;
       const p = toLocal(e);
       const state = pointerRef.current;
       state.x = state.px = p.x;
@@ -492,9 +608,12 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
         orb = { x: displayWidth / 2, y: centerY, vx: 0, vy: 0 };
       }
 
+      const nowMs = Date.now();
+      const reducedMotion = isReducedMotion();
+
       let ripple: { x: number; y: number; age: number } | null = null;
       const rippleReq = rippleRefRef.current;
-      if (rippleReq?.current && orb && !reducedMotionRef.current) {
+      if (rippleReq?.current && orb && !reducedMotion) {
         const age = (timestamp - rippleReq.current.t) / 1000;
         if (age < RIPPLE_LIFE) {
           ripple = { x: orb.x, y: orb.y, age };
@@ -503,8 +622,12 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
         }
       }
 
+      const launchStage = nativeLaunchStageRef.current;
+      const launchT0 = nativeLaunchT0Ref.current;
+
       particles.current.forEach(p => {
-        p.update(smoothedRadialSpeedRef.current, smoothedDriftSpeedRef.current, deltaSeconds, displayWidth, displayHeight, centerY, pointerRef.current, orb, reducedMotionRef.current);
+        p.applyLaunchFade(launchStage, launchT0, nowMs, reducedMotion);
+        p.update(smoothedRadialSpeedRef.current, smoothedDriftSpeedRef.current, deltaSeconds, displayWidth, displayHeight, centerY, pointerRef.current, orb, reducedMotion);
         if (ripple) {
           const rx = p.x - ripple.x;
           const ry = p.y - ripple.y;
@@ -523,8 +646,17 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
 
       ctx.restore();
 
+      const launchInProgress =
+        launchStage === 'waiting' ||
+        launchStage === 'entering' ||
+        particles.current.some(p => p.launchFading);
+
       // Idle pause: stop rAF when Idle with no activity for ~4s (battery).
-      if (phaseRef.current === BreathingPhase.Idle && Date.now() - lastActivityTimeRef.current > 4000) {
+      if (
+        !launchInProgress &&
+        phaseRef.current === BreathingPhase.Idle &&
+        Date.now() - lastActivityTimeRef.current > 4000
+      ) {
         idlePausedRef.current = true;
         return;
       }
@@ -546,6 +678,9 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       window.removeEventListener('pointercancel', onPointerUp);
       window.removeEventListener('wheel', onWheel);
       cancelAnimationFrame(animationFrameId);
+      if (animFrameIdRef.current !== null && animFrameIdRef.current !== animationFrameId) {
+        cancelAnimationFrame(animFrameIdRef.current);
+      }
     };
   }, []);
 

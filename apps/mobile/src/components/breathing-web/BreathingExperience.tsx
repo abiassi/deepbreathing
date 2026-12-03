@@ -37,6 +37,7 @@ import {
   type SessionEndReason,
 } from '../../breathing/practice-stats';
 import { getPhaseAudioCue } from '../../breathing/phase-feedback';
+import { LAUNCH_PACE, LAUNCH_TIMING, scaleLaunchMs } from './launch-choreography';
 
 const STORAGE_KEYS = {
   STATS: 'resonance_stats',
@@ -540,9 +541,11 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(Boolean(reduceMotionOverride));
   const [nativeLaunchStage, setNativeLaunchStage] = useState<'waiting' | 'entering' | 'settled'>(() =>
-    !isNativeApp || reduceMotionOverride ? 'settled' : 'waiting',
+    isNativeApp ? 'waiting' : 'settled',
   );
+  const [nativeLaunchT0, setNativeLaunchT0] = useState<number | null>(null);
   const nativeLaunchReadySentRef = useRef(false);
+  const nativeLaunchSettledSentRef = useRef(false);
 
   const audioServiceRef = useRef<AudioService | null>(null);
   const soundHintTimeoutRef = useRef<number | null>(null);
@@ -1286,38 +1289,66 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   }, [activeTheme, applyThemePreference, onEvent]);
 
   useEffect(() => {
-    if (!isNativeApp) return;
-    if (prefersReducedMotion) {
-      setNativeLaunchStage((current) => (current === 'settled' ? current : 'settled'));
+    if (!isNativeApp || !mounted || nativeLaunchReadySentRef.current) return;
+    let frame1 = 0;
+    let frame2 = 0;
+    frame1 = window.requestAnimationFrame(() => {
+      frame2 = window.requestAnimationFrame(() => {
+        if (nativeLaunchReadySentRef.current) return;
+        nativeLaunchReadySentRef.current = true;
+        const t0 = Date.now();
+        setNativeLaunchT0(t0);
+        setNativeLaunchStage((current) => (current === 'settled' ? current : 'entering'));
+        onEvent?.('native_launch_ready', { mode: activeMode, theme: activeTheme, t0 });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
+    };
+  }, [activeMode, activeTheme, isNativeApp, mounted, onEvent]);
+
+  const settleNativeLaunch = useCallback(() => {
+    if (!isNativeApp || nativeLaunchStage === 'settled') return;
+    setNativeLaunchStage('settled');
+    if (!nativeLaunchSettledSentRef.current) {
+      nativeLaunchSettledSentRef.current = true;
+      onEvent?.('native_launch_settled');
     }
-  }, [isNativeApp, prefersReducedMotion]);
+  }, [isNativeApp, nativeLaunchStage, onEvent]);
 
   useEffect(() => {
-    if (!isNativeApp || !mounted || nativeLaunchReadySentRef.current) return;
-    const frame = window.requestAnimationFrame(() => {
-      if (nativeLaunchReadySentRef.current) return;
-      nativeLaunchReadySentRef.current = true;
-      const systemReduced =
-        typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion || systemReduced) {
+    if (!isNativeApp || nativeLaunchStage === 'settled' || typeof window === 'undefined') return;
+    const handlePointerDown = () => {
+      settleNativeLaunch();
+    };
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [isNativeApp, nativeLaunchStage, settleNativeLaunch]);
+
+  const handleRootAnimationEnd = useCallback(
+    (event: React.AnimationEvent<HTMLDivElement>) => {
+      if (!isNativeApp || nativeLaunchStage !== 'entering') return;
+      if (
+        event.animationName === 'native-launch-orb-body-scale-light' ||
+        event.animationName === 'native-launch-orb-body-scale-dark' ||
+        event.animationName === 'native-launch-reduced-fade'
+      ) {
         setNativeLaunchStage('settled');
-      } else {
-        setNativeLaunchStage('entering');
       }
-      onEvent?.('native_launch_ready', { mode: activeMode, theme: activeTheme });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [activeMode, activeTheme, isNativeApp, mounted, onEvent, prefersReducedMotion]);
+    },
+    [isNativeApp, nativeLaunchStage],
+  );
 
   useEffect(() => {
     if (!isNativeApp || nativeLaunchStage !== 'entering') return;
     const timeout = window.setTimeout(() => {
       setNativeLaunchStage('settled');
-    }, 720);
+    }, scaleLaunchMs(prefersReducedMotion ? LAUNCH_TIMING.REDUCED_MOTION_FADE_MS + 60 : LAUNCH_TIMING.SETTLED_TIMEOUT_MS));
     return () => window.clearTimeout(timeout);
-  }, [isNativeApp, nativeLaunchStage]);
+  }, [isNativeApp, nativeLaunchStage, prefersReducedMotion]);
 
   // Tailwind's rem-based classes resolve against the document root, so a
   // font-size on the experience descendant does not scale Dynamic Type. Apply
@@ -1344,8 +1375,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   }, [resolvedFontScale]);
 
   const handleDurationSelect = useCallback((value: number | null) => {
+    settleNativeLaunch();
     setSelectedDuration(value);
-  }, []);
+  }, [settleNativeLaunch]);
 
   // End the in-progress session. `hard` resets seconds + sessionId so a
   // future togglePlay starts fresh; soft (pause) keeps seconds + id so
@@ -1443,6 +1475,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       suppressClickRef.current = false;
       return;
     }
+    settleNativeLaunch();
     // Once the pace bar has tucked away, the first tap in a hold phase is a
     // discoverability cue: reveal it without changing the running state. The
     // drag-suppression flag above is intentionally consumed before this
@@ -1556,6 +1589,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     startSoundscape,
     playPhaseCue,
     announcePhase,
+    settleNativeLaunch,
     themeColor,
   ]);
 
@@ -2068,6 +2102,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       speedMultiplier={speedMultiplier}
       orbRef={orbBallRef}
       rippleRef={orbRippleRef}
+      nativeLaunchStage={isNativeApp ? nativeLaunchStage : undefined}
+      nativeLaunchT0={isNativeApp ? nativeLaunchT0 : null}
+      reduceMotion={prefersReducedMotion}
     />
   );
 
@@ -2075,6 +2112,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     <button
       ref={settingsTriggerRef}
       onClick={(event) => {
+        settleNativeLaunch();
         settingsPreviouslyFocusedRef.current = event.currentTarget;
         setControlsOpen(true);
       }}
@@ -2111,6 +2149,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       sessionProgress={sessionId !== null && typeof selectedDuration === 'number' ? sessionProgress : null}
       isRunning={isRunning}
       reduceMotion={prefersReducedMotion}
+      isNativeLaunch={isNativeApp}
       statusId="breathing-phase-status"
       onClick={handleTogglePlay}
     />
@@ -2154,6 +2193,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       style={{
         backgroundColor: getBackgroundColor(),
         '--resonance-font-scale': resolvedFontScale,
+        ...(isNativeApp ? { '--launch-pace': LAUNCH_PACE } : {}),
       } as React.CSSProperties}
       data-runtime-locale={runtimePhrases.locale}
       data-runtime-fallback-count={0}
@@ -2162,6 +2202,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       data-reduced-motion={prefersReducedMotion ? 'true' : 'false'}
       data-large-text={resolvedFontScale > 1 ? 'true' : undefined}
       data-native-launch={isNativeApp ? nativeLaunchStage : undefined}
+      data-native-theme={isNativeApp ? activeTheme : undefined}
+      onAnimationEnd={isNativeApp ? handleRootAnimationEnd : undefined}
     >
 
       <div
@@ -2190,27 +2232,12 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         <span key={phaseAnnouncementSequence}>{phaseAnnouncement ? t(phaseAnnouncement) : ''}</span>
       </div>
 
-      {isNativeApp && (
-        <div
-          data-launch-atmosphere
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            background: `radial-gradient(circle at 50% 44%, ${toRgba(themeColor, activeTheme === 'dark' ? 0.16 : 0.09)} 0%, ${toRgba(themeColor, activeTheme === 'dark' ? 0.05 : 0.03)} 42%, transparent 72%)`,
-          }}
-        />
-      )}
-
       {snowMode ? (
         <SnowBackground
           tone={activeTheme}
           speedMultiplier={speedMultiplier}
           phase={phase}
         />
-      ) : isNativeApp ? (
-        <div data-launch-particles className="pointer-events-none absolute inset-0 z-0">
-          {particleBackgroundNode}
-        </div>
       ) : (
         particleBackgroundNode
       )}
@@ -2227,7 +2254,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         }}
       >
           {isNativeApp ? (
-            <div data-launch-chrome className="inline-flex">
+            <div data-launch-chrome="top" className="inline-flex">
               {settingsButtonNode}
             </div>
           ) : (
@@ -2253,7 +2280,26 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         )}
 
         {isNativeApp ? (
-          <div data-launch-orb className="relative z-10 flex items-center justify-center">
+          <div className="relative z-10 flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+              style={{
+                width: 'min(200vw, 115vh)',
+                height: 'min(200vw, 115vh)',
+              }}
+            >
+              <div
+                data-launch-atmosphere
+                className="h-full w-full rounded-full"
+                style={{
+                  background:
+                    activeTheme === 'dark'
+                      ? `radial-gradient(circle at center, ${toRgba(themeColor, 0.16)} 0%, ${toRgba(themeColor, 0.13)} 14%, ${toRgba(themeColor, 0.09)} 28%, ${toRgba(themeColor, 0.055)} 42%, ${toRgba(themeColor, 0.028)} 56%, ${toRgba(themeColor, 0.01)} 70%, transparent 84%)`
+                      : `radial-gradient(circle at center, ${toRgba(themeColor, 0.09)} 0%, ${toRgba(themeColor, 0.075)} 14%, ${toRgba(themeColor, 0.052)} 28%, ${toRgba(themeColor, 0.032)} 42%, ${toRgba(themeColor, 0.016)} 56%, ${toRgba(themeColor, 0.006)} 70%, transparent 84%)`,
+                }}
+              />
+            </div>
             {visualizerNode}
           </div>
         ) : (
@@ -2263,7 +2309,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         {/* Duration chips — fade out on session start. Stays mounted so the
             layout doesn't reflow and shift the visualizer mid-transition. */}
         {isNativeApp ? (
-          <div data-launch-chrome>
+          <div data-launch-chrome="durations">
             {durationControlsNode}
           </div>
         ) : (

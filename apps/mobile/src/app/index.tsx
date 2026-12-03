@@ -21,7 +21,6 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -50,6 +49,12 @@ import { useNativeSoundscape } from '../breathing/native-soundscape';
 import CompletionSummary, { type CompletionSummaryData } from '../components/CompletionSummary';
 import ModeLibrarySheet from '../components/ModeLibrarySheet';
 import { BREATHING_PATTERNS, ModeName } from '../components/breathing-web/constants';
+import {
+  LAUNCH_CURVES,
+  LAUNCH_TIMING,
+  remainingLaunchDelayMs,
+  scaleLaunchMs,
+} from '../components/breathing-web/launch-choreography';
 import { BreathingPhase } from '../components/breathing-web/types';
 import type { BreathingMode, SessionEndReason } from '@resonance/domain';
 import { randomUUID } from 'expo-crypto';
@@ -147,14 +152,6 @@ function normalizeHexColor(raw: unknown): string | null {
   return null;
 }
 
-function hexToRgba(hex: string, alpha: number): string {
-  const normalized = normalizeHexColor(hex) ?? BREATHING_PATTERNS[ModeName.Box].color;
-  const r = Number.parseInt(normalized.slice(1, 3), 16);
-  const g = Number.parseInt(normalized.slice(3, 5), 16);
-  const b = Number.parseInt(normalized.slice(5, 7), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
 function resolveSnapshotAppearance(snapshot: ResonancePersistedSnapshot): {
   mode: ModeName | null;
   tintColor: string | null;
@@ -219,12 +216,14 @@ export default function HomeScreen() {
   }, []);
   const edgeGlowOpacity = useRef(new Animated.Value(0)).current;
   const accountButtonOpacity = useRef(new Animated.Value(0)).current;
-  const chromeTranslateY = useRef(new Animated.Value(6)).current;
   const launchBackdropOpacity = useRef(new Animated.Value(1)).current;
-  const ambientTintOpacity = useRef(new Animated.Value(0)).current;
   const initialChromeSettledRef = useRef(false);
   const splashHiddenRef = useRef(false);
+  const launchT0Ref = useRef<number | null>(null);
+  const launchSnappedRef = useRef(false);
   const launchReadyFallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const topChromeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const modesTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const {
     onAppState,
     onAudioState,
@@ -278,14 +277,22 @@ export default function HomeScreen() {
   // overlays (mode drawer, account button) hide so they don't float above it.
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // Keep the native-to-WebView handoff seamless across Phase 1 → Phase 2 → Beat 1-3.
+  // Keep the native-to-WebView handoff seamless on one shared launch t0 clock.
   // The DOM experience emits native_launch_ready on its first painted frame (with
-  // page_viewed_breathing as a fallback), then fades in beneath the ambient backdrop.
+  // page_viewed_breathing as a fallback), then native dissolves its identical
+  // plain backdrop and schedules native chrome from t0.
   const [experienceReady, setExperienceReady] = useState(false);
   const experienceReadyRef = useRef(false);
   experienceReadyRef.current = experienceReady;
   const [launchBackdropDone, setLaunchBackdropDone] = useState(false);
-  const [chromeRevealed, setChromeRevealed] = useState(false);
+  const launchBackdropDoneRef = useRef(false);
+  launchBackdropDoneRef.current = launchBackdropDone;
+  const [topChromeRevealed, setTopChromeRevealed] = useState(false);
+  const topChromeRevealedRef = useRef(false);
+  topChromeRevealedRef.current = topChromeRevealed;
+  const [modesRevealed, setModesRevealed] = useState(false);
+  const modesRevealedRef = useRef(false);
+  modesRevealedRef.current = modesRevealed;
   const [reduceMotion, setReduceMotion] = useState(false);
 
   // Analytics is opt-in. `undefined` means the persisted choice is still
@@ -400,6 +407,14 @@ export default function HomeScreen() {
         clearTimeout(launchReadyFallbackTimerRef.current);
         launchReadyFallbackTimerRef.current = null;
       }
+      if (topChromeTimerRef.current) {
+        clearTimeout(topChromeTimerRef.current);
+        topChromeTimerRef.current = null;
+      }
+      if (modesTimerRef.current) {
+        clearTimeout(modesTimerRef.current);
+        modesTimerRef.current = null;
+      }
     };
   }, []);
 
@@ -425,44 +440,60 @@ export default function HomeScreen() {
   }, [hideNativeSplash]);
 
   useEffect(() => {
-    if (!snapshotReady) return;
-    if (reduceMotion) {
-      ambientTintOpacity.setValue(1);
-      return;
-    }
-    const anim = Animated.timing(ambientTintOpacity, {
-      toValue: 1,
-      duration: 240,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    });
-    anim.start();
-    return () => anim.stop();
-  }, [ambientTintOpacity, reduceMotion, snapshotReady]);
-
-  useEffect(() => {
     if (!experienceReady) return;
     if (reduceMotion) {
       launchBackdropOpacity.setValue(0);
       setLaunchBackdropDone(true);
-      setChromeRevealed(true);
+      if (!topChromeRevealedRef.current) {
+        topChromeRevealedRef.current = true;
+        setTopChromeRevealed(true);
+      }
+      if (!modesRevealedRef.current) {
+        modesRevealedRef.current = true;
+        setModesRevealed(true);
+      }
       return;
     }
-    const backdropAnim = Animated.timing(launchBackdropOpacity, {
-      toValue: 0,
-      duration: 240,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    });
-    backdropAnim.start(({ finished }) => {
-      if (finished) setLaunchBackdropDone(true);
-    });
-    const chromeTimer = setTimeout(() => {
-      setChromeRevealed(true);
-    }, 380);
+
+    let backdropAnim: Animated.CompositeAnimation | null = null;
+    if (!launchBackdropDoneRef.current) {
+      backdropAnim = Animated.timing(launchBackdropOpacity, {
+        toValue: 0,
+        duration: scaleLaunchMs(LAUNCH_TIMING.BACKDROP_DISSOLVE_MS),
+        easing: Easing.linear,
+        useNativeDriver: true,
+      });
+      backdropAnim.start(({ finished }) => {
+        if (finished) setLaunchBackdropDone(true);
+      });
+    }
+
+    if (!topChromeRevealedRef.current) {
+      topChromeTimerRef.current = setTimeout(() => {
+        topChromeTimerRef.current = null;
+        topChromeRevealedRef.current = true;
+        setTopChromeRevealed(true);
+      }, remainingLaunchDelayMs(launchT0Ref.current, LAUNCH_TIMING.CHROME_TOP_DELAY_MS));
+    }
+
+    if (!modesRevealedRef.current) {
+      modesTimerRef.current = setTimeout(() => {
+        modesTimerRef.current = null;
+        modesRevealedRef.current = true;
+        setModesRevealed(true);
+      }, remainingLaunchDelayMs(launchT0Ref.current, LAUNCH_TIMING.CHROME_MODES_DELAY_MS));
+    }
+
     return () => {
-      backdropAnim.stop();
-      clearTimeout(chromeTimer);
+      backdropAnim?.stop();
+      if (topChromeTimerRef.current) {
+        clearTimeout(topChromeTimerRef.current);
+        topChromeTimerRef.current = null;
+      }
+      if (modesTimerRef.current) {
+        clearTimeout(modesTimerRef.current);
+        modesTimerRef.current = null;
+      }
     };
   }, [experienceReady, launchBackdropOpacity, reduceMotion]);
 
@@ -474,49 +505,44 @@ export default function HomeScreen() {
     }).start();
   }, [edgeGlowOpacity, isSessionRunning]);
 
-  // Native overlays enter together on Beat 3, then fade smoothly when a session
-  // starts or the full-page settings covers the screen.
-  const overlaysVisible = experienceReady && chromeRevealed && !isSessionRunning && !settingsOpen;
+  // Native chrome enters on opacity only from the shared launch t0 clock, then
+  // fades smoothly when a session starts or the full-page settings covers the screen.
+  const topChromeVisible =
+    experienceReady && topChromeRevealed && !isSessionRunning && !settingsOpen;
   useEffect(() => {
     if (!initialChromeSettledRef.current) {
-      if (!overlaysVisible) return;
+      if (!topChromeVisible) return;
       initialChromeSettledRef.current = true;
-      if (reduceMotion) {
+      if (launchSnappedRef.current) {
         accountButtonOpacity.setValue(1);
-        chromeTranslateY.setValue(0);
         return;
       }
-      const anim = Animated.parallel([
-        Animated.timing(accountButtonOpacity, {
-          toValue: 1,
-          duration: 300,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-        Animated.timing(chromeTranslateY, {
-          toValue: 0,
-          duration: 300,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-      ]);
+      const anim = Animated.timing(accountButtonOpacity, {
+        toValue: 1,
+        duration: scaleLaunchMs(
+          reduceMotion
+            ? LAUNCH_TIMING.REDUCED_MOTION_FADE_MS
+            : LAUNCH_TIMING.CHROME_DURATION_MS,
+        ),
+        easing: Easing.bezier(...LAUNCH_CURVES.CHROME_FADE),
+        useNativeDriver: true,
+      });
       anim.start();
       return () => anim.stop();
     }
 
-    chromeTranslateY.setValue(0);
     if (reduceMotion) {
-      accountButtonOpacity.setValue(overlaysVisible ? 1 : 0);
+      accountButtonOpacity.setValue(topChromeVisible ? 1 : 0);
       return;
     }
     const anim = Animated.timing(accountButtonOpacity, {
-      toValue: overlaysVisible ? 1 : 0,
+      toValue: topChromeVisible ? 1 : 0,
       duration: 420,
       useNativeDriver: true,
     });
     anim.start();
     return () => anim.stop();
-  }, [accountButtonOpacity, chromeTranslateY, overlaysVisible, reduceMotion]);
+  }, [accountButtonOpacity, reduceMotion, topChromeVisible]);
 
   // Load analytics choice before any event can be forwarded. The GA4 module
   // also fails closed, so this remains safe if storage is unavailable.
@@ -792,6 +818,14 @@ export default function HomeScreen() {
       return;
     }
     if (name === 'native_launch_ready') {
+      if (!eventOwnerGenerationAccepted) return;
+      const t0 =
+        typeof params?.t0 === 'number' && Number.isFinite(params.t0)
+          ? params.t0
+          : Date.now();
+      if (launchT0Ref.current === null) {
+        launchT0Ref.current = t0;
+      }
       if (launchReadyFallbackTimerRef.current) {
         clearTimeout(launchReadyFallbackTimerRef.current);
         launchReadyFallbackTimerRef.current = null;
@@ -799,10 +833,50 @@ export default function HomeScreen() {
       setExperienceReady(true);
       return;
     }
+    if (name === 'native_launch_settled') {
+      if (!eventOwnerGenerationAccepted) return;
+      if (launchReadyFallbackTimerRef.current) {
+        clearTimeout(launchReadyFallbackTimerRef.current);
+        launchReadyFallbackTimerRef.current = null;
+      }
+      if (topChromeTimerRef.current) {
+        clearTimeout(topChromeTimerRef.current);
+        topChromeTimerRef.current = null;
+      }
+      if (modesTimerRef.current) {
+        clearTimeout(modesTimerRef.current);
+        modesTimerRef.current = null;
+      }
+      if (launchT0Ref.current === null) {
+        launchT0Ref.current = Date.now();
+      }
+      launchBackdropOpacity.stopAnimation();
+      launchBackdropOpacity.setValue(0);
+      setLaunchBackdropDone(true);
+      if (!experienceReadyRef.current) {
+        setExperienceReady(true);
+      }
+      launchSnappedRef.current = true;
+      if (!topChromeRevealedRef.current) {
+        topChromeRevealedRef.current = true;
+        setTopChromeRevealed(true);
+      } else if (!isSessionRunningRef.current) {
+        accountButtonOpacity.stopAnimation();
+        accountButtonOpacity.setValue(1);
+      }
+      if (!modesRevealedRef.current) {
+        modesRevealedRef.current = true;
+        setModesRevealed(true);
+      }
+      return;
+    }
     if (name === 'page_viewed_breathing') {
       if (!experienceReadyRef.current && !launchReadyFallbackTimerRef.current) {
         launchReadyFallbackTimerRef.current = setTimeout(() => {
           launchReadyFallbackTimerRef.current = null;
+          if (launchT0Ref.current === null) {
+            launchT0Ref.current = Date.now();
+          }
           setExperienceReady(true);
         }, 500);
       }
@@ -842,6 +916,9 @@ export default function HomeScreen() {
       // Derive session running state from keep_awake so the mode tab hides
       // while a session is active. active=true on start/resume, false on
       // pause/stop/complete — confirmed via BreathingExperience.tsx:422-424.
+      if (params?.active === true) {
+        initialChromeSettledRef.current = true;
+      }
       setIsSessionRunning(params?.active === true);
       try {
         if (params?.active) await activateKeepAwakeAsync(KEEP_AWAKE_TAG);
@@ -956,9 +1033,11 @@ export default function HomeScreen() {
       fireGA4Event(name, params ?? {});
     }
   }, [
+    accountButtonOpacity,
     authSession?.user.id,
     edgeGlowOpacity,
     eventOwnerGeneration,
+    launchBackdropOpacity,
     onAudioState,
     onBinauralEnabled,
     onPhase,
@@ -1064,54 +1143,7 @@ export default function HomeScreen() {
               styles.launchBackdrop,
               { backgroundColor: baseBackdrop, opacity: launchBackdropOpacity },
             ]}
-          >
-            <Animated.View style={[StyleSheet.absoluteFill, { opacity: ambientTintOpacity }]}>
-              <LinearGradient
-                colors={
-                  experienceTheme === 'dark'
-                    ? [
-                        hexToRgba(modeColor, 0.18),
-                        hexToRgba(modeColor, 0.06),
-                        hexToRgba(modeColor, 0),
-                        hexToRgba(modeColor, 0.05),
-                        hexToRgba(modeColor, 0.14),
-                      ]
-                    : [
-                        hexToRgba(modeColor, 0.11),
-                        hexToRgba(modeColor, 0.03),
-                        hexToRgba(modeColor, 0),
-                        hexToRgba(modeColor, 0.03),
-                        hexToRgba(modeColor, 0.09),
-                      ]
-                }
-                locations={[0, 0.24, 0.5, 0.76, 1]}
-                start={{ x: 0.5, y: 0 }}
-                end={{ x: 0.5, y: 1 }}
-                style={StyleSheet.absoluteFill}
-              />
-              <LinearGradient
-                colors={
-                  experienceTheme === 'dark'
-                    ? [
-                        hexToRgba(modeColor, 0.12),
-                        hexToRgba(modeColor, 0.03),
-                        hexToRgba(modeColor, 0),
-                        hexToRgba(modeColor, 0.09),
-                      ]
-                    : [
-                        hexToRgba(modeColor, 0.08),
-                        hexToRgba(modeColor, 0.02),
-                        hexToRgba(modeColor, 0),
-                        hexToRgba(modeColor, 0.06),
-                      ]
-                }
-                locations={[0, 0.3, 0.55, 1]}
-                start={{ x: 0.1, y: 0.1 }}
-                end={{ x: 0.9, y: 0.9 }}
-                style={StyleSheet.absoluteFill}
-              />
-            </Animated.View>
-          </Animated.View>
+          />
         )}
         {summaryData != null && (
           <CompletionSummary
@@ -1123,7 +1155,7 @@ export default function HomeScreen() {
           />
         )}
         <Animated.View
-          pointerEvents={overlaysVisible ? 'auto' : 'none'}
+          pointerEvents={topChromeVisible ? 'auto' : 'none'}
           style={[
             styles.accountButtonWrap,
             // Mirror the webview header geometry (paddingTop: safeArea.top + 24,
@@ -1132,7 +1164,6 @@ export default function HomeScreen() {
             {
               top: safeAreaInsets.top + 24,
               opacity: accountButtonOpacity,
-              transform: [{ translateY: chromeTranslateY }],
             },
           ]}
         >
@@ -1141,7 +1172,7 @@ export default function HomeScreen() {
             accessibilityRole="button"
             accessibilityLanguage={bcp47}
             accessibilityLabel={tShell(authSession?.user ? 'account_open' : 'sign_in_to_sync')}
-            accessibilityElementsHidden={!overlaysVisible}
+            accessibilityElementsHidden={!topChromeVisible}
             style={[
               styles.accountButton,
               {
@@ -1167,13 +1198,12 @@ export default function HomeScreen() {
         </Animated.View>
         {USAGE_ANALYTICS_AVAILABLE && (
           <Animated.View
-            pointerEvents={overlaysVisible ? 'auto' : 'none'}
+            pointerEvents={topChromeVisible ? 'auto' : 'none'}
             style={[
               styles.privacyButtonWrap,
               {
                 top: safeAreaInsets.top + 78,
                 opacity: accountButtonOpacity,
-                transform: [{ translateY: chromeTranslateY }],
               },
             ]}
           >
@@ -1182,7 +1212,7 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLanguage={bcp47}
               accessibilityLabel={tShell('privacy_choices_open')}
-              accessibilityElementsHidden={!overlaysVisible}
+              accessibilityElementsHidden={!topChromeVisible}
               style={[
                 styles.privacyButton,
                 {
@@ -1207,7 +1237,17 @@ export default function HomeScreen() {
         )}
         <ModeLibrarySheet
           theme={experienceTheme}
-          hidden={!overlaysVisible}
+          hidden={isSessionRunning || settingsOpen}
+          launchRevealed={experienceReady && modesRevealed}
+          launchFadeDurationMs={
+            launchSnappedRef.current
+              ? 0
+              : scaleLaunchMs(
+                  reduceMotion
+                    ? LAUNCH_TIMING.REDUCED_MOTION_FADE_MS
+                    : LAUNCH_TIMING.CHROME_DURATION_MS,
+                )
+          }
           activeModeName={activeModeName}
           onSelectMode={handleSelectMode}
         />
