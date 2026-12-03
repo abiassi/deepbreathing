@@ -2393,7 +2393,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           >
             <div
               data-settings-header
-              className="settings-header sticky top-0 z-20 flex items-center justify-between"
+              className="settings-header sticky top-0 z-20 flex items-center justify-between gap-3"
               style={{
                 paddingTop: safeAreaInsets.top + 16,
                 paddingBottom: 12,
@@ -2401,12 +2401,12 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                 paddingRight: safeAreaInsets.right + 24,
               }}
             >
-              <h2 id="breathing-settings-title" className="text-xl font-semibold text-card-foreground">{t('ui.settings')}</h2>
+              <h2 id="breathing-settings-title" className="min-w-0 text-xl font-semibold text-card-foreground">{t('ui.settings')}</h2>
               <button
                 ref={settingsCloseRef}
                 onClick={() => setControlsOpen(false)}
                 type="button"
-                className="inline-flex items-center justify-center rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors"
+                className="inline-flex shrink-0 items-center justify-center rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors"
                 style={{ minWidth: 44, minHeight: 44 }}
                 aria-label={t('ui.close_settings')}
               >
@@ -2414,13 +2414,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
               </button>
               <div
                 aria-hidden="true"
-                className="settings-header-fade pointer-events-none absolute inset-x-0 top-full h-8"
+                className="settings-header-fade pointer-events-none absolute inset-x-0 top-full"
               />
             </div>
             <div
               className="space-y-6"
               style={{
-                paddingTop: 14,
+                paddingTop: 22,
                 paddingBottom: safeAreaInsets.bottom + 40,
                 paddingLeft: safeAreaInsets.left + 24,
                 paddingRight: safeAreaInsets.right + 24,
