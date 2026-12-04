@@ -118,7 +118,7 @@ function base64url(input) {
   return Buffer.from(input).toString("base64url");
 }
 
-async function getGoogleAccessToken() {
+export async function getGoogleAccessToken() {
   const keyFile = resolvePath(
     process.env.GA4_SA_KEY_FILE ||
       process.env.GSC_SA_KEY_FILE ||
@@ -173,7 +173,7 @@ async function gscQuery(token, body) {
   return (await res.json()).rows ?? [];
 }
 
-async function ga4RunReport(token, body) {
+export async function ga4RunReport(token, body) {
   const res = await fetch(
     `https://analyticsdata.googleapis.com/v1beta/properties/${GA4_PROPERTY_ID}:runReport`,
     {

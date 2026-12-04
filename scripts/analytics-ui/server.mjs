@@ -16,12 +16,14 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAnalytics, collectApple, collectPageDetail, collectUsers } from "./collect.mjs";
+import { collectDigest, formatDigestMarkdown } from "./digest.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HTML_PATH = path.join(__dirname, "index.html");
 const HOST = "127.0.0.1";
 const OVERVIEW_TTL_MS = 5 * 60 * 1000;
 const APPLE_TTL_MS = 15 * 60 * 1000;
+const DIGEST_TTL_MS = 15 * 60 * 1000;
 const PAGE_TTL_MS = 5 * 60 * 1000;
 const USERS_TTL_MS = 2 * 60 * 1000;
 
@@ -189,6 +191,22 @@ const server = http.createServer(async (req, res) => {
         APPLE_TTL_MS,
         refresh,
         () => collectApple({ days }),
+      );
+      sendJson(res, 200, data);
+      return;
+    }
+
+    if (url.pathname === "/api/digest") {
+      const refresh = url.searchParams.get("refresh") === "1";
+      const includeApple = url.searchParams.get("apple") !== "0";
+      const data = await cached(
+        `digest:${includeApple ? "full" : "no-apple"}`,
+        DIGEST_TTL_MS,
+        refresh,
+        async () => {
+          const digest = await collectDigest({ includeApple });
+          return { ...digest, markdown: formatDigestMarkdown(digest) };
+        },
       );
       sendJson(res, 200, data);
       return;

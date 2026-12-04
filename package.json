@@ -23,6 +23,7 @@
     "seo:opportunities": "node ./scripts/seo-opportunities.mjs",
     "seo:audit": "node ./scripts/seo-audit-local.mjs",
     "analytics:ui": "node ./scripts/analytics-ui/server.mjs",
+    "analytics:digest": "node ./scripts/analytics-ui/digest.mjs",
     "build:og-translations": "node ./scripts/build-og-translations.mjs",
     "og:registry": "node ./scripts/build-og-registry.mjs",
     "og:sync": "pnpm exec next build && pnpm og:registry && pnpm exec next build && pnpm run check:og-registry",
