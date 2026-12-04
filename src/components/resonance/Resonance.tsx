@@ -111,6 +111,7 @@ interface ResonanceProps {
   locale?: string;
   localizedRoutePaths?: readonly string[];
   modeDisplayName?: string;
+  modeLabelOverride?: string;
   routeClientMessages?: ResonanceRouteClientMessages;
 }
 
@@ -185,7 +186,7 @@ type DurationMetrics = {
 
 
 
-const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMode, immersive, snowMode = false, forcedTheme, backgroundVariant = 'default', embedMode = false, noMobileBottomPad = false, locale, localizedRoutePaths, modeDisplayName, routeClientMessages }) => {
+const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMode, immersive, snowMode = false, forcedTheme, backgroundVariant = 'default', embedMode = false, noMobileBottomPad = false, locale, localizedRoutePaths, modeDisplayName, modeLabelOverride, routeClientMessages }) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -1205,6 +1206,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const handleModeSelect = useCallback(
     (mode: ModeName, options: { navigate?: boolean } = {}) => {
+      if (mode === activeMode && mode === initialMode && modeLabelOverride) {
+        return;
+      }
       const shouldNavigate = options.navigate ?? true;
       const slug = shouldNavigate ? modeToSlug[mode] : undefined;
       const destinationPath = slug ? resolveClientHref(`/breathe/${slug}`) : pathname;
@@ -1230,7 +1234,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         }
       }
     },
-    [activeMode, isRunning, pathname, resolveClientHref, router]
+    [activeMode, initialMode, isRunning, modeLabelOverride, pathname, resolveClientHref, router]
   );
 
   const handleAIRecommendation = (rec: AIRecommendation) => {
@@ -1854,8 +1858,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         mode: activeMode,
         locale: runtimePhrases.locale,
         bundle: runtimePhraseBundle,
+        modeLabelOverride: activeMode === initialMode ? modeLabelOverride : undefined,
       }),
-    [activeMode, runtimePhrases.locale, runtimePhraseBundle]
+    [activeMode, initialMode, modeLabelOverride, runtimePhrases.locale, runtimePhraseBundle]
   );
 
   const durationSummary = useMemo(() => {
@@ -2536,6 +2541,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         sessionSeconds={sessionSeconds}
         activeMode={activeMode}
         defaultMode={defaultMode}
+        modeLabelOverride={modeLabelOverride}
         locale={locale}
         runtimeLocale={runtimePhrases.locale}
         themeColor={themeColor}

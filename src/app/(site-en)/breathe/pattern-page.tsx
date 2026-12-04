@@ -18,6 +18,7 @@ import {
 import type { NativeRouteRenderContext } from "@/i18n/render-context";
 import type { ProofServerChromeMessages } from "@/i18n/content/proof/types";
 import { ResonanceClient as Resonance } from "@/components/resonance/resonance-client";
+import { resolveModeLabelOverride } from "@/components/resonance/active-pattern-tag";
 
 const baseUrl = "https://deepbreathingexercises.com";
 
@@ -248,6 +249,7 @@ export function PatternPage({
           locale={renderContext?.locale}
           localizedRoutePaths={renderContext?.localizedRoutePaths}
           modeDisplayName={page.hero.title}
+          modeLabelOverride={resolveModeLabelOverride(routeSlug)}
         />
         <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col items-center px-6 pb-6 text-center pointer-events-none sm:inset-y-0 sm:left-0 sm:max-w-xl sm:items-start sm:justify-center sm:py-20 sm:text-left">
           <div className="pointer-events-auto">
