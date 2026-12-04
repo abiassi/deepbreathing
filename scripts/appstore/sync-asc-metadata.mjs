@@ -85,14 +85,28 @@ export async function syncMetadata(args = [], {
     planGroup(client, appId, "appInfo", local),
     planGroup(client, appId, "version", local),
   ]);
+  let resolvedVersion = version;
   if (options.apply) {
     if (!appInfo.target?.editable || !version.target?.editable) {
       throw new Error(`Metadata apply requires editable app info and iOS version. ${describeTarget("App info", appInfo.target)} ${describeTarget("iOS version", version.target)}`);
     }
     await applyGroup(client, groups.appInfo, appInfo);
-    await applyGroup(client, groups.version, version);
+    if (appInfo.localizations.some(({ action }) => action === "create")) {
+      const refreshedRemote = await readLocalizations(
+        client,
+        `${groups.version.parent}s`,
+        version.target,
+        groups.version.type,
+      );
+      resolvedVersion = {
+        ...version,
+        existingLocales: [...refreshedRemote.keys()].sort(),
+        localizations: planLocalizations(groups.version.fields, "version", local, refreshedRemote),
+      };
+    }
+    await applyGroup(client, groups.version, resolvedVersion);
   }
-  return { mode: options.apply ? "apply" : "dry-run", app, appInfo, version };
+  return { mode: options.apply ? "apply" : "dry-run", app, appInfo, version: resolvedVersion };
 }
 
 function summarize(result) {

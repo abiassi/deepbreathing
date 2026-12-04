@@ -318,11 +318,6 @@ export const DEPENDENCY_GROUPS = Object.freeze([
     title: "Operational instructions and analytics integrations (mixed active and stale)",
     entries: [
       {
-        file: "CLAUDE.md",
-        marker: "mass-translate",
-        detail: "Canonical project guidance still documents proxy URL semantics and old OAuth context.",
-      },
-      {
         file: "AGENTS.md",
         marker: "origin.deepbreathingexercises.com",
         detail: "Project environment declares the origin application endpoint.",
