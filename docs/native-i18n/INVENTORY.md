@@ -270,7 +270,7 @@ The groups below separate live coupling from migration provenance and historical
 | `src/app/api/auth/[...all]/route.test.ts:38` | Pins the origin-host Expo authorization proxy rejection path without exercising a live identity provider. |
 | `src/app/api/v1/analytics/route.test.ts:25` | Pins the first-party analytics relay contract while keeping Measurement Protocol credentials server-side. |
 | `scripts/check-og-image.sh:17` | Defaults diagnostics to the origin alias rather than the apex. |
-| `.claude/skills/dbe-accounts-auth/SKILL.md:44` | The auth health runbook explicitly probes the origin callback path. |
+| `.claude/skills/dbe-accounts-auth/SKILL.md:28` | The auth health runbook explicitly probes the origin callback path. |
 
 ### Generated translation content and build tooling (active until replaced)
 
@@ -311,8 +311,8 @@ The groups below separate live coupling from migration provenance and historical
 | Evidence | Dependency / cutover implication |
 |---|---|
 | `AGENTS.md:3` | Project environment declares the origin application endpoint. |
-| `.claude/skills/daily-indexing/SKILL.md:19` | Correctly states that MassTranslate submission/OAuth paths are retired for indexing; keep this negative dependency true. |
-| `docs/runbooks/tools-and-data-sources.md:71` | Primary live runbook for proxy cache, signed-webhook bypass, URL semantics, and remaining GSC/Bing fallbacks. |
+| `.claude/skills/daily-indexing/SKILL.md:14` | Correctly states that MassTranslate submission/OAuth paths are retired for indexing; keep this negative dependency true. |
+| `docs/runbooks/tools-and-data-sources.md:72` | Primary live runbook for proxy cache, signed-webhook bypass, URL semantics, and remaining GSC/Bing fallbacks. |
 | `docs/runbooks/weekly-funnel-refresh.md:78` | Still contains MassTranslate GSC/Bing synchronization commands and OAuth recovery steps. |
 | `docs/FUNNEL-DASHBOARD.md:250` | A dated dashboard snapshot names MassTranslate as a prior GSC data source. |
 
