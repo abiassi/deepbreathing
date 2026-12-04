@@ -1,4 +1,23 @@
+import type { LocaleCode } from "../i18n";
+
 export const APP_STORE_URL = "https://apps.apple.com/app/id6786431781";
+
+export const LIVE_LOCALIZED_APP_STORE_LOCALES: ReadonlySet<LocaleCode> =
+  new Set([
+    "en-US",
+    "de-DE",
+    "es-ES",
+    "fr-FR",
+    "it-IT",
+    "ja-JP",
+    "pt-BR",
+  ]);
+
+export function isAppStorePromotionEnabledForLocale(
+  locale: LocaleCode,
+): boolean {
+  return LIVE_LOCALIZED_APP_STORE_LOCALES.has(locale);
+}
 
 export type AppStorePromotionVariant = "landing" | "strip";
 
