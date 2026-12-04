@@ -163,6 +163,40 @@ test("metadata apply patches changed fields and creates missing locales on their
   }
 });
 
+test("metadata apply re-fetches version localizations after creating appInfoLocalizations so auto-created ASC stubs are patched instead of 409", async () => {
+  const remoteVersionLocales = [
+    resource("en-version", { locale: "en-US", ...english.version }),
+  ];
+  const routes = {
+    ...metadataRoutes(),
+    [`GET ${infoLocales}`]: [resource("en-info", { locale: "en-US", ...english.appInfo })],
+    [`GET ${versionLocales}`]: () => [...remoteVersionLocales],
+    "POST /v1/appInfoLocalizations": ({ body }) => {
+      const { data } = JSON.parse(body);
+      const locale = data.attributes.locale;
+      remoteVersionLocales.push(resource(`${locale}-version-stub`, { locale }));
+      return 204;
+    },
+    "POST /v1/appStoreVersionLocalizations": ({ body }) => {
+      const { data } = JSON.parse(body);
+      if (remoteVersionLocales.some((row) => row.attributes.locale === data.attributes.locale)) {
+        return new Response("Conflict: stub localization already exists", { status: 409 });
+      }
+      return 204;
+    },
+    "PATCH /v1/appStoreVersionLocalizations/ja-version-stub": 204,
+  };
+  const { seen, clientOptions } = mockApi(routes);
+  const report = await syncMetadata(["--locales", "en-US,ja", ...applyFlags], { clientOptions });
+  const writes = seen.filter(({ method }) => method !== "GET");
+  assert.deepEqual(writes.map(({ key }) => key), [
+    "POST /v1/appInfoLocalizations",
+    "PATCH /v1/appStoreVersionLocalizations/ja-version-stub",
+  ]);
+  assert.equal(report.version.localizations.find((item) => item.locale === "ja")?.action, "update");
+  assert.equal(report.version.localizations.find((item) => item.locale === "ja")?.id, "ja-version-stub");
+});
+
 test("ASC client verifies the JWT contract, retries GETs, and rejects off-origin pagination without following it", async () => {
   let attempts = 0;
   let verifiedJwt = false;

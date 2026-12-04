@@ -58,6 +58,52 @@ const {
   resolveModeOptionLabel,
 } = await import("../../src/components/resonance/active-pattern-tag.ts");
 const { ModeName } = await import("../../src/components/resonance/types.ts");
+const { breathingPages } = await import("../../src/data/breathing-pages.ts");
+
+const CANONICAL_MODE_SLUG = {
+  [ModeName.Box]: "box",
+  [ModeName.Relax]: "4-7-8",
+  [ModeName.Coherent]: "coherent",
+  [ModeName.Sigh]: "physiological-sigh",
+  [ModeName.WimHof]: "wim-hof",
+  [ModeName.PursedLip]: "pursed-lip",
+  [ModeName.NadiShodhana]: "nadi-shodhana",
+  [ModeName.Ujjayi]: "ujjayi",
+  [ModeName.Belly]: "belly",
+  [ModeName.Buteyko]: "buteyko",
+  [ModeName.Tummo]: "tummo",
+  [ModeName.BreathOfFire]: "breath-of-fire",
+};
+
+test("every proxy pattern page whose slug differs from its canonical mode route defines resolveModeLabelOverride", () => {
+  assert.ok(breathingPages.length > 0, "expected breathingPages to be non-empty");
+  for (const mode of Object.values(ModeName)) {
+    assert.ok(
+      CANONICAL_MODE_SLUG[mode],
+      `ModeName "${mode}" is missing from CANONICAL_MODE_SLUG in active-pattern-tag.test.mjs.`,
+    );
+  }
+  for (const page of breathingPages) {
+    const canonicalSlug = CANONICAL_MODE_SLUG[page.mode];
+    assert.ok(
+      canonicalSlug,
+      `Breathing page "${page.slug}" uses mode "${page.mode}" which has no canonical route slug.`,
+    );
+    const override = resolveModeLabelOverride(page.slug);
+    if (page.slug !== canonicalSlug) {
+      assert.ok(
+        typeof override === "string" && override.trim().length > 0,
+        `Proxy pattern page "${page.slug}" uses analog mode "${page.mode}" (canonical slug "${canonicalSlug}") without an explicit resolveModeLabelOverride("${page.slug}") entry.`,
+      );
+    } else {
+      assert.equal(
+        override,
+        undefined,
+        `Canonical pattern page "${page.slug}" should not define a redundant resolveModeLabelOverride entry.`,
+      );
+    }
+  }
+});
 
 test("9D Breathwork explainer routes resolve to the 9D Breathwork mode label override", () => {
   assert.equal(resolveModeLabelOverride("9d-breathwork"), "9D Breathwork");
