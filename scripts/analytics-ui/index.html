@@ -155,6 +155,45 @@
       .pill.unavailable .dot { background: #a8a29e; }
       .pill.error .dot { background: var(--red); }
 
+      .digest-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: 16px;
+        margin-top: 12px;
+      }
+      @media (max-width: 900px) { .digest-grid { grid-template-columns: 1fr; } }
+      .digest-triggers { display: flex; flex-direction: column; gap: 8px; }
+      .digest-trigger-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.4;
+      }
+      .digest-opps { display: flex; flex-direction: column; gap: 8px; }
+      .digest-opp-item {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        font-size: 12.5px;
+        line-height: 1.4;
+      }
+      .digest-opp-item .opp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .digest-opp-item .opp-title { font-weight: 600; }
+      .digest-opp-item .opp-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+      .digest-opp-link {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--sage);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
       main {
         max-width: 1360px;
         margin: 0 auto;
@@ -650,6 +689,20 @@
 
       <section class="spark-strip" id="sparkStrip"></section>
 
+      <section class="card" id="digestSection">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2>Weekly Health &amp; Opportunities</h2>
+            <span class="pill loading" id="digestVerdictPill"><span class="dot"></span>Checking health &amp; triggers...</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="hint" id="digestMetaHint">Shared with scheduled growth check</span>
+            <button class="btn" id="copyDigestBtn" disabled>Copy Brief</button>
+          </div>
+        </div>
+        <div id="digestBody"><div class="skeleton"></div></div>
+      </section>
+
       <section class="grid-2">
         <div class="card">
           <div class="card-header">
@@ -808,6 +861,7 @@
         usersFilter: "",
         overview: null,
         apple: null,
+        digest: null,
         users: null,
         seriesVisible: { gscClicks: true, bingClicks: true, ga4Users: true },
       };
@@ -907,6 +961,18 @@
               state.apple = { status: "error", reason: err.message };
               renderSourcesBar();
               renderApplePanel();
+            });
+
+          // Fetch unified health digest & ranked opportunities asynchronously.
+          fetch(`/api/digest${refresh ? "?refresh=1" : ""}`)
+            .then((r) => r.json())
+            .then((payload) => {
+              state.digest = payload;
+              renderDigestSection();
+            })
+            .catch((err) => {
+              state.digest = { error: err.message };
+              renderDigestSection();
             });
           await usersPromise;
         } catch (err) {
@@ -1874,10 +1940,86 @@
         a.download = `dbe-users-${state.usersScope}-${state.days}d.csv`;
         a.click();
       };
+      function renderDigestSection() {
+        const pill = document.getElementById("digestVerdictPill");
+        const hint = document.getElementById("digestMetaHint");
+        const body = document.getElementById("digestBody");
+        const copyBtn = document.getElementById("copyDigestBtn");
+        const d = state.digest;
+        if (!d || d.error) {
+          pill.className = "pill error";
+          pill.innerHTML = `<span class="dot"></span>Digest unavailable`;
+          body.innerHTML = `<div class="hint" style="margin-top:8px">${esc(d?.error || "Failed to load digest")}</div>`;
+          copyBtn.disabled = true;
+          return;
+        }
+        const fired = (d.triggers || []).filter((t) => t.fired);
+        const pillCls = d.verdict === "HEALTHY_NO_ACTION" ? "ok" : d.verdict === "TRIGGER_FIRED" ? "partial" : "error";
+        const pillText =
+          d.verdict === "HEALTHY_NO_ACTION"
+            ? "Healthy · No Action"
+            : d.verdict === "TRIGGER_FIRED"
+              ? `${fired.length} Trigger${fired.length === 1 ? "" : "s"} Fired`
+              : "Proposal Only";
+        pill.className = `pill ${pillCls}`;
+        pill.innerHTML = `<span class="dot"></span>${esc(pillText)}`;
+        hint.textContent = `Matured through ${d.scoreboard?.windows?.w7Current?.end || "—"} · shared with weekly growth check`;
+        copyBtn.disabled = !d.markdown;
+
+        const triggerHtml = (d.triggers || [])
+          .map((t) => {
+            const cls = !t.fired ? "ok" : t.severity === "high" ? "error" : "partial";
+            return `<div class="digest-trigger-row">
+              <span class="pill ${cls}" style="flex:0 0 auto"><span class="dot"></span>${esc(t.label)}</span>
+              <span>${esc(t.detail)}</span>
+            </div>`;
+          })
+          .join("");
+
+        const opps = d.topOpportunities || [];
+        const oppsHtml = opps.length
+          ? opps
+              .map((op) => {
+                const titleNode = op.path
+                  ? `<button class="digest-opp-link" data-digest-path="${esc(op.path)}">${esc(op.title)}</button>`
+                  : `<span class="opp-title">${esc(op.title)}</span>`;
+                return `<div class="digest-opp-item">
+                  <div class="opp-head">
+                    <span class="pill ok" style="font-size:11px;padding:1px 7px">${esc(op.kind)}</span>
+                    ${titleNode}
+                  </div>
+                  <div class="opp-meta">${esc(op.metric)} — ${esc(op.action)}</div>
+                </div>`;
+              })
+              .join("")
+          : `<div class="hint">No high-confidence opportunities surfaced this week.</div>`;
+
+        body.innerHTML = `<div class="digest-grid">
+          <div class="digest-triggers">${triggerHtml}</div>
+          <div class="digest-opps">${oppsHtml}</div>
+        </div>`;
+        body.querySelectorAll("[data-digest-path]").forEach((el) => {
+          el.onclick = () => openDrawer(el.dataset.digestPath);
+        });
+      }
+
+      document.getElementById("copyDigestBtn").onclick = async () => {
+        if (!state.digest?.markdown) return;
+        const btn = document.getElementById("copyDigestBtn");
+        try {
+          await navigator.clipboard.writeText(state.digest.markdown);
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy Brief"; }, 1600);
+        } catch {
+          btn.textContent = "Copy failed";
+          setTimeout(() => { btn.textContent = "Copy Brief"; }, 1600);
+        }
+      };
+
       document.getElementById("refreshBtn").onclick = () => loadAll(true);
       document.getElementById("exportBtn").onclick = () => {
         if (!state.overview) return;
-        const blob = new Blob([JSON.stringify({ overview: state.overview, apple: state.apple }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ overview: state.overview, apple: state.apple, digest: state.digest }, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = `dbe-analytics-${state.overview.windows.current.end}.json`;
