@@ -28,6 +28,7 @@ This file is the operational counterpart to:
 | Apple team (iOS app) | `7ZCKCVM4C5`, Amorim Ferreira (Individual). It owns App Store app `6786431781`, bundle `com.deepbreathing.app`, the distribution certificate, the EAS Submit key `H2UL53B626` (`APP_MANAGER` — cannot read Analytics Reports, returns 403), and the App Store Connect Analytics key `TL94FATGMB` (`Admin`, issuer `6ba2150b-d566-4f28-a4f4-cbc2ba7e5c75`; local config `~/.config/dbe-asc-analytics.json`, backup in 1Password Agent Work item `Deep Breathing - App Store Connect Analytics key TL94FATGMB`). The `tzolking@gmail.com` Apple ID can also see `M29XZH5LMJ` (Reentry Systems). That team owned the app until the transfer in early November 2026 and signed builds through 1.0.1 (22). It can no longer see the app. Release blockers from the transfer: [`docs/appstore/team-transfer-1.0.2.md`](../appstore/team-transfer-1.0.2.md). Pick the Individual team in EAS prompts. (Updated Dec 1) |
 | YouTube channel | `@deepbreathingexercises` (ID `UC17_GvnAKkxsv39BMVE3MdQ`) |
 | YouTube Data API key | `~/.config/dbe-youtube-api-key` (mbp14 + mbp16) · `task/youtube-api-key.txt` (orangepi digest) — restricted to `youtube.googleapis.com`, never expires |
+| Unified analytics dashboard | Local `pnpm analytics:ui` (`http://127.0.0.1:3333`) · live on `mbp16` via Tailscale: `https://abi-16-mbp.platy-economy.ts.net:3343` |
 
 If any of these change, update this file FIRST, then update FUNNEL-DASHBOARD.md and any active runbooks.
 
@@ -241,9 +242,10 @@ mcp__scheduled-tasks__create_scheduled_task \
 **Tool:** `agent-browser` (isolated session, never Abi's main Chrome) or `.claude/skills/verify-deepbreathing/SKILL.md` — navigate the cache-busted prod URL (`?cb=$(date +%s%N)`), verify 0 console/page errors across desktop (`1280×800`), mobile (`375×812`), and a localized route (`/es`), and click through a session start.
 **Local/staging preview:** Feature branches get no Vercel preview; for interactive PRs held for visual review, preview locally via `scripts/dev/setup-local-db.sh` + `pnpm dev` (or push to `staging`).
 
-### App Store Connect analytics script contract
+### App Store Connect analytics & release notes
 
-`scripts/appstore/apple-reports.mjs` expects `{ startDate, endDate }` (not `{ start, end }`) and takes ~10–30s per live pull. Interactive callers (such as `scripts/analytics-ui/`) should load it asynchronously rather than blocking initial render.
+- **Analytics script contract:** `scripts/appstore/apple-reports.mjs` expects `{ startDate, endDate }` (not `{ start, end }`) and takes ~10–30s per live pull. Interactive callers (such as `scripts/analytics-ui/`) should load it asynchronously rather than blocking initial render.
+- **Release checks:** Run `pnpm appstore:status` before cutting a release. If `eas submit` queues >10m, fall back to `xcrun altool`. Confirm `READY_FOR_SALE` on public iTunes Lookup before flipping `LIVE_LOCALIZED_APP_STORE_LOCALES`.
 
 ---
 
