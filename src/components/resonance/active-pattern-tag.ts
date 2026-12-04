@@ -54,17 +54,50 @@ export function getStepperModes(initialMode: ModeName, activeMode: ModeName): Mo
   return modes;
 }
 
+const SLUG_MODE_LABEL_OVERRIDES: Readonly<Record<string, string>> = {
+  '9d-breathwork': '9D Breathwork',
+  'hope-cartel-9d-breathwork': '9D Breathwork',
+};
+
+export function resolveModeLabelOverride(slug: string): string | undefined {
+  return SLUG_MODE_LABEL_OVERRIDES[slug];
+}
+
 export function formatActivePatternTag({
   mode,
   locale,
   bundle,
+  modeLabelOverride,
 }: {
   mode: ModeName;
   locale: string;
   bundle?: RuntimePhraseBundle;
+  modeLabelOverride?: string;
 }): string {
+  if (modeLabelOverride) {
+    return modeLabelOverride;
+  }
   const baseLocale = locale.toLowerCase().split('-')[0];
   return baseLocale === 'en'
     ? CONCISE_EN_MODE_LABELS[mode]
     : resolveRuntimeModeLabel(locale, mode, bundle);
+}
+
+export function resolveModeOptionLabel({
+  mode,
+  defaultMode,
+  locale,
+  bundle,
+  modeLabelOverride,
+}: {
+  mode: ModeName;
+  defaultMode?: ModeName;
+  locale: string;
+  bundle?: RuntimePhraseBundle;
+  modeLabelOverride?: string;
+}): string {
+  if (modeLabelOverride && mode === defaultMode) {
+    return modeLabelOverride;
+  }
+  return resolveRuntimeModeLabel(locale, mode, bundle);
 }

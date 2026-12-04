@@ -24,7 +24,8 @@ import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from '@/comp
 import { ConversionNudge } from '@/components/auth/conversion-nudge';
 import { BREATHING_PATTERNS, WIM_HOF_PROTOCOL } from '../constants';
 import { ModeName } from '../types';
-import { resolveRuntimeModeLabel, type RuntimePhraseKey } from '../runtime-phrases';
+import { type RuntimePhraseKey } from '../runtime-phrases';
+import { resolveModeOptionLabel } from '../active-pattern-tag';
 import { useRuntimePhraseBundle } from '../runtime-phrases-provider';
 import {
   BreathCalibrator,
@@ -120,6 +121,7 @@ interface QuickControlsSheetProps {
   sessionSeconds: number;
   activeMode: ModeName;
   defaultMode?: ModeName;
+  modeLabelOverride?: string;
   locale?: string;
   runtimeLocale: string;
   themeColor: string;
@@ -156,6 +158,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
   sessionSeconds,
   activeMode,
   defaultMode,
+  modeLabelOverride,
   locale,
   runtimeLocale,
   themeColor,
@@ -188,7 +191,13 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
 
   const currentPattern = BREATHING_PATTERNS[activeMode];
   const runtimePhraseBundle = useRuntimePhraseBundle();
-  const activeModeLabel = resolveRuntimeModeLabel(runtimeLocale, activeMode, runtimePhraseBundle);
+  const activeModeLabel = resolveModeOptionLabel({
+    mode: activeMode,
+    defaultMode,
+    locale: runtimeLocale,
+    bundle: runtimePhraseBundle,
+    modeLabelOverride,
+  });
   const activeSoundMeta = SOUND_PRESETS.find((item) => item.id === soundPreset) ?? SOUND_PRESETS[2];
   const displayedVolume = soundPreset === 'off' ? 0 : Math.min(1, Math.max(0, volume));
   const displayedVolumePercent = Math.round(displayedVolume * 100);
@@ -478,7 +487,13 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {visibleModes.map((mode) => {
-                            const label = resolveRuntimeModeLabel(runtimeLocale, mode.name, runtimePhraseBundle);
+                            const label = resolveModeOptionLabel({
+                              mode: mode.name,
+                              defaultMode,
+                              locale: runtimeLocale,
+                              bundle: runtimePhraseBundle,
+                              modeLabelOverride,
+                            });
                             const active = activeMode === mode.name;
                             return (
                               <button
