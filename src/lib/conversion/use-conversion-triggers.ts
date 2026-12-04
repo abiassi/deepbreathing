@@ -46,11 +46,31 @@ function saveState(state: ConversionState) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-export function useConversionTriggers(isAuthenticated: boolean) {
+export function shouldTrackSettingsNudgeImpression(params: {
+  isAuthenticated: boolean;
+  showSettingsNudge: boolean;
+  isSettingsSurfaceOpen: boolean;
+  alreadyTracked: boolean;
+}): boolean {
+  return (
+    !params.isAuthenticated &&
+    params.showSettingsNudge &&
+    params.isSettingsSurfaceOpen &&
+    !params.alreadyTracked
+  );
+}
+
+export function useConversionTriggers(
+  isAuthenticated: boolean,
+  isSettingsSurfaceOpen = true
+) {
   const [state, setState] = useState<ConversionState>(DEFAULT_STATE);
   const [showSessionPrompt, setShowSessionPrompt] = useState(false);
   const [showSettingsNudge, setShowSettingsNudge] = useState(false);
   const [variant, setVariant] = useState<ConversionVariant>("control");
+  const showSessionPromptRef = useRef(showSessionPrompt);
+  showSessionPromptRef.current = showSessionPrompt;
+  const settingsNudgeTrackedRef = useRef(false);
 
   // Authoritative copy of the accounting state. We read from this (not the
   // setState updater arg) so every callback can compute the next state and fire
@@ -80,8 +100,31 @@ export function useConversionTriggers(isAuthenticated: boolean) {
     if (isAuthenticated) {
       setShowSessionPrompt(false);
       setShowSettingsNudge(false);
+      settingsNudgeTrackedRef.current = false;
     }
   }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!showSettingsNudge || isAuthenticated) {
+      settingsNudgeTrackedRef.current = false;
+      return;
+    }
+    if (
+      shouldTrackSettingsNudgeImpression({
+        isAuthenticated,
+        showSettingsNudge,
+        isSettingsSurfaceOpen,
+        alreadyTracked: settingsNudgeTrackedRef.current,
+      })
+    ) {
+      settingsNudgeTrackedRef.current = true;
+      trackEvent("conversion_prompt_shown", {
+        trigger: "settings_change",
+        change_count: stateRef.current.settingsChanges,
+        variant: getConversionVariant(),
+      });
+    }
+  }, [isAuthenticated, showSettingsNudge, isSettingsSurfaceOpen]);
 
   const onSessionComplete = useCallback(
     (sessionSeconds: number) => {
@@ -126,14 +169,13 @@ export function useConversionTriggers(isAuthenticated: boolean) {
       next.settingsChanges >= 1 &&
       !prev.dismissed.settings &&
       prev.convertedAt === null &&
-      !showSessionPrompt // don't show both at once
+      !showSessionPromptRef.current // don't show both at once
     ) {
-      trackEvent("conversion_prompt_shown", { trigger: "settings_change", change_count: next.settingsChanges, variant: getConversionVariant() });
       setShowSettingsNudge(true);
     }
 
     commit(next);
-  }, [isAuthenticated, showSessionPrompt, commit]);
+  }, [isAuthenticated, commit]);
 
   const dismissSession = useCallback(() => {
     trackEvent("conversion_prompt_dismissed", { trigger: "session_complete", variant: getConversionVariant() });
