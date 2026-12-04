@@ -27,7 +27,7 @@ test("audits all structured routes deterministically against the checked-in cata
   // Drift-detection baseline, not a correctness claim. Re-pin it deliberately when
   // structured content legitimately changes, and read the classification diff below
   // to confirm the change is the one you intended.
-  assert.equal(first.digest, "298e0c6f2525e499790a76605e14a22f359d7f4fcee397578597903a195b5c2e");
+  assert.equal(first.digest, "b0bde0de419caff42c96415ec1fffb0840937631591510360ae3b1ed55640f7f");
   assert.deepEqual(first.locales, ["de-de", "es-es", "fr-fr", "ja-jp", "pt-br"]);
   assert.deepEqual(first.summary.datasets, { breathing: 14, "use-case": 18 });
   assert.equal(first.summary.pages, 32);
@@ -54,8 +54,8 @@ test("accounts for every string leaf and preserves the current mapping baseline"
 
   assert.deepEqual(summary.contentMatches, {
     ambiguous: 149,
-    missing: 737,
-    unique: 2037,
+    missing: 742,
+    unique: 2032,
   });
   assert.equal(
     Object.values(summary.contentMatches).reduce((total, count) => total + count, 0),
@@ -63,9 +63,9 @@ test("accounts for every string leaf and preserves the current mapping baseline"
   );
   // Watch `unsafe_translation_conflict`: it counts leaves whose translations disagree.
   assert.deepEqual(summary.contentBridge, {
-    incomplete: 737,
+    incomplete: 742,
     safe_equivalent_ambiguity: 123,
-    safe_unique: 2037,
+    safe_unique: 2032,
     unsafe_translation_conflict: 26,
   });
   assert.deepEqual(summary.contextEvidence, {
@@ -73,12 +73,12 @@ test("accounts for every string leaf and preserves the current mapping baseline"
     ambiguousLeavesWithConflictingTranslations: 26,
     ambiguousLeavesWithEquivalentTranslations: 123,
     distinctConflictingSourceTexts: 13,
-    matchedLeaves: 2186,
+    matchedLeaves: 2181,
     matchedLeavesWithSemanticFieldKey: 0,
   });
 
   for (const locale of audit.locales) {
     assert.equal(summary.perLocale[locale].matchedButMissingTranslation, 0);
-    assert.equal(summary.perLocale[locale].sourceMissing, 737);
+    assert.equal(summary.perLocale[locale].sourceMissing, 742);
   }
 });

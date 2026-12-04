@@ -3434,15 +3434,15 @@ const ninthDimensionPage: BreathingPageContent = {
     },
     {
       heading: "What a session is actually like",
-      content: "A typical paid 9D session runs 60 to 120 minutes total. It opens with intention-setting and a body scan (~10 minutes), moves into the active breath phase set to the nine-layer soundtrack (~45 minutes), then closes with integration in silence (~15 minutes). Emotional release — crying, shaking, laughing — is common and considered part of the experience. Most sessions are run by certified 9D facilitators in person ($25-60 group, $150-250 private) or via the official app at home."
+      content: "A typical facilitator-led 9D session runs 60 to 120 minutes total (about an hour for the full-length journey itself). It opens with intention-setting and a body scan (~10 minutes), moves into the active breath phase set to the nine-layer soundtrack (~45 minutes), then closes with integration in silence (~15 minutes). Emotional release — crying, shaking, laughing — is common and considered part of the experience. Full-length journeys of about an hour are done with a certified 9D facilitator ($25-60 group, $150-250 private); the official app offers short journeys (5 to 20 minutes) made to change your state on demand."
     },
     {
       heading: "Can you do 9D breathwork at home?",
-      content: "Yes for the breath, partially for the audio. The conscious connected breath itself is free and right here. The official app from [9dbreathwork.com](https://9dbreathwork.com) sells full audio sessions, and a few free guided 9D sessions live on YouTube. What you can't replicate at home alone is the live facilitator presence — many people find the held container of an in-person session is what makes the difference. If it's your first time with intense breathwork, a live session is safer than going solo."
+      content: "Yes for the breath, partially for the audio. The conscious connected breath itself is free and right here. The official app from [9dbreathwork.com](https://9dbreathwork.com) offers short journeys (5 to 20 minutes) made to change your state on demand, while full-length journeys of about an hour are done with a certified facilitator; a few free guided 9D sessions also live on YouTube. What you can't replicate at home alone is the live facilitator presence — many people find the held container of a facilitator-led session is what makes the difference. If it's your first time with intense breathwork, a live session is safer than going solo."
     },
     {
       heading: "What it costs",
-      content: "Group 9D sessions typically run $25-60 per attendee; private 1:1 sessions $150-250. The official app is subscription-based (~$15/month at time of writing). Hope Cartel ($AUD pricing, varies by venue) and Witality ($19.99 in-person tickets, plus an online course) are major delivery brands; pricing isn't always public until you start a booking flow. The breath protocol itself — the actual physiological work — is free."
+      content: "Group 9D sessions typically run $25-60 per attendee; private 1:1 sessions $150-250. The official app is a monthly or yearly subscription with a 7-day free trial, and the current price for each country is shown in the App Store and on Google Play (see the [9D Breathwork pricing page](https://9dbreathwork.com/9d-breathwork-cost/) for details). Hope Cartel ($AUD pricing, varies by venue) and Witality ($19.99 in-person tickets, plus an online course) are major delivery brands; pricing isn't always public until you start a booking flow. The breath protocol itself — the actual physiological work — is free."
     }
   ],
   benefits: [
@@ -3470,7 +3470,7 @@ const ninthDimensionPage: BreathingPageContent = {
     },
     {
       title: "Don't go solo your first time",
-      description: "If you're trying the full 45-minute active phase rather than a short pacer session, do it with a facilitator, an app, or at minimum a friend nearby. This is not the breath to learn alone."
+      description: "If you're trying a full-length journey (about an hour, with a ~45-minute active phase) rather than a short pacer or app session, do it with a certified facilitator — or at minimum with a friend nearby. This is not the breath to learn alone."
     }
   ],
   faqs: [
@@ -3484,7 +3484,7 @@ const ninthDimensionPage: BreathingPageContent = {
     },
     {
       question: "How long is a 9D breathwork session?",
-      answer: "Total session length is typically 60-120 minutes: ~10 minutes of intention-setting and body scan, ~45 minutes of active breath set to the soundtrack, then ~15 minutes of integration in silence. Some shorter app sessions run 20-45 minutes. The short \"try it now\" version on our free pacer is 2-5 minutes — enough to feel the breath, not enough to enter the journey state."
+      answer: "Full-length journeys of about an hour are done with a certified facilitator, with total session time typically running 60-120 minutes: ~10 minutes of intention-setting and body scan, ~45 minutes of active breath set to the soundtrack, then ~15 minutes of integration in silence. The journeys in the official app are short ones (5 to 20 minutes), made to change your state on demand. The short \"try it now\" version on our free pacer is 2-5 minutes — enough to feel the breath, not enough to enter the journey state."
     },
     {
       question: "Do you need headphones for 9D breathwork?",
@@ -3496,7 +3496,7 @@ const ninthDimensionPage: BreathingPageContent = {
     },
     {
       question: "How much does 9D breathwork cost?",
-      answer: "In-person group sessions typically run $25-60 per attendee. Private 1:1 sessions with certified facilitators run $150-250. The official 9D Breathwork app is subscription-based (~$15/month at time of writing). The breath protocol itself — the physiological technique — is free, and you can try a short version with our guided pacer above."
+      answer: "In-person group sessions typically run $25-60 per attendee. Private 1:1 sessions with certified facilitators run $150-250. The official 9D Breathwork app is a monthly or yearly subscription with a 7-day free trial, and the current price for each country is shown in the App Store and on Google Play (9dbreathwork.com/9d-breathwork-cost). The breath protocol itself — the physiological technique — is free, and you can try a short version with our guided pacer above."
     },
     {
       question: "What does a 9D breathwork session feel like?",
@@ -3579,7 +3579,7 @@ const ninthDimensionPage: BreathingPageContent = {
       "Lie down on a soft surface with no sharp edges nearby.",
       "Tetany (tingling and involuntary muscle tightening), dizziness, and emotional release are normal — slow the breath if overwhelming.",
       "Contraindicated in pregnancy, epilepsy, cardiac conditions, glaucoma, recent surgery, and unmanaged asthma.",
-      "If trying the full 45-minute active phase, do it with a facilitator or app guidance — not solo on your first time."
+      "If trying a full-length journey (about an hour, with a ~45-minute active phase), do it with a certified facilitator — not solo on your first time."
     ],
     quotes: []
   },

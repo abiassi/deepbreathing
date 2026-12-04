@@ -1,6 +1,6 @@
 {
   "allLocaleRoutesPublishable": true,
-  "digest": "9641a9f7f33d6f9537eab84e65ea7b7216f92594b7cc25a04233b4ad2536a086",
+  "digest": "83794925009df2a42f8e8b1cfb3986dd753b8d2249f3a2f68c2bc68212247ac0",
   "files": [
     {
       "bytes": 17202,
@@ -92,7 +92,7 @@
     "overridesSha256": "c05ae38ca31e837f2c1fc7d28695e789aa4f8cd8a36f82f6bfa09c91d1800e3d",
     "reviewedReplacementsSha256": "434c543631bcc7712a1dc5c94d2ec000431a93b555ae17b1ea98ecbca419b983",
     "semanticMapSha256": "2195dd8c8866fc5b6ff260d04409e0428ea06210a63934b080293afe718eb443",
-    "structuredAuditDigest": "298e0c6f2525e499790a76605e14a22f359d7f4fcee397578597903a195b5c2e",
+    "structuredAuditDigest": "b0bde0de419caff42c96415ec1fffb0840937631591510360ae3b1ed55640f7f",
     "tenantId": "deepbreathingexercises_com_ac8ae5"
   },
   "locales": [
