@@ -6,17 +6,14 @@ import { usePathname } from "next/navigation";
 import { getLocaleFromPathname, type LocaleCode } from "@/i18n";
 import {
   type AppStorePromotionVariant,
+  LIVE_LOCALIZED_APP_STORE_LOCALES,
   createAppStoreAnalyticsParams,
   createAppStoreDestination,
+  isAppStorePromotionEnabledForLocale,
 } from "@/lib/app-store-attribution";
 import { PRODUCTION_HOSTNAMES } from "@/lib/analytics/google-analytics";
 
-export const LIVE_LOCALIZED_APP_STORE_LOCALES: ReadonlySet<LocaleCode> =
-  new Set(["en-US"]);
-
-export function isAppStorePromotionEnabledForLocale(locale: LocaleCode): boolean {
-  return LIVE_LOCALIZED_APP_STORE_LOCALES.has(locale);
-}
+export { LIVE_LOCALIZED_APP_STORE_LOCALES, isAppStorePromotionEnabledForLocale };
 
 const APP_STORE_PROVIDER_TOKEN =
   process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN;

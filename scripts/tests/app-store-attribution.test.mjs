@@ -6,12 +6,46 @@ import { gzipSync } from "node:zlib";
 import { readApple } from "../appstore/apple-reports.mjs";
 import { buildNormalizedReport, renderMarkdown, summarizeLocaleBreakdown } from "../appstore/funnel-report.mjs";
 
+import { SUPPORTED_LOCALES } from "../../src/i18n/index.ts";
 import {
   APP_STORE_URL,
+  LIVE_LOCALIZED_APP_STORE_LOCALES,
   createAppleCampaignToken,
   createAppStoreAnalyticsParams,
   createAppStoreDestination,
+  isAppStorePromotionEnabledForLocale,
 } from "../../src/lib/app-store-attribution.ts";
+
+test("enables App Store promotion banners for live Wave 1 locales and keeps non-Wave-1 locales disabled", () => {
+  const expectedLiveLocales = [
+    "en-US",
+    "de-DE",
+    "es-ES",
+    "fr-FR",
+    "it-IT",
+    "ja-JP",
+    "pt-BR",
+  ];
+  const expectedDisabledLocales = ["nl-NL", "pl-PL", "sv-SE"];
+
+  assert.deepEqual(
+    [...LIVE_LOCALIZED_APP_STORE_LOCALES].sort(),
+    [...expectedLiveLocales].sort(),
+  );
+
+  for (const locale of expectedLiveLocales) {
+    assert.equal(isAppStorePromotionEnabledForLocale(locale), true, locale);
+  }
+
+  for (const locale of expectedDisabledLocales) {
+    assert.equal(isAppStorePromotionEnabledForLocale(locale), false, locale);
+  }
+
+  const supportedSet = new Set(SUPPORTED_LOCALES);
+  for (const locale of LIVE_LOCALIZED_APP_STORE_LOCALES) {
+    assert.equal(supportedSet.has(locale), true, `unknown locale ${locale}`);
+  }
+});
 
 test("captures allowlisted campaign context without copying arbitrary values", () => {
   const currentUrl = new URL(
