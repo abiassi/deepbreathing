@@ -10845,24 +10845,24 @@
             "sha256": "3bfac371a75adedebefa1c61638970f7b5132ad2392ca9f31f119f3ed32d8d4d"
           },
           "/content/body/2/content": {
-            "text": "A typical paid 9D session runs 60 to 120 minutes total. It opens with intention-setting and a body scan (~10 minutes), moves into the active breath phase set to the nine-layer soundtrack (~45 minutes), then closes with integration in silence (~15 minutes). Emotional release — crying, shaking, laughing — is common and considered part of the experience. Most sessions are run by certified 9D facilitators in person ($25-60 group, $150-250 private) or via the official app at home.",
-            "sha256": "6e57002d40ed24be7a4d0477fe2e48e378a45dd844bc737b67951cc381cfb71e"
+            "text": "A typical facilitator-led 9D session runs 60 to 120 minutes total (about an hour for the full-length journey itself). It opens with intention-setting and a body scan (~10 minutes), moves into the active breath phase set to the nine-layer soundtrack (~45 minutes), then closes with integration in silence (~15 minutes). Emotional release — crying, shaking, laughing — is common and considered part of the experience. Full-length journeys of about an hour are done with a certified 9D facilitator ($25-60 group, $150-250 private); the official app offers short journeys (5 to 20 minutes) made to change your state on demand.",
+            "sha256": "cf55386a2f0367cebe4230994677668214479207cab99b8b23da645055571376"
           },
           "/content/body/3/heading": {
             "text": "Can you do 9D breathwork at home?",
             "sha256": "225ae6b904cf2311184219d71b2b3a61e422f537b040afb3244c15cec75fa457"
           },
           "/content/body/3/content": {
-            "text": "Yes for the breath, partially for the audio. The conscious connected breath itself is free and right here. The official app from [9dbreathwork.com](https://9dbreathwork.com) sells full audio sessions, and a few free guided 9D sessions live on YouTube. What you can't replicate at home alone is the live facilitator presence — many people find the held container of an in-person session is what makes the difference. If it's your first time with intense breathwork, a live session is safer than going solo.",
-            "sha256": "8258a3422dd80a1f62bb0eed09ed995559e0db6ef1d76916a498b78d9dba1e69"
+            "text": "Yes for the breath, partially for the audio. The conscious connected breath itself is free and right here. The official app from [9dbreathwork.com](https://9dbreathwork.com) offers short journeys (5 to 20 minutes) made to change your state on demand, while full-length journeys of about an hour are done with a certified facilitator; a few free guided 9D sessions also live on YouTube. What you can't replicate at home alone is the live facilitator presence — many people find the held container of a facilitator-led session is what makes the difference. If it's your first time with intense breathwork, a live session is safer than going solo.",
+            "sha256": "21cc234e1180b1abe95cbed0c78ebcd705e4cff815884a2b175be11300ecf5ec"
           },
           "/content/body/4/heading": {
             "text": "What it costs",
             "sha256": "00499529d7492b11a8d04b22fd6b7682dd3dbca3116c754923d4c2941c10c54d"
           },
           "/content/body/4/content": {
-            "text": "Group 9D sessions typically run $25-60 per attendee; private 1:1 sessions $150-250. The official app is subscription-based (~$15/month at time of writing). Hope Cartel ($AUD pricing, varies by venue) and Witality ($19.99 in-person tickets, plus an online course) are major delivery brands; pricing isn't always public until you start a booking flow. The breath protocol itself — the actual physiological work — is free.",
-            "sha256": "97a027824f26e9462c8bdd8b8a9e2a37528d30c933bb6a33df207b3518b2d287"
+            "text": "Group 9D sessions typically run $25-60 per attendee; private 1:1 sessions $150-250. The official app is a monthly or yearly subscription with a 7-day free trial, and the current price for each country is shown in the App Store and on Google Play (see the [9D Breathwork pricing page](https://9dbreathwork.com/9d-breathwork-cost/) for details). Hope Cartel ($AUD pricing, varies by venue) and Witality ($19.99 in-person tickets, plus an online course) are major delivery brands; pricing isn't always public until you start a booking flow. The breath protocol itself — the actual physiological work — is free.",
+            "sha256": "2f0d977855ccae6c0642ecd61421f2e50787402c10cd0c77137dbfea9f01ebbd"
           },
           "/content/benefits/0/title": {
             "text": "Strong physiological effects",
@@ -10909,8 +10909,8 @@
             "sha256": "790091496f4d5c287a68a364b162e929b7692969e1f9584729da485b875296da"
           },
           "/content/practiceTips/2/description": {
-            "text": "If you're trying the full 45-minute active phase rather than a short pacer session, do it with a facilitator, an app, or at minimum a friend nearby. This is not the breath to learn alone.",
-            "sha256": "738da12ee8e08308f9079fa2b86c37a820e0f480363af45a49c50ffb4fa91e80"
+            "text": "If you're trying a full-length journey (about an hour, with a ~45-minute active phase) rather than a short pacer or app session, do it with a certified facilitator — or at minimum with a friend nearby. This is not the breath to learn alone.",
+            "sha256": "477e25b8412698f1e9fd84b51014d76f625c189e84bb8fb2783eb3290286cf25"
           },
           "/content/faqs/0/question": {
             "text": "What is 9D breathwork?",
@@ -10933,8 +10933,8 @@
             "sha256": "545480a7316c657c03cd09f3a82a1728ee1530489e76fcdb09f8f65a353c2ee0"
           },
           "/content/faqs/2/answer": {
-            "text": "Total session length is typically 60-120 minutes: ~10 minutes of intention-setting and body scan, ~45 minutes of active breath set to the soundtrack, then ~15 minutes of integration in silence. Some shorter app sessions run 20-45 minutes. The short \"try it now\" version on our free pacer is 2-5 minutes — enough to feel the breath, not enough to enter the journey state.",
-            "sha256": "e5f26bd2dc52ca357d5d945ce86cc64b998665f1ba7dc696992325480b83f3b0"
+            "text": "Full-length journeys of about an hour are done with a certified facilitator, with total session time typically running 60-120 minutes: ~10 minutes of intention-setting and body scan, ~45 minutes of active breath set to the soundtrack, then ~15 minutes of integration in silence. The journeys in the official app are short ones (5 to 20 minutes), made to change your state on demand. The short \"try it now\" version on our free pacer is 2-5 minutes — enough to feel the breath, not enough to enter the journey state.",
+            "sha256": "3a06f0899b616c7b1d5a90278634368e59e311ff6c2f99e4ca6286ea08f16163"
           },
           "/content/faqs/3/question": {
             "text": "Do you need headphones for 9D breathwork?",
@@ -10957,8 +10957,8 @@
             "sha256": "e569100cbadda9715b7de0e0df788c7f700d99c5cc1c9a7c8c8f8a3fc0591a50"
           },
           "/content/faqs/5/answer": {
-            "text": "In-person group sessions typically run $25-60 per attendee. Private 1:1 sessions with certified facilitators run $150-250. The official 9D Breathwork app is subscription-based (~$15/month at time of writing). The breath protocol itself — the physiological technique — is free, and you can try a short version with our guided pacer above.",
-            "sha256": "bccc4ea468d1b36000d5454f0889f84def50f81af5435722c269612f6f7ee299"
+            "text": "In-person group sessions typically run $25-60 per attendee. Private 1:1 sessions with certified facilitators run $150-250. The official 9D Breathwork app is a monthly or yearly subscription with a 7-day free trial, and the current price for each country is shown in the App Store and on Google Play (9dbreathwork.com/9d-breathwork-cost). The breath protocol itself — the physiological technique — is free, and you can try a short version with our guided pacer above.",
+            "sha256": "708ca486d17de3e9b58a3274e9a5bac286729e83516c1be6e1ed6206b9a695a7"
           },
           "/content/faqs/6/question": {
             "text": "What does a 9D breathwork session feel like?",
@@ -11125,8 +11125,8 @@
             "sha256": "70c2f37bafecf6163d31bef26d073d1361042ca0d5e171d138c178e8ed031c03"
           },
           "/content/research/safety/4": {
-            "text": "If trying the full 45-minute active phase, do it with a facilitator or app guidance — not solo on your first time.",
-            "sha256": "e661749cf2d681c3502a0737448042ffde934aef6f907f23bc92ab1622d9dc09"
+            "text": "If trying a full-length journey (about an hour, with a ~45-minute active phase), do it with a certified facilitator — not solo on your first time.",
+            "sha256": "e1b1d35502471f18000e1543cd3bb4a1acafa4c499e5dd03f9b912e21c61089e"
           },
           "/content/related/0/reason": {
             "text": "The Wim Hof Method's activating phase is the closest pre-built analog to conscious connected breathing — and the protocol Gary Brecka actually pushes.",
