@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
 | 2026-12-01 | [Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay](#2026-12-01-breathing-visualizer-in-place-start-cta-and-fading-hero-overlay) | 🔄 Implemented |
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
@@ -70,6 +71,28 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-03: Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet
+
+**Status:** 🔄 Implemented (measurement repair; evaluate 7 complete post-deploy days after 2-day GA4 maturation).
+
+**Observed baseline (GA4 property `527524722`, production hosts, pulled 2026-12-03):**
+- Mature week `2026-11-25..2026-12-01` vs `2026-11-18..2026-11-24`: `conversion_prompt_shown` jumped from `103` users / `265` events (`2.57` events/user) to `99` users / `474` events (`4.79` events/user).
+- Daily series after the Nov 30 inline player dock, mode stepper, and Quick Controls rollout (PRs #126–#131): `mode_switch` rose from `2–12` events/day to `37` (Nov 30), `108` (Dec 1), and `215` (Dec 2), while `conversion_prompt_shown` jumped in lockstep from `17–59` events/day (`~2.1`/user) to `66` (`3.00`/user, Nov 30), `146` (`6.64`/user, Dec 1), and `271` (`7.32`/user, Dec 2), including `19–88` events from single visitors in one day.
+- Code cause: `Resonance.tsx` calls `onSettingsChange()` on every inline mode-stepper, duration, mute, or volume state change even while `QuickControlsSheet` is closed (`controlsOpen === false`), where `<ConversionNudge>` is not mounted; `use-conversion-triggers.ts` also emitted `conversion_prompt_shown` on every call without a once-per-visibility guard and included `showSessionPrompt` in `onSettingsChange`'s dependency array.
+
+**Hypothesis:** Emitting `conversion_prompt_shown` (`trigger: "settings_change"`) only when `<ConversionNudge>` is actually visible inside an open `QuickControlsSheet` (at most once while active) and keeping `onSettingsChange` referentially stable across `showSessionPrompt` transitions will eliminate phantom and repeat-fire prompt events without changing any user-visible behavior, restoring an accurate `prompt_shown -> signup` denominator and protecting the Nov 30 player-bar guardrail.
+
+**Exact change:**
+- Add `shouldTrackSettingsNudgeImpression` and optional `isSettingsSurfaceOpen = true` to `useConversionTriggers` in `src/lib/conversion/use-conversion-triggers.ts`; move `settings_change` tracking out of `onSettingsChange` into a visibility effect guarded by `settingsNudgeTrackedRef`; read `showSessionPrompt` through a ref so `onSettingsChange` stays stable.
+- Pass `controlsOpen && !embedMode` into `useConversionTriggers` in `src/components/resonance/Resonance.tsx`.
+- Add behavioral regression tests in `scripts/tests/conversion-loss-aversion.test.mjs`.
+
+**Pre-committed criteria (evaluate 7 complete post-deploy days after 2-day GA4 maturation; target check ~9 days post-deploy if authorized & merged):**
+- **Primary metric:** `conversion_prompt_shown` events per user on production hosts returns to `≤ 2.5` (from `6.64–7.32` on Dec 1–2) and no longer tracks `mode_switch` spikes on closed-drawer interactions.
+- **Guardrails:** `conversion_signup_completed` volume and `session_complete` prompt tracking remain intact; `<ConversionNudge>` still renders inside `QuickControlsSheet` on the same condition; zero `settings_change` prompt events fire in `embedMode` or while authenticated.
+- **Success:** Events/user returns to `≤ 2.5` with intact signup and session-complete prompt counts.
+- **Failure:** `conversion_prompt_shown` disappears (`0` events) or `conversion_signup_completed` drops unexpectedly due to broken nudge rendering → revert.
 
 ### 2026-12-01: Mobile App & App Store Localization (Option A: 9 non-EN in-app, Wave 1 7 storefronts)
 

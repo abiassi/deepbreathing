@@ -264,6 +264,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   );
 
   const { isAuthenticated, user, syncSettings, syncStats, currentStreak: serverStreak } = useAuth();
+  const [controlsOpen, setControlsOpen] = useState(false);
   const {
     variant: conversionVariant,
     showSessionPrompt,
@@ -274,7 +275,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     dismissSettings,
     markConverted,
     setShowSessionPrompt,
-  } = useConversionTriggers(isAuthenticated);
+  } = useConversionTriggers(isAuthenticated, controlsOpen && !embedMode);
   const [showSignInSheet, setShowSignInSheet] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [authenticatedReceipt, setAuthenticatedReceipt] = useState<AuthenticatedReceiptState | null>(null);
@@ -423,7 +424,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     lastAudibleVolumeRef.current = volume;
   }
   isRunningRef.current = isRunning;
-  const [controlsOpen, setControlsOpen] = useState(false);
   const [durationExpanded, setDurationExpanded] = useState(false);
   const durationPillRef = useRef<HTMLDivElement | null>(null);
   const durationTrackRef = useRef<HTMLDivElement | null>(null);
