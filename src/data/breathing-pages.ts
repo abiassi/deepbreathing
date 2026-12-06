@@ -3861,7 +3861,9 @@ export const featuredBreathingPages = breathingPages.filter((page) => page.featu
 
 export const modeToBreathingPage = breathingPages.reduce(
   (acc, page) => {
-    acc[page.mode] = page;
+    if (!acc[page.mode]) {
+      acc[page.mode] = page;
+    }
     return acc;
   },
   {} as Partial<Record<ModeName, BreathingPageContent>>

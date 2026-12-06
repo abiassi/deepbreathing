@@ -145,7 +145,7 @@ Total active users (7d): 400 (mobile 138). Total events: 4,534. Sessions 572 (�
 | Active in last 7 / 14 days | 13 / 22 | 18% / 30% |
 | `sessions_completed > 0` | 31 | 42% (was 17% May 18) — engaged-minutes fix fully propagated |
 
-**Cohort notes (2026-07-10):** Standout user keithdbrown (+deepbreathing alias) at 142 min / 51 completed sessions since Jun 22 — the most engaged user ever, still active today. Post-banner signups (Jun 26+) skew low-engagement: 6 of 10 never returned after signup day. 65/73 users are gmail.com; no burner-domain pattern.
+**Cohort notes (2026-07-10):** Standout customer (+deepbreathing alias) at 142 min / 51 completed sessions since Jun 22 — the most engaged user ever, still active today. Post-banner signups (Jun 26+) skew low-engagement: 6 of 10 never returned after signup day. 65/73 users are gmail.com; no burner-domain pattern.
 
 ---
 
@@ -194,7 +194,7 @@ Total active users (14d): 589. Total events: 7,591.
 | Active in last 14 days | 13 | 54% |
 | `sessions_completed > 0` | **4** | 17% (was 0 on May 8) ✅ — engaged-minutes fix is firing for post-deploy sessions |
 
-**New engaged users this fortnight:** liz.dawson55 (15 min / 8 done) and margoshats (4 min / 3 done) both show non-zero `sessions_completed` — first time we have any users with that field populated. The [engaged-minutes tracking fix](PRODUCT-EXPERIMENTS.md#2026-05-05-engaged-minutes-tracking--fix-double-counting--stop-event-sync) is working for new sessions; old pre-fix DB rows still show 0.
+**New engaged users this fortnight:** `<customer-1>` (15 min / 8 done) and `<customer-2>` (4 min / 3 done) both show non-zero `sessions_completed` — first time we have any users with that field populated. The [engaged-minutes tracking fix](PRODUCT-EXPERIMENTS.md#2026-05-05-engaged-minutes-tracking--fix-double-counting--stop-event-sync) is working for new sessions; old pre-fix DB rows still show 0.
 
 ---
 
@@ -241,7 +241,7 @@ Total active users (last 7d): 285. Total events: 3,343.
 | Active in last 14 days | 9 | 53% |
 | `sessions_completed > 0` | **0** | 0% (35e7f0a fix not yet propagating to existing users) |
 
-**New signups this week (5):** johsnonchen1002@gmail.com (mobile), arman019127277@gmail.com (mobile), doshimilan@gmail.com (desktop), tea.marija.radilica@gmail.com (desktop), ericmac748@gmail.com (no session — failed). Top 3 engaged users unchanged: eugene (168 min), megan (40 min), matt (37 min).
+**New signups this week (5):** 5 Gmail signups (2 mobile, 2 desktop, 1 no session — failed). Top 3 engaged customers unchanged: `<customer-3>` (168 min), `<customer-4>` (40 min), `<customer-5>` (37 min).
 
 ---
 
