@@ -38,7 +38,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-10-08 | [Remove iOS usage analytics and custom consent](#2026-10-08-remove-ios-usage-analytics-and-custom-consent) | Implemented locally; verification and resubmission pending |
 | 2026-09-08 | [Italian interaction and translation clarity](#2026-09-08-italian-interaction-and-translation-clarity) | Implemented in [PR #77](https://github.com/Darkmatter-AI/deepbreathing/pull/77); production verification pending |
 | 2026-09-05 | [App acquisition funnel and shared website campaign](#2026-09-05-app-acquisition-funnel-and-shared-website-campaign) | 🔄 Implemented locally — deployment pending |
-| 2026-08-30 | [Guest completion provider-parity hotfix](#2026-08-30-guest-completion-provider-parity-hotfix) | 🔄 Implemented locally, approval pending |
+| 2026-08-30 | [Guest completion provider-parity hotfix](#2026-08-30-guest-completion-provider-parity-hotfix) | ✅ **Success** (guardrail read 2026-12-06): Apple+Google live (57 Apple accounts); `keep_practice` intent 12.7% (180/1,418) matches Aug Prompt C 12.6% (48/381); 11.6 signups/wk avg |
 | 2026-08-30 | [Assistant recommendation handoff instrumentation](#2026-08-30-assistant-recommendation-handoff-instrumentation) | 🔄 Implemented in PR [#72](https://github.com/Darkmatter-AI/deepbreathing/pull/72) — live receipt pending |
 | 2026-08-29 | [App Store promotion rollout and acquisition instrumentation](#2026-08-29-app-store-promotion-rollout-and-acquisition-instrumentation) | 🔄 Implemented locally — deployment pending |
 | 2026-07-27 | [Restore mount-time GA4 event queue](#2026-07-27-restore-mount-time-ga4-event-queue) | 🌙 Implemented locally — unshipped Night Shift measurement repair |
@@ -46,7 +46,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-07-12 | [TestFlight native-sheet and practice-identity pass](#2026-07-12-testflight-native-sheet-and-practice-identity-pass) | 🔄 Implemented locally — physical build validation pending |
 | 2026-07-11 | [TestFlight immersion and control pass — native audio, draggable modes, completion parity](#2026-07-11-testflight-immersion-and-control-pass--native-audio-draggable-modes-completion-parity) | 🔄 Implemented locally — physical build validation pending |
 | 2026-07-11 | [Account-based cross-device practice sync — Apple-first acquisition](#2026-07-11-account-based-cross-device-practice-sync--apple-first-acquisition) | 🔄 Implemented locally — TestFlight + production validation pending |
-| 2026-07-10 | [Keep Your Practice (`keep_practice`) — gain-framed receipt sheet, phase 1](#2026-07-10-keep-your-practice-keep_practice--gain-framed-receipt-sheet-phase-1) | ❌ **Failed** (verdict 2026-08-03): 8.37% intent at 203 users; rollback to Prompt C implemented locally |
+| 2026-07-10 | [Keep Your Practice (`keep_practice`) — gain-framed receipt sheet, phase 1](#2026-07-10-keep-your-practice-keep_practice--gain-framed-receipt-sheet-phase-1) | ❌ **Failed** (verdict 2026-08-03: 8.37% at N=203; confirmed 2026-12-06 post-restoration: 12.7% clean Sep–Dec at N=1,418 / 12.4% full at N=1,685, still ≤13.8%; retained for Apple+Google parity) |
 | 2026-06-26 | [Non-blocking signup banner (`loss_aversion_banner`) — top-anchored notification](#2026-06-26-non-blocking-signup-banner-loss_aversion_banner--top-anchored-notification) | ❌ **Failed** (verdict 2026-07-10, early per impressions clause): intent 9.3% vs 13.8% AND retention 40% vs 50% — **superseded by `keep_practice` (PR #41), which is the revert-plus** |
 | 2026-06-21 | [/stats "Your practice" — retention surface (breath garden + stale-streak reframe)](#2026-06-21-stats-page--streak-calendar--session-stats-for-signed-in-users) | 🔄 Implemented |
 | 2026-06-14 | [Conversion Prompt C (loss_aversion), 100% challenger](#2026-06-14-conversion-prompt-c-loss_aversion-100-challenger) | 🔄 Implemented |
@@ -406,7 +406,12 @@ readback, and resubmission are pending. Measure after Apple's next review.
 
 **Measure-after:** Immediate rendered browser verification before shipping and again on production after authorization. First guardrail read after seven complete days plus the normal two-day GA4 maturity lag.
 
-**Status:** 🔄 Implemented locally. Frontend approval and production deployment pending.
+**Guardrail read (2026-12-06, GA4 `527524722` production host + Neon `"user"`):**
+- **Prompt-to-signup intent (Sep 1 – Dec 4, `keep_practice`):** **12.7%** (180 `conversion_signup_completed` users ÷ 1,418 `conversion_prompt_shown` users; explicit dismiss 47.5%, 674/1,418; truth floor `signup_user_identified / shown` 3.1%, 44/1,418). This matches August's Prompt C (`loss_aversion`) restoration at scale (**12.6%**, 48/381) — zero conversion penalty from restoring provider parity.
+- **Weekly production signups (Neon `"user"`):** Total **302** verified accounts (212 Google, 57 Apple, 33 magic-link/email; 42 in last 30d; 7 in last 7d vs 8 prior 7d). Across the 13 full weeks Sep–Nov, signups averaged **11.6/wk** (range 8–21) vs the 4–7/wk historical baseline.
+- **Verdict:** ✅ **Success** — provider parity holds with Apple contributing 19% of all accounts (57/302) and no conversion regression vs Prompt C.
+
+**Status:** ✅ **Success** (shipped `807848af`; guardrail read 2026-12-06).
 
 ### 2026-08-30: Assistant recommendation handoff instrumentation
 
@@ -585,7 +590,14 @@ readback, and resubmission are pending. Measure after Apple's next review.
 
 **Rollback measurement:** After any authorized deployment, confirm new prompt and signup events carry `variant=loss_aversion`. Read again after 150 prompt-shown users and the normal two-day GA4 lag. Primary metric: prompt-shown-to-signup intent, compared with the post-May-4 pooled modal baseline of 10.8%; 13.8% remains Prompt C's best observed target, not the neutral baseline. Guardrails: weekly production-account signups return to the 4–7 baseline, and viewed-to-start or start-to-end does not decline by more than 10% relative.
 
-**Status:** ❌ Failed; Prompt C rollback approved for merge on 2026-08-03.
+**Mature follow-up read (2026-12-06, GA4 `527524722` production host + Neon):** After `keep_practice` was restored on 2026-08-30 (`807848af`) for Apple+Google provider parity, 3+ months of clean 100% traffic confirm the **❌ Failed** verdict against the pre-committed criteria (≥16% Success / ≤13.8% Failed):
+- **Intent (`conversion_signup_completed` ÷ `conversion_prompt_shown` users):** **12.4%** full window Jul 10–Dec 4 (209/1,685) and **12.7%** clean Sep 1–Dec 4 (180/1,418) — both **≤ 13.8%**.
+- **Secondary `newVsReturning` split (Jul 10–Dec 4):** Returning-user intent **10.4%** (42/403) vs 11.1% baseline and below new-user intent **11.5%** (169/1,465) — the receipt mechanism did not lift returning users.
+- **Signup-cohort retention (Neon, Jul 10–Nov 27, N=221):** **54.8%** (121/221) any-day return and **33.5%** (74/221) day-7+ return (vs Prompt C Jun 14–22 N=12: 58.3% any-day / 41.7% day-7+; below the ≥45% day-7 Success bar).
+- **Absolute signups (Neon):** Grew to **11.6/wk** avg Sep–Nov (42 in last 30d; 302 total verified accounts: 212 Google, 57 Apple, 33 email), driven by traffic growth and Apple Sign-In.
+- **Operational takeaway:** August's Prompt C (`loss_aversion`) restoration also converted at **12.6%** (48/381) at scale — virtually identical to `keep_practice`'s 12.7% — indicating the earlier 13.8% (12/87) reading was small-N noise. Keep `keep_practice` live for Apple+Google parity; the next conversion lever is structural (e.g., Google One Tap or earlier/native triggers) rather than a copy rollback.
+
+**Status:** ❌ **Failed** (verdict 2026-08-03 at 8.37% N=203; confirmed 2026-12-06 post-restoration at 12.7% clean N=1,418 / 12.4% full N=1,685; retained live solely for Apple+Google provider parity per [2026-08-30 hotfix](#2026-08-30-guest-completion-provider-parity-hotfix)).
 
 ---
 

@@ -64,7 +64,7 @@ The query returns:
 **What to look for in the result:**
 - New signups since last refresh — are they real Gmail or burner pattern?
 - `sessions_completed > 0` for any user (was 0 for all on May 5; should change as the 35e7f0a fix takes effect)
-- Did Eugene's `total_minutes` drop dramatically? (would confirm the double-count fix)
+- Did the top engaged customer's `total_minutes` drop dramatically? (would confirm the double-count fix)
 
 ---
 

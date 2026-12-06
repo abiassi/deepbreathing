@@ -132,16 +132,18 @@ export const DEFAULT_SPEED_MULTIPLIER = 1.0;
 
 /**
  * Mode → canonical /breathe/<slug> for client-side navigation.
- * Mirrors the last-wins result of building modeToBreathingPage from
- * breathing-pages.ts, but avoids importing that ~200 kB data module into
- * the client bundle. Keep in sync with breathing-pages.ts `mode` fields.
+ * Mirrors the first-wins canonical mapping of modeToBreathingPage from
+ * breathing-pages.ts (proxy/alias routes like 9d-breathwork and
+ * hope-cartel-9d-breathwork must never overwrite a mode's canonical slug),
+ * while avoiding importing that ~200 kB data module into the client bundle.
+ * Keep in sync with canonical breathing-pages.ts `mode` fields.
  */
-export const modeToSlug: Partial<Record<ModeName, string>> = {
+export const modeToSlug: Record<ModeName, string> = {
   [ModeName.Box]: "box",
   [ModeName.Relax]: "4-7-8",
   [ModeName.Coherent]: "coherent",
   [ModeName.Sigh]: "physiological-sigh",
-  [ModeName.WimHof]: "hope-cartel-9d-breathwork",
+  [ModeName.WimHof]: "wim-hof",
   [ModeName.PursedLip]: "pursed-lip",
   [ModeName.NadiShodhana]: "nadi-shodhana",
   [ModeName.Ujjayi]: "ujjayi",

@@ -1765,7 +1765,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         if (destinationPath) {
           trackPracticeRouteClick(window.location.pathname, destinationPath);
           const destinationSlug = stripLocalePrefix(destinationPath).replace(/\/$/, '').split('/').pop();
-          const destinationMode = destinationSlug === 'wim-hof' || destinationSlug === '9d-breathwork'
+          const destinationMode = destinationSlug === '9d-breathwork' || destinationSlug === 'hope-cartel-9d-breathwork'
             ? ModeName.WimHof
             : (Object.entries(modeToSlug).find(([, slug]) => slug === destinationSlug)?.[0] as ModeName | undefined);
           if (

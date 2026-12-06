@@ -74,7 +74,7 @@ Tracks every outreach target and its state, so we never double-contact and never
 |---|--------|---------|------|--------|-------|
 | 🔴 | [Source of Sources](https://www.sourceofsources.com/) | Homepage signup (free) | HARO successor by Peter Shankman; reply to stress/sleep/breathwork queries only | 🔲 | Ongoing channel, ~30-60 min/wk. Off-topic replies = permanent ban |
 | 🔴 | [Qwoted](https://app.qwoted.com/users/sign_up) | Free expert signup | Expert profile: breathwork/stress-management tool builder | 🔲 | Free tier limits monthly pitches — save for exact fits |
-| 🟡 | [Cool Tools — Submit a Tool](https://kk.org/cooltools/submit-a-tool/) | Submission form | Requires 6+ months genuine named-user experience | 🔲 | Route: ask a real long-term user (e.g. keithdbrown?) — NOT founder self-submission. Door into Recomendo ecosystem |
+| 🟡 | [Cool Tools — Submit a Tool](https://kk.org/cooltools/submit-a-tool/) | Submission form | Requires 6+ months genuine named-user experience | 🔲 | Route: ask a real long-term customer — NOT founder self-submission. Door into Recomendo ecosystem |
 | 🟡 | [Ness Labs](https://nesslabs.com/contact) | Contact form | Founder-interview angle: science-referenced free tool for knowledge workers | 🔲 | She covers makers, not press releases |
 | 🟡 | [Mindful.org](https://www.mindful.org/submission-guidelines/) | edit@mindful.org | Editorial contribution on techniques that naturally references the tool | 🔲 | Low-probability / highest-value. Pure product pitch = ignored |
 | 🟡 | [Dense Discovery](https://www.densediscovery.com/) | Footer email link (JS-protected) or @kaib@mastodon.au | Free, ad-free, no-signup fits his "considered existence online" line | 🔲 | One humble personal note, zero marketing language |
