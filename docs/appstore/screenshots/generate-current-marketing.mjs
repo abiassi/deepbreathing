@@ -198,17 +198,24 @@ async function main() {
   const { values } = parseArgs({
     options: {
       locale: { type: "string" },
+      locales: { type: "string" },
       "all-locales": { type: "boolean" },
       "base-url": { type: "string" },
       "strict-raw": { type: "boolean" },
       "legacy-flat": { type: "boolean" },
     },
   });
-  if (values.locale && values["all-locales"]) {
-    throw new Error("Choose either --locale or --all-locales.");
+  const modeCount = [values.locale, values.locales, values["all-locales"]].filter(Boolean).length;
+  if (modeCount > 1) {
+    throw new Error("Choose only one of --locale, --locales, or --all-locales.");
   }
   const strictRaw = Boolean(values["strict-raw"]);
-  const locales = selectLocales(metadataDirectory, values["all-locales"] ? undefined : [values.locale ?? "en-US"]);
+  const requested = values["all-locales"]
+    ? undefined
+    : values.locales
+      ? values.locales.split(",")
+      : [values.locale ?? "en-US"];
+  const locales = selectLocales(metadataDirectory, requested);
   if (strictRaw) {
     const rawRoot = path.join(root, "raw");
     const missing = [];

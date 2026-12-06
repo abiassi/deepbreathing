@@ -15,6 +15,9 @@ const storefronts = {
   "fr-FR": { webLocale: "fr-FR", playLocale: "fr-FR", name: "Deep Breathing: Respiration" },
   "pt-BR": { webLocale: "pt-BR", playLocale: "pt-BR", name: "Deep Breathing: Respiração" },
   it: { webLocale: "it-IT", playLocale: "it-IT", name: "Deep Breathing: Respirazione" },
+  "nl-NL": { webLocale: "nl-NL", playLocale: "nl-NL", name: "Deep Breathing: Ademhaling" },
+  pl: { webLocale: "pl-PL", playLocale: "pl-PL", name: "Deep Breathing: Oddychanie" },
+  sv: { webLocale: "sv-SE", playLocale: "sv-SE", name: "Deep Breathing: Andning" },
 };
 
 const shots = [
@@ -111,6 +114,36 @@ const languageRules = {
       /\b(?:basat[oaie] sulla scienza|su base scientifica|supportat[oaie] dalla scienza|(?:provat|dimostrat|validat|comprovat)[oaie] (?:scientificamente|clinicamente)|(?:scientificamente|clinicamente) (?:provat|dimostrat|validat|comprovat)[oaie])\b/u,
       /\b(?:cur(?:a|are)|tratt(?:a|are) l'insonnia|trattamento dell'insonnia|(?:abbass|riduc|diminu)[a-z]+ (?:la )?pressione arteriosa|(?:reset|azzeramento) (?:del )?panico)\b/u,
       /\b(?:senza (?:limiti di tempo|limite di tempo|timer)|durata (?:illimitata|libera|indefinita)|sessioni illimitate|(?:30|trenta)[ -]*(?:s|sec\.?|second[io]))\b/u,
+    ],
+  },
+  nl: {
+    timer: /\b1,\s*3,\s*5\s*(?:of|en)\s*10 minuten?\b/u,
+    disclaimer: [/\bgeen medisch hulpmiddel\b/u, /\bniet bedoeld om aandoeningen vast te stellen,? te behandelen (?:of|en) te voorkomen\b/u, /\braadpleeg een (?:gekwalificeerde )?zorgverlener\b/u],
+    privacy: [/\bverzamelt geen gegevens voor gebruiksanalyse\b/u, /\bvolgt je niet[^.]* andere bedrijven\b/u, /\bzonder account\b/u, /\bsynchroniseren\b/u],
+    claims: [
+      /\b(?:wetenschappelijk|klinisch) (?:bewezen|onderbouwd|aangetoond|gevalideerd|bevestigd)\b/u,
+      /\b(?:genees(?:t|middel)?|genezen|behandelt? slapeloosheid|(?:verlaag|verminder)[a-z]* (?:de |je )?bloeddruk|paniek[ -]?reset)\b/u,
+      /\b(?:zonder (?:tijdslimiet|tijdlimiet|timer)|onbeperkte (?:duur|tijd|sessies?)|(?:30|dertig)[ -]*(?:s|sec\.?|seconden?))\b/u,
+    ],
+  },
+  pl: {
+    timer: /\b1,\s*3,\s*5\s*(?:lub|i)\s*10 minut\b/u,
+    disclaimer: [/\bnie jest wyrobem medycznym\b/u, /\bnie s[lł]uzy do diagnozowania,? leczenia ani zapobiegania\b/u, /\bskonsultuj sie z (?:wykwalifikowanym )?pracownikiem ochrony zdrowia\b/u],
+    privacy: [/\bnie zbiera danych do analizy uzytkowania\b/u, /\bnie sledzi[^.]* innych firm\b/u, /\bbez konta\b/u, /\bsynchronizowac\b/u],
+    claims: [
+      /\b(?:potwierdzon[aey]|udowodnion[aey]|zbadan[aey]) (?:naukowo|klinicznie)\b|\b(?:naukowo|klinicznie) (?:potwierdzon[aey]|udowodnion[aey]|sprawdzon[aey])\b/u,
+      /\b(?:leczy|wylecz[a-z]*|leczenie bezsennosci|(?:obniz|zmniejsz)[a-z]* cisnienie krwi|reset paniki)\b/u,
+      /\b(?:bez (?:limitu czasu|ograniczen czasowych|minutnika)|nieograniczon[aey] (?:czas|sesje?)|(?:30|trzydziesci)[ -]*(?:s|sek\.?|sekund[aey]?))\b/u,
+    ],
+  },
+  sv: {
+    timer: /\b1,\s*3,\s*5\s*(?:eller|och)\s*10 minuter\b/u,
+    disclaimer: [/\bingen medicinteknisk produkt\b/u, /\binte avsedd att diagnostisera,? behandla (?:eller|och) forebygga\b/u, /\bradgor med (?:kvalificerad )?vardpersonal\b/u],
+    privacy: [/\bsamlar inte in anvandningsstatistik\b/u, /\bsparar dig inte[^.]* andra foretags\b/u, /\butan konto\b/u, /\bsynkronisera\b/u],
+    claims: [
+      /\b(?:vetenskapligt|kliniskt) (?:bevisad\w*|stodd\w*|belagd\w*|validerad\w*|dokumenterad\w*)\b/u,
+      /\b(?:botar?|behandlar? somnloshet|(?:sanker|minskar) blodtrycket|panik[ -]?reset)\b/u,
+      /\b(?:utan (?:tidsgrans|tidsbegransning|timer)|obegransad\w* (?:tid|langd|pass)|(?:30|trettio)[ -]*(?:s|sek\.?|sekunder?))\b/u,
     ],
   },
 };
