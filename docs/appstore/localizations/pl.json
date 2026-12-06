@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "pl",
+  "webLocale": "pl-PL",
+  "playLocale": "pl-PL",
+  "appInfo": {
+    "name": "Deep Breathing: Oddychanie",
+    "subtitle": "Oddech kwadratowy i 4-7-8",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/pl/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Ćwicz spokojny oddech z animowaną kulą, sygnałami dźwiękowymi i delikatnymi wibracjami. Wypróbuj oddychanie kwadratowe lub 4-7-8.",
+    "description": "Poświęć chwilę na spokojny oddech z Deep Breathing. Otwórz aplikację i podążaj za animowaną kulą, która powiększa się i zmniejsza w rytmie każdej fazy. Możesz rozpocząć sesję bez zakładania konta.\n\nSiedem technik oddechowych z prowadzeniem\n• Oddychanie kwadratowe (pudełkowe, 4-4-4-4): wdech, wstrzymanie oddechu, wydech i pauza o równej długości.\n• Oddychanie 4-7-8: technika z wydłużonym wydechem do wieczornej rutyny.\n• Oddychanie koherentne: spokojny, równomierny rytm wdechu i wydechu.\n• Westchnienie fizjologiczne: dwa krótkie wdechy i długi, powolny wydech.\n• Dostępne także: oddech ujjayi, oddychanie przeponowe oraz oddychanie przez lekko przymknięte usta.\n\nWybierz sesję na 1, 3, 5 lub 10 minut i dopasuj tempo do siebie. Obserwuj kulę, wsłuchaj się w sygnał dźwiękowy przy każdej zmianie fazy lub korzystaj z delikatnych wibracji z zamkniętymi oczami. Do wyboru są dźwięki o stałym brzmieniu, dudnienia różnicowe i szum różowy. Ekran może pozostać włączony podczas ćwiczeń, a aplikacja obsługuje tryb jasny i ciemny oraz zapisuje liczbę sesji i minut na urządzeniu.\n\nOddychanie a Twoje zdrowie\nDeep Breathing nie jest wyrobem medycznym i nie służy do diagnozowania, leczenia ani zapobiegania chorobom. Indywidualne wyniki nie są gwarantowane. Przed rozpoczęciem nowych ćwiczeń oddechowych skonsultuj się z wykwalifikowanym pracownikiem ochrony zdrowia, zwłaszcza jeśli masz chorobę układu oddechowego lub krążenia albo jesteś w ciąży.\n\nPrywatność w systemie iOS\nAplikacja na iOS nie zbiera danych do analizy użytkowania ani nie śledzi Twojej aktywności w aplikacjach i witrynach innych firm. Możesz korzystać z aplikacji bez konta albo zalogować się przez Apple lub Google, aby synchronizować sesje i ustawienia. Polityka prywatności iOS: https://deepbreathingexercises.com/pl/ios-privacy",
+    "keywords": "pudełkowe,medytacja,relaks,stres,skupienie,uważność,sen,przeponowy,spokój,rytm",
+    "whatsNew": "Ta aktualizacja dodaje obsługę kolejnych języków aplikacji. Prowadzone sesje oddechowe są dostępne bez logowania.",
+    "supportUrl": "https://deepbreathingexercises.com/pl/support",
+    "marketingUrl": "https://deepbreathingexercises.com/pl"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Podążaj za kulą",
+      "accent": "kulą",
+      "subtitle": "Zobacz, kiedy zrobić wdech, pauzę i wydech."
+    },
+    "02-mode-library-sheet": {
+      "title": "Siedem technik oddechu",
+      "accent": "Siedem",
+      "subtitle": "Wypróbuj oddychanie kwadratowe, 4-7-8 i inne."
+    },
+    "03-duration-selector": {
+      "title": "Wybierz czas sesji",
+      "accent": "czas",
+      "subtitle": "Ćwicz przez 1, 3, 5 lub 10 minut."
+    },
+    "04-speed-settings": {
+      "title": "Ustaw własne tempo",
+      "accent": "tempo",
+      "subtitle": "Zmień szybkość każdej techniki."
+    },
+    "05-completion-summary": {
+      "title": "Śledź swoje postępy",
+      "accent": "postępy",
+      "subtitle": "Sprawdzaj liczbę sesji i minut."
+    },
+    "06-dark-mode-session": {
+      "title": "Oddychaj w trybie ciemnym",
+      "accent": "trybie ciemnym",
+      "subtitle": "Podążaj za kulą na ciemnym ekranie."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Oddychanie",
+    "shortDescription": "Ćwiczenia oddechowe z animowaną kulą, sygnałami dźwiękowymi i regulacją tempa.",
+    "fullDescription": "Poświęć chwilę na spokojny oddech z Deep Breathing. Otwórz aplikację i podążaj za animowaną kulą, która powiększa się i zmniejsza w rytmie każdej fazy. Możesz rozpocząć sesję bez zakładania konta.\n\nSiedem technik oddechowych z prowadzeniem\n• Oddychanie kwadratowe (pudełkowe, 4-4-4-4): wdech, wstrzymanie oddechu, wydech i pauza o równej długości.\n• Oddychanie 4-7-8: technika z wydłużonym wydechem do wieczornej rutyny.\n• Oddychanie koherentne: spokojny, równomierny rytm wdechu i wydechu.\n• Westchnienie fizjologiczne: dwa krótkie wdechy i długi, powolny wydech.\n• Dostępne także: oddech ujjayi, oddychanie przeponowe oraz oddychanie przez lekko przymknięte usta.\n\nWybierz sesję na 1, 3, 5 lub 10 minut i dopasuj tempo do siebie. Obserwuj kulę, wsłuchaj się w sygnał dźwiękowy przy każdej zmianie fazy lub korzystaj z delikatnych wibracji z zamkniętymi oczami. Do wyboru są dźwięki o stałym brzmieniu, dudnienia różnicowe i szum różowy. Ekran może pozostać włączony podczas ćwiczeń, a aplikacja obsługuje tryb jasny i ciemny oraz zapisuje liczbę sesji i minut na urządzeniu.\n\nOddychanie a Twoje zdrowie\nDeep Breathing nie jest wyrobem medycznym i nie służy do diagnozowania, leczenia ani zapobiegania chorobom. Indywidualne wyniki nie są gwarantowane. Przed rozpoczęciem nowych ćwiczeń oddechowych skonsultuj się z wykwalifikowanym pracownikiem ochrony zdrowia, zwłaszcza jeśli masz chorobę układu oddechowego lub krążenia albo jesteś w ciąży."
+  }
+}

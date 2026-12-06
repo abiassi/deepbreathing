@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "sv",
+  "webLocale": "sv-SE",
+  "playLocale": "sv-SE",
+  "appInfo": {
+    "name": "Deep Breathing: Andning",
+    "subtitle": "Fyrkantsandning, 4-7-8 & lugn",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/sv/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Gör en guidad andningsövning med ett animerat klot, ljudsignaler och lätta vibrationer. Prova fyrkantsandning eller varva ner med 4-7-8.",
+    "description": "Ta en stund för att andas med Deep Breathing. Öppna appen och följ det animerade klotet som växer och krymper i takt med varje fas. Starta ett pass direkt utan att logga in.\n\nSju guidade andningstekniker\n• Fyrkantsandning (boxandning, 4-4-4-4): andas in, håll andan, andas ut och pausa lika länge i varje steg.\n• 4-7-8-andning: längre utandning som passar i din kvällsrutin.\n• Koherent andning: andas in och ut i en långsam, jämn takt.\n• Fysiologisk suck: andas in två gånger i följd och andas sedan ut långsamt.\n• Dessutom ingår ujjayi-andning, magandning och andning med lätt slutna läppar.\n\nVälj ett pass på 1, 3, 5 eller 10 minuter och anpassa tempot efter vad som känns bra för dig. Följ klotet, lyssna efter en ton vid varje växling eller använd lätta vibrationer när du blundar. Välj mellan långa, jämna toner, binaurala toner och rosa brus. Håll skärmen tänd under passet, växla mellan ljust och mörkt läge och se antal pass och minuter direkt på enheten.\n\nAndning och din hälsa\nDeep Breathing är ingen medicinteknisk produkt och är inte avsedd att diagnostisera, behandla eller förebygga sjukdomar. Individuella resultat kan inte garanteras. Rådgör med kvalificerad vårdpersonal innan du börjar med en ny andningsövning, särskilt om du har en luftvägssjukdom eller hjärt-kärlsjukdom eller om du är gravid.\n\nIntegritet på iOS\niOS-appen samlar inte in användningsstatistik och spårar dig inte i andra företags appar eller på deras webbplatser. Du kan använda appen utan konto, eller logga in med Apple eller Google för att synkronisera dina pass och inställningar. Integritetspolicy för iOS: https://deepbreathingexercises.com/sv/ios-privacy",
+    "keywords": "meditation,avslappning,stress,fokus,mindfulness,sömn,magandning,boxandning,paus",
+    "whatsNew": "Den här uppdateringen lägger till fler språk i appen. Du kan starta guidade pass utan att logga in.",
+    "supportUrl": "https://deepbreathingexercises.com/sv/support",
+    "marketingUrl": "https://deepbreathingexercises.com/sv"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Följ klotet",
+      "accent": "klotet",
+      "subtitle": "Se när du ska andas in, hålla andan och andas ut."
+    },
+    "02-mode-library-sheet": {
+      "title": "Sju guidade tekniker",
+      "accent": "Sju",
+      "subtitle": "Prova fyrkantsandning, 4-7-8 med mera."
+    },
+    "03-duration-selector": {
+      "title": "Välj längd på passet",
+      "accent": "längd",
+      "subtitle": "Andas i 1, 3, 5 eller 10 minuter."
+    },
+    "04-speed-settings": {
+      "title": "Hitta ditt tempo",
+      "accent": "tempo",
+      "subtitle": "Justera takten för varje övning."
+    },
+    "05-completion-summary": {
+      "title": "Se dina framsteg",
+      "accent": "framsteg",
+      "subtitle": "Följ antal pass och minuter."
+    },
+    "06-dark-mode-session": {
+      "title": "Andas i mörkt läge",
+      "accent": "mörkt läge",
+      "subtitle": "Följ klotet på en mörkare skärm."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Andning",
+    "shortDescription": "Guidad andning med animerat klot, ljudsignaler och justerbart tempo.",
+    "fullDescription": "Ta en stund för att andas med Deep Breathing. Öppna appen och följ det animerade klotet som växer och krymper i takt med varje fas. Starta ett pass direkt utan att logga in.\n\nSju guidade andningstekniker\n• Fyrkantsandning (boxandning, 4-4-4-4): andas in, håll andan, andas ut och pausa lika länge i varje steg.\n• 4-7-8-andning: längre utandning som passar i din kvällsrutin.\n• Koherent andning: andas in och ut i en långsam, jämn takt.\n• Fysiologisk suck: andas in två gånger i följd och andas sedan ut långsamt.\n• Dessutom ingår ujjayi-andning, magandning och andning med lätt slutna läppar.\n\nVälj ett pass på 1, 3, 5 eller 10 minuter och anpassa tempot efter vad som känns bra för dig. Följ klotet, lyssna efter en ton vid varje växling eller använd lätta vibrationer när du blundar. Välj mellan långa, jämna toner, binaurala toner och rosa brus. Håll skärmen tänd under passet, växla mellan ljust och mörkt läge och se antal pass och minuter direkt på enheten.\n\nAndning och din hälsa\nDeep Breathing är ingen medicinteknisk produkt och är inte avsedd att diagnostisera, behandla eller förebygga sjukdomar. Individuella resultat kan inte garanteras. Rådgör med kvalificerad vårdpersonal innan du börjar med en ny andningsövning, särskilt om du har en luftvägssjukdom eller hjärt-kärlsjukdom eller om du är gravid."
+  }
+}

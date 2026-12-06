@@ -27,9 +27,9 @@ function copyTree(t) {
   return directory;
 }
 
-test("the CLI validates all eight storefronts from another working directory", () => {
+test("the CLI validates all eleven storefronts from another working directory", () => {
   const output = execFileSync(process.execPath, [fileURLToPath(script)], { cwd: tmpdir(), encoding: "utf8" });
-  assert.match(output, /Store metadata valid for 8 storefronts/);
+  assert.match(output, /Store metadata valid for 11 storefronts/);
 });
 
 test("limits count NFC code points and reject raw decomposed or malformed Unicode", () => {
@@ -128,6 +128,9 @@ test("store copy rejects health claims and unsupported timer wording across lang
     "fr-FR": ["fondé sur la science", "traite l’insomnie", "réduit la tension artérielle", "durée illimitée", "30 secondes"],
     "pt-BR": ["cientificamente comprovado", "trata a insônia", "reduz a pressão arterial", "sem limite de tempo", "30 segundos"],
     it: ["clinicamente dimostrato", "trattamento dell’insonnia", "abbassa la pressione arteriosa", "durata illimitata", "30 secondi"],
+    "nl-NL": ["wetenschappelijk bewezen", "behandelt slapeloosheid", "verlaagt je bloeddruk", "zonder tijdslimiet", "30 seconden"],
+    pl: ["naukowo potwierdzone", "leczenie bezsenności", "obniża ciśnienie krwi", "bez limitu czasu", "30 sekund"],
+    sv: ["vetenskapligt bevisad", "behandlar sömnlöshet", "sänker blodtrycket", "utan tidsgräns", "30 sekunder"],
   };
   for (const [locale, phrases] of Object.entries(cases)) {
     for (const phrase of phrases) {
@@ -159,9 +162,9 @@ test("directory validation reports corrupt, missing, and unexpected storefronts"
   const directory = copyTree(t);
   writeFileSync(join(directory, "ja.json"), Buffer.from([0xff]));
   rmSync(join(directory, "it.json"));
-  writeFileSync(join(directory, "nl-NL.json"), "{}");
+  writeFileSync(join(directory, "ko.json"), "{}");
   const errors = validateStoreMetadataDirectory(directory).join("\n");
   assert.match(errors, /ja\.json: .*UTF-8/iu);
   assert.match(errors, /it\.json: required storefront file is missing/u);
-  assert.match(errors, /nl-NL\.json: unexpected storefront file/u);
+  assert.match(errors, /ko\.json: unexpected storefront file/u);
 });

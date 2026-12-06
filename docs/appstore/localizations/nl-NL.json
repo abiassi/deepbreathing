@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ascLocale": "nl-NL",
+  "webLocale": "nl-NL",
+  "playLocale": "nl-NL",
+  "appInfo": {
+    "name": "Deep Breathing: Ademhaling",
+    "subtitle": "Vierkant, 4-7-8, rustig ademen",
+    "privacyPolicyUrl": "https://deepbreathingexercises.com/nl/ios-privacy"
+  },
+  "version": {
+    "promotionalText": "Doe een begeleide ademsessie met een geanimeerde bol, geluidssignalen en zachte trillingen. Probeer vierkante ademhaling of 4-7-8.",
+    "description": "Neem een paar minuten om rustig te ademen. Open Deep Breathing en volg de geanimeerde bol die groter en kleiner wordt bij elke fase. Je kunt meteen beginnen zonder een account aan te maken.\n\nZeven begeleide ademhalingspatronen\n• Vierkante ademhaling (box breathing, 4-4-4-4): adem in, houd je adem vast, adem uit en houd opnieuw even vast, telkens even lang.\n• 4-7-8-ademhaling: een patroon met een langere uitademing, passend bij je avondroutine.\n• Coherente ademhaling: adem langzaam en gelijkmatig in en uit.\n• Fysiologische zucht: adem twee keer kort in en daarna rustig en lang uit.\n• Ook beschikbaar: ujjayi-ademhaling, buikademhaling en ademen met getuite lippen.\n\nKies een sessie van 1, 3, 5 of 10 minuten en stel het tempo naar wens in. Volg de bol, luister naar een signaaltoon bij elke overgang of gebruik zachte trillingen met je ogen dicht. Kies uit aanhoudende tonen, binaurale beats en roze ruis. Houd het scherm aan tijdens het oefenen, schakel tussen de lichte en donkere modus en bekijk je aantal sessies en minuten op je apparaat.\n\nAdemhaling en je gezondheid\nDeep Breathing is geen medisch hulpmiddel en is niet bedoeld om aandoeningen vast te stellen, te behandelen of te voorkomen. Individuele resultaten zijn niet gegarandeerd. Raadpleeg een gekwalificeerde zorgverlener voordat je met een nieuwe ademhalingsoefening begint, vooral als je een luchtweg- of hart- en vaataandoening hebt of zwanger bent.\n\nPrivacy op iOS\nDe iOS-app verzamelt geen gegevens voor gebruiksanalyse en volgt je niet in apps of op websites van andere bedrijven. Je kunt de app zonder account gebruiken, of inloggen met Apple of Google om je sessies en instellingen te synchroniseren. iOS-privacybeleid: https://deepbreathingexercises.com/nl/ios-privacy",
+    "keywords": "box,meditatie,ontspanning,stress,focus,mindfulness,buikademhaling,slaap,ritme,pauze",
+    "whatsNew": "De app is nu beschikbaar in meer talen. Begeleide sessies zijn beschikbaar zonder in te loggen.",
+    "supportUrl": "https://deepbreathingexercises.com/nl/support",
+    "marketingUrl": "https://deepbreathingexercises.com/nl"
+  },
+  "screenshots": {
+    "01-active-box-session": {
+      "title": "Volg de bol",
+      "accent": "bol",
+      "subtitle": "Zie wanneer je inademt, vasthoudt en uitademt."
+    },
+    "02-mode-library-sheet": {
+      "title": "Zeven begeleide patronen",
+      "accent": "Zeven",
+      "subtitle": "Probeer vierkante ademhaling, 4-7-8 en meer."
+    },
+    "03-duration-selector": {
+      "title": "Kies je sessieduur",
+      "accent": "sessieduur",
+      "subtitle": "Adem 1, 3, 5 of 10 minuten."
+    },
+    "04-speed-settings": {
+      "title": "Adem in jouw tempo",
+      "accent": "tempo",
+      "subtitle": "Pas de snelheid van elk patroon aan."
+    },
+    "05-completion-summary": {
+      "title": "Bekijk je voortgang",
+      "accent": "voortgang",
+      "subtitle": "Bekijk je voltooide sessies en minuten."
+    },
+    "06-dark-mode-session": {
+      "title": "Adem in donkere modus",
+      "accent": "donkere modus",
+      "subtitle": "Volg de bol op een donker scherm."
+    }
+  },
+  "playStore": {
+    "title": "Deep Breathing: Ademhaling",
+    "shortDescription": "Begeleide ademhaling met geanimeerde bol, geluidssignalen en instelbaar tempo.",
+    "fullDescription": "Neem een paar minuten om rustig te ademen. Open Deep Breathing en volg de geanimeerde bol die groter en kleiner wordt bij elke fase. Je kunt meteen beginnen zonder een account aan te maken.\n\nZeven begeleide ademhalingspatronen\n• Vierkante ademhaling (box breathing, 4-4-4-4): adem in, houd je adem vast, adem uit en houd opnieuw even vast, telkens even lang.\n• 4-7-8-ademhaling: een patroon met een langere uitademing, passend bij je avondroutine.\n• Coherente ademhaling: adem langzaam en gelijkmatig in en uit.\n• Fysiologische zucht: adem twee keer kort in en daarna rustig en lang uit.\n• Ook beschikbaar: ujjayi-ademhaling, buikademhaling en ademen met getuite lippen.\n\nKies een sessie van 1, 3, 5 of 10 minuten en stel het tempo naar wens in. Volg de bol, luister naar een signaaltoon bij elke overgang of gebruik zachte trillingen met je ogen dicht. Kies uit aanhoudende tonen, binaurale beats en roze ruis. Houd het scherm aan tijdens het oefenen, schakel tussen de lichte en donkere modus en bekijk je aantal sessies en minuten op je apparaat.\n\nAdemhaling en je gezondheid\nDeep Breathing is geen medisch hulpmiddel en is niet bedoeld om aandoeningen vast te stellen, te behandelen of te voorkomen. Individuele resultaten zijn niet gegarandeerd. Raadpleeg een gekwalificeerde zorgverlener voordat je met een nieuwe ademhalingsoefening begint, vooral als je een luchtweg- of hart- en vaataandoening hebt of zwanger bent."
+  }
+}
