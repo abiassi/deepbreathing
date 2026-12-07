@@ -10,13 +10,21 @@ export const LIVE_LOCALIZED_APP_STORE_LOCALES: ReadonlySet<LocaleCode> =
     "fr-FR",
     "it-IT",
     "ja-JP",
+    "nl-NL",
+    "pl-PL",
     "pt-BR",
+    "sv-SE",
   ]);
 
 export function isAppStorePromotionEnabledForLocale(
   locale: LocaleCode,
 ): boolean {
   return LIVE_LOCALIZED_APP_STORE_LOCALES.has(locale);
+}
+
+export function getAppStoreBadgeUrl(locale: LocaleCode): string {
+  const badgeLocale = locale.toLowerCase() as Lowercase<LocaleCode>;
+  return `https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/${badgeLocale}?size=250x83`;
 }
 
 export type AppStorePromotionVariant = "landing" | "strip";
