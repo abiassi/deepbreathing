@@ -86,6 +86,22 @@ function fmtInt(v) {
   return v == null || !Number.isFinite(v) ? "—" : Math.round(v).toLocaleString("en-US");
 }
 
+function fmtShortDate(iso) {
+  if (!iso) return "—";
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+function fmtDateRange(start, end) {
+  if (!start || !end) return "—";
+  return `${fmtShortDate(start)} – ${fmtShortDate(end)}`;
+}
+
+function fmtPageLabel(p) {
+  return p === "/" ? "the homepage" : p;
+}
+
 function wilson95(k, n) {
   if (!n || n <= 0) return null;
   const z = 1.959963984540054;
@@ -271,14 +287,14 @@ export async function collectIntegrityScan({ startDate, endDate }) {
 
   const newDefects = [];
   if (queryPathRows.length > 0) {
-    newDefects.push(`${queryPathRows.length} pagePath row(s) contain query strings`);
+    newDefects.push(`${queryPathRows.length} tracked page URL(s) still include query parameters`);
   }
   if (nonProdRows.length > 0) {
-    newDefects.push(`${nonProdRows.length} non-production host core event row(s)`);
+    newDefects.push(`Test or preview traffic is leaking into live analytics (${nonProdRows.length} row(s))`);
   }
   if (prompt.users >= 20 && promptEventsPerUser >= 3.5) {
     newDefects.push(
-      `conversion_prompt_shown spiked to ${promptEventsPerUser.toFixed(2)} events/user (${prompt.events}/${prompt.users})`,
+      `Signup prompt fired ${promptEventsPerUser.toFixed(1)} times per visitor (${fmtInt(prompt.events)} times across ${fmtInt(prompt.users)} people) — likely double-counting`,
     );
   }
 
@@ -300,19 +316,21 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
 
   // 1. Production & auth smoke
   const smokeFired = Boolean(smoke && !smoke.ok);
+  const failedProbes = smoke
+    ? Object.entries(smoke.checks)
+        .filter(([, c]) => !c.ok)
+        .map(([k, c]) => `${k} (${c.status || c.error})`)
+    : [];
   triggers.push({
     id: "prod_smoke",
-    label: "Production & auth smoke",
+    label: "Site & sign-in",
     fired: smokeFired,
     severity: smokeFired ? "high" : "ok",
     detail: !smoke
       ? "Skipped"
       : smoke.ok
-        ? `All 4 probes 200 OK (home ${smoke.checks.home.elapsedMs}ms, HSTS & ct=dbe_website verified)`
-        : `Failed: ${Object.entries(smoke.checks)
-            .filter(([, c]) => !c.ok)
-            .map(([k, c]) => `${k}(${c.status || c.error})`)
-            .join(", ")}`,
+        ? `Live site and sign-in are healthy (homepage loaded in ${smoke.checks.home.elapsedMs}ms)`
+        : `Issue on: ${failedProbes.join(", ")}`,
   });
 
   // 2. Data integrity
@@ -320,14 +338,14 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
   const integrityFired = integrityDefects.length > 0;
   triggers.push({
     id: "data_integrity",
-    label: "Analytics integrity",
+    label: "Tracking accuracy",
     fired: integrityFired,
     severity: integrityFired ? "high" : "ok",
     detail: integrityFired
       ? integrityDefects.join("; ")
       : integrity?.status === "ok"
-        ? `Clean (0 query-string paths, 0 non-prod core rows, prompt ${integrity.promptShown.eventsPerUser} ev/user)`
-        : `Unavailable (${integrity?.reason || "skipped"})`,
+        ? `Clean (no stray URLs or test traffic; signup prompt averaged ${integrity.promptShown.eventsPerUser.toFixed(1)} per visitor)`
+        : `Could not check (${integrity?.reason || "skipped"})`,
   });
 
   // 3. Active experiment date gates
@@ -342,18 +360,18 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
     .slice(0, 5);
   triggers.push({
     id: "experiment_gate",
-    label: "Experiment gates",
+    label: "Experiments",
     fired: dueExperiments.length > 0,
     severity: dueExperiments.length > 0 ? "medium" : "ok",
     detail:
       dueExperiments.length > 0
-        ? `${dueExperiments.length} past measure-after date: ${dueExperiments
+        ? `${dueExperiments.length} ready to grade: ${dueExperiments
             .slice(0, 3)
-            .map((e) => `${e.title} (${e.measureAfter})`)
+            .map((e) => `${e.title} (due ${fmtShortDate(e.measureAfter)})`)
             .join("; ")}`
         : upcomingExperiments.length > 0
-          ? `None due; next: ${upcomingExperiments[0].title} (${upcomingExperiments[0].measureAfter})`
-          : "No active experiment gates due",
+          ? `Nothing due yet; next up is "${upcomingExperiments[0].title}" on ${fmtShortDate(upcomingExperiments[0].measureAfter)}`
+          : "No experiments ready to grade yet",
     dueCount: dueExperiments.length,
   });
 
@@ -363,7 +381,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
   const m28Ev = overview28d?.funnel?.byDevice?.all ?? {};
   const ratios = [
     {
-      name: "viewed→start",
+      name: "Breathing start rate",
       curNum: curEv.breathing_session_start ?? 0,
       curDen: curEv.page_viewed_breathing ?? 0,
       prevNum: prevEv.breathing_session_start ?? 0,
@@ -373,7 +391,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
       minDen: 50,
     },
     {
-      name: "start→end",
+      name: "Session completion rate",
       curNum: curEv.breathing_session_end ?? 0,
       curDen: curEv.breathing_session_start ?? 0,
       prevNum: prevEv.breathing_session_end ?? 0,
@@ -383,7 +401,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
       minDen: 50,
     },
     {
-      name: "prompt→signup",
+      name: "Signup rate after prompt",
       curNum: curEv.conversion_signup_completed ?? 0,
       curDen: curEv.conversion_prompt_shown ?? 0,
       prevNum: prevEv.conversion_signup_completed ?? 0,
@@ -393,7 +411,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
       minDen: 50,
     },
     {
-      name: "promo→click",
+      name: "App Store banner click rate",
       curNum: curEv.app_store_click ?? 0,
       curDen: curEv.app_store_promotion_view ?? 0,
       prevNum: prevEv.app_store_click ?? 0,
@@ -426,7 +444,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
   }
   triggers.push({
     id: "funnel_shift",
-    label: "GA4 funnel shifts (≥20%)",
+    label: "Conversion rates",
     fired: funnelMoves.length > 0,
     severity: funnelMoves.some((m) => !m.wilsonOverlap) ? "high" : funnelMoves.length > 0 ? "medium" : "ok",
     detail:
@@ -434,10 +452,10 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
         ? funnelMoves
             .map(
               (m) =>
-                `${m.name} ${fmtPct(m.prevRate)}→${fmtPct(m.curRate)} (${fmtRelDelta(m.curRate, m.prevRate)}, 28d ${fmtPct(m.m28Rate)}${m.wilsonOverlap ? ", Wilson overlap" : ""})`,
+                `${m.name} moved ${fmtPct(m.prevRate)} → ${fmtPct(m.curRate)} (monthly avg ${fmtPct(m.m28Rate)}${m.wilsonOverlap ? ", likely normal weekly noise" : ""})`,
             )
             .join("; ")
-        : "All 4 primary ratios within ±20% WoW",
+        : "Start, completion, signup, and App Store click rates are all steady",
   });
 
   // 5. Top GSC page regressions (>=2 avg pos loss or >=30% CTR loss with broadly stable impressions)
@@ -473,19 +491,16 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
   gscRegressions.sort((a, b) => (a.clicks - a.prevClicks) - (b.clicks - b.prevClicks));
   triggers.push({
     id: "gsc_regression",
-    label: "GSC page pos/CTR regressions",
+    label: "Google rankings",
     fired: gscRegressions.length > 0,
     severity: gscRegressions.some((r) => r.prevClicks >= 5) ? "medium" : gscRegressions.length > 0 ? "low" : "ok",
     detail:
       gscRegressions.length > 0
-        ? `${gscRegressions.length} page(s): ${gscRegressions
+        ? `${gscRegressions.length} page${gscRegressions.length === 1 ? "" : "s"} slipped in Google: ${gscRegressions
             .slice(0, 3)
-            .map(
-              (r) =>
-                `${r.path} (${r.prevClicks}→${r.clicks} clicks, pos ${r.posDelta >= 0 ? "+" : ""}${r.posDelta.toFixed(1)})`,
-            )
-            .join("; ")}`
-        : "No top-page pos/CTR regression with stable impressions",
+            .map((r) => `${r.path} (${r.prevClicks} → ${r.clicks} clicks)`)
+            .join(", ")}`
+        : "Top Google pages held their rankings and click rates",
   });
 
   // 6. Two-window signup decline (complete mature weeks in Neon)
@@ -496,16 +511,16 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
     matureCohorts[1].size < matureCohorts[2].size;
   triggers.push({
     id: "signup_decline",
-    label: "Signups (2-week trend)",
+    label: "New accounts",
     fired: twoWindowDecline,
     severity: twoWindowDecline ? "high" : "ok",
     detail:
       matureCohorts.length >= 3
-        ? `Matured weeks: ${matureCohorts
+        ? `Recent weeks (newest first): ${matureCohorts
             .slice(0, 4)
             .map((c) => `${c.size}`)
-            .join(" ← ")} (${twoWindowDecline ? "2 consecutive declines" : "no 2-week decline"})`
-        : `Neon status: ${overview28d?.sources?.neon?.status || "unavailable"}`,
+            .join(", ")} — ${twoWindowDecline ? "down two weeks in a row" : "no sustained drop"}`
+        : `Account database unavailable (${overview28d?.sources?.neon?.status || "unknown"})`,
   });
 
   // Signal class gate: GSC + at least one of GA4 or Neon
@@ -525,50 +540,50 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
   const topOpportunities = [];
   if (integrityFired) {
     topOpportunities.push({
-      kind: "Integrity",
+      kind: "Tracking",
       path: null,
-      title: "Fix live analytics-integrity defect",
+      title: "Fix analytics tracking issue",
       metric: integrityDefects[0],
-      action: "Inspect and gate affected event before trusting weekly funnel ratios.",
+      action: "Fix this before relying on this week's conversion numbers.",
     });
   }
   for (const exp of dueExperiments.slice(0, 2)) {
     topOpportunities.push({
       kind: "Experiment",
       path: null,
-      title: `Grade due experiment: ${exp.title}`,
-      metric: `Measure-after ${exp.measureAfter} (${exp.type})`,
-      action: "Apply pre-committed criteria in docs/ and move out of active queue.",
+      title: `Review results: ${exp.title}`,
+      metric: `Ready to grade since ${fmtShortDate(exp.measureAfter)}`,
+      action: "Check whether it hit its goal and mark it done in the experiment log.",
     });
   }
   const topUx = (overview28d?.opportunities?.lowStartUx ?? []).find((p) => p.ga4.views >= 30);
   if (topUx) {
     topOpportunities.push({
-      kind: "UX Funnel",
+      kind: "Website",
       path: topUx.path,
-      title: `Lift start rate on ${topUx.path}`,
-      metric: `${fmtPct(topUx.ga4.startRate)} start rate on ${topUx.ga4.views} views (~${topUx.missedStarts} missed starts/28d)`,
-      action: "Inspect hero-to-orb friction and compare against site average.",
+      title: `Get more visitors on ${fmtPageLabel(topUx.path)} to start breathing`,
+      metric: `Only ${fmtPct(topUx.ga4.startRate)} start a session (${fmtInt(topUx.ga4.views)} views, ~${fmtInt(topUx.missedStarts)} missed starts this month)`,
+      action: "Look at what might be getting in the way between the page headline and pressing Start.",
     });
   }
   const topSeo = (overview28d?.opportunities?.strikingDistance ?? [])[0];
   if (topSeo) {
     topOpportunities.push({
-      kind: "SEO CTR",
+      kind: "Google",
       path: topSeo.path,
-      title: `Capture striking-distance clicks on ${topSeo.path}`,
-      metric: `Pos ${topSeo.gsc.position.toFixed(1)}, ${fmtInt(topSeo.gsc.impressions)} impr, ${fmtPct(topSeo.gsc.ctr)} CTR (~+${Math.round(topSeo.upsideClicks)} clicks upside)`,
-      action: "Check SERP query intent and title/description match before rewriting.",
+      title: `Win more Google clicks on ${fmtPageLabel(topSeo.path)}`,
+      metric: `Showing up around #${Math.round(topSeo.gsc.position)} (${fmtInt(topSeo.gsc.impressions)} searches) with a ${fmtPct(topSeo.gsc.ctr)} click rate — roughly +${fmtInt(topSeo.upsideClicks)} extra clicks/month available`,
+      action: "Check what people are searching for and whether the page title matches.",
     });
   }
   const topGap = (overview28d?.opportunities?.localeGaps ?? [])[0];
   if (topGap) {
     topOpportunities.push({
-      kind: "i18n Gap",
+      kind: "Languages",
       path: topGap.baseRoute,
-      title: `Expand ${topGap.baseRoute} visibility in missing locales`,
-      metric: `${topGap.totalClicks} clicks across ${topGap.strongLocales.join("/")}, 0 impr in ${topGap.missingLocales.slice(0, 4).join("/")}`,
-      action: "Monitor indexation of newly launched locales before editing copy.",
+      title: `Grow ${fmtPageLabel(topGap.baseRoute)} in new languages`,
+      metric: `${fmtInt(topGap.totalClicks)} clicks in ${topGap.strongLocales.join(", ")}, but no search traffic yet in ${topGap.missingLocales.slice(0, 4).join(", ")}`,
+      action: "Give the newly launched pages time to get indexed before tweaking copy.",
     });
   }
 
@@ -711,9 +726,9 @@ export async function collectDigest({
           }
         : { status: applePrev?.status || "unavailable" },
       unverified: [
-        "website_attributed_installs (dbe_website campaign rows missing/partial)",
-        "native_first_launches (downloads do not prove first launch)",
-        ...(integrity?.hasAppleCampaignDim ? [] : ["ga4_apple_campaign_dimension (not registered)"]),
+        "which App Store installs came directly from the website",
+        "whether people who downloaded the app opened it",
+        ...(integrity?.hasAppleCampaignDim ? [] : ["website-to-App-Store campaign tracking in Google Analytics"]),
       ],
     },
   };
@@ -744,88 +759,94 @@ export function formatDigestMarkdown(d) {
   const fired = d.triggers.filter((t) => t.fired);
   const verdictLabel =
     d.verdict === "HEALTHY_NO_ACTION"
-      ? "HEALTHY / NO ACTION"
+      ? "All good — nothing needs attention"
       : d.verdict === "TRIGGER_FIRED"
-        ? `TRIGGER FIRED (${fired.length})`
-        : "PROPOSAL ONLY (insufficient signal classes)";
+        ? `Worth a look (${fired.length} ${fired.length === 1 ? "thing" : "things"} to check)`
+        : "Missing data — check connections";
+
+  const weekLabel = fmtDateRange(sb.windows.w7Current.start, sb.windows.w7Current.end);
+  const appleWeekLabel = fmtDateRange(sb.windows.apple7Current.start, sb.windows.apple7Current.end);
 
   const lines = [
-    `# Deepbreathing Growth Digest — ${d.generatedAt.slice(0, 10)}`,
-    `**Verdict:** \`${verdictLabel}\` · Dashboard: ${d.dashboardUrl}`,
+    `# Deep Breathing Weekly Brief — ${fmtShortDate(d.generatedAt.slice(0, 10))}`,
+    `**Status:** ${verdictLabel} · [Open local dashboard](${d.dashboardUrl})`,
     "",
-    "## 1. Health & Triggers",
+    "## What needs attention",
   ];
 
   if (fired.length === 0) {
-    lines.push("- All 6 automated health checks are green (no action needed).");
+    lines.push("- Everything looks healthy across site uptime, tracking, search, signups, and experiments.");
   } else {
     for (const t of fired) {
-      lines.push(`- **[${t.severity.toUpperCase()}] ${t.label}:** ${t.detail}`);
+      const tag = t.severity === "high" ? "Important" : "Heads up";
+      lines.push(`- **${tag} — ${t.label}:** ${t.detail}`);
     }
   }
   const green = d.triggers.filter((t) => !t.fired);
   if (green.length > 0 && fired.length > 0) {
-    lines.push(`- **Green:** ${green.map((t) => t.label).join(", ")}.`);
+    lines.push(`- **Looking good:** ${green.map((t) => t.label).join(", ")}.`);
   }
 
   lines.push(
     "",
-    `## 2. Weekly Scoreboard (${sb.windows.w7Current.start} → ${sb.windows.w7Current.end} vs prior 7d · 28d context)`,
+    `## This week in numbers (${weekLabel})`,
     "",
-    "| Area | 7d | WoW | 28d |",
+    "| Metric | This week | vs. last week | Last 28 days |",
     "|---|---:|---:|---:|",
-    `| Google Search clicks (impr) | ${fmtInt(sb.gsc.cur7.clicks)} (${fmtInt(sb.gsc.cur7.impressions)}) | ${fmtRelDelta(sb.gsc.cur7.clicks, sb.gsc.prev7.clicks)} | ${fmtInt(sb.gsc.cur28.clicks)} |`,
+    `| Google search clicks | ${fmtInt(sb.gsc.cur7.clicks)} (from ${fmtInt(sb.gsc.cur7.impressions)} searches) | ${fmtRelDelta(sb.gsc.cur7.clicks, sb.gsc.prev7.clicks)} | ${fmtInt(sb.gsc.cur28.clicks)} |`,
   );
 
   if (sb.bing) {
     lines.push(
-      `| Bing Search clicks | ${fmtInt(sb.bing.cur7.clicks)} | ${fmtRelDelta(sb.bing.cur7.clicks, sb.bing.prev7.clicks)} | ${fmtInt(sb.bing.cur28?.clicks)} |`,
+      `| Bing search clicks | ${fmtInt(sb.bing.cur7.clicks)} | ${fmtRelDelta(sb.bing.cur7.clicks, sb.bing.prev7.clicks)} | ${fmtInt(sb.bing.cur28?.clicks)} |`,
     );
   }
   lines.push(
-    `| GA4 active users | ${fmtInt(sb.ga4.users7)} | ${fmtRelDelta(sb.ga4.users7, sb.ga4.prevUsers7)} | ${fmtInt(sb.ga4.users28)} |`,
-    `| Viewed → Start | ${fmtPct(sb.ga4.viewedToStart7)} | ${fmtRelDelta(sb.ga4.viewedToStart7, sb.ga4.prevViewedToStart7)} | ${fmtPct(sb.ga4.viewedToStart28)} |`,
-    `| Prompt → Signup | ${fmtPct(sb.ga4.promptToSignup7)} | ${fmtRelDelta(sb.ga4.promptToSignup7, sb.ga4.prevPromptToSignup7)} | ${fmtPct(sb.ga4.promptToSignup28)} |`,
+    `| Website visitors | ${fmtInt(sb.ga4.users7)} | ${fmtRelDelta(sb.ga4.users7, sb.ga4.prevUsers7)} | ${fmtInt(sb.ga4.users28)} |`,
+    `| Visitors who start breathing | ${fmtPct(sb.ga4.viewedToStart7)} | ${fmtRelDelta(sb.ga4.viewedToStart7, sb.ga4.prevViewedToStart7)} | ${fmtPct(sb.ga4.viewedToStart28)} |`,
+    `| Prompted visitors who sign up | ${fmtPct(sb.ga4.promptToSignup7)} | ${fmtRelDelta(sb.ga4.promptToSignup7, sb.ga4.prevPromptToSignup7)} | ${fmtPct(sb.ga4.promptToSignup28)} |`,
   );
   if (sb.neon) {
     lines.push(
-      `| Neon signups (total ${fmtInt(sb.neon.totalUsers)}) | ${fmtInt(sb.neon.signups7)} | ${fmtRelDelta(sb.neon.signups7, sb.neon.prevSignups7)} | ${fmtInt(sb.neon.signups28)} |`,
+      `| New accounts (${fmtInt(sb.neon.totalUsers)} total) | ${fmtInt(sb.neon.signups7)} | ${fmtRelDelta(sb.neon.signups7, sb.neon.prevSignups7)} | ${fmtInt(sb.neon.signups28)} |`,
     );
   }
   lines.push(
-    `| Web App Store promo CTR | ${fmtPct(sb.acquisition.webPromoCtr7)} (${sb.acquisition.webPromoClicks7}/${sb.acquisition.webPromoViews7}) | ${fmtRelDelta(sb.acquisition.webPromoCtr7, sb.acquisition.prevWebPromoCtr7)} | ${fmtPct(sb.acquisition.webPromoCtr28)} |`,
+    `| App Store banner click rate | ${fmtPct(sb.acquisition.webPromoCtr7)} (${sb.acquisition.webPromoClicks7} of ${sb.acquisition.webPromoViews7}) | ${fmtRelDelta(sb.acquisition.webPromoCtr7, sb.acquisition.prevWebPromoCtr7)} | ${fmtPct(sb.acquisition.webPromoCtr28)} |`,
   );
   if (sb.acquisition.appleAllSource7?.firstTime != null) {
     const a7 = sb.acquisition.appleAllSource7;
     const ap7 = sb.acquisition.appleAllSourcePrev7;
+    const redl = a7.redownloads != null ? `, ${a7.redownloads} redownload${a7.redownloads === 1 ? "" : "s"}` : "";
+    const disc = a7.discoveryImpressions != null ? `${fmtInt(a7.discoveryImpressions)} store views, ${fmtInt(a7.discoveryPageViews)} page visits` : "—";
     lines.push(
-      `| Apple all-source downloads (${sb.windows.apple7Current.start}..${sb.windows.apple7Current.end} UTC, separate from GA4) | ${a7.firstTime} 1st + ${a7.redownloads ?? "—"} redl | ${fmtRelDelta(a7.firstTime, ap7?.firstTime)} | Impr ${fmtInt(a7.discoveryImpressions)} / PV ${fmtInt(a7.discoveryPageViews)} |`,
+      `| iOS App Store downloads (${appleWeekLabel}, all sources) | ${a7.firstTime} new${redl} | ${fmtRelDelta(a7.firstTime, ap7?.firstTime)} | ${disc} |`,
     );
   }
 
-  lines.push("", "## 3. Top Opportunities");
+  lines.push("", "## Top opportunities");
   if (d.topOpportunities.length === 0) {
-    lines.push("- No high-confidence opportunities surfaced this week.");
+    lines.push("- No big opportunities stood out this week.");
   } else {
     d.topOpportunities.forEach((op, idx) => {
-      lines.push(`${idx + 1}. **[${op.kind}] ${op.title}** — ${op.metric}. *Next:* ${op.action}`);
+      lines.push(`${idx + 1}. **${op.title}** *(${op.kind})* — ${op.metric}. ${op.action}`);
     });
   }
 
   if (d.experiments.due.length > 0 || d.experiments.upcoming.length > 0) {
-    lines.push("", "## 4. Experiments Watchlist");
+    lines.push("", "## Experiments");
     for (const e of d.experiments.due.slice(0, 3)) {
-      lines.push(`- **Due (${e.measureAfter}):** ${e.title} [${e.type}]`);
+      lines.push(`- **Ready to grade (${fmtShortDate(e.measureAfter)}):** ${e.title}`);
     }
     for (const e of d.experiments.upcoming.slice(0, 4)) {
-      lines.push(`- Upcoming (${e.measureAfter}): ${e.title} [${e.type}]`);
+      lines.push(`- Coming up (${fmtShortDate(e.measureAfter)}): ${e.title}`);
     }
   }
 
   lines.push(
     "",
     "---",
-    `**Freshness & Boundary:** Retrieved ${d.generatedAt} · GA4/GSC matured through ${sb.windows.w7Current.end} (today − 2d) · Apple Discovery/Downloads UTC ${sb.windows.apple7Current.start}..${sb.windows.apple7Current.end} (all-source only; updates/restores excluded; never divided by GA4 clicks). **Still unverified:** ${sb.acquisition.unverified.join("; ")}.`,
+    `*Data through ${fmtShortDate(sb.windows.w7Current.end)} (App Store through ${fmtShortDate(sb.windows.apple7Current.end)}, all sources combined — kept separate from website clicks). Still not measurable: ${sb.acquisition.unverified.join("; ")}.*`,
   );
   return lines.join("\n");
 }
