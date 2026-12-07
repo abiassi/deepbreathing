@@ -242,7 +242,7 @@ The groups below separate live coupling from migration provenance and historical
 | `src/lib/seo/sitemap-routes.ts:6` | Typed adapter exposes proxy-specific sitemap constants and URL classification. |
 | `scripts/ping-sitemap.mjs:11` | Builds the canonical URL allowlist used to fail closed when deriving changed-route IndexNow submissions; the legacy-named constant now represents the five published native locale prefixes. |
 | `src/app/robots.ts:8` | Carries `/api/proxy/` crawl cleanup and query-parameter rules created for proxy canonical behavior. |
-| `src/app/(site-en)/layout.tsx:72` | The English root explicitly selects the shared document language; the proxy currently changes locale-facing HTML outside the app. |
+| `src/app/(site-en)/layout.tsx:75` | The English root explicitly selects the shared document language; the proxy currently changes locale-facing HTML outside the app. |
 | `src/app/(site-en)/languages/page.tsx:370` | Hardcodes the locale discovery hub; proxy anchor rewriting is why this route is published only in English. |
 
 ### Browser locale and translated-DOM contracts (active)
@@ -254,7 +254,7 @@ The groups below separate live coupling from migration provenance and historical
 | `apps/mobile/src/components/breathing-web/runtime-phrases.ts:29` | Mobile web-content copy mirrors the same injected-global locale detection. |
 | `src/components/resonance/Resonance.tsx:22` | Consumes the runtime phrase resolver and reports fallback misses; native routing must provide its locale explicitly. |
 | `src/components/auth/sign-in-sheet.tsx:9` | Detects the proxy-backed runtime locale before resolving sign-in copy. |
-| `src/components/auth/session-complete-prompt.tsx:13` | Detects the proxy-backed runtime locale before resolving conversion-prompt copy. |
+| `src/components/auth/session-complete-prompt.tsx:15` | Detects the proxy-backed runtime locale before resolving conversion-prompt copy. |
 | `src/lib/share-utm.ts:21` | Reads proxy-mutated `document.title` and `<html lang>` because localized meta descriptions are unavailable. |
 | `src/lib/render-inline-links.tsx:10` | Assumes the proxy preserves citation link URLs; this is compatibility coupling rather than locale detection. |
 
@@ -326,7 +326,7 @@ The groups below separate live coupling from migration provenance and historical
 
 | Evidence | Dependency / cutover implication |
 |---|---|
-| `docs/SEO-EXPERIMENTS.md:361` | Permanent experiment history for proxy defects, mitigations, and indexing outcomes. |
+| `docs/SEO-EXPERIMENTS.md:379` | Permanent experiment history for proxy defects, mitigations, and indexing outcomes. |
 | `docs/UX-BACKLOG.md:102` | Historical ownership and translation-coverage findings. |
 | `docs/qa-reports/traction-pages-2026-06-06.md:9` | Production evidence for delayed translation, partial coverage, and hydration failures. |
 | `docs/research/eeat-citations-2026-05.md:16` | A dated content-research decision record. |

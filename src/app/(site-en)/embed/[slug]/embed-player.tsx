@@ -59,6 +59,7 @@ export function EmbedPlayer({
         locale={renderContext?.locale}
         localizedRoutePaths={renderContext?.localizedRoutePaths}
         modeDisplayName={renderContext ? content.hero.title : undefined}
+        slug={content.slug}
       />
       <div className="absolute bottom-4 left-4 z-30">
         <a

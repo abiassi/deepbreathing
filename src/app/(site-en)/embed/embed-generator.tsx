@@ -8,11 +8,43 @@ import type {
   EmbedGeneratorLocaleCode,
   EmbedGeneratorProps,
 } from "@/i18n/content/bespoke/embed/types";
+import { PRODUCTION_HOSTNAMES } from "@/lib/analytics/google-analytics";
+import {
+  type EmbedSnippetFormat,
+  buildCanonicalPatternUrl,
+  buildEmbedSnippet,
+} from "@/lib/embed/embed-snippets";
 
 const EMBED_BASE = "https://deepbreathingexercises.com/embed";
 
 type ThemeOption = "auto" | "light" | "dark";
 type LocaleCode = EmbedGeneratorLocaleCode;
+
+const SNIPPET_TABS: readonly {
+  readonly id: EmbedSnippetFormat;
+  readonly label: string;
+}[] = [
+  { id: "iframe", label: "Embed (iframe)" },
+  { id: "html_link", label: "HTML Link" },
+  { id: "markdown_link", label: "Markdown Link" },
+];
+
+function trackEmbedSnippetCopied(format: EmbedSnippetFormat, pattern: string) {
+  if (typeof window === "undefined") return;
+  if (!PRODUCTION_HOSTNAMES.has(window.location.hostname)) return;
+  const gtag = (
+    window as unknown as {
+      gtag?: (
+        command: "event",
+        name: string,
+        params: Record<string, string>,
+      ) => void;
+    }
+  ).gtag;
+  if (typeof gtag === "function") {
+    gtag("event", "embed_snippet_copied", { format, pattern });
+  }
+}
 
 const DURATION_VALUES = [null, 30, 60, 180, 300, 600] as const;
 
@@ -87,6 +119,8 @@ export function EmbedGenerator({
   const [duration, setDuration] = useState<number | null>(60);
   const [binaural, setBinaural] = useState(true);
   const eyesClosed = false;
+  const [snippetFormat, setSnippetFormat] =
+    useState<EmbedSnippetFormat>("iframe");
   const [copied, setCopied] = useState(false);
 
   const durationOptions = [
@@ -111,7 +145,12 @@ export function EmbedGenerator({
     binaural,
     eyesClosed,
   );
-  const snippet = `<iframe src="${embedUrl}" width="100%" height="500" frameborder="0" allow="autoplay" style="border-radius:16px;"></iframe>`;
+  const canonicalUrl = buildCanonicalPatternUrl(selected.slug, localePrefix);
+  const snippet = buildEmbedSnippet({
+    format: snippetFormat,
+    embedUrl,
+    canonicalUrl,
+  });
   const previewSrc = buildPreviewUrl(
     selected.slug,
     theme,
@@ -123,6 +162,7 @@ export function EmbedGenerator({
 
   const handleCopy = async () => {
     await copyToClipboard(snippet);
+    trackEmbedSnippetCopied(snippetFormat, selected.slug);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -265,10 +305,37 @@ export function EmbedGenerator({
       </section>
 
       <section className="mt-10">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm uppercase tracking-widest text-muted-foreground">
-            {content.snippet.title}
-          </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <h2 className="text-sm uppercase tracking-widest text-muted-foreground">
+              {content.snippet.title}
+            </h2>
+            <div
+              role="tablist"
+              aria-label={content.snippet.title}
+              className="inline-flex rounded-xl border border-border overflow-hidden"
+            >
+              {SNIPPET_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={snippetFormat === tab.id}
+                  onClick={() => {
+                    setSnippetFormat(tab.id);
+                    setCopied(false);
+                  }}
+                  className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                    snippetFormat === tab.id
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:text-card-foreground"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
           <button
             onClick={handleCopy}
             className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"

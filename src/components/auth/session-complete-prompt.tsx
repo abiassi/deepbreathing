@@ -5,7 +5,9 @@ import { SignInSheet } from "./sign-in-sheet";
 import { SocialStatsSignInSheet } from "./social-stats-sign-in-sheet";
 import { LossAversionSignInSheet } from "./loss-aversion-sign-in-sheet";
 import { KeepPracticeSheet } from "./keep-practice-sheet";
+import { IosSessionHandoffSheet } from "./ios-session-handoff-sheet";
 import { NonBlockingSignInBanner, type BannerLayout } from "./non-blocking-sign-in-banner";
+import { shouldShowIosSessionHandoff } from "@/lib/app-store-attribution";
 import { type ConversionVariant, setConversionVariant } from "@/lib/conversion/variant";
 import { ModeName } from "@/components/resonance/types";
 import { BREATHING_PATTERNS } from "@/components/resonance/constants";
@@ -60,13 +62,30 @@ export function SessionCompletePrompt({
     variant === "loss_aversion_banner" ? "card" : null
   );
   const [forceKeep, setForceKeep] = useState(false);
+  const [showIosHandoff, setShowIosHandoff] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return;
     const p = new URLSearchParams(window.location.search);
     const ui = p.get("promptui");
     const keep = ui === "keep";
+    const forceIos = ui === "ios";
     const active = ui === "card" || ui === "pill";
+    const isStandalone =
+      Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone) ||
+      Boolean(window.matchMedia?.("(display-mode: standalone)").matches);
+    const isNativeWrapper = Boolean(
+      (window as unknown as { ReactNativeWebView?: unknown }).ReactNativeWebView,
+    );
+    setShowIosHandoff(
+      forceIos ||
+        shouldShowIosSessionHandoff({
+          userAgent: window.navigator.userAgent,
+          maxTouchPoints: window.navigator.maxTouchPoints,
+          isStandalone,
+          isNativeWrapper,
+        }),
+    );
     if (keep) {
       setForceKeep(true);
       setConversionVariant("keep_practice");
@@ -91,6 +110,19 @@ export function SessionCompletePrompt({
 
   if (forceKeep || variant === "keep_practice") {
     const pattern = BREATHING_PATTERNS[activeMode];
+    if (showIosHandoff && !forceKeep) {
+      return (
+        <IosSessionHandoffSheet
+          open={open || demoOpen}
+          onOpenChange={handleOpenChange}
+          sessionMode={modeDisplayName ?? pattern.name}
+          accentColor={pattern.color}
+          sessionSeconds={sessionSeconds}
+          sessionsCompleted={sessionsCompleted}
+          locale={locale}
+        />
+      );
+    }
     return (
       <KeepPracticeSheet
         open={open || demoOpen}

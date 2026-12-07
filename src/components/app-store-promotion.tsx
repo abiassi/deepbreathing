@@ -53,8 +53,10 @@ function trackAppStoreEvent(
   );
 }
 
+type AppStoreBannerVariant = Exclude<AppStorePromotionVariant, "session_end">;
+
 type PromotionCopy = Record<
-  AppStorePromotionVariant,
+  AppStoreBannerVariant,
   { title: string; body: string }
 > & {
   badgeLocale: Lowercase<LocaleCode>;
@@ -202,7 +204,7 @@ export function AppStorePromotion({
 }: {
   className?: string;
   locale?: LocaleCode;
-  variant: AppStorePromotionVariant;
+  variant: AppStoreBannerVariant;
 }) {
   const pathname = usePathname();
   const resolvedLocale = locale ?? getLocaleFromPathname(pathname).code;

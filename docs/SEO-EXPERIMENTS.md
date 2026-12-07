@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-07 | [Fix Zero-Link-Equity /embed Widget + Direct-Link Tabs + Hostname Telemetry](#2026-12-07-fix-zero-link-equity-embed-widget--direct-link-tabs--hostname-telemetry) | 🔄 Implemented |
 | 2026-12-01 | [Breathing Visualizer — Title/Meta Tightening + In-Place Start CTA](#2026-12-01-breathing-visualizer--titlemeta-tightening--in-place-start-cta) | 🔄 Implemented |
 | 2026-12-01 | [Language-only hreflang + Full Italian Expansion & Dutch/Polish/Swedish Launch](#2026-12-01-language-only-hreflang--full-italian-expansion--dutchpolishswedish-launch) | 🔄 Implemented |
 | 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | 🔄 Implemented |
@@ -100,6 +101,23 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 ---
 
 ## Active Experiments
+
+### 2026-12-07: Fix Zero-Link-Equity /embed Widget + Direct-Link Tabs + Hostname Telemetry
+
+**Context & Hypothesis.** The June `/embed` widget generated a bare `<iframe>` snippet with no external crawlable link, yielding `0` referring domains and no visibility into which external sites embedded the player. Appending a visible, crawlable, strictly brand-anchored `<p>` attribution link (`Breathing timer by Deep Breathing Exercises`, avoiding keyword-stuffed anchors given prior disavow history) outside the `<iframe>`, adding 1-click `HTML Link` and `Markdown Link` copy tabs for editors/counselors, and emitting privacy-safe hostname-only `embed_load` telemetry on `/embed/[slug]` will unlock organic link equity and make external embed adoption measurable.
+
+**Baseline:**
+- `0` referring domains from the June bare-iframe embed.
+
+**Implementation:**
+- Updated `src/app/(site-en)/embed/embed-generator.tsx` via `src/lib/embed/embed-snippets.ts` to append `<p style="font-size:12px;margin-top:8px;"><a href="https://deepbreathingexercises.com/breathe/<slug>" target="_blank" rel="noopener">Breathing timer by Deep Breathing Exercises</a></p>` outside the `<iframe>` in the `Embed (iframe)` snippet.
+- Added `HTML Link` and `Markdown Link` tabs alongside `Embed (iframe)` and instrumented GA4 `embed_snippet_copied` with `{ format, pattern }`.
+- Instrumented `/embed/[slug]` (`src/app/(site-en)/embed/[slug]/embed-player-resonance.tsx`) to emit GA4 `embed_load` with `{ embed_host, pattern }` where `embed_host` is strictly `new URL(document.referrer).hostname` (never full URL/path/query; skipped when referrer is empty, invalid, or same-origin).
+
+**Pre-committed success criteria:**
+- **Success:** `>= 3` external hosts in `embed_load` and `>= 1` referring domain by `2027-02-05`.
+- **Measure-after:** `2027-02-05`.
+- **Status:** 🔄 Implemented.
 
 ### 2026-12-01: Breathing Visualizer — Title/Meta Tightening + In-Place Start CTA
 

@@ -1,10 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 
 import type { ModeName } from "@/components/resonance/types";
 import type { LocaleCode } from "@/i18n";
+import { PRODUCTION_HOSTNAMES } from "@/lib/analytics/google-analytics";
+import { extractExternalEmbedHost } from "@/lib/embed/embed-snippets";
 
 const LoadingLabelContext = createContext("Loading breathing exercise");
 
@@ -37,6 +39,7 @@ export function EmbedPlayerResonance({
   locale,
   localizedRoutePaths,
   modeDisplayName,
+  slug,
 }: {
   defaultMode: ModeName;
   forcedTheme?: "light" | "dark";
@@ -44,7 +47,41 @@ export function EmbedPlayerResonance({
   locale?: LocaleCode;
   localizedRoutePaths?: readonly string[];
   modeDisplayName?: string;
+  slug: string;
 }) {
+  const hasTrackedEmbedLoad = useRef(false);
+
+  useEffect(() => {
+    if (hasTrackedEmbedLoad.current) return;
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      return;
+    }
+    if (!PRODUCTION_HOSTNAMES.has(window.location.hostname)) return;
+
+    const embedHost = extractExternalEmbedHost(
+      document.referrer,
+      window.location.origin,
+    );
+    if (!embedHost) return;
+
+    const gtag = (
+      window as unknown as {
+        gtag?: (
+          command: "event",
+          name: string,
+          params: Record<string, string>,
+        ) => void;
+      }
+    ).gtag;
+    if (typeof gtag !== "function") return;
+
+    hasTrackedEmbedLoad.current = true;
+    gtag("event", "embed_load", {
+      embed_host: embedHost,
+      pattern: slug,
+    });
+  }, [slug]);
+
   return (
     <LoadingLabelContext.Provider value={loadingAriaLabel}>
       <Resonance

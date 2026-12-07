@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { SiteDocument } from "@/components/layout/site-document";
 import { getLocaleByPrefix } from "@/i18n";
 
 import "../../globals.css";
+
+export const metadata: Metadata = {
+  itunes: {
+    appId: "6786431781",
+  },
+};
 
 export default async function LocalizedRootLayout({
   children,
