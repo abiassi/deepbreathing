@@ -13,10 +13,11 @@ import {
   createAppleCampaignToken,
   createAppStoreAnalyticsParams,
   createAppStoreDestination,
+  getAppStoreBadgeUrl,
   isAppStorePromotionEnabledForLocale,
 } from "../../src/lib/app-store-attribution.ts";
 
-test("enables App Store promotion banners for live Wave 1 locales and keeps non-Wave-1 locales disabled", () => {
+test("enables App Store promotion banners for all 10 supported web locales", () => {
   const expectedLiveLocales = [
     "en-US",
     "de-DE",
@@ -24,26 +25,47 @@ test("enables App Store promotion banners for live Wave 1 locales and keeps non-
     "fr-FR",
     "it-IT",
     "ja-JP",
+    "nl-NL",
+    "pl-PL",
     "pt-BR",
+    "sv-SE",
   ];
-  const expectedDisabledLocales = ["nl-NL", "pl-PL", "sv-SE"];
 
+  assert.equal(SUPPORTED_LOCALES.length, 10);
   assert.deepEqual(
     [...LIVE_LOCALIZED_APP_STORE_LOCALES].sort(),
     [...expectedLiveLocales].sort(),
   );
+  assert.deepEqual(
+    [...LIVE_LOCALIZED_APP_STORE_LOCALES].sort(),
+    [...SUPPORTED_LOCALES].sort(),
+  );
 
-  for (const locale of expectedLiveLocales) {
+  for (const locale of SUPPORTED_LOCALES) {
     assert.equal(isAppStorePromotionEnabledForLocale(locale), true, locale);
   }
+});
 
-  for (const locale of expectedDisabledLocales) {
-    assert.equal(isAppStorePromotionEnabledForLocale(locale), false, locale);
-  }
+test("builds localized Apple badges and attributed store links for Wave 2 locales", () => {
+  const wave2Cases = [
+    { locale: "nl-NL", badgeLocale: "nl-nl", path: "/nl" },
+    { locale: "pl-PL", badgeLocale: "pl-pl", path: "/pl" },
+    { locale: "sv-SE", badgeLocale: "sv-se", path: "/sv" },
+  ];
 
-  const supportedSet = new Set(SUPPORTED_LOCALES);
-  for (const locale of LIVE_LOCALIZED_APP_STORE_LOCALES) {
-    assert.equal(supportedSet.has(locale), true, `unknown locale ${locale}`);
+  for (const { locale, badgeLocale, path } of wave2Cases) {
+    assert.equal(isAppStorePromotionEnabledForLocale(locale), true, locale);
+    assert.equal(
+      getAppStoreBadgeUrl(locale),
+      `https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/${badgeLocale}?size=250x83`,
+    );
+
+    const currentUrl = new URL(`https://deepbreathingexercises.com${path}`);
+    const destination = new URL(createAppStoreDestination({ currentUrl }));
+    assert.equal(`${destination.origin}${destination.pathname}`, APP_STORE_URL);
+    assert.equal(destination.searchParams.get("pt"), "129077591");
+    assert.equal(destination.searchParams.get("ct"), "dbe_website");
+    assert.equal(destination.searchParams.get("mt"), "8");
   }
 });
 

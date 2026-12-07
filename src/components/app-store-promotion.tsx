@@ -9,6 +9,7 @@ import {
   LIVE_LOCALIZED_APP_STORE_LOCALES,
   createAppStoreAnalyticsParams,
   createAppStoreDestination,
+  getAppStoreBadgeUrl,
   isAppStorePromotionEnabledForLocale,
 } from "@/lib/app-store-attribution";
 import { PRODUCTION_HOSTNAMES } from "@/lib/analytics/google-analytics";
@@ -231,8 +232,9 @@ export function AppStorePromotion({
 
   if (!isAppStorePromotionEnabledForLocale(resolvedLocale)) return null;
 
-  const { badgeLocale, ariaLabel, badgeAlt, [variant]: copy } =
+  const { ariaLabel, badgeAlt, [variant]: copy } =
     promotionCopy[resolvedLocale];
+  const badgeSrc = getAppStoreBadgeUrl(resolvedLocale);
   const isLanding = variant === "landing";
   const appStoreHref = createAppStoreDestination({
     currentUrl: new URL(pathname, "https://deepbreathingexercises.com"),
@@ -283,7 +285,7 @@ export function AppStorePromotion({
         {/* Apple requires the official badge artwork to remain unmodified. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/${badgeLocale}?size=250x83`}
+          src={badgeSrc}
           alt={badgeAlt}
           width={180}
           height={60}
