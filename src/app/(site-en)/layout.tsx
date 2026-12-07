@@ -8,6 +8,9 @@ const defaultOgImage = createOgImagePath("Free Breathing Visualizer: Calm Anxiet
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  itunes: {
+    appId: "6786431781",
+  },
   title: {
     default: "Free Breathing Visualizer: Calm Anxiety in 60 Seconds",
     template: "%s | Deep Breathing Exercises"

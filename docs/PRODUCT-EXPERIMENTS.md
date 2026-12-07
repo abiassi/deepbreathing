@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
 | 2026-12-01 | [Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay](#2026-12-01-breathing-visualizer-in-place-start-cta-and-fading-hero-overlay) | 🔄 Implemented |
@@ -71,6 +72,28 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-07: iOS Safari Smart App Banner + Post-Completion iOS App Handoff
+
+**Status:** 🔄 Implemented (PR pending).
+
+**Hypothesis:** Adding Apple's native iOS Safari Smart App Banner (`<meta name="apple-itunes-app" content="app-id=6786431781">`) globally across all web routes and replacing the signed-out `keep_practice` post-session signup modal with a calm offline iPhone app handoff for iOS Safari web visitors (`ct=dbe_session_end`) will capture visitors at peak post-session intent and substantially lift iOS App Store click-through compared to the passive below-the-fold iOS strip.
+
+**Baseline:**
+- `5.7%` iOS strip CTR (App Store strip `app_store_promotion_view` → `app_store_click`).
+
+**Exact change:**
+- Add `<meta name="apple-itunes-app" content="app-id=6786431781">` globally via `metadata.itunes` in both `src/app/(site-en)/layout.tsx` and `src/app/(site-localized)/[locale]/layout.tsx`.
+- For signed-out mobile iOS browser visitors (not in standalone/native wrapper), route `keep_practice` in `src/components/auth/session-complete-prompt.tsx` to `IosSessionHandoffSheet` (`src/components/auth/ios-session-handoff-sheet.tsx`), localized across all 10 web locales and linking to `https://apps.apple.com/app/id6786431781?pt=129077591&ct=dbe_session_end&mt=8`.
+- Emit GA4 `app_store_promotion_view` and `app_store_click` with `app_store_placement: "session_end"` and `placement: "session_end"`.
+- Desktop, Android, and signed-in flows remain unchanged.
+
+**Pre-committed criteria:**
+- **Success:** `>= 15%` handoff CTR (`app_store_click` / `app_store_promotion_view` for `placement: "session_end"`) at `>= 100` exposed iOS users.
+- **Fail:** `<= 6%` handoff CTR at `>= 100` exposed iOS users → revert or iterate.
+- **Inconclusive:** Between `6%` and `15%`, or `< 100` exposed iOS users.
+
+**Measure-after:** `2026-12-28`
 
 ### 2026-12-03: Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet
 
