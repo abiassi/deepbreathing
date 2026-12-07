@@ -1488,15 +1488,124 @@ export async function collectAnalytics({ days = 28, queryDays = 90 } = {}) {
   };
 }
 
+const APPLE_UI_MAX_TERRITORIES = 8;
+
+export function summarizeAppleObserved(apple, { maxTerritories = APPLE_UI_MAX_TERRITORIES } = {}) {
+  if (!apple || typeof apple !== "object") {
+    return {
+      hasObservedData: false,
+      observedDays: 0,
+      requestedDays: 0,
+      downloadsObservedDays: 0,
+      downloadsRequestedDays: 0,
+      discoveryObservedDays: 0,
+      discoveryRequestedDays: 0,
+      territories: [],
+      totalTerritoryCount: 0,
+    };
+  }
+  const dl = apple.downloads ?? {};
+  const disc = apple.discovery ?? {};
+  const dlMetrics = dl.metrics ?? {};
+  const discMetrics = disc.metrics ?? {
+    impressions: disc.events?.Impression,
+    pageViews: disc.events?.["Page view"],
+    taps: disc.events?.Tap,
+  };
+
+  const downloadsObservedDays = dl.observedDays ?? dl.ingestion?.coverage?.observedDays ?? 0;
+  const downloadsRequestedDays = dl.requestedDays ?? dl.ingestion?.coverage?.requestedDays ?? 0;
+  const discoveryObservedDays = disc.observedDays ?? disc.coverage?.observedDays ?? 0;
+  const discoveryRequestedDays = disc.requestedDays ?? disc.coverage?.requestedDays ?? 0;
+
+  const byTerritory = new Map();
+  const ensure = (territory) => {
+    let entry = byTerritory.get(territory);
+    if (!entry) {
+      entry = {
+        territory,
+        firstTimeDownloads: null,
+        redownloads: null,
+        totalDownloads: null,
+        impressions: null,
+        pageViews: null,
+        taps: null,
+      };
+      byTerritory.set(territory, entry);
+    }
+    return entry;
+  };
+
+  for (const row of dl.territories ?? []) {
+    const entry = ensure(row.territory);
+    entry.firstTimeDownloads = row.firstTimeDownloads ?? null;
+    entry.redownloads = row.redownloads ?? null;
+    entry.totalDownloads = row.totalDownloads ?? null;
+  }
+  for (const row of disc.territories ?? []) {
+    const entry = ensure(row.territory);
+    entry.impressions = row.impressions ?? null;
+    entry.pageViews = row.pageViews ?? null;
+    entry.taps = row.taps ?? null;
+  }
+
+  const allTerritories = [...byTerritory.values()].sort(
+    (left, right) =>
+      (right.totalDownloads ?? right.firstTimeDownloads ?? 0) -
+        (left.totalDownloads ?? left.firstTimeDownloads ?? 0) ||
+      (right.impressions ?? 0) - (left.impressions ?? 0) ||
+      (right.pageViews ?? 0) - (left.pageViews ?? 0) ||
+      left.territory.localeCompare(right.territory),
+  );
+
+  const metricCandidates = [
+    dlMetrics.firstTimeDownloads,
+    dlMetrics.redownloads,
+    dlMetrics.totalDownloads,
+    discMetrics.impressions,
+    discMetrics.pageViews,
+    discMetrics.taps,
+  ];
+  const hasObservedMetric = metricCandidates.some(
+    (m) => m && (m.value != null || m.observedValue != null),
+  );
+  const hasObservedData =
+    hasObservedMetric ||
+    (dl.ingestion?.rowCount ?? 0) > 0 ||
+    (disc.rowCount ?? 0) > 0 ||
+    allTerritories.length > 0;
+
+  const observedDays =
+    downloadsObservedDays > 0 ? downloadsObservedDays : discoveryObservedDays;
+  const requestedDays =
+    downloadsRequestedDays > 0 ? downloadsRequestedDays : discoveryRequestedDays;
+
+  return {
+    hasObservedData,
+    observedDays,
+    requestedDays,
+    downloadsObservedDays,
+    downloadsRequestedDays,
+    discoveryObservedDays,
+    discoveryRequestedDays,
+    territories: allTerritories.slice(0, maxTerritories),
+    totalTerritoryCount: allTerritories.length,
+  };
+}
+
 export async function collectApple({ days = 28 } = {}) {
   const windows = buildWindows(days, 90);
-  const apple = await readApple({
+  const rawApple = await readApple({
     appleAppId: APPLE_APP_ID,
     startDate: windows.current.start,
     endDate: windows.current.end,
     appleRequestId: null,
     appleReportName: null,
   }).catch((e) => ({ provider: "apple", status: "error", reason: e.message }));
+  const apple =
+    rawApple && typeof rawApple === "object"
+      ? { ...rawApple, observed: summarizeAppleObserved(rawApple) }
+      : rawApple;
   return { generatedAt: new Date().toISOString(), windows, apple };
 }
 
