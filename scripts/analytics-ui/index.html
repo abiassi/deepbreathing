@@ -692,12 +692,12 @@
       <section class="card" id="digestSection">
         <div class="card-header">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <h2>Weekly Health &amp; Opportunities</h2>
-            <span class="pill loading" id="digestVerdictPill"><span class="dot"></span>Checking health &amp; triggers...</span>
+            <h2>Weekly Summary &amp; Opportunities</h2>
+            <span class="pill loading" id="digestVerdictPill"><span class="dot"></span>Checking site &amp; numbers...</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="hint" id="digestMetaHint">Shared with scheduled growth check</span>
-            <button class="btn" id="copyDigestBtn" disabled>Copy Brief</button>
+            <span class="hint" id="digestMetaHint">Same summary sent in your weekly check-in</span>
+            <button class="btn" id="copyDigestBtn" disabled>Copy Summary</button>
           </div>
         </div>
         <div id="digestBody"><div class="skeleton"></div></div>
@@ -1957,13 +1957,13 @@
         const pillCls = d.verdict === "HEALTHY_NO_ACTION" ? "ok" : d.verdict === "TRIGGER_FIRED" ? "partial" : "error";
         const pillText =
           d.verdict === "HEALTHY_NO_ACTION"
-            ? "Healthy · No Action"
+            ? "All good"
             : d.verdict === "TRIGGER_FIRED"
-              ? `${fired.length} Trigger${fired.length === 1 ? "" : "s"} Fired`
-              : "Proposal Only";
+              ? `${fired.length} ${fired.length === 1 ? "thing" : "things"} to check`
+              : "Missing data";
         pill.className = `pill ${pillCls}`;
         pill.innerHTML = `<span class="dot"></span>${esc(pillText)}`;
-        hint.textContent = `Matured through ${d.scoreboard?.windows?.w7Current?.end || "—"} · shared with weekly growth check`;
+        hint.textContent = `Data through ${d.scoreboard?.windows?.w7Current?.end || "—"} · same summary as your Monday check-in`;
         copyBtn.disabled = !d.markdown;
 
         const triggerHtml = (d.triggers || [])
@@ -1992,7 +1992,7 @@
                 </div>`;
               })
               .join("")
-          : `<div class="hint">No high-confidence opportunities surfaced this week.</div>`;
+          : `<div class="hint">No big opportunities stood out this week.</div>`;
 
         body.innerHTML = `<div class="digest-grid">
           <div class="digest-triggers">${triggerHtml}</div>
