@@ -4,6 +4,7 @@ import { createHash, generateKeyPairSync } from "node:crypto";
 import { gzipSync } from "node:zlib";
 
 import { readApple } from "../appstore/apple-reports.mjs";
+import { summarizeAppleObserved } from "../analytics-ui/collect.mjs";
 import { buildNormalizedReport, renderMarkdown, summarizeLocaleBreakdown } from "../appstore/funnel-report.mjs";
 
 import { SUPPORTED_LOCALES } from "../../src/i18n/index.ts";
@@ -267,7 +268,7 @@ test("Apple acquisition requires complete verified segments", async (t) => {
     source(context, { reversed: true });
     const second = await readApple(args);
     assert.deepEqual(first.downloads.metrics, second.downloads.metrics);
-    assert.deepEqual(first.downloads.metrics.firstTimeDownloads, { value: 8, status: "observed" });
+    assert.deepEqual(first.downloads.metrics.firstTimeDownloads, { value: 8, observedValue: 8, status: "observed" });
     assert.equal(first.downloads.metrics.totalDownloads.value, 10);
     assert.equal(first.downloads.ingestion.instances.verifiedSegmentCount, 8);
     assert.equal(first.downloads.ingestion.instances.allRequiredSegmentsVerified, true);
@@ -396,7 +397,7 @@ test("Apple acquisition requires complete verified segments", async (t) => {
   await t.test("explicit zero stays zero but absent redownloads cannot imply a combined total", async (context) => {
     source(context, { zero: true, noRedownloads: true });
     const report = await readApple(args);
-    assert.deepEqual(report.downloads.metrics.firstTimeDownloads, { value: 0, status: "zero" });
+    assert.deepEqual(report.downloads.metrics.firstTimeDownloads, { value: 0, observedValue: 0, status: "zero" });
     assert.equal(report.downloads.metrics.redownloads.status, "missing");
     assert.equal(report.downloads.metrics.totalDownloads.value, null);
     assert.equal(report.downloads.metrics.totalDownloads.status, "partial");
@@ -411,18 +412,19 @@ test("Apple acquisition requires complete verified segments", async (t) => {
     assert.deepEqual(downloads.rows.map((row) => row.territory), ["JP", "PT"]);
     assert.deepEqual(discovery.rows.map((row) => row.territory), ["JP", "PT"]);
     const [jp, pt] = downloads.rows;
-    assert.deepEqual(jp.firstTimeDownloads, { value: 5, status: "observed" });
+    assert.deepEqual(jp.firstTimeDownloads, { value: 5, observedValue: 5, status: "observed" });
     assert.equal(jp.redownloads.status, "missing");
     assert.equal(jp.redownloads.value, null);
     assert.equal(jp.totalDownloads.status, "partial");
     assert.equal(jp.totalDownloads.value, null);
-    assert.deepEqual(pt.firstTimeDownloads, { value: 8, status: "observed" });
-    assert.deepEqual(pt.redownloads, { value: 2, status: "observed" });
-    assert.deepEqual(pt.totalDownloads, { value: 10, status: "observed" });
+    assert.equal(jp.totalDownloads.observedValue, 5);
+    assert.deepEqual(pt.firstTimeDownloads, { value: 8, observedValue: 8, status: "observed" });
+    assert.deepEqual(pt.redownloads, { value: 2, observedValue: 2, status: "observed" });
+    assert.deepEqual(pt.totalDownloads, { value: 10, observedValue: 10, status: "observed" });
     assert.deepEqual(discovery.rows[1].events, {
-      Impression: { value: 12, status: "observed" },
-      "Page view": { value: 3, status: "observed" },
-      Tap: { value: 0, status: "zero" },
+      Impression: { value: 12, observedValue: 12, status: "observed" },
+      "Page view": { value: 3, observedValue: 3, status: "observed" },
+      Tap: { value: 0, observedValue: 0, status: "zero" },
     });
     assert.equal(discovery.rows[0].events.Tap.status, "missing");
     const report = buildNormalizedReport(args, { status: "unavailable" }, apple);
@@ -447,6 +449,188 @@ test("Apple acquisition requires complete verified segments", async (t) => {
       assert.equal(totalDownloads.value, null);
     }
     assert.equal(discovery.status, "ok");
+  });
+});
+
+test("Apple 7-day partial and complete windows expose observedValue, day counts, and sorted territories", async (t) => {
+  const args = { startDate: "2026-11-29", endDate: "2026-12-05", appleAppId: "6786431781" };
+  const dates = [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+  ];
+  const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).privateKey.export({ type: "pkcs8", format: "pem" });
+  const credentials = { ASC_KEY_ID: "test-key", ASC_ISSUER_ID: "test-issuer", ASC_PRIVATE_KEY: key };
+  const savedEnv = Object.fromEntries(Object.keys(credentials).map((name) => [name, process.env[name]]));
+  Object.assign(process.env, credentials);
+  t.after(() => {
+    for (const [name, value] of Object.entries(savedEnv)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-09T12:00:00Z") });
+
+  const dlHeaders = ["Date", "App Name", "App Apple Identifier", "Download Type", "App Version", "Device", "Platform Version", "Source Type", "Page Type", "Pre-Order", "Territory", "Counts"];
+  const discHeaders = ["Date", "App Name", "App Apple Identifier", "Event", "Engagement Type", "Device", "Platform Version", "Source Type", "Page Type", "Unique Counts", "Territory", "Counts"];
+
+  function mockSevenDaySource(context, { omitDate = null } = {}) {
+    const reports = [
+      { id: "downloads", attributes: { name: "App Downloads Standard" } },
+      { id: "discovery", attributes: { name: "App Store Discovery and Engagement Standard" } },
+    ];
+    const json = (body) => new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
+
+    function makeSegment(report, dayIndex) {
+      const date = dates[dayIndex];
+      const fields = report === "downloads" ? dlHeaders : discHeaders;
+      const rows = [];
+      if (date !== omitDate) {
+        if (report === "downloads") {
+          rows.push([date, "Test app", "6786431781", "First-time Download", "1.0", "iPhone", "26.0", "App Store Search", "Product Page", "false", "US", "2"]);
+          rows.push([date, "Test app", "6786431781", "First-time Download", "1.0", "iPhone", "26.0", "App Store Search", "Product Page", "false", "GB", "1"]);
+          rows.push([date, "Test app", "6786431781", "Auto-update", "1.0", "iPhone", "26.0", "App Store Search", "Product Page", "false", "US", "10"]);
+          if (dayIndex === 0) {
+            rows.push([date, "Test app", "6786431781", "Redownload", "1.0", "iPhone", "26.0", "App Store Search", "Product Page", "false", "US", "2"]);
+            rows.push([date, "Test app", "6786431781", "First-time Download", "1.0", "iPhone", "26.0", "App Store Search", "Product Page", "false", "PT", "3"]);
+            rows.push([date, "Test app", "6786431781", "Redownload", "1.0", "iPhone", "26.0", "App Store Search", "Product Page", "false", "PT", "1"]);
+          }
+        } else {
+          rows.push([date, "Test app", "6786431781", "Impression", "", "iPhone", "26.0", "App Store Search", "Product Page", "5", "US", "7"]);
+          rows.push([date, "Test app", "6786431781", "Page view", "", "iPhone", "26.0", "App Store Search", "Product Page", "2", "US", "3"]);
+          rows.push([date, "Test app", "6786431781", "Impression", "", "iPhone", "26.0", "App Store Search", "Product Page", "2", "GB", "4"]);
+          rows.push([date, "Test app", "6786431781", "Page view", "", "iPhone", "26.0", "App Store Search", "Product Page", "1", "GB", "1"]);
+          if (dayIndex === 0) {
+            rows.push([date, "Test app", "6786431781", "Impression", "", "iPhone", "26.0", "App Store Search", "Product Page", "8", "PT", "10"]);
+            rows.push([date, "Test app", "6786431781", "Page view", "", "iPhone", "26.0", "App Store Search", "Product Page", "3", "PT", "4"]);
+            rows.push([date, "Test app", "6786431781", "Tap", "", "iPhone", "26.0", "App Store Search", "Product Page", "2", "US", "2"]);
+          }
+        }
+      }
+      const bytes = gzipSync([fields.join("\t"), ...rows.map((values) => values.join("\t")), ""].join("\n"));
+      return {
+        bytes,
+        metadata: {
+          id: `${report}-${dayIndex}-0`,
+          attributes: {
+            url: `https://segments.example/${report}/${dayIndex}/0`,
+            sizeInBytes: bytes.length,
+            checksum: createHash("md5").update(bytes).digest("hex"),
+          },
+        },
+      };
+    }
+
+    context.mock.method(globalThis, "fetch", async (input) => {
+      const url = new URL(input);
+      if (url.hostname === "segments.example") {
+        const [, report, dayIndex] = url.pathname.split("/");
+        return new Response(makeSegment(report, Number(dayIndex)).bytes);
+      }
+      if (url.pathname.endsWith("/analyticsReportRequests")) return json({ data: [{ id: "request", attributes: { accessType: "ONGOING" } }] });
+      if (url.pathname.endsWith("/reports")) return json({ data: reports });
+      const instances = url.pathname.match(/\/analyticsReports\/([^/]+)\/instances$/);
+      if (instances) {
+        const report = instances[1];
+        const lag = report === "discovery" ? 3 : 2;
+        const data = dates.map((date, dayIndex) => {
+          const proc = new Date(`${date}T00:00:00.000Z`);
+          proc.setUTCDate(proc.getUTCDate() + lag);
+          return { id: `${report}-${dayIndex}`, attributes: { granularity: "DAILY", processingDate: proc.toISOString().slice(0, 10) } };
+        });
+        return json({ data });
+      }
+      const segments = url.pathname.match(/\/analyticsReportInstances\/(downloads|discovery)-(\d+)\/segments$/);
+      if (segments) {
+        const [, report, dayIndex] = segments;
+        return json({ data: [makeSegment(report, Number(dayIndex)).metadata], meta: { paging: { total: 1 } } });
+      }
+      assert.fail(`Unexpected mocked Apple path: ${url.pathname}`);
+    });
+  }
+
+  await t.test("7-day report missing 2026-12-02 keeps status partial and value null while exposing observed totals and sorted territories", async (context) => {
+    mockSevenDaySource(context, { omitDate: "2026-12-02" });
+    const report = await readApple(args);
+
+    assert.equal(report.status, "partial");
+    assert.equal(report.downloads.status, "partial");
+    assert.equal(report.downloads.observedDays, 6);
+    assert.equal(report.downloads.requestedDays, 7);
+    assert.equal(report.downloads.ingestion.coverage.observedDays, 6);
+    assert.equal(report.downloads.ingestion.coverage.requestedDays, 7);
+    assert.deepEqual(report.downloads.ingestion.coverage.missingDates, ["2026-12-02"]);
+
+    assert.equal(report.downloads.metrics.firstTimeDownloads.status, "partial");
+    assert.equal(report.downloads.metrics.firstTimeDownloads.value, null);
+    assert.equal(report.downloads.metrics.firstTimeDownloads.observedValue, 21);
+    assert.equal(report.downloads.metrics.redownloads.status, "partial");
+    assert.equal(report.downloads.metrics.redownloads.value, null);
+    assert.equal(report.downloads.metrics.redownloads.observedValue, 3);
+    assert.equal(report.downloads.metrics.totalDownloads.status, "partial");
+    assert.equal(report.downloads.metrics.totalDownloads.value, null);
+    assert.equal(report.downloads.metrics.totalDownloads.observedValue, 24);
+
+    assert.deepEqual(report.downloads.territories, [
+      { territory: "US", firstTimeDownloads: 12, redownloads: 2, totalDownloads: 14 },
+      { territory: "GB", firstTimeDownloads: 6, redownloads: null, totalDownloads: 6 },
+      { territory: "PT", firstTimeDownloads: 3, redownloads: 1, totalDownloads: 4 },
+    ]);
+
+    assert.equal(report.discovery.status, "partial");
+    assert.equal(report.discovery.observedDays, 6);
+    assert.equal(report.discovery.requestedDays, 7);
+    assert.equal(report.discovery.metrics.impressions.value, null);
+    assert.equal(report.discovery.metrics.impressions.observedValue, 76);
+    assert.equal(report.discovery.metrics.pageViews.value, null);
+    assert.equal(report.discovery.metrics.pageViews.observedValue, 28);
+    assert.equal(report.discovery.metrics.taps.value, null);
+    assert.equal(report.discovery.metrics.taps.observedValue, 2);
+
+    assert.deepEqual(report.discovery.territories, [
+      { territory: "US", impressions: 42, pageViews: 18, taps: 2 },
+      { territory: "GB", impressions: 24, pageViews: 6, taps: null },
+      { territory: "PT", impressions: 10, pageViews: 4, taps: null },
+    ]);
+
+    const summary = summarizeAppleObserved(report, { maxTerritories: 2 });
+    assert.equal(summary.hasObservedData, true);
+    assert.equal(summary.observedDays, 6);
+    assert.equal(summary.requestedDays, 7);
+    assert.equal(summary.totalTerritoryCount, 3);
+    assert.deepEqual(summary.territories, [
+      { territory: "US", firstTimeDownloads: 12, redownloads: 2, totalDownloads: 14, impressions: 42, pageViews: 18, taps: 2 },
+      { territory: "GB", firstTimeDownloads: 6, redownloads: null, totalDownloads: 6, impressions: 24, pageViews: 6, taps: null },
+    ]);
+  });
+
+  await t.test("complete 7-day report returns both value and observedValue cleanly", async (context) => {
+    mockSevenDaySource(context, { omitDate: null });
+    const report = await readApple(args);
+
+    assert.equal(report.status, "ok");
+    assert.equal(report.downloads.status, "ok");
+    assert.equal(report.downloads.observedDays, 7);
+    assert.equal(report.downloads.requestedDays, 7);
+    assert.deepEqual(report.downloads.metrics.firstTimeDownloads, { value: 24, observedValue: 24, status: "observed" });
+    assert.deepEqual(report.downloads.metrics.redownloads, { value: 3, observedValue: 3, status: "observed" });
+    assert.deepEqual(report.downloads.metrics.totalDownloads, { value: 27, observedValue: 27, status: "observed" });
+    assert.deepEqual(report.downloads.territories.map((row) => [row.territory, row.totalDownloads]), [
+      ["US", 16],
+      ["GB", 7],
+      ["PT", 4],
+    ]);
+
+    assert.equal(report.discovery.status, "ok");
+    assert.equal(report.discovery.observedDays, 7);
+    assert.equal(report.discovery.requestedDays, 7);
+    assert.deepEqual(report.discovery.metrics.impressions, { value: 87, observedValue: 87, status: "observed" });
+    assert.deepEqual(report.discovery.metrics.pageViews, { value: 32, observedValue: 32, status: "observed" });
+    assert.deepEqual(report.discovery.metrics.taps, { value: 2, observedValue: 2, status: "observed" });
   });
 });
 

@@ -439,6 +439,17 @@
       .badge.prod { background: var(--accent-soft); color: var(--accent); }
       .badge.overdue { background: var(--red-soft); color: var(--red); }
       .badge.upcoming { background: var(--sage-soft); color: var(--sage); }
+      .badge.partial { background: var(--amber-soft); color: var(--amber); }
+      .apple-partial-note {
+        background: var(--amber-soft);
+        color: #78350f;
+        border: 1px solid #f5d08a;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+      }
 
       .heat-cell {
         display: inline-block;
@@ -991,20 +1002,25 @@
           return;
         }
         const appleStatus = state.apple ? state.apple.status : "loading";
+        const appleObs = state.apple?.observed;
+        const appleStatusLabel =
+          appleStatus === "partial" && appleObs?.hasObservedData && appleObs.requestedDays > 0
+            ? `partial (${appleObs.observedDays}/${appleObs.requestedDays}d)`
+            : appleStatus;
         const appleReason = state.apple?.reason || (state.apple ? "" : "fetching Apple gzip reports...");
         const items = [
-          ["GSC", src.gsc.status, src.gsc.reason],
-          ["Bing", src.bing.status, src.bing.reason],
-          ["GA4", src.ga4.status, src.ga4.reason],
-          ["App Store", appleStatus, appleReason],
-          ["YouTube", src.youtube.status, src.youtube.reason],
-          ["Neon DB", src.neon.status, src.neon.reason],
+          ["GSC", src.gsc.status, src.gsc.status, src.gsc.reason],
+          ["Bing", src.bing.status, src.bing.status, src.bing.reason],
+          ["GA4", src.ga4.status, src.ga4.status, src.ga4.reason],
+          ["App Store", appleStatus, appleStatusLabel, appleReason],
+          ["YouTube", src.youtube.status, src.youtube.status, src.youtube.reason],
+          ["Neon DB", src.neon.status, src.neon.status, src.neon.reason],
         ];
         bar.innerHTML =
           items
             .map(
-              ([name, st, reason]) =>
-                `<span class="pill ${esc(st)}" title="${esc(reason || st)}"><span class="dot"></span>${esc(name)}: ${esc(st)}</span>`,
+              ([name, st, label, reason]) =>
+                `<span class="pill ${esc(st)}" title="${esc(reason || st)}"><span class="dot"></span>${esc(name)}: ${esc(label)}</span>`,
             )
             .join("") +
           `<span style="margin-left:auto">Updated ${esc(new Date(state.overview.generatedAt).toLocaleTimeString())}</span>`;
@@ -1165,12 +1181,25 @@
         let appleSub = "App Store Connect API";
         if (state.apple) {
           const dl = state.apple.downloads?.metrics?.firstTimeDownloads;
+          const dlObsDays = state.apple.downloads?.observedDays ?? state.apple.observed?.downloadsObservedDays ?? 0;
+          const dlReqDays = state.apple.downloads?.requestedDays ?? state.apple.observed?.downloadsRequestedDays ?? 0;
           if (dl && dl.value != null) {
             appleMain = fmtInt(dl.value);
-            appleSub = `first-time downloads (${state.apple.status})`;
+            appleSub =
+              state.apple.status === "ok"
+                ? "first-time downloads"
+                : `first-time downloads (${dlObsDays}/${dlReqDays}d complete)`;
+          } else if (dl && dl.observedValue != null) {
+            appleMain = fmtInt(dl.observedValue);
+            const daySpan = dlReqDays > 0 ? ` · ${dlObsDays}/${dlReqDays}d` : "";
+            appleSub = `observed first-time (partial${daySpan})`;
           } else {
-            appleMain = state.apple.status === "ok" ? "0" : "—";
-            appleSub = state.apple.reason || state.apple.downloads?.metrics?.firstTimeDownloads?.reason || state.apple.status;
+            appleMain = state.apple.downloads?.status === "ok" ? "0" : "—";
+            appleSub =
+              state.apple.reason ||
+              dl?.missingReason ||
+              dl?.reason ||
+              state.apple.status;
           }
         }
 
@@ -1549,24 +1578,118 @@
           return;
         }
         const a = state.apple;
-        hint.textContent = a.status;
-        if (a.status === "error" || a.status === "unavailable") {
-          panel.innerHTML = `<div class="empty-state">Status: <strong>${esc(a.status)}</strong> (${esc(a.reason || "unavailable")})</div>`;
+        const dl = a.downloads?.metrics || {};
+        const discMetrics = a.discovery?.metrics || {
+          impressions: a.discovery?.events?.Impression,
+          pageViews: a.discovery?.events?.["Page view"],
+          taps: a.discovery?.events?.Tap,
+        };
+        const obs = a.observed || {};
+        const dlObsDays = a.downloads?.observedDays ?? obs.downloadsObservedDays ?? 0;
+        const dlReqDays = a.downloads?.requestedDays ?? obs.downloadsRequestedDays ?? 0;
+        const discObsDays = a.discovery?.observedDays ?? obs.discoveryObservedDays ?? 0;
+        const discReqDays = a.discovery?.requestedDays ?? obs.discoveryRequestedDays ?? 0;
+        const observedDays = obs.observedDays ?? (dlObsDays > 0 ? dlObsDays : discObsDays);
+        const requestedDays = obs.requestedDays ?? (dlReqDays > 0 ? dlReqDays : discReqDays);
+
+        const metricVal = (m) => {
+          if (!m) return { num: null, partial: false };
+          if (m.value != null) return { num: m.value, partial: false };
+          if (m.observedValue != null) return { num: m.observedValue, partial: true };
+          return { num: null, partial: false };
+        };
+
+        const hasObservedData =
+          obs.hasObservedData ||
+          [
+            dl.firstTimeDownloads,
+            dl.redownloads,
+            dl.totalDownloads,
+            discMetrics.impressions,
+            discMetrics.pageViews,
+            discMetrics.taps,
+          ].some((m) => m && (m.value != null || m.observedValue != null)) ||
+          (a.downloads?.ingestion?.rowCount ?? 0) > 0 ||
+          (a.discovery?.rowCount ?? 0) > 0;
+
+        if (a.status === "error" || a.status === "unavailable" || (a.status !== "ok" && !hasObservedData)) {
+          hint.textContent = a.status;
+          panel.innerHTML = `<div class="empty-state">Status: <strong>${esc(a.status)}</strong> (${esc(a.reason || dl.firstTimeDownloads?.missingReason || "unavailable")})</div>`;
           return;
         }
-        const dl = a.downloads?.metrics || {};
-        const disc = a.discovery?.metrics || {};
-        const rows = [
-          ["First-time downloads", dl.firstTimeDownloads?.value ?? `— (${dl.firstTimeDownloads?.reason || a.status})`],
-          ["Redownloads", dl.redownloads?.value ?? "—"],
-          ["Total downloads", dl.totalDownloads?.value ?? "—"],
-          ["Store impressions", disc.impressions?.value ?? "—"],
-          ["Product page views", disc.productPageViews?.value ?? "—"],
-          ["Report status", `${a.status}${a.reason ? ` (${a.reason})` : ""}`],
+
+        const isPartial = a.status === "partial" || a.downloads?.status === "partial" || a.discovery?.status === "partial";
+        if (isPartial) {
+          const dayText = requestedDays > 0 ? `${observedDays}/${requestedDays} days observed` : "observed rows";
+          hint.innerHTML = `<span class="badge partial">Partial · ${esc(dayText)}</span>`;
+        } else {
+          const dayText = requestedDays > 0 ? `${observedDays}/${requestedDays} days` : "complete";
+          hint.innerHTML = `<span class="badge upcoming">Complete · ${esc(dayText)}</span>`;
+        }
+
+        const fmtMetricCell = (m) => {
+          const { num, partial } = metricVal(m);
+          if (num == null) return `<span class="hint">—</span>`;
+          return partial
+            ? `<strong>${fmtInt(num)}</strong> <span class="hint" style="font-size:11px">obs</span>`
+            : `<strong>${fmtInt(num)}</strong>`;
+        };
+
+        const metricRows = [
+          ["First-time downloads", fmtMetricCell(dl.firstTimeDownloads)],
+          ["Redownloads", fmtMetricCell(dl.redownloads)],
+          ["Total downloads", fmtMetricCell(dl.totalDownloads)],
+          ["Store impressions", fmtMetricCell(discMetrics.impressions)],
+          ["Product page views", fmtMetricCell(discMetrics.pageViews)],
         ];
-        panel.innerHTML = `<table><tbody>${rows
-          .map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r num"><strong>${esc(v)}</strong></td></tr>`)
-          .join("")}</tbody></table>`;
+        if (metricVal(discMetrics.taps).num != null) {
+          metricRows.push(["Store taps", fmtMetricCell(discMetrics.taps)]);
+        }
+
+        const partialNote = isPartial
+          ? `<div class="apple-partial-note">Showing observed totals from verified daily reports. Apple omits 0-activity days, and Discovery &amp; Engagement lags ~3 days.</div>`
+          : "";
+
+        const coverageDetails =
+          isPartial && (dlReqDays > 0 || discReqDays > 0) && (dlObsDays !== discObsDays || dlReqDays !== discReqDays)
+            ? `<div class="hint" style="margin-top:6px">Coverage: Downloads ${fmtInt(dlObsDays)}/${fmtInt(dlReqDays)}d · Discovery ${fmtInt(discObsDays)}/${fmtInt(discReqDays)}d</div>`
+            : "";
+
+        const territories =
+          obs.territories?.length
+            ? obs.territories
+            : (a.downloads?.territories?.length
+                ? a.downloads.territories.slice(0, 8)
+                : (a.discovery?.territories ?? []).slice(0, 8));
+        const totalTerritoryCount = obs.totalTerritoryCount || territories.length;
+        const capNote =
+          totalTerritoryCount > territories.length
+            ? ` (top ${territories.length} of ${totalTerritoryCount})`
+            : "";
+
+        const territoriesHtml = territories.length
+          ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+              <div class="kpi-label" style="margin-bottom:6px">${isPartial ? "Top Territories (Observed)" : "Top Territories"}${esc(capNote)}</div>
+              <table>
+                <thead><tr><th>Territory</th><th class="r">Downloads</th><th class="r">Impr</th><th class="r">Views</th></tr></thead>
+                <tbody>${territories
+                  .map((t) => {
+                    const dlCount = t.totalDownloads ?? t.firstTimeDownloads;
+                    return `<tr>
+                      <td><strong class="mono">${esc(t.territory)}</strong></td>
+                      <td class="r num">${dlCount != null ? `<strong>${fmtInt(dlCount)}</strong>` : `<span class="hint">—</span>`}</td>
+                      <td class="r num">${t.impressions != null ? fmtInt(t.impressions) : `<span class="hint">—</span>`}</td>
+                      <td class="r num">${t.pageViews != null ? fmtInt(t.pageViews) : `<span class="hint">—</span>`}</td>
+                    </tr>`;
+                  })
+                  .join("")}</tbody>
+              </table>
+            </div>`
+          : "";
+
+        panel.innerHTML = `${partialNote}<table><tbody>${metricRows
+          .map(([k, vHtml]) => `<tr><td>${esc(k)}</td><td class="r num">${vHtml}</td></tr>`)
+          .join("")}</tbody></table>${coverageDetails}${territoriesHtml}`;
       }
 
       function renderNeonRetention() {

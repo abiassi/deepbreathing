@@ -159,12 +159,12 @@ function integer(value) {
 }
 
 function metric(value, missingReason) {
-  if (value === null || value === undefined) return { value: null, status: "missing", missingReason };
-  return { value, status: value === 0 ? "zero" : "observed" };
+  if (value === null || value === undefined) return { value: null, observedValue: null, status: "missing", missingReason };
+  return { value, observedValue: value, status: value === 0 ? "zero" : "observed" };
 }
 
 function unavailableMetric(missingReason) {
-  return { value: null, status: "unavailable", missingReason };
+  return { value: null, observedValue: null, status: "unavailable", missingReason };
 }
 
 function parseSegment(bytes, spec, detailed) {
@@ -384,7 +384,10 @@ async function readReportData(report, token, args, spec) {
     const allRequiredSegmentsVerified = relevant.length > 0 && !missingProcessingDates.length && !window.pendingDates.length && verification.every((item) => item.status === "verified");
     const withheldDates = [...new Set(replaced.rows.filter((row) => row._count === null || spec.key === "discovery" && row._uniqueCount === null).map((row) => row.Date))].sort();
     const expectedDates = dateList(window.completeDateRange.startDate, window.completeDateRange.endDate);
-    const completeDates = allRequiredSegmentsVerified ? Object.keys(replaced.processingDates).filter((date) => !withheldDates.includes(date)).sort() : [];
+    const requestedDays = dateList(window.requestedDateRange.startDate, window.requestedDateRange.endDate).length;
+    const observedDates = Object.keys(replaced.processingDates).sort();
+    const observedDays = observedDates.length;
+    const completeDates = allRequiredSegmentsVerified ? observedDates.filter((date) => !withheldDates.includes(date)).sort() : [];
     const missingDates = expectedDates.filter((date) => !completeDates.includes(date));
     const pendingDates = [...new Set([...window.pendingDates, ...missingDates])].sort();
     const status = issues.length ? "partial" : !relevant.length || !replaced.rows.length ? "missing" : missingDates.length || window.pendingDates.length ? "partial" : "ok";
@@ -394,25 +397,38 @@ async function readReportData(report, token, args, spec) {
       reason: issues.length ? "required_segments_incomplete" : !relevant.length ? "no_daily_instances_for_requested_processing_window" : !replaced.rows.length ? "privacy_withheld_or_no_rows" : status === "partial" ? "partial_daily_data_or_withheld_counts" : undefined,
       rows: replaced.rows,
       instances: { listed: daily.length, selected: relevant.length, processingDates: relevant.map((instance) => instance.attributes.processingDate), missingProcessingDates, segmentCount, verifiedSegmentCount, allRequiredSegmentsVerified, verification },
-      coverage: { completeDates, observedDates: Object.keys(replaced.processingDates).sort(), missingDates: pendingDates, withheldDates, processingDateByDate: replaced.processingDates },
+      coverage: { completeDates, observedDates, observedDays, requestedDays, missingDates: pendingDates, withheldDates, processingDateByDate: replaced.processingDates },
       warnings: [...(issues.length ? ["required_segments_incomplete"] : []), ...(missingProcessingDates.length ? ["processing_dates_missing"] : []), ...(pendingDates.length ? ["requested_dates_incomplete"] : []), ...(withheldDates.length ? ["privacy_withheld_counts"] : [])],
       issues: [...new Set(issues)],
     };
   } catch (error) {
-    return { ...base, status: "error", reason: issueReason(error), rows: [], instances: { listed: 0, selected: 0, processingDates: [], segmentCount: 0, verifiedSegmentCount: 0, allRequiredSegmentsVerified: false, verification: [] }, coverage: { completeDates: [], missingDates: dateList(args.startDate, args.endDate), processingDateByDate: {} }, warnings: ["required_segments_incomplete"], issues: [issueReason(error)] };
+    const requestedDates = dateList(args.startDate, args.endDate);
+    return { ...base, status: "error", reason: issueReason(error), rows: [], instances: { listed: 0, selected: 0, processingDates: [], segmentCount: 0, verifiedSegmentCount: 0, allRequiredSegmentsVerified: false, verification: [] }, coverage: { completeDates: [], observedDates: [], observedDays: 0, requestedDays: requestedDates.length, missingDates: requestedDates, withheldDates: [], processingDateByDate: {} }, warnings: ["required_segments_incomplete"], issues: [issueReason(error)] };
   }
+}
+
+function sumObservedCounts(rows, predicate) {
+  const selected = rows.filter(predicate);
+  const numeric = selected.map((row) => row._count).filter((value) => value !== null && value !== undefined);
+  if (!numeric.length) return null;
+  const total = numeric.reduce((sum, value) => sum + value, 0);
+  return Number.isSafeInteger(total) ? total : null;
 }
 
 function sumCounts(rows, predicate, missingReason) {
   const selected = rows.filter(predicate);
   const numeric = selected.map((row) => row._count).filter((value) => value !== null && value !== undefined);
-  if (numeric.length && numeric.length !== selected.length) return { value: null, status: "partial", missingReason: "Apple withheld one or more required counts" };
-  if (numeric.length && !Number.isSafeInteger(numeric.reduce((total, value) => total + value, 0))) return { value: null, status: "error", missingReason: "report_count_overflow" };
-  return numeric.length ? metric(numeric.reduce((total, value) => total + value, 0)) : metric(null, missingReason);
+  const observedValue = numeric.length ? numeric.reduce((total, value) => total + value, 0) : null;
+  if (numeric.length && !Number.isSafeInteger(observedValue)) return { value: null, observedValue: null, status: "error", missingReason: "report_count_overflow" };
+  if (numeric.length && numeric.length !== selected.length) return { value: null, observedValue, status: "partial", missingReason: "Apple withheld one or more required counts" };
+  return numeric.length ? metric(observedValue) : metric(null, missingReason);
 }
 
 function datasetMetric(dataset, predicate, missingReason, rows = dataset.rows) {
-  if (dataset.status !== "ok") return { value: null, status: dataset.status, missingReason: dataset.reason ?? missingReason };
+  if (dataset.status !== "ok") {
+    const observedValue = dataset.status === "partial" && rows.length > 0 ? sumObservedCounts(rows, predicate) : null;
+    return { value: null, observedValue, status: dataset.status, missingReason: dataset.reason ?? missingReason };
+  }
   return sumCounts(rows, predicate, missingReason);
 }
 
@@ -425,7 +441,7 @@ function downloadMetrics(dataset, rows = dataset.rows) {
   const redownloads = datasetMetric(dataset, (row) => downloadTypeIs(row, "Redownload"), "No redownload row was returned; Apple may withhold low-volume rows", rows);
   let totalDownloads = datasetMetric(dataset, (row) => downloadTypeIs(row, "First-time Download") || downloadTypeIs(row, "Redownload"), "No acquisition download row was returned; updates and restores are excluded", rows);
   if (totalDownloads.value !== null && (firstTimeDownloads.value === null || redownloads.value === null)) {
-    totalDownloads = { value: null, status: "partial", missingReason: "Acquisition total requires both first-time download and redownload counts; missing rows are not zeroes" };
+    totalDownloads = { value: null, observedValue: totalDownloads.observedValue, status: "partial", missingReason: "Acquisition total requires both first-time download and redownload counts; missing rows are not zeroes" };
   }
   return { firstTimeDownloads, redownloads, totalDownloads };
 }
@@ -473,8 +489,53 @@ function emptyTerritoryBreakdown(status, missingReason) {
   };
 }
 
-function discoveryData(dataset) {
-  if (!dataset) return { status: "missing", rows: [], events: {}, missingReason: "No App Store Discovery and Engagement report was selected" };
+function rankedDownloadTerritories(breakdown) {
+  return (breakdown?.rows ?? [])
+    .map((row) => ({
+      territory: row.territory,
+      firstTimeDownloads: row.firstTimeDownloads?.observedValue ?? null,
+      redownloads: row.redownloads?.observedValue ?? null,
+      totalDownloads: row.totalDownloads?.observedValue ?? null,
+    }))
+    .filter((row) => row.totalDownloads !== null || row.firstTimeDownloads !== null || row.redownloads !== null)
+    .sort((left, right) => (right.totalDownloads ?? right.firstTimeDownloads ?? 0) - (left.totalDownloads ?? left.firstTimeDownloads ?? 0)
+      || (right.firstTimeDownloads ?? 0) - (left.firstTimeDownloads ?? 0)
+      || left.territory.localeCompare(right.territory));
+}
+
+function rankedDiscoveryTerritories(breakdown) {
+  return (breakdown?.rows ?? [])
+    .map((row) => ({
+      territory: row.territory,
+      impressions: row.events?.Impression?.observedValue ?? null,
+      pageViews: row.events?.["Page view"]?.observedValue ?? null,
+      taps: row.events?.Tap?.observedValue ?? null,
+    }))
+    .filter((row) => row.impressions !== null || row.pageViews !== null || row.taps !== null)
+    .sort((left, right) => (right.impressions ?? 0) - (left.impressions ?? 0)
+      || (right.pageViews ?? 0) - (left.pageViews ?? 0)
+      || (right.taps ?? 0) - (left.taps ?? 0)
+      || left.territory.localeCompare(right.territory));
+}
+
+function discoveryData(dataset, discoveryTerritories, requestedDays = 0) {
+  if (!dataset) {
+    const missingReason = "No App Store Discovery and Engagement report was selected";
+    return {
+      status: "missing",
+      rows: [],
+      events: {},
+      metrics: {
+        impressions: unavailableMetric(missingReason),
+        pageViews: unavailableMetric(missingReason),
+        taps: unavailableMetric(missingReason),
+      },
+      observedDays: 0,
+      requestedDays,
+      territories: [],
+      missingReason,
+    };
+  }
   const rows = dataset.rows.map((row) => ({
     date: row.Date, event: row.Event, pageType: row["Page Type"] || null, pageTitle: row["Page Title"] || null, sourceType: row["Source Type"] || null,
     sourceInfo: row["Source Info"] || null, campaign: row.Campaign || null, engagementType: row["Engagement Type"] || null, device: row.Device || null,
@@ -482,7 +543,27 @@ function discoveryData(dataset) {
     counts: metric(row._count, "Apple Discovery row count was withheld or invalid"), uniqueCounts: metric(row._uniqueCount, "Apple Discovery unique count was withheld or invalid"),
   }));
   const events = discoveryEventMetrics(dataset);
-  return { status: dataset.status, reason: dataset.reason, rows, events, rowCount: rows.length, coverage: dataset.coverage, instances: dataset.instances, issues: dataset.issues, warnings: dataset.warnings, missingReason: rows.length ? undefined : "No Discovery rows were returned; Apple may withhold low-volume rows" };
+  const metrics = {
+    impressions: events.Impression,
+    pageViews: events["Page view"],
+    taps: events.Tap,
+  };
+  return {
+    status: dataset.status,
+    reason: dataset.reason,
+    rows,
+    events,
+    metrics,
+    rowCount: rows.length,
+    observedDays: dataset.coverage?.observedDays ?? 0,
+    requestedDays: dataset.coverage?.requestedDays ?? requestedDays,
+    territories: rankedDiscoveryTerritories(discoveryTerritories),
+    coverage: dataset.coverage,
+    instances: dataset.instances,
+    issues: dataset.issues,
+    warnings: dataset.warnings,
+    missingReason: rows.length ? undefined : "No Discovery rows were returned; Apple may withhold low-volume rows",
+  };
 }
 
 function reportMetadata(report) {
@@ -548,6 +629,9 @@ export async function readApple(args) {
       discoveryReport,
       dataCompletenessNote: "Apple daily App Downloads data is complete within two days; Discovery and Engagement data is complete within three days. Newer processing-date instances replace older records for the same Date; missing or privacy-withheld rows are not zeroes.",
     };
+    const requestedDays = dateList(args.startDate, args.endDate).length;
+    const downloadsTerritories = territoryBreakdown(datasets.downloads, "App Downloads", downloadMetrics);
+    const discoveryTerritories = territoryBreakdown(datasets.discovery, "App Store Discovery and Engagement", (dataset, rows) => ({ events: discoveryEventMetrics(dataset, rows) }));
     return {
       provider: "apple", status, dataStatus: status, reason: status === "missing"
         ? (downloadPrimary || discoveryPrimary ? "reports_discovered_waiting_for_first_daily_instance" : "no_apple_reports_for_requested_window")
@@ -556,12 +640,15 @@ export async function readApple(args) {
       downloads: {
         status: datasets.downloads?.status ?? "missing",
         metrics: datasets.downloads ? downloadMetrics(datasets.downloads) : { firstTimeDownloads: unavailableMetric("No App Downloads report was selected"), redownloads: unavailableMetric("No App Downloads report was selected"), totalDownloads: unavailableMetric("No App Downloads report was selected") },
+        observedDays: datasets.downloads?.coverage?.observedDays ?? 0,
+        requestedDays: datasets.downloads?.coverage?.requestedDays ?? requestedDays,
+        territories: rankedDownloadTerritories(downloadsTerritories),
         report: selectedReport, detailedReport, ingestion: ingestionSummary(datasets.downloads), provenance,
       },
-      discovery: discoveryData(datasets.discovery),
+      discovery: discoveryData(datasets.discovery, discoveryTerritories, requestedDays),
       territoryBreakdown: {
-        downloads: territoryBreakdown(datasets.downloads, "App Downloads", downloadMetrics),
-        discovery: territoryBreakdown(datasets.discovery, "App Store Discovery and Engagement", (dataset, rows) => ({ events: discoveryEventMetrics(dataset, rows) })),
+        downloads: downloadsTerritories,
+        discovery: discoveryTerritories,
       },
       ingestion: Object.fromEntries(Object.entries(datasets).map(([name, dataset]) => [name, ingestionSummary(dataset)])),
       campaignAttribution: { ...campaignAttribution(downloadsDetailedData), provenance },
