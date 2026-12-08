@@ -96,7 +96,7 @@ export function AboutPage({
           <h2 className="text-2xl font-semibold text-card-foreground">{content.sections.whatThisIs.title}</h2>
           <p className="mt-3">
             {content.sections.whatThisIs.beforeLink}
-            <Link href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">
+            <Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">
               {content.sections.whatThisIs.linkLabel}
             </Link>
             {content.sections.whatThisIs.afterLink}
@@ -112,7 +112,7 @@ export function AboutPage({
           <h2 className="text-2xl font-semibold text-card-foreground">{content.sections.whoBuilt.title}</h2>
           <p className="mt-3">
             {content.sections.whoBuilt.beforeLink}
-            <Link href={href("/about/abi")} className="font-semibold text-primary hover:underline">
+            <Link prefetch={false} href={href("/about/abi")} className="font-semibold text-primary hover:underline">
               {content.sections.whoBuilt.linkLabel}
             </Link>
             {content.sections.whoBuilt.afterLink}
@@ -123,7 +123,7 @@ export function AboutPage({
           <h2 className="text-2xl font-semibold text-card-foreground">{content.sections.editorial.title}</h2>
           <p className="mt-3">{content.sections.editorial.body}</p>
           <p className="mt-3">
-            <Link href={href("/about/editorial-policy")} className="font-semibold text-primary hover:underline">
+            <Link prefetch={false} href={href("/about/editorial-policy")} className="font-semibold text-primary hover:underline">
               {content.sections.editorial.linkLabel}
             </Link>
           </p>
@@ -133,27 +133,27 @@ export function AboutPage({
           <h2 className="text-2xl font-semibold text-card-foreground">{content.sections.links.title}</h2>
           <div className="mt-3 space-y-2 text-sm">
             <p>
-              <Link href={href("/breathe")} className="font-semibold text-primary hover:underline">
+              <Link prefetch={false} href={href("/breathe")} className="font-semibold text-primary hover:underline">
                 {content.sections.links.breathingTechniques}
               </Link>
             </p>
             <p>
-              <Link href={href("/for")} className="font-semibold text-primary hover:underline">
+              <Link prefetch={false} href={href("/for")} className="font-semibold text-primary hover:underline">
                 {content.sections.links.guidesByGoal}
               </Link>
             </p>
             <p>
-              <Link href={href("/about/abi")} className="font-semibold text-primary hover:underline">
+              <Link prefetch={false} href={href("/about/abi")} className="font-semibold text-primary hover:underline">
                 {content.sections.links.aboutAbi}
               </Link>
             </p>
             <p>
-              <Link href={href("/about/editorial-policy")} className="font-semibold text-primary hover:underline">
+              <Link prefetch={false} href={href("/about/editorial-policy")} className="font-semibold text-primary hover:underline">
                 {content.sections.links.editorialPolicy}
               </Link>
             </p>
             <p>
-              <Link href={href("/privacy")} className="font-semibold text-primary hover:underline">
+              <Link prefetch={false} href={href("/privacy")} className="font-semibold text-primary hover:underline">
                 {content.sections.links.privacy}
               </Link>
             </p>

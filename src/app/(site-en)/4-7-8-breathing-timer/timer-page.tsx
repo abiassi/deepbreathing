@@ -208,8 +208,8 @@ export function TimerPage({
             <h2 className="text-2xl font-semibold text-card-foreground">{copy("start.title")}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{copy("start.body")}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href={renderContext?.locale === "it-IT" ? "#timer" : href("/breathe/4-7-8")} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">{copy("start.openTimer")}</Link>
-              <Link href={href("/breathing-app")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("start.fullApp")}</Link>
+              <Link prefetch={false} href={renderContext?.locale === "it-IT" ? "#timer" : href("/breathe/4-7-8")} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">{copy("start.openTimer")}</Link>
+              <Link prefetch={false} href={href("/breathing-app")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("start.fullApp")}</Link>
             </div>
           </div>
 
@@ -223,7 +223,7 @@ export function TimerPage({
               <li><strong className="text-card-foreground">{copy("settings.lightHeaded.label")}</strong>{wordGap}{copy("settings.lightHeaded.body")}</li>
             </ul>
             <div className="mt-5">
-              <Link href={href("/breathe/4-7-8#how-to")} className="text-sm font-semibold text-primary hover:underline">{copy("settings.instructions")}</Link>
+              <Link prefetch={false} href={href("/breathe/4-7-8#how-to")} className="text-sm font-semibold text-primary hover:underline">{copy("settings.instructions")}</Link>
             </div>
           </div>
         </section>
@@ -234,7 +234,7 @@ export function TimerPage({
             <div className="mt-4 space-y-4 text-muted-foreground">
               <p>{copy("article.whatIs.paragraph1")}</p>
               <p>{copy("article.whatIs.paragraph2")}</p>
-              <p>{copy("article.whatIs.paragraph3.beforeSleep")}{wordGap}<Link href={href("/for/sleep")} className="text-primary hover:underline">{copy("article.whatIs.paragraph3.sleep")}</Link>{wordGap}{copy("article.whatIs.paragraph3.betweenLinks")}{wordGap}<Link href={href("/for/anxiety")} className="text-primary hover:underline">{copy("article.whatIs.paragraph3.anxiety")}</Link>{copy("article.whatIs.paragraph3.afterAnxiety")}</p>
+              <p>{copy("article.whatIs.paragraph3.beforeSleep")}{wordGap}<Link prefetch={false} href={href("/for/sleep")} className="text-primary hover:underline">{copy("article.whatIs.paragraph3.sleep")}</Link>{wordGap}{copy("article.whatIs.paragraph3.betweenLinks")}{wordGap}<Link prefetch={false} href={href("/for/anxiety")} className="text-primary hover:underline">{copy("article.whatIs.paragraph3.anxiety")}</Link>{copy("article.whatIs.paragraph3.afterAnxiety")}</p>
             </div>
           </div>
 
@@ -276,7 +276,7 @@ export function TimerPage({
                 </table>
               </div>
               <p className="mt-4">
-                <strong className="text-card-foreground">{copy("article.comparison.bottomLine.label")}</strong>{wordGap}{copy("article.comparison.bottomLine.beforeLink")}{wordGap}<Link href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.comparison.bottomLine.link")}</Link>.
+                <strong className="text-card-foreground">{copy("article.comparison.bottomLine.label")}</strong>{wordGap}{copy("article.comparison.bottomLine.beforeLink")}{wordGap}<Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.comparison.bottomLine.link")}</Link>.
               </p>
             </div>
           </div>
@@ -373,7 +373,7 @@ export function TimerPage({
                 </li>
               </ul>
               <p className="mt-4">
-                <strong className="text-card-foreground">{copy("article.whenToUse.note.label")}</strong>{wordGap}{copy("article.whenToUse.note.beforeCoherent")}{wordGap}<Link href={href("/breathe/coherent")} className="text-primary hover:underline">{copy("article.whenToUse.note.coherent")}</Link>{wordGap}{copy("article.whenToUse.note.betweenLinks")}{wordGap}<Link href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.whenToUse.note.sigh")}</Link>{wordGap}{copy("article.whenToUse.note.afterSigh")}</p>
+                <strong className="text-card-foreground">{copy("article.whenToUse.note.label")}</strong>{wordGap}{copy("article.whenToUse.note.beforeCoherent")}{wordGap}<Link prefetch={false} href={href("/breathe/coherent")} className="text-primary hover:underline">{copy("article.whenToUse.note.coherent")}</Link>{wordGap}{copy("article.whenToUse.note.betweenLinks")}{wordGap}<Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.whenToUse.note.sigh")}</Link>{wordGap}{copy("article.whenToUse.note.afterSigh")}</p>
             </div>
           </div>
 
@@ -442,22 +442,22 @@ export function TimerPage({
         <section className="mt-12 space-y-4">
           <p className="text-sm uppercase tracking-widest text-primary">{copy("useCases.title")}</p>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Link href={href("/for/sleep")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/for/sleep")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("useCases.sleep.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("useCases.sleep.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("useCases.learnMore")}</span>
             </Link>
-            <Link href={href("/for/anxiety")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/for/anxiety")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("useCases.anxiety.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("useCases.anxiety.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("useCases.learnMore")}</span>
             </Link>
-            <Link href={href("/for/high-blood-pressure")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/for/high-blood-pressure")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("useCases.bloodPressure.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("useCases.bloodPressure.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("useCases.learnMore")}</span>
             </Link>
-            <Link href={href("/for/running")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/for/running")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("useCases.running.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("useCases.running.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("useCases.learnMore")}</span>
@@ -468,22 +468,22 @@ export function TimerPage({
         <section className="mt-12 space-y-4">
           <p className="text-sm uppercase tracking-widest text-primary">{copy("techniques.title")}</p>
           <div className="grid gap-4 md:grid-cols-2">
-            <Link href={href("/breathe/belly")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/breathe/belly")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("techniques.belly.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("techniques.belly.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("techniques.practice")}</span>
             </Link>
-            <Link href={href("/breathe/pursed-lip")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/breathe/pursed-lip")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("techniques.pursedLip.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("techniques.pursedLip.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("techniques.practice")}</span>
             </Link>
-            <Link href={href("/breathe/ujjayi")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/breathe/ujjayi")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("techniques.ujjayi.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("techniques.ujjayi.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("techniques.practice")}</span>
             </Link>
-            <Link href={href("/breathe/buteyko")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
+            <Link prefetch={false} href={href("/breathe/buteyko")} className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary">
               <p className="text-lg font-semibold text-card-foreground">{copy("techniques.buteyko.title")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{copy("techniques.buteyko.body")}</p>
               <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary">{copy("techniques.practice")}</span>
@@ -495,23 +495,23 @@ export function TimerPage({
           <h2 className="text-2xl font-semibold text-card-foreground">{copy("moreApps.title")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{copy("moreApps.body")}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href={href("/box-breathing-app")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.box")}</Link>
-            <Link href={href("/coherent-breathing-app")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.coherent")}</Link>
-            <Link href={href("/2-minute-breathing-exercise")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.twoMinute")}</Link>
-            <Link href={href("/breathe")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.browse")}</Link>
+            <Link prefetch={false} href={href("/box-breathing-app")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.box")}</Link>
+            <Link prefetch={false} href={href("/coherent-breathing-app")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.coherent")}</Link>
+            <Link prefetch={false} href={href("/2-minute-breathing-exercise")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.twoMinute")}</Link>
+            <Link prefetch={false} href={href("/breathe")} className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground">{copy("moreApps.browse")}</Link>
           </div>
         </section>
 
         <footer className="mt-12 rounded-[32px] border border-border bg-card p-6 text-center">
           <p className="text-xs text-muted-foreground">{copy("footer.safety")}</p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-            <Link href={href("/breathe")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.techniques")}</Link>
-            <Link href={href("/for")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.guides")}</Link>
-            <Link href={href("/breathing-app")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.app")}</Link>
-            <Link href={href("/about")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.about")}</Link>
-            <Link href={href("/about/abi")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.aboutAbi")}</Link>
-            <Link href={href("/embed")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.embed")}</Link>
-            <Link href={href("/privacy")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.privacy")}</Link>
+            <Link prefetch={false} href={href("/breathe")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.techniques")}</Link>
+            <Link prefetch={false} href={href("/for")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.guides")}</Link>
+            <Link prefetch={false} href={href("/breathing-app")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.app")}</Link>
+            <Link prefetch={false} href={href("/about")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.about")}</Link>
+            <Link prefetch={false} href={href("/about/abi")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.aboutAbi")}</Link>
+            <Link prefetch={false} href={href("/embed")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.embed")}</Link>
+            <Link prefetch={false} href={href("/privacy")} className="underline underline-offset-2 transition-colors hover:text-foreground">{copy("footer.privacy")}</Link>
           </div>
         </footer>
       </div>

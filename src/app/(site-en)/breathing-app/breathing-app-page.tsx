@@ -116,13 +116,13 @@ export function BreathingAppPage({
             {copy("starter.body")}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
+            <Link prefetch={false}
               href={href("/")}
               className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
             >
               {copy("starter.primaryAction")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/breathe")}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
             >
@@ -140,7 +140,7 @@ export function BreathingAppPage({
             <li>{copy("included.items.1")}</li>
             <li>{copy("included.items.2")}</li>
             <li>
-              <Link
+              <Link prefetch={false}
                 href={href("/breathe/physiological-sigh")}
                 className="text-primary hover:underline"
               >
@@ -151,7 +151,7 @@ export function BreathingAppPage({
             </li>
           </ul>
           <div className="mt-5">
-            <Link
+            <Link prefetch={false}
               href={href("/for")}
               className="text-sm font-semibold text-primary hover:underline"
             >
@@ -196,25 +196,25 @@ export function BreathingAppPage({
           {copy("popularTimers.intro")}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link
+          <Link prefetch={false}
             href={href("/box-breathing-app")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
             {copy("popularTimers.links.0.label")}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={href("/4-7-8-breathing-timer")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
             {copy("popularTimers.links.1.label")}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={href("/coherent-breathing-app")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
             {copy("popularTimers.links.2.label")}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={href("/2-minute-breathing-exercise")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
@@ -231,19 +231,19 @@ export function BreathingAppPage({
           {copy("goals.intro")}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link
+          <Link prefetch={false}
             href={href("/2-minute-breathing-exercise")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
             {copy("goals.links.0.label")}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={href("/for/running")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
             {copy("goals.links.1.label")}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={href("/breathe/tummo")}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
@@ -260,7 +260,7 @@ export function BreathingAppPage({
           {copy("visualizer.body")}
         </p>
         <div className="mt-4">
-          <Link
+          <Link prefetch={false}
             href={href("/breathing-visualizer")}
             className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
           >
@@ -277,7 +277,7 @@ export function BreathingAppPage({
           {copy("install.body")}
         </p>
         <div className="mt-4">
-          <Link
+          <Link prefetch={false}
             href={href("/privacy")}
             className="text-sm font-semibold text-primary hover:underline"
           >

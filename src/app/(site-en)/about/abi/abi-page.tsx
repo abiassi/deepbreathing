@@ -277,7 +277,7 @@ export function AbiPage({
           </ol>
           <p className="mt-6 text-sm">{content.methodology.disclaimer}</p>
           <p className="mt-3 text-sm">
-            <Link
+            <Link prefetch={false}
               href={href("/about/editorial-policy")}
               className="font-semibold text-primary hover:underline"
             >
@@ -304,37 +304,37 @@ export function AbiPage({
       </section>
 
       <footer className="mt-12 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-        <Link
+        <Link prefetch={false}
           href={href("/about")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.about}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/about/editorial-policy")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.editorialPolicy}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/breathe")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.techniques}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/for")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.guides}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/embed")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.embed}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/privacy")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >

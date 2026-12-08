@@ -193,7 +193,7 @@ function RichFaqAnswer({
     const href = hrefs[linkIndex++];
     if (!href) return <Fragment key={index}>{fragment}</Fragment>;
     return (
-      <Link
+      <Link prefetch={false}
         href={resolveHref(href)}
         className="underline hover:text-foreground"
         key={index}
@@ -305,7 +305,7 @@ export function DurationExercisePage({
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">{card.body}</p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link
+                <Link prefetch={false}
                   href={href(practice.href)}
                   rel="nofollow"
                   className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
@@ -412,7 +412,7 @@ export function DurationExercisePage({
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           {content.moreOptions.labels.map((label, index) => (
-            <Link
+            <Link prefetch={false}
               href={href(config.moreOptionHrefs[index])}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
               key={`${config.moreOptionHrefs[index]}:${label}`}
@@ -447,7 +447,7 @@ export function DurationExercisePage({
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
           {content.footer.labels.map((label, index) => (
-            <Link
+            <Link prefetch={false}
               href={href(footerHrefs[index])}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
               key={footerHrefs[index]}

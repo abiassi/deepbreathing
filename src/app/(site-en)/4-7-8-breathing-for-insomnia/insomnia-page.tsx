@@ -180,13 +180,13 @@ export function InsomniaPage({
               {copy("sections.start.body")}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
+              <Link prefetch={false}
                 href={href("/breathe/4-7-8")}
                 className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
               >
                 {copy("sections.start.timerLink")}
               </Link>
-              <Link
+              <Link prefetch={false}
                 href={href("/4-7-8-breathing-timer")}
                 className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
               >
@@ -283,7 +283,7 @@ export function InsomniaPage({
             {copy("related.label")}
           </p>
           <div className="grid gap-4 md:grid-cols-3">
-            <Link
+            <Link prefetch={false}
               href={href("/for/sleep")}
               className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary"
             >
@@ -297,7 +297,7 @@ export function InsomniaPage({
                 {copy("related.learnMore")}
               </span>
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/breathe/4-7-8")}
               className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary"
             >
@@ -311,7 +311,7 @@ export function InsomniaPage({
                 {copy("related.learnMore")}
               </span>
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/for/anxiety")}
               className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary"
             >
@@ -333,37 +333,37 @@ export function InsomniaPage({
             {copy("footer.safety")}
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-            <Link
+            <Link prefetch={false}
               href={href("/breathe")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.techniques")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/for")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.guides")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/breathing-app")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.app")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/about")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.about")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/about/abi")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.aboutAbi")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/embed")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
