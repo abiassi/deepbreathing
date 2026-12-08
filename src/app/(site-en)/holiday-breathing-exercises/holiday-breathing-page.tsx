@@ -124,7 +124,7 @@ function RichFaqAnswer({
 }) {
   return parts.map((part, index) =>
     "linkText" in part ? (
-      <Link
+      <Link prefetch={false}
         href={linkHref}
         className="text-sky-400 hover:underline"
         key={index}
@@ -217,7 +217,7 @@ export function HolidayBreathingPage({
               {content.hero.intro}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
+              <Link prefetch={false}
                 href={href("/for/holiday-stress")}
                 className="inline-flex items-center rounded-full bg-sky-500 px-8 py-3 text-lg font-semibold text-white transition-all hover:bg-sky-400 hover:scale-105 shadow-lg"
               >
@@ -244,7 +244,7 @@ export function HolidayBreathingPage({
             {content.holidayGuides.items.map((item, index) => {
               const config = holidayGuideConfig[index];
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.title}
                   href={href(config.href)}
                   className="group relative rounded-3xl border-2 border-sky-500/30 bg-gradient-to-br from-slate-800 to-slate-900 p-6 transition-all hover:border-sky-400/50 hover:shadow-lg hover:shadow-sky-500/10"
@@ -273,7 +273,7 @@ export function HolidayBreathingPage({
             {content.quickStart.items.map((item, index) => {
               const config = quickStartConfig[index];
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.title}
                   href={href(config.href)}
                   rel={
@@ -313,7 +313,7 @@ export function HolidayBreathingPage({
             {content.moments.items.map((moment, index) => {
               const momentHref = momentHrefs[index];
               return (
-                <Link
+                <Link prefetch={false}
                   key={moment.title}
                   href={href(momentHref)}
                   rel={
@@ -354,7 +354,7 @@ export function HolidayBreathingPage({
                     {plan.steps.map((step, stepIndex) => {
                       const stepHref = dayPlanHrefs[planIndex][stepIndex];
                       return (
-                        <Link
+                        <Link prefetch={false}
                           key={stepIndex}
                           href={href(stepHref)}
                           rel={
@@ -444,7 +444,7 @@ export function HolidayBreathingPage({
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {content.relatedGuides.items.map((guide, index) => (
-              <Link
+              <Link prefetch={false}
                 href={href(relatedGuideHrefs[index])}
                 className="rounded-2xl border border-slate-700/50 bg-slate-800/50 p-5 backdrop-blur-sm transition-all hover:border-sky-500/50 hover:bg-slate-800"
                 key={guide.title}

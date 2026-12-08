@@ -142,7 +142,7 @@ export function EditorialPolicyPage({
           </h2>
           <p className="mt-4">
             {content.content.whatSiteIs.beforeAbi}{" "}
-            <Link
+            <Link prefetch={false}
               href={href("/about/abi")}
               className="text-primary hover:underline"
             >
@@ -271,7 +271,7 @@ export function EditorialPolicyPage({
           <div className="mt-4 space-y-4">
             <p>
               {content.content.whoBuilt.beforeAbi}{" "}
-              <Link
+              <Link prefetch={false}
                 href={href("/about/abi")}
                 className="text-primary hover:underline"
               >
@@ -294,37 +294,37 @@ export function EditorialPolicyPage({
       </section>
 
       <footer className="mt-12 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-        <Link
+        <Link prefetch={false}
           href={href("/about")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.about}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/about/abi")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.aboutAbi}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/breathe")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.techniques}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/for")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.guides}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/embed")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >
           {content.footer.embed}
         </Link>
-        <Link
+        <Link prefetch={false}
           href={href("/privacy")}
           className="underline underline-offset-2 transition-colors hover:text-foreground"
         >

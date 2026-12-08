@@ -231,13 +231,13 @@ function StarterGrid({
           {content.starterGrid.starter.body}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link
+          <Link prefetch={false}
             href={href(hrefs[0])}
             className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
           >
             {content.starterGrid.starter.primaryAction}
           </Link>
-          <Link
+          <Link prefetch={false}
             href={href(hrefs[1])}
             className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
           >
@@ -295,7 +295,7 @@ function UrgentProtocol({
         ))}
       </ol>
       <div className="mt-6">
-        <Link
+        <Link prefetch={false}
           href={href(hrefPath)}
           className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-primary-foreground"
         >
@@ -342,7 +342,7 @@ function RelatedAndFooter({
         </p>
         <div className="grid gap-4 md:grid-cols-3">
           {content.related.cards.map((card, index) => (
-            <Link
+            <Link prefetch={false}
               href={href(relatedHrefs[index])}
               className="group glow-card rounded-[28px] border border-border bg-card p-5 transition hover:border-primary"
               key={card.title}
@@ -363,7 +363,7 @@ function RelatedAndFooter({
         <p className="text-xs text-muted-foreground">{content.footer.safety}</p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
           {content.footer.links.map((label, index) => (
-            <Link
+            <Link prefetch={false}
               href={href(footerHrefs[index])}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
               key={footerHrefs[index]}

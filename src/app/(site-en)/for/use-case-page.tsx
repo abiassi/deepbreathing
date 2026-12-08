@@ -57,7 +57,7 @@ function linkifyOnce(
     return (
       <>
         {before}
-        <Link href={resolveHref(href)} className="text-primary hover:underline">
+        <Link prefetch={false} href={resolveHref(href)} className="text-primary hover:underline">
           {match}
         </Link>
         {after}
@@ -372,7 +372,7 @@ export function UseCasePage({
 
         {isHolidayPage && (
           <div className="-mt-4 mb-2">
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/holiday-breathing-exercises")}
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
@@ -546,7 +546,7 @@ export function UseCasePage({
                 "Start practicing now →",
               )}
             </a>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath(
                 `/breathe/${page.relatedTechnique.slug}`,
               )}
@@ -804,7 +804,7 @@ export function UseCasePage({
                   : null;
 
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={related.slug}
                     href={localizeInternalPath(`/for/${related.slug}`)}
                     className="group rounded-[28px] border p-5 transition hover:border-primary"
@@ -861,7 +861,7 @@ export function UseCasePage({
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {page.relatedGuides.map((guide) => (
-                <Link
+                <Link prefetch={false}
                   key={guide.href}
                   href={localizeInternalPath(guide.href)}
                   className="group rounded-[28px] border p-5 transition hover:border-primary"
@@ -942,7 +942,7 @@ export function UseCasePage({
                 embedSlug={page.breathingPageSlug}
               />
             </div>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath(
                 `/breathe/${page.relatedTechnique.slug}`,
               )}
@@ -985,7 +985,7 @@ export function UseCasePage({
           <div className="mt-4 flex flex-wrap gap-3">
             {isHolidayPage ? (
               <>
-                <Link
+                <Link prefetch={false}
                   href={localizeInternalPath(
                     `/breathe/${page.breathingPageSlug}?duration=30`,
                   )}
@@ -998,7 +998,7 @@ export function UseCasePage({
                 >
                   {chrome("chrome.use-case.holiday-30s-reset", "30s Reset")}
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href={localizeInternalPath(
                     `/breathe/${page.breathingPageSlug}?duration=60`,
                   )}
@@ -1014,7 +1014,7 @@ export function UseCasePage({
                     "1min Breather",
                   )}
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href={localizeInternalPath(
                     `/breathe/${page.breathingPageSlug}?duration=120`,
                   )}
@@ -1033,19 +1033,19 @@ export function UseCasePage({
               </>
             ) : (
               <>
-                <Link
+                <Link prefetch={false}
                   href={localizeInternalPath("/1-minute-breathing-exercise")}
                   className="rounded-full border border-border px-4 py-2 text-sm font-medium text-card-foreground hover:bg-muted transition-colors"
                 >
                   {chrome("chrome.shared.one-minute", "1 minute")}
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href={localizeInternalPath("/2-minute-breathing-exercise")}
                   className="rounded-full border border-border px-4 py-2 text-sm font-medium text-card-foreground hover:bg-muted transition-colors"
                 >
                   {chrome("chrome.shared.two-minutes", "2 minutes")}
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href={localizeInternalPath("/5-minute-breathing-exercise")}
                   className="rounded-full border border-border px-4 py-2 text-sm font-medium text-card-foreground hover:bg-muted transition-colors"
                 >
@@ -1056,7 +1056,7 @@ export function UseCasePage({
           </div>
           {!isHolidayPage && page.breathingPageSlug === "box" && (
             <div className="mt-4 pt-4 border-t border-border">
-              <Link
+              <Link prefetch={false}
                 href={localizeInternalPath("/box-breathing-app")}
                 className="inline-flex items-center gap-2 text-sm font-medium transition hover:underline"
                 style={{ color: pattern.color }}
@@ -1070,7 +1070,7 @@ export function UseCasePage({
           )}
           {!isHolidayPage && page.breathingPageSlug === "coherent" && (
             <div className="mt-4 pt-4 border-t border-border">
-              <Link
+              <Link prefetch={false}
                 href={localizeInternalPath("/coherent-breathing-app")}
                 className="inline-flex items-center gap-2 text-sm font-medium transition hover:underline"
                 style={{ color: pattern.color }}
@@ -1084,7 +1084,7 @@ export function UseCasePage({
           )}
           {!isHolidayPage && page.breathingPageSlug === "4-7-8" && (
             <div className="mt-4 pt-4 border-t border-border">
-              <Link
+              <Link prefetch={false}
                 href={localizeInternalPath("/4-7-8-breathing-timer")}
                 className="inline-flex items-center gap-2 text-sm font-medium transition hover:underline"
                 style={{ color: pattern.color }}
@@ -1116,43 +1116,43 @@ export function UseCasePage({
             )}
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/breathe")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {chrome("chrome.shared.footer-techniques", "Techniques")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/for")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {chrome("chrome.shared.footer-guides", "Guides")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/breathing-app")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {chrome("chrome.shared.footer-app", "App")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/about")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {chrome("chrome.shared.footer-about", "About")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/about/abi")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {chrome("chrome.shared.footer-about-abi", "About Abi")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/embed")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {chrome("chrome.shared.footer-embed", "Embed")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={localizeInternalPath("/privacy")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >

@@ -410,7 +410,7 @@ export default function LanguagesPage() {
       </div>
 
       <p className="mt-16 text-sm text-muted-foreground">
-        <Link
+        <Link prefetch={false}
           href="/"
           className="underline underline-offset-4 hover:text-foreground"
         >

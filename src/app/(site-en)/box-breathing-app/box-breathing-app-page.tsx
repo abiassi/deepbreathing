@@ -197,13 +197,13 @@ export function BoxBreathingAppPage({
               {copy("starter.body")}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
+              <Link prefetch={false}
                 href={href("/breathe/box")}
                 className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
               >
                 {copy("starter.primaryAction")}
               </Link>
-              <Link
+              <Link prefetch={false}
                 href={href("/breathing-app")}
                 className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
               >
@@ -226,7 +226,7 @@ export function BoxBreathingAppPage({
               <li>{copy("settings.items.3")}</li>
             </ul>
             <div className="mt-5">
-              <Link
+              <Link prefetch={false}
                 href={href("/breathe/box#how-to")}
                 className="text-sm font-semibold text-primary hover:underline"
               >
@@ -504,31 +504,31 @@ export function BoxBreathingAppPage({
             {copy("moreTimers.intro")}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
+            <Link prefetch={false}
               href={href("/4-7-8-breathing-timer")}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
             >
               {copy("moreTimers.links.0.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/coherent-breathing-app")}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
             >
               {copy("moreTimers.links.1.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/2-minute-breathing-exercise")}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
             >
               {copy("moreTimers.links.2.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/for/running")}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
             >
               {copy("moreTimers.links.3.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/breathe")}
               className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-card-foreground"
             >
@@ -542,43 +542,43 @@ export function BoxBreathingAppPage({
             {copy("footer.safety")}
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-            <Link
+            <Link prefetch={false}
               href={href("/breathe")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.links.0.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/for")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.links.1.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/breathing-app")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.links.2.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/about")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.links.3.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/about/abi")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.links.4.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/embed")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {copy("footer.links.5.label")}
             </Link>
-            <Link
+            <Link prefetch={false}
               href={href("/privacy")}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
