@@ -55,8 +55,8 @@
     },
     {
       "messagePath": "metadata.title",
-      "sourceText": "Free Breathing Visualizer: Visual Pacer",
-      "reviewedSourceHash": "bcb5ee384221ba345e6b7f3aec8468302d9eb4e8b49c81e9bfffc5364c823121",
+      "sourceText": "Breathing Visualizer: Free Online Breathing Exercises",
+      "reviewedSourceHash": "3396f1df68eb8b54f46b780584ac5ffb9271d1fa95c9da2019ce63b2ce658b94",
       "reason": "Replace malformed or Markdown-bearing catalog titles with complete plain-text translations.",
       "translations": {
         "de-de": "Kostenloser Online-Atem-Visualizer (2026): 10 Techniken, kein Download",
@@ -68,8 +68,8 @@
     },
     {
       "messagePath": "metadata.description",
-      "sourceText": "Free visual breathing guide with 10 interactive patterns: box breathing, 4-7-8, physiological sigh, and more. Adjustable pacing, no download or signup.",
-      "reviewedSourceHash": "15932e2a35a26085c2a68fa2642b1a09ccde8f8c0ef5c32096052b5cd131d2df",
+      "sourceText": "Follow a free visual breathing guide in your browser. Choose from 10 patterns, including box breathing, 4-7-8, and physiological sigh. No signup needed.",
+      "reviewedSourceHash": "9a5b94b279bdc658913b675fc19bd8db66d9d89c73d136aaeeb0ef2cf654d838",
       "reason": "Replace the truncated Spanish value and remove literal Markdown emphasis from the Portuguese plain-text metadata.",
       "translations": {
         "de-de": "Kostenloser Atem-Visualizer mit 10 geführten Atemtechniken – Box-Atmung, 4-7-8 Atemtechnik, physiologisches Seufzen und mehr. Anpassbares Tempo, kein Download, keine Anmeldung. Starten Sie jetzt.",

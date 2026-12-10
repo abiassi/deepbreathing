@@ -24779,14 +24779,14 @@
         },
         "messages": {
           "/content/metadata/title": {
-            "text": "Free Breathing Visualizer: Visual Pacer",
-            "sha256": "bcb5ee384221ba345e6b7f3aec8468302d9eb4e8b49c81e9bfffc5364c823121",
+            "text": "Breathing Visualizer: Free Online Breathing Exercises",
+            "sha256": "3396f1df68eb8b54f46b780584ac5ffb9271d1fa95c9da2019ce63b2ce658b94",
             "isSeoTitle": true,
             "maxLength": 70
           },
           "/content/metadata/description": {
-            "text": "Free visual breathing guide with 10 interactive patterns: box breathing, 4-7-8, physiological sigh, and more. Adjustable pacing, no download or signup.",
-            "sha256": "15932e2a35a26085c2a68fa2642b1a09ccde8f8c0ef5c32096052b5cd131d2df",
+            "text": "Follow a free visual breathing guide in your browser. Choose from 10 patterns, including box breathing, 4-7-8, and physiological sigh. No signup needed.",
+            "sha256": "9a5b94b279bdc658913b675fc19bd8db66d9d89c73d136aaeeb0ef2cf654d838",
             "isSeoDescription": true,
             "maxLength": 165
           },
