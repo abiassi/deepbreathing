@@ -1179,6 +1179,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopPinkNoise();
       audio.stopBinaural();
       audio.stopSoundGuide();
+      scaleRef.current = 0;
       setScale(0);
     }
   }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, speedMultiplier]);
@@ -1197,6 +1198,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     });
     setInstructionKey('session.ready_to_start');
     endSession('mode_switched', sessionSeconds, true);
+    scaleRef.current = 0;
     setScale(0);
     audio.stopDrone();
     audio.stopSubBass();
@@ -1496,16 +1498,20 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           protocolPhaseStartRef.current = time;
           setInstructionKey('instruction.hold_your_breath');
           audio.playCue('hold', themeColor);
+          scaleRef.current = 0;
           setScale(0);
         } else {
           next.currentBreathIndex = breathIndex + 1;
 
           if (withinBreathTime < inhaleDur) {
             const progress = withinBreathTime / inhaleDur;
+            scaleRef.current = progress;
             setScale(progress);
           } else {
             const progress = (withinBreathTime - inhaleDur) / exhaleDur;
-            setScale(1 - progress);
+            const nextScale = 1 - progress;
+            scaleRef.current = nextScale;
+            setScale(nextScale);
           }
         }
       }
@@ -1526,6 +1532,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       }
       else if (prev.phase === ProtocolPhase.RecoveryInhale) {
         const progress = Math.min(timeSincePhaseStart / recoveryInhaleDur, 1);
+        scaleRef.current = progress;
         setScale(progress);
 
         if (timeSincePhaseStart >= recoveryInhaleDur) {
@@ -1536,6 +1543,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         }
       }
       else if (prev.phase === ProtocolPhase.RecoveryHold) {
+        scaleRef.current = 1;
         setScale(1);
         const holdProgress = timeSincePhaseStart / recoveryHoldDur;
 
@@ -1546,10 +1554,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             next.phase = ProtocolPhase.RoundComplete;
             protocolPhaseStartRef.current = time;
             setInstructionKey('protocol.round_complete', { round: prev.currentRound });
+            scaleRef.current = 0.5;
             setScale(0.5);
           } else {
             next.phase = ProtocolPhase.ProtocolComplete;
             setInstructionKey('protocol.complete');
+            scaleRef.current = 0.5;
             setScale(0.5);
             setIsRunning(false);
             audio.stopDrone();
@@ -2085,7 +2095,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             phase={phase}
             color={themeColor}
             speedMultiplier={speedMultiplier}
-            mode={isProtocolMode ? undefined : activeMode}
+            mode={
+              !isProtocolMode
+                ? activeMode
+                : isRunning && protocolState.phase === ProtocolPhase.PowerBreathe
+                  ? activeMode
+                  : undefined
+            }
             volumeRef={scaleRef}
           />
         )}
