@@ -1131,6 +1131,15 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         if (soundPreset !== 'off') {
           audio.playCue('inhale', themeColor);
         }
+      } else if (isResume && activeMode === ModeName.Relax && selectedDuration !== null &&
+        selectedDuration - sessionSeconds < BREATHING_PATTERNS[activeMode].inhale * speedMultiplier) {
+        // Resuming in the quiet tail must not restart the inhale cue.
+        setPhase(BreathingPhase.Idle);
+        setScale(0);
+        setInstruction('');
+        if (soundPreset === 'ambient' || soundPreset === 'deep') {
+          await startAmbientLayers(audio, soundPreset);
+        }
       } else {
         setIsProtocolMode(false);
         setPhase(BreathingPhase.Inhale);
@@ -1383,8 +1392,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setScale(1 - progress);
 
       if (timeSincePhaseStart >= currentPhaseDuration) {
-        nextPhase = holdOutDur > 0 ? BreathingPhase.HoldOut : BreathingPhase.Inhale;
-        setInstruction(holdOutDur > 0 ? '' : getSafePhrase('instruction.inhale'));
+        // At normal pace three 4-7-8 cycles leave three seconds on a minute timer.
+        // Let the timer finish quietly instead of cueing an inhale it will cut off.
+        const finishing = activeMode === ModeName.Relax && activeDuration !== null &&
+          activeDuration * 1000 - (Date.now() - sessionClockStartRef.current) < inhaleDur;
+        nextPhase = finishing ? BreathingPhase.Idle
+          : holdOutDur > 0 ? BreathingPhase.HoldOut : BreathingPhase.Inhale;
+        setInstruction(nextPhase === BreathingPhase.Inhale ? getSafePhrase('instruction.inhale') : '');
         setScale(0);
       }
     } else if (phase === BreathingPhase.HoldOut) {
@@ -1427,7 +1441,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         audio.playGuidePhase(guideKind, guideSeconds[guideKind] / 1000, {
           topUpFollows: guideKind === 'inhale' && inhale2Dur > 0,
         });
-      } else if (soundPreset !== 'off') {
+      } else if (soundPreset !== 'off' && nextPhase !== BreathingPhase.Idle) {
         if (nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2) audio.playCue('inhale', themeColor);
         else if (nextPhase === BreathingPhase.Exhale) audio.playCue('exhale', themeColor);
         else audio.playCue('hold', themeColor);
@@ -1844,7 +1858,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [clearDurationCloseTimeout]);
 
   const getPhaseLabel = (p: BreathingPhase) => {
-    if (p === BreathingPhase.Idle) return getSafePhrase('phase.ready');
+    if (p === BreathingPhase.Idle) return isRunning ? '' : getSafePhrase('phase.ready');
     if (p === BreathingPhase.HoldIn || p === BreathingPhase.HoldOut) return getSafePhrase('phase.hold');
     if (p === BreathingPhase.Inhale2) return getSafePhrase('phase.inhale_again');
     if (p === BreathingPhase.Inhale) return getSafePhrase('phase.inhale');
