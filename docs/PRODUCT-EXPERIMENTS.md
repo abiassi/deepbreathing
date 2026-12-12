@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-12 | [Mode-specific particle flow across web and iOS (five movement families)](#2026-12-12-mode-specific-particle-flow-across-web-and-ios-five-movement-families) | 🔄 Implemented (PR pending) |
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
@@ -72,6 +73,31 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-12: Mode-specific particle flow across web and iOS (five movement families)
+
+**Status:** 🔄 Implemented (PR pending; web + iOS Simulator verified, physical iPhone verification pending).
+
+**Hypothesis:** Replacing the uniform radial particle drift during standard breathing sessions with a shared, mode-specific particle flow engine across five movement families (impulses/pauses for Box and Physiological Sigh, fluid waves for Coherent and Ujjayi, slow descent for 4-7-8 Relax / Belly / Pursed Lip, low-amplitude energetic rise for Wim Hof / Tummo / Breath of Fire, and restrained control for Nadi Shodhana / Buteyko) makes each technique's cadence and holds visually legible without adding new chrome, improving session completion (`start → completed`) while holding 60Hz animation smoothness and preserving idle interaction, protocol mode, reduced motion, Sensory Studio, and snow mode.
+
+**Baseline:**
+- Web 28d completed share of starts: `39.2%` (from `docs/FUNNEL-DASHBOARD.md`, 2026-11-11 refresh); `viewed → start` `40.6%` overall (`43.1%` desktop web, `37.6%` mobile web).
+- Web 60Hz production frame-time baseline (legacy radial, 5 runs/case): `16.7–16.8ms` p95, `60.0` FPS, `0` dropped frames (`>33.3ms`), `0` long tasks.
+
+**Exact change:**
+- Added a shared, pure TypeScript particle motion engine in `packages/domain/src/particle-flow.ts` (exported from `@resonance/domain`) with exhaustive `Record<ModeName, ParticleFlowFamily>` coverage of all 12 modes, precomputed typed-array particle state (`46` mobile / `76` desktop), and 16-bin quantized-alpha batched Canvas 2D path drawing (≤16 `fill()` calls per frame, zero per-frame allocations).
+- Shipped flow particles as the normal default for standard breathing sessions on web (`src/components/resonance/Resonance.tsx`, `src/components/resonance/components/ParticleBackground.tsx`) and Expo iOS (`apps/mobile/src/components/breathing-web/BreathingExperience.tsx`, `apps/mobile/src/components/breathing-web/components/ParticleBackground.tsx`).
+- Eliminated per-frame `ParticleBackground` React re-renders (`volumeRef` + `React.memo`), cached color parsing/formatting, and eliminated per-frame `getBoundingClientRect()` DOM reads on mobile.
+- Preserved native launch choreography, idle touch/drag/ripple/orb wake and 4s idle-pause, Wim Hof protocol mode, `prefers-reduced-motion`, Sensory Studio tuning, and snow mode.
+
+**Pre-committed criteria (evaluate 14 full days post-deploy after 2-day GA4 maturation):**
+- **Success:** Web completed share of starts (`breathing_session_end` with `reason = completed` / `breathing_session_start`) increases by `≥ +2.5 pp` above baseline (`≥ 41.7%`) with `≥ 500` starts, and `viewed → start` holds within `-2 pp` of baseline.
+- **Fail:** Web `viewed → start` drops by `≥ 3 pp` or completed share of starts drops by `≥ 2.5 pp`, or runtime animation regressions / error spikes appear → revert.
+- **Inconclusive:** Movement between fail and success thresholds, or `< 500` starts in the 14-day window.
+
+**Measure-after:** `2026-12-28`
+
+---
 
 ### 2026-12-07: iOS Safari Smart App Banner + Post-Completion iOS App Handoff
 

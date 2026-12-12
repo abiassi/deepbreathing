@@ -527,6 +527,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const [soundHintMounted, setSoundHintMounted] = useState(false);
 
   const [scale, setScale] = useState(0);
+  const scaleRef = useRef(0);
+  scaleRef.current = scale;
   const [sessionProgress, setSessionProgress] = useState(0);
   const runtimePhrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
   const { code, direction, translations } = runtimePhrases;
@@ -1702,14 +1704,22 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
     if (currentPhase === BreathingPhase.Inhale) {
       const maxScale = (pattern.inhale2 ?? 0) > 0 ? 0.75 : 1;
-      setScale(progress * maxScale);
+      const nextScale = progress * maxScale;
+      scaleRef.current = nextScale;
+      setScale(nextScale);
     } else if (currentPhase === BreathingPhase.Inhale2) {
-      setScale(0.75 + progress * 0.25);
+      const nextScale = 0.75 + progress * 0.25;
+      scaleRef.current = nextScale;
+      setScale(nextScale);
     } else if (currentPhase === BreathingPhase.HoldIn) {
+      scaleRef.current = 1;
       setScale(1);
     } else if (currentPhase === BreathingPhase.Exhale) {
-      setScale(1 - progress);
+      const nextScale = 1 - progress;
+      scaleRef.current = nextScale;
+      setScale(nextScale);
     } else {
+      scaleRef.current = 0;
       setScale(0);
     }
 
@@ -2100,7 +2110,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       phase={phase}
       color={themeColor}
       speedMultiplier={speedMultiplier}
+      mode={isProtocolMode ? undefined : activeMode}
+      volumeRef={scaleRef}
       orbRef={orbBallRef}
+      orbSpringStateRef={orbSpringStateRef}
       rippleRef={orbRippleRef}
       nativeLaunchStage={isNativeApp ? nativeLaunchStage : undefined}
       nativeLaunchT0={isNativeApp ? nativeLaunchT0 : null}

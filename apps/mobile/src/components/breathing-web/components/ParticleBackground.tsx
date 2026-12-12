@@ -1,16 +1,34 @@
 'use client';
 
 import React, { useEffect, useRef, type RefObject } from 'react';
-import { BreathingPhase } from '../types';
+import {
+  createFlowParticleField,
+  getFlowParticleCount,
+  resetFlowFieldPositions,
+  stepAndDrawFlowField,
+  type FlowParticleField,
+} from '@resonance/domain';
+import { BreathingPhase, ModeName } from '../types';
 import { LAUNCH_TIMING, scaleLaunchMs } from '../launch-choreography';
 
 export type NativeLaunchStage = 'waiting' | 'entering' | 'settled';
+
+interface OrbSpringState {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+}
 
 interface ParticleProps {
   phase: BreathingPhase;
   color: string;
   speedMultiplier: number;
+  mode?: ModeName;
+  volume?: number;
+  volumeRef?: RefObject<number>;
   orbRef?: RefObject<HTMLDivElement | null>;
+  orbSpringStateRef?: RefObject<OrbSpringState>;
   rippleRef?: RefObject<{ t: number } | null>;
   nativeLaunchStage?: NativeLaunchStage;
   nativeLaunchT0?: number | null;
@@ -30,27 +48,49 @@ interface PointerState {
   lastMoveTs: number;
 }
 
+interface RgbColor {
+  r: number;
+  g: number;
+  b: number;
+}
+
+const DEFAULT_PARTICLE_RGB: RgbColor = { r: 225, g: 29, b: 72 };
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+
+const parseHexColor = (hex: string): RgbColor | null => {
+  const normalized = hex.trim().replace(/^#/, '');
+  if (normalized.length === 3) {
+    const r = parseInt(normalized[0] + normalized[0], 16);
+    const g = parseInt(normalized[1] + normalized[1], 16);
+    const b = parseInt(normalized[2] + normalized[2], 16);
+    return Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b) ? null : { r, g, b };
+  }
+  if (normalized.length >= 6) {
+    const r = parseInt(normalized.slice(0, 2), 16);
+    const g = parseInt(normalized.slice(2, 4), 16);
+    const b = parseInt(normalized.slice(4, 6), 16);
+    return Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b) ? null : { r, g, b };
+  }
+  return null;
+};
+
+const toHexChannel = (value: number) => clamp(Math.round(value), 0, 255).toString(16).padStart(2, '0');
+
+const formatHexColor = (rgb: RgbColor) =>
+  `#${toHexChannel(rgb.r)}${toHexChannel(rgb.g)}${toHexChannel(rgb.b)}`;
+
 const INFLUENCE_RADIUS = 190;      // px — how far a pointer touch reaches
 const PRESS_PUSH = 1400;           // px/s — outward push on press (visible pop)
 const SWIRL_PEAK = 1900;           // px/s — tangential speed at full drag speed
 const ORB_PULL_RADIUS = 175;       // px — particles near the ball follow it
 const ORB_WAKE = 0.85;             // how much of the ball's motion rubs off
-// Residual wake after release: ball still carries a soft trail of particles
-// along its spring path. Weaker than active pull; dies with ball speed.
-// Wake-only (no attraction) — safe against the under-orb pile-up bug.
 const ORB_RESIDUAL_SPEED = 45;     // px/s — min ball speed to keep residual wake
 const ORB_RESIDUAL_WAKE = 0.48;    // peak residual transfer (vs ORB_WAKE)
-// Landing ripple — one soft ring expanding from the orb's home position.
-// Kicked up after a design review: the wave was too weak to read against
-// the ambient particle motion.
 const RIPPLE_R0 = 30;              // px — start radius
 const RIPPLE_SPEED = 240;          // px/s — wave expansion
 const RIPPLE_BAND = 120;           // px — wave thickness
 const RIPPLE_LIFE = 0.9;           // s — wave lifetime
 const RIPPLE_AMP = 1500;           // px/s² — outward kick strength
-// NOTE: no attraction term on purpose. Pulling particles TOWARD the ball's
-// center rakes them into a clump under the orb; a pure velocity wake sweeps
-// them along the drag direction and lets the field re-settle naturally.
 
 class Particle {
   x: number;
@@ -111,7 +151,6 @@ class Particle {
       return;
     }
 
-    // stage === 'entering'
     const elapsed = nowMs - t0;
     if (reducedMotion) {
       const dur = Math.max(1, scaleLaunchMs(LAUNCH_TIMING.REDUCED_MOTION_FADE_MS));
@@ -197,11 +236,10 @@ class Particle {
 
         if (pointer.swirl > 0) {
           const speed = Math.min(Math.hypot(pointer.vx, pointer.vy), 1400);
-          const tangent = { x: -uy, y: ux };
           const sign = pointer.vx >= 0 ? 1 : -1;
           const tangential = (speed / 1400) * SWIRL_PEAK;
-          this.vx += tangent.x * tangential * pointer.swirl * falloff * dt * sign;
-          this.vy += tangent.y * tangential * pointer.swirl * falloff * dt * sign;
+          this.vx += -uy * tangential * pointer.swirl * falloff * dt * sign;
+          this.vy += ux * tangential * pointer.swirl * falloff * dt * sign;
         }
       } else {
         this.heat = Math.max(0, this.heat - 0.02);
@@ -263,18 +301,23 @@ class Particle {
     if (this.launchFading && this.alpha <= 0) return;
     const a = Math.max(0, Math.min(this.alpha + this.heat * 0.45, 0.92));
     if (a <= 0.001) return;
-    ctx.fillStyle = colorHex + Math.floor(a * 255).toString(16).padStart(2, '0');
+    ctx.fillStyle = colorHex;
+    ctx.globalAlpha = a;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size + this.heat * 1.4, 0, Math.PI * 2);
     ctx.fill();
   }
 }
 
-const ParticleBackground: React.FC<ParticleProps> = ({
+const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   phase,
   color,
   speedMultiplier,
+  mode,
+  volume = 0,
+  volumeRef,
   orbRef,
+  orbSpringStateRef,
   rippleRef,
   nativeLaunchStage,
   nativeLaunchT0,
@@ -282,6 +325,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
+  const flowFieldRef = useRef<FlowParticleField | null>(null);
   const smoothedRadialSpeedRef = useRef<number>(0);
   const smoothedDriftSpeedRef = useRef<number>(0.2 * 60);
   const pointerRef = useRef<PointerState>({
@@ -297,8 +341,11 @@ const ParticleBackground: React.FC<ParticleProps> = ({
   const prevPhaseRef = useRef(phase);
   const colorRef = useRef(color);
   const speedMultiplierRef = useRef(speedMultiplier);
+  const modeRef = useRef<ModeName | undefined>(mode);
+  const volumePropRef = useRef(volume);
+  const externalVolumeRef = useRef<RefObject<number> | undefined>(volumeRef);
   const orbRefRef = useRef(orbRef);
-  const orbStateRef = useRef({ x: 0, y: 0, vx: 0, vy: 0, lastX: 0, lastY: 0 });
+  const orbSpringRefRef = useRef(orbSpringStateRef);
   const rippleRefRef = useRef(rippleRef);
   const mediaReducedMotionRef = useRef(false);
   const reducedMotionRef = useRef(Boolean(reduceMotion));
@@ -310,6 +357,11 @@ const ParticleBackground: React.FC<ParticleProps> = ({
   const lastActivityTimeRef = useRef(Date.now());
   const animFrameIdRef = useRef<number | null>(null);
   const animateRef = useRef<((timestamp: number) => void) | null>(null);
+
+  modeRef.current = mode;
+  volumePropRef.current = volume;
+  externalVolumeRef.current = volumeRef;
+  orbSpringRefRef.current = orbSpringStateRef;
 
   useEffect(() => {
     const prevStage = nativeLaunchStageRef.current;
@@ -348,11 +400,6 @@ const ParticleBackground: React.FC<ParticleProps> = ({
     orbRefRef.current = orbRef;
     rippleRefRef.current = rippleRef;
 
-    // Wake the field when something needs a redraw: a phase leaving Idle,
-    // or a mode change recoloring the particles. Mode changes come from the
-    // native sheet — no pointer event reaches the webview — so the loop may
-    // be idle-paused, and the new color would stay invisible until the next
-    // touch (the "color only changes on click" bug).
     if ((phase !== BreathingPhase.Idle || colorChanged) && idlePausedRef.current) {
       idlePausedRef.current = false;
       lastActivityTimeRef.current = Date.now();
@@ -371,7 +418,6 @@ const ParticleBackground: React.FC<ParticleProps> = ({
     const onChange = (e: MediaQueryListEvent) => {
       mediaReducedMotionRef.current = e.matches;
       reducedMotionRef.current = Boolean(reduceMotionOverrideRef.current || e.matches);
-      // Reflect on the canvas element for test assertions.
       const canvas = canvasRef.current;
       if (canvas) {
         if (e.matches) canvas.setAttribute('data-reduced-motion', 'true');
@@ -392,13 +438,26 @@ const ParticleBackground: React.FC<ParticleProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    let displayWidth = rect.width || window.innerWidth;
-    let displayHeight = rect.height || window.innerHeight;
+    let displayWidth = window.innerWidth || 1;
+    let displayHeight = window.innerHeight || 1;
+    let canvasOffsetLeft = 0;
+    let canvasOffsetTop = 0;
+    let orbHomeX = displayWidth / 2;
+    let orbHomeY = displayHeight / 2;
+    let orbRadius = 128;
+    let flowElapsed = 0;
+
+    let cachedTargetHex = colorRef.current;
+    let cachedTargetRgb = parseHexColor(cachedTargetHex) ?? DEFAULT_PARTICLE_RGB;
+    const displayedColor: RgbColor = { ...cachedTargetRgb };
+    let colorConverged = true;
+    let cachedFrameColor = formatHexColor(displayedColor);
 
     const initParticles = () => {
-      const isMobile = displayWidth < 768 || window.innerHeight < 768;
-      const baseCount = isMobile ? 50 : 80;
+      const baseCount = getFlowParticleCount(
+        displayWidth,
+        window.innerHeight || displayHeight,
+      );
       const particleCount = reducedMotionRef.current ? Math.floor(baseCount / 2) : baseCount;
       const staggerLaunch =
         nativeLaunchStageRef.current !== undefined &&
@@ -407,9 +466,23 @@ const ParticleBackground: React.FC<ParticleProps> = ({
         { length: particleCount },
         () => new Particle(displayWidth, displayHeight, staggerLaunch),
       );
+      flowFieldRef.current = createFlowParticleField(particleCount);
     };
 
-    let animationFrameId: number;
+    const ensureFlowField = (reduced: boolean) => {
+      const targetCount = getFlowParticleCount(
+        displayWidth,
+        window.innerHeight || displayHeight,
+        reduced,
+        true,
+      );
+      if (!flowFieldRef.current || flowFieldRef.current.count !== targetCount) {
+        flowFieldRef.current = createFlowParticleField(targetCount);
+      }
+      return flowFieldRef.current;
+    };
+
+    let animationFrameId = 0;
     let lastTimestamp = 0;
 
     let resizeTimeout: ReturnType<typeof setTimeout>;
@@ -417,6 +490,24 @@ const ParticleBackground: React.FC<ParticleProps> = ({
       const rect = canvas.getBoundingClientRect();
       displayWidth = rect.width || window.innerWidth;
       displayHeight = rect.height || window.innerHeight;
+      canvasOffsetLeft = rect.left;
+      canvasOffsetTop = rect.top;
+
+      const fallbackCenterY = displayHeight / 2 - (
+        displayWidth < 640 ? Math.min(72, displayHeight * 0.085) : 0
+      );
+      const orbEl = orbRefRef.current?.current;
+      if (orbEl) {
+        const r = orbEl.getBoundingClientRect();
+        const spring = orbSpringRefRef.current?.current;
+        orbHomeX = r.left + r.width / 2 - rect.left - (spring?.x ?? 0);
+        orbHomeY = r.top + r.height / 2 - rect.top - (spring?.y ?? 0);
+        orbRadius = r.width > 0 ? r.width / 2 : 128;
+      } else {
+        orbHomeX = displayWidth / 2;
+        orbHomeY = fallbackCenterY;
+        orbRadius = 128;
+      }
 
       const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
       if (displayWidth === 0) displayWidth = 1;
@@ -445,13 +536,10 @@ const ParticleBackground: React.FC<ParticleProps> = ({
     window.addEventListener('resize', resize, { passive: true });
     applyCanvasSize();
 
-    // --- Interaction listeners (window-level: canvas stays pointer-events
-    //     none so the orb/chips keep their taps, but every touch on the
-    //     background still reaches the particle field). ----------------------
-    const toLocal = (e: PointerEvent | WheelEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    };
+    const toLocal = (e: PointerEvent | WheelEvent) => ({
+      x: e.clientX - canvasOffsetLeft,
+      y: e.clientY - canvasOffsetTop,
+    });
 
     const onPointerDown = (e: PointerEvent) => {
       lastActivityTimeRef.current = Date.now();
@@ -533,37 +621,99 @@ const ParticleBackground: React.FC<ParticleProps> = ({
     window.addEventListener('wheel', onWheel, { passive: true });
 
     const animate = (timestamp: number) => {
-      if (!canvas || !ctx) return;
-
       const deltaSeconds = lastTimestamp
         ? Math.min(Math.max((timestamp - lastTimestamp) / 1000, 0), 0.05)
         : 0.016;
       lastTimestamp = timestamp;
 
-
-      ctx.save();
       ctx.clearRect(0, 0, displayWidth, displayHeight);
 
       const currentPhase = phaseRef.current;
       const currentColor = colorRef.current;
-      const currentMultiplier = speedMultiplierRef.current;
+      const reducedMotion = isReducedMotion();
 
-      // Session ended (breathing phase -> Idle): settle the field back into a
-      // calm, spread float in one gentle pass. Idle keeps radial motion at 0,
-      // so without this the particles would stay piled where the inhale left
-      // them (the "stuck under the orb" look).
+      if (currentColor !== cachedTargetHex) {
+        cachedTargetHex = currentColor;
+        const parsed = parseHexColor(currentColor);
+        if (parsed) {
+          cachedTargetRgb = parsed;
+          colorConverged = false;
+        } else {
+          cachedFrameColor = currentColor;
+          colorConverged = true;
+        }
+      }
+
+      if (!colorConverged) {
+        if (reducedMotion) {
+          displayedColor.r = cachedTargetRgb.r;
+          displayedColor.g = cachedTargetRgb.g;
+          displayedColor.b = cachedTargetRgb.b;
+          colorConverged = true;
+        } else {
+          const blend = 1 - Math.exp(-deltaSeconds * 9);
+          displayedColor.r += (cachedTargetRgb.r - displayedColor.r) * blend;
+          displayedColor.g += (cachedTargetRgb.g - displayedColor.g) * blend;
+          displayedColor.b += (cachedTargetRgb.b - displayedColor.b) * blend;
+          if (
+            Math.abs(cachedTargetRgb.r - displayedColor.r) < 0.25 &&
+            Math.abs(cachedTargetRgb.g - displayedColor.g) < 0.25 &&
+            Math.abs(cachedTargetRgb.b - displayedColor.b) < 0.25
+          ) {
+            displayedColor.r = cachedTargetRgb.r;
+            displayedColor.g = cachedTargetRgb.g;
+            displayedColor.b = cachedTargetRgb.b;
+            colorConverged = true;
+          }
+        }
+        cachedFrameColor = formatHexColor(displayedColor);
+      }
+
+      const activeMode = modeRef.current;
+      if (currentPhase !== BreathingPhase.Idle && activeMode !== undefined) {
+        const field = ensureFlowField(reducedMotion);
+        if (prevPhaseRef.current === BreathingPhase.Idle) {
+          resetFlowFieldPositions(field);
+        }
+        prevPhaseRef.current = currentPhase;
+        if (!reducedMotion) flowElapsed += deltaSeconds;
+        const rawVolume = externalVolumeRef.current
+          ? (externalVolumeRef.current.current ?? 0)
+          : volumePropRef.current;
+        stepAndDrawFlowField(ctx, field, {
+          color: cachedFrameColor,
+          width: displayWidth,
+          height: displayHeight,
+          centerX: orbHomeX,
+          centerY: orbHomeY,
+          radius: orbRadius,
+          mode: activeMode,
+          isExhale: currentPhase === BreathingPhase.Exhale,
+          volume: rawVolume,
+          time: flowElapsed,
+          dt: deltaSeconds,
+          reducedMotion,
+        });
+        animationFrameId = requestAnimationFrame(animate);
+        animFrameIdRef.current = animationFrameId;
+        return;
+      }
+
       if (prevPhaseRef.current !== BreathingPhase.Idle && currentPhase === BreathingPhase.Idle) {
-        particles.current.forEach(p => {
+        const list = particles.current;
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
           p.x = Math.random() * displayWidth;
           p.y = Math.random() * displayHeight;
           p.vx = 0;
           p.vy = 0;
           p.heat = 0;
-          p.alpha = Math.max(p.alpha, 0.35); // soft fade so the re-scatter isn't a hard pop
-        });
+          p.alpha = Math.max(p.alpha, 0.35);
+        }
       }
       prevPhaseRef.current = currentPhase;
 
+      const currentMultiplier = speedMultiplierRef.current;
       const SPEED_PER_SECOND = 60;
       let targetRadialSpeed = 0;
       let targetDriftSpeed = 0.2 * SPEED_PER_SECOND;
@@ -578,9 +728,7 @@ const ParticleBackground: React.FC<ParticleProps> = ({
         targetRadialSpeed = 0;
         targetDriftSpeed = 0.6 * SPEED_PER_SECOND;
       } else {
-        // Idle: pure float — gentle random drift only, exactly like the
-        // original. (The post-session pile is handled by a one-time settle
-        // re-scatter on the phase transition, not by pushing outward.)
+        // Idle: pure float — gentle random drift only.
         targetRadialSpeed = 0;
         targetDriftSpeed = 0.3 * SPEED_PER_SECOND;
       }
@@ -590,30 +738,18 @@ const ParticleBackground: React.FC<ParticleProps> = ({
       smoothedRadialSpeedRef.current += (targetRadialSpeed - smoothedRadialSpeedRef.current) * 0.05;
       smoothedDriftSpeedRef.current += (targetDriftSpeed - smoothedDriftSpeedRef.current) * 0.05;
 
-      const centerY = displayHeight / 2 - (
-        displayWidth < 640 ? Math.min(72, displayHeight * 0.085) : 0
-      );
-
-      let orb: { x: number; y: number; vx: number; vy: number } | null = null;
-      const orbEl = orbRefRef.current?.current;
-      if (orbEl) {
-        const r = orbEl.getBoundingClientRect();
-        const ox = r.left + r.width / 2;
-        const oy = r.top + r.height / 2;
-        const s = orbStateRef.current;
-        orb = { x: ox, y: oy, vx: (ox - s.lastX) / Math.max(deltaSeconds, 0.001), vy: (oy - s.lastY) / Math.max(deltaSeconds, 0.001) };
-        s.lastX = ox;
-        s.lastY = oy;
-      } else {
-        orb = { x: displayWidth / 2, y: centerY, vx: 0, vy: 0 };
-      }
+      const spring = orbSpringRefRef.current?.current;
+      const orb = {
+        x: orbHomeX + (spring?.x ?? 0),
+        y: orbHomeY + (spring?.y ?? 0),
+        vx: spring?.vx ?? 0,
+        vy: spring?.vy ?? 0,
+      };
 
       const nowMs = Date.now();
-      const reducedMotion = isReducedMotion();
-
       let ripple: { x: number; y: number; age: number } | null = null;
       const rippleReq = rippleRefRef.current;
-      if (rippleReq?.current && orb && !reducedMotion) {
+      if (rippleReq?.current && !reducedMotion) {
         const age = (timestamp - rippleReq.current.t) / 1000;
         if (age < RIPPLE_LIFE) {
           ripple = { x: orb.x, y: orb.y, age };
@@ -624,10 +760,14 @@ const ParticleBackground: React.FC<ParticleProps> = ({
 
       const launchStage = nativeLaunchStageRef.current;
       const launchT0 = nativeLaunchT0Ref.current;
+      const list = particles.current;
+      let anyLaunchFading = false;
 
-      particles.current.forEach(p => {
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
         p.applyLaunchFade(launchStage, launchT0, nowMs, reducedMotion);
-        p.update(smoothedRadialSpeedRef.current, smoothedDriftSpeedRef.current, deltaSeconds, displayWidth, displayHeight, centerY, pointerRef.current, orb, reducedMotion);
+        if (p.launchFading) anyLaunchFading = true;
+        p.update(smoothedRadialSpeedRef.current, smoothedDriftSpeedRef.current, deltaSeconds, displayWidth, displayHeight, orbHomeY, pointerRef.current, orb, reducedMotion);
         if (ripple) {
           const rx = p.x - ripple.x;
           const ry = p.y - ripple.y;
@@ -641,17 +781,16 @@ const ParticleBackground: React.FC<ParticleProps> = ({
             p.heat = Math.max(p.heat, band * 0.85);
           }
         }
-        p.draw(ctx, currentColor);
-      });
+        p.draw(ctx, cachedFrameColor);
+      }
 
-      ctx.restore();
+      ctx.globalAlpha = 1;
 
       const launchInProgress =
         launchStage === 'waiting' ||
         launchStage === 'entering' ||
-        particles.current.some(p => p.launchFading);
+        anyLaunchFading;
 
-      // Idle pause: stop rAF when Idle with no activity for ~4s (battery).
       if (
         !launchInProgress &&
         phaseRef.current === BreathingPhase.Idle &&
@@ -691,6 +830,8 @@ const ParticleBackground: React.FC<ParticleProps> = ({
       style={{ willChange: 'transform', touchAction: 'none' }}
     />
   );
-};
+});
+
+ParticleBackground.displayName = 'ParticleBackground';
 
 export default ParticleBackground;

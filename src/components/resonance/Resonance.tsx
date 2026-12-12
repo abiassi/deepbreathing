@@ -459,6 +459,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [soundHintMounted, setSoundHintMounted] = useState(false);
 
   const [scale, setScale] = useState(0);
+  const scaleRef = useRef(0);
+  scaleRef.current = scale;
   const [runtimeLocale, setRuntimeLocale] = useState(() => locale ?? 'en');
   const runtimePhraseBundle = useRuntimePhraseBundle();
   const runtimePhrases = useMemo(
@@ -1344,7 +1346,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
 
       const maxScale = inhale2Dur > 0 ? 0.75 : 1.0;
-      setScale(progress * maxScale);
+      const nextScale = progress * maxScale;
+      scaleRef.current = nextScale;
+      setScale(nextScale);
 
       if (timeSincePhaseStart >= currentPhaseDuration) {
         if (inhale2Dur > 0) {
@@ -1353,6 +1357,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         } else {
           nextPhase = holdInDur > 0 ? BreathingPhase.HoldIn : BreathingPhase.Exhale;
           setInstruction(holdInDur > 0 ? '' : getSafePhrase('instruction.exhale'));
+          scaleRef.current = 1;
           setScale(1);
         }
       }
@@ -1360,17 +1365,21 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     else if (phase === BreathingPhase.Inhale2) {
       currentPhaseDuration = inhale2Dur;
       progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-      setScale(0.75 + (progress * 0.25));
+      const nextScale = 0.75 + (progress * 0.25);
+      scaleRef.current = nextScale;
+      setScale(nextScale);
 
       if (timeSincePhaseStart >= currentPhaseDuration) {
         nextPhase = holdInDur > 0 ? BreathingPhase.HoldIn : BreathingPhase.Exhale;
         setInstruction(holdInDur > 0 ? '' : getSafePhrase('instruction.exhale_fully'));
+        scaleRef.current = 1;
         setScale(1);
       }
     }
     else if (phase === BreathingPhase.HoldIn) {
       currentPhaseDuration = holdInDur;
       progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
+      scaleRef.current = 1;
       setScale(1);
 
       if (timeSincePhaseStart >= currentPhaseDuration) {
@@ -1380,16 +1389,20 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     } else if (phase === BreathingPhase.Exhale) {
       currentPhaseDuration = exhaleDur;
       progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-      setScale(1 - progress);
+      const nextScale = 1 - progress;
+      scaleRef.current = nextScale;
+      setScale(nextScale);
 
       if (timeSincePhaseStart >= currentPhaseDuration) {
         nextPhase = holdOutDur > 0 ? BreathingPhase.HoldOut : BreathingPhase.Inhale;
         setInstruction(holdOutDur > 0 ? '' : getSafePhrase('instruction.inhale'));
+        scaleRef.current = 0;
         setScale(0);
       }
     } else if (phase === BreathingPhase.HoldOut) {
       currentPhaseDuration = holdOutDur;
       progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
+      scaleRef.current = 0;
       setScale(0);
 
       if (timeSincePhaseStart >= currentPhaseDuration) {
@@ -2068,7 +2081,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             phase={phase}
           />
         ) : (
-          <ParticleBackground phase={phase} color={themeColor} speedMultiplier={speedMultiplier} />
+          <ParticleBackground
+            phase={phase}
+            color={themeColor}
+            speedMultiplier={speedMultiplier}
+            mode={isProtocolMode ? undefined : activeMode}
+            volumeRef={scaleRef}
+          />
         )}
       </div>
 

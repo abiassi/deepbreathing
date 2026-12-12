@@ -7,3 +7,4 @@ export * from "./pacing";
 export * from "./settings";
 export * from "./modes";
 export * from "./patterns";
+export * from "./particle-flow";
