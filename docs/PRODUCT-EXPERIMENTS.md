@@ -76,9 +76,13 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 ### 2026-12-12: Mode-specific particle flow across web and iOS (five movement families)
 
-**Status:** 🔄 Implemented (PR pending; web + iOS Simulator verified, physical iPhone verification pending).
+**Status:** 🔄 PR pending. The revised paths were verified on web. iOS timing measurements below cover the initial version only.
 
 **Hypothesis:** Replacing the uniform radial particle drift during standard breathing sessions with a shared, mode-specific particle flow engine across five movement families (impulses/pauses for Box and Physiological Sigh, fluid waves for Coherent and Ujjayi, slow descent for 4-7-8 Relax / Belly / Pursed Lip, low-amplitude energetic rise for Wim Hof / Tummo / Breath of Fire, and restrained control for Nadi Shodhana / Buteyko) makes each technique's cadence and holds visually legible without adding new chrome, improving session completion (`start → completed`) while holding 60Hz animation smoothness and preserving idle interaction, protocol mode, reduced motion, Sensory Studio, and snow mode.
+
+**Revision (2026-12-13)**
+
+The original modes looked too similar because the particles followed the same radial paths. The revision uses four diagonal groups for Box, two spirals for Sigh, flowing bands for Coherent and Ujjayi, falling dust for slower breaths, rising sparks for energetic modes and lateral motion for controlled breathing. Background particles follow their own mode too. All 12 web sessions started. In two active Chromium runs per case (Box and Breath of Fire at desktop and mobile widths), median frame rates ranged from 59.7 to 60 FPS and p95 frame intervals from 16.7 to 16.8 ms.
 
 **Baseline:**
 - Web 28d completed share of starts: `39.2%` (from `docs/FUNNEL-DASHBOARD.md`, 2026-11-11 refresh); `viewed → start` `40.6%` overall (`43.1%` desktop web, `37.6%` mobile web).
