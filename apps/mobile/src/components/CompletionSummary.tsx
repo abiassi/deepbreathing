@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import {
   Animated,
+  useAnimatedValue,
   AccessibilityInfo,
   PanResponder,
   Pressable,
@@ -39,8 +40,8 @@ export default function CompletionSummary({
   onDismiss,
 }: Props) {
   const { bcp47, formatPlural, modeInfo, tRuntime, tShell } = useMobileLocale();
-  const opacity = useRef(new Animated.Value(0)).current;
-  const translateY = useRef(new Animated.Value(isAuthenticated ? -18 : 16)).current;
+  const opacity = useAnimatedValue(0);
+  const translateY = useAnimatedValue(isAuthenticated ? -18 : 16);
   const insets = useSafeAreaInsets();
   const dark = theme === 'dark';
   const bg = dark ? '#2b1b15' : '#fff7ef';
@@ -193,7 +194,7 @@ export default function CompletionSummary({
           </Pressable>
           <View style={[styles.sessionCard, { borderColor: border }]}>
             <View style={[styles.progressRing, { borderColor: modeColor }]} accessible={false}>
-              <SymbolView name="waveform.path.ecg" tintColor={modeColor} size={20} />
+              <SymbolView name={{ ios: 'waveform.path.ecg', android: 'ecg' }} tintColor={modeColor} size={20} />
             </View>
             <View style={styles.sessionCopy}>
               <Text style={[styles.eyebrow, { color: subtle }]}>✓ {tShell('session_complete')}</Text>

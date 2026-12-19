@@ -8,10 +8,13 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
+  useAnimatedValue,
   AccessibilityInfo,
   AppState,
+  BackHandler,
   Easing,
   Linking,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -21,10 +24,9 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
-import { Stack } from 'expo-router';
+import { Stack, useFocusEffect } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
 import BreathingExperienceDom from '../components/breathing-web/BreathingExperience.dom';
@@ -47,7 +49,8 @@ import {
 } from '../breathing/ga4-mp';
 import { useNativeSoundscape } from '../breathing/native-soundscape';
 import CompletionSummary, { type CompletionSummaryData } from '../components/CompletionSummary';
-import ModeLibrarySheet from '../components/ModeLibrarySheet';
+import { androidBackAction, type BreathingBackRequest } from '../breathing/android-back';
+import ModeLibrarySheet, { type ModeLibraryHandle } from '../components/ModeLibrarySheet';
 import { BREATHING_PATTERNS, ModeName } from '../components/breathing-web/constants';
 import {
   LAUNCH_CURVES,
@@ -55,7 +58,7 @@ import {
   remainingLaunchDelayMs,
   scaleLaunchMs,
 } from '../components/breathing-web/launch-choreography';
-import { BreathingPhase } from '../components/breathing-web/types';
+import { fireCompletionHaptic, firePhaseHaptic, fireSelectionHaptic } from '../breathing/native-haptics';
 import type { BreathingMode, SessionEndReason } from '@resonance/domain';
 import { randomUUID } from 'expo-crypto';
 import { accountDeletionFetchOptions, authClient, useSession } from '../auth/auth-client';
@@ -83,29 +86,6 @@ import AccountSheet from '../auth/AccountSheet';
 import { accountAvatarUri } from '../auth/account-avatar';
 
 const KEEP_AWAKE_TAG = 'breathing-session';
-
-const EXHALE_TAP_GAP_MS = 220;
-const HOLD_BUZZ_TAPS = 5;
-const HOLD_BUZZ_GAP_MS = 80;
-
-const impact = (style: Haptics.ImpactFeedbackStyle) => {
-  Haptics.impactAsync(style).catch(() => {});
-};
-
-const firePhaseHaptic = (phase: unknown) => {
-  if (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut) {
-    for (let i = 0; i < HOLD_BUZZ_TAPS; i += 1) {
-      setTimeout(() => impact(Haptics.ImpactFeedbackStyle.Medium), i * HOLD_BUZZ_GAP_MS);
-    }
-    return;
-  }
-  if (phase === BreathingPhase.Exhale) {
-    impact(Haptics.ImpactFeedbackStyle.Heavy);
-    setTimeout(() => impact(Haptics.ImpactFeedbackStyle.Heavy), EXHALE_TAP_GAP_MS);
-    return;
-  }
-  Haptics.selectionAsync().catch(() => {});
-};
 
 const toBreathingAppState = (status: typeof AppState.currentState): 'active' | 'background' =>
   status === 'active' ? 'active' : 'background';
@@ -214,9 +194,9 @@ export default function HomeScreen() {
     committedDomOwnerRef.current = owner;
     setDomOwnerGeneration(generation);
   }, []);
-  const edgeGlowOpacity = useRef(new Animated.Value(0)).current;
-  const accountButtonOpacity = useRef(new Animated.Value(0)).current;
-  const launchBackdropOpacity = useRef(new Animated.Value(1)).current;
+  const edgeGlowOpacity = useAnimatedValue(0);
+  const accountButtonOpacity = useAnimatedValue(0);
+  const launchBackdropOpacity = useAnimatedValue(1);
   const initialChromeSettledRef = useRef(false);
   const splashHiddenRef = useRef(false);
   const launchT0Ref = useRef<number | null>(null);
@@ -781,9 +761,9 @@ export default function HomeScreen() {
       ? completionOwner?.kind === 'account' && completionOwner.id === authSession.user.id
       : completionOwner?.kind === 'guest';
     if (!completionOwnerMatchesAuth) return;
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    fireCompletionHaptic();
     if (__DEV__) {
-      console.log('[MOB-4b] handleSessionComplete fired — haptic: NotificationFeedbackType.Success');
+      console.log('[MOB-4b] handleSessionComplete fired — completion haptic');
     }
 
     setSummaryData({
@@ -905,7 +885,7 @@ export default function HomeScreen() {
       return;
     }
     if (name === 'pace_haptic') {
-      Haptics.selectionAsync().catch(() => {});
+      fireSelectionHaptic();
       return;
     }
     if (name === 'settings_open') {
@@ -1063,6 +1043,37 @@ export default function HomeScreen() {
     setSummaryData(null);
   }, []);
 
+  const modesRef = useRef<ModeLibraryHandle>(null);
+  const [backRequest, setBackRequest] = useState<BreathingBackRequest>();
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== 'android') return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      const action = androidBackAction({
+        consentVisible: analyticsConsentSheetVisible,
+        canDismissConsent: analyticsConsent != null,
+        accountOpen,
+        modesExpanded: modesRef.current?.expanded ?? false,
+        summaryVisible: summaryData != null,
+        settingsOpen,
+        running: isSessionRunning,
+      });
+      switch (action) {
+        case 'system': return false;
+        case 'close-privacy': setPrivacyChoicesOpen(false); break;
+        case 'close-account': setAccountOpen(false); break;
+        case 'collapse-modes': modesRef.current?.collapse(); break;
+        case 'dismiss-summary': handleDismissSummary(); break;
+        case 'close-settings':
+        case 'pause':
+          setBackRequest(previous => ({ id: (previous?.id ?? 0) + 1, action }));
+          break;
+      }
+      return true;
+    });
+    return () => subscription.remove();
+  }, [accountOpen, analyticsConsent, analyticsConsentSheetVisible, handleDismissSummary,
+    isSessionRunning, settingsOpen, summaryData]));
+
   const handleOpenAccount = useCallback(() => {
     // Opening account controls is a deliberate next action. Registered users'
     // saved-practice banner should not reappear after the sheet closes.
@@ -1111,6 +1122,7 @@ export default function HomeScreen() {
         {snapshotReady && ready ? (
           <BreathingExperienceDom
             key={snapshotVersion}
+            backRequest={backRequest}
             dom={{
               style: { flex: 1, backgroundColor: baseBackdrop },
               contentInsetAdjustmentBehavior: 'never',
@@ -1238,6 +1250,7 @@ export default function HomeScreen() {
           </Animated.View>
         )}
         <ModeLibrarySheet
+          ref={modesRef}
           theme={experienceTheme}
           hidden={isSessionRunning || settingsOpen}
           launchRevealed={experienceReady && modesRevealed}

@@ -91,10 +91,18 @@
     },
     "android": {
       "package": "com.deepbreathing.app",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": ["android.permission.VIBRATE", "android.permission.WAKE_LOCK"],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#0b0b0f",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
+        "backgroundColor": "#fdf8f2",
+        "foregroundImage": "./assets/images/splash-icon.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -125,6 +133,7 @@
             "backgroundColor": "#221711"
           },
           "android": {
+            "image": "./assets/images/splash-icon.png",
             "backgroundColor": "#fdf8f2",
             "dark": {
               "backgroundColor": "#221711"
@@ -138,7 +147,7 @@
         {
           "microphonePermission": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs.",
           "recordAudioAndroid": false,
-          "enableBackgroundPlayback": true,
+          "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }
       ],
@@ -162,8 +171,8 @@
         "react-native-audio-api",
         {
           "iosBackgroundMode": false,
-          "androidPermissions": [],
-          "androidForegroundService": false,
+          "androidFSTypes": ["mediaPlayback"],
+          "androidForegroundService": true,
           "disableFFmpeg": true,
           "disableStaticExternalLibs": true
         }

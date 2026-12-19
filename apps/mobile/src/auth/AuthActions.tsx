@@ -11,6 +11,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { Image } from 'expo-image';
 
 import { authClient } from './auth-client';
+import { canSignInWithApple, signInWithGoogle } from './social-sign-in';
 import { useMobileLocale } from '../i18n/useMobileLocale';
 
 type SignInError =
@@ -27,7 +28,7 @@ interface Props {
 }
 
 export default function AuthActions({ theme, onAuthenticated }: Props) {
-  const [appleAvailable, setAppleAvailable] = useState(process.env.EXPO_OS === 'ios');
+  const [appleAvailable, setAppleAvailable] = useState(false);
   const [pending, setPending] = useState<'apple' | 'google' | null>(null);
   const { bcp47, tShell } = useMobileLocale();
   const [error, setError] = useState<SignInError | null>(null);
@@ -35,9 +36,7 @@ export default function AuthActions({ theme, onAuthenticated }: Props) {
   const errorLabel = error ? tShell(error) : null;
 
   useEffect(() => {
-    AppleAuthentication.isAvailableAsync()
-      .then(setAppleAvailable)
-      .catch(() => setAppleAvailable(false));
+    void canSignInWithApple().then(setAppleAvailable);
   }, []);
 
   useEffect(() => {
@@ -95,11 +94,9 @@ export default function AuthActions({ theme, onAuthenticated }: Props) {
     setPending('google');
     setError(null);
     try {
-      const result = await authClient.signIn.social({
-        provider: 'google',
-        callbackURL: '/',
-      });
-      if (result.error) {
+      const result = await signInWithGoogle();
+      if (result === 'dismissed') return;
+      if (result === 'failed') {
         setError('auth_google_failed');
         return;
       }

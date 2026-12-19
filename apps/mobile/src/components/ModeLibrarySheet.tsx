@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import {
   type ViewInstance,
   AccessibilityInfo,
@@ -36,7 +36,13 @@ const SHIPPED_MODES = [
   ModeName.PursedLip,
 ];
 
+export interface ModeLibraryHandle {
+  expanded: boolean;
+  collapse: () => void;
+}
+
 interface Props {
+  ref?: React.Ref<ModeLibraryHandle>;
   theme: 'light' | 'dark';
   hidden?: boolean;
   launchRevealed?: boolean;
@@ -77,6 +83,7 @@ function accessibleTint(color: string, background: string) {
 }
 
 export default function ModeLibrarySheet({
+  ref,
   theme,
   hidden = false,
   launchRevealed = true,
@@ -145,6 +152,11 @@ export default function ModeLibrarySheet({
       sheetRef.current?.snapToIndex(0);
     } else sheetRef.current?.close();
   }, [sheetIndex]);
+
+  useImperativeHandle(ref, () => ({
+    expanded: !rowsHidden,
+    collapse: closeSheet,
+  }), [closeSheet, rowsHidden]);
 
   const focusDrawerLabel = useCallback(() => {
     const tag = findNodeHandle(drawerLabelRef.current);

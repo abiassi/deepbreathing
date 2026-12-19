@@ -166,12 +166,6 @@ test("mobile: hidden hold-phase tap reveals pace bar without pausing", () => {
     "reveal cue returns before normal pause handling");
 });
 
-test("mobile: index.tsx handles pace_haptic with Haptics.selectionAsync", () => {
-  const idx = read("apps/mobile/src/app/index.tsx");
-  assert.match(idx, /'pace_haptic'/);
-  assert.match(idx, /Haptics\.selectionAsync\(\)\.catch/, "dispatches selection haptic for pace ticks");
-});
-
 test("mobile: session-progress dot rides the ring with angle math (cos/sin)", () => {
   assert.match(viz, /sessionProgress/, "Visualizer accepts sessionProgress prop");
   assert.match(viz, /Math\.sin\(dotAngle\)/, "dot angle uses sin for x position");

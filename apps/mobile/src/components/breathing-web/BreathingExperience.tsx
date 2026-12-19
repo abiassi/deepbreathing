@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useEffectEvent, useRef, useCallback, useMemo } from 'react';
 import { Volume2, Activity, Waves, Wind, Sun, Moon, X, SettingsIcon } from './icons';
 import { BreathingPhase, ModeName, ProtocolPhase, ProtocolState, BreathingPattern } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL } from './constants';
@@ -36,6 +36,7 @@ import {
   hydrateTotalSeconds,
   type SessionEndReason,
 } from '../../breathing/practice-stats';
+import type { BreathingBackRequest } from '../../breathing/android-back';
 import { getPhaseAudioCue } from '../../breathing/phase-feedback';
 import { LAUNCH_PACE, LAUNCH_TIMING, scaleLaunchMs } from './launch-choreography';
 
@@ -57,6 +58,7 @@ interface BreathingExperienceProps {
   snowMode?: boolean;
   backgroundVariant?: 'default' | 'winter-blue';
   appState?: 'active' | 'background';
+  backRequest?: BreathingBackRequest;
   onSessionComplete?: (
     seconds: number,
     stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string },
@@ -304,6 +306,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   snowMode = false,
   backgroundVariant = 'default',
   appState = 'active',
+  backRequest,
   onSessionComplete,
   onEvent,
   noMobileBottomPad = false,
@@ -1470,6 +1473,40 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     modePresets,
   ]);
 
+  const pauseSession = useCallback((audio = getAudioService()) => {
+    const currentSessionSeconds = sessionClockStartRef.current > 0
+      ? Math.max(sessionSeconds, Math.floor((Date.now() - sessionClockStartRef.current) / 1000))
+      : sessionSeconds;
+    setIsRunning(false);
+    clearPaceBarHideTimer();
+    setIsProtocolMode(false);
+    setPhase(BreathingPhase.Idle);
+    phaseRef.current = BreathingPhase.Idle;
+    setInstructionKey('session.paused');
+    // Soft end: commit elapsed time so a pause-and-walk-away still credits
+    // practice time. Resume keeps sessionId + sessionSeconds, and the next
+    // commit only credits the new delta.
+    setSessionSeconds(currentSessionSeconds);
+    endSession('paused', currentSessionSeconds, false);
+    audio.stopDrone();
+    audio.stopPinkNoise();
+    audio.stopBinaural();
+    setScale(0);
+  }, [clearPaceBarHideTimer, endSession, getAudioService, sessionSeconds, setInstructionKey, setIsRunning, setSessionSeconds]);
+
+  // Expo serializes all props again on updates. Never replay a previous Back
+  // request on a new owner mount, a locale change, or a later resume.
+  const handleBackRequest = useEffectEvent((action: BreathingBackRequest['action']) => {
+    if (action === 'close-settings') setControlsOpen(false);
+    else if (isRunning) pauseSession();
+  });
+  const handledBackId = useRef(backRequest?.id);
+  useEffect(() => {
+    if (!backRequest || backRequest.id === handledBackId.current) return;
+    handledBackId.current = backRequest.id;
+    handleBackRequest(backRequest.action);
+  }, [backRequest]);
+
   const handleTogglePlay = useCallback(async () => {
     if (suppressClickRef.current) {
       suppressClickRef.current = false;
@@ -1551,30 +1588,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         soundHintTimeoutRef.current = window.setTimeout(() => setSoundHintVisible(false), 4200);
       }
     } else {
-      const currentSessionSeconds = sessionClockStartRef.current > 0
-        ? Math.max(sessionSeconds, Math.floor((Date.now() - sessionClockStartRef.current) / 1000))
-        : sessionSeconds;
-      setIsRunning(false);
-      clearPaceBarHideTimer();
-      setIsProtocolMode(false);
-      setPhase(BreathingPhase.Idle);
-      phaseRef.current = BreathingPhase.Idle;
-      setInstructionKey('session.paused');
-      // Soft end: commit elapsed time so a pause-and-walk-away still credits
-      // practice time. Resume keeps sessionId + sessionSeconds, and the next
-      // commit only credits the new delta.
-      setSessionSeconds(currentSessionSeconds);
-      endSession('paused', currentSessionSeconds, false);
-      audio.stopDrone();
-      audio.stopPinkNoise();
-      audio.stopBinaural();
-      setScale(0);
+      pauseSession(audio);
     }
   }, [
     isRunning,
     activeMode,
-    clearPaceBarHideTimer,
-    endSession,
+    pauseSession,
+    setIsRunning,
     getAudioService,
     isIOS,
     onEvent,

@@ -25,6 +25,7 @@ export function createSessionSegment(
   );
   if (seconds <= 0) return null;
 
+  const platform = process.env.EXPO_OS;
   const startedAt = new Date(input.endedAt.getTime() - seconds * 1000);
   return {
     id: input.eventId,
@@ -36,7 +37,7 @@ export function createSessionSegment(
     mode: input.mode,
     completed: input.reason === 'completed',
     endReason: input.reason,
-    platform: 'ios',
+    platform: platform === 'android' || platform === 'ios' ? platform : 'web',
     localDate: input.localDate,
     ...(input.clientVersion ? { clientVersion: input.clientVersion } : {}),
   };
