@@ -1266,13 +1266,21 @@ export default function HomeScreen() {
           activeModeName={activeModeName}
           onSelectMode={handleSelectMode}
         />
-        <AccountSheet
-          open={accountOpen}
-          theme={experienceTheme}
-          user={authSession?.user ?? null}
-          practice={practiceSummary}
-          onClose={() => setAccountOpen(false)}
-        />
+        {/* A closed Android backdrop can intercept the WebView's first tap. */}
+        <View
+          style={[StyleSheet.absoluteFill, styles.accountLayer]}
+          pointerEvents={accountOpen ? 'box-none' : 'none'}
+          accessibilityElementsHidden={!accountOpen}
+          importantForAccessibility={accountOpen ? 'auto' : 'no-hide-descendants'}
+        >
+          <AccountSheet
+            open={accountOpen}
+            theme={experienceTheme}
+            user={authSession?.user ?? null}
+            practice={practiceSummary}
+            onClose={() => setAccountOpen(false)}
+          />
+        </View>
         {analyticsConsentSheetVisible && (
           <View
             style={styles.analyticsConsentBackdrop}
@@ -1345,6 +1353,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  accountLayer: { zIndex: 100 },
   container: { flex: 1, backgroundColor: '#000' },
   safeArea: { flex: 1 },
   launchBackdrop: {

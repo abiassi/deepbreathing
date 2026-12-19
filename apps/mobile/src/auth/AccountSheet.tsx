@@ -222,7 +222,7 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
       enablePanDownToClose
       enableContentPanningGesture
       enableHandlePanningGesture
-      backdropComponent={renderBackdrop}
+      backdropComponent={open ? renderBackdrop : undefined}
       backgroundComponent={AccountSheetBackground}
       handleComponent={renderHandle}
       onChange={setSheetIndex}

@@ -240,7 +240,7 @@ export default function ModeLibrarySheet({
   return (
     <Animated.View
       pointerEvents={launchRevealed && !hidden ? 'box-none' : 'none'}
-      style={[StyleSheet.absoluteFill, styles.sheetContainer, launchOpacityStyle]}
+      style={[StyleSheet.absoluteFill, styles.sheetContainer, !rowsHidden && styles.expandedContainer, launchOpacityStyle]}
     >
       <BottomSheet
         ref={sheetRef}
@@ -357,6 +357,7 @@ export default function ModeLibrarySheet({
 
 const styles = StyleSheet.create({
   sheetContainer: { zIndex: 90 },
+  expandedContainer: { zIndex: 99 },
   sheet: { zIndex: 90 },
   sheetBackground: { borderRadius: 15 },
   rowList: { paddingHorizontal: 20 },
