@@ -21,6 +21,32 @@ function walkFiles(dir, predicate) {
   return results;
 }
 
+test("Android release identity, adaptive icons and permissions are configured", () => {
+  const mobile = path.join(ROOT, "apps/mobile");
+  const { expo: { android } } = JSON.parse(fs.readFileSync(path.join(mobile, "app.json"), "utf8"));
+  assert.equal(android.package, "com.deepbreathing.app");
+  assert.ok(Number.isInteger(android.versionCode) && android.versionCode > 0 && android.versionCode <= 2100000000);
+  assert.match(android.adaptiveIcon.backgroundColor, /^#[0-9a-f]{6}$/i);
+  for (const key of ["foregroundImage", "monochromeImage"]) {
+    const asset = android.adaptiveIcon[key];
+    assert.ok(fs.statSync(path.resolve(mobile, asset)).isFile(), `Missing Android ${key}: ${asset}`);
+  }
+  for (const permission of ["android.permission.VIBRATE", "android.permission.WAKE_LOCK"]) {
+    assert.ok(android.permissions.includes(permission), `Missing ${permission}`);
+    assert.ok(!android.blockedPermissions.includes(permission), `Blocked ${permission}`);
+  }
+});
+
+test("Android preview is an internal APK and production is an auto-incremented Play bundle", () => {
+  const { build, cli } = JSON.parse(fs.readFileSync(path.join(ROOT, "apps/mobile/eas.json"), "utf8"));
+  assert.equal(build.preview.distribution, "internal");
+  assert.equal(build.preview.android.buildType, "apk");
+  assert.equal(build.production.distribution ?? "store", "store");
+  assert.equal(build.production.android.buildType, "app-bundle");
+  assert.equal(build.production.autoIncrement, true);
+  assert.equal(cli.appVersionSource, "remote");
+});
+
 test("iOS localization keeps expo-localization supportedLocales and app.json locales in parity", () => {
   const appJsonPath = path.join(ROOT, "apps/mobile/app.json");
   const appJson = JSON.parse(fs.readFileSync(appJsonPath, "utf8"));

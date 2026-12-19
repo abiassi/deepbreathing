@@ -2299,8 +2299,8 @@
           "text": "Cosa raccogliamo"
         },
         "/sections/collection/body": {
-          "sourceHash": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d",
-          "text": "Gli ospiti possono praticare senza comunicarci nome o email. L'app mobile chiede il consenso all'analisi al primo avvio; prima che tu lo conceda, non invia eventi di analisi e non crea alcun identificativo di analisi. Se accetti, l'app invia tramite il nostro server a GA4 eventi di utilizzo di base, come inizio e fine della sessione, durata, modalità di respirazione e piattaforma, usando un identificativo casuale per installazione. Puoi ritirare il consenso dal controllo Privacy nell'app; il ritiro interrompe le analisi future e rimuove quell'identificativo. L'app non usa l'identificativo pubblicitario e non richiede il permesso di tracciamento."
+          "sourceHash": "23a4e5638982040bf8c27815534e1bcc074264daece9a3336b4aaa56808b6cc5",
+          "text": "Gli ospiti possono praticare senza comunicarci nome o email. L'app per Android chiede il consenso all'analisi al primo avvio; prima che tu lo conceda, non invia eventi di analisi e non crea alcun identificativo di analisi. Se accetti, l'app invia tramite il nostro server a GA4 eventi di utilizzo di base, come inizio e fine della sessione, durata, modalità di respirazione e piattaforma, usando un identificativo casuale per installazione. Puoi ritirare il consenso in Account, nella sezione Scelte sulla privacy; il ritiro interrompe le analisi future e rimuove quell'identificativo. L'app non usa l'identificativo pubblicitario e non richiede il permesso di tracciamento."
         },
         "/sections/accounts/title": {
           "sourceHash": "6bd79b7e7d961a1463b5910e47cb973daa1d7a5fe67fcb3deef83298ae15d421",
@@ -2457,16 +2457,16 @@
           "text": "Come elimino il mio account?"
         },
         "/commonQuestions/deletion/beforeAction": {
-          "sourceHash": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6",
-          "text": "Nell'app, apri il menu dell'account. Sul sito web, apri «La tua pratica» e scorri fino in fondo. Poi scegli"
+          "sourceHash": "de69b20a731757b7150cb27ca707968d5fa107a5478c9495c91fcd385ec59161",
+          "text": "Apri «La tua pratica» sul sito"
         },
         "/commonQuestions/deletion/action": {
-          "sourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
-          "text": "Elimina l'account."
+          "sourceHash": "c73cff0958814f45fbee44fc7b1cc77ed4ae33640841e9e0bb815dc0fdbee9d1",
+          "text": "Accedi con lo stesso account che usi in Deep Breathing. In fondo alla pagina seleziona «Elimina account» e conferma la richiesta."
         },
         "/commonQuestions/deletion/afterAction": {
-          "sourceHash": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97",
-          "text": "Ti invieremo un link di conferma via email. Il tuo account e i dati della pratica sincronizzati saranno eliminati definitivamente solo dopo che avrai confermato l'eliminazione tramite quel link."
+          "sourceHash": "9acb5cf87a884001edc5bc23fd667633fc3d4f3fe0ebbaad20dd976a409b99d9",
+          "text": "Apri il link di conferma ricevuto via email. Solo allora elimineremo definitivamente il tuo account e le sessioni, le statistiche e le impostazioni sincronizzate. Le copie locali restano finché non cancelli i dati dell’app o del browser."
         },
         "/commonQuestions/data/question": {
           "sourceHash": "925edc61b511165e785699cb26e89c5c3b008eb2a6d96e0c2c2f2a05f6a3b57e",

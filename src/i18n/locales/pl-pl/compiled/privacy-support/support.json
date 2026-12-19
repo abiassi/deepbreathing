@@ -33,9 +33,9 @@
     },
     "deletion": {
       "question": "Jak usunąć swoje konto?",
-      "beforeAction": "W aplikacji otwórz menu konta. Na stronie otwórz swoją praktykę i przewiń w dół. Następnie wybierz",
-      "action": "Usuń konto.",
-      "afterAction": "Wyślemy ci e-mail z linkiem potwierdzającym. Twoje konto i zsynchronizowane dane dotyczące ćwiczeń zostaną trwale usunięte dopiero po potwierdzeniu użycia tego linku."
+      "beforeAction": "Otwórz swoje ćwiczenia w przeglądarce",
+      "action": "Zaloguj się na to samo konto co w Deep Breathing. Na dole strony wybierz „Usuń konto” i potwierdź prośbę.",
+      "afterAction": "Otwórz link potwierdzający wysłany e-mailem. Dopiero wtedy trwale usuniemy konto oraz zsynchronizowane sesje, statystyki i ustawienia. Lokalne kopie pozostaną do czasu wyczyszczenia danych aplikacji lub przeglądarki."
     },
     "data": {
       "question": "Czy moje dane dotyczące oddychania są udostępniane?",

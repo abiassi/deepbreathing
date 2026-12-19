@@ -31523,8 +31523,8 @@
             "sha256": "bef04e58c3f6e2505a8e57cac0bca3c7c700952a2a4032a879bafcd2e99c9bb6"
           },
           "/sections/collection/body": {
-            "text": "Guests can practice without giving us a name or email. The mobile app asks for analytics consent on first launch; before you allow it, it sends no analytics event and creates no analytics identifier. If you opt in, the app sends basic usage events such as session starts, ends, duration, breathing mode, and platform through our server to GA4 using a random per-install identifier. You can withdraw consent from the in-app Privacy control; withdrawal stops future analytics and removes that identifier. The app does not use the advertising identifier and does not request tracking permission.",
-            "sha256": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d"
+            "text": "Guests can practice without giving us a name or email. The Android app asks for analytics consent on first launch. Until you opt in, it sends no analytics event and creates no analytics identifier. If you opt in, the app sends basic usage events such as session starts, ends, duration, breathing mode, and platform through our server to GA4 using a random per-install identifier. You can withdraw consent from Account settings under Privacy choices. Withdrawal stops future analytics and removes that identifier. The app does not use the advertising identifier and does not request tracking permission.",
+            "sha256": "23a4e5638982040bf8c27815534e1bcc074264daece9a3336b4aaa56808b6cc5"
           },
           "/sections/accounts/title": {
             "text": "Optional accounts and sync",
@@ -31748,16 +31748,16 @@
             "sha256": "39c9658206ff45cf1d86a41957dafa63022309b2a3b041d5c3b02c47d05693b7"
           },
           "/commonQuestions/deletion/beforeAction": {
-            "text": "In the app, open your account menu. On the website, open Your practice and scroll to the bottom. Then choose",
-            "sha256": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6"
+            "text": "Open Your practice on the web",
+            "sha256": "de69b20a731757b7150cb27ca707968d5fa107a5478c9495c91fcd385ec59161"
           },
           "/commonQuestions/deletion/action": {
-            "text": "Delete account.",
-            "sha256": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe"
+            "text": "Sign in with the same account you use in Deep Breathing. Scroll to the bottom, select “Delete account” and confirm the request.",
+            "sha256": "c73cff0958814f45fbee44fc7b1cc77ed4ae33640841e9e0bb815dc0fdbee9d1"
           },
           "/commonQuestions/deletion/afterAction": {
-            "text": "We email you a confirmation link. Your account and synced practice data are permanently deleted only after you confirm using that link.",
-            "sha256": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97"
+            "text": "Follow the confirmation link we email you. Only then do we permanently delete your account, synced sessions, statistics and settings. Local copies remain until you clear app or browser data.",
+            "sha256": "9acb5cf87a884001edc5bc23fd667633fc3d4f3fe0ebbaad20dd976a409b99d9"
           },
           "/commonQuestions/data/question": {
             "text": "Is my breathing data shared?",

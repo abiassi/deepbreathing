@@ -62,6 +62,7 @@ export function SupportPage({
           renderContext.linkMode,
         )
       : path;
+  const { deletion } = content.commonQuestions;
   const wordGap = renderContext?.locale === "ja-JP" ? "" : " ";
   const homeUrl = renderContext
     ? new URL(href("/"), siteUrl).toString()
@@ -100,6 +101,24 @@ export function SupportPage({
       </header>
 
       <section className="mt-10 space-y-6 text-muted-foreground">
+        <section
+          id="account-deletion"
+          className="glow-card scroll-mt-24 rounded-[32px] border border-border bg-card p-6"
+        >
+          <h2 className="text-2xl font-semibold text-card-foreground">
+            {deletion.question}
+          </h2>
+          <ol className="mt-4 list-decimal space-y-3 pl-5">
+            <li>
+              <Link href={href("/stats")} className="font-semibold text-primary underline">
+                {deletion.beforeAction}
+              </Link>
+            </li>
+            <li>{deletion.action}</li>
+            <li>{deletion.afterAction}</li>
+          </ol>
+        </section>
+
         <div className="glow-card rounded-[32px] border border-border bg-card p-6">
           <h2 className="text-2xl font-semibold text-card-foreground">
             {content.contact.title}
@@ -142,17 +161,9 @@ export function SupportPage({
               </p>
               <p className="mt-1">{content.commonQuestions.account.answer}</p>
             </div>
-            <div>
-              <p className="font-semibold text-card-foreground">
-                {content.commonQuestions.deletion.question}
-              </p>
-              <p className="mt-1">
-                {content.commonQuestions.deletion.beforeAction}
-                {wordGap}&ldquo;{content.commonQuestions.deletion.action}&rdquo;
-                {wordGap}
-                {content.commonQuestions.deletion.afterAction}
-              </p>
-            </div>
+            <a href="#account-deletion" className="block font-semibold text-primary hover:underline">
+              {deletion.question}
+            </a>
             <div>
               <p className="font-semibold text-card-foreground">
                 {content.commonQuestions.data.question}

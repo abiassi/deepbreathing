@@ -33,9 +33,9 @@
     },
     "deletion": {
       "question": "Come elimino il mio account?",
-      "beforeAction": "Nell'app, apri il menu dell'account. Sul sito web, apri «La tua pratica» e scorri fino in fondo. Poi scegli",
-      "action": "Elimina l'account.",
-      "afterAction": "Ti invieremo un link di conferma via email. Il tuo account e i dati della pratica sincronizzati saranno eliminati definitivamente solo dopo che avrai confermato l'eliminazione tramite quel link."
+      "beforeAction": "Apri «La tua pratica» sul sito",
+      "action": "Accedi con lo stesso account che usi in Deep Breathing. In fondo alla pagina seleziona «Elimina account» e conferma la richiesta.",
+      "afterAction": "Apri il link di conferma ricevuto via email. Solo allora elimineremo definitivamente il tuo account e le sessioni, le statistiche e le impostazioni sincronizzate. Le copie locali restano finché non cancelli i dati dell’app o del browser."
     },
     "data": {
       "question": "I miei dati sulla respirazione vengono condivisi?",

@@ -24,7 +24,7 @@
       "title": "Cuentas opcionales y sincronización"
     },
     "collection": {
-      "body": "Los invitados pueden practicar sin facilitarnos un nombre ni un correo electrónico. La app móvil solicita el consentimiento para análisis en el primer inicio; antes de que lo permitas, no envía eventos de análisis ni crea un identificador de análisis. Si aceptas, la app envía eventos básicos de uso, como el inicio, el final y la duración de las sesiones, el modo de respiración y la plataforma, a GA4 a través de nuestro servidor usando un identificador aleatorio por instalación. Puedes retirar el consentimiento desde la opción Privacidad de la app; al hacerlo, se detienen los análisis futuros y se elimina el identificador. No usa el identificador de publicidad ni solicita permiso de seguimiento.",
+      "body": "Los invitados pueden practicar sin facilitarnos un nombre ni un correo electrónico. La app para Android solicita el consentimiento para análisis en el primer inicio; antes de que lo permitas, no envía eventos de análisis ni crea un identificador de análisis. Si aceptas, la app envía eventos básicos de uso, como el inicio, el final y la duración de las sesiones, el modo de respiración y la plataforma, a GA4 a través de nuestro servidor usando un identificador aleatorio por instalación. Puedes retirar el consentimiento desde Cuenta, en Opciones de privacidad; al hacerlo, se detienen los análisis futuros y se elimina el identificador. No usa el identificador de publicidad ni solicita permiso de seguimiento.",
       "title": "Qué datos recopilamos"
     },
     "contact": {

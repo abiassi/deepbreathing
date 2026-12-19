@@ -20,9 +20,9 @@
       "question": "Meus dados de respiração são compartilhados?"
     },
     "deletion": {
-      "action": "Excluir conta.",
-      "afterAction": "Enviamos um link de confirmação por e-mail. Sua conta e os dados de prática sincronizados só são excluídos permanentemente depois que você confirma a exclusão por esse link.",
-      "beforeAction": "No app, abra o menu da sua conta. No site, abra “Sua prática” e role até o final. Depois escolha",
+      "action": "Entre com a mesma conta que usa no Deep Breathing. No fim da página, selecione “Excluir conta” e confirme a solicitação.",
+      "afterAction": "Acesse o link de confirmação enviado por e-mail. Só então excluímos permanentemente sua conta e as sessões, estatísticas e configurações sincronizadas. As cópias locais permanecem até você limpar os dados do app ou do navegador.",
+      "beforeAction": "Abrir “Sua prática” no site",
       "question": "Como excluo minha conta?"
     },
     "medical": {

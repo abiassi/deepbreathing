@@ -129,3 +129,17 @@ test("homepage SSR HTML links to /languages as a discoverable crawl entry", NEED
     'homepage should expose a visible <a href="/languages"> link for crawlers',
   );
 });
+
+test("every locale exposes Android privacy and a web account deletion path", NEEDS_BUILD, () => {
+  for (const prefix of ["", ...LOCALE_PREFIXES]) {
+    const dir = path.join(ROOT, ".next/server/app", prefix);
+    const privacy = fs.readFileSync(path.join(dir, "privacy.html"), "utf8");
+    const support = fs.readFileSync(path.join(dir, "support.html"), "utf8");
+    const section = support.match(/<section[^>]*id="account-deletion"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert.ok(section, `Missing deletion instructions on ${prefix}/support`);
+    assert.ok(support.includes('href="#account-deletion"'), `Missing jump link on ${prefix}/support`);
+    assert.ok(section.includes(`href="${prefix}/stats"`), `Wrong deletion link on ${prefix}/support`);
+    assert.equal((section.match(/<li>/g) ?? []).length, 3);
+    assert.ok(privacy.match(/<main.*?<\/main>/s)?.[0].includes("Android"), `Missing Android disclosure on ${prefix}/privacy`);
+  }
+});

@@ -33,9 +33,9 @@
     },
     "deletion": {
       "question": "How do I delete my account?",
-      "beforeAction": "In the app, open your account menu. On the website, open Your practice and scroll to the bottom. Then choose",
-      "action": "Delete account.",
-      "afterAction": "We email you a confirmation link. Your account and synced practice data are permanently deleted only after you confirm using that link."
+      "beforeAction": "Open Your practice on the web",
+      "action": "Sign in with the same account you use in Deep Breathing. Scroll to the bottom, select “Delete account” and confirm the request.",
+      "afterAction": "Follow the confirmation link we email you. Only then do we permanently delete your account, synced sessions, statistics and settings. Local copies remain until you clear app or browser data."
     },
     "data": {
       "question": "Is my breathing data shared?",

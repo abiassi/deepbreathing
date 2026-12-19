@@ -83,6 +83,9 @@ jobs:
       - name: Compile the production web and API surface
         run: pnpm exec next build
 
+      - name: Check prerendered pages in every locale
+        run: pnpm run test:post-build
+
       - name: Check every linked OG image is prerendered
         run: pnpm run check:og-registry
 
@@ -111,3 +114,62 @@ jobs:
 
       - name: Validate App Store localization metadata
         run: pnpm run check:appstore-l10n
+
+  android:
+    name: Android release configuration and manifest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Android app and EAS profiles
+        run: node --test --test-name-pattern=Android scripts/tests/mobile-and-repo-invariants.test.mjs
+
+      - name: Generate clean Android project without signing
+        working-directory: apps/mobile
+        run: pnpm exec expo prebuild --clean --platform android --no-install
+
+      - name: Check generated permissions and playback service
+        working-directory: apps/mobile
+        run: |
+          python3 - <<'PYTHON'
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("android/app/src/main/AndroidManifest.xml")
+          android = "{http://schemas.android.com/apk/res/android}"
+          tools = "{http://schemas.android.com/tools}"
+          active, removed = set(), set()
+          for entry in root.findall("uses-permission"):
+              target = removed if entry.get(tools + "node") == "remove" else active
+              target.add(entry.attrib[android + "name"])
+
+          required = {"android.permission." + name for name in (
+              "INTERNET", "VIBRATE", "WAKE_LOCK", "FOREGROUND_SERVICE",
+              "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          )}
+          blocked = {"android.permission." + name for name in (
+              "RECORD_AUDIO", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "SYSTEM_ALERT_WINDOW",
+          )}
+          if required - active or required & removed:
+              raise SystemExit(f"Missing or removed permissions: {required - active | required & removed}")
+          if blocked - removed or blocked & active:
+              raise SystemExit(f"Unblocked permissions: {blocked - removed | blocked & active}")
+          if not any("mediaPlayback" in service.get(android + "foregroundServiceType", "").split("|")
+                     for service in root.findall("application/service")):
+              raise SystemExit("Missing media playback foreground service")
+          PYTHON

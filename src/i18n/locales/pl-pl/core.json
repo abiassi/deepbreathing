@@ -2299,8 +2299,8 @@
           "text": "Co zbieramy"
         },
         "/sections/collection/body": {
-          "sourceHash": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d",
-          "text": "Goście mogą ćwiczyć bez podawania nam imienia i nazwiska ani adresu e-mail. Aplikacja mobilna prosi o zgodę analityczną przy pierwszym uruchomieniu; zanim na to zezwolisz, nie wysyła żadnego zdarzenia analitycznego i nie tworzy identyfikatora analitycznego. Jeśli się zgodzisz, aplikacja będzie wysyłać podstawowe zdarzenia użytkowania, takie jak rozpoczęcie i zakończenie sesji, czas trwania, tryb oddychania i platforma, przez nasz serwer do GA4, korzystając z losowego identyfikatora instalacji. Możesz wycofać zgodę w ramach kontroli prywatności w aplikacji; wycofanie zatrzymuje przyszłe analizy i usuwa ten identyfikator. Aplikacja nie korzysta z identyfikatora reklamowego i nie prosi o pozwolenie na śledzenie."
+          "sourceHash": "23a4e5638982040bf8c27815534e1bcc074264daece9a3336b4aaa56808b6cc5",
+          "text": "Goście mogą ćwiczyć bez podawania nam imienia i nazwiska ani adresu e-mail. Aplikacja na Androida prosi o zgodę analityczną przy pierwszym uruchomieniu; zanim na to zezwolisz, nie wysyła żadnego zdarzenia analitycznego i nie tworzy identyfikatora analitycznego. Jeśli się zgodzisz, aplikacja będzie wysyłać podstawowe zdarzenia użytkowania, takie jak rozpoczęcie i zakończenie sesji, czas trwania, tryb oddychania i platforma, przez nasz serwer do GA4, korzystając z losowego identyfikatora instalacji. Możesz wycofać zgodę w sekcji Konto, wybierając Opcje prywatności; wycofanie zatrzymuje przyszłe analizy i usuwa ten identyfikator. Aplikacja nie korzysta z identyfikatora reklamowego i nie prosi o pozwolenie na śledzenie."
         },
         "/sections/accounts/title": {
           "sourceHash": "6bd79b7e7d961a1463b5910e47cb973daa1d7a5fe67fcb3deef83298ae15d421",
@@ -2457,16 +2457,16 @@
           "text": "Jak usunąć swoje konto?"
         },
         "/commonQuestions/deletion/beforeAction": {
-          "sourceHash": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6",
-          "text": "W aplikacji otwórz menu konta. Na stronie otwórz swoją praktykę i przewiń w dół. Następnie wybierz"
+          "sourceHash": "de69b20a731757b7150cb27ca707968d5fa107a5478c9495c91fcd385ec59161",
+          "text": "Otwórz swoje ćwiczenia w przeglądarce"
         },
         "/commonQuestions/deletion/action": {
-          "sourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
-          "text": "Usuń konto."
+          "sourceHash": "c73cff0958814f45fbee44fc7b1cc77ed4ae33640841e9e0bb815dc0fdbee9d1",
+          "text": "Zaloguj się na to samo konto co w Deep Breathing. Na dole strony wybierz „Usuń konto” i potwierdź prośbę."
         },
         "/commonQuestions/deletion/afterAction": {
-          "sourceHash": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97",
-          "text": "Wyślemy ci e-mail z linkiem potwierdzającym. Twoje konto i zsynchronizowane dane dotyczące ćwiczeń zostaną trwale usunięte dopiero po potwierdzeniu użycia tego linku."
+          "sourceHash": "9acb5cf87a884001edc5bc23fd667633fc3d4f3fe0ebbaad20dd976a409b99d9",
+          "text": "Otwórz link potwierdzający wysłany e-mailem. Dopiero wtedy trwale usuniemy konto oraz zsynchronizowane sesje, statystyki i ustawienia. Lokalne kopie pozostaną do czasu wyczyszczenia danych aplikacji lub przeglądarki."
         },
         "/commonQuestions/data/question": {
           "sourceHash": "925edc61b511165e785699cb26e89c5c3b008eb2a6d96e0c2c2f2a05f6a3b57e",

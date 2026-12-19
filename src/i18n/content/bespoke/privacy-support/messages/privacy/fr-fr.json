@@ -24,7 +24,7 @@
       "title": "Comptes facultatifs et synchronisation"
     },
     "collection": {
-      "body": "Les utilisateurs peuvent pratiquer sans nous communiquer de nom ni d'adresse e-mail. L'application mobile demande votre consentement aux analyses lors du premier lancement ; avant votre accord, elle n'envoie aucun événement d'analyse et ne crée aucun identifiant d'analyse. Si vous acceptez, l'application envoie à GA4, via notre serveur, des événements d'utilisation de base tels que le début, la fin et la durée des séances, le mode de respiration et la plateforme, avec un identifiant aléatoire propre à chaque installation. Vous pouvez retirer votre consentement dans l'option Confidentialité de l'application ; les analyses futures sont alors interrompues et l'identifiant supprimé. Elle n'utilise pas l'identifiant publicitaire et ne demande pas l'autorisation de suivi.",
+      "body": "Les utilisateurs peuvent pratiquer sans nous communiquer de nom ni d'adresse e-mail. L'application Android demande votre consentement aux analyses lors du premier lancement ; avant votre accord, elle n'envoie aucun événement d'analyse et ne crée aucun identifiant d'analyse. Si vous acceptez, l'application envoie à GA4, via notre serveur, des événements d'utilisation de base tels que le début, la fin et la durée des séances, le mode de respiration et la plateforme, avec un identifiant aléatoire propre à chaque installation. Vous pouvez retirer votre consentement dans Compte, sous Choix de confidentialité ; les analyses futures sont alors interrompues et l'identifiant supprimé. Elle n'utilise pas l'identifiant publicitaire et ne demande pas l'autorisation de suivi.",
       "title": "Données collectées"
     },
     "contact": {
