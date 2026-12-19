@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { BreathingPhase } from '../types';
+import { useReducedMotion } from './useReducedMotion';
 
 export interface ParticleTuning {
   density?: number;
@@ -136,6 +137,7 @@ class Particle {
 }
 
 const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultiplier, tuning }) => {
+  const reducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
 
@@ -202,15 +204,6 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     const initialRgb = parseHexColor(colorRef.current) ?? DEFAULT_PARTICLE_RGB;
     const displayedColor: RgbColor = { ...initialRgb };
 
-    const reducedMotionQuery = typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)')
-      : null;
-    let prefersReducedMotion = reducedMotionQuery?.matches ?? false;
-    const handleReducedMotionChange = (event: MediaQueryListEvent) => {
-      prefersReducedMotion = event.matches;
-    };
-    reducedMotionQuery?.addEventListener('change', handleReducedMotionChange);
-
     const applySize = () => {
       const rect = canvas.getBoundingClientRect();
       displayWidth = rect.width || window.innerWidth;
@@ -256,24 +249,18 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       const targetRgb = parseHexColor(currentColor);
       let frameColor = currentColor;
       if (targetRgb) {
-        if (prefersReducedMotion) {
+        const blend = 1 - Math.exp(-deltaSeconds * 9);
+        displayedColor.r += (targetRgb.r - displayedColor.r) * blend;
+        displayedColor.g += (targetRgb.g - displayedColor.g) * blend;
+        displayedColor.b += (targetRgb.b - displayedColor.b) * blend;
+        if (
+          Math.abs(targetRgb.r - displayedColor.r) < 0.25 &&
+          Math.abs(targetRgb.g - displayedColor.g) < 0.25 &&
+          Math.abs(targetRgb.b - displayedColor.b) < 0.25
+        ) {
           displayedColor.r = targetRgb.r;
           displayedColor.g = targetRgb.g;
           displayedColor.b = targetRgb.b;
-        } else {
-          const blend = 1 - Math.exp(-deltaSeconds * 9);
-          displayedColor.r += (targetRgb.r - displayedColor.r) * blend;
-          displayedColor.g += (targetRgb.g - displayedColor.g) * blend;
-          displayedColor.b += (targetRgb.b - displayedColor.b) * blend;
-          if (
-            Math.abs(targetRgb.r - displayedColor.r) < 0.25 &&
-            Math.abs(targetRgb.g - displayedColor.g) < 0.25 &&
-            Math.abs(targetRgb.b - displayedColor.b) < 0.25
-          ) {
-            displayedColor.r = targetRgb.r;
-            displayedColor.g = targetRgb.g;
-            displayedColor.b = targetRgb.b;
-          }
         }
         frameColor = formatHexColor(displayedColor);
       }
@@ -338,10 +325,11 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     return () => {
       if (resizeTimeout !== undefined) clearTimeout(resizeTimeout);
       window.removeEventListener('resize', handleResize);
-      reducedMotionQuery?.removeEventListener('change', handleReducedMotionChange);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [reducedMotion]);
+
+  if (reducedMotion) return null;
 
   return (
     <canvas
