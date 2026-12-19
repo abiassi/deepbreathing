@@ -1,3 +1,4 @@
+import { metrics, palette } from '../components/mobile-theme';
 import { useEffect, useState } from 'react';
 import {
   AccessibilityInfo,
@@ -121,7 +122,7 @@ export default function AuthActions({ theme, onAuthenticated }: Props) {
                 ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
                 : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
             }
-            cornerRadius={13}
+            cornerRadius={metrics.buttonRadius}
             style={styles.appleButton}
             onPress={continueWithApple}
             accessible
@@ -149,12 +150,12 @@ export default function AuthActions({ theme, onAuthenticated }: Props) {
         accessibilityState={{ disabled: pending !== null, busy: pending === 'google' }}
         style={({ pressed }) => [
           styles.googleButton,
-          { borderColor: dark ? '#5a4538' : '#d8c0ad' },
+          { borderColor: palette[theme].border, backgroundColor: palette[theme].card },
           pressed && styles.pressed,
         ]}
       >
         {pending === 'google' ? (
-          <ActivityIndicator color={dark ? '#f1dfce' : '#422a1c'} accessibilityLabel={tShell('signing_in_google')} />
+          <ActivityIndicator color={palette[theme].text} accessibilityLabel={tShell('signing_in_google')} />
         ) : (
           <>
             <Image
@@ -164,14 +165,14 @@ export default function AuthActions({ theme, onAuthenticated }: Props) {
               accessible={false}
               alt=""
             />
-            <Text style={[styles.googleLabel, { color: dark ? '#f1dfce' : '#422a1c' }]}>
+            <Text style={[styles.googleLabel, { color: palette[theme].text }]}>
               {tShell('continue_with_google')}
             </Text>
           </>
         )}
       </Pressable>
       {pendingLabel ? (
-        <Text style={[styles.status, { color: dark ? '#b9957c' : '#8e6b53' }]} accessibilityLanguage={bcp47} accessibilityRole="alert" accessibilityLiveRegion="polite">
+        <Text style={[styles.status, { color: palette[theme].subtle }]} accessibilityLanguage={bcp47} accessibilityRole="alert" accessibilityLiveRegion="polite">
           {pendingLabel}
         </Text>
       ) : null}
@@ -182,16 +183,16 @@ export default function AuthActions({ theme, onAuthenticated }: Props) {
 
 const styles = StyleSheet.create({
   stack: { gap: 10, width: '100%' },
-  buttonFrame: { height: 50, position: 'relative' },
-  appleButton: { width: '100%', height: 50 },
+  buttonFrame: { height: metrics.actionHeight, position: 'relative' },
+  appleButton: { width: '100%', height: metrics.actionHeight },
   spinnerOverlay: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   googleButton: {
-    height: 50,
-    borderRadius: 13,
+    height: metrics.actionHeight,
+    borderRadius: metrics.buttonRadius,
     borderWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
     alignItems: 'center',

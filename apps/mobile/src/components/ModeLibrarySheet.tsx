@@ -1,3 +1,5 @@
+import { sheetMaterial } from './SheetSurface';
+import { metrics, palette } from './mobile-theme';
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import {
   type ViewInstance,
@@ -15,7 +17,6 @@ import BottomSheet, {
   BottomSheetScrollView,
   useScrollEventsHandlersDefault,
   type BottomSheetBackdropProps,
-  type BottomSheetBackgroundProps,
   type BottomSheetHandleProps,
 } from '@gorhom/bottom-sheet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -52,12 +53,8 @@ interface Props {
 }
 
 const ROW_HEIGHT = 62;
-const HANDLE_HEIGHT = 24;
-const DRAWER_LABEL_HEIGHT = 44;
-
-function ModeLibraryBackground({ pointerEvents, style }: BottomSheetBackgroundProps) {
-  return <View pointerEvents={pointerEvents} style={[style, styles.sheetBackground]} aria-hidden />;
-}
+const HANDLE_HEIGHT = metrics.handleHeight;
+const DRAWER_LABEL_HEIGHT = metrics.target;
 
 function relativeLuminance(hex: string) {
   const channels = hex.slice(1).match(/../g)?.map((value) => Number.parseInt(value, 16) / 255);
@@ -104,7 +101,7 @@ export default function ModeLibrarySheet({
   const drawerLabelRef = useRef<ViewInstance>(null);
   const prevHiddenRef = useRef(hidden);
   const [sheetIndex, setSheetIndex] = useState(0);
-  const collapsedHeight = HANDLE_HEIGHT + DRAWER_LABEL_HEIGHT + insets.bottom;
+  const collapsedHeight = HANDLE_HEIGHT + Math.max(DRAWER_LABEL_HEIGHT, labelHeight) + insets.bottom;
   const expandedHeight = Math.max(
     collapsedHeight + 1,
     Math.min(HANDLE_HEIGHT + labelHeight + rowsHeight + insets.bottom, windowHeight * 0.85),
@@ -136,13 +133,7 @@ export default function ModeLibrarySheet({
     [collapsedHeight, expandedHeight],
   );
 
-  const light = theme === 'light';
-  const bg = light ? '#fdf8f2' : '#221711';
-  const text = light ? '#5c3d1e' : '#e8d5b7';
-  const subtle = light ? '#79512f' : '#c7a188';
-  const border = light ? '#e8d5b7' : '#3a2a1a';
-  const rowSep = light ? '#e8d5b7cc' : '#3a2a1a99';
-  const handleColor = light ? '#c4a882' : '#5a4030';
+  const { surface: bg, text, subtle, border: rowSep } = palette[theme];
   const contentHidden = !launchRevealed || hidden || sheetIndex < 0;
   const rowsHidden = contentHidden || sheetIndex !== 1;
 
@@ -240,7 +231,7 @@ export default function ModeLibrarySheet({
   return (
     <Animated.View
       pointerEvents={launchRevealed && !hidden ? 'box-none' : 'none'}
-      style={[StyleSheet.absoluteFill, styles.sheetContainer, !rowsHidden && styles.expandedContainer, launchOpacityStyle]}
+      style={[StyleSheet.absoluteFill, styles.sheetContainer, !rowsHidden && styles.expandedContainer, launchOpacityStyle, hidden && styles.hidden]}
     >
       <BottomSheet
         ref={sheetRef}
@@ -252,15 +243,13 @@ export default function ModeLibrarySheet({
         enableContentPanningGesture
         enableHandlePanningGesture
         backdropComponent={renderBackdrop}
-        backgroundComponent={ModeLibraryBackground}
+        {...sheetMaterial(theme)}
         handleComponent={renderHandle}
         onAnimate={(_fromIndex, toIndex) => setSheetIndex(toIndex)}
         onChange={setSheetIndex}
         accessible={false}
         accessibilityRole={null}
         accessibilityLabel={null}
-        backgroundStyle={{ backgroundColor: bg, borderColor: border, borderWidth: StyleSheet.hairlineWidth }}
-        handleIndicatorStyle={{ backgroundColor: handleColor, width: 42 }}
         style={styles.sheet}
       >
         <View
@@ -281,9 +270,9 @@ export default function ModeLibrarySheet({
           }}
           style={[styles.drawerLabel, sheetIndex === 1
             ? { minHeight: DRAWER_LABEL_HEIGHT }
-            : { height: DRAWER_LABEL_HEIGHT + insets.bottom }]}
+            : { paddingBottom: insets.bottom, minHeight: DRAWER_LABEL_HEIGHT + insets.bottom }]}
           onLayout={(event) => {
-            if (sheetIndex === 1) setLabelHeight(event.nativeEvent.layout.height);
+            setLabelHeight(event.nativeEvent.layout.height - (sheetIndex === 1 ? 0 : insets.bottom));
           }}
           accessibilityRole="button"
           accessibilityLanguage={bcp47}
@@ -356,23 +345,23 @@ export default function ModeLibrarySheet({
 }
 
 const styles = StyleSheet.create({
+  hidden: { display: 'none' },
   sheetContainer: { zIndex: 90 },
   expandedContainer: { zIndex: 99 },
   sheet: { zIndex: 90 },
-  sheetBackground: { borderRadius: 15 },
-  rowList: { paddingHorizontal: 20 },
+  rowList: { paddingHorizontal: metrics.gutter },
   scrollContainer: { flex: 1 },
   fade: { position: 'absolute', left: 0, right: 0, height: 24 },
   topFade: { top: 0 },
   bottomFade: { bottom: 0 },
   drawerLabel: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  drawerLabelText: { fontSize: 11, fontWeight: '600', letterSpacing: 0.5 },
+  drawerLabelText: { fontSize: metrics.labelSize, fontWeight: '600', letterSpacing: 0.5 },
   row: { minHeight: ROW_HEIGHT, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10 },
   pressed: { opacity: 0.62 },
   dot: { width: 12, height: 12, borderRadius: 6 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   rowText: { flex: 1 },
-  modeName: { flex: 1, fontSize: 15, fontWeight: '600' },
-  modeDetail: { fontSize: 12, marginTop: 2, marginLeft: 26 },
+  modeName: { flex: 1, fontSize: metrics.bodySize, fontWeight: '600' },
+  modeDetail: { fontSize: metrics.labelSize, marginTop: 3, marginLeft: 26 },
   check: { fontSize: 16, fontWeight: '700' },
 });

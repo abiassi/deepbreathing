@@ -1,3 +1,5 @@
+import { SheetSurface } from './SheetSurface';
+import { metrics, palette } from './mobile-theme';
 import { useCallback, useEffect, useMemo } from 'react';
 import {
   Animated,
@@ -43,11 +45,7 @@ export default function CompletionSummary({
   const opacity = useAnimatedValue(0);
   const translateY = useAnimatedValue(isAuthenticated ? -18 : 16);
   const insets = useSafeAreaInsets();
-  const dark = theme === 'dark';
-  const bg = dark ? '#2b1b15' : '#fff7ef';
-  const text = dark ? '#f5dfcc' : '#452b1d';
-  const subtle = dark ? '#bf9b82' : '#8e6b53';
-  const border = dark ? '#654638' : '#e5cbb7';
+  const { surface: bg, text, subtle, border } = palette[theme];
   const mode = Object.values(ModeName).find((name) => name === data.sessionMode);
   const modeColor = mode ? BREATHING_PATTERNS[mode].color : '#e36c4c';
   const bannerCheckColor = (() => {
@@ -180,7 +178,8 @@ export default function CompletionSummary({
         alwaysBounceVertical
         accessible={false}
       >
-        <Animated.View style={[styles.receipt, { backgroundColor: bg, borderColor: border, transform: [{ translateY }] }]}>
+        <Animated.View style={[styles.receipt, { transform: [{ translateY }] }]}>
+          <SheetSurface theme={theme} />
           <Pressable
             style={styles.receiptClose}
             onPress={dismiss}
@@ -192,7 +191,7 @@ export default function CompletionSummary({
           >
             <Text style={[styles.dismissX, { color: subtle }]} accessible={false}>×</Text>
           </Pressable>
-          <View style={[styles.sessionCard, { borderColor: border }]}>
+          <View style={[styles.sessionCard, { borderColor: border, backgroundColor: palette[theme].card }]}>
             <View style={[styles.progressRing, { borderColor: modeColor }]} accessible={false}>
               <SymbolView name={{ ios: 'waveform.path.ecg', android: 'ecg' }} tintColor={modeColor} size={20} />
             </View>
@@ -224,20 +223,14 @@ const styles = StyleSheet.create({
   receiptScroll: { flex: 1, width: '100%' },
   receiptScrollContent: { flexGrow: 1, justifyContent: 'flex-end', width: '100%' },
   receipt: {
-    borderRadius: 30,
-    borderWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: 24,
+    paddingHorizontal: metrics.gutter,
     paddingTop: 50,
     paddingBottom: 22,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.24,
-    shadowRadius: 30,
   },
   receiptClose: { position: 'absolute', top: 8, right: 8, zIndex: 2, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dismissX: { fontSize: 29, lineHeight: 32, paddingHorizontal: 5 },
-  sessionCard: { width: '100%', minHeight: 74, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center' },
+  sessionCard: { width: '100%', minHeight: 74, borderRadius: metrics.cardRadius, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center' },
   progressRing: { width: 46, height: 46, borderRadius: 23, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   sessionCopy: { flex: 1, minWidth: 0, marginLeft: 13 },
   eyebrow: { fontSize: 10, letterSpacing: 1.2, fontWeight: '800', textTransform: 'uppercase' },

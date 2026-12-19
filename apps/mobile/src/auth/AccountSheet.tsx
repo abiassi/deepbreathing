@@ -1,3 +1,5 @@
+import { sheetMaterial } from '../components/SheetSurface';
+import { metrics, palette } from '../components/mobile-theme';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type TextInstance,
@@ -17,7 +19,6 @@ import BottomSheet, {
   BottomSheetHandle,
   BottomSheetScrollView,
   type BottomSheetBackdropProps,
-  type BottomSheetBackgroundProps,
   type BottomSheetHandleProps,
 } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
@@ -49,10 +50,7 @@ interface Props {
   user: AccountUser | null;
   practice: AccountPracticeSummary | null;
   onClose: () => void;
-}
-
-function AccountSheetBackground({ pointerEvents, style }: BottomSheetBackgroundProps) {
-  return <View pointerEvents={pointerEvents} style={[style, styles.sheetBackground]} aria-hidden />;
+  onPrivacyChoices?: () => void;
 }
 
 function dateKey(date: Date) {
@@ -71,7 +69,7 @@ function recentDays(count: number) {
   });
 }
 
-export default function AccountSheet({ open, theme, user, practice, onClose }: Props) {
+export default function AccountSheet({ open, theme, user, practice, onClose, onPrivacyChoices }: Props) {
   const sheetRef = useRef<BottomSheet>(null);
   const titleRef = useRef<TextInstance>(null);
   const insets = useSafeAreaInsets();
@@ -80,12 +78,7 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
   const [sheetIndex, setSheetIndex] = useState(-1);
   const [pendingAction, setPendingAction] = useState<'signOut' | 'delete' | null>(null);
   const dark = theme === 'dark';
-  const background = dark ? '#251813' : '#fff9f3';
-  const card = dark ? '#302019' : '#fffdf9';
-  const text = dark ? '#f2dfce' : '#422a1c';
-  const subtle = dark ? '#b9957c' : '#8e6b53';
-  const border = dark ? '#5a4134' : '#e2c9b6';
-  const accent = dark ? '#0d9488' : '#0b756d';
+  const { card, text, subtle, border, accent } = palette[theme];
   const snapPoints = useMemo(() => user ? ['68%', '92%'] : ['58%', '88%'], [user]);
   const days = useMemo(() => recentDays(28), []);
   const activeDays = useMemo(() => new Set(practice?.activeDays ?? []), [practice?.activeDays]);
@@ -223,7 +216,7 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
       enableContentPanningGesture
       enableHandlePanningGesture
       backdropComponent={open ? renderBackdrop : undefined}
-      backgroundComponent={AccountSheetBackground}
+      {...sheetMaterial(theme)}
       handleComponent={renderHandle}
       onChange={setSheetIndex}
       onClose={onClose}
@@ -231,8 +224,6 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
       accessibilityRole={null}
       accessibilityLabel={null}
       style={styles.sheet}
-      backgroundStyle={{ backgroundColor: background, borderColor: border, borderWidth: StyleSheet.hairlineWidth }}
-      handleIndicatorStyle={{ backgroundColor: dark ? '#745746' : '#c9aa94', width: 42 }}
     >
       <View
         style={styles.accessibilityContainer}
@@ -383,6 +374,17 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
             </View>
           )}
           <View style={styles.privacyFooter}>
+            {onPrivacyChoices && (
+              <Pressable
+                style={styles.privacyLinkButton}
+                onPress={onPrivacyChoices}
+                accessibilityRole="button"
+                accessibilityLanguage={bcp47}
+                accessibilityLabel={tShell('privacy_choices_open')}
+              >
+                <Text style={[styles.privacyLink, { color: accent }]}>{tShell('privacy_choices')}</Text>
+              </Pressable>
+            )}
             <Pressable
               style={styles.privacyLinkButton}
               onPress={() => void Linking.openURL(privacyPolicyUrl(Platform.OS))}
@@ -402,9 +404,8 @@ export default function AccountSheet({ open, theme, user, practice, onClose }: P
 
 const styles = StyleSheet.create({
   sheet: { zIndex: 100 },
-  sheetBackground: { borderRadius: 15 },
   accessibilityContainer: { flex: 1 },
-  content: { paddingHorizontal: 24, paddingTop: 8 },
+  content: { paddingHorizontal: metrics.gutter, paddingTop: 8 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 },
   headerCopy: { flex: 1, minWidth: 0 },
   eyebrow: { fontSize: 11, letterSpacing: 2.2, fontWeight: '700', textTransform: 'uppercase' },
@@ -412,37 +413,37 @@ const styles = StyleSheet.create({
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginTop: -6, marginRight: -8 },
   closeText: { fontSize: 32, lineHeight: 34 },
   guestBody: { paddingTop: 28, gap: 22 },
-  bodyCopy: { fontSize: 16, lineHeight: 24 },
-  privacy: { fontSize: 13, textAlign: 'center', paddingTop: 2 },
-  privacyFooter: { alignItems: 'center', paddingTop: 4, paddingBottom: 4 },
+  bodyCopy: { fontSize: metrics.bodySize, lineHeight: 24 },
+  privacy: { fontSize: metrics.labelSize, textAlign: 'center', paddingTop: 2 },
+  privacyFooter: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 20, alignItems: 'center', paddingTop: 4, paddingBottom: 4 },
   privacyLinkButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  privacyLink: { fontSize: 13, fontWeight: '600', textDecorationLine: 'underline' },
+  privacyLink: { fontSize: metrics.labelSize, fontWeight: '600', textDecorationLine: 'underline' },
   accountBody: { paddingTop: 22, gap: 14 },
-  identity: { padding: 14, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 13 },
+  identity: { padding: 14, borderRadius: metrics.cardRadius, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 13 },
   avatar: { width: 54, height: 54, borderRadius: 27 },
   identityCopy: { flex: 1, minWidth: 0 },
   accountName: { fontSize: 17, fontWeight: '700' },
-  email: { fontSize: 13, marginTop: 2 },
+  email: { fontSize: metrics.labelSize, marginTop: 2 },
   syncing: { fontSize: 12, marginTop: 7 },
   statsRow: { flexDirection: 'row', gap: 9 },
   stat: { flex: 1, minHeight: 82, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
   statValue: { fontSize: 24, fontWeight: '700', fontVariant: ['tabular-nums'] },
   statLabel: { fontSize: 10, marginTop: 4, paddingHorizontal: 4, textAlign: 'center', textTransform: 'uppercase', letterSpacing: 0.7 },
-  gardenCard: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, padding: 16 },
+  gardenCard: { borderRadius: metrics.cardRadius, borderWidth: StyleSheet.hairlineWidth, padding: 16 },
   sectionHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
-  sectionTitle: { fontSize: 16, fontWeight: '700' },
+  sectionTitle: { fontSize: metrics.bodySize, fontWeight: '700' },
   sectionMeta: { fontSize: 11 },
   garden: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingTop: 16 },
   gardenDay: { width: 14, height: 14, borderRadius: 4 },
   patternRow: { marginTop: 16, paddingTop: 13, borderTopWidth: StyleSheet.hairlineWidth, flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   patternLabel: { fontSize: 12 },
   patternValue: { flex: 1, textAlign: 'right', fontSize: 12, fontWeight: '600' },
-  freshStart: { padding: 18, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  freshStart: { padding: 18, borderRadius: metrics.cardRadius, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 14 },
   freshOrb: { width: 42, height: 42, borderRadius: 21, opacity: 0.9 },
   freshCopy: { flex: 1 },
-  freshBody: { fontSize: 13, lineHeight: 19, marginTop: 3 },
+  freshBody: { fontSize: metrics.labelSize, lineHeight: 19, marginTop: 3 },
   loadingPractice: { minHeight: 110, alignItems: 'center', justifyContent: 'center', gap: 10 },
-  loadingText: { fontSize: 13 },
+  loadingText: { fontSize: metrics.labelSize },
   action: { height: 50, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   actionText: { fontSize: 15, fontWeight: '600' },
   deleteAction: { height: 46, alignItems: 'center', justifyContent: 'center' },

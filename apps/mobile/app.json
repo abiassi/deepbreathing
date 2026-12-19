@@ -124,6 +124,7 @@
       "sv": "./locales/sv.json"
     },
     "plugins": [
+      ["expo-dev-client", { "toolsButton": false }],
       "expo-router",
       [
         "expo-splash-screen",

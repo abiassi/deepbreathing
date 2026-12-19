@@ -29,6 +29,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
+import { metrics, palette } from '../components/mobile-theme';
 import BreathingExperienceDom from '../components/breathing-web/BreathingExperience.dom';
 import { parsePersistedJson } from '../breathing/persist-seed';
 import {
@@ -1027,7 +1028,8 @@ export default function HomeScreen() {
 
   // Match the native safe-area backdrop to the experience's --background token
   // (light: cream 32 72% 97%, dark: warm 20 34% 10%) so there's no black strip.
-  const baseBackdrop = experienceTheme === 'light' ? '#fdf8f2' : '#221711';
+  const colors = palette[experienceTheme];
+  const baseBackdrop = colors.canvas;
   const resolvedActiveMode = resolvePersistedMode(activeModeName) ?? ModeName.Box;
   const modeColor = launchTintColor ?? BREATHING_PATTERNS[resolvedActiveMode].color;
   const backdrop = isSessionRunning ? blendHex(baseBackdrop, modeColor, 0.16) : baseBackdrop;
@@ -1176,8 +1178,9 @@ export default function HomeScreen() {
             // horizontal inset 24) so this native button aligns with the
             // webview-rendered settings button in the opposite corner.
             {
-              top: safeAreaInsets.top + 24,
+              top: safeAreaInsets.top + metrics.gutter,
               opacity: accountButtonOpacity,
+              display: settingsOpen ? 'none' : 'flex',
             },
           ]}
         >
@@ -1190,8 +1193,9 @@ export default function HomeScreen() {
             style={[
               styles.accountButton,
               {
-                backgroundColor: experienceTheme === 'dark' ? 'rgba(49,31,24,0.78)' : 'rgba(255,249,243,0.82)',
-                borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
+                backgroundColor: colors.control,
+                boxShadow: `0 3px 12px ${colors.shadow}`,
+                borderColor: colors.border,
               },
             ]}
           >
@@ -1204,51 +1208,12 @@ export default function HomeScreen() {
               />
             ) : (
               <View style={styles.guestPortrait}>
-                <View style={[styles.guestHead, { borderColor: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' }]} />
-                <View style={[styles.guestShoulders, { borderColor: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' }]} />
+                <View style={[styles.guestHead, { borderColor: colors.text }]} />
+                <View style={[styles.guestShoulders, { borderColor: colors.text }]} />
               </View>
             )}
           </Pressable>
         </Animated.View>
-        {USAGE_ANALYTICS_AVAILABLE && (
-          <Animated.View
-            pointerEvents={topChromeVisible ? 'auto' : 'none'}
-            style={[
-              styles.privacyButtonWrap,
-              {
-                top: safeAreaInsets.top + 78,
-                opacity: accountButtonOpacity,
-              },
-            ]}
-          >
-            <Pressable
-              onPress={() => setPrivacyChoicesOpen(true)}
-              accessibilityRole="button"
-              accessibilityLanguage={bcp47}
-              accessibilityLabel={tShell('privacy_choices_open')}
-              accessibilityElementsHidden={!topChromeVisible}
-              style={[
-                styles.privacyButton,
-                {
-                  backgroundColor:
-                    experienceTheme === 'dark'
-                      ? 'rgba(49,31,24,0.78)'
-                      : 'rgba(255,249,243,0.82)',
-                  borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
-                },
-              ]}
-            >
-              <Text
-                style={[
-                  styles.privacyButtonLabel,
-                  { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
-                ]}
-              >
-                {tShell('privacy')}
-              </Text>
-            </Pressable>
-          </Animated.View>
-        )}
         <ModeLibrarySheet
           ref={modesRef}
           theme={experienceTheme}
@@ -1278,6 +1243,7 @@ export default function HomeScreen() {
             theme={experienceTheme}
             user={authSession?.user ?? null}
             practice={practiceSummary}
+            onPrivacyChoices={USAGE_ANALYTICS_AVAILABLE ? () => setPrivacyChoicesOpen(true) : undefined}
             onClose={() => setAccountOpen(false)}
           />
         </View>
@@ -1290,8 +1256,8 @@ export default function HomeScreen() {
               style={[
                 styles.analyticsConsentCard,
                 {
-                  backgroundColor: experienceTheme === 'dark' ? '#311f18' : '#fff9f3',
-                  borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
                 },
               ]}
             >
@@ -1299,7 +1265,7 @@ export default function HomeScreen() {
                 accessibilityRole="header"
                 style={[
                   styles.analyticsConsentTitle,
-                  { color: experienceTheme === 'dark' ? '#f0dac8' : '#3b2418' },
+                  { color: colors.text },
                 ]}
               >
                 {tShell('privacy_choices')}
@@ -1307,7 +1273,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.analyticsConsentBody,
-                  { color: experienceTheme === 'dark' ? '#e5cfc1' : '#654b3b' },
+                  { color: colors.subtle },
                 ]}
               >
                 {tShell('analytics_consent_body')}
@@ -1338,7 +1304,7 @@ export default function HomeScreen() {
                 <Text
                   style={[
                     styles.analyticsConsentSecondaryLabel,
-                    { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
+                    { color: colors.text },
                   ]}
                 >
                   {tShell(analyticsConsent === 'granted' ? 'analytics_turn_off' : 'analytics_keep_off')}
@@ -1361,23 +1327,9 @@ const styles = StyleSheet.create({
   },
   accountButtonWrap: {
     position: 'absolute',
-    left: 24,
+    left: metrics.gutter,
     zIndex: 95,
   },
-  privacyButtonWrap: {
-    position: 'absolute',
-    right: 24,
-    zIndex: 95,
-  },
-  privacyButton: {
-    minHeight: 34,
-    paddingHorizontal: 12,
-    borderRadius: 17,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  privacyButtonLabel: { fontSize: 12, fontWeight: '600' },
   analyticsConsentBackdrop: {
     position: 'absolute',
     top: 0,
@@ -1440,9 +1392,9 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   accountButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: metrics.target,
+    height: metrics.target,
+    borderRadius: metrics.target / 2,
     borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
