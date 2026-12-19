@@ -42,11 +42,50 @@ const CAMPAIGN_PARAMETER_NAMES = [
 const AD_CLICK_ID_NAMES = ["gclid", "dclid", "gbraid", "wbraid"] as const;
 const APPLE_CAMPAIGN_TOKEN = "dbe_website";
 
-export interface IosWebVisitorContext {
+export interface WebVisitorContext {
   userAgent: string;
   maxTouchPoints?: number;
   isStandalone?: boolean;
   isNativeWrapper?: boolean;
+}
+
+export type StorePlatform = "ios" | "android";
+
+export function isGooglePlayLive() {
+  return process.env.NEXT_PUBLIC_GOOGLE_PLAY_LIVE === "true";
+}
+
+export function createGooglePlayDestination(
+  placement: AppStorePromotionVariant,
+  locale: LocaleCode,
+) {
+  const destination = new URL("https://play.google.com/store/apps/details");
+  destination.searchParams.set("id", "com.deepbreathing.app");
+  destination.searchParams.set("referrer", new URLSearchParams({
+    utm_source: "deepbreathingexercises.com",
+    utm_medium: "web",
+    utm_campaign: "dbe_website",
+    utm_content: `${placement}_${locale}`,
+  }).toString());
+  return destination.toString();
+}
+
+export function getGooglePlayBadgeUrl(locale: LocaleCode) {
+  const language = locale === "pt-BR" ? "pt-br" : locale.split("-")[0];
+  return `https://play.google.com/intl/en_us/badges/static/images/badges/${language}_badge_web_generic.png`;
+}
+
+export function isAndroidWebVisitor({
+  userAgent, isStandalone, isNativeWrapper,
+}: WebVisitorContext) {
+  return !isStandalone && !isNativeWrapper &&
+    /\bAndroid\b/i.test(userAgent) && !/\bwv\b/i.test(userAgent);
+}
+
+export function shouldShowAndroidSessionHandoff(
+  context: WebVisitorContext & { isAuthenticated?: boolean },
+) {
+  return isGooglePlayLive() && !context.isAuthenticated && isAndroidWebVisitor(context);
 }
 
 export function isIosSafariWebVisitor({
@@ -54,7 +93,7 @@ export function isIosSafariWebVisitor({
   maxTouchPoints = 0,
   isStandalone = false,
   isNativeWrapper = false,
-}: IosWebVisitorContext): boolean {
+}: WebVisitorContext): boolean {
   if (isStandalone || isNativeWrapper || !userAgent) return false;
   if (/Android/i.test(userAgent)) return false;
 
@@ -70,7 +109,7 @@ export function isIosSafariWebVisitor({
 }
 
 export function shouldShowIosSessionHandoff(
-  context: IosWebVisitorContext & { isAuthenticated?: boolean },
+  context: WebVisitorContext & { isAuthenticated?: boolean },
 ): boolean {
   if (context.isAuthenticated) return false;
   return isIosSafariWebVisitor(context);
@@ -131,11 +170,13 @@ export function createAppStoreAnalyticsParams({
   destination: string;
   variant: AppStorePromotionVariant;
 }) {
+  const isPlay = destination.startsWith("https://play.google.com/");
   const params: Record<string, string | boolean> = {
     app_store_placement: variant,
     placement: variant,
     origin_path: currentUrl.pathname,
-    link_domain: "apps.apple.com",
+    store_platform: isPlay ? "android" : "ios",
+    link_domain: isPlay ? "play.google.com" : "apps.apple.com",
     link_url: destination,
     outbound: true,
   };
