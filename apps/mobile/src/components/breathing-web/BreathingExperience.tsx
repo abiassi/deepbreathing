@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useEffectEvent, useRef, useCallback, useMemo } from 'react';
 import { Volume2, Activity, Waves, Wind, Sun, Moon, X, SettingsIcon } from './icons';
-import { BreathingPhase, ModeName, ProtocolPhase, ProtocolState, BreathingPattern } from './types';
+import { BreathingPhase, ModeName, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL } from './constants';
+import { breathingFrame, sessionClock, startsQuietly } from '@resonance/domain';
 import { AudioService } from '@resonance/audio';
 import {
   clampSpeed,
@@ -28,6 +29,8 @@ import { MOBILE_LOCALES, type MobileLocaleId } from '../../i18n/generated-transl
 import {
   parsePersistedJson,
   resolvePersistedItem,
+  restoreExperiencePreferences,
+  serializeExperienceSettings,
   seedLocalStorageFromSnapshot,
   shouldMirrorPersist,
 } from '../../breathing/persist-seed';
@@ -156,30 +159,6 @@ const resolvePersistedDuration = (raw: unknown): number | null | undefined => {
   if (value == null || value <= 0) return undefined;
   return Math.min(value, MAX_DURATION);
 };
-
-const nextBreathingPhase = (phase: BreathingPhase, pattern: BreathingPattern): BreathingPhase => {
-  switch (phase) {
-    case BreathingPhase.Inhale:
-      return (pattern.inhale2 ?? 0) > 0
-        ? BreathingPhase.Inhale2
-        : pattern.holdIn > 0
-          ? BreathingPhase.HoldIn
-          : BreathingPhase.Exhale;
-    case BreathingPhase.Inhale2:
-      return pattern.holdIn > 0 ? BreathingPhase.HoldIn : BreathingPhase.Exhale;
-    case BreathingPhase.HoldIn:
-      return BreathingPhase.Exhale;
-    case BreathingPhase.Exhale:
-      return pattern.holdOut > 0 ? BreathingPhase.HoldOut : BreathingPhase.Inhale;
-    case BreathingPhase.HoldOut:
-      return BreathingPhase.Inhale;
-    case BreathingPhase.Idle:
-    default:
-      return BreathingPhase.Inhale;
-  }
-};
-
-
 
 const toRgba = (hex: string, alpha: number) => {
   const sanitized = hex.replace('#', '');
@@ -364,6 +343,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       initialPersistedSnapshot,
     );
     const parsedSettings = parsePersistedJson(savedSettings);
+    const preferences = restoreExperiencePreferences(
+      parsedSettings,
+      resolvePersistedItem(STORAGE_KEYS.THEME, readStorageItem(STORAGE_KEYS.THEME), initialPersistedSnapshot),
+    );
+    setMuted(preferences.muted);
+    setBinauralEnabled(preferences.binauralEnabled);
+    setThemeOverride(preferences.themeOverride);
     if (parsedSettings) {
       const savedMode = resolvePersistedMode(
         parsedSettings.mode ?? parsedSettings.selectedMode ?? parsedSettings.pattern,
@@ -517,6 +503,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   // the protocol state update. Keep the terminal session commit idempotent.
   const protocolCompletionHandledRef = useRef(false);
   const [muted, setMuted] = useState(false);
+  const [binauralEnabled, setBinauralEnabled] = useState(true);
   const [controlsOpen, setControlsOpen] = useState(false);
   const settingsTriggerRef = useRef<HTMLButtonElement | null>(null);
   const settingsDialogRef = useRef<HTMLDivElement | null>(null);
@@ -922,22 +909,26 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     return audioServiceRef.current;
   }, []);
 
+  useEffect(() => {
+    if (mounted && !isNativeApp) getAudioService().toggleMute(muted);
+  }, [getAudioService, isNativeApp, mounted, muted]);
+
   const startSoundscape = useCallback(async (mode: ModeName, color: string) => {
     if (isNativeApp) return;
     const audio = getAudioService();
     if (mode === ModeName.WimHof) {
       await audio.startDrone(color);
-      await audio.startBinaural(15);
+      if (binauralEnabled) await audio.startBinaural(15);
       return;
     }
     if (mode === ModeName.Relax || mode === ModeName.Coherent) {
       await audio.startPinkNoise();
-      await audio.startBinaural(mode === ModeName.Relax ? 2 : 10);
+      if (binauralEnabled) await audio.startBinaural(mode === ModeName.Relax ? 2 : 10);
       return;
     }
     await audio.startDrone(color);
-    await audio.startBinaural(10);
-  }, [getAudioService, isNativeApp]);
+    if (binauralEnabled) await audio.startBinaural(10);
+  }, [binauralEnabled, getAudioService, isNativeApp]);
 
   const playPhaseCue = useCallback((nextPhase: BreathingPhase) => {
     const cue = getPhaseAudioCue(nextPhase);
@@ -965,12 +956,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const syncSessionClock = useCallback((wallNow = Date.now()) => {
     const start = sessionClockStartRef.current;
     if (start <= 0) return;
-    const elapsedSeconds = Math.max(0, Math.floor((wallNow - start) / 1000));
-    sessionSecondsRef.current = elapsedSeconds;
-    setSessionSeconds((current) => current === elapsedSeconds ? current : elapsedSeconds);
-    if (typeof selectedDuration === 'number' && selectedDuration > 0) {
-      setSessionProgress(Math.min(Math.max((wallNow - start) / 1000 / selectedDuration, 0), 1));
+    const clock = sessionClock(wallNow, start, selectedDuration);
+    if (sessionSecondsRef.current !== clock.seconds) {
+      sessionSecondsRef.current = clock.seconds;
+      setSessionSeconds(clock.seconds);
     }
+    setSessionProgress(clock.progress);
+    return clock;
   }, [selectedDuration]);
 
   const applyThemePreference = useCallback((mode: 'dark' | 'light') => {
@@ -1158,7 +1150,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   useEffect(() => {
     if (!mounted) return;
-    const value = JSON.stringify({
+    const value = serializeExperienceSettings({
+      muted,
+      binauralEnabled,
+      themeOverride,
       mode: activeMode,
       speed: speedMultiplier,
       color: themeColor,
@@ -1167,7 +1162,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     });
     writeStorageItem(STORAGE_KEYS.SETTINGS, value);
     mirrorPersist(STORAGE_KEYS.SETTINGS, value);
-  }, [activeMode, speedMultiplier, themeColor, selectedDuration, modePresets, mounted, mirrorPersist]);
+  }, [activeMode, speedMultiplier, themeColor, selectedDuration, modePresets, muted, binauralEnabled, themeOverride, mounted, mirrorPersist]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -1273,7 +1268,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   // a ref so this only crosses the DOM bridge when playback state/config changes,
   // not once per second.
   useEffect(() => {
-    if (!isNativeApp) return;
+    if (!isNativeApp || !mounted) return;
     onEvent?.('audio_state', {
       active: isRunning,
       muted,
@@ -1281,15 +1276,16 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       elapsedSeconds: sessionSecondsRef.current,
       duration: selectedDuration,
     });
-  }, [activeMode, isNativeApp, isRunning, muted, onEvent, selectedDuration]);
+  }, [activeMode, isNativeApp, isRunning, mounted, muted, onEvent, selectedDuration]);
 
   const activeTheme = themeOverride ?? forcedTheme;
   const resolvedFontScale = Math.min(2, Math.max(1, finiteNumber(fontScale) ?? (largeText ? 1.2 : 1)));
 
   useEffect(() => {
+    if (!mounted) return;
     applyThemePreference(activeTheme);
     onEvent?.('theme_change', { theme: activeTheme });
-  }, [activeTheme, applyThemePreference, onEvent]);
+  }, [activeTheme, applyThemePreference, mounted, onEvent]);
 
   useEffect(() => {
     if (!isNativeApp || !mounted || nativeLaunchReadySentRef.current) return;
@@ -1540,7 +1536,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       // true start (not a resume from pause). Resume keeps the same id so
       // the next end-commit credits only the new delta.
       const isResume = sessionId !== null && sessionSeconds > 0;
-      sessionClockStartRef.current = Date.now() - (sessionSeconds * 1000);
+      const startedAt = Date.now();
+      sessionClockStartRef.current = startedAt - sessionSeconds * 1000;
       if (!isResume) {
         setSessionId(
           typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -1571,14 +1568,23 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         announcePhase(BreathingPhase.Inhale);
       } else {
         setIsProtocolMode(false);
-        setPhase(BreathingPhase.Inhale);
-        phaseRef.current = BreathingPhase.Inhale;
-        phaseStartRef.current = performance.now();
-
+        const quiet = isResume && selectedDuration !== null &&
+          startsQuietly(BREATHING_PATTERNS[activeMode], speedMultiplier, (selectedDuration - sessionSeconds) * 1000);
+        const initialPhase = quiet ? BreathingPhase.Idle : BreathingPhase.Inhale;
+        setPhase(initialPhase);
+        phaseRef.current = initialPhase;
+        phaseStartRef.current = startedAt;
+        lastPhaseDurationRef.current = 0;
+        if (quiet) {
+          setScale(0);
+          setInstruction('');
+          setPhaseAnnouncement(null);
+        } else {
+          playPhaseCue(initialPhase);
+          announcePhase(initialPhase);
+          setInstructionKey('instruction.inhale_slowly');
+        }
         await startSoundscape(activeMode, themeColor);
-        playPhaseCue(BreathingPhase.Inhale);
-        announcePhase(BreathingPhase.Inhale);
-        setInstructionKey('instruction.inhale_slowly');
       }
 
       if (isIOS && soundStatus !== 'confirmed') {
@@ -1606,6 +1612,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     sessionSeconds,
     setInstructionKey,
     soundStatus,
+    speedMultiplier,
     startSoundscape,
     playPhaseCue,
     announcePhase,
@@ -1637,9 +1644,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   };
 
   const toggleMute = () => {
-    const newMute = !muted;
-    setMuted(newMute);
-    getAudioService().toggleMute(newMute);
+    setMuted((current) => !current);
   };
 
   const lastPhaseDurationRef = useRef(0);
@@ -1673,67 +1678,19 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const animate = useCallback((time: number) => {
     if (!isRunning) return;
 
-    // Session dot + timer: Date.now is the absolute wall clock, so a suspended
-    // WKWebView catches up on its first foreground frame instead of freezing
-    // at the last interval tick.
-    if (sessionClockStartRef.current > 0) {
-      const elapsedSeconds = Math.max(
-        0,
-        Math.floor((Date.now() - sessionClockStartRef.current) / 1000),
-      );
-      sessionSecondsRef.current = elapsedSeconds;
-      setSessionSeconds((current) => current === elapsedSeconds ? current : elapsedSeconds);
-      if (typeof selectedDuration === 'number' && selectedDuration > 0) {
-        setSessionProgress(
-          Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / selectedDuration, 0), 1),
-        );
-      }
-    }
+    const now = Date.now();
+    const clock = syncSessionClock(now);
+    if (!clock || clock.complete) return;
+    getAudioService().updateSpatial(time);
 
-    const audio = getAudioService();
-    audio.updateSpatial(time);
-
-    const pattern = BREATHING_PATTERNS[activeMode];
-    // Advance across *all* elapsed phase boundaries. The prior one-boundary
-    // update reset phaseStartRef to `time`, so a stalled frame skipped time and
-    // slowly drifted out of sync. Anchoring each boundary to the previous
-    // absolute start preserves the deterministic schedule.
-    let currentPhase = phaseRef.current;
-    let currentPhaseStart = phaseStartRef.current;
-    let currentPhaseDuration = phaseDurationMs(currentPhase, pattern, speedMultiplier);
-    let transitionCount = 0;
-    while (
-      currentPhaseDuration > 0 &&
-      time - currentPhaseStart >= currentPhaseDuration &&
-      transitionCount < 10000
-    ) {
-      currentPhaseStart += currentPhaseDuration;
-      currentPhase = nextBreathingPhase(currentPhase, pattern);
-      currentPhaseDuration = phaseDurationMs(currentPhase, pattern, speedMultiplier);
-      transitionCount += 1;
-    }
-
-    phaseStartRef.current = currentPhaseStart;
+    const frame = breathingFrame(BREATHING_PATTERNS[activeMode], speedMultiplier,
+      phaseRef.current, phaseStartRef.current, now, clock.deadlineMs);
+    const currentPhase = frame.phase;
+    phaseStartRef.current = frame.startMs;
     phaseRef.current = currentPhase;
-    const timeSincePhaseStart = Math.max(0, time - currentPhaseStart);
-    const progress = currentPhaseDuration > 0
-      ? Math.min(timeSincePhaseStart / currentPhaseDuration, 1)
-      : 0;
+    setScale(frame.scale);
 
-    if (currentPhase === BreathingPhase.Inhale) {
-      const maxScale = (pattern.inhale2 ?? 0) > 0 ? 0.75 : 1;
-      setScale(progress * maxScale);
-    } else if (currentPhase === BreathingPhase.Inhale2) {
-      setScale(0.75 + progress * 0.25);
-    } else if (currentPhase === BreathingPhase.HoldIn) {
-      setScale(1);
-    } else if (currentPhase === BreathingPhase.Exhale) {
-      setScale(1 - progress);
-    } else {
-      setScale(0);
-    }
-
-    if (transitionCount > 0) {
+    if (frame.changed) {
       setPhase(currentPhase);
       if (currentPhase === BreathingPhase.Inhale2) {
         setInstructionKey('instruction.inhale_again');
@@ -1741,19 +1698,21 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         setInstructionKey('instruction.inhale');
       } else if (currentPhase === BreathingPhase.Exhale) {
         setInstructionKey('instruction.exhale');
-      } else if (currentPhase === BreathingPhase.HoldIn || currentPhase === BreathingPhase.HoldOut) {
+      } else {
         setInstruction('');
       }
-      announcePhase(currentPhase);
-      // One cue for the phase that is actually visible after catch-up; firing
-      // every missed cue in a stalled tab would produce an audible burst.
-      playPhaseCue(currentPhase);
+      if (currentPhase === BreathingPhase.Idle) {
+        setPhaseAnnouncement(null);
+      } else {
+        announcePhase(currentPhase);
+        playPhaseCue(currentPhase);
+      }
     }
 
-    lastPhaseDurationRef.current = currentPhaseDuration;
+    lastPhaseDurationRef.current = frame.durationMs;
 
     requestRef.current = requestAnimationFrame(animate);
-  }, [activeMode, announcePhase, getAudioService, isRunning, playPhaseCue, selectedDuration, setInstructionKey, speedMultiplier]);
+  }, [activeMode, announcePhase, getAudioService, isRunning, playPhaseCue, setInstructionKey, speedMultiplier, syncSessionClock]);
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode || protocolCompletionHandledRef.current) return;
@@ -1952,8 +1911,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     if (!isRunning || isProtocolMode || phase === BreathingPhase.Idle) return;
     const prevDur = lastPhaseDurationRef.current;
     if (prevDur <= 0) return;
-    const now = performance.now();
+    const now = Date.now();
     const newDur = phaseDurationMs(phase, BREATHING_PATTERNS[activeMode], speedMultiplier);
+    if (prevDur === newDur) return;
     phaseStartRef.current = remapPhaseStartMs(now, phaseStartRef.current, prevDur, speedMultiplier, phase, BREATHING_PATTERNS[activeMode]);
     lastPhaseDurationRef.current = newDur;
   }, [activeMode, isProtocolMode, isRunning, phase, speedMultiplier]);

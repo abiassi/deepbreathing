@@ -73,7 +73,8 @@
     "appstore:status": "node ./scripts/appstore/status.mjs",
     "check:email-dns": "CHECK_EMAIL_DNS=1 node --test ./scripts/tests/email-reply-address.test.mjs",
     "check:production-source": "node ./scripts/release/verify-production-source.mjs",
-    "test": "node --test ./scripts/tests/*.test.mjs",
+    "test": "node --test ./scripts/tests/*.test.mjs && pnpm run test:resonance",
+    "test:resonance": "vitest run packages/ src/components/resonance/",
     "test:post-build": "node --test ./scripts/tests/homepage-ssr-deopt.test.mjs ./scripts/tests/languages-page-ssr.test.mjs"
   },
   "dependencies": {

@@ -101,3 +101,64 @@ export const sliderFillPercent = (sliderValue: number): number =>
   ((Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, sliderValue)) - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN)) * 100;
 
 export const speedOf = (multiplier: number): number => 1 / multiplier;
+
+export function sessionClock(nowMs: number, startMs: number, seconds: number | null) {
+  const durationMs = seconds === null ? Infinity : seconds * 1000;
+  const elapsedMs = Math.min(durationMs, Math.max(0, nowMs - startMs));
+  return {
+    seconds: Math.floor(elapsedMs / 1000),
+    progress: durationMs > 0 ? elapsedMs / durationMs : 1,
+    deadlineMs: startMs + durationMs,
+    complete: elapsedMs >= durationMs,
+  };
+}
+
+export function startsQuietly(pattern: BreathingPattern, speed: number, remainingMs: number) {
+  return pattern.name === ModeName.Relax && remainingMs < phaseDurationMs(BreathingPhase.Inhale, pattern, speed);
+}
+
+const phaseOrder = [
+  BreathingPhase.Inhale, BreathingPhase.Inhale2, BreathingPhase.HoldIn,
+  BreathingPhase.Exhale, BreathingPhase.HoldOut,
+];
+
+/** All timestamps share the session's wall clock. Only the visible phase gets a cue. */
+export function breathingFrame(
+  pattern: BreathingPattern, speed: number, phase: BreathingPhase,
+  startMs: number, nowMs: number, deadlineMs: number,
+) {
+  const previousStart = startMs;
+  let durationMs = phaseDurationMs(phase, pattern, speed);
+  if (durationMs > 0 && nowMs >= startMs + durationMs) {
+    // Skip whole cycles even after a long suspension of an open timer.
+    const cycleMs = phaseOrder.reduce((sum, p) => sum + phaseDurationMs(p, pattern, speed), 0);
+    startMs += Math.floor((nowMs - startMs) / cycleMs) * cycleMs;
+    let index = phaseOrder.indexOf(phase);
+    while (nowMs >= startMs + durationMs) {
+      startMs += durationMs;
+      index = (index + 1) % phaseOrder.length;
+      phase = phaseOrder[index];
+      durationMs = phaseDurationMs(phase, pattern, speed);
+    }
+    // Decide at the scheduled boundary, even when the frame arrives late.
+    if (phase === BreathingPhase.Inhale && startsQuietly(pattern, speed, deadlineMs - startMs)) {
+      phase = BreathingPhase.Idle;
+      durationMs = 0;
+    }
+  }
+
+  const elapsedMs = Math.max(0, nowMs - startMs);
+  const progress = durationMs > 0 ? elapsedMs / durationMs : 0;
+  let scale = 0;
+  switch (phase) {
+    case BreathingPhase.Inhale: scale = progress * (pattern.inhale2 ? 0.75 : 1); break;
+    case BreathingPhase.Inhale2: scale = 0.75 + progress * 0.25; break;
+    case BreathingPhase.HoldIn: scale = 1; break;
+    case BreathingPhase.Exhale: scale = 1 - progress; break;
+  }
+  return {
+    phase, startMs, durationMs, progress, scale,
+    changed: startMs !== previousStart,
+    remainingMs: Math.max(0, durationMs - elapsedMs),
+  };
+}

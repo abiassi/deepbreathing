@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { BreathingPhase } from '../types';
+import { useReducedMotion } from './useReducedMotion';
 
 interface SnowBackgroundProps {
   tone?: 'light' | 'dark';
@@ -64,6 +65,7 @@ class Snowflake {
 }
 
 const SnowBackground: React.FC<SnowBackgroundProps> = ({ tone = 'light', speedMultiplier = 1, phase }) => {
+  const reducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const flakes = useRef<Snowflake[]>([]);
   const toneRef = useRef(tone);
@@ -172,7 +174,9 @@ const SnowBackground: React.FC<SnowBackgroundProps> = ({ tone = 'light', speedMu
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [reducedMotion]);
+
+  if (reducedMotion) return null;
 
   return (
     <canvas

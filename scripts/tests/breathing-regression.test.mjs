@@ -41,45 +41,6 @@ test("mobile: ONE speed measure — no per-phase sliders, no toggle pill", () =>
   assert.match(exp, /minimal/, "bare (label-less) slider mode exists");
 });
 
-test("mobile: speed scales every phase duration (animation + cues)", () => {
-  assert.match(sharedPacing, /phaseDurationMs/);
-  assert.match(sharedPacing, /\(pattern\.inhale \* speed\) \* 1000/);
-  assert.match(sharedPacing, /\(pattern\.holdIn \* speed\) \* 1000/);
-  assert.match(sharedPacing, /\(pattern\.exhale \* speed\) \* 1000/);
-  assert.match(sharedPacing, /\(pattern\.holdOut \* speed\) \* 1000/);
-  // The animation loop resolves the duration for whichever phase is current,
-  // then advances every elapsed boundary from its absolute phase start. This
-  // keeps a stalled/suspended frame on the same speed-scaled wall-clock
-  // schedule instead of assuming the phase is always Inhale or resetting the
-  // anchor to the late frame's `time`.
-  assert.match(exp, /phaseDurationMs\(currentPhase, pattern, speedMultiplier\)/,
-    "catch-up duration uses the current phase and speed multiplier");
-  assert.match(exp, /while \(\s*currentPhaseDuration > 0 &&\s*time - currentPhaseStart >= currentPhaseDuration/s,
-    "catch-up walks every elapsed phase boundary");
-  assert.match(exp, /currentPhaseStart \+= currentPhaseDuration/,
-    "phase boundaries stay anchored to the prior absolute start");
-  assert.match(exp, /currentPhase = nextBreathingPhase\(currentPhase, pattern\)/,
-    "catch-up follows the pattern's phase order");
-  assert.match(exp, /phaseStartRef\.current = currentPhaseStart/,
-    "phase clock remains wall-clock anchored after catch-up");
-});
-
-test("mobile: live speed change mid-phase is progress-preserving (no orb jump)", () => {
-  assert.match(sharedPacing, /remapPhaseStartMs/);
-  assert.match(sharedPacing, /progressFraction = Math\.min\(elapsed \/ prevPhaseDurationMs, 1\)/);
-  assert.match(sharedPacing, /nowMs - progressFraction \* newDuration/);
-  assert.match(exp, /phaseStartRef\.current = remapPhaseStartMs\(/);
-});
-
-test("mobile: session clock is WALL-CLOCK — duration never scales with speed", () => {
-  assert.match(exp, /sessionClockStartRef\.current = Date\.now\(\) - \(sessionSeconds \* 1000\)/);
-  assert.match(exp, /Math\.floor\(\(Date\.now\(\) - sessionClockStartRef\.current\) \/ 1000\)/);
-  assert.match(exp, /sessionSeconds >= selectedDuration/);
-  const stopLine = exp.split("\n").find((l) => /sessionSeconds >= selectedDuration/.test(l));
-  assert.ok(stopLine, "auto-stop condition exists");
-  assert.doesNotMatch(stopLine, /speedMultiplier/, "30s stays 30s regardless of pace");
-});
-
 test("mobile: particles idle-float — no outward expulsion, no pile, no center rake", () => {
   const idleIdx = pb.indexOf("// Idle: pure float");
   assert.ok(idleIdx >= 0, "idle branch documented");
@@ -250,19 +211,6 @@ test("desktop: single speed slider — LEFT = slower, RIGHT = faster, default ce
     "desktop displays speedOf so the label preserves slow-left/fast-right semantics");
   assert.match(sharedPacing, /multiplierToSlider = /, "shared source defines multiplierToSlider");
   assert.match(sharedPacing, /sliderToMultiplier = /, "shared source defines sliderToMultiplier");
-});
-
-test("desktop: speed scales the animation phases", () => {
-  assert.match(resonance, /const inhaleDur = pattern\.inhale \* speedMultiplier \* 1000/);
-  assert.match(resonance, /const exhaleDur = pattern\.exhale \* speedMultiplier \* 1000/);
-});
-
-test("desktop: session clock is wall-clock", () => {
-  assert.match(resonance, /setSessionSeconds\(s => \{\s*const next = s \+ 1;/,
-    "timer increments 1s per tick");
-  const stopLine = resonance.split("\n").find((l) => /sessionSeconds >= selectedDuration/.test(l));
-  assert.ok(stopLine, "auto-stop condition exists");
-  assert.doesNotMatch(stopLine, /speedMultiplier/, "30s stays 30s regardless of pace");
 });
 
 test("mobile: ParticleBackground respects prefers-reduced-motion", () => {
