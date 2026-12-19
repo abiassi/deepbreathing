@@ -141,7 +141,7 @@ it('declares every source locale and the corresponding native resource file in E
   }]);
   expect(appConfig.expo.locales).toEqual(sources);
   for (const source of Object.values(sources)) {
-    const messages = JSON.parse(readFileSync(new URL(`../../${source}`, import.meta.url), 'utf8'));
+    const { ios: messages } = JSON.parse(readFileSync(new URL(`../../${source}`, import.meta.url), 'utf8'));
     expect(messages.CFBundleDisplayName).toBe('Deep Breathing');
     expect(messages.NSMicrophoneUsageDescription).toEqual(expect.any(String));
     expect(messages.NSMicrophoneUsageDescription.trim()).not.toBe('');

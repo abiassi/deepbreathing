@@ -160,7 +160,7 @@ function mobileArtifacts(locales, compiled, manifest) {
     };
     const path = join(root, "apps/mobile/locales", `${language}.json`);
     assert(!artifacts.has(path), `Duplicate Expo language ${language}`);
-    artifacts.set(path, json(infoPlist));
+    artifacts.set(path, json({ ios: infoPlist }));
   }
 
   const defaultId = JSON.stringify(manifest.locale);
