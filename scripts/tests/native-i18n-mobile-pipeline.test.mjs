@@ -126,7 +126,9 @@ test("mobile plural formatting falls back when locale-aware Intl is unavailable"
 test("Expo locale files retain the brand and localize the microphone explanation", async () => {
   const descriptions = new Set();
   for (const { language } of MOBILE_LOCALES) {
-    const strings = await readJson(join(root, "apps/mobile/locales", `${language}.json`));
+    const locale = await readJson(join(root, "apps/mobile/locales", `${language}.json`));
+    assert.deepEqual(Object.keys(locale), ["ios"]);
+    const strings = locale.ios;
     assert.deepEqual(Object.keys(strings).sort(), ["CFBundleDisplayName", "NSMicrophoneUsageDescription"]);
     assert.equal(strings.CFBundleDisplayName, "Deep Breathing");
     assert.ok(strings.NSMicrophoneUsageDescription.startsWith(language === "pt" ? "O Deep Breathing" : "Deep Breathing"));
@@ -137,7 +139,7 @@ test("Expo locale files retain the brand and localize the microphone explanation
   const { expo } = await readJson(join(root, "apps/mobile/app.json"));
   const [, audio] = expo.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === "expo-audio");
   const english = await readJson(join(root, "apps/mobile/locales/en.json"));
-  assert.equal(english.NSMicrophoneUsageDescription, audio.microphonePermission);
+  assert.equal(english.ios.NSMicrophoneUsageDescription, audio.microphonePermission);
 });
 
 test("legacy and pipeline catalogs reject stale source hashes and changed placeholders", async () => {

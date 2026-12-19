@@ -1,4 +1,6 @@
 {
-  "CFBundleDisplayName": "Deep Breathing",
-  "NSMicrophoneUsageDescription": "Deep Breathing neemt geen audio op en vraagt geen toegang tot de microfoon. Deze melding is verplicht omdat het afspeelsysteem een bibliotheek gebruikt die verwijst naar microfoon-API’s."
+  "ios": {
+    "CFBundleDisplayName": "Deep Breathing",
+    "NSMicrophoneUsageDescription": "Deep Breathing neemt geen audio op en vraagt geen toegang tot de microfoon. Deze melding is verplicht omdat het afspeelsysteem een bibliotheek gebruikt die verwijst naar microfoon-API’s."
+  }
 }
