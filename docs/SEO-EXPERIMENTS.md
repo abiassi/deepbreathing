@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-19 | [EN Wave 1 app searches and Hope Cartel reviews](#2026-12-19-en-wave-1-app-searches-and-hope-cartel-reviews) | ⏳ Waiting for production |
 | 2026-12-10 | [Breathing Visualizer Snippet Rewrite — Target "Deep Breath Visual" & "Online Exercise" Clusters](#2026-12-10-breathing-visualizer-snippet-rewrite--target-deep-breath-visual--online-exercise-clusters) | 🔄 Implemented |
 | 2026-12-07 | [Fix Zero-Link-Equity /embed Widget + Direct-Link Tabs + Hostname Telemetry](#2026-12-07-fix-zero-link-equity-embed-widget--direct-link-tabs--hostname-telemetry) | 🔄 Implemented |
 | 2026-12-01 | [Breathing Visualizer — Title/Meta Tightening + In-Place Start CTA](#2026-12-01-breathing-visualizer--titlemeta-tightening--in-place-start-cta) | 🔄 Implemented |
@@ -102,6 +103,24 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 ---
 
 ## Active Experiments
+
+### 2026-12-19: EN Wave 1 app searches and Hope Cartel reviews
+
+**Scope.** Grade three independent English page changes. Each tests the combined effect of its copy and metadata. No changes to player behavior, analytics, shared translations, the homepage, the visualizer or the embed experiment.
+
+| Page | Hypothesis and change | GSC baseline clicks / impressions, CTR, position | Pass | Fail |
+|---|---|---|---|---|
+| `/box-breathing-app` | Leading with the free app and explaining a 16-second round will recover free-app searches. Shorten the title and replace the repeated introduction with timed instructions. | 8 / 342, 2.34%, 14.1 | ≥15 clicks | ≤5 clicks |
+| `/coherent-breathing-app` | A timeless app title, accurate two-step start instructions and explicit HRV measurement limits will recover app-intent traffic. | 2 / 150, 1.33%, 18.8 | ≥10 clicks | ≤2 clicks and average position ≥18.8 |
+| `/breathe/hope-cartel-9d-breathwork` | Retain the successful reviews title. Source the duration, venue and cancellation terms, explain how to assess reviews and remove unverified ratings, price ranges and safety claims to improve booking research. | 17 / 1,921, 0.88%, 7.1 | ≥25 clicks | ≤12 clicks |
+
+**Baseline.** GSC web, exact canonical URL, 28 observed days from 2026-11-19 through 2026-12-17 inclusive, omitting the 2026-12-07 bot spike. The preceding 28 days yielded 30, 24 and 32 clicks respectively. The 90 observed days from 2026-09-18 through 2026-12-17 excluding the spike yielded 58/1,172, 50/975 and 107/8,160. Keep anonymized page impressions in totals. Exclude synthetic “breathe [word] online” and “sigh [word] online” from query interpretation. Disclosed queries are incomplete.
+
+**Secondary signals.** In page order, GA4 property 527524722 production Organic Search landing users with a breathing start / page view were 6/8, 2/3 and 4/27. These are event-user ratios with small samples. Bing page rows in the four weekly buckets dated Nov 13 through Dec 4 showed 0/2, no row and 5/236 clicks/impressions. Report Bing separately. Review free box app terms, coherent app terms and Hope Cartel reviews, venue and cost terms. Watch the unchanged box and coherent technique pages for displaced clicks and the unrelated EN pages for seasonal movement.
+
+**Measure after 2027-01-19** if live on Dec 19. Use the first 28 complete GSC days after production (Dec 20 through Jan 16), allowing three days for reporting. Shift all checkpoints by any launch delay. At day 7 verify indexing, canonical, rendered snippets and ability to start. Require at least 75% of each page’s baseline impressions to grade (257, 113 and 1,441). Below that floor or between thresholds, mark inconclusive and review the next complete 28-day block at day 56 against the same rules. Flag material shifts in query mix or losses on sibling pages before expanding. Preserve factual corrections regardless of click outcome.
+
+**Replication.** Select pages from local 28/90-day demand, review native copy and sources against the actual exercise, register independent thresholds before release, then grade each locale separately. Expand only after EN review and the applicable locale indexing gates.
 
 ### 2026-12-10: Breathing Visualizer Snippet Rewrite — Target "Deep Breath Visual" & "Online Exercise" Clusters
 
