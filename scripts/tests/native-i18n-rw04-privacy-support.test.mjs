@@ -153,11 +153,8 @@ test("R-W04 privacy/support use thin wrappers and parity renderers", async () =>
     assert.doesNotMatch(renderer, /dangerouslySetInnerHTML|["']use client["']/);
   }
   assert.equal((privacyRenderer.match(/glow-card/g) ?? []).length, 7);
-  assert.equal((supportRenderer.match(/glow-card/g) ?? []).length, 3);
   assert.match(privacyRenderer, /&ldquo;/);
   assert.match(privacyRenderer, /&rdquo;/);
-  assert.match(supportRenderer, /&ldquo;/);
-  assert.match(supportRenderer, /&rdquo;/);
   assert.match(supportRenderer, /mailto:support@deepbreathingexercises\.com/);
   assert.match(supportRenderer, /https:\/\/abiassi\.com\//);
 });

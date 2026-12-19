@@ -20,9 +20,9 @@
       "question": "Mes données de respiration sont-elles partagées ?"
     },
     "deletion": {
-      "action": "Supprimer le compte.",
-      "afterAction": "Nous vous envoyons un lien de confirmation par e-mail. Votre compte et les données de pratique synchronisées ne sont supprimés définitivement qu'après votre confirmation via ce lien.",
-      "beforeAction": "Dans l'application, ouvrez le menu de votre compte. Sur le site web, ouvrez « Votre pratique » et faites défiler jusqu'en bas. Choisissez ensuite",
+      "action": "Connectez-vous avec votre compte Deep Breathing. En bas de la page, sélectionnez « Supprimer le compte » et confirmez la demande.",
+      "afterAction": "Suivez le lien de confirmation envoyé par e-mail. Ce n’est qu’alors que nous supprimons définitivement votre compte ainsi que vos séances, statistiques et réglages synchronisés. Les copies locales restent disponibles jusqu’à ce que vous effaciez les données de l’application ou du navigateur.",
+      "beforeAction": "Ouvrir « Votre pratique » sur le site",
       "question": "Comment supprimer mon compte ?"
     },
     "medical": {

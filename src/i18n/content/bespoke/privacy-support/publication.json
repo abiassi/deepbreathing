@@ -9,31 +9,31 @@
           "path": "messages/privacy/de-de.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "e89b1764ff65498cf8282d502b928e6441cd35aea589d302e8b894e11049f382"
+          "sha256": "be750741669e041c8acef43e5438182f07833e2714998ff69c65f78160d7fe61"
         },
         "es-es": {
           "path": "messages/privacy/es-es.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "8491d0c4e55a1f3a1d069e096e4bbe2663b34cc7480dcc9161638a8facf49c1b"
+          "sha256": "17d72d06062dea73ca222c06a7e0b96ae945eeacf01a8f29f5227303bdf64141"
         },
         "fr-fr": {
           "path": "messages/privacy/fr-fr.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "0d95340807920b7d3c62310eb5e6d500937e7467998a1ec3eb18102cd3ab7ab9"
+          "sha256": "c18a1fc8288d34b7e1a82ac6ce12ad1cd4a3fb1e04777a54afbe6ec7e16b5f5f"
         },
         "ja-jp": {
           "path": "messages/privacy/ja-jp.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "0b26700ede92061c1e98aa469be916e893c3807005905e4bacdae47d3f6b74c7"
+          "sha256": "45972a199bdaf75df30217ab314bbdea951305b8daf0822f0aca3b57269b81b5"
         },
         "pt-br": {
           "path": "messages/privacy/pt-br.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "b9fac84bcd457d1851e80bc8760c8ecb6e63822e7cd05317c48b9efdee55e3e0"
+          "sha256": "c21145928784fdd3d3474e7d69d2f10c080b1d0c0faa85667de615f38924a6c6"
         }
       },
       "mirrorBindings": 2,
@@ -52,31 +52,31 @@
           "path": "messages/support/de-de.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "166a7929369e56da63b0537466b6564b7350318e4ecfa25ad744a25bbfc44954"
+          "sha256": "4cbaac0c312b6183de0df6b882c30df05ad881b81eaec6e8bcd511001b2c7d4d"
         },
         "es-es": {
           "path": "messages/support/es-es.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "a08fb3bd97cd005f0f8ea30611bfe938d38a264de597777d41ca9ff090d6f2c7"
+          "sha256": "f4e27c40029cea1fb221e10877b12d67c3cc4991e8b1fcf75e856ee2c54b2844"
         },
         "fr-fr": {
           "path": "messages/support/fr-fr.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "40212b413856b855ad4034f9baa77f3442d0e5890966e59a49663ab92f30b69d"
+          "sha256": "dbe69f7bca2593d8f560655028cf1e12e70a83b29ebf53acd206fa1be2a6a515"
         },
         "ja-jp": {
           "path": "messages/support/ja-jp.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "fd8953e614d9ff69ff86db8b88f3f4c08a27f2183cfe81597856554f913d8f18"
+          "sha256": "02d7786ef10d4115e7aa8f13f7aa8e353910db3342d14a77d85d3b8b5c516629"
         },
         "pt-br": {
           "path": "messages/support/pt-br.json",
           "publishable": true,
           "resolvedMessages": 36,
-          "sha256": "096d63128dffbb60a7089e7c7629feb23a9c6dab422d634cf2de24dae412f00d"
+          "sha256": "cb28416c90a7c5cead2c58b5310674968f85ebb2be705546079d6f1bd4e24ca8"
         }
       },
       "mirrorBindings": 2,

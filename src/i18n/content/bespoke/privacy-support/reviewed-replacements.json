@@ -32,15 +32,15 @@
     {
       "route": "/privacy",
       "messagePath": "sections.collection.body",
-      "sourceText": "Guests can practice without giving us a name or email. The mobile app asks for analytics consent on first launch; before you allow it, it sends no analytics event and creates no analytics identifier. If you opt in, the app sends basic usage events such as session starts, ends, duration, breathing mode, and platform through our server to GA4 using a random per-install identifier. You can withdraw consent from the in-app Privacy control; withdrawal stops future analytics and removes that identifier. The app does not use the advertising identifier and does not request tracking permission.",
-      "reviewedSourceHash": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d",
+      "sourceText": "Guests can practice without giving us a name or email. The Android app asks for analytics consent on first launch. Until you opt in, it sends no analytics event and creates no analytics identifier. If you opt in, the app sends basic usage events such as session starts, ends, duration, breathing mode, and platform through our server to GA4 using a random per-install identifier. You can withdraw consent from Account settings under Privacy choices. Withdrawal stops future analytics and removes that identifier. The app does not use the advertising identifier and does not request tracking permission.",
+      "reviewedSourceHash": "23a4e5638982040bf8c27815534e1bcc074264daece9a3336b4aaa56808b6cc5",
       "reason": "Current collection disclosure replaced the older catalog text and must retain every data-minimization claim.",
       "translations": {
-        "de-de": "Gäste können üben, ohne uns einen Namen oder eine E-Mail-Adresse anzugeben. Die mobile App bittet beim ersten Start um Zustimmung zu Analysen; bevor Sie zustimmen, sendet sie keine Analyseereignisse und erstellt keine Analysekennung. Wenn Sie zustimmen, sendet die App grundlegende Nutzungsereignisse wie Sitzungsbeginn, -ende und -dauer, Atemmodus und Plattform über unseren Server an GA4 und verwendet dafür eine zufällige Kennung pro Installation. Sie können die Zustimmung über die Datenschutzoptionen in der App widerrufen; dann werden künftige Analysen beendet und die Kennung entfernt. Die App verwendet weder die Werbe-ID noch fordert sie eine Tracking-Berechtigung an.",
-        "es-es": "Los invitados pueden practicar sin facilitarnos un nombre ni un correo electrónico. La app móvil solicita el consentimiento para análisis en el primer inicio; antes de que lo permitas, no envía eventos de análisis ni crea un identificador de análisis. Si aceptas, la app envía eventos básicos de uso, como el inicio, el final y la duración de las sesiones, el modo de respiración y la plataforma, a GA4 a través de nuestro servidor usando un identificador aleatorio por instalación. Puedes retirar el consentimiento desde la opción Privacidad de la app; al hacerlo, se detienen los análisis futuros y se elimina el identificador. No usa el identificador de publicidad ni solicita permiso de seguimiento.",
-        "fr-fr": "Les utilisateurs peuvent pratiquer sans nous communiquer de nom ni d'adresse e-mail. L'application mobile demande votre consentement aux analyses lors du premier lancement ; avant votre accord, elle n'envoie aucun événement d'analyse et ne crée aucun identifiant d'analyse. Si vous acceptez, l'application envoie à GA4, via notre serveur, des événements d'utilisation de base tels que le début, la fin et la durée des séances, le mode de respiration et la plateforme, avec un identifiant aléatoire propre à chaque installation. Vous pouvez retirer votre consentement dans l'option Confidentialité de l'application ; les analyses futures sont alors interrompues et l'identifiant supprimé. Elle n'utilise pas l'identifiant publicitaire et ne demande pas l'autorisation de suivi.",
-        "ja-jp": "ゲストは名前やメールアドレスを提供せずに練習できます。モバイルアプリは初回起動時に分析への同意を求めます。同意するまで、分析イベントを送信せず、分析識別子も作成しません。同意した場合、アプリはインストールごとのランダムな識別子を使い、セッションの開始、終了、継続時間、呼吸モード、プラットフォームなどの基本的な利用イベントをサーバー経由でGA4に送信します。アプリ内のプライバシー設定から同意を撤回できます。撤回すると今後の分析を停止し、識別子を削除します。広告識別子は使用せず、トラッキング許可も要求しません。",
-        "pt-br": "Visitantes podem praticar sem nos fornecer nome ou e-mail. O app móvel pede consentimento para análises na primeira abertura; antes de você permitir, não envia eventos de análise nem cria um identificador de análise. Se você aceitar, o app envia ao GA4, por meio do nosso servidor, eventos básicos de uso, como início, término e duração da sessão, modo de respiração e plataforma, usando um identificador aleatório por instalação. Você pode retirar o consentimento na opção Privacidade do app; isso interrompe as análises futuras e remove o identificador. O app não usa o identificador de publicidade nem solicita permissão de rastreamento."
+        "de-de": "Gäste können üben, ohne uns einen Namen oder eine E-Mail-Adresse anzugeben. Die Android-App bittet beim ersten Start um Zustimmung zu Analysen; bevor Sie zustimmen, sendet sie keine Analyseereignisse und erstellt keine Analysekennung. Wenn Sie zustimmen, sendet die App grundlegende Nutzungsereignisse wie Sitzungsbeginn, -ende und -dauer, Atemmodus und Plattform über unseren Server an GA4 und verwendet dafür eine zufällige Kennung pro Installation. Sie können die Zustimmung über „Konto“ unter „Datenschutzoptionen“ widerrufen; dann werden künftige Analysen beendet und die Kennung entfernt. Die App verwendet weder die Werbe-ID noch fordert sie eine Tracking-Berechtigung an.",
+        "es-es": "Los invitados pueden practicar sin facilitarnos un nombre ni un correo electrónico. La app para Android solicita el consentimiento para análisis en el primer inicio; antes de que lo permitas, no envía eventos de análisis ni crea un identificador de análisis. Si aceptas, la app envía eventos básicos de uso, como el inicio, el final y la duración de las sesiones, el modo de respiración y la plataforma, a GA4 a través de nuestro servidor usando un identificador aleatorio por instalación. Puedes retirar el consentimiento desde Cuenta, en Opciones de privacidad; al hacerlo, se detienen los análisis futuros y se elimina el identificador. No usa el identificador de publicidad ni solicita permiso de seguimiento.",
+        "fr-fr": "Les utilisateurs peuvent pratiquer sans nous communiquer de nom ni d'adresse e-mail. L'application Android demande votre consentement aux analyses lors du premier lancement ; avant votre accord, elle n'envoie aucun événement d'analyse et ne crée aucun identifiant d'analyse. Si vous acceptez, l'application envoie à GA4, via notre serveur, des événements d'utilisation de base tels que le début, la fin et la durée des séances, le mode de respiration et la plateforme, avec un identifiant aléatoire propre à chaque installation. Vous pouvez retirer votre consentement dans Compte, sous Choix de confidentialité ; les analyses futures sont alors interrompues et l'identifiant supprimé. Elle n'utilise pas l'identifiant publicitaire et ne demande pas l'autorisation de suivi.",
+        "ja-jp": "ゲストは名前やメールアドレスを提供せずに練習できます。Android アプリは初回起動時に分析への同意を求めます。同意するまで、分析イベントを送信せず、分析識別子も作成しません。同意した場合、アプリはインストールごとのランダムな識別子を使い、セッションの開始、終了、継続時間、呼吸モード、プラットフォームなどの基本的な利用イベントをサーバー経由でGA4に送信します。「アカウント」の「プライバシーの設定」から同意を撤回できます。撤回すると今後の分析を停止し、識別子を削除します。広告識別子は使用せず、トラッキング許可も要求しません。",
+        "pt-br": "Visitantes podem praticar sem nos fornecer nome ou e-mail. O app para Android pede consentimento para análises na primeira abertura; antes de você permitir, não envia eventos de análise nem cria um identificador de análise. Se você aceitar, o app envia ao GA4, por meio do nosso servidor, eventos básicos de uso, como início, término e duração da sessão, modo de respiração e plataforma, usando um identificador aleatório por instalação. Você pode retirar o consentimento em Conta, nas Opções de privacidade; isso interrompe as análises futuras e remove o identificador. O app não usa o identificador de publicidade nem solicita permissão de rastreamento."
       }
     },
     {
@@ -158,43 +158,43 @@
     {
       "route": "/support",
       "messagePath": "commonQuestions.deletion.beforeAction",
-      "sourceText": "In the app, open your account menu. On the website, open Your practice and scroll to the bottom. Then choose",
-      "reviewedSourceHash": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6",
-      "reason": "Current in-product deletion instructions supersede the stale email-based catalog fragments.",
+      "sourceText": "Open Your practice on the web",
+      "reviewedSourceHash": "de69b20a731757b7150cb27ca707968d5fa107a5478c9495c91fcd385ec59161",
+      "reason": "Web deletion steps cover sign-in, email verification and the scope of deletion.",
       "translations": {
-        "de-de": "Öffnen Sie in der App Ihr Kontomenü. Öffnen Sie auf der Website die Seite „Deine Praxis“ und scrollen Sie nach unten. Wählen Sie dann",
-        "es-es": "En la app, abre el menú de tu cuenta. En el sitio web, abre «Tu práctica» y desplázate hasta el final. Luego elige",
-        "fr-fr": "Dans l'application, ouvrez le menu de votre compte. Sur le site web, ouvrez « Votre pratique » et faites défiler jusqu'en bas. Choisissez ensuite",
-        "ja-jp": "アプリではアカウントメニューを開きます。ウェブサイトでは「あなたの練習」を開き、一番下までスクロールします。次の項目を選択します：",
-        "pt-br": "No app, abra o menu da sua conta. No site, abra “Sua prática” e role até o final. Depois escolha"
+        "de-de": "„Deine Praxis“ im Browser öffnen",
+        "es-es": "Abrir «Tu práctica» en la web",
+        "fr-fr": "Ouvrir « Votre pratique » sur le site",
+        "ja-jp": "ウェブで「あなたの練習」を開く",
+        "pt-br": "Abrir “Sua prática” no site"
       }
     },
     {
       "route": "/support",
       "messagePath": "commonQuestions.deletion.action",
-      "sourceText": "Delete account.",
-      "reviewedSourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
-      "reason": "Current in-product action label supersedes the stale email-based catalog fragments.",
+      "sourceText": "Sign in with the same account you use in Deep Breathing. Scroll to the bottom, select “Delete account” and confirm the request.",
+      "reviewedSourceHash": "c73cff0958814f45fbee44fc7b1cc77ed4ae33640841e9e0bb815dc0fdbee9d1",
+      "reason": "Web deletion steps cover sign-in, email verification and the scope of deletion.",
       "translations": {
-        "de-de": "Konto löschen.",
-        "es-es": "Eliminar cuenta.",
-        "fr-fr": "Supprimer le compte.",
-        "ja-jp": "アカウントを削除。",
-        "pt-br": "Excluir conta."
+        "de-de": "Melden Sie sich mit Ihrem Deep Breathing-Konto an. Wählen Sie ganz unten „Konto löschen“ und bestätigen Sie die Anfrage.",
+        "es-es": "Inicia sesión con la misma cuenta que usas en Deep Breathing. Al final de la página, selecciona «Eliminar cuenta» y confirma la solicitud.",
+        "fr-fr": "Connectez-vous avec votre compte Deep Breathing. En bas de la page, sélectionnez « Supprimer le compte » et confirmez la demande.",
+        "ja-jp": "Deep Breathing と同じアカウントでログインし、ページ下部の「アカウントを削除」を選び、リクエストを確認します。",
+        "pt-br": "Entre com a mesma conta que usa no Deep Breathing. No fim da página, selecione “Excluir conta” e confirme a solicitação."
       }
     },
     {
       "route": "/support",
       "messagePath": "commonQuestions.deletion.afterAction",
-      "sourceText": "We email you a confirmation link. Your account and synced practice data are permanently deleted only after you confirm using that link.",
-      "reviewedSourceHash": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97",
-      "reason": "Current confirmation-link deletion claim supersedes the stale email-subject and 30-day catalog claim.",
+      "sourceText": "Follow the confirmation link we email you. Only then do we permanently delete your account, synced sessions, statistics and settings. Local copies remain until you clear app or browser data.",
+      "reviewedSourceHash": "9acb5cf87a884001edc5bc23fd667633fc3d4f3fe0ebbaad20dd976a409b99d9",
+      "reason": "Web deletion steps cover sign-in, email verification and the scope of deletion.",
       "translations": {
-        "de-de": "Wir senden Ihnen einen Bestätigungslink per E-Mail. Ihr Konto und die synchronisierten Übungsdaten werden erst dauerhaft gelöscht, nachdem Sie die Löschung über diesen Link bestätigt haben.",
-        "es-es": "Te enviamos un enlace de confirmación por correo electrónico. Tu cuenta y los datos de prácticas sincronizados solo se eliminan permanentemente después de que confirmes la eliminación mediante ese enlace.",
-        "fr-fr": "Nous vous envoyons un lien de confirmation par e-mail. Votre compte et les données de pratique synchronisées ne sont supprimés définitivement qu'après votre confirmation via ce lien.",
-        "ja-jp": "確認リンクをメールでお送りします。そのリンクから削除を確認した後に、アカウントと同期された練習データを完全に削除します。",
-        "pt-br": "Enviamos um link de confirmação por e-mail. Sua conta e os dados de prática sincronizados só são excluídos permanentemente depois que você confirma a exclusão por esse link."
+        "de-de": "Folgen Sie dem Bestätigungslink in unserer E-Mail. Erst dann löschen wir Ihr Konto sowie synchronisierte Sitzungen, Statistiken und Einstellungen dauerhaft. Lokale Kopien bleiben erhalten, bis Sie die App- oder Browserdaten löschen.",
+        "es-es": "Abre el enlace de confirmación que te enviamos por correo. Solo entonces eliminaremos definitivamente tu cuenta y las sesiones, estadísticas y preferencias sincronizadas. Las copias locales se conservan hasta que borres los datos de la app o del navegador.",
+        "fr-fr": "Suivez le lien de confirmation envoyé par e-mail. Ce n’est qu’alors que nous supprimons définitivement votre compte ainsi que vos séances, statistiques et réglages synchronisés. Les copies locales restent disponibles jusqu’à ce que vous effaciez les données de l’application ou du navigateur.",
+        "ja-jp": "メールで届く確認リンクを開くと、アカウントと同期済みのセッション、統計、設定が完全に削除されます。端末内のコピーは、アプリまたはブラウザのデータを消去するまで残ります。",
+        "pt-br": "Acesse o link de confirmação enviado por e-mail. Só então excluímos permanentemente sua conta e as sessões, estatísticas e configurações sincronizadas. As cópias locais permanecem até você limpar os dados do app ou do navegador."
       }
     },
     {

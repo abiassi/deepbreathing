@@ -21,7 +21,7 @@
   "sections": {
     "collection": {
       "title": "Co zbieramy",
-      "body": "Goście mogą ćwiczyć bez podawania nam imienia i nazwiska ani adresu e-mail. Aplikacja mobilna prosi o zgodę analityczną przy pierwszym uruchomieniu; zanim na to zezwolisz, nie wysyła żadnego zdarzenia analitycznego i nie tworzy identyfikatora analitycznego. Jeśli się zgodzisz, aplikacja będzie wysyłać podstawowe zdarzenia użytkowania, takie jak rozpoczęcie i zakończenie sesji, czas trwania, tryb oddychania i platforma, przez nasz serwer do GA4, korzystając z losowego identyfikatora instalacji. Możesz wycofać zgodę w ramach kontroli prywatności w aplikacji; wycofanie zatrzymuje przyszłe analizy i usuwa ten identyfikator. Aplikacja nie korzysta z identyfikatora reklamowego i nie prosi o pozwolenie na śledzenie."
+      "body": "Goście mogą ćwiczyć bez podawania nam imienia i nazwiska ani adresu e-mail. Aplikacja na Androida prosi o zgodę analityczną przy pierwszym uruchomieniu; zanim na to zezwolisz, nie wysyła żadnego zdarzenia analitycznego i nie tworzy identyfikatora analitycznego. Jeśli się zgodzisz, aplikacja będzie wysyłać podstawowe zdarzenia użytkowania, takie jak rozpoczęcie i zakończenie sesji, czas trwania, tryb oddychania i platforma, przez nasz serwer do GA4, korzystając z losowego identyfikatora instalacji. Możesz wycofać zgodę w sekcji Konto, wybierając Opcje prywatności; wycofanie zatrzymuje przyszłe analizy i usuwa ten identyfikator. Aplikacja nie korzysta z identyfikatora reklamowego i nie prosi o pozwolenie na śledzenie."
     },
     "accounts": {
       "title": "Opcjonalne konta i synchronizacja",
