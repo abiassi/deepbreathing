@@ -48,7 +48,7 @@ jobs:
         if: success() || failure()
         run: pnpm run check:native-i18n
 
-      - name: Run web and release tests
+      - name: Run web, shared package and release tests
         if: success() || failure()
         run: pnpm test
 

@@ -47,6 +47,16 @@ test("iOS localization keeps expo-localization supportedLocales and app.json loc
   );
 });
 
+test("iOS enables background audio and Sign in with Apple", () => {
+  const { expo } = JSON.parse(fs.readFileSync(path.join(ROOT, "apps/mobile/app.json"), "utf8"));
+  assert.deepEqual(expo.ios.infoPlist.UIBackgroundModes, ["audio"]);
+  assert.equal(expo.ios.usesAppleSignIn, true);
+  assert.ok(
+    expo.plugins.some((plugin) => (Array.isArray(plugin) ? plugin[0] : plugin) === "expo-apple-authentication"),
+    "Sign in with Apple requires the expo-apple-authentication plugin",
+  );
+});
+
 test("mobile bundle preserves no-OTA, symbol stripping, codec exclusion, and lucide-react import boundary", () => {
   const mobilePkg = JSON.parse(fs.readFileSync(path.join(ROOT, "apps/mobile/package.json"), "utf8"));
   assert.equal(

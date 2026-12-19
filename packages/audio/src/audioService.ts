@@ -179,6 +179,7 @@ export class AudioService {
   private envelopeAnalyser: AnalyserNode | null = null;
   private debug = false;
   private disposed = false;
+  private pendingSuspend: symbol | null = null;
   private activeCueBuses = new Set<GainNode>();
   // Keep the per-cue teardown alongside the output bus. react-native-audio-api
   // does not implement the DOM EventTarget surface, and a cue graph contains
@@ -582,6 +583,17 @@ export class AudioService {
    */
   private async ensureContextReady() {
     if (this.disposed) return false;
+    if (this.pendingSuspend) {
+      // Foregrounding or starting another session can beat the fade timer.
+      this.pendingSuspend = null;
+      if (this.masterGain && this.ctx && this.ctx.state !== 'closed') {
+        try {
+          this.restoreMaster(this.masterGain);
+        } catch {
+          // A context interrupted during the fade may need rebuilding below.
+        }
+      }
+    }
     this.log('ensureContextReady:begin');
     this.initContext();
     if (!this.ctx) return false;
@@ -906,16 +918,32 @@ export class AudioService {
     });
   }
 
+  private anchorMaster(gain: GainNode) {
+    const now = gain.context.currentTime;
+    const level = gain.gain.value;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(level, now);
+    return now;
+  }
+
+  private restoreMaster(gain: GainNode) {
+    const now = this.anchorMaster(gain);
+    // A later mute or volume change can retarget this without leaving a
+    // pending linear ramp endpoint that would undo the user's choice.
+    gain.gain.setTargetAtTime(this.effectiveMasterGain(), now, 0.03);
+  }
+
   public async dispose() {
     if (this.disposed) return;
     this.disposed = true;
 
     const context = this.ctx;
-    if (context && this.masterGain && context.state !== 'closed') {
+    if (context?.state === 'running' && this.masterGain) {
       try {
-        const now = context.currentTime;
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(0, now);
+        const now = this.anchorMaster(this.masterGain);
+        this.masterGain.gain.linearRampToValueAtTime(0, now + 0.03);
+        // Closing the context immediately would discard the release ramp.
+        await new Promise((resolve) => setTimeout(resolve, 50));
       } catch {
         // Context may already be closing.
       }
@@ -964,19 +992,17 @@ export class AudioService {
   }
 
   public async fadeOutAndSuspend(options: { fadeSeconds?: number } = {}) {
-    const fadeSeconds = options.fadeSeconds ?? 0.35;
+    const fadeSeconds = Math.max(0.05, options.fadeSeconds ?? 0.35);
     if (!this.ctx || !this.masterGain) return;
     if (this.ctx.state !== 'running') return;
 
     const context = this.ctx;
     const masterGain = this.masterGain;
-    const now = context.currentTime;
-    const previousMaster = masterGain.gain.value;
-
+    const request = Symbol();
+    this.pendingSuspend = request;
     try {
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(previousMaster, now);
-      masterGain.gain.linearRampToValueAtTime(0, now + Math.max(0.05, fadeSeconds));
+      const now = this.anchorMaster(masterGain);
+      masterGain.gain.linearRampToValueAtTime(0, now + fadeSeconds);
     } catch {
       // ignore
     }
@@ -992,6 +1018,8 @@ export class AudioService {
 
     // A native interruption can replace/close the context during the fade.
     // Never suspend or restore a gain on a context that is no longer current.
+    if (this.pendingSuspend !== request) return;
+    this.pendingSuspend = null;
     if (this.disposed || this.ctx !== context || this.masterGain !== masterGain) return;
 
     try {
@@ -1000,9 +1028,10 @@ export class AudioService {
       // ignore
     }
 
+    if (this.disposed || this.ctx !== context || this.masterGain !== masterGain) return;
     try {
-      masterGain.gain.cancelScheduledValues(context.currentTime);
-      masterGain.gain.setValueAtTime(this.effectiveMasterGain(), context.currentTime);
+      // The audio clock advances again on resume, or immediately if suspend failed.
+      this.restoreMaster(masterGain);
     } catch {
       // ignore
     }
@@ -1447,8 +1476,9 @@ export class AudioService {
       // Cancel any session-arc frequency ramps so the gain ramp lands cleanly.
       try {
         node.osc.frequency.cancelScheduledValues(t);
+        const level = node.gain.gain.value;
         node.gain.gain.cancelScheduledValues(t);
-        node.gain.gain.setValueAtTime(node.gain.gain.value, t);
+        node.gain.gain.setValueAtTime(level, t);
         node.gain.gain.linearRampToValueAtTime(0, t + 1);
       } catch {
         // Ignore a node that was invalidated by an interruption.

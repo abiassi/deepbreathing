@@ -16,11 +16,19 @@ import {
 class FakeParam {
   value = 0;
 
-  setValueAtTime(value: number) { this.value = value; return this; }
-  linearRampToValueAtTime(value: number) { this.value = value; return this; }
-  exponentialRampToValueAtTime(value: number) { this.value = value; return this; }
-  setTargetAtTime(value: number) { this.value = value; return this; }
-  cancelScheduledValues() { return this; }
+  readonly timeline: Array<{ kind: string; value: number; time: number; constant?: number }> = [];
+
+  private record(kind: string, value: number, time: number, constant?: number) {
+    this.timeline.push({ kind, value, time, constant });
+    this.value = value;
+    return this;
+  }
+
+  setValueAtTime(value: number, time: number) { return this.record('set', value, time); }
+  linearRampToValueAtTime(value: number, time: number) { return this.record('linear', value, time); }
+  exponentialRampToValueAtTime(value: number, time: number) { return this.record('exponential', value, time); }
+  setTargetAtTime(value: number, time: number, constant: number) { return this.record('target', value, time, constant); }
+  cancelScheduledValues(time: number) { return this.record('cancel', this.value, time); }
 }
 
 class FakeNode {
@@ -112,7 +120,7 @@ class FakeBuffer {
 
 class FakeContext {
   state: AudioContextState | 'interrupted' = 'running';
-  readonly currentTime = 0;
+  currentTime = 0;
   readonly sampleRate = 44100;
   readonly destination: FakeNode;
   readonly createdNodes: FakeNode[] = [];
@@ -298,6 +306,130 @@ describe('AudioService lifecycle safety', () => {
     expect(masterGain.gain.value).toBe(1);
     service.setMasterVolume(-0.2);
     expect(masterGain.gain.value).toBe(0);
+  });
+});
+
+describe('audio release timelines', () => {
+  const masterOf = (service: AudioService) =>
+    (service as unknown as { masterGain: FakeGain }).masterGain.gain;
+
+  function expectRelease(param: FakeParam, now: number) {
+    const [anchor, release] = param.timeline.slice(-2);
+    expect(anchor).toMatchObject({ kind: 'set', time: now });
+    expect(anchor.value).toBeGreaterThan(0);
+    expect(release).toMatchObject({ kind: 'linear', value: 0 });
+    expect(release.time).toBeGreaterThan(now);
+    return release.time;
+  }
+
+  it('releases the guide bus before stopping its voices', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const service = createService(context);
+    await service.startSoundGuide('#e11d48');
+    const { soundGuide } = service as unknown as { soundGuide: { voiceBus: FakeGain } };
+    context.currentTime = 3;
+    service.stopSoundGuide();
+    const end = expectRelease(soundGuide.voiceBus.gain, context.currentTime);
+    expect(context.sources.length).toBeGreaterThan(0);
+    for (const source of context.sources) expect(source.stopCalls.at(-1)).toBeGreaterThanOrEqual(end);
+  });
+
+  it('releases every drone partial before its oscillator stops', async () => {
+    const context = new FakeContext();
+    const service = createService(context);
+    await service.startDrone('#e11d48');
+    const { droneNodes } = service as unknown as { droneNodes: Array<{ gain: FakeGain; osc: FakeSource }> };
+    context.currentTime = 3;
+    service.stopDrone();
+    expect(droneNodes.length).toBeGreaterThan(0);
+    for (const { gain, osc } of droneNodes) {
+      const end = expectRelease(gain.gain, context.currentTime);
+      expect(osc.stopCalls.at(-1)).toBeGreaterThanOrEqual(end);
+    }
+  });
+
+  it('leaves the context running until the master release can render on disposal', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const service = createService(context);
+    await service.startDrone('#e11d48');
+    context.currentTime = 3;
+    const master = masterOf(service);
+    const disposal = service.dispose();
+    const end = expectRelease(master, context.currentTime);
+    await vi.advanceTimersByTimeAsync(Math.floor((end - context.currentTime) * 1000) - 1);
+    expect(context.state).toBe('running');
+    await vi.advanceTimersByTimeAsync(100);
+    await disposal;
+    expect(context.state).toBe('closed');
+  });
+
+  it.each([0, 0.25])('finishes a %ss fade before suspension and eases back to the saved level', async (fadeSeconds) => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const service = createService(context);
+    service.setMasterVolume(0.65);
+    await service.startDrone('#e11d48');
+    context.currentTime = 3;
+    const master = masterOf(service);
+    const suspension = service.fadeOutAndSuspend({ fadeSeconds });
+    const end = expectRelease(master, context.currentTime);
+    expect(end - context.currentTime).toBeCloseTo(Math.max(0.05, fadeSeconds));
+    await vi.advanceTimersByTimeAsync(Math.floor((end - context.currentTime) * 1000) - 1);
+    expect(context.state).toBe('running');
+    context.currentTime = end;
+    await vi.advanceTimersByTimeAsync(100);
+    await suspension;
+    expect(context.state).toBe('suspended');
+    expect(master.timeline.slice(-2)).toMatchObject([
+      { kind: 'set', time: end, value: 0 },
+      { kind: 'target', time: end, value: 0.65 },
+    ]);
+    expect(master.timeline.at(-1)?.constant).toBeGreaterThan(0);
+  });
+
+  it('does not suspend a session restarted during the fade', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const service = createService(context);
+    await service.startDrone('#e11d48');
+    const suspension = service.fadeOutAndSuspend();
+    await vi.advanceTimersByTimeAsync(100);
+    await service.resume();
+    await vi.advanceTimersByTimeAsync(500);
+    await suspension;
+    expect(context.state).toBe('running');
+    expect(masterOf(service).value).toBe(1);
+  });
+
+  it('keeps the output open for the completion cue after stopping layers and cues', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const service = createService(context);
+    await service.startDrone('#e11d48');
+    service.stopAmbient();
+    service.stopCues();
+    const before = context.sources.length;
+    service.playCompletionCue();
+    const notes = context.sources.slice(before);
+    expect(notes).toHaveLength(2);
+    expect(notes.every((note) => note.started)).toBe(true);
+    await vi.advanceTimersByTimeAsync(750);
+    expect(context.state).toBe('running');
+    expect(masterOf(service).value).toBeGreaterThan(0);
+  });
+
+  it('resumes an interrupted context on demand', async () => {
+    vi.useFakeTimers();
+    const context = new FakeContext();
+    const service = createService(context);
+    await service.startDrone('#e11d48');
+    context.state = 'interrupted';
+    const resume = service.resume();
+    context.resolveResume?.();
+    expect(await resume).toBe(true);
+    expect(context.state).toBe('running');
   });
 });
 
