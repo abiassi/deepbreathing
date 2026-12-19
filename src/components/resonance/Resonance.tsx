@@ -589,6 +589,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
     const handleBackground = () => {
       if (!isRunning) return;
+      scheduledPhaseRef.current = BreathingPhase.Idle;
       setIsRunning(false);
       setInstructionKey('session.paused');
       // Soft-commit the elapsed time. iOS Safari fires visibilitychange/
@@ -759,8 +760,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const handleDurationSelect = useCallback((value: number | null) => {
     setSelectedDuration(value);
-    sessionClockStartRef.current = 0;
-    setSessionProgress(0);
+    if (!isRunningRef.current) {
+      sessionClockStartRef.current = 0;
+      setSessionProgress(0);
+    }
     updateDurationParam(value);
   }, [updateDurationParam]);
 
@@ -1157,8 +1160,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         }
         if (ambient) {
           await startAmbientLayers(audio, soundPreset);
-          if (soundGuideEnabled && phaseStartRef.current === startedAt &&
-              sessionClockStartRef.current === startedAt - sessionSeconds * 1000 &&
+          if (soundGuideEnabled && soundPresetRef.current === soundPreset && phaseStartRef.current === startedAt &&
+              sessionClockStartRef.current !== 0 &&
               scheduledPhaseRef.current === BreathingPhase.Inhale) {
             const pattern = BREATHING_PATTERNS[activeMode];
             const remaining = pattern.inhale * speedMultiplier - (Date.now() - startedAt) / 1000;
@@ -1176,6 +1179,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         soundHintTimeoutRef.current = window.setTimeout(() => setSoundHintVisible(false), 4200);
       }
     } else {
+      scheduledPhaseRef.current = BreathingPhase.Idle;
       setIsRunning(false);
       setIsProtocolMode(false);
       setPhase(BreathingPhase.Idle);
