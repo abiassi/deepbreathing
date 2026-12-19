@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { Platform } from 'react-native';
 import { AudioContext as RNAudioContext, AudioManager } from 'react-native-audio-api';
 import { AudioService, ModeName } from '@resonance/audio';
 
+import { beginAndroidPlayback } from './android-playback';
 import { BREATHING_PATTERNS } from '../components/breathing-web/constants';
 
 /**
@@ -70,20 +72,23 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
   const pendingCompletionRef = useRef<{ generation: number; muted: boolean } | null>(null);
   const playedCompletionGenerationRef = useRef<number | null>(null);
   const mutedRef = useRef(false);
+  const endPlaybackRef = useRef<(() => void) | null>(null);
+  const silentRef = useRef(false);
 
   const getEngine = useCallback(() => {
     if (!engineRef.current) {
-      
       // One-time AVAudioSession setup — 'playback' survives the silent switch
       // and (with UIBackgroundModes:audio) the lock screen.
-      try {
-        AudioManager.setAudioSessionOptions({
-          iosCategory: 'playback',
-          iosMode: 'default',
-          iosOptions: [],
-        });
-      } catch (error) {
-        if (__DEV__) console.warn('[soundscape] audio session setup failed', error);
+      if (Platform.OS === 'ios') {
+        try {
+          AudioManager.setAudioSessionOptions({
+            iosCategory: 'playback',
+            iosMode: 'default',
+            iosOptions: [],
+          });
+        } catch (error) {
+          if (__DEV__) console.warn('[soundscape] audio session setup failed', error);
+        }
       }
       engineRef.current = new AudioService({
         debug: __DEV__,
@@ -265,7 +270,19 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     const mode = isModeName(params.mode) ? (params.mode as ModeName) : modeRef.current;
 
     const engine = getEngine();
-    engine.toggleMute(muted);
+    if (Platform.OS === 'android' && active && !muted) {
+      endPlaybackRef.current ??= beginAndroidPlayback((silent) => {
+        silentRef.current = silent;
+        engine.toggleMute(silent);
+      });
+    } else {
+      endPlaybackRef.current?.();
+      endPlaybackRef.current = null;
+      // Keep interrupted completion cues silent until the next session.
+      if (active) silentRef.current = false;
+      if (silentRef.current) engine.toggleMute(true);
+      else engine.toggleMute(muted);
+    }
 
     const modeChanged = mode !== modeRef.current;
     modeRef.current = mode;
@@ -345,6 +362,8 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
       activeRef.current = false;
       startGenRef.current += 1;
       stopTick();
+      endPlaybackRef.current?.();
+      endPlaybackRef.current = null;
       void engineRef.current?.dispose();
       engineRef.current = null;
     };

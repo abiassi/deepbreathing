@@ -7,9 +7,11 @@
   "build": {
     "development": {
       "developmentClient": true,
+      "android": { "buildType": "apk" },
       "distribution": "internal"
     },
     "preview": {
+      "android": { "buildType": "apk" },
       "distribution": "internal",
       "ios": {
         "simulator": false
@@ -24,6 +26,7 @@
     },
     "production": {
       "autoIncrement": true,
+      "android": { "buildType": "app-bundle" },
       "ios": {
         "image": "macos-tahoe-26.6-xcode-27.1"
       }
