@@ -31,7 +31,7 @@ export interface AuthenticatedPracticeReceiptProps {
 }
 
 type StatsEntryEventParams = {
-  source: StatsEntrySource;
+  ui_source: StatsEntrySource;
   mode: string;
   session_seconds: number;
 };
@@ -67,7 +67,7 @@ function trackStatsEntryEvent(
   if (!gtag) return;
 
   gtag("event", eventName, {
-    source: source,
+    ui_source: source,
     mode: mode,
     session_seconds: normalizeSessionSeconds(sessionSeconds),
   });

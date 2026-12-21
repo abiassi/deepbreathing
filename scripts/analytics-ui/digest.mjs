@@ -183,7 +183,7 @@ export async function collectIntegrityScan({ startDate, endDate }) {
   }
   const token = googleAuth.token;
 
-  const [queryPaths, nonProdCore, promptCounts, sessionReceipt, metaRes] = await Promise.all([
+  const [queryPaths, nonProdCore, promptCounts, uiSources, metaRes] = await Promise.all([
     ga4RunReport(token, {
       dateRanges: [{ startDate, endDate }],
       dimensions: [{ name: "pagePath" }],
@@ -233,8 +233,8 @@ export async function collectIntegrityScan({ startDate, endDate }) {
     }).catch(() => []),
     ga4RunReport(token, {
       dateRanges: [{ startDate, endDate }],
-      dimensions: [{ name: "eventName" }],
-      metrics: [{ name: "totalUsers" }, { name: "eventCount" }],
+      dimensions: [{ name: "sessionSource" }],
+      metrics: [{ name: "sessions" }, { name: "eventCount" }],
       dimensionFilter: {
         andGroup: {
           expressions: [
@@ -242,14 +242,15 @@ export async function collectIntegrityScan({ startDate, endDate }) {
             {
               filter: {
                 fieldName: "sessionSource",
-                stringFilter: { matchType: "EXACT", value: "session_receipt" },
+                inListFilter: {
+                  values: ["pattern_stepper", "session_receipt", "player_pill", "account_menu", "settings_drawer"],
+                },
               },
             },
           ],
         },
       },
-      limit: 20,
-    }).catch(() => []),
+    }).catch(() => null),
     fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${GA4_PROPERTY_ID}/metadata`, {
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { Authorization: `Bearer ${token}` },
@@ -280,12 +281,17 @@ export async function collectIntegrityScan({ startDate, endDate }) {
     eventName: r.dimensionValues?.[1]?.value,
     users: Number(r.metricValues?.[0]?.value ?? 0),
   }));
-  const sessionReceiptEvents = (sessionReceipt ?? []).reduce(
-    (s, r) => s + Number(r.metricValues?.[1]?.value ?? 0),
-    0,
-  );
+  const uiSourceSessions = uiSources?.reduce(
+    (sum, row) => sum + Number(row.metricValues[0].value), 0,
+  ) ?? null;
+  const receipt = uiSources?.find((row) => row.dimensionValues[0].value === "session_receipt");
 
   const newDefects = [];
+  if (uiSourceSessions === null) {
+    newDefects.push("Could not check GA4 for player controls recorded as traffic sources");
+  } else if (uiSourceSessions > 0) {
+    newDefects.push(`${fmtInt(uiSourceSessions)} sessions attributed to player controls in this window. Check dates against the ui_source rollout.`);
+  }
   if (queryPathRows.length > 0) {
     newDefects.push(`${queryPathRows.length} tracked page URL(s) still include query parameters`);
   }
@@ -304,7 +310,8 @@ export async function collectIntegrityScan({ startDate, endDate }) {
     queryPathCount: queryPathRows.length,
     nonProdCoreCount: nonProdRows.length,
     promptShown: { ...prompt, eventsPerUser: Number(promptEventsPerUser.toFixed(2)) },
-    knownSessionReceiptEvents: sessionReceiptEvents,
+    knownSessionReceiptEvents: uiSources ? Number(receipt?.metricValues[1].value ?? 0) : null,
+    uiSourceSessions,
     hasAppleCampaignDim,
     newDefects,
   };

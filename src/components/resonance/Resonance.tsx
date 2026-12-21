@@ -35,7 +35,7 @@ import {
   isTechniqueSpecificPath,
 } from './active-pattern-tag';
 
-function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
+function trackEvent(name: string, params?: Record<string, string | number | boolean> & { source?: never }) {
   if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
     (window as any).gtag('event', name, params);
   }
@@ -841,7 +841,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     if ((prevPreset === 'off') !== (nextPreset === 'off')) {
       trackEvent('player_mute_toggled', {
         muted: nextPreset === 'off',
-        source,
+        ui_source: source,
         mode: activeMode,
         running: isRunning,
       });
@@ -1288,7 +1288,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       to_mode: nextMode,
       from: currentMode,
       to: nextMode,
-      source: 'pattern_stepper',
+      ui_source: 'pattern_stepper',
       origin_path: pathname,
       destination_path: destinationPath,
     });
