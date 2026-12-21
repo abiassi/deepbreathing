@@ -30,7 +30,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
 | 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
 | 2026-11-30 | [Web player bar: silent-desk sound pill and orbiting session-progress dot](#2026-11-30-web-player-bar-silent-desk-sound-pill-and-orbiting-session-progress-dot) | 🔄 Implemented; PR pending |
-| 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🔄 Implemented; rolled out to all web visitors on merge |
+| 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🟡 Mixed — kept in production (2026-12-21: completed share 39.2% → 51.9% over 1,512 starts; user-level +4.5 pp p=0.093; start-rate guardrail confounded by traffic mix / Dec 7 spike, rebounded to 39.8%) |
 | 2026-11-14 | [Track mode changes through practice links](#2026-11-14-track-mode-changes-through-practice-links) | 🔄 Implemented locally; deployment pending |
 | 2026-11-13 | [Fit the iOS Modes sheet to its rows](#2026-11-13-fit-the-ios-modes-sheet-to-its-rows) | 🔄 Implemented locally; release pending |
 | 2026-11-12 | [Restore iOS modes scrolling](#2026-11-12-restore-ios-modes-scrolling) | 🔄 Implemented locally; release pending |
@@ -248,7 +248,20 @@ The website uses one Apple campaign token, `ct=dbe_website`. Read web engagement
 
 ### 2026-11-14: Sound guide: a breath-shaped voice for eyes-closed practice
 
-**Status:** 🔄 Implemented. On by default for every web visitor from the merge of [PR #103](https://github.com/abiassi/deepbreathing/pull/103) (sound guide v3.1). `?sound=classic` plays the previous cues. iOS is not included. Design and evidence: [`docs/audio/SOUND-DESIGN-2026-11.md`](audio/SOUND-DESIGN-2026-11.md).
+**Status:** 🟡 Mixed — kept in production. On by default for every web visitor from the merge of [PR #103](https://github.com/abiassi/deepbreathing/pull/103) (sound guide v3.1). `?sound=classic` plays the previous cues. iOS is not included. Design and evidence: [`docs/audio/SOUND-DESIGN-2026-11.md`](audio/SOUND-DESIGN-2026-11.md).
+
+**Verdict (2026-12-21): 🟡 Mixed — kept in production.** Abi decided to keep Sound Guide on by default for all web visitors. Completion exceeded the target, but the start-rate guardrail broke, a failure under the pre-committed rule.
+
+GA4 property `527524722`, queried 2026-12-21. Counts are events / users.
+
+| Web window | `page_viewed_breathing` | `breathing_session_start` | `breathing_session_end` (`reason = completed`) |
+| --- | ---: | ---: | ---: |
+| Baseline (2026-10-14 to 2026-11-10) | 4,003 / 1,994 | 1,581 / 799 | 620 / 342 |
+| First four full weeks (2026-11-16 to 2026-12-13) | 4,173 / 1,906 | 1,512 / 609 | 784 / 288 |
+
+- **Completed share of starts** rose from 39.2% (620/1,581) to 51.9% (784/1,512), up 12.6 pp (95% CI [+9.2, +16.1] pp, p < 0.0001). This cleared both thresholds (+4 pp and ≥1,200 starts). Repeat sessions by the same person make the event-level p-value optimistic.
+- **Starters completing at least one session** rose from 42.8% (342/799) to 47.3% (288/609), up 4.5 pp (95% CI [−0.8, +9.7] pp, p = 0.093). The estimate remains uncertain. It reached 50.0% (90/180) on Dec 13–19.
+- **Viewer-to-starter rate** fell from 40.1% to 32.0% (−8.1 pp against a maximum drop of 3 pp). It was already 35.6% (459/1,289) on Nov 16–Dec 6, before the Dec 7 traffic spike, and rebounded to 39.8% (180/452) on Dec 13–19. Sound Guide only plays after a session starts. Changes in traffic and page mix, including the spike, likely confounded this comparison. The before/after data cannot establish the cause.
 
 **Listening pass 1 (2026-11-14):** Abi heard a mosquito and a whoosh in the first version. Each layer was recorded alone: the mosquito was the tone (a pure sine that reached 494 Hz as it swelled) and the whoosh was the air layer (noise sweeping 1.5 octaves). The second version keeps the voice low and warm, with no glide and no sweep. It has been measured, not heard.
 
