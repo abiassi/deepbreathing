@@ -676,3 +676,162 @@ describe('sound guide lifecycle', () => {
     expect(context.sources.slice(sourceStart)).toHaveLength(0);
   });
 });
+
+describe('Studio session playback', () => {
+  function setup(mode: ModeName, fail?: string) {
+    const context = new FakeContext();
+    const load = vi.fn(async (id: string) => {
+      if (id === fail) throw new Error('offline');
+      return { id, length: 480000, duration: 10 } as unknown as AudioBuffer;
+    });
+    const service = new AudioService({
+      platform: {
+        createContext: () => context as unknown as AudioContext,
+        loadAudioBuffer: load,
+        preferLinearRamps: true,
+      },
+    });
+    service.setBreathingMode(mode);
+    const played = () => context.sources.filter(source => source.buffer && 'id' in (source.buffer as object));
+    const ids = () => played().map(source => (source.buffer as { id: string }).id);
+    return { context, service, load, played, ids };
+  }
+
+  it.each([0.5, 1, 2])('keeps pitch and a one-second linear overlap at pace %s', async pace => {
+    const { context, service, played, ids } = setup(ModeName.Box);
+    await service.preloadStudio(ModeName.Box);
+    await service.resume();
+    expect(service.beginSession()).toBe('studio');
+    service.playStudioPhase('inhale');
+    context.currentTime = 4 * pace;
+    service.playStudioPhase('holdIn');
+    const [first, next] = played();
+    const gain = first.connections[0] as FakeGain;
+    const bus = gain.connections[0] as FakeGain;
+    expect(bus.gain.value).toBe(0.7079);
+    expect((next.connections[0] as FakeGain).connections[0]).toBe(bus);
+    expect(gain.gain.timeline.slice(-2)).toMatchObject([
+      { kind: 'set', value: 1, time: 4 * pace },
+      { kind: 'linear', value: 0, time: 4 * pace + 1 },
+    ]);
+    expect(first.stopCalls.at(-1)).toBeCloseTo(4 * pace + 1.05);
+    expect(first.disconnectCalls).toHaveLength(0);
+    first.onEnded?.();
+    expect(first.disconnectCalls).toHaveLength(1);
+    expect(gain.disconnectCalls).toHaveLength(1);
+    context.currentTime += 4 * pace;
+    service.playStudioPhase('exhale');
+    context.currentTime += 4 * pace;
+    service.playStudioPhase('holdOut');
+    expect(ids()).toEqual(['inhale', 'hold', 'exhale', 'empty'].map(name => '01-box-aligned-' + name));
+    await service.dispose();
+    expect(bus.disconnectCalls).toHaveLength(1);
+    expect(played().every(source => source.onEnded === null)).toBe(true);
+  });
+
+  it('uses the opening Sigh once, rests silently, then settles until the next session', async () => {
+    const { context, service, ids } = setup(ModeName.Sigh);
+    await service.preloadStudio(ModeName.Sigh);
+    await service.resume();
+    service.beginSession();
+    const cycle = () => {
+      for (const kind of ['inhale', 'inhaleTopUp', 'exhale', 'holdOut'] as const) {
+        service.playStudioPhase(kind);
+        context.currentTime += 1;
+      }
+    };
+    cycle();
+    service.stopAmbient();
+    cycle();
+    cycle();
+    service.beginSession();
+    cycle();
+    const first = ['inhale', 'topup', 'exhale'];
+    const later = first.map(id => id + 'B');
+    expect(ids()).toEqual([...first, ...later, ...later, ...first].map(id => '04-sigh-aligned-' + id));
+    await service.dispose();
+  });
+
+  it('fades Relax over three seconds and suppresses completion cues including classic', async () => {
+    const { context, service, played } = setup(ModeName.Relax);
+    await service.preloadStudio(ModeName.Relax);
+    await service.resume();
+    service.beginSession();
+    service.playStudioPhase('exhale');
+    context.currentTime = 8;
+    service.finishStudio();
+    const [source] = played();
+    expect((source.connections[0] as FakeGain).gain.timeline.at(-1)).toMatchObject({ kind: 'linear', time: 11, value: 0 });
+    const count = context.sources.length;
+    service.playCompletionCue();
+    service.beginSession('classic');
+    service.playCompletionCue();
+    expect(context.sources).toHaveLength(count);
+    await service.dispose();
+  });
+
+  it('shortens overlapping releases on mute without jumping back to full gain, then cleans up on pause and mode change', async () => {
+    const { context, service, played } = setup(ModeName.Box);
+    await service.preloadStudio(ModeName.Box);
+    await service.resume();
+    service.beginSession();
+    service.playStudioPhase('inhale');
+    context.currentTime = 4;
+    service.playStudioPhase('holdIn');
+    context.currentTime = 4.5;
+    service.toggleMute(true);
+    const [first, second] = played();
+    expect((first.connections[0] as FakeGain).gain.timeline.at(-2)?.value).toBeCloseTo(0.5);
+    expect(second.stopCalls.at(-1)).toBeCloseTo(4.6);
+    service.playStudioPhase('exhale');
+    expect(played()).toHaveLength(2);
+    service.toggleMute(false);
+    service.playStudioPhase('exhale', 1);
+    context.currentTime = 6;
+    service.stopAmbient();
+    expect(played()[2].stopCalls.at(-1)).toBeCloseTo(6.1);
+    service.playStudioPhase('inhale');
+    service.setBreathingMode(ModeName.Belly);
+    expect(played()[3].stopCalls.at(-1)).toBeCloseTo(6.1);
+    service.playStudioPhase('inhale');
+    expect(played()).toHaveLength(4);
+    await service.dispose();
+  });
+
+  it('deduplicates in-flight loads and keeps an early start on Guide until the next run', async () => {
+    const { service, load } = setup(ModeName.Sigh);
+    const pending = service.preloadStudio(ModeName.Sigh);
+    expect(service.beginSession()).toBe('guide');
+    await Promise.all([pending, service.preloadStudio(ModeName.Sigh)]);
+    expect(load).toHaveBeenCalledTimes(6);
+    expect(service.sound).toBe('guide');
+    for (const option of ['classic', 'guide', 'studio']) {
+      expect(service.beginSession(new URLSearchParams('?sound=' + option).get('sound'))).toBe(option);
+    }
+    await service.preloadStudio(ModeName.Sigh);
+    expect(load).toHaveBeenCalledTimes(6);
+  });
+
+  it('plays fallback audio if even one required stem fails and retries only missing files', async () => {
+    const { service, context, load } = setup(ModeName.Box, '01-box-aligned-empty');
+    await service.preloadStudio(ModeName.Box);
+    await service.resume();
+    expect(service.beginSession()).toBe('guide');
+    await service.startSoundGuide();
+    service.playGuidePhase('inhale', 4);
+    expect(context.sources.filter(node => node.started).length).toBeGreaterThan(1);
+    expect(load).toHaveBeenCalledTimes(5);
+    service.stopAmbient();
+    expect(service.beginSession(null, 'classic')).toBe('classic');
+    await service.dispose();
+  });
+
+  it.each([ModeName.WimHof, ModeName.Tummo, ModeName.Buteyko, ModeName.NadiShodhana, ModeName.BreathOfFire])(
+    'does not fetch recordings for %s', async mode => {
+      const { service, load } = setup(mode);
+      await service.preloadStudio(mode);
+      expect(service.beginSession()).toBe(mode === ModeName.WimHof ? 'classic' : 'guide');
+      expect(load).not.toHaveBeenCalled();
+    },
+  );
+});

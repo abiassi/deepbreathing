@@ -73,12 +73,14 @@ Build 18 checklist.
 
 ## App size
 
-These choices keep the thinned iPhone install near 28.5 MB. Keep them when you change dependencies.
+The pre-Studio thinned iPhone install was about 28.5 MB. Measure the next thinned release with both the recordings and the decoder.
 
 - `plugins/withStripFrameworkSymbols.js` strips local symbols from embedded frameworks in
   Release builds. CocoaPods does not, and the symbols cost about 12 MB.
-- `react-native-audio-api` builds without FFmpeg, Opus or Vorbis. The app synthesizes every
-  sound and never decodes audio files. Re-enable them in `app.json` before decoding a file.
+- `react-native-audio-api` needs FFmpeg to decode the Studio AAC-LC recordings. Keep the
+  separate static Opus and Vorbis libraries disabled. Metro bundles the same 21 files
+  (3,527,610 bytes) as the web app from `public/audio/studio`. Rebuild native binaries
+  after changing decoder flags. Older development builds will use classic cues.
 - Import lucide icons from `src/components/breathing-web/icons.ts`. Metro does not
   tree-shake, so `from 'lucide-react'` embeds all icons (about 1.8 MB).
 - Each autolinked native package adds code even when nothing imports it. Remove unused ones.

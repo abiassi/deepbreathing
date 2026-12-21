@@ -14,3 +14,4 @@ export {
   type GuidePhaseKind,
   type SoundGuideProfile,
 } from './soundGuide';
+export type { SoundEngine, StudioStemId } from './studio';

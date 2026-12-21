@@ -1,26 +1,33 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { AudioContext as RNAudioContext, AudioManager } from 'react-native-audio-api';
-import { AudioService, ModeName } from '@resonance/audio';
+import { BreathingPhase, breathingFrame, phaseDurationMs, remapPhaseStartMs } from '@resonance/domain';
+import { AudioService, ModeName, type GuidePhaseKind } from '@resonance/audio';
 
+import { loadStudioBuffer } from './studio-assets';
 import { beginAndroidPlayback } from './android-playback';
 import { BREATHING_PATTERNS } from '../components/breathing-web/constants';
 
 /**
  * Runs @resonance/audio natively because native playback survives the silent
  * switch and screen lock (AVAudioSession 'playback'); that is why the WKWebView
- * engine is disabled on iOS. The webview stays the timing authority: this hook
- * only interpolates phase progress between its audio_state and phase_haptic
- * events, so drift self-corrects on every phase event.
+ * engine is disabled on iOS. WebView events own foreground timing. The native
+ * clock advances Studio while the WebView is suspended behind the lock screen.
  */
 
 type CuePhase = 'inhale' | 'exhale' | 'hold';
 
-function cueForPhase(phase: unknown): CuePhase | null {
-  if (phase === 'Inhale' || phase === 'Inhale (Top up)') return 'inhale';
+function kindForPhase(phase: unknown): GuidePhaseKind | null {
+  if (phase === 'Inhale') return 'inhale';
+  if (phase === 'Inhale (Top up)') return 'inhaleTopUp';
   if (phase === 'Exhale') return 'exhale';
-  if (phase === 'Hold In' || phase === 'Hold Out') return 'hold';
+  if (phase === 'Hold In') return 'holdIn';
+  if (phase === 'Hold Out') return 'holdOut';
   return null;
+}
+
+function isPhase(value: unknown): value is BreathingPhase {
+  return Object.values(BreathingPhase).some(phase => phase === value);
 }
 
 function phaseDurationSeconds(phase: unknown, mode: ModeName, speedMultiplier: number): number {
@@ -43,7 +50,7 @@ function isModeName(value: unknown): value is ModeName {
 const TICK_MS = 100; // Breath-coupled ramps are setTargetAtTime smoothed; 10Hz is plenty.
 
 export interface NativeSoundscapeHandle {
-  onAudioState(params: { active?: unknown; muted?: unknown; mode?: unknown }): void;
+  onAudioState(params: { active?: unknown; muted?: unknown; mode?: unknown; phase?: unknown; sessionId?: unknown; elapsedSeconds?: unknown; duration?: unknown }): void;
   onPhase(phase: unknown, color?: unknown): void;
   onSessionComplete(): void;
   onSpeedMultiplier(speed: number): void;
@@ -54,6 +61,10 @@ export interface NativeSoundscapeHandle {
 
 export function useNativeSoundscape(): NativeSoundscapeHandle {
   const engineRef = useRef<AudioService | null>(null);
+  const sessionIdRef = useRef<unknown>(null);
+  const preloadedModeRef = useRef<ModeName | null>(null);
+  const backgroundRef = useRef(false);
+  const deadlineRef = useRef(Infinity);
   const activeRef = useRef(false);
   const modeRef = useRef<ModeName>(ModeName.Box);
   const speedRef = useRef(1);
@@ -97,6 +108,7 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
           // RNAA renders rapid setTargetAtTime re-scheduling as FM warble;
           // its linear ramps are sample-accurate. See AudioPlatformAdapter.
           preferLinearRamps: true,
+          loadAudioBuffer: loadStudioBuffer,
         },
       });
     }
@@ -119,6 +131,26 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
       const engine = engineRef.current;
       if (!engine || !activeRef.current) return;
       const now = Date.now();
+      if (engine.sound === 'studio') {
+        if (!backgroundRef.current) return;
+        if (now >= deadlineRef.current) {
+          stopTick();
+          engine.stopBinaural();
+          engine.finishStudio();
+          return;
+        }
+        const { name, startedAtMs } = phaseRef.current;
+        if (!isPhase(name) || name === BreathingPhase.Idle) return;
+        const frame = breathingFrame(BREATHING_PATTERNS[modeRef.current], speedRef.current,
+          name, startedAtMs, now, deadlineRef.current);
+        if (!frame.changed) return;
+        phaseRef.current.name = frame.phase;
+        phaseRef.current.startedAtMs = frame.startMs;
+        const kind = kindForPhase(frame.phase);
+        if (kind) engine.playStudioPhase(kind);
+        else engine.finishStudio();
+        return;
+      }
       if (__DEV__ && now - meterLogAtRef.current > 2000) {
         meterLogAtRef.current = now;
         try {
@@ -176,13 +208,13 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
         engine.tickSessionArc((now - sessionStartMsRef.current) / 1000);
       }
     }, TICK_MS);
-  }, []);
+  }, [stopTick]);
 
   // Generation token: a newer start (rapid mode switch) invalidates any
   // in-flight one at each await point, so two runs can't double-start layers.
   const startGenRef = useRef(0);
 
-  const startSoundscape = useCallback(async (mode: ModeName) => {
+  const startSoundscape = useCallback(async (mode: ModeName, restore = false) => {
     const gen = ++startGenRef.current;
     const stillCurrent = () => gen === startGenRef.current && activeRef.current;
     const engine = getEngine();
@@ -193,6 +225,14 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     if (!stillCurrent()) return;
     if (!ready) {
       if (__DEV__) console.warn('[soundscape] engine.resume() failed');
+      return;
+    }
+    if (engine.sound === 'studio') {
+      if (backgroundRef.current) startTick();
+      const { name, startedAtMs } = phaseRef.current;
+      const kind = kindForPhase(name);
+      if (kind) engine.playStudioPhase(kind, restore ? Math.max(0, (Date.now() - startedAtMs) / 1000) : 0);
+      if (binauralRef.current) await engine.startBinaural(mode === ModeName.Relax ? 2 : 10, engine.inKeyBinauralCarrierHz(color));
       return;
     }
     engine.stopAmbient();
@@ -217,7 +257,7 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     if (__DEV__) console.log(`[soundscape] started — mode=${mode}`);
   }, [getEngine, startTick]);
 
-  const stopSoundscape = useCallback((options: { fade?: boolean } = {}) => {
+  const stopSoundscape = useCallback((completed: boolean) => {
     // Invalidate an in-flight recipe rebuild before stopping layers. Without
     // this, a completion teardown racing an awaited start could resurrect an
     // ambient layer after the completion bloom starts.
@@ -226,8 +266,9 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     sessionStartMsRef.current = 0;
     const engine = engineRef.current;
     if (!engine) return;
-    if (options.fade) {
-      void engine.fadeOutAndSuspend({ fadeSeconds: 0.25 });
+    if (completed && engine.sound === 'studio') {
+      engine.stopBinaural();
+      engine.finishStudio();
     } else {
       engine.stopAmbient();
       engine.stopCues();
@@ -241,7 +282,7 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     if (!engine) return;
     playedCompletionGenerationRef.current = generation;
     pendingCompletionRef.current = null;
-    if (!muted) engine.playCompletionCue();
+    if (!muted && engine.sound !== 'studio') engine.playCompletionCue();
   }, []);
 
   const onSessionComplete = useCallback(() => {
@@ -270,10 +311,19 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     const mode = isModeName(params.mode) ? (params.mode as ModeName) : modeRef.current;
 
     const engine = getEngine();
+    if (preloadedModeRef.current !== mode) {
+      preloadedModeRef.current = mode;
+      engine.setBreathingMode(mode);
+      void engine.preloadStudio(mode);
+    }
     if (Platform.OS === 'android' && active && !muted) {
       endPlaybackRef.current ??= beginAndroidPlayback((silent) => {
+        const restoring = silentRef.current && !silent;
         silentRef.current = silent;
         engine.toggleMute(silent);
+        if (restoring && activeRef.current && engine.sound === 'studio') {
+          void startSoundscape(modeRef.current, true);
+        }
       });
     } else {
       endPlaybackRef.current?.();
@@ -305,8 +355,26 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
         pendingCompletionRef.current = null;
         playedCompletionGenerationRef.current = null;
       }
+      if (modeChanged) {
+        stopTick();
+        engine.stopAmbient();
+      }
+      if (modeChanged || !params.sessionId || params.sessionId !== sessionIdRef.current) {
+        engine.beginSession(null, 'classic');
+        sessionIdRef.current = params.sessionId;
+      }
+      const restore = unmuted && activeRef.current && !modeChanged;
+      if (!restore) {
+        deadlineRef.current = typeof params.duration === 'number' && params.duration > 0
+          ? Date.now() + (params.duration - (typeof params.elapsedSeconds === 'number' ? params.elapsedSeconds : 0)) * 1000
+          : Infinity;
+        phaseRef.current = { name: params.phase, cue: 'inhale', startedAtMs: Date.now() };
+      }
       activeRef.current = true;
-      void startSoundscape(mode);
+      void startSoundscape(mode, restore);
+    } else if (active && params.phase === 'Ready' && engine.sound === 'studio') {
+      phaseRef.current.name = params.phase;
+      engine.finishStudio();
     } else if (!active && activeRef.current) {
       const pendingCompletion =
         pendingCompletionRef.current?.generation === sessionGenerationRef.current
@@ -314,7 +382,10 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
           : null;
       activeRef.current = false;
       pendingCompletionRef.current = null;
-      stopSoundscape();
+      const completed = pendingCompletion !== null ||
+        (typeof params.duration === 'number' && typeof params.elapsedSeconds === 'number' &&
+          params.elapsedSeconds >= params.duration);
+      stopSoundscape(completed);
       if (pendingCompletion !== null) {
         playCompletionCueForGeneration(
           pendingCompletion.generation,
@@ -322,36 +393,50 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
         );
       }
     }
-  }, [getEngine, playCompletionCueForGeneration, startSoundscape, stopSoundscape]);
+  }, [getEngine, playCompletionCueForGeneration, startSoundscape, stopSoundscape, stopTick]);
 
   const onPhase = useCallback<NativeSoundscapeHandle['onPhase']>((phase, color) => {
-    const cue = cueForPhase(phase);
-    if (!cue) return;
+    const kind = kindForPhase(phase);
+    if (!kind) return;
+    // The first foreground frame can repeat a phase already played while locked.
+    if (activeRef.current && engineRef.current?.sound === 'studio' && phaseRef.current.name === phase) return;
+    const cue = kind === 'exhale' ? 'exhale' : kind === 'inhale' || kind === 'inhaleTopUp' ? 'inhale' : 'hold';
     phaseRef.current = { name: phase, cue, startedAtMs: Date.now() };
     if (!activeRef.current) return;
     const engine = engineRef.current;
     if (!engine) return;
-    engine.playCue(cue, typeof color === 'string' ? color : undefined);
+    if (engine.sound === 'studio') engine.playStudioPhase(kind);
+    else engine.playCue(cue, typeof color === 'string' ? color : undefined);
   }, []);
 
   const onSpeedMultiplier = useCallback<NativeSoundscapeHandle['onSpeedMultiplier']>((speed) => {
-    if (Number.isFinite(speed) && speed > 0) speedRef.current = speed;
+    if (!Number.isFinite(speed) || speed <= 0 || speed === speedRef.current) return;
+    const { name, startedAtMs } = phaseRef.current;
+    if (activeRef.current && isPhase(name)) {
+      const pattern = BREATHING_PATTERNS[modeRef.current];
+      phaseRef.current.startedAtMs = remapPhaseStartMs(Date.now(), startedAtMs,
+        phaseDurationMs(name, pattern, speedRef.current), speed, name, pattern);
+    }
+    speedRef.current = speed;
   }, []);
 
   const onBinauralEnabled = useCallback<NativeSoundscapeHandle['onBinauralEnabled']>((enabled) => {
     const changed = binauralRef.current !== enabled;
     binauralRef.current = enabled;
-    // Mid-session toggle: restart the recipe so the layer set matches, same
-    // as the unmute path.
-    if (changed && activeRef.current) void startSoundscape(modeRef.current);
+    if (!changed || !activeRef.current) return;
+    const engine = engineRef.current;
+    if (engine?.sound === 'studio') {
+      if (enabled) void engine.startBinaural(modeRef.current === ModeName.Relax ? 2 : 10, engine.inKeyBinauralCarrierHz());
+      else engine.stopBinaural();
+    } else void startSoundscape(modeRef.current);
   }, [startSoundscape]);
 
   const onAppState = useCallback<NativeSoundscapeHandle['onAppState']>((state) => {
-    // Backgrounding keeps the soundscape alive (that's the point of native
-    // playback + UIBackgroundModes). The webview separately pauses/ends the
-    // session when appropriate and its audio_state event lands here.
-    void state;
-  }, []);
+    backgroundRef.current = state === 'background';
+    if (!activeRef.current || engineRef.current?.sound !== 'studio') return;
+    if (backgroundRef.current) startTick();
+    else stopTick();
+  }, [startTick, stopTick]);
 
   useEffect(() => {
     return () => {
