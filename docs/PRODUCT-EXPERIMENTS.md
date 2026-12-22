@@ -94,6 +94,8 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 **Not measured:** frame rate and battery use on a physical phone.
 
+**2026-12-22 note (inside measurement window):** Performance optimization branch (`perf/particles-120hz`) lands inside this experiment's measurement window with zero visual or motion changes (pre-allocated phase-transition buffers and precomputed per-mote invariants in `particle-sim.ts`, cached dark-mode color lifting in web and mobile `ParticleBackground.tsx`, and imperative `Visualizer` frame updates to remove per-frame React re-renders and layout-triggering progress-dot positioning). Keep this in mind if mobile session completion or abandonment shifts mid-window.
+
 **Pre-committed criteria (14 full days post-deploy, after 2 days of GA4 maturation):**
 - **Success:** completed share of starts rises by `≥ +2.5 pp` (`≥ 41.7%`) with `≥ 500` starts, and `viewed → start` holds within `-2 pp` of baseline.
 - **Fail:** `viewed → start` drops by `≥ 3 pp`, completed share drops by `≥ 2.5 pp`, or animation regressions or error spikes appear → revert.
