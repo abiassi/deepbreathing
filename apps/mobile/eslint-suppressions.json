@@ -31,10 +31,5 @@
     "react-hooks/set-state-in-effect": {
       "count": 9
     }
-  },
-  "src/components/breathing-web/components/ParticleBackground.tsx": {
-    "react-hooks/purity": {
-      "count": 1
-    }
   }
 }

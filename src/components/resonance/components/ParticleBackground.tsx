@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { BreathingPhase } from '../types';
+import { BREATH_DARK_LIFT, createBreathSim, type BreathSim } from '@resonance/domain';
+import { BreathingPhase, ModeName } from '../types';
 import { useReducedMotion } from './useReducedMotion';
 
 export interface ParticleTuning {
@@ -18,6 +19,8 @@ interface ParticleProps {
   color: string;
   speedMultiplier: number;
   tuning?: ParticleTuning;
+  mode?: ModeName;
+  volumeRef?: React.RefObject<number>;
 }
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
@@ -136,19 +139,29 @@ class Particle {
   }
 }
 
-const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultiplier, tuning }) => {
+const ParticleBackground: React.FC<ParticleProps> = React.memo(({
+  phase,
+  color,
+  speedMultiplier,
+  tuning,
+  mode,
+  volumeRef,
+}) => {
   const reducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
+  const simRef = useRef<BreathSim | null>(null);
 
   const smoothedRadialSpeedRef = useRef<number>(0);
   const smoothedDriftSpeedRef = useRef<number>(0.2 * 60);
 
-  // Refs to hold latest props for the animation loop
+  // Refs to hold latest props for the animation loop without triggering loop restarts.
   const phaseRef = useRef(phase);
   const colorRef = useRef(color);
   const speedMultiplierRef = useRef(speedMultiplier);
   const tuningRef = useRef<ParticleTuning | undefined>(tuning);
+  const modeRef = useRef<ModeName | undefined>(mode);
+  const externalVolumeRef = useRef<React.RefObject<number> | undefined>(volumeRef);
 
   const density = tuning?.density;
   const driftIntensity = tuning?.driftIntensity;
@@ -157,12 +170,15 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
   const smoothing = tuning?.smoothing;
   const velocity = tuning?.velocity;
 
+  phaseRef.current = phase;
+  colorRef.current = color;
+  speedMultiplierRef.current = speedMultiplier;
+  modeRef.current = mode;
+  externalVolumeRef.current = volumeRef;
+
   useEffect(() => {
-    phaseRef.current = phase;
-    colorRef.current = color;
-    speedMultiplierRef.current = speedMultiplier;
     tuningRef.current = { density, driftIntensity, flow, gravityOffsetY, smoothing, velocity };
-  }, [color, density, driftIntensity, flow, gravityOffsetY, phase, smoothing, speedMultiplier, velocity]);
+  }, [density, driftIntensity, flow, gravityOffsetY, smoothing, velocity]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -171,11 +187,10 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    let displayWidth = rect.width || window.innerWidth;
-    let displayHeight = rect.height || window.innerHeight;
+    let displayWidth = window.innerWidth || 1;
+    let displayHeight = window.innerHeight || 1;
 
-    const getTargetParticleCount = () => {
+    const getLegacyParticleCount = () => {
       const isMobile = displayWidth < 768 || window.innerHeight < 768;
       const configuredDensity = tuningRef.current?.density;
       return configuredDensity === undefined
@@ -183,8 +198,8 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
         : Math.round(20 + clamp(configuredDensity, 0, 1) * (isMobile ? 70 : 100));
     };
 
-    const syncParticleCount = () => {
-      const targetCount = getTargetParticleCount();
+    const syncLegacyParticles = () => {
+      const targetCount = getLegacyParticleCount();
       if (particles.current.length > targetCount) {
         particles.current.length = targetCount;
       }
@@ -193,21 +208,25 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       }
     };
 
-    const initParticles = () => {
-      particles.current = [];
-      syncParticleCount();
-    };
-
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let lastTimestamp = 0;
 
-    const initialRgb = parseHexColor(colorRef.current) ?? DEFAULT_PARTICLE_RGB;
-    const displayedColor: RgbColor = { ...initialRgb };
+    let cachedTargetHex = colorRef.current;
+    let cachedTargetRgb = parseHexColor(cachedTargetHex) ?? DEFAULT_PARTICLE_RGB;
+    const displayedColor: RgbColor = { ...cachedTargetRgb };
+    let colorConverged = true;
+    let cachedFrameColor = formatHexColor(displayedColor);
 
+    let centerY = 0;
+    let orbRadius = 138;
     const applySize = () => {
       const rect = canvas.getBoundingClientRect();
       displayWidth = rect.width || window.innerWidth;
       displayHeight = rect.height || window.innerHeight;
+
+      const orb = canvas.parentElement?.parentElement?.querySelector('.visualizer-ring-wash')?.getBoundingClientRect();
+      centerY = orb ? orb.top + orb.height / 2 - rect.top : displayHeight / 2;
+      orbRadius = orb ? orb.width / 2 : 138;
 
       const ratio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
 
@@ -217,7 +236,10 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       canvas.width = displayWidth * ratio;
       canvas.height = displayHeight * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      initParticles();
+      if (modeRef.current === undefined) {
+        particles.current = [];
+        syncLegacyParticles();
+      }
       lastTimestamp = 0;
     };
 
@@ -231,41 +253,73 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
     window.addEventListener('resize', handleResize, { passive: true });
 
     const animate = (timestamp: number) => {
-      if (!canvas || !ctx) return;
-
       const deltaSeconds = lastTimestamp
         ? Math.min(Math.max((timestamp - lastTimestamp) / 1000, 0), 0.05)
         : 0.016;
       lastTimestamp = timestamp;
 
-      ctx.save();
       ctx.clearRect(0, 0, displayWidth, displayHeight);
 
       const currentPhase = phaseRef.current;
       const currentColor = colorRef.current;
-      const currentMultiplier = speedMultiplierRef.current;
-      const currentTuning = tuningRef.current;
 
-      const targetRgb = parseHexColor(currentColor);
-      let frameColor = currentColor;
-      if (targetRgb) {
-        const blend = 1 - Math.exp(-deltaSeconds * 9);
-        displayedColor.r += (targetRgb.r - displayedColor.r) * blend;
-        displayedColor.g += (targetRgb.g - displayedColor.g) * blend;
-        displayedColor.b += (targetRgb.b - displayedColor.b) * blend;
-        if (
-          Math.abs(targetRgb.r - displayedColor.r) < 0.25 &&
-          Math.abs(targetRgb.g - displayedColor.g) < 0.25 &&
-          Math.abs(targetRgb.b - displayedColor.b) < 0.25
-        ) {
-          displayedColor.r = targetRgb.r;
-          displayedColor.g = targetRgb.g;
-          displayedColor.b = targetRgb.b;
+      if (currentColor !== cachedTargetHex) {
+        cachedTargetHex = currentColor;
+        const parsed = parseHexColor(currentColor);
+        if (parsed) {
+          cachedTargetRgb = parsed;
+          colorConverged = false;
+        } else {
+          cachedFrameColor = currentColor;
+          colorConverged = true;
         }
-        frameColor = formatHexColor(displayedColor);
       }
 
-      syncParticleCount();
+      if (!colorConverged) {
+        const blend = 1 - Math.exp(-deltaSeconds * 9);
+        displayedColor.r += (cachedTargetRgb.r - displayedColor.r) * blend;
+        displayedColor.g += (cachedTargetRgb.g - displayedColor.g) * blend;
+        displayedColor.b += (cachedTargetRgb.b - displayedColor.b) * blend;
+        if (
+          Math.abs(cachedTargetRgb.r - displayedColor.r) < 0.25 &&
+          Math.abs(cachedTargetRgb.g - displayedColor.g) < 0.25 &&
+          Math.abs(cachedTargetRgb.b - displayedColor.b) < 0.25
+        ) {
+          displayedColor.r = cachedTargetRgb.r;
+          displayedColor.g = cachedTargetRgb.g;
+          displayedColor.b = cachedTargetRgb.b;
+          colorConverged = true;
+        }
+        cachedFrameColor = formatHexColor(displayedColor);
+      }
+
+      const activeMode = modeRef.current;
+      if (activeMode !== undefined) {
+        const lift = document.documentElement.classList.contains('dark') ? BREATH_DARK_LIFT : 0;
+        simRef.current ??= createBreathSim(displayWidth, displayHeight);
+        simRef.current.frame(ctx, {
+          color: formatHexColor({
+            r: displayedColor.r + (255 - displayedColor.r) * lift,
+            g: displayedColor.g + (255 - displayedColor.g) * lift,
+            b: displayedColor.b + (255 - displayedColor.b) * lift,
+          }),
+          width: displayWidth,
+          height: displayHeight,
+          centerX: displayWidth / 2,
+          centerY,
+          radius: orbRadius,
+          mode: activeMode,
+          phase: currentPhase,
+          volume: externalVolumeRef.current?.current ?? 0,
+          dt: deltaSeconds,
+        });
+        animationFrameId = requestAnimationFrame(animate);
+        return;
+      }
+
+      const currentMultiplier = speedMultiplierRef.current;
+      const currentTuning = tuningRef.current;
+      syncLegacyParticles();
 
       const SPEED_PER_SECOND = 60;
       let targetRadialSpeed = 0;
@@ -303,7 +357,9 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       smoothedRadialSpeedRef.current += (targetRadialSpeed - smoothedRadialSpeedRef.current) * smoothingFactor;
       smoothedDriftSpeedRef.current += (targetDriftSpeed - smoothedDriftSpeedRef.current) * smoothingFactor;
 
-      particles.current.forEach(p => {
+      const list = particles.current;
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
         p.update(
           smoothedRadialSpeedRef.current,
           smoothedDriftSpeedRef.current,
@@ -312,10 +368,8 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
           displayHeight,
           currentTuning?.gravityOffsetY,
         );
-        p.draw(ctx, frameColor);
-      });
-
-      ctx.restore();
+        p.draw(ctx, cachedFrameColor);
+      }
 
       animationFrameId = requestAnimationFrame(animate);
     };
@@ -339,6 +393,8 @@ const ParticleBackground: React.FC<ParticleProps> = ({ phase, color, speedMultip
       style={{ willChange: 'transform' }}
     />
   );
-};
+});
+
+ParticleBackground.displayName = 'ParticleBackground';
 
 export default ParticleBackground;

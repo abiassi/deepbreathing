@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
@@ -72,6 +73,35 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-22: Followable breathing particles in all 12 modes
+
+**Status:** 🔄 Implemented (PR #172). Web ships on merge. The iOS code merges with it and reaches users in the next App Store release.
+
+**Hypothesis:** Particles that visibly breathe with the orb (drawn up to it on the inhale, held around it, released on the exhale), with a different movement for each mode, make the cadence and holds easier to follow and raise session completion (`start → completed`).
+
+**Baseline:** Web 28d completed share of starts `39.2%`, `viewed → start` `40.6%` overall (`43.1%` desktop, `37.6%` mobile), from `docs/FUNNEL-DASHBOARD.md`, 2026-11-11 refresh.
+
+**Exact change:**
+- `packages/domain/src/particle-sim.ts` simulates the particles for web and iOS. Every particle stays for the whole session, so any one can be followed. None fades, and the orb never covers one.
+- `BREATH_RECIPES` gives each mode its own pull, push, swirl, lift, space around the orb and distance past the screen edge.
+- About 3,900 particles at 1440×900 and 1,425 at 390×844, up from 80 and 50. Applies to sessions, idle web pages and embeds.
+- Web hero text gets a vignette that quiets the particles behind it and fades out when a session starts.
+- iOS keeps its interactive idle particles and crossfades to the new ones during a session.
+- Reduced motion shows no particles on web and still ones on iOS. Snow mode and Sensory Studio are unchanged.
+
+**Replaces:** the 2026-12-12 five-family particle flow, which was reviewed on this PR and never shipped.
+
+**Not measured:** frame rate and battery use on a physical phone.
+
+**Pre-committed criteria (14 full days post-deploy, after 2 days of GA4 maturation):**
+- **Success:** completed share of starts rises by `≥ +2.5 pp` (`≥ 41.7%`) with `≥ 500` starts, and `viewed → start` holds within `-2 pp` of baseline.
+- **Fail:** `viewed → start` drops by `≥ 3 pp`, completed share drops by `≥ 2.5 pp`, or animation regressions or error spikes appear → revert.
+- **Inconclusive:** anything between, or `< 500` starts.
+
+**Measure-after:** `2027-01-08`
+
+---
 
 ### 2026-12-07: iOS Safari Smart App Banner + Post-Completion iOS App Handoff
 

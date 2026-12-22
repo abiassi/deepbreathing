@@ -515,6 +515,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const [soundHintMounted, setSoundHintMounted] = useState(false);
 
   const [scale, setScale] = useState(0);
+  const scaleRef = useRef(0);
+  useEffect(() => {
+    scaleRef.current = scale;
+  }, [scale]);
   const [sessionProgress, setSessionProgress] = useState(0);
   const runtimePhrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
   const { code, direction, translations } = runtimePhrases;
@@ -1686,6 +1690,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     const currentPhase = frame.phase;
     phaseStartRef.current = frame.startMs;
     phaseRef.current = currentPhase;
+    scaleRef.current = frame.scale;
     setScale(frame.scale);
 
     if (frame.changed) {
@@ -1750,6 +1755,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       setIsRunning(false);
       setSessionProgress(0);
       setInstructionKey('protocol.complete');
+      scaleRef.current = 0.5;
       setScale(0.5);
       audio.stopDrone();
       audio.stopBinaural();
@@ -1772,16 +1778,20 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           setInstructionKey('instruction.hold_your_breath');
           playPhaseCue(BreathingPhase.HoldOut);
           announcePhase(BreathingPhase.HoldOut);
+          scaleRef.current = 0;
           setScale(0);
         } else {
           next.currentBreathIndex = breathIndex + 1;
 
           if (withinBreathTime < inhaleDur) {
             const progress = withinBreathTime / inhaleDur;
+            scaleRef.current = progress;
             setScale(progress);
           } else {
             const progress = (withinBreathTime - inhaleDur) / exhaleDur;
-            setScale(1 - progress);
+            const nextScale = 1 - progress;
+            scaleRef.current = nextScale;
+            setScale(nextScale);
           }
         }
       }
@@ -1803,6 +1813,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       }
       else if (prev.phase === ProtocolPhase.RecoveryInhale) {
         const progress = Math.min(timeSincePhaseStart / recoveryInhaleDur, 1);
+        scaleRef.current = progress;
         setScale(progress);
 
         if (timeSincePhaseStart >= recoveryInhaleDur) {
@@ -1814,6 +1825,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         }
       }
       else if (prev.phase === ProtocolPhase.RecoveryHold) {
+        scaleRef.current = 1;
         setScale(1);
         const holdProgress = timeSincePhaseStart / recoveryHoldDur;
 
@@ -1824,6 +1836,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             next.phase = ProtocolPhase.RoundComplete;
             protocolPhaseStartRef.current += recoveryHoldDur;
             setInstructionKey('protocol.round_complete', { round: prev.currentRound });
+            scaleRef.current = 0.5;
             setScale(0.5);
           } else {
             next.phase = ProtocolPhase.ProtocolComplete;
@@ -2078,7 +2091,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       phase={phase}
       color={themeColor}
       speedMultiplier={speedMultiplier}
+      mode={activeMode}
+      volumeRef={scaleRef}
       orbRef={orbBallRef}
+      orbSpringStateRef={orbSpringStateRef}
       rippleRef={orbRippleRef}
       nativeLaunchStage={isNativeApp ? nativeLaunchStage : undefined}
       nativeLaunchT0={isNativeApp ? nativeLaunchT0 : null}
