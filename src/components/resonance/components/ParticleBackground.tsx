@@ -216,6 +216,27 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     const displayedColor: RgbColor = { ...cachedTargetRgb };
     let colorConverged = true;
     let cachedFrameColor = formatHexColor(displayedColor);
+    let isDarkTheme = document.documentElement.classList.contains('dark');
+    const computeBreathColor = () => {
+      const lift = isDarkTheme ? BREATH_DARK_LIFT : 0;
+      if (lift === 0) return cachedFrameColor;
+      return formatHexColor({
+        r: displayedColor.r + (255 - displayedColor.r) * lift,
+        g: displayedColor.g + (255 - displayedColor.g) * lift,
+        b: displayedColor.b + (255 - displayedColor.b) * lift,
+      });
+    };
+    let cachedBreathColor = computeBreathColor();
+    const themeObserver = typeof MutationObserver !== 'undefined'
+      ? new MutationObserver(() => {
+          const nextDark = document.documentElement.classList.contains('dark');
+          if (nextDark !== isDarkTheme) {
+            isDarkTheme = nextDark;
+            cachedBreathColor = computeBreathColor();
+          }
+        })
+      : null;
+    themeObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     let centerY = 0;
     let orbRadius = 138;
@@ -271,6 +292,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
           colorConverged = false;
         } else {
           cachedFrameColor = currentColor;
+          cachedBreathColor = currentColor;
           colorConverged = true;
         }
       }
@@ -291,18 +313,14 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
           colorConverged = true;
         }
         cachedFrameColor = formatHexColor(displayedColor);
+        cachedBreathColor = computeBreathColor();
       }
 
       const activeMode = modeRef.current;
       if (activeMode !== undefined) {
-        const lift = document.documentElement.classList.contains('dark') ? BREATH_DARK_LIFT : 0;
         simRef.current ??= createBreathSim(displayWidth, displayHeight);
         simRef.current.frame(ctx, {
-          color: formatHexColor({
-            r: displayedColor.r + (255 - displayedColor.r) * lift,
-            g: displayedColor.g + (255 - displayedColor.g) * lift,
-            b: displayedColor.b + (255 - displayedColor.b) * lift,
-          }),
+          color: cachedBreathColor,
           width: displayWidth,
           height: displayHeight,
           centerX: displayWidth / 2,
@@ -377,6 +395,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     animationFrameId = requestAnimationFrame(animate);
 
     return () => {
+      themeObserver?.disconnect();
       if (resizeTimeout !== undefined) clearTimeout(resizeTimeout);
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
