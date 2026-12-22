@@ -83,6 +83,14 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "frame-ancestors *" },
         ],
       },
+      {
+        // Studio audio stems are versioned (?v=...) by @resonance/audio so
+        // repeat sessions hit disk cache with 0 network bytes.
+        source: '/audio/studio/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
     ];
   },
   async redirects() {

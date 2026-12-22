@@ -578,11 +578,78 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     getAudioService().setThemeColor(themeColor);
   }, [getAudioService, themeColor]);
 
+  const studioInitialPreloadDoneRef = useRef(false);
+
   useEffect(() => {
     const audio = getAudioService();
     audio.setBreathingMode(activeMode);
-    if (requestedSound !== 'classic' && requestedSound !== 'guide') void audio.preloadStudio(activeMode);
-  }, [getAudioService, activeMode, requestedSound]);
+    if (
+      requestedSound === 'classic' ||
+      requestedSound === 'guide' ||
+      soundPreset === 'off' ||
+      soundPreset === 'chimes'
+    ) {
+      return;
+    }
+
+    // After first paint has completed, mode switches preload immediately so
+    // Start stays instant without delaying initial LCP.
+    if (studioInitialPreloadDoneRef.current) {
+      void audio.preloadStudio(activeMode);
+      return;
+    }
+
+    let cancelled = false;
+    let raf1 = 0;
+    let raf2 = 0;
+    let idleHandle: number | null = null;
+    let timerHandle: ReturnType<typeof setTimeout> | null = null;
+
+    const triggerPreload = () => {
+      if (cancelled) return;
+      cancelled = true;
+      studioInitialPreloadDoneRef.current = true;
+      cleanupListeners();
+      void audio.preloadStudio(activeMode);
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener('pointerdown', triggerPreload);
+      window.removeEventListener('keydown', triggerPreload);
+    };
+
+    window.addEventListener('pointerdown', triggerPreload, { passive: true, once: true });
+    window.addEventListener('keydown', triggerPreload, { passive: true, once: true });
+
+    // Defer initial audio transfer past first paint / LCP so 0 .m4a bytes
+    // compete with hero rendering, fonts, or hydration.
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        const win = window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+          cancelIdleCallback?: (id: number) => void;
+        };
+        if (typeof win.requestIdleCallback === 'function') {
+          idleHandle = win.requestIdleCallback(triggerPreload, { timeout: 1500 });
+        } else {
+          timerHandle = setTimeout(triggerPreload, 350);
+        }
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      cleanupListeners();
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleHandle !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleHandle);
+      }
+      if (timerHandle !== null) clearTimeout(timerHandle);
+    };
+  }, [getAudioService, activeMode, requestedSound, soundPreset]);
 
   useEffect(() => () => {
     void audioServiceRef.current?.dispose();
