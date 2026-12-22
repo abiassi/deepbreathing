@@ -8,3 +8,4 @@ export * from "./settings";
 export * from "./modes";
 export * from "./patterns";
 export * from "./particle-flow";
+export * from "./particle-sim";

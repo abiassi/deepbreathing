@@ -2,9 +2,14 @@
 
 import React, { useEffect, useRef } from 'react';
 import {
+  DEFAULT_BREATH_LOOK,
+  createBreathSim,
   createFlowParticleField,
+  getBreathSimCount,
   getFlowParticleCount,
   stepAndDrawFlowField,
+  type BreathSim,
+  type BreathSimTuning,
   type FlowParticleField,
 } from '@resonance/domain';
 import { BreathingPhase, ModeName } from '../types';
@@ -24,6 +29,9 @@ interface ParticleProps {
   speedMultiplier: number;
   tuning?: ParticleTuning;
   mode?: ModeName;
+  densityMultiplier?: number;
+  engine?: 'paths' | 'air';
+  simTuningRef?: React.RefObject<BreathSimTuning | null>;
   volume?: number;
   volumeRef?: React.RefObject<number>;
 }
@@ -150,11 +158,16 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   speedMultiplier,
   tuning,
   mode,
+  densityMultiplier = 1,
+  engine = 'paths',
+  simTuningRef,
   volume = 0,
   volumeRef,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
+  const simRef = useRef<BreathSim | null>(null);
+  const engineRef = useRef(engine);
   const flowFieldRef = useRef<FlowParticleField | null>(null);
 
   const smoothedRadialSpeedRef = useRef<number>(0);
@@ -166,6 +179,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   const speedMultiplierRef = useRef(speedMultiplier);
   const tuningRef = useRef<ParticleTuning | undefined>(tuning);
   const modeRef = useRef<ModeName | undefined>(mode);
+  const multiplierRef = useRef(densityMultiplier);
   const volumePropRef = useRef(volume);
   const externalVolumeRef = useRef<React.RefObject<number> | undefined>(volumeRef);
 
@@ -180,6 +194,8 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   colorRef.current = color;
   speedMultiplierRef.current = speedMultiplier;
   modeRef.current = mode;
+  engineRef.current = engine;
+  multiplierRef.current = densityMultiplier;
   volumePropRef.current = volume;
   externalVolumeRef.current = volumeRef;
 
@@ -216,7 +232,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     };
 
     const ensureFlowField = () => {
-      const targetCount = getFlowParticleCount(displayWidth, window.innerHeight || displayHeight);
+      const targetCount = multiplierRef.current * getFlowParticleCount(displayWidth, window.innerHeight || displayHeight);
       if (!flowFieldRef.current || flowFieldRef.current.count !== targetCount) {
         flowFieldRef.current = createFlowParticleField(targetCount);
       }
@@ -258,13 +274,14 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       if (displayWidth === 0) displayWidth = 1;
       if (displayHeight === 0) displayHeight = 1;
 
+      // Kept particles survive a resize, the sim moves them to fit.
+      if (!(simTuningRef?.current?.look ?? DEFAULT_BREATH_LOOK).keep) simRef.current = null;
       canvas.width = displayWidth * ratio;
       canvas.height = displayHeight * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (modeRef.current !== undefined) {
-        flowFieldRef.current = createFlowParticleField(
-          getFlowParticleCount(displayWidth, window.innerHeight || displayHeight),
-        );
+        flowFieldRef.current = null;
+        ensureFlowField();
       } else {
         particles.current = [];
         syncLegacyParticles();
@@ -332,10 +349,36 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       const activeMode = modeRef.current;
       if (activeMode !== undefined) {
         if (!prefersReducedMotion) elapsed += deltaSeconds;
-        const field = ensureFlowField();
         const rawVolume = externalVolumeRef.current
           ? (externalVolumeRef.current.current ?? 0)
           : volumePropRef.current;
+        if (engineRef.current === 'air') {
+          const simTuning = simTuningRef?.current ?? null;
+          const lift = document.documentElement.classList.contains('dark')
+            ? (simTuning?.look ?? DEFAULT_BREATH_LOOK).lightness
+            : 0;
+          simRef.current ??= createBreathSim(getBreathSimCount(displayWidth, displayHeight));
+          simRef.current.frame(ctx, {
+            color: formatHexColor({
+              r: displayedColor.r + (255 - displayedColor.r) * lift,
+              g: displayedColor.g + (255 - displayedColor.g) * lift,
+              b: displayedColor.b + (255 - displayedColor.b) * lift,
+            }),
+            tuning: simTuning,
+            width: displayWidth,
+            height: displayHeight,
+            centerY,
+            radius: orbRadius,
+            mode: activeMode,
+            phase: currentPhase,
+            volume: rawVolume,
+            dt: deltaSeconds,
+            reducedMotion: prefersReducedMotion,
+          });
+          animationFrameId = requestAnimationFrame(animate);
+          return;
+        }
+        const field = ensureFlowField();
         stepAndDrawFlowField(ctx, field, {
           color: cachedFrameColor,
           width: displayWidth,
@@ -418,7 +461,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       reducedMotionQuery?.removeEventListener('change', handleReducedMotionChange);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [simTuningRef]);
 
   return (
     <canvas

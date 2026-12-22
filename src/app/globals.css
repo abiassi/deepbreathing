@@ -304,6 +304,29 @@ body[data-resonance-running] .resonance-hero-fade * {
     pointer-events: none;
 }
 
+/* Quiets the particles behind the hero text while no session runs. */
+.particle-text-vignette {
+    position: absolute;
+    inset: auto 0 0;
+    height: 24rem;
+    pointer-events: none;
+    background: radial-gradient(75% 100% at 50% 100%, hsl(var(--background) / 0.88) 60%, hsl(var(--background) / 0));
+    transition: opacity 500ms;
+}
+
+@media (min-width: 640px) {
+    .particle-text-vignette {
+        inset: 0 auto 0 0;
+        width: 40rem;
+        height: auto;
+        background: radial-gradient(100% 24rem at 0 50%, hsl(var(--background) / 0.88) 50%, hsl(var(--background) / 0));
+    }
+}
+
+body[data-resonance-running] .particle-text-vignette {
+    opacity: 0;
+}
+
 :root {
   --dock-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }

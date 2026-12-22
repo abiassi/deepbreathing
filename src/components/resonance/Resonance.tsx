@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Volume2, VolumeX, Settings as SettingsIcon, 
 import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
 import { AudioService, type GuidePhaseKind } from '@resonance/audio';
-import { MAX_SPEED, MIN_SPEED, phaseDurationMs, remapPhaseStartMs } from '@resonance/domain';
+import { MAX_SPEED, MIN_SPEED, phaseDurationMs, remapPhaseStartMs, type BreathSimTuning } from '@resonance/domain';
 import Visualizer from './components/Visualizer';
 import {
   DEFAULT_VOLUME,
@@ -66,6 +66,7 @@ const ParticleBackground = dynamic(
   () => import('./components/ParticleBackground'),
   { ssr: false }
 );
+const ParticleConsole = dynamic(() => import('./components/ParticleConsole'), { ssr: false });
 const SnowBackground = dynamic(
   () => import('./components/SnowBackground'),
   {
@@ -281,6 +282,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [authenticatedReceipt, setAuthenticatedReceipt] = useState<AuthenticatedReceiptState | null>(null);
   const [authenticatedReceiptPreviewDismissed, setAuthenticatedReceiptPreviewDismissed] = useState(false);
 
+  const [previewLook, setPreviewLook] = useState<'new' | 'old 3×' | 'old 1×'>('new');
+  const simTuningRef = useRef<BreathSimTuning | null>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -2071,6 +2074,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   if (!mounted) return null;
 
+  const localReview = ['localhost', '127.0.0.1'].includes(window.location.hostname) && !embedMode && !snowMode;
   const winterBlueBase = '#0c1929';
   const winterBlueActive = '#0f1f33';
 
@@ -2106,6 +2110,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         ) : (
           <ParticleBackground
+            densityMultiplier={localReview && previewLook === 'old 3×' ? 3 : 1}
+            simTuningRef={simTuningRef}
+            engine={localReview && previewLook === 'new' ? 'air' : 'paths'}
             phase={phase}
             color={themeColor}
             speedMultiplier={speedMultiplier}
@@ -2119,9 +2126,17 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             volumeRef={scaleRef}
           />
         )}
+        {!embedMode && !snowMode && <div className="particle-text-vignette" />}
       </div>
 
       <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-2 p-6">
+        {localReview && (
+          <button type="button" className={`${dockPillSurface} mr-auto px-3 text-sm text-foreground`}
+            aria-label="Switch particle look"
+            onClick={() => setPreviewLook(look => look === 'new' ? 'old 3×' : look === 'old 3×' ? 'old 1×' : 'new')}>
+            {previewLook}
+          </button>
+        )}
         {!embedMode && (
           <LanguageSwitcherInline
             basePath={stripLocalePrefix(pathname)}
@@ -2640,6 +2655,18 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           onOpenChange={setShowSignInSheet}
           onSuccess={markConverted}
           locale={runtimeLocale}
+        />
+      )}
+
+      {localReview && previewLook === 'new' && (
+        <ParticleConsole
+          mode={activeMode}
+          phase={phase}
+          tuningRef={simTuningRef}
+          onMode={mode => {
+            handleStop();
+            handleModeSelect(mode);
+          }}
         />
       )}
 
