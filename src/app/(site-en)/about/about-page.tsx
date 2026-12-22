@@ -181,6 +181,13 @@ export function AboutPage({
               {content.sections.credits.darkmatter}
             </a>
           </p>
+          {!renderContext && (
+            <p className="mt-3">
+              The Studio music uses acoustic samples from VCSL (CC0) and Jeff Learman’s
+              1977 Rhodes (jRhodes3d, CC0 for making music). Dragonfly Room provides
+              the reverb. No CC BY impulse responses are used.
+            </p>
+          )}
         </div>
       </section>
     </main>

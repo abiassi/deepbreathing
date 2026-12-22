@@ -1,3 +1,4 @@
+import { StudioAudioPlayer, type StudioStemId, type SoundEngine } from './studio';
 import { ModeName } from './modes';
 import { ladderBaseHz, roomImpulseResponse, SoundGuide, soundGuideProfileFor, type GuidePhaseKind } from './soundGuide';
 
@@ -10,6 +11,7 @@ import { ladderBaseHz, roomImpulseResponse, SoundGuide, soundGuideProfileFor, ty
  */
 export interface AudioPlatformAdapter {
   createContext(): AudioContext | null;
+  loadAudioBuffer?(id: StudioStemId): Promise<AudioBuffer | null>;
   /**
    * Use linearRampToValueAtTime instead of repeated setTargetAtTime for
    * continuously-retargeted params (breath-coupled filters, session-arc
@@ -266,6 +268,8 @@ export class AudioService {
   private subBassEpoch = 0;
   private phaseEnvelopeEpoch = 0;
   private pinkNoiseEpoch = 0;
+  private readonly studio = new StudioAudioPlayer();
+  private sessionSound: SoundEngine = 'classic';
   private soundGuideEpoch = 0;
   private soundGuide: SoundGuide | null = null;
   private soundGuideMix = false;
@@ -743,7 +747,51 @@ export class AudioService {
   }
 
   public setBreathingMode(mode: ModeName) {
+    if (mode !== this.breathingMode) {
+      this.studio.reset();
+      this.sessionSound = 'classic';
+    }
     this.breathingMode = mode;
+  }
+
+  public preloadStudio(mode: ModeName) {
+    return this.studio.preload(mode, async id => {
+      if (this.platform) return this.platform.loadAudioBuffer?.(id) ?? null;
+      const response = await fetch(`/audio/studio/${id}.m4a`);
+      if (!response.ok || this.disposed) return null;
+      this.initContext();
+      return this.ctx?.decodeAudioData(await response.arrayBuffer()) ?? null;
+    });
+  }
+
+  // Pin a complete score for the whole session, including pause/resume.
+  // Never switch instruments in the middle of a breath as downloads finish.
+  public beginSession(sound: string | null = null, fallback: 'guide' | 'classic' = 'guide') {
+    this.studio.reset();
+    if (sound === 'classic' || this.breathingMode === ModeName.WimHof) this.sessionSound = 'classic';
+    else if (sound === 'guide') this.sessionSound = 'guide';
+    else if (this.studio.ready(this.breathingMode)) this.sessionSound = 'studio';
+    else {
+      this.sessionSound = fallback;
+      void this.preloadStudio(this.breathingMode);
+    }
+    this.log('session sound', this.sessionSound, this.breathingMode);
+    return this.sessionSound;
+  }
+
+  public get sound() {
+    return this.sessionSound;
+  }
+
+  public playStudioPhase(kind: GuidePhaseKind, offset = 0) {
+    if (this.sessionSound !== 'studio') return;
+    const output = !this.isMuted && this.ctx?.state === 'running' ? this.masterGain : null;
+    this.studio.phase(this.breathingMode, kind, output, offset);
+    if (output) this.log('studio phase', kind, { offset });
+  }
+
+  public finishStudio() {
+    this.studio.stop(3);
   }
 
   public updateSpatial(time: number) {
@@ -842,7 +890,7 @@ export class AudioService {
     return this.isMuted ? 0 : this.musicVolume * 0.25 * this.pinkNoiseScale * bed;
   }
   private binauralTargetGain() {
-    const bed = this.soundGuideMix ? SOUND_GUIDE_BED.binaural : 1;
+    const bed = this.soundGuideMix || this.sessionSound === 'studio' ? SOUND_GUIDE_BED.binaural : 1;
     return this.isMuted ? 0 : 0.05 * this.binauralScale * bed;
   }
   private phaseEnvelopePeakGain() {
@@ -864,6 +912,7 @@ export class AudioService {
 
   public toggleMute(muted: boolean) {
     this.isMuted = muted;
+    if (muted) this.studio.stop();
     if (this.masterGain && this.ctx) {
       const now = this.ctx.currentTime;
       this.masterGain.gain.setTargetAtTime(this.effectiveMasterGain(), now, 0.1);
@@ -936,6 +985,7 @@ export class AudioService {
   public async dispose() {
     if (this.disposed) return;
     this.disposed = true;
+    this.studio.stop(0.03);
 
     const context = this.ctx;
     if (context?.state === 'running' && this.masterGain) {
@@ -951,6 +1001,7 @@ export class AudioService {
 
     this.stopCues();
     this.stopAmbient();
+    this.studio.dispose();
 
     if (context && context.state !== 'closed') {
       try {
@@ -1227,6 +1278,7 @@ export class AudioService {
    * binaural), and it is gated by the same mute/master bus as ordinary cues.
    */
   public playCompletionCue(options: CuePlaybackOptions = {}) {
+    if (this.breathingMode === ModeName.Relax) return;
     if (this.isMuted || !this.ctx || !this.masterGain) return;
     if (this.ctx.state !== 'running') return;
 
@@ -1800,6 +1852,7 @@ export class AudioService {
    * rings on after the voice is gone.
    */
   public stopSoundGuide(options: { seconds?: number; closing?: boolean } = {}) {
+    this.studio.stop(options.seconds);
     this.soundGuideEpoch += 1;
     this.soundGuideMix = false;
     const guide = this.soundGuide;
@@ -1809,7 +1862,7 @@ export class AudioService {
       guide.dispose();
       return;
     }
-    const tailSeconds = guide.release({ ...options, closing: options.closing && !this.isMuted });
+    const tailSeconds = guide.release({ ...options, closing: options.closing && !this.isMuted && this.breathingMode !== ModeName.Relax });
     const timer = setTimeout(() => {
       this.soundGuideDisposeTimers.delete(timer);
       guide.dispose();

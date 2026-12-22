@@ -1266,6 +1266,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     });
   }, [controlsOpen]);
 
+  // The opening haptic can precede this effect. Include the current phase
+  // so native playback always has an attack after its context resumes.
+  const quietTail = phase === BreathingPhase.Idle && isRunning;
   // Native background-audio handoff. sessionSeconds is intentionally read from
   // a ref so this only crosses the DOM bridge when playback state/config changes,
   // not once per second.
@@ -1275,10 +1278,12 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       active: isRunning,
       muted,
       mode: activeMode,
+      phase: phaseRef.current,
+      sessionId,
       elapsedSeconds: sessionSecondsRef.current,
       duration: selectedDuration,
     });
-  }, [activeMode, isNativeApp, isRunning, mounted, muted, onEvent, selectedDuration]);
+  }, [activeMode, isNativeApp, isRunning, mounted, muted, onEvent, quietTail, selectedDuration, sessionId]);
 
   const activeTheme = themeOverride ?? forcedTheme;
   const resolvedFontScale = Math.min(2, Math.max(1, finiteNumber(fontScale) ?? (largeText ? 1.2 : 1)));

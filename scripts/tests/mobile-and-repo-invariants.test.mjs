@@ -83,7 +83,7 @@ test("iOS enables background audio and Sign in with Apple", () => {
   );
 });
 
-test("mobile bundle preserves no-OTA, symbol stripping, codec exclusion, and lucide-react import boundary", () => {
+test("mobile bundle preserves no-OTA, symbol stripping, AAC decoding, and lucide-react import boundary", () => {
   const mobilePkg = JSON.parse(fs.readFileSync(path.join(ROOT, "apps/mobile/package.json"), "utf8"));
   assert.equal(
     mobilePkg.dependencies?.["expo-updates"],
@@ -101,7 +101,7 @@ test("mobile bundle preserves no-OTA, symbol stripping, codec exclusion, and luc
     (plugin) => Array.isArray(plugin) && plugin[0] === "react-native-audio-api",
   );
   assert.ok(audioPlugin, "apps/mobile/app.json must configure react-native-audio-api");
-  assert.equal(audioPlugin[1]?.disableFFmpeg, true, "react-native-audio-api must keep disableFFmpeg: true");
+  assert.equal(audioPlugin[1]?.disableFFmpeg, false, "Studio M4A playback needs the RNAA FFmpeg decoder");
   assert.equal(
     audioPlugin[1]?.disableStaticExternalLibs,
     true,

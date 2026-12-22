@@ -217,10 +217,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     () => parseBoolParam(searchParams.get('eyesClosed')),
     [searchParams]
   );
-  const soundGuideEnabled = useMemo(
-    () => searchParams.get('sound') !== 'classic',
-    [searchParams]
-  );
+  const requestedSound = searchParams.get('sound');
+  const soundGuideEnabled = requestedSound !== 'classic';
   const soundGuideBed = useMemo(
     () => parseBoolParam(searchParams.get('bed')) ?? true,
     [searchParams]
@@ -482,6 +480,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const presenceTokenRef = useRef<string | null>(null);
 
   const audioServiceRef = useRef<AudioService | null>(null);
+  const sessionSoundRef = useRef<AudioService['sound']>('classic');
   const soundHintTimeoutRef = useRef<number | null>(null);
   const soundHintUnmountRef = useRef<number | null>(null);
   const lastSafeRuntimeTextRef = useRef<Partial<Record<RuntimePhraseKey, string>>>({
@@ -580,8 +579,15 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [getAudioService, themeColor]);
 
   useEffect(() => {
-    getAudioService().setBreathingMode(activeMode);
-  }, [getAudioService, activeMode]);
+    const audio = getAudioService();
+    audio.setBreathingMode(activeMode);
+    if (requestedSound !== 'classic' && requestedSound !== 'guide') void audio.preloadStudio(activeMode);
+  }, [getAudioService, activeMode, requestedSound]);
+
+  useEffect(() => () => {
+    void audioServiceRef.current?.dispose();
+    audioServiceRef.current = null;
+  }, []);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -796,6 +802,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       return;
     }
 
+    if (audio.sound === 'studio') {
+      if (withBinaural) await startBinauralForActiveMode(audio);
+      return;
+    }
     if (soundGuideEnabled) {
       await audio.startSoundGuide(themeColor);
       if (soundGuideBed) {
@@ -824,7 +834,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     if (eyesClosed) {
       await audio.startPhaseEnvelope(themeColor);
     }
-  }, [activeMode, eyesClosed, soundGuideBed, soundGuideEnabled, themeColor]);
+  }, [activeMode, eyesClosed, soundGuideBed, soundGuideEnabled, startBinauralForActiveMode, themeColor]);
 
   const handleSoundPresetChange = useCallback((nextPreset: SoundPreset, source: 'player_pill' | 'settings_drawer' = 'settings_drawer') => {
     if (nextPreset === soundPreset) return;
@@ -895,6 +905,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     void (async () => {
       const ready = await audio.resume();
       if (!ready || !isRunningRef.current || soundPresetRef.current !== nextPreset) return;
+      const kind = guidePhaseKind(scheduledPhaseRef.current);
+      if (kind && audio.sound === 'studio') {
+        audio.playStudioPhase(kind, Math.max(0, (Date.now() - phaseStartRef.current) / 1000));
+      }
       await startAmbientLayers(audio, nextPreset);
     })();
   }, [activeMode, getAudioService, isRunning, soundPreset, startAmbientLayers, startBinauralForActiveMode]);
@@ -1046,7 +1060,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         mode: activeMode,
         reason,
         seconds_elapsed: seconds,
-        ...(soundGuideEnabled ? { sound: 'guide' } : {}),
+        sound: sessionSoundRef.current,
+        sound_preset: soundPresetRef.current,
       });
       if (hard) {
         sessionClockStartRef.current = 0;
@@ -1065,7 +1080,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       sessionId,
       sessionCommittedSeconds,
       sessionsCompleted,
-      soundGuideEnabled,
       syncStats,
       totalMinutes,
     ]
@@ -1114,10 +1128,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         setSessionCommittedSeconds(0);
         sessionPromptFiredRef.current = false;
         authenticatedReceiptFiredRef.current = false;
+        const engine = audio.beginSession(requestedSound);
+        sessionSoundRef.current = soundPreset === 'chimes' ? 'classic' : engine;
         trackEvent('breathing_session_start', {
           mode: activeMode,
           duration: selectedDuration ?? 0,
-          ...(soundGuideEnabled ? { sound: 'guide' } : {}),
+          sound: sessionSoundRef.current,
+          sound_preset: soundPreset,
         });
       }
 
@@ -1161,8 +1178,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           audio.playCue('inhale', themeColor);
         }
         if (ambient) {
+          if (audio.sound === 'studio') audio.playStudioPhase('inhale');
           await startAmbientLayers(audio, soundPreset);
-          if (soundGuideEnabled && soundPresetRef.current === soundPreset && phaseStartRef.current === startedAt &&
+          if (audio.sound === 'guide' && soundPresetRef.current === soundPreset && phaseStartRef.current === startedAt &&
               sessionClockStartRef.current !== 0 &&
               scheduledPhaseRef.current === BreathingPhase.Inhale) {
             const pattern = BREATHING_PATTERNS[activeMode];
@@ -1200,7 +1218,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       scaleRef.current = 0;
       setScale(0);
     }
-  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, speedMultiplier]);
+  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, requestedSound, speedMultiplier]);
 
   const handleStop = () => {
     const audio = getAudioService();
@@ -1377,7 +1395,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
       const useGuide = soundGuideEnabled && (soundPreset === 'ambient' || soundPreset === 'deep');
       const guideKind = useGuide ? guidePhaseKind(nextPhase) : null;
-      if (guideKind) {
+      if (audio.sound === 'studio' && nextPhase === BreathingPhase.Idle) {
+        audio.finishStudio();
+      } else if (audio.sound === 'studio' && soundPreset !== 'chimes') {
+        const kind = guidePhaseKind(nextPhase);
+        if (kind) audio.playStudioPhase(kind);
+      } else if (guideKind) {
         audio.playGuidePhase(guideKind, frame.remainingMs / 1000, {
           topUpFollows: guideKind === 'inhale' && (pattern.inhale2 ?? 0) > 0,
         });
@@ -1593,6 +1616,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopBinaural();
       if (soundPreset === 'chimes') {
         audio.playCompletionCue();
+      } else if (audio.sound === 'studio') {
+        audio.finishStudio();
       } else {
         audio.stopSoundGuide({ seconds: 1.6, closing: soundPreset !== 'off' });
       }
