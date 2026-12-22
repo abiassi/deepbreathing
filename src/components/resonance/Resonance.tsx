@@ -9,7 +9,7 @@ import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolStat
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
 import { AudioService, type GuidePhaseKind } from '@resonance/audio';
 import { MAX_SPEED, MIN_SPEED, breathingFrame, phaseDurationMs, remapPhaseStartMs, sessionClock, startsQuietly } from '@resonance/domain';
-import Visualizer from './components/Visualizer';
+import Visualizer, { type VisualizerHandle } from './components/Visualizer';
 import {
   DEFAULT_VOLUME,
   QuickControlsSheet,
@@ -460,7 +460,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const [scale, setScale] = useState(0);
   const scaleRef = useRef(0);
-  scaleRef.current = scale;
+  const visualizerRef = useRef<VisualizerHandle | null>(null);
+  const sessionProgressRef = useRef(0);
   const [runtimeLocale, setRuntimeLocale] = useState(() => locale ?? 'en');
   const runtimePhraseBundle = useRuntimePhraseBundle();
   const runtimePhrases = useMemo(
@@ -1340,7 +1341,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       sessionSecondsRef.current = clock.seconds;
       setSessionSeconds(clock.seconds);
     }
-    setSessionProgress(clock.progress);
+    sessionProgressRef.current = clock.progress;
     return clock;
   }, []);
 
@@ -1359,7 +1360,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       phaseStartRef.current, now, clock.deadlineMs);
     const nextPhase = frame.phase;
     scaleRef.current = frame.scale;
-    setScale(frame.scale);
+    const dur = selectedDurationRef.current;
+    visualizerRef.current?.setFrame(
+      frame.scale,
+      typeof dur === 'number' && dur > 0 ? clock.progress : 0,
+    );
     const breathPhase = nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2
       ? 'inhale' : nextPhase === BreathingPhase.Exhale ? 'exhale' : 'hold';
     audio.updatePinkNoisePhase(breathPhase, frame.progress);
@@ -1433,19 +1438,19 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           setInstructionKey('instruction.hold_your_breath');
           audio.playCue('hold', themeColor);
           scaleRef.current = 0;
-          setScale(0);
+          visualizerRef.current?.setFrame(0, typeof selectedDurationRef.current === 'number' && selectedDurationRef.current > 0 ? sessionProgressRef.current : 0);
         } else {
           next.currentBreathIndex = breathIndex + 1;
 
           if (withinBreathTime < inhaleDur) {
             const progress = withinBreathTime / inhaleDur;
             scaleRef.current = progress;
-            setScale(progress);
+            visualizerRef.current?.setFrame(progress, typeof selectedDurationRef.current === 'number' && selectedDurationRef.current > 0 ? sessionProgressRef.current : 0);
           } else {
             const progress = (withinBreathTime - inhaleDur) / exhaleDur;
             const nextScale = 1 - progress;
             scaleRef.current = nextScale;
-            setScale(nextScale);
+            visualizerRef.current?.setFrame(nextScale, typeof selectedDurationRef.current === 'number' && selectedDurationRef.current > 0 ? sessionProgressRef.current : 0);
           }
         }
       }
@@ -1467,7 +1472,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       else if (prev.phase === ProtocolPhase.RecoveryInhale) {
         const progress = Math.min(timeSincePhaseStart / recoveryInhaleDur, 1);
         scaleRef.current = progress;
-        setScale(progress);
+        visualizerRef.current?.setFrame(progress, typeof selectedDurationRef.current === 'number' && selectedDurationRef.current > 0 ? sessionProgressRef.current : 0);
 
         if (timeSincePhaseStart >= recoveryInhaleDur) {
           next.phase = ProtocolPhase.RecoveryHold;
@@ -1478,7 +1483,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       }
       else if (prev.phase === ProtocolPhase.RecoveryHold) {
         scaleRef.current = 1;
-        setScale(1);
+        visualizerRef.current?.setFrame(1, typeof selectedDurationRef.current === 'number' && selectedDurationRef.current > 0 ? sessionProgressRef.current : 0);
         const holdProgress = timeSincePhaseStart / recoveryHoldDur;
 
         if (timeSincePhaseStart >= recoveryHoldDur) {
@@ -2122,6 +2127,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         </div>
 
         <Visualizer
+          ref={visualizerRef}
           phase={phase}
           scale={scale}
           color={themeColor}
