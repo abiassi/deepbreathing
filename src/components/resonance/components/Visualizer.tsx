@@ -180,6 +180,10 @@ const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({
       }
     },
   }), []);
+  // setFrame may have shown the dot since the last render, which React would not notice when hiding it.
+  useIsomorphicLayoutEffect(() => {
+    if (dotRef.current) dotRef.current.style.opacity = isRunning && liveProgressRef.current > 0 ? '0.75' : '0';
+  }, [isRunning]);
   const [labelFontSize, setLabelFontSize] = useState(() =>
     estimateOrbFontSize(label, 256, 0.088, 10, 0.48, isCjkLabel),
   );

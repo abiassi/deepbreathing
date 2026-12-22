@@ -462,6 +462,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const scaleRef = useRef(0);
   const visualizerRef = useRef<VisualizerHandle | null>(null);
   const sessionProgressRef = useRef(0);
+  // Frames bypass React state, so setScale alone is a no-op when the state already holds the resting value.
+  const settleOrb = useCallback((next: number) => {
+    scaleRef.current = next;
+    setScale(next);
+    visualizerRef.current?.setFrame(next, sessionProgressRef.current);
+  }, []);
   const [runtimeLocale, setRuntimeLocale] = useState(() => locale ?? 'en');
   const runtimePhraseBundle = useRuntimePhraseBundle();
   const runtimePhrases = useMemo(
@@ -1145,7 +1151,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         // Resuming in the quiet tail must not restart the inhale cue.
         scheduledPhaseRef.current = BreathingPhase.Idle;
         setPhase(BreathingPhase.Idle);
-        setScale(0);
+        settleOrb(0);
         setInstruction('');
         if (soundPreset === 'ambient' || soundPreset === 'deep') {
           await startAmbientLayers(audio, soundPreset);
@@ -1198,10 +1204,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopPinkNoise();
       audio.stopBinaural();
       audio.stopSoundGuide();
-      scaleRef.current = 0;
-      setScale(0);
+      settleOrb(0);
     }
-  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, speedMultiplier]);
+  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, speedMultiplier, settleOrb]);
 
   const handleStop = () => {
     const audio = getAudioService();
@@ -1217,8 +1222,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     });
     setInstructionKey('session.ready_to_start');
     endSession('mode_switched', sessionSeconds, true);
-    scaleRef.current = 0;
-    setScale(0);
+    settleOrb(0);
     audio.stopDrone();
     audio.stopSubBass();
     audio.stopPhaseEnvelope();
@@ -1493,13 +1497,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             next.phase = ProtocolPhase.RoundComplete;
             protocolPhaseStartRef.current = time;
             setInstructionKey('protocol.round_complete', { round: prev.currentRound });
-            scaleRef.current = 0.5;
-            setScale(0.5);
+            settleOrb(0.5);
           } else {
             next.phase = ProtocolPhase.ProtocolComplete;
             setInstructionKey('protocol.complete');
-            scaleRef.current = 0.5;
-            setScale(0.5);
+            settleOrb(0.5);
             setIsRunning(false);
             audio.stopDrone();
             audio.stopSubBass();
@@ -1546,7 +1548,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     });
 
     requestRef.current = requestAnimationFrame(animateProtocol);
-  }, [isRunning, isProtocolMode, getAudioService, phase, setInstructionKey, syncSessionClock, themeColor]);
+  }, [isRunning, isProtocolMode, getAudioService, phase, setInstructionKey, syncSessionClock, themeColor, settleOrb]);
 
   const handleEndHold = useCallback(() => {
     if (!isProtocolMode || protocolState.phase !== ProtocolPhase.RetentionHold) return;
