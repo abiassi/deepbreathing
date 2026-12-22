@@ -457,6 +457,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [soundHintMounted, setSoundHintMounted] = useState(false);
 
   const [scale, setScale] = useState(0);
+  const scaleRef = useRef(0);
+  scaleRef.current = scale;
   const [runtimeLocale, setRuntimeLocale] = useState(() => locale ?? 'en');
   const runtimePhraseBundle = useRuntimePhraseBundle();
   const runtimePhrases = useMemo(
@@ -1213,6 +1215,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopPinkNoise();
       audio.stopBinaural();
       audio.stopSoundGuide();
+      scaleRef.current = 0;
       setScale(0);
     }
   }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, requestedSound, speedMultiplier]);
@@ -1231,6 +1234,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     });
     setInstructionKey('session.ready_to_start');
     endSession('mode_switched', sessionSeconds, true);
+    scaleRef.current = 0;
     setScale(0);
     audio.stopDrone();
     audio.stopSubBass();
@@ -1372,6 +1376,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const frame = breathingFrame(pattern, speedMultiplier, scheduledPhaseRef.current,
       phaseStartRef.current, now, clock.deadlineMs);
     const nextPhase = frame.phase;
+    scaleRef.current = frame.scale;
     setScale(frame.scale);
     const breathPhase = nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2
       ? 'inhale' : nextPhase === BreathingPhase.Exhale ? 'exhale' : 'hold';
@@ -1450,16 +1455,20 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           protocolPhaseStartRef.current = time;
           setInstructionKey('instruction.hold_your_breath');
           audio.playCue('hold', themeColor);
+          scaleRef.current = 0;
           setScale(0);
         } else {
           next.currentBreathIndex = breathIndex + 1;
 
           if (withinBreathTime < inhaleDur) {
             const progress = withinBreathTime / inhaleDur;
+            scaleRef.current = progress;
             setScale(progress);
           } else {
             const progress = (withinBreathTime - inhaleDur) / exhaleDur;
-            setScale(1 - progress);
+            const nextScale = 1 - progress;
+            scaleRef.current = nextScale;
+            setScale(nextScale);
           }
         }
       }
@@ -1480,6 +1489,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       }
       else if (prev.phase === ProtocolPhase.RecoveryInhale) {
         const progress = Math.min(timeSincePhaseStart / recoveryInhaleDur, 1);
+        scaleRef.current = progress;
         setScale(progress);
 
         if (timeSincePhaseStart >= recoveryInhaleDur) {
@@ -1490,6 +1500,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         }
       }
       else if (prev.phase === ProtocolPhase.RecoveryHold) {
+        scaleRef.current = 1;
         setScale(1);
         const holdProgress = timeSincePhaseStart / recoveryHoldDur;
 
@@ -1500,10 +1511,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             next.phase = ProtocolPhase.RoundComplete;
             protocolPhaseStartRef.current = time;
             setInstructionKey('protocol.round_complete', { round: prev.currentRound });
+            scaleRef.current = 0.5;
             setScale(0.5);
           } else {
             next.phase = ProtocolPhase.ProtocolComplete;
             setInstructionKey('protocol.complete');
+            scaleRef.current = 0.5;
             setScale(0.5);
             setIsRunning(false);
             audio.stopDrone();
@@ -2028,8 +2041,15 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             phase={phase}
           />
         ) : (
-          <ParticleBackground phase={phase} color={themeColor} speedMultiplier={speedMultiplier} />
+          <ParticleBackground
+            phase={phase}
+            color={themeColor}
+            speedMultiplier={speedMultiplier}
+            mode={activeMode}
+            volumeRef={scaleRef}
+          />
         )}
+        {!embedMode && !snowMode && <div className="particle-text-vignette" />}
       </div>
 
       <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-2 p-6">
