@@ -121,7 +121,7 @@ export interface VisualizerHandle {
   setFrame(scale: number, sessionProgress: number | null): void;
 }
 
-const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress, reduceMotion = false, statusId, isNativeLaunch = false }, ref) => {
+const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress = null, reduceMotion = false, statusId, isNativeLaunch = false }, ref) => {
   const orbButtonRef = useRef<HTMLButtonElement | null>(null);
   const glowSpanRef = useRef<HTMLSpanElement | null>(null);
   const dotSpanRef = useRef<HTMLSpanElement | null>(null);
