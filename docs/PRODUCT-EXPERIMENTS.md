@@ -24,6 +24,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | Date | Entry | Status |
 |------|-------|--------|
 | 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
+| 2026-12-21 | [Studio 7-mode audio suite](#studio-seven) | ⏳ Awaiting release |
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
@@ -104,6 +105,22 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 **Measure-after:** `2027-01-08`
 
 ---
+
+<a id="studio-seven"></a>
+
+### 2026-12-21: Studio 7-mode audio suite (Rhodes 1977 + Surge XT + Dexed + VCSL) across Web, iOS & Android
+
+**Awaiting release.** [Implementation](../packages/audio/src/studio.ts) · Measure after **2027-01-20**, or later if 28 full post-release days plus GA4 processing time are unavailable. Record web and store release dates separately.
+
+**Hypothesis.** Distinct musical attacks for each phase and a gentler second Sigh cycle will make the pattern easier to follow with eyes closed and increase completion without more people switching sound off.
+
+**Change.** Box, 4-7-8, Coherent, Sigh, Ujjayi, Belly and Pursed Lip share 21 AAC-LC stems (3,527,610 bytes, 3.53 MB). Web loads only the selected mode. Native binaries also need the FFmpeg decoder. The score uses CHOWTapeModel and Dragonfly Room. The approved Pursed Lip render measured −16.15 LUFS against a −16.5 target. Keep the original file. Studio uses a one-second linear overlap and −3 dB bus gain. Sigh rests silently and 4-7-8 ends without a chime.
+
+**Web baseline.** Sound Guide v3.1, Nov 16–Dec 13, 2026 (four mature weeks), had 784 completed ends / 1,512 starts (51.9%) and 288 distinct completers / 609 starters (47.3%). Dec 13–19 had 180 starters / 452 viewers (39.8%), following the Dec 7 traffic spike. These are aggregate web benchmarks. No native baseline or historical mute rate is assumed.
+
+**Decision after 28 full days.** Use the same aggregate web population and event definitions as the prior guide read. Require ≥1,200 starts and ≥600 starters. Success requires ≥54.9% completed ends per start (+3 pp) and ≥47.3% of starters completing at least once. Guardrails are ≥49.9% event completion, ≥45.3% user completion, ≥36.8% viewer-to-starter rate and at most a 2 pp increase in the share of distinct starters who switch sound off while running (`player_mute_toggled`, `muted=true`, `running=true`) versus the last 14 complete pre-release days. A guardrail breach triggers review for rollback. Missing mute data, insufficient volume or an unmet lift target without a breach is inconclusive.
+
+Break down `breathing_session_start` and `breathing_session_end` (`reason=completed`) by starting `sound` (studio, guide, classic), preset, mode, device and traffic source. Report muted starts separately. A slow or failed load pins that session to Guide on web or classic on native. URL overrides are self-selected. Traffic shifts and repeated starts limit causal inference. Check native playback and interruptions separately without adding native analytics.
 
 ### 2026-12-07: iOS Safari Smart App Banner + Post-Completion iOS App Handoff
 
