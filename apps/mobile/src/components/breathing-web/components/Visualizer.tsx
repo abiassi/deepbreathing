@@ -152,11 +152,11 @@ const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color
       glowSpanRef.current.style.transform = `scale(${gs})`;
     }
     if (dotSpanRef.current) {
-      const show = nextSessionProgress != null;
+      const showDot = nextSessionProgress != null;
       const half = widthPx * 0.5;
-      const angle = (nextSessionProgress ?? 0) * 2 * Math.PI;
-      dotSpanRef.current.style.transform = `translate3d(${half * Math.sin(angle)}px, ${-half * Math.cos(angle)}px, 0)`;
-      dotSpanRef.current.style.opacity = show ? '0.7' : '0';
+      const dotAngle = (nextSessionProgress ?? 0) * 2 * Math.PI;
+      dotSpanRef.current.style.transform = `translate3d(${half * Math.sin(dotAngle)}px, ${-half * Math.cos(dotAngle)}px, 0)`;
+      dotSpanRef.current.style.opacity = showDot ? '0.7' : '0';
     }
   }, []);
 
