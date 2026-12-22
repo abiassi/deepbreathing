@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 
 import { getLocaleFromPathname, type LocaleCode } from "@/i18n";
@@ -10,8 +10,14 @@ import {
   createAppStoreAnalyticsParams,
   createAppStoreDestination,
   getAppStoreBadgeUrl,
+  createGooglePlayDestination,
+  getGooglePlayBadgeUrl,
+  isGooglePlayLive,
+  isAndroidWebVisitor,
+  isIosSafariWebVisitor,
   isAppStorePromotionEnabledForLocale,
 } from "@/lib/app-store-attribution";
+import { playCopy } from "./google-play-copy";
 import { PRODUCTION_HOSTNAMES } from "@/lib/analytics/google-analytics";
 
 export { LIVE_LOCALIZED_APP_STORE_LOCALES, isAppStorePromotionEnabledForLocale };
@@ -37,15 +43,12 @@ function getGtag() {
 function trackAppStoreEvent(
   name: AppStoreEventName,
   variant: AppStorePromotionVariant,
+  destination: string,
 ) {
   const gtag = getGtag();
   if (!gtag) return;
 
   const currentUrl = new URL(window.location.href);
-  const destination = createAppStoreDestination({
-    currentUrl,
-    providerToken: APP_STORE_PROVIDER_TOKEN,
-  });
   gtag(
     "event",
     name,
@@ -197,6 +200,14 @@ const promotionCopy: Record<LocaleCode, PromotionCopy> = {
   },
 };
 
+const subscribe = () => () => {};
+const serverStores = () => isGooglePlayLive() ? "both" : "ios";
+
+function browserStores() {
+  if (!isGooglePlayLive() || isIosSafariWebVisitor(navigator)) return "ios";
+  return isAndroidWebVisitor(navigator) ? "android" : "both";
+}
+
 export function AppStorePromotion({
   className,
   locale,
@@ -210,6 +221,15 @@ export function AppStorePromotion({
   const resolvedLocale = locale ?? getLocaleFromPathname(pathname).code;
   const sectionRef = useRef<HTMLElement>(null);
   const hasTrackedView = useRef(false);
+  const stores = useSyncExternalStore(subscribe, browserStores, serverStores);
+
+  const trackViews = useCallback(() => {
+    if (hasTrackedView.current) return;
+    hasTrackedView.current = true;
+    sectionRef.current?.querySelectorAll("a").forEach(({ href }) => {
+      trackAppStoreEvent("app_store_promotion_view", variant, href);
+    });
+  }, [variant]);
 
   useEffect(() => {
     hasTrackedView.current = false;
@@ -221,8 +241,7 @@ export function AppStorePromotion({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting || hasTrackedView.current) return;
-        hasTrackedView.current = true;
-        trackAppStoreEvent("app_store_promotion_view", variant);
+        trackViews();
         observer.disconnect();
       },
       { threshold: 0.5 },
@@ -230,12 +249,16 @@ export function AppStorePromotion({
 
     observer.observe(section);
     return () => observer.disconnect();
-  }, [pathname, resolvedLocale, variant]);
+  }, [pathname, resolvedLocale, trackViews, stores]);
 
   if (!isAppStorePromotionEnabledForLocale(resolvedLocale)) return null;
 
-  const { ariaLabel, badgeAlt, [variant]: copy } =
-    promotionCopy[resolvedLocale];
+  const apple = promotionCopy[resolvedLocale];
+  const play = playCopy[resolvedLocale];
+  const copy = stores === "ios" ? apple[variant] : {
+    title: stores === "both" ? play.dualTitle : play.androidTitle,
+    body: apple.strip.body,
+  };
   const badgeSrc = getAppStoreBadgeUrl(resolvedLocale);
   const isLanding = variant === "landing";
   const appStoreHref = createAppStoreDestination({
@@ -244,17 +267,11 @@ export function AppStorePromotion({
   });
 
   const handleAppStoreClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const currentUrl = new URL(window.location.href);
-    event.currentTarget.href = createAppStoreDestination({
-      currentUrl,
-      providerToken: APP_STORE_PROVIDER_TOKEN,
-    });
-    if (!hasTrackedView.current) {
-      hasTrackedView.current = true;
-      trackAppStoreEvent("app_store_promotion_view", variant);
-    }
-    trackAppStoreEvent("app_store_click", variant);
+    trackViews();
+    trackAppStoreEvent("app_store_click", variant, event.currentTarget.href);
   };
+
+  const badgeClass = "inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background";
 
   return (
     <section
@@ -276,24 +293,40 @@ export function AppStorePromotion({
         </p>
       </div>
 
-      <a
-        href={appStoreHref}
-        target="_blank"
-        rel="noreferrer"
-        onClick={handleAppStoreClick}
-        aria-label={ariaLabel}
-        className="mt-6 inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background lg:mt-0 lg:shrink-0"
-      >
-        {/* Apple requires the official badge artwork to remain unmodified. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={badgeSrc}
-          alt={badgeAlt}
-          width={180}
-          height={60}
-          className="h-[54px] w-auto"
-        />
-      </a>
+      <div className="mt-6 flex flex-wrap items-center gap-x-1 gap-y-3 lg:mt-0 lg:shrink-0">
+        {stores !== "android" && (
+          <a
+            href={appStoreHref}
+            target="_blank"
+            rel="noreferrer"
+            onClick={handleAppStoreClick}
+            aria-label={apple.ariaLabel}
+            className={badgeClass}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={badgeSrc} alt={apple.badgeAlt} width={180} height={60} className="h-[54px] w-auto" />
+          </a>
+        )}
+        {stores !== "ios" && (
+          <a
+            href={createGooglePlayDestination(variant, resolvedLocale)}
+            target="_blank"
+            rel="noreferrer"
+            onClick={handleAppStoreClick}
+            className={badgeClass}
+          >
+            {/* The official PNG includes clear space around the badge. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={getGooglePlayBadgeUrl(resolvedLocale)}
+              alt={play.badgeAlt}
+              width={646}
+              height={250}
+              className="-my-[10px] h-[74px] w-auto"
+            />
+          </a>
+        )}
+      </div>
     </section>
   );
 }

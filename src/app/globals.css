@@ -158,6 +158,8 @@ body[data-resonance-immersive="true"] {
 
 /* Disable animations for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .animate-blob,
+  .animate-hue,
   .aurora-layer,
   .aurora-one,
   .aurora-two,

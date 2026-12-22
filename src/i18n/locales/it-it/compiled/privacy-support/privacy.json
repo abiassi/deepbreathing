@@ -21,7 +21,7 @@
   "sections": {
     "collection": {
       "title": "Cosa raccogliamo",
-      "body": "Gli ospiti possono praticare senza comunicarci nome o email. L'app mobile chiede il consenso all'analisi al primo avvio; prima che tu lo conceda, non invia eventi di analisi e non crea alcun identificativo di analisi. Se accetti, l'app invia tramite il nostro server a GA4 eventi di utilizzo di base, come inizio e fine della sessione, durata, modalità di respirazione e piattaforma, usando un identificativo casuale per installazione. Puoi ritirare il consenso dal controllo Privacy nell'app; il ritiro interrompe le analisi future e rimuove quell'identificativo. L'app non usa l'identificativo pubblicitario e non richiede il permesso di tracciamento."
+      "body": "Gli ospiti possono praticare senza comunicarci nome o email. L'app per Android chiede il consenso all'analisi al primo avvio; prima che tu lo conceda, non invia eventi di analisi e non crea alcun identificativo di analisi. Se accetti, l'app invia tramite il nostro server a GA4 eventi di utilizzo di base, come inizio e fine della sessione, durata, modalità di respirazione e piattaforma, usando un identificativo casuale per installazione. Puoi ritirare il consenso in Account, nella sezione Scelte sulla privacy; il ritiro interrompe le analisi future e rimuove quell'identificativo. L'app non usa l'identificativo pubblicitario e non richiede il permesso di tracciamento."
     },
     "accounts": {
       "title": "Account e sincronizzazione opzionali",

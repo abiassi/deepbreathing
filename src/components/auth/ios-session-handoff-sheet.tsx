@@ -1,15 +1,18 @@
 "use client";
 
-import React, { useEffect, useRef, type MouseEvent } from "react";
+import React, { useEffect, useRef } from "react";
 import { Activity, X } from "lucide-react";
 
 import { DEFAULT_LOCALE, resolveLocaleCode, type LocaleCode } from "@/i18n";
+import { playCopy } from "../google-play-copy";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { type RuntimePhraseKey } from "@/components/resonance/runtime-phrases";
 import { useRuntimePhraseResolver } from "@/components/resonance/runtime-phrases-provider";
 import { PRODUCTION_HOSTNAMES } from "@/lib/analytics/google-analytics";
 import {
   SESSION_END_CAMPAIGN_TOKEN,
+  createGooglePlayDestination,
+  type StorePlatform,
   createAppStoreAnalyticsParams,
   createAppStoreDestination,
 } from "@/lib/app-store-attribution";
@@ -32,16 +35,11 @@ function getGtag(): Gtag | undefined {
   return typeof gtag === "function" ? gtag : undefined;
 }
 
-function trackSessionEndAppStoreEvent(name: AppStoreEventName) {
+function trackSessionEndAppStoreEvent(name: AppStoreEventName, destination: string) {
   const gtag = getGtag();
   if (!gtag) return;
 
   const currentUrl = new URL(window.location.href);
-  const destination = createAppStoreDestination({
-    currentUrl,
-    providerToken: APP_STORE_PROVIDER_TOKEN,
-    campaignToken: SESSION_END_CAMPAIGN_TOKEN,
-  });
   gtag(
     "event",
     name,
@@ -134,7 +132,8 @@ const HANDOFF_COPY: Record<LocaleCode, HandoffCopy> = {
   },
 };
 
-interface IosSessionHandoffSheetProps {
+interface MobileSessionHandoffSheetProps {
+  store: StorePlatform;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sessionMode: string;
@@ -152,7 +151,8 @@ function formatDuration(seconds: number): string {
   return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
-export function IosSessionHandoffSheet({
+export function MobileSessionHandoffSheet({
+  store,
   open,
   onOpenChange,
   sessionMode,
@@ -160,14 +160,30 @@ export function IosSessionHandoffSheet({
   accentColor = "#f6743b",
   sessionsCompleted,
   locale = "en",
-}: IosSessionHandoffSheetProps) {
+}: MobileSessionHandoffSheetProps) {
   const hasTrackedOpen = useRef(false);
   const phrases = useRuntimePhraseResolver(locale);
   const t = (key: RuntimePhraseKey, vars?: Record<string, string | number>) =>
     phrases.resolve(key, vars).text;
 
   const resolvedLocale = resolveLocaleCode(locale) ?? DEFAULT_LOCALE;
-  const copy = HANDOFF_COPY[resolvedLocale];
+  const play = playCopy[resolvedLocale];
+  const base = HANDOFF_COPY[resolvedLocale];
+  const copy = store === "android"
+    ? { ...base, dialogLabel: play.badgeAlt, body: play.handoffBody, cta: play.badgeAlt }
+    : base;
+
+  const currentHref =
+    typeof window !== "undefined"
+      ? window.location.href
+      : "https://deepbreathingexercises.com/";
+  const appStoreHref = store === "android"
+    ? createGooglePlayDestination("session_end", resolvedLocale)
+    : createAppStoreDestination({
+    currentUrl: new URL(currentHref),
+    providerToken: APP_STORE_PROVIDER_TOKEN,
+    campaignToken: SESSION_END_CAMPAIGN_TOKEN,
+  });
 
   useEffect(() => {
     if (!open) {
@@ -176,33 +192,17 @@ export function IosSessionHandoffSheet({
     }
     if (hasTrackedOpen.current) return;
     hasTrackedOpen.current = true;
-    trackSessionEndAppStoreEvent("app_store_promotion_view");
-  }, [open]);
+    trackSessionEndAppStoreEvent("app_store_promotion_view", appStoreHref);
+  }, [open, appStoreHref]);
 
   const handleClose = () => onOpenChange(false);
 
-  const currentHref =
-    typeof window !== "undefined"
-      ? window.location.href
-      : "https://deepbreathingexercises.com/";
-  const appStoreHref = createAppStoreDestination({
-    currentUrl: new URL(currentHref),
-    providerToken: APP_STORE_PROVIDER_TOKEN,
-    campaignToken: SESSION_END_CAMPAIGN_TOKEN,
-  });
-
-  const handleAppStoreClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const currentUrl = new URL(window.location.href);
-    event.currentTarget.href = createAppStoreDestination({
-      currentUrl,
-      providerToken: APP_STORE_PROVIDER_TOKEN,
-      campaignToken: SESSION_END_CAMPAIGN_TOKEN,
-    });
+  const handleAppStoreClick = () => {
     if (!hasTrackedOpen.current) {
       hasTrackedOpen.current = true;
-      trackSessionEndAppStoreEvent("app_store_promotion_view");
+      trackSessionEndAppStoreEvent("app_store_promotion_view", appStoreHref);
     }
-    trackSessionEndAppStoreEvent("app_store_click");
+    trackSessionEndAppStoreEvent("app_store_click", appStoreHref);
   };
 
   const sessionCount =
@@ -300,9 +300,9 @@ export function IosSessionHandoffSheet({
             onClick={handleAppStoreClick}
             className={`${PREFIX}-cta`}
           >
-            <span className={`${PREFIX}-apple-logo`} aria-hidden="true">
-              
-            </span>
+            {store === "ios" && (
+              <span className={`${PREFIX}-apple-logo`} aria-hidden="true"></span>
+            )}
             <span>{copy.cta}</span>
           </a>
 

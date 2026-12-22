@@ -5,9 +5,9 @@ import { SignInSheet } from "./sign-in-sheet";
 import { SocialStatsSignInSheet } from "./social-stats-sign-in-sheet";
 import { LossAversionSignInSheet } from "./loss-aversion-sign-in-sheet";
 import { KeepPracticeSheet } from "./keep-practice-sheet";
-import { IosSessionHandoffSheet } from "./ios-session-handoff-sheet";
+import { MobileSessionHandoffSheet } from "./ios-session-handoff-sheet";
 import { NonBlockingSignInBanner, type BannerLayout } from "./non-blocking-sign-in-banner";
-import { shouldShowIosSessionHandoff } from "@/lib/app-store-attribution";
+import { shouldShowAndroidSessionHandoff, shouldShowIosSessionHandoff, type StorePlatform } from "@/lib/app-store-attribution";
 import { type ConversionVariant, setConversionVariant } from "@/lib/conversion/variant";
 import { ModeName } from "@/components/resonance/types";
 import { BREATHING_PATTERNS } from "@/components/resonance/constants";
@@ -62,7 +62,7 @@ export function SessionCompletePrompt({
     variant === "loss_aversion_banner" ? "card" : null
   );
   const [forceKeep, setForceKeep] = useState(false);
-  const [showIosHandoff, setShowIosHandoff] = useState(false);
+  const [handoff, setHandoff] = useState<StorePlatform | null>(null);
   const [demoOpen, setDemoOpen] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -77,14 +77,15 @@ export function SessionCompletePrompt({
     const isNativeWrapper = Boolean(
       (window as unknown as { ReactNativeWebView?: unknown }).ReactNativeWebView,
     );
-    setShowIosHandoff(
-      forceIos ||
-        shouldShowIosSessionHandoff({
-          userAgent: window.navigator.userAgent,
-          maxTouchPoints: window.navigator.maxTouchPoints,
-          isStandalone,
-          isNativeWrapper,
-        }),
+    const visitor = {
+      userAgent: window.navigator.userAgent,
+      maxTouchPoints: window.navigator.maxTouchPoints,
+      isStandalone,
+      isNativeWrapper,
+    };
+    setHandoff(
+      forceIos || shouldShowIosSessionHandoff(visitor) ? "ios"
+        : shouldShowAndroidSessionHandoff(visitor) ? "android" : null,
     );
     if (keep) {
       setForceKeep(true);
@@ -108,11 +109,12 @@ export function SessionCompletePrompt({
     onOpenChange(isOpen);
   };
 
-  if (forceKeep || variant === "keep_practice") {
+  if (forceKeep || variant === "keep_practice" || handoff === "android") {
     const pattern = BREATHING_PATTERNS[activeMode];
-    if (showIosHandoff && !forceKeep) {
+    if (handoff && !forceKeep) {
       return (
-        <IosSessionHandoffSheet
+        <MobileSessionHandoffSheet
+          store={handoff}
           open={open || demoOpen}
           onOpenChange={handleOpenChange}
           sessionMode={modeDisplayName ?? pattern.name}

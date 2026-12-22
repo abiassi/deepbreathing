@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   parsePersistedJson,
   resolvePersistedItem,
+  restoreExperiencePreferences,
+  serializeExperienceSettings,
   seedLocalStorageFromSnapshot,
   shouldMirrorPersist,
   type PersistStorage,
@@ -42,6 +44,39 @@ describe('parsePersistedJson', () => {
 
   it('accepts an encoded legacy JSON value', () => {
     expect(parsePersistedJson(enc('{"speedMultiplier":1.4}'))).toEqual({ speedMultiplier: 1.4 });
+  });
+});
+
+describe('experience preferences', () => {
+  it.each([
+    { muted: true, binauralEnabled: false, themeOverride: 'light' },
+    { muted: false, binauralEnabled: true, themeOverride: 'dark' },
+    { muted: true, binauralEnabled: true, themeOverride: null },
+  ] as const)('restores $themeOverride after a local or mirrored relaunch', (preferences) => {
+    const session = {
+      mode: 'Box Breathing', speed: 1.2, color: '#112233', duration: null,
+      modePresets: { 'Box Breathing': { speed: 1.2, duration: null } },
+    };
+    const saved = serializeExperienceSettings({ ...session, ...preferences });
+    for (const local of [saved, null]) {
+      const restored = parsePersistedJson(resolvePersistedItem(
+        'resonance_settings', local, { resonance_settings: enc(saved) },
+      ));
+      expect(restored).toMatchObject(session);
+      expect(restoreExperiencePreferences(restored, 'dark')).toEqual(preferences);
+    }
+  });
+
+  it('uses the legacy theme only when the override is absent and rejects malformed fields', () => {
+    expect(restoreExperiencePreferences({ speed: 1 }, 'light')).toEqual({
+      muted: false, binauralEnabled: true, themeOverride: 'light',
+    });
+    expect(restoreExperiencePreferences({
+      muted: 'true', binauralEnabled: 'false', themeOverride: 'invalid',
+    }, 'dark')).toEqual({ muted: false, binauralEnabled: true, themeOverride: null });
+    expect(restoreExperiencePreferences(null, null)).toEqual({
+      muted: false, binauralEnabled: true, themeOverride: null,
+    });
   });
 });
 

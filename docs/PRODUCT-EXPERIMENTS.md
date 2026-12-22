@@ -23,7 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
-| 2026-12-12 | [Mode-specific particle flow across web and iOS (five movement families)](#2026-12-12-mode-specific-particle-flow-across-web-and-ios-five-movement-families) | 🔄 Implemented (PR pending) |
+| 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
@@ -31,7 +31,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
 | 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
 | 2026-11-30 | [Web player bar: silent-desk sound pill and orbiting session-progress dot](#2026-11-30-web-player-bar-silent-desk-sound-pill-and-orbiting-session-progress-dot) | 🔄 Implemented; PR pending |
-| 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🔄 Implemented; rolled out to all web visitors on merge |
+| 2026-11-14 | [Sound guide: a breath-shaped voice for eyes-closed practice](#2026-11-14-sound-guide-a-breath-shaped-voice-for-eyes-closed-practice) | 🟡 Mixed — kept in production (2026-12-21: completed share 39.2% → 51.9% over 1,512 starts; user-level +4.5 pp p=0.093; start-rate guardrail confounded by traffic mix / Dec 7 spike, rebounded to 39.8%) |
 | 2026-11-14 | [Track mode changes through practice links](#2026-11-14-track-mode-changes-through-practice-links) | 🔄 Implemented locally; deployment pending |
 | 2026-11-13 | [Fit the iOS Modes sheet to its rows](#2026-11-13-fit-the-ios-modes-sheet-to-its-rows) | 🔄 Implemented locally; release pending |
 | 2026-11-12 | [Restore iOS modes scrolling](#2026-11-12-restore-ios-modes-scrolling) | 🔄 Implemented locally; release pending |
@@ -74,33 +74,32 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 ## Active Experiments
 
-### 2026-12-12: Mode-specific particle flow across web and iOS (five movement families)
+### 2026-12-22: Followable breathing particles in all 12 modes
 
-**Status:** 🔄 PR pending. The revised paths were verified on web. iOS timing measurements below cover the initial version only.
+**Status:** 🔄 Implemented (PR #172). Web ships on merge. The iOS code merges with it and reaches users in the next App Store release.
 
-**Hypothesis:** Replacing the uniform radial particle drift during standard breathing sessions with a shared, mode-specific particle flow engine across five movement families (impulses/pauses for Box and Physiological Sigh, fluid waves for Coherent and Ujjayi, slow descent for 4-7-8 Relax / Belly / Pursed Lip, low-amplitude energetic rise for Wim Hof / Tummo / Breath of Fire, and restrained control for Nadi Shodhana / Buteyko) makes each technique's cadence and holds visually legible without adding new chrome, improving session completion (`start → completed`) while holding 60Hz animation smoothness and preserving idle interaction, protocol mode, reduced motion, Sensory Studio, and snow mode.
+**Hypothesis:** Particles that visibly breathe with the orb (drawn up to it on the inhale, held around it, released on the exhale), with a different movement for each mode, make the cadence and holds easier to follow and raise session completion (`start → completed`).
 
-**Revision (2026-12-13)**
-
-The original modes looked too similar because the particles followed the same radial paths. The revision uses four diagonal groups for Box, two spirals for Sigh, flowing bands for Coherent and Ujjayi, falling dust for slower breaths, rising sparks for energetic modes and lateral motion for controlled breathing. Background particles follow their own mode too. All 12 web sessions started. In two active Chromium runs per case (Box and Breath of Fire at desktop and mobile widths), median frame rates ranged from 59.7 to 60 FPS and p95 frame intervals from 16.7 to 16.8 ms.
-
-**Baseline:**
-- Web 28d completed share of starts: `39.2%` (from `docs/FUNNEL-DASHBOARD.md`, 2026-11-11 refresh); `viewed → start` `40.6%` overall (`43.1%` desktop web, `37.6%` mobile web).
-- Verified-active web 60Hz Chromium production-build measurements (5 runs/case, 1s warmup + 4s active capture, `allRunning: true`, `canvasChanged: true`): `16.7–16.8ms` p95, `59.7–60.0` FPS, `0` dropped frames (`>33.3ms`), `0` long tasks across desktop/mobile Box, desktop/mobile Breath of Fire, and desktop Wim Hof Power Breathe. (An earlier web legacy baseline and Round 1 run lacked `allRunning` verification, so no web legacy vs. flow causal A/B delta is claimed.)
-- Expo iOS Release Simulator (`iPhone 17 Pro`, `iOS 26.5`) WKWebView rAF measurements (5 alternating Flow vs. Legacy repeats/mode, 1s warmup + 4s capture, `flowFrames = 240/240` for flow and `legacyFrames = 240/240` for legacy): Box (`17.0ms` p95, `60.0` FPS, `0` misses `>33.3ms` for both Flow and Legacy) and Breath of Fire (`17.0ms` p95, `60.0` FPS, `0` misses `>33.3ms` for both Flow and Legacy), plus Wim Hof Power Breathe (`17.0ms` p95, `60.0` FPS, `0` misses `>20ms`, `vol` `0.002–0.998`). Simulator runs on host Apple Silicon and does not substitute for physical iPhone hardware (ProMotion 120Hz, thermal, battery).
+**Baseline:** Web 28d completed share of starts `39.2%`, `viewed → start` `40.6%` overall (`43.1%` desktop, `37.6%` mobile), from `docs/FUNNEL-DASHBOARD.md`, 2026-11-11 refresh.
 
 **Exact change:**
-- Added a shared, pure TypeScript particle motion engine in `packages/domain/src/particle-flow.ts` (exported from `@resonance/domain`) with exhaustive `Record<ModeName, ParticleFlowFamily>` coverage of all 12 modes, precomputed typed-array particle state (`46` mobile / `76` desktop), and 16-bin quantized-alpha batched Canvas 2D path drawing (≤16 `fill()` calls per frame, zero per-frame allocations).
-- Shipped flow particles as the normal default for standard breathing sessions and Wim Hof power breathing (`ProtocolPhase.PowerBreathe`, with real volume synced via `scaleRef`) on web (`src/components/resonance/Resonance.tsx`, `src/components/resonance/components/ParticleBackground.tsx`) and Expo iOS (`apps/mobile/src/components/breathing-web/BreathingExperience.tsx`, `apps/mobile/src/components/breathing-web/components/ParticleBackground.tsx`).
-- Eliminated per-frame `ParticleBackground` React re-renders (`volumeRef` + `React.memo`), cached color parsing/formatting, and eliminated per-frame `getBoundingClientRect()` DOM reads on mobile.
-- Preserved native launch choreography, idle touch/drag/ripple/orb wake and 4s idle-pause, Wim Hof retention/recovery/rests/timing/audio/safety, `prefers-reduced-motion`, Sensory Studio tuning, and snow mode.
+- `packages/domain/src/particle-sim.ts` simulates the particles for web and iOS. Every particle stays for the whole session, so any one can be followed. None fades, and the orb never covers one.
+- `BREATH_RECIPES` gives each mode its own pull, push, swirl, lift, space around the orb and distance past the screen edge.
+- About 3,900 particles at 1440×900 and 1,425 at 390×844, up from 80 and 50. Applies to sessions, idle web pages and embeds.
+- Web hero text gets a vignette that quiets the particles behind it and fades out when a session starts.
+- iOS keeps its interactive idle particles and crossfades to the new ones during a session.
+- Reduced motion shows no particles on web and still ones on iOS. Snow mode and Sensory Studio are unchanged.
 
-**Pre-committed criteria (evaluate 14 full days post-deploy after 2-day GA4 maturation):**
-- **Success:** Web completed share of starts (`breathing_session_end` with `reason = completed` / `breathing_session_start`) increases by `≥ +2.5 pp` above baseline (`≥ 41.7%`) with `≥ 500` starts, and `viewed → start` holds within `-2 pp` of baseline.
-- **Fail:** Web `viewed → start` drops by `≥ 3 pp` or completed share of starts drops by `≥ 2.5 pp`, or runtime animation regressions / error spikes appear → revert.
-- **Inconclusive:** Movement between fail and success thresholds, or `< 500` starts in the 14-day window.
+**Replaces:** the 2026-12-12 five-family particle flow, which was reviewed on this PR and never shipped.
 
-**Measure-after:** `2026-12-28`
+**Not measured:** frame rate and battery use on a physical phone.
+
+**Pre-committed criteria (14 full days post-deploy, after 2 days of GA4 maturation):**
+- **Success:** completed share of starts rises by `≥ +2.5 pp` (`≥ 41.7%`) with `≥ 500` starts, and `viewed → start` holds within `-2 pp` of baseline.
+- **Fail:** `viewed → start` drops by `≥ 3 pp`, completed share drops by `≥ 2.5 pp`, or animation regressions or error spikes appear → revert.
+- **Inconclusive:** anything between, or `< 500` starts.
+
+**Measure-after:** `2027-01-08`
 
 ---
 
@@ -279,7 +278,20 @@ The website uses one Apple campaign token, `ct=dbe_website`. Read web engagement
 
 ### 2026-11-14: Sound guide: a breath-shaped voice for eyes-closed practice
 
-**Status:** 🔄 Implemented. On by default for every web visitor from the merge of [PR #103](https://github.com/abiassi/deepbreathing/pull/103) (sound guide v3.1). `?sound=classic` plays the previous cues. iOS is not included. Design and evidence: [`docs/audio/SOUND-DESIGN-2026-11.md`](audio/SOUND-DESIGN-2026-11.md).
+**Status:** 🟡 Mixed — kept in production. On by default for every web visitor from the merge of [PR #103](https://github.com/abiassi/deepbreathing/pull/103) (sound guide v3.1). `?sound=classic` plays the previous cues. iOS is not included. Design and evidence: [`docs/audio/SOUND-DESIGN-2026-11.md`](audio/SOUND-DESIGN-2026-11.md).
+
+**Verdict (2026-12-21): 🟡 Mixed — kept in production.** Abi decided to keep Sound Guide on by default for all web visitors. Completion exceeded the target, but the start-rate guardrail broke, a failure under the pre-committed rule.
+
+GA4 property `527524722`, queried 2026-12-21. Counts are events / users.
+
+| Web window | `page_viewed_breathing` | `breathing_session_start` | `breathing_session_end` (`reason = completed`) |
+| --- | ---: | ---: | ---: |
+| Baseline (2026-10-14 to 2026-11-10) | 4,003 / 1,994 | 1,581 / 799 | 620 / 342 |
+| First four full weeks (2026-11-16 to 2026-12-13) | 4,173 / 1,906 | 1,512 / 609 | 784 / 288 |
+
+- **Completed share of starts** rose from 39.2% (620/1,581) to 51.9% (784/1,512), up 12.6 pp (95% CI [+9.2, +16.1] pp, p < 0.0001). This cleared both thresholds (+4 pp and ≥1,200 starts). Repeat sessions by the same person make the event-level p-value optimistic.
+- **Starters completing at least one session** rose from 42.8% (342/799) to 47.3% (288/609), up 4.5 pp (95% CI [−0.8, +9.7] pp, p = 0.093). The estimate remains uncertain. It reached 50.0% (90/180) on Dec 13–19.
+- **Viewer-to-starter rate** fell from 40.1% to 32.0% (−8.1 pp against a maximum drop of 3 pp). It was already 35.6% (459/1,289) on Nov 16–Dec 6, before the Dec 7 traffic spike, and rebounded to 39.8% (180/452) on Dec 13–19. Sound Guide only plays after a session starts. Changes in traffic and page mix, including the spike, likely confounded this comparison. The before/after data cannot establish the cause.
 
 **Listening pass 1 (2026-11-14):** Abi heard a mosquito and a whoosh in the first version. Each layer was recorded alone: the mosquito was the tone (a pure sine that reached 494 Hz as it swelled) and the whoosh was the air layer (noise sweeping 1.5 octaves). The second version keeps the voice low and warm, with no glide and no sweep. It has been measured, not heard.
 

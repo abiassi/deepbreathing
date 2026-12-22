@@ -21,7 +21,7 @@
   "sections": {
     "collection": {
       "title": "Welke gegevens verzamelen we?",
-      "body": "Je kunt als gast oefenen zonder je naam of e-mailadres op te geven. De mobiele app vraagt bij de eerste keer openen toestemming voor gebruiksanalyse. Zolang je geen toestemming geeft, verstuurt de app geen analysegebeurtenissen en maakt die geen analyse-ID aan. Geef je toestemming, dan stuurt de app via onze server basisgegevens over je gebruik naar GA4. Het gaat bijvoorbeeld om het begin en einde van sessies, de duur, de ademhalingsoefening en het platform. De app gebruikt hiervoor een willekeurige ID per installatie. Via Privacy in de app kun je de toestemming intrekken. Daarna stopt de gebruiksanalyse en verwijdert de app die ID. De app gebruikt geen advertentie-ID en vraagt geen toestemming om je te volgen."
+      "body": "Je kunt als gast oefenen zonder je naam of e-mailadres op te geven. De Android-app vraagt bij de eerste keer openen toestemming voor gebruiksanalyse. Zolang je geen toestemming geeft, verstuurt de app geen analysegebeurtenissen en maakt die geen analyse-ID aan. Geef je toestemming, dan stuurt de app via onze server basisgegevens over je gebruik naar GA4. Het gaat bijvoorbeeld om het begin en einde van sessies, de duur, de ademhalingsoefening en het platform. De app gebruikt hiervoor een willekeurige ID per installatie. Via Account en vervolgens Privacykeuzes kun je de toestemming intrekken. Daarna stopt de gebruiksanalyse en verwijdert de app die ID. De app gebruikt geen advertentie-ID en vraagt geen toestemming om je te volgen."
     },
     "accounts": {
       "title": "Optionele accounts en synchronisatie",

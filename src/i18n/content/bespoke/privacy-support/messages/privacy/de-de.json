@@ -24,7 +24,7 @@
       "title": "Optionale Konten und Synchronisierung"
     },
     "collection": {
-      "body": "Gäste können üben, ohne uns einen Namen oder eine E-Mail-Adresse anzugeben. Die mobile App bittet beim ersten Start um Zustimmung zu Analysen; bevor Sie zustimmen, sendet sie keine Analyseereignisse und erstellt keine Analysekennung. Wenn Sie zustimmen, sendet die App grundlegende Nutzungsereignisse wie Sitzungsbeginn, -ende und -dauer, Atemmodus und Plattform über unseren Server an GA4 und verwendet dafür eine zufällige Kennung pro Installation. Sie können die Zustimmung über die Datenschutzoptionen in der App widerrufen; dann werden künftige Analysen beendet und die Kennung entfernt. Die App verwendet weder die Werbe-ID noch fordert sie eine Tracking-Berechtigung an.",
+      "body": "Gäste können üben, ohne uns einen Namen oder eine E-Mail-Adresse anzugeben. Die Android-App bittet beim ersten Start um Zustimmung zu Analysen; bevor Sie zustimmen, sendet sie keine Analyseereignisse und erstellt keine Analysekennung. Wenn Sie zustimmen, sendet die App grundlegende Nutzungsereignisse wie Sitzungsbeginn, -ende und -dauer, Atemmodus und Plattform über unseren Server an GA4 und verwendet dafür eine zufällige Kennung pro Installation. Sie können die Zustimmung über „Konto“ unter „Datenschutzoptionen“ widerrufen; dann werden künftige Analysen beendet und die Kennung entfernt. Die App verwendet weder die Werbe-ID noch fordert sie eine Tracking-Berechtigung an.",
       "title": "Welche Daten wir erfassen"
     },
     "contact": {

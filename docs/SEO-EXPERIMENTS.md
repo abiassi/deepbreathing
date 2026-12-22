@@ -18,11 +18,12 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-19 | [EN Wave 1 app searches and Hope Cartel reviews](#2026-12-19-en-wave-1-app-searches-and-hope-cartel-reviews) | ⏳ Waiting for production |
 | 2026-12-10 | [Breathing Visualizer Snippet Rewrite — Target "Deep Breath Visual" & "Online Exercise" Clusters](#2026-12-10-breathing-visualizer-snippet-rewrite--target-deep-breath-visual--online-exercise-clusters) | 🔄 Implemented |
 | 2026-12-07 | [Fix Zero-Link-Equity /embed Widget + Direct-Link Tabs + Hostname Telemetry](#2026-12-07-fix-zero-link-equity-embed-widget--direct-link-tabs--hostname-telemetry) | 🔄 Implemented |
 | 2026-12-01 | [Breathing Visualizer — Title/Meta Tightening + In-Place Start CTA](#2026-12-01-breathing-visualizer--titlemeta-tightening--in-place-start-cta) | 🔄 Implemented |
 | 2026-12-01 | [Language-only hreflang + Full Italian Expansion & Dutch/Polish/Swedish Launch](#2026-12-01-language-only-hreflang--full-italian-expansion--dutchpolishswedish-launch) | 🔄 Implemented |
-| 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | 🔄 Implemented |
+| 2026-12-01 | [Restore reciprocal English hreflang](#2026-12-01-restore-reciprocal-english-hreflang) | ✅ Success (verified 2026-12-19) |
 | 2026-12-01 | [Editorial, Support, and About title cleanup](#2026-12-01-editorial-support-and-about-title-cleanup) | 🔄 Implemented |
 | 2026-11-09 | [Retire MassTranslate Proxy Mode and Cache-Warming Cron](#2026-11-09-retire-masstranslate-proxy-mode-and-cache-warming-cron) | ✅ Success (production-verified 2026-11-09) |
 | 2026-09-08 | [Italian pilot and translation corrections](#2026-09-08-italian-pilot-and-translation-corrections) | ⚪ Inconclusive (day-56 review 2026-11-09: 5 GSC clicks, 3 session starters) |
@@ -95,13 +96,31 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-01-06 | [Navy SEAL Content Expansion](#2026-01-06-navy-seal-content-expansion) | ❌ Failed |
 | 2026-01-06 | [CTR Title Rewrites (Batch 1)](#2026-01-06-ctr-title-rewrites-batch-1) | ✅ Success |
 
-**Roll-up by status (76 entries):** ✅ 14 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 0 Waiting · 🔄 14 Implemented · 📊 10 Snapshot. *(2026-12-10: +Breathing Visualizer snippet rewrite targeting "Deep Breath Visual" & "Online Exercise" query clusters 🔄. 2026-12-07: +/embed zero-link-equity widget fix + direct-link tabs + hostname telemetry 🔄. 2026-12-01: +Breathing Visualizer title/meta + in-place Start CTA 🔄; updated FR Coherent Bing CTR ⚪ with live Bing API data; +Language-only hreflang + full IT/NL/PL/SV expansion 🔄; +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing API confirmed], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
+**Roll-up by status (77 entries):** ✅ 15 Success · ❌ 15 Failed · ⚪ 18 Inconclusive · 🟡 5 Mixed · ⏳ 1 Waiting · 🔄 13 Implemented · 📊 10 Snapshot. *(2026-12-10: +Breathing Visualizer snippet rewrite targeting "Deep Breath Visual" & "Online Exercise" query clusters 🔄. 2026-12-07: +/embed zero-link-equity widget fix + direct-link tabs + hostname telemetry 🔄. 2026-12-01: +Breathing Visualizer title/meta + in-place Start CTA 🔄; updated FR Coherent Bing CTR ⚪ with live Bing API data; +Language-only hreflang + full IT/NL/PL/SV expansion 🔄; +English HTML hreflang return tags 🔄, +Editorial/Support/About title cleanup 🔄; headless autoresearch cycle settled 15 overdue verdicts — Index Coverage Hygiene ✅, Post-Migration Locale Metadata Hygiene ✅, Localized `/languages` labels ✅ [added to index], Hope Cartel Reviews-Intent ✅, Native Translation Serving Migration ✅, Owned YouTube Videos ✅ [technical bar met, 0 clicks], Bing Translated-Page Indexing Push ✅; 9D Breathwork Cluster 🟡; E-E-A-T Wellness Overhaul ❌, Indexing Remediation ❌; Agent-Handoff ⚪, IndexNow Changed-URL ⚪, Stop Proxy Cache Warming ⚪ [superseded], FR Coherent Bing CTR ⚪ [Bing API confirmed], Homepage SSR Fix ⚪. 2026-07-27: +index coverage hygiene and canonical-hijack recovery. 2026-07-22: +PR #31 webpack experiment ❌ post-mortem (returning-visitor outage; block removed); appstore-branch merge restored the uncommitted 2026-07-18 post-translation migration audit snapshot. 2026-07-21: +changed-canonical-URL IndexNow submission. 2026-07-20: +native-mode proxy cache-warmer guard; +post-migration locale metadata hygiene corrections. 2026-07-19: +FR coherent Bing CTR rewrite; +homepage server-rendered content fix. 2026-07-18 autoresearch cycle 1: settled 5 overdue verdicts — ?duration= hreflang ✅, trailing-slash ❌ superseded, Tummo 🟡, 404 root-cause ❌, crawl hygiene 🟡; +hope-cartel reviews-intent entry. 2026-07-15: +native translation serving migration planning entry. 2026-06-21: audio-v2 rebase folded in the 2026-05-18 Indexing-Recovery Checkpoint snapshot. 2026-06-15: integration→main merge folded in the home-page trailing-slash hreflang entry; +?duration= nofollow/robots-disallow hreflang fix. 2026-06-14: +"Page with redirect" benign-review snapshot. 2026-06-13: Embed Widget → ❌; +tummo CTR, +owned videos, +404-verification entries.)*
 
 See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of what worked / failed / strategic insights from the first month of experiments.
 
 ---
 
 ## Active Experiments
+
+### 2026-12-19: EN Wave 1 app searches and Hope Cartel reviews
+
+**Scope.** Grade three independent English page changes. Each tests the combined effect of its copy and metadata. No changes to player behavior, analytics, shared translations, the homepage, the visualizer or the embed experiment.
+
+| Page | Hypothesis and change | GSC baseline clicks / impressions, CTR, position | Pass | Fail |
+|---|---|---|---|---|
+| `/box-breathing-app` | Leading with the free app and explaining a 16-second round will recover free-app searches. Shorten the title and replace the repeated introduction with timed instructions. | 8 / 342, 2.34%, 14.1 | ≥15 clicks | ≤5 clicks |
+| `/coherent-breathing-app` | A timeless app title, accurate two-step start instructions and explicit HRV measurement limits will recover app-intent traffic. | 2 / 150, 1.33%, 18.8 | ≥10 clicks | ≤2 clicks and average position ≥18.8 |
+| `/breathe/hope-cartel-9d-breathwork` | Retain the successful reviews title. Source the duration, venue and cancellation terms, explain how to assess reviews and remove unverified ratings, price ranges and safety claims to improve booking research. | 17 / 1,921, 0.88%, 7.1 | ≥25 clicks | ≤12 clicks |
+
+**Baseline.** GSC web, exact canonical URL, 28 observed days from 2026-11-19 through 2026-12-17 inclusive, omitting the 2026-12-07 bot spike. The preceding 28 days yielded 30, 24 and 32 clicks respectively. The 90 observed days from 2026-09-18 through 2026-12-17 excluding the spike yielded 58/1,172, 50/975 and 107/8,160. Keep anonymized page impressions in totals. Exclude synthetic “breathe [word] online” and “sigh [word] online” from query interpretation. Disclosed queries are incomplete.
+
+**Secondary signals.** In page order, GA4 property 527524722 production Organic Search landing users with a breathing start / page view were 6/8, 2/3 and 4/27. These are event-user ratios with small samples. Bing page rows in the four weekly buckets dated Nov 13 through Dec 4 showed 0/2, no row and 5/236 clicks/impressions. Report Bing separately. Review free box app terms, coherent app terms and Hope Cartel reviews, venue and cost terms. Watch the unchanged box and coherent technique pages for displaced clicks and the unrelated EN pages for seasonal movement.
+
+**Measure after 2027-01-19** if live on Dec 19. Use the first 28 complete GSC days after production (Dec 20 through Jan 16), allowing three days for reporting. Shift all checkpoints by any launch delay. At day 7 verify indexing, canonical, rendered snippets and ability to start. Require at least 75% of each page’s baseline impressions to grade (257, 113 and 1,441). Below that floor or between thresholds, mark inconclusive and review the next complete 28-day block at day 56 against the same rules. Flag material shifts in query mix or losses on sibling pages before expanding. Preserve factual corrections regardless of click outcome.
+
+**Replication.** Select pages from local 28/90-day demand, review native copy and sources against the actual exercise, register independent thresholds before release, then grade each locale separately. Expand only after EN review and the applicable locale indexing gates.
 
 ### 2026-12-10: Breathing Visualizer Snippet Rewrite — Target "Deep Breath Visual" & "Online Exercise" Clusters
 
@@ -225,6 +244,10 @@ Pulling the full GSC query list reveals why: almost no one searches `"visual pac
 **Implementation.** English and localized metadata share the route publication policy. The sitemap uses the bare origin for the homepage to match Next.js HTML. [Implementation commit](https://github.com/Darkmatter-AI/deepbreathing/commit/ae56ca56979a9cf4e78874fe407587c31a2aab45).
 
 **Measure after 2026-12-15.** Once the fix is deployed, compare live canonical and hreflang tags with the sitemap and apply the criteria above.
+
+**Verdict (2026-12-19): ✅ Success.** After `pnpm build`, `pnpm seo:audit` reported 0 errors and 344 warnings across 551 indexable pages (12 excluded), with 0 `hreflang-missing-return`, 0 other `hreflang-*` and 0 `non-self-canonical` errors.
+
+All 55 affected English pages matched the live sitemap’s alternate sets. `/breathe/box` and `/it/breathe/box` each listed the same 11 reciprocal links. The homepage canonical, `en` and `x-default` all used `https://deepbreathingexercises.com` in HTML and the sitemap. The later December 1 language-only rollout replaced `en-US` with `en`. Both English-only `/languages` and noindex `/stats` emitted 0 hreflang tags.
 
 ### 2026-12-01: Editorial, Support, and About title cleanup
 

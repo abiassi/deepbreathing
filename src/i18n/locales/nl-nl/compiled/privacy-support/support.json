@@ -33,9 +33,9 @@
     },
     "deletion": {
       "question": "Hoe verwijder ik mijn account?",
-      "beforeAction": "Open in de app het accountmenu. Ga op de website naar Jouw oefeningen en scrol naar beneden. Kies daarna",
-      "action": "Account verwijderen.",
-      "afterAction": "We mailen je een bevestigingslink. Pas als je via die link bevestigt, worden je account en gesynchroniseerde oefengegevens definitief verwijderd."
+      "beforeAction": "Open je oefenoverzicht op de website",
+      "action": "Meld je aan met hetzelfde account als in Deep Breathing. Kies onderaan ‘Account verwijderen’ en bevestig het verzoek.",
+      "afterAction": "Open de bevestigingslink in de e-mail. Pas dan verwijderen we je account en je gesynchroniseerde sessies, statistieken en instellingen definitief. Lokale kopieën blijven bewaard totdat je de app- of browsergegevens wist."
     },
     "data": {
       "question": "Delen jullie mijn ademhalingsgegevens?",

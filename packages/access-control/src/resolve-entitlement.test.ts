@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { resolveEntitlement } from "./resolve-entitlement";
 import { PLAN_CAPABILITIES, getFeatureAccess } from "./index";

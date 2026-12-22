@@ -27,7 +27,9 @@ export function createBoxBreathingAppMetadataFromContent(
   const ogImageUrl = createOgImagePath(content["metadata.imageAlt"]);
   return {
     metadataBase: new URL(siteUrl),
-    title: content["metadata.title"],
+    title: canonicalPath === sourceRoute
+      ? { absolute: content["metadata.title"] }
+      : content["metadata.title"],
     description: content["metadata.description"],
     alternates,
     openGraph: {

@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
+import ts from "typescript";
+import { PRODUCTION_HOSTNAMES } from "../../src/lib/analytics/google-analytics.ts";
 
 const ROOT = process.cwd();
 const RECEIPT_PATH = path.join(
@@ -31,14 +34,6 @@ function readReceipt() {
   return fs.readFileSync(RECEIPT_PATH, "utf8");
 }
 
-function telemetryPayload(source) {
-  const match = source.match(
-    /gtag\("event", eventName, \{([\s\S]*?)\}\);/,
-  );
-  assert.ok(match, "the telemetry boundary must send one explicit params object");
-  return match[1];
-}
-
 test("receipt exposes the localized post-session component contract", () => {
   const source = readReceipt();
 
@@ -54,38 +49,37 @@ test("receipt exposes the localized post-session component contract", () => {
   assert.doesNotMatch(source, /\bany\b/, "the component must not use any");
 });
 
-test("receipt telemetry has the two event names, sources, and exact safe params", () => {
-  const source = readReceipt();
-  const payload = telemetryPayload(source);
-  const payloadKeys = [...payload.matchAll(/^\s*([a-z_]+)\s*:/gm)].map(
-    ([, key]) => key,
-  );
+test("receipt and account menu events keep UI labels out of GA4 acquisition fields", () => {
+  const { outputText } = ts.transpileModule(readReceipt(), {
+    fileName: RECEIPT_PATH,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  });
+  const events = [];
+  const window = { location: new URL("https://deepbreathingexercises.com"), gtag: (...args) => events.push(args) };
+  const components = {};
+  const imports = {
+    react: { useId: () => "receipt", useRef: (current) => ({ current }), useEffect: (effect) => effect() },
+    "react/jsx-runtime": { jsx: () => null, jsxs: () => null },
+    "lucide-react": {},
+    "next/link": {},
+    "@/lib/analytics/google-analytics": { PRODUCTION_HOSTNAMES },
+  };
+  vm.runInNewContext(outputText, { exports: components, require: (id) => imports[id], window });
 
-  assert.deepEqual(
-    payloadKeys.sort(),
-    ["mode", "session_seconds", "source"].sort(),
-    "telemetry params must stay limited to the approved fields",
-  );
-  assert.match(
-    source,
-    /export type StatsEntryEventName = "stats_entry_shown"\s*\|\s*"stats_entry_click"/,
-  );
-  assert.match(source, /trackStatsEntryEvent\("stats_entry_shown",\s*"session_receipt"/);
-  assert.match(source, /source:\s*"session_receipt"/);
-  assert.match(source, /source:\s*"account_menu"/);
-  assert.match(source, /session_seconds:\s*normalizeSessionSeconds\(sessionSeconds\)/);
+  const context = { mode: "Box", sessionSeconds: 60.8 };
+  components.AuthenticatedPracticeReceipt({
+    open: true, sessionMode: context.mode, sessionSeconds: context.sessionSeconds,
+    labels: {}, summary: "{duration}", statsHref: "/stats",
+  });
+  components.trackStatsEntryClick({ ...context, source: "session_receipt" });
+  components.trackAccountMenuStatsEntryClick(context);
 
-  const telemetry = source.slice(
-    source.indexOf("type StatsEntryEventParams"),
-    source.indexOf("function formatSessionDuration"),
-  );
-  for (const forbidden of ["email", "user_id", "page_path", "page_location", "href"]) {
-    assert.doesNotMatch(
-      telemetry,
-      new RegExp(`\\b${forbidden}\\b`, "i"),
-      `telemetry must not include ${forbidden}`,
-    );
-  }
+  const params = { mode: "Box", session_seconds: 60 };
+  assert.deepEqual(structuredClone(events), [
+    ["event", "stats_entry_shown", { ...params, ui_source: "session_receipt" }],
+    ["event", "stats_entry_click", { ...params, ui_source: "session_receipt" }],
+    ["event", "stats_entry_click", { ...params, ui_source: "account_menu" }],
+  ]);
 });
 
 test("receipt gates the validated gtag boundary to production hosts", () => {

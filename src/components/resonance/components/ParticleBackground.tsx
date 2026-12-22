@@ -1,18 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import {
-  DEFAULT_BREATH_LOOK,
-  createBreathSim,
-  createFlowParticleField,
-  getBreathSimCount,
-  getFlowParticleCount,
-  stepAndDrawFlowField,
-  type BreathSim,
-  type BreathSimTuning,
-  type FlowParticleField,
-} from '@resonance/domain';
+import { BREATH_DARK_LIFT, createBreathSim, type BreathSim } from '@resonance/domain';
 import { BreathingPhase, ModeName } from '../types';
+import { useReducedMotion } from './useReducedMotion';
 
 export interface ParticleTuning {
   density?: number;
@@ -29,10 +20,6 @@ interface ParticleProps {
   speedMultiplier: number;
   tuning?: ParticleTuning;
   mode?: ModeName;
-  densityMultiplier?: number;
-  engine?: 'paths' | 'air';
-  simTuningRef?: React.RefObject<BreathSimTuning | null>;
-  volume?: number;
   volumeRef?: React.RefObject<number>;
 }
 
@@ -158,17 +145,12 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   speedMultiplier,
   tuning,
   mode,
-  densityMultiplier = 1,
-  engine = 'paths',
-  simTuningRef,
-  volume = 0,
   volumeRef,
 }) => {
+  const reducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
   const simRef = useRef<BreathSim | null>(null);
-  const engineRef = useRef(engine);
-  const flowFieldRef = useRef<FlowParticleField | null>(null);
 
   const smoothedRadialSpeedRef = useRef<number>(0);
   const smoothedDriftSpeedRef = useRef<number>(0.2 * 60);
@@ -179,8 +161,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   const speedMultiplierRef = useRef(speedMultiplier);
   const tuningRef = useRef<ParticleTuning | undefined>(tuning);
   const modeRef = useRef<ModeName | undefined>(mode);
-  const multiplierRef = useRef(densityMultiplier);
-  const volumePropRef = useRef(volume);
   const externalVolumeRef = useRef<React.RefObject<number> | undefined>(volumeRef);
 
   const density = tuning?.density;
@@ -194,9 +174,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   colorRef.current = color;
   speedMultiplierRef.current = speedMultiplier;
   modeRef.current = mode;
-  engineRef.current = engine;
-  multiplierRef.current = densityMultiplier;
-  volumePropRef.current = volume;
   externalVolumeRef.current = volumeRef;
 
   useEffect(() => {
@@ -231,14 +208,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       }
     };
 
-    const ensureFlowField = () => {
-      const targetCount = multiplierRef.current * getFlowParticleCount(displayWidth, window.innerHeight || displayHeight);
-      if (!flowFieldRef.current || flowFieldRef.current.count !== targetCount) {
-        flowFieldRef.current = createFlowParticleField(targetCount);
-      }
-      return flowFieldRef.current;
-    };
-
     let animationFrameId = 0;
     let lastTimestamp = 0;
 
@@ -248,18 +217,8 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     let colorConverged = true;
     let cachedFrameColor = formatHexColor(displayedColor);
 
-    const reducedMotionQuery = typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)')
-      : null;
-    let prefersReducedMotion = reducedMotionQuery?.matches ?? false;
-    const handleReducedMotionChange = (event: MediaQueryListEvent) => {
-      prefersReducedMotion = event.matches;
-    };
-    reducedMotionQuery?.addEventListener('change', handleReducedMotionChange);
-
     let centerY = 0;
     let orbRadius = 138;
-    let elapsed = 0;
     const applySize = () => {
       const rect = canvas.getBoundingClientRect();
       displayWidth = rect.width || window.innerWidth;
@@ -274,15 +233,10 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       if (displayWidth === 0) displayWidth = 1;
       if (displayHeight === 0) displayHeight = 1;
 
-      // Kept particles survive a resize, the sim moves them to fit.
-      if (!(simTuningRef?.current?.look ?? DEFAULT_BREATH_LOOK).keep) simRef.current = null;
       canvas.width = displayWidth * ratio;
       canvas.height = displayHeight * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (modeRef.current !== undefined) {
-        flowFieldRef.current = null;
-        ensureFlowField();
-      } else {
+      if (modeRef.current === undefined) {
         particles.current = [];
         syncLegacyParticles();
       }
@@ -322,75 +276,42 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       }
 
       if (!colorConverged) {
-        if (prefersReducedMotion) {
+        const blend = 1 - Math.exp(-deltaSeconds * 9);
+        displayedColor.r += (cachedTargetRgb.r - displayedColor.r) * blend;
+        displayedColor.g += (cachedTargetRgb.g - displayedColor.g) * blend;
+        displayedColor.b += (cachedTargetRgb.b - displayedColor.b) * blend;
+        if (
+          Math.abs(cachedTargetRgb.r - displayedColor.r) < 0.25 &&
+          Math.abs(cachedTargetRgb.g - displayedColor.g) < 0.25 &&
+          Math.abs(cachedTargetRgb.b - displayedColor.b) < 0.25
+        ) {
           displayedColor.r = cachedTargetRgb.r;
           displayedColor.g = cachedTargetRgb.g;
           displayedColor.b = cachedTargetRgb.b;
           colorConverged = true;
-        } else {
-          const blend = 1 - Math.exp(-deltaSeconds * 9);
-          displayedColor.r += (cachedTargetRgb.r - displayedColor.r) * blend;
-          displayedColor.g += (cachedTargetRgb.g - displayedColor.g) * blend;
-          displayedColor.b += (cachedTargetRgb.b - displayedColor.b) * blend;
-          if (
-            Math.abs(cachedTargetRgb.r - displayedColor.r) < 0.25 &&
-            Math.abs(cachedTargetRgb.g - displayedColor.g) < 0.25 &&
-            Math.abs(cachedTargetRgb.b - displayedColor.b) < 0.25
-          ) {
-            displayedColor.r = cachedTargetRgb.r;
-            displayedColor.g = cachedTargetRgb.g;
-            displayedColor.b = cachedTargetRgb.b;
-            colorConverged = true;
-          }
         }
         cachedFrameColor = formatHexColor(displayedColor);
       }
 
       const activeMode = modeRef.current;
       if (activeMode !== undefined) {
-        if (!prefersReducedMotion) elapsed += deltaSeconds;
-        const rawVolume = externalVolumeRef.current
-          ? (externalVolumeRef.current.current ?? 0)
-          : volumePropRef.current;
-        if (engineRef.current === 'air') {
-          const simTuning = simTuningRef?.current ?? null;
-          const lift = document.documentElement.classList.contains('dark')
-            ? (simTuning?.look ?? DEFAULT_BREATH_LOOK).lightness
-            : 0;
-          simRef.current ??= createBreathSim(getBreathSimCount(displayWidth, displayHeight));
-          simRef.current.frame(ctx, {
-            color: formatHexColor({
-              r: displayedColor.r + (255 - displayedColor.r) * lift,
-              g: displayedColor.g + (255 - displayedColor.g) * lift,
-              b: displayedColor.b + (255 - displayedColor.b) * lift,
-            }),
-            tuning: simTuning,
-            width: displayWidth,
-            height: displayHeight,
-            centerY,
-            radius: orbRadius,
-            mode: activeMode,
-            phase: currentPhase,
-            volume: rawVolume,
-            dt: deltaSeconds,
-            reducedMotion: prefersReducedMotion,
-          });
-          animationFrameId = requestAnimationFrame(animate);
-          return;
-        }
-        const field = ensureFlowField();
-        stepAndDrawFlowField(ctx, field, {
-          color: cachedFrameColor,
+        const lift = document.documentElement.classList.contains('dark') ? BREATH_DARK_LIFT : 0;
+        simRef.current ??= createBreathSim(displayWidth, displayHeight);
+        simRef.current.frame(ctx, {
+          color: formatHexColor({
+            r: displayedColor.r + (255 - displayedColor.r) * lift,
+            g: displayedColor.g + (255 - displayedColor.g) * lift,
+            b: displayedColor.b + (255 - displayedColor.b) * lift,
+          }),
           width: displayWidth,
           height: displayHeight,
+          centerX: displayWidth / 2,
           centerY,
           radius: orbRadius,
           mode: activeMode,
-          isExhale: currentPhase === BreathingPhase.Exhale,
-          volume: rawVolume,
-          time: elapsed,
+          phase: currentPhase,
+          volume: externalVolumeRef.current?.current ?? 0,
           dt: deltaSeconds,
-          reducedMotion: prefersReducedMotion,
         });
         animationFrameId = requestAnimationFrame(animate);
         return;
@@ -458,10 +379,11 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     return () => {
       if (resizeTimeout !== undefined) clearTimeout(resizeTimeout);
       window.removeEventListener('resize', handleResize);
-      reducedMotionQuery?.removeEventListener('change', handleReducedMotionChange);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [simTuningRef]);
+  }, [reducedMotion]);
+
+  if (reducedMotion) return null;
 
   return (
     <canvas

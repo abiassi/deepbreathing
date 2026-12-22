@@ -493,6 +493,7 @@ function scanMarkerFiles(repoRoot) {
         entry.isDirectory() &&
         (
           ignoredDirectories.has(entry.name) ||
+          relative === "apps/mobile/android/app/build" ||
           entry.name.startsWith(".next.") ||
           relative.startsWith(".claude/worktrees/")
         )

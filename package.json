@@ -73,7 +73,8 @@
     "appstore:status": "node ./scripts/appstore/status.mjs",
     "check:email-dns": "CHECK_EMAIL_DNS=1 node --test ./scripts/tests/email-reply-address.test.mjs",
     "check:production-source": "node ./scripts/release/verify-production-source.mjs",
-    "test": "node --test ./scripts/tests/*.test.mjs",
+    "test": "node --test ./scripts/tests/*.test.mjs && pnpm run test:resonance",
+    "test:resonance": "vitest run packages/ src/components/resonance/",
     "test:post-build": "node --test ./scripts/tests/homepage-ssr-deopt.test.mjs ./scripts/tests/languages-page-ssr.test.mjs"
   },
   "dependencies": {
@@ -126,6 +127,7 @@
       "lightningcss": "1.30.2",
       "mongodb": "7.10.0",
       "shell-quote": "1.11.0",
+      "vite": "8.1.7",
       "@isaacs/brace-expansion": "5.0.1",
       "@xmldom/xmldom": "0.8.13",
       "brace-expansion@2.0.2": "2.1.4",
@@ -149,6 +151,12 @@
       "react-native-css>react": "$react"
     },
     "packageExtensions": {
+      "expo-secure-store@58.0.4": {
+        "peerDependencies": { "react": "*" }
+      },
+      "babel-preset-expo@58.0.31": {
+        "peerDependencies": { "react": "*" }
+      },
       "react-native-reanimated@4.7.1": {
         "peerDependencies": {
           "@types/react": "*"

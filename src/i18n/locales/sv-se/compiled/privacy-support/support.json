@@ -33,9 +33,9 @@
     },
     "deletion": {
       "question": "Hur raderar jag mitt konto?",
-      "beforeAction": "Öppna kontomenyn i appen. På webbplatsen öppnar du Min andningsstatistik och rullar längst ned. Välj sedan",
-      "action": "Radera konto.",
-      "afterAction": "Vi mejlar en bekräftelselänk. Kontot och synkroniserade övningsdata raderas permanent först när du bekräftar via länken."
+      "beforeAction": "Öppna din träning på webben",
+      "action": "Logga in med samma konto som i Deep Breathing. Välj ”Radera konto” längst ned på sidan och bekräfta begäran.",
+      "afterAction": "Öppna bekräftelselänken i mejlet. Först då raderar vi ditt konto och dina synkroniserade pass, din statistik och dina inställningar permanent. Lokala kopior finns kvar tills du rensar appens eller webbläsarens data."
     },
     "data": {
       "question": "Delar ni uppgifter om mina andningspass?",

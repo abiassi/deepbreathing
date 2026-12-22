@@ -102,3 +102,42 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Android builds and release checks
+
+Use JDK 17, Android SDK Platform 37.0, Build Tools 37.0.0 and NDK 27.1.12297006.
+From `apps/mobile`, generate the ignored native project and build a local debug APK:
+
+```sh
+pnpm exec expo prebuild --platform android --no-install
+(cd android && ./gradlew :app:assembleDebug)
+pnpm exec expo start --dev-client
+```
+
+Install `android/app/build/outputs/apk/debug/app-debug.apk` on a test device and connect
+to Metro. Expo Go lacks the native sound engine. For EAS, development produces a
+dev-client APK, preview a standalone internal APK, and production a Play app bundle.
+EAS owns the remote Android version code and increments it for production. The local
+version code starts at 1. Confirm the next remote code against Play before release.
+
+### Before the first Play release
+
+- Confirm the package `com.deepbreathing.app`, Play App Signing and the upload key
+  with the account owner. Keep signing material outside the repository.
+- Verify Google login, browser cancellation, cold start and returning-user sync on
+  a signed build. Better Auth uses the Expo-generated `deepbreathing://` filter.
+  Account deletion also returns through the root route. There is no public HTTPS
+  app route yet. Before enabling verified App Links, choose the supported paths
+  and publish Digital Asset Links using the Play signing certificate SHA-256.
+- On a physical phone, try both navigation modes, large text, reduced motion,
+  light and dark themes, locale changes, drag controls and Back during practice.
+  Check pause/resume totals and persistence after relaunch.
+- Verify keep-awake during practice, haptic timing, Bluetooth, audio interruptions,
+  lock-screen playback and session completion. Media controls pause the soundscape
+  while the practice clock continues. Confirm the notification disappears at stop.
+- Inspect the release manifest and complete Play Data safety, account deletion,
+  media playback foreground service and store listing requirements. Check 16 KB
+  page compatibility and run internal testing before any release.
+
+The mobile ESLint baseline records pre-existing React Compiler diagnostics by file
+and rule. Run `pnpm exec eslint src --prune-suppressions` after resolving them.

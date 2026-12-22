@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Volume2, VolumeX, Settings as SettingsIcon, 
 import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
 import { AudioService, type GuidePhaseKind } from '@resonance/audio';
-import { MAX_SPEED, MIN_SPEED, phaseDurationMs, remapPhaseStartMs, type BreathSimTuning } from '@resonance/domain';
+import { MAX_SPEED, MIN_SPEED, breathingFrame, phaseDurationMs, remapPhaseStartMs, sessionClock, startsQuietly } from '@resonance/domain';
 import Visualizer from './components/Visualizer';
 import {
   DEFAULT_VOLUME,
@@ -35,7 +35,7 @@ import {
   isTechniqueSpecificPath,
 } from './active-pattern-tag';
 
-function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
+function trackEvent(name: string, params?: Record<string, string | number | boolean> & { source?: never }) {
   if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
     (window as any).gtag('event', name, params);
   }
@@ -66,7 +66,6 @@ const ParticleBackground = dynamic(
   () => import('./components/ParticleBackground'),
   { ssr: false }
 );
-const ParticleConsole = dynamic(() => import('./components/ParticleConsole'), { ssr: false });
 const SnowBackground = dynamic(
   () => import('./components/SnowBackground'),
   {
@@ -282,8 +281,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [authenticatedReceipt, setAuthenticatedReceipt] = useState<AuthenticatedReceiptState | null>(null);
   const [authenticatedReceiptPreviewDismissed, setAuthenticatedReceiptPreviewDismissed] = useState(false);
 
-  const [previewLook, setPreviewLook] = useState<'new' | 'old 3×' | 'old 1×'>('new');
-  const simTuningRef = useRef<BreathSimTuning | null>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -509,6 +506,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [audioDebugEnabled]);
 
   const requestRef = useRef<number | null>(null);
+  const scheduledPhaseRef = useRef(BreathingPhase.Idle);
   const phaseStartRef = useRef<number>(0);
   // Mirror sessionSeconds into a ref so the rAF loop can read it without
   // re-creating the animate callback on every tick.
@@ -593,6 +591,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
     const handleBackground = () => {
       if (!isRunning) return;
+      scheduledPhaseRef.current = BreathingPhase.Idle;
       setIsRunning(false);
       setInstructionKey('session.paused');
       // Soft-commit the elapsed time. iOS Safari fires visibilitychange/
@@ -763,8 +762,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const handleDurationSelect = useCallback((value: number | null) => {
     setSelectedDuration(value);
-    sessionClockStartRef.current = 0;
-    setSessionProgress(0);
+    if (!isRunningRef.current) {
+      sessionClockStartRef.current = 0;
+      setSessionProgress(0);
+    }
     updateDurationParam(value);
   }, [updateDurationParam]);
 
@@ -842,7 +843,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     if ((prevPreset === 'off') !== (nextPreset === 'off')) {
       trackEvent('player_mute_toggled', {
         muted: nextPreset === 'off',
-        source,
+        ui_source: source,
         mode: activeMode,
         running: isRunning,
       });
@@ -924,7 +925,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       Math.max(MIN_SPEED, Number(nextSpeed) || DEFAULT_SPEED_MULTIPLIER)
     );
     if (isRunning && !isProtocolMode && phase !== BreathingPhase.Idle) {
-      const now = performance.now();
+      const now = Date.now();
       const pattern = BREATHING_PATTERNS[activeMode];
       const prevDurationMs = phaseDurationMs(phase, pattern, speedMultiplier);
       phaseStartRef.current = remapPhaseStartMs(
@@ -1090,7 +1091,9 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         }
       }
 
-      sessionClockStartRef.current = Date.now() - (sessionSeconds * 1000);
+      const startedAt = Date.now();
+      sessionSecondsRef.current = sessionSeconds;
+      sessionClockStartRef.current = startedAt - sessionSeconds * 1000;
       if (typeof selectedDuration === 'number' && selectedDuration > 0) {
         setSessionProgress(Math.min(Math.max(sessionSeconds / selectedDuration, 0), 1));
       } else {
@@ -1136,9 +1139,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         if (soundPreset !== 'off') {
           audio.playCue('inhale', themeColor);
         }
-      } else if (isResume && activeMode === ModeName.Relax && selectedDuration !== null &&
-        selectedDuration - sessionSeconds < BREATHING_PATTERNS[activeMode].inhale * speedMultiplier) {
+      } else if (isResume && selectedDuration !== null &&
+        startsQuietly(BREATHING_PATTERNS[activeMode], speedMultiplier, (selectedDuration - sessionSeconds) * 1000)) {
         // Resuming in the quiet tail must not restart the inhale cue.
+        scheduledPhaseRef.current = BreathingPhase.Idle;
         setPhase(BreathingPhase.Idle);
         setScale(0);
         setInstruction('');
@@ -1148,25 +1152,26 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       } else {
         setIsProtocolMode(false);
         setPhase(BreathingPhase.Inhale);
-        phaseStartRef.current = performance.now();
-
-        if (soundPreset === 'ambient' || soundPreset === 'deep') {
-          const pattern = BREATHING_PATTERNS[activeMode];
-          await startAmbientLayers(audio, soundPreset);
-          if (soundGuideEnabled) {
-            // The awaits above take a few frames. Restart the phase clock so the
-            // first inhale's sound and its orb begin together.
-            phaseStartRef.current = performance.now();
-            audio.playGuidePhase('inhale', pattern.inhale * speedMultiplier, {
-              topUpFollows: (pattern.inhale2 ?? 0) > 0,
-            });
-          } else {
-            audio.playCue('inhale', themeColor);
-          }
-        } else if (soundPreset === 'chimes') {
+        scheduledPhaseRef.current = BreathingPhase.Inhale;
+        phaseStartRef.current = startedAt;
+        setInstructionKey('instruction.inhale_slowly');
+        const ambient = soundPreset === 'ambient' || soundPreset === 'deep';
+        // A classic cue can start immediately, independently of the ambient bed.
+        if (soundPreset === 'chimes' || (ambient && !soundGuideEnabled)) {
           audio.playCue('inhale', themeColor);
         }
-        setInstructionKey('instruction.inhale_slowly');
+        if (ambient) {
+          await startAmbientLayers(audio, soundPreset);
+          if (soundGuideEnabled && soundPresetRef.current === soundPreset && phaseStartRef.current === startedAt &&
+              sessionClockStartRef.current !== 0 &&
+              scheduledPhaseRef.current === BreathingPhase.Inhale) {
+            const pattern = BREATHING_PATTERNS[activeMode];
+            const remaining = pattern.inhale * speedMultiplier - (Date.now() - startedAt) / 1000;
+            if (remaining > 0) audio.playGuidePhase('inhale', remaining, {
+              topUpFollows: (pattern.inhale2 ?? 0) > 0,
+            });
+          }
+        }
       }
 
       if (isIOS && soundStatus !== 'confirmed') {
@@ -1176,6 +1181,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         soundHintTimeoutRef.current = window.setTimeout(() => setSoundHintVisible(false), 4200);
       }
     } else {
+      scheduledPhaseRef.current = BreathingPhase.Idle;
       setIsRunning(false);
       setIsProtocolMode(false);
       setPhase(BreathingPhase.Idle);
@@ -1286,7 +1292,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       to_mode: nextMode,
       from: currentMode,
       to: nextMode,
-      source: 'pattern_stepper',
+      ui_source: 'pattern_stepper',
       origin_path: pathname,
       destination_path: destinationPath,
     });
@@ -1328,136 +1334,52 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const nextPreset: SoundPreset = soundPreset === 'off' ? lastActiveSoundPresetRef.current : 'off';
     handleSoundPresetChange(nextPreset, source);
   }, [handleSoundPresetChange, soundPreset]);
+  const syncSessionClock = useCallback((now: number) => {
+    const clock = sessionClock(now, sessionClockStartRef.current, selectedDurationRef.current);
+    if (clock.seconds !== sessionSecondsRef.current) {
+      sessionSecondsRef.current = clock.seconds;
+      setSessionSeconds(clock.seconds);
+    }
+    setSessionProgress(clock.progress);
+    return clock;
+  }, []);
+
   const animate = useCallback((time: number) => {
     if (!isRunning) return;
-
-    const activeDuration = selectedDurationRef.current;
-    if (typeof activeDuration === 'number' && activeDuration > 0 && sessionClockStartRef.current > 0) {
-      setSessionProgress(
-        Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / activeDuration, 0), 1)
-      );
-    }
+    const now = Date.now();
+    const clock = syncSessionClock(now);
+    if (clock.complete) return;
 
     const audio = getAudioService();
     audio.updateSpatial(time);
-    audio.tickSessionArc(sessionSecondsRef.current);
+    audio.tickSessionArc(clock.seconds);
 
     const pattern = BREATHING_PATTERNS[activeMode];
-    const inhaleDur = pattern.inhale * speedMultiplier * 1000;
-    const inhale2Dur = (pattern.inhale2 || 0) * speedMultiplier * 1000;
-    const holdInDur = pattern.holdIn * speedMultiplier * 1000;
-    const exhaleDur = pattern.exhale * speedMultiplier * 1000;
-    const holdOutDur = pattern.holdOut * speedMultiplier * 1000;
+    const frame = breathingFrame(pattern, speedMultiplier, scheduledPhaseRef.current,
+      phaseStartRef.current, now, clock.deadlineMs);
+    const nextPhase = frame.phase;
+    scaleRef.current = frame.scale;
+    setScale(frame.scale);
+    const breathPhase = nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2
+      ? 'inhale' : nextPhase === BreathingPhase.Exhale ? 'exhale' : 'hold';
+    audio.updatePinkNoisePhase(breathPhase, frame.progress);
+    audio.updatePhaseEnvelope(breathPhase, frame.progress);
 
-    const timeSincePhaseStart = time - phaseStartRef.current;
-
-    let currentPhaseDuration = 0;
-    let progress = 0;
-    let nextPhase = phase;
-
-    if (phase === BreathingPhase.Inhale) {
-      currentPhaseDuration = inhaleDur;
-      progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-
-      const maxScale = inhale2Dur > 0 ? 0.75 : 1.0;
-      const nextScale = progress * maxScale;
-      scaleRef.current = nextScale;
-      setScale(nextScale);
-
-      if (timeSincePhaseStart >= currentPhaseDuration) {
-        if (inhale2Dur > 0) {
-          nextPhase = BreathingPhase.Inhale2;
-          setInstructionKey('instruction.inhale_again');
-        } else {
-          nextPhase = holdInDur > 0 ? BreathingPhase.HoldIn : BreathingPhase.Exhale;
-          setInstruction(holdInDur > 0 ? '' : getSafePhrase('instruction.exhale'));
-          scaleRef.current = 1;
-          setScale(1);
-        }
-      }
-    }
-    else if (phase === BreathingPhase.Inhale2) {
-      currentPhaseDuration = inhale2Dur;
-      progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-      const nextScale = 0.75 + (progress * 0.25);
-      scaleRef.current = nextScale;
-      setScale(nextScale);
-
-      if (timeSincePhaseStart >= currentPhaseDuration) {
-        nextPhase = holdInDur > 0 ? BreathingPhase.HoldIn : BreathingPhase.Exhale;
-        setInstruction(holdInDur > 0 ? '' : getSafePhrase('instruction.exhale_fully'));
-        scaleRef.current = 1;
-        setScale(1);
-      }
-    }
-    else if (phase === BreathingPhase.HoldIn) {
-      currentPhaseDuration = holdInDur;
-      progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-      scaleRef.current = 1;
-      setScale(1);
-
-      if (timeSincePhaseStart >= currentPhaseDuration) {
-        nextPhase = BreathingPhase.Exhale;
-        setInstructionKey('instruction.exhale');
-      }
-    } else if (phase === BreathingPhase.Exhale) {
-      currentPhaseDuration = exhaleDur;
-      progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-      const nextScale = 1 - progress;
-      scaleRef.current = nextScale;
-      setScale(nextScale);
-
-      if (timeSincePhaseStart >= currentPhaseDuration) {
-        // At normal pace three 4-7-8 cycles leave three seconds on a minute timer.
-        // Let the timer finish quietly instead of cueing an inhale it will cut off.
-        const finishing = activeMode === ModeName.Relax && activeDuration !== null &&
-          activeDuration * 1000 - (Date.now() - sessionClockStartRef.current) < inhaleDur;
-        nextPhase = finishing ? BreathingPhase.Idle
-          : holdOutDur > 0 ? BreathingPhase.HoldOut : BreathingPhase.Inhale;
-        setInstruction(nextPhase === BreathingPhase.Inhale ? getSafePhrase('instruction.inhale') : '');
-        scaleRef.current = 0;
-        setScale(0);
-      }
-    } else if (phase === BreathingPhase.HoldOut) {
-      currentPhaseDuration = holdOutDur;
-      progress = Math.min(timeSincePhaseStart / currentPhaseDuration, 1);
-      scaleRef.current = 0;
-      setScale(0);
-
-      if (timeSincePhaseStart >= currentPhaseDuration) {
-        nextPhase = BreathingPhase.Inhale;
-        setInstructionKey('instruction.inhale');
-      }
-    }
-
-    // Couple the pink-noise bed (Relax + Coherent) AND the phase-length
-    // envelope (eyes-closed mode) to breath progress. Both are no-ops when
-    // their respective layers aren't running.
-    const breathPhase: 'inhale' | 'exhale' | 'hold' =
-      phase === BreathingPhase.Inhale || phase === BreathingPhase.Inhale2
-        ? 'inhale'
-        : phase === BreathingPhase.Exhale
-          ? 'exhale'
-          : 'hold';
-    audio.updatePinkNoisePhase(breathPhase, progress);
-    audio.updatePhaseEnvelope(breathPhase, progress);
-
-    if (nextPhase !== phase) {
+    if (frame.changed) {
+      scheduledPhaseRef.current = nextPhase;
+      phaseStartRef.current = frame.startMs;
       setPhase(nextPhase);
-      phaseStartRef.current = time;
+      if (nextPhase === BreathingPhase.Inhale) setInstructionKey('instruction.inhale');
+      else if (nextPhase === BreathingPhase.Inhale2) setInstructionKey('instruction.inhale_again');
+      else if (nextPhase === BreathingPhase.Exhale) {
+        setInstructionKey(pattern.inhale2 ? 'instruction.exhale_fully' : 'instruction.exhale');
+      } else setInstruction('');
 
       const useGuide = soundGuideEnabled && (soundPreset === 'ambient' || soundPreset === 'deep');
       const guideKind = useGuide ? guidePhaseKind(nextPhase) : null;
       if (guideKind) {
-        const guideSeconds: Record<GuidePhaseKind, number> = {
-          inhale: inhaleDur,
-          inhaleTopUp: inhale2Dur,
-          holdIn: holdInDur,
-          exhale: exhaleDur,
-          holdOut: holdOutDur,
-        };
-        audio.playGuidePhase(guideKind, guideSeconds[guideKind] / 1000, {
-          topUpFollows: guideKind === 'inhale' && inhale2Dur > 0,
+        audio.playGuidePhase(guideKind, frame.remainingMs / 1000, {
+          topUpFollows: guideKind === 'inhale' && (pattern.inhale2 ?? 0) > 0,
         });
       } else if (soundPreset !== 'off' && nextPhase !== BreathingPhase.Idle) {
         if (nextPhase === BreathingPhase.Inhale || nextPhase === BreathingPhase.Inhale2) audio.playCue('inhale', themeColor);
@@ -1467,17 +1389,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
 
     requestRef.current = requestAnimationFrame(animate);
-  }, [activeMode, getAudioService, getSafePhrase, isRunning, phase, setInstructionKey, soundGuideEnabled, soundPreset, speedMultiplier, themeColor]);
+  }, [activeMode, getAudioService, isRunning, setInstructionKey, soundGuideEnabled, soundPreset, speedMultiplier, syncSessionClock, themeColor]);
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode) return;
 
-    const activeDuration = selectedDurationRef.current;
-    if (typeof activeDuration === 'number' && activeDuration > 0 && sessionClockStartRef.current > 0) {
-      setSessionProgress(
-        Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / activeDuration, 0), 1)
-      );
-    }
+    if (syncSessionClock(Date.now()).complete) return;
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1624,7 +1541,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     });
 
     requestRef.current = requestAnimationFrame(animateProtocol);
-  }, [isRunning, isProtocolMode, getAudioService, phase, setInstructionKey, themeColor]);
+  }, [isRunning, isProtocolMode, getAudioService, phase, setInstructionKey, syncSessionClock, themeColor]);
 
   const handleEndHold = useCallback(() => {
     if (!isProtocolMode || protocolState.phase !== ProtocolPhase.RetentionHold) return;
@@ -1656,20 +1573,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [isRunning, animate, animateProtocol, isProtocolMode]);
 
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval>;
-    if (isRunning) {
-      interval = setInterval(() => {
-        setSessionSeconds(s => {
-          const next = s + 1;
-          sessionSecondsRef.current = next;
-          return next;
-        });
-      }, 1000);
-    } else if (!isRunning && sessionSeconds === 0) {
-      sessionSecondsRef.current = 0;
-    }
+    if (!isRunning) return;
+    // Timers can still run when animation frames are throttled.
+    const interval = setInterval(() => syncSessionClock(Date.now()), 1000);
     return () => clearInterval(interval);
-  }, [isRunning, sessionSeconds]);
+  }, [isRunning, syncSessionClock]);
 
   useEffect(() => {
     if (typeof selectedDuration === 'number' && isRunning && sessionSeconds >= selectedDuration) {
@@ -1677,7 +1585,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setIsRunning(false);
       setPhase(BreathingPhase.Idle);
       setInstructionKey('session.complete');
-      endSession('completed', sessionSeconds, true);
+      endSession('completed', selectedDuration, true);
       audio.stopDrone();
       audio.stopSubBass();
       audio.stopPhaseEnvelope();
@@ -2074,7 +1982,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   if (!mounted) return null;
 
-  const localReview = ['localhost', '127.0.0.1'].includes(window.location.hostname) && !embedMode && !snowMode;
   const winterBlueBase = '#0c1929';
   const winterBlueActive = '#0f1f33';
 
@@ -2110,19 +2017,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           />
         ) : (
           <ParticleBackground
-            densityMultiplier={localReview && previewLook === 'old 3×' ? 3 : 1}
-            simTuningRef={simTuningRef}
-            engine={localReview && previewLook === 'new' ? 'air' : 'paths'}
             phase={phase}
             color={themeColor}
             speedMultiplier={speedMultiplier}
-            mode={
-              !isProtocolMode
-                ? activeMode
-                : isRunning && protocolState.phase === ProtocolPhase.PowerBreathe
-                  ? activeMode
-                  : undefined
-            }
+            mode={activeMode}
             volumeRef={scaleRef}
           />
         )}
@@ -2130,13 +2028,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       </div>
 
       <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-end gap-2 p-6">
-        {localReview && (
-          <button type="button" className={`${dockPillSurface} mr-auto px-3 text-sm text-foreground`}
-            aria-label="Switch particle look"
-            onClick={() => setPreviewLook(look => look === 'new' ? 'old 3×' : look === 'old 3×' ? 'old 1×' : 'new')}>
-            {previewLook}
-          </button>
-        )}
         {!embedMode && (
           <LanguageSwitcherInline
             basePath={stripLocalePrefix(pathname)}
@@ -2225,6 +2116,10 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
             )}
           </div>
         )}
+
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-phase-announcement>
+          {isRunning ? getPhaseLabel(phase) : ''}
+        </div>
 
         <Visualizer
           phase={phase}
@@ -2655,18 +2550,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           onOpenChange={setShowSignInSheet}
           onSuccess={markConverted}
           locale={runtimeLocale}
-        />
-      )}
-
-      {localReview && previewLook === 'new' && (
-        <ParticleConsole
-          mode={activeMode}
-          phase={phase}
-          tuningRef={simTuningRef}
-          onMode={mode => {
-            handleStop();
-            handleModeSelect(mode);
-          }}
         />
       )}
 

@@ -2299,8 +2299,8 @@
           "text": "Vilka uppgifter vi samlar in"
         },
         "/sections/collection/body": {
-          "sourceHash": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d",
-          "text": "Som gäst kan du öva utan att uppge namn eller e-postadress. När du startar mobilappen första gången ber den om samtycke till användningsanalys. Innan du samtycker skickar appen inga analyshändelser och skapar inget analys-ID. Om du samtycker skickar appen grundläggande användningshändelser via vår server till GA4, till exempel när pass startar och slutar, passets längd, andningsläge och plattform. Appen använder ett slumpmässigt ID för varje installation. Du kan återkalla ditt samtycke under Integritet i appen. Då upphör framtida analys och ID:t tas bort. Appen använder inte enhetens annonsidentifierare och ber inte om tillstånd att spåra dig."
+          "sourceHash": "23a4e5638982040bf8c27815534e1bcc074264daece9a3336b4aaa56808b6cc5",
+          "text": "Som gäst kan du öva utan att uppge namn eller e-postadress. När du startar Android-appen första gången ber den om samtycke till användningsanalys. Innan du samtycker skickar appen inga analyshändelser och skapar inget analys-ID. Om du samtycker skickar appen grundläggande användningshändelser via vår server till GA4, till exempel när pass startar och slutar, passets längd, andningsläge och plattform. Appen använder ett slumpmässigt ID för varje installation. Du kan återkalla ditt samtycke under Konto och sedan Integritetsval. Då upphör framtida analys och ID:t tas bort. Appen använder inte enhetens annonsidentifierare och ber inte om tillstånd att spåra dig."
         },
         "/sections/accounts/title": {
           "sourceHash": "6bd79b7e7d961a1463b5910e47cb973daa1d7a5fe67fcb3deef83298ae15d421",
@@ -2457,16 +2457,16 @@
           "text": "Hur raderar jag mitt konto?"
         },
         "/commonQuestions/deletion/beforeAction": {
-          "sourceHash": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6",
-          "text": "Öppna kontomenyn i appen. På webbplatsen öppnar du Min andningsstatistik och rullar längst ned. Välj sedan"
+          "sourceHash": "de69b20a731757b7150cb27ca707968d5fa107a5478c9495c91fcd385ec59161",
+          "text": "Öppna din träning på webben"
         },
         "/commonQuestions/deletion/action": {
-          "sourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
-          "text": "Radera konto."
+          "sourceHash": "c73cff0958814f45fbee44fc7b1cc77ed4ae33640841e9e0bb815dc0fdbee9d1",
+          "text": "Logga in med samma konto som i Deep Breathing. Välj ”Radera konto” längst ned på sidan och bekräfta begäran."
         },
         "/commonQuestions/deletion/afterAction": {
-          "sourceHash": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97",
-          "text": "Vi mejlar en bekräftelselänk. Kontot och synkroniserade övningsdata raderas permanent först när du bekräftar via länken."
+          "sourceHash": "9acb5cf87a884001edc5bc23fd667633fc3d4f3fe0ebbaad20dd976a409b99d9",
+          "text": "Öppna bekräftelselänken i mejlet. Först då raderar vi ditt konto och dina synkroniserade pass, din statistik och dina inställningar permanent. Lokala kopior finns kvar tills du rensar appens eller webbläsarens data."
         },
         "/commonQuestions/data/question": {
           "sourceHash": "925edc61b511165e785699cb26e89c5c3b008eb2a6d96e0c2c2f2a05f6a3b57e",

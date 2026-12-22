@@ -20,9 +20,9 @@
       "question": "Werden meine Atemdaten weitergegeben?"
     },
     "deletion": {
-      "action": "Konto löschen.",
-      "afterAction": "Wir senden Ihnen einen Bestätigungslink per E-Mail. Ihr Konto und die synchronisierten Übungsdaten werden erst dauerhaft gelöscht, nachdem Sie die Löschung über diesen Link bestätigt haben.",
-      "beforeAction": "Öffnen Sie in der App Ihr Kontomenü. Öffnen Sie auf der Website die Seite „Deine Praxis“ und scrollen Sie nach unten. Wählen Sie dann",
+      "action": "Melden Sie sich mit Ihrem Deep Breathing-Konto an. Wählen Sie ganz unten „Konto löschen“ und bestätigen Sie die Anfrage.",
+      "afterAction": "Folgen Sie dem Bestätigungslink in unserer E-Mail. Erst dann löschen wir Ihr Konto sowie synchronisierte Sitzungen, Statistiken und Einstellungen dauerhaft. Lokale Kopien bleiben erhalten, bis Sie die App- oder Browserdaten löschen.",
+      "beforeAction": "„Deine Praxis“ im Browser öffnen",
       "question": "Wie lösche ich mein Konto?"
     },
     "medical": {

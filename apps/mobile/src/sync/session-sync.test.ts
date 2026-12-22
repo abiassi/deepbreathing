@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createSessionSegment, retryDelayMs } from './session-sync';
 
@@ -16,7 +16,15 @@ const base = {
 };
 
 describe('createSessionSegment', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each(['android', 'ios', 'web'])('records the %s platform on new segments', (platform) => {
+    vi.stubEnv('EXPO_OS', platform);
+    expect(createSessionSegment(base)?.platform).toBe(platform);
+  });
+
   it('creates the first immutable paused segment without counting completion', () => {
+    vi.stubEnv('EXPO_OS', 'ios');
     expect(createSessionSegment(base)).toEqual({
       id: base.eventId,
       practiceId: base.practiceId,

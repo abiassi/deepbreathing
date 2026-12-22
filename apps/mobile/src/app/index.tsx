@@ -8,10 +8,13 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
+  useAnimatedValue,
   AccessibilityInfo,
   AppState,
+  BackHandler,
   Easing,
   Linking,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -21,12 +24,12 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
-import { Stack } from 'expo-router';
+import { Stack, useFocusEffect } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
+import { metrics, palette } from '../components/mobile-theme';
 import BreathingExperienceDom from '../components/breathing-web/BreathingExperience.dom';
 import { parsePersistedJson } from '../breathing/persist-seed';
 import {
@@ -47,7 +50,8 @@ import {
 } from '../breathing/ga4-mp';
 import { useNativeSoundscape } from '../breathing/native-soundscape';
 import CompletionSummary, { type CompletionSummaryData } from '../components/CompletionSummary';
-import ModeLibrarySheet from '../components/ModeLibrarySheet';
+import { androidBackAction, type BreathingBackRequest } from '../breathing/android-back';
+import ModeLibrarySheet, { type ModeLibraryHandle } from '../components/ModeLibrarySheet';
 import { BREATHING_PATTERNS, ModeName } from '../components/breathing-web/constants';
 import {
   LAUNCH_CURVES,
@@ -55,7 +59,7 @@ import {
   remainingLaunchDelayMs,
   scaleLaunchMs,
 } from '../components/breathing-web/launch-choreography';
-import { BreathingPhase } from '../components/breathing-web/types';
+import { fireCompletionHaptic, firePhaseHaptic, fireSelectionHaptic } from '../breathing/native-haptics';
 import type { BreathingMode, SessionEndReason } from '@resonance/domain';
 import { randomUUID } from 'expo-crypto';
 import { accountDeletionFetchOptions, authClient, useSession } from '../auth/auth-client';
@@ -83,29 +87,6 @@ import AccountSheet from '../auth/AccountSheet';
 import { accountAvatarUri } from '../auth/account-avatar';
 
 const KEEP_AWAKE_TAG = 'breathing-session';
-
-const EXHALE_TAP_GAP_MS = 220;
-const HOLD_BUZZ_TAPS = 5;
-const HOLD_BUZZ_GAP_MS = 80;
-
-const impact = (style: Haptics.ImpactFeedbackStyle) => {
-  Haptics.impactAsync(style).catch(() => {});
-};
-
-const firePhaseHaptic = (phase: unknown) => {
-  if (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut) {
-    for (let i = 0; i < HOLD_BUZZ_TAPS; i += 1) {
-      setTimeout(() => impact(Haptics.ImpactFeedbackStyle.Medium), i * HOLD_BUZZ_GAP_MS);
-    }
-    return;
-  }
-  if (phase === BreathingPhase.Exhale) {
-    impact(Haptics.ImpactFeedbackStyle.Heavy);
-    setTimeout(() => impact(Haptics.ImpactFeedbackStyle.Heavy), EXHALE_TAP_GAP_MS);
-    return;
-  }
-  Haptics.selectionAsync().catch(() => {});
-};
 
 const toBreathingAppState = (status: typeof AppState.currentState): 'active' | 'background' =>
   status === 'active' ? 'active' : 'background';
@@ -214,9 +195,9 @@ export default function HomeScreen() {
     committedDomOwnerRef.current = owner;
     setDomOwnerGeneration(generation);
   }, []);
-  const edgeGlowOpacity = useRef(new Animated.Value(0)).current;
-  const accountButtonOpacity = useRef(new Animated.Value(0)).current;
-  const launchBackdropOpacity = useRef(new Animated.Value(1)).current;
+  const edgeGlowOpacity = useAnimatedValue(0);
+  const accountButtonOpacity = useAnimatedValue(0);
+  const launchBackdropOpacity = useAnimatedValue(1);
   const initialChromeSettledRef = useRef(false);
   const splashHiddenRef = useRef(false);
   const launchT0Ref = useRef<number | null>(null);
@@ -781,9 +762,9 @@ export default function HomeScreen() {
       ? completionOwner?.kind === 'account' && completionOwner.id === authSession.user.id
       : completionOwner?.kind === 'guest';
     if (!completionOwnerMatchesAuth) return;
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    fireCompletionHaptic();
     if (__DEV__) {
-      console.log('[MOB-4b] handleSessionComplete fired — haptic: NotificationFeedbackType.Success');
+      console.log('[MOB-4b] handleSessionComplete fired — completion haptic');
     }
 
     setSummaryData({
@@ -905,7 +886,7 @@ export default function HomeScreen() {
       return;
     }
     if (name === 'pace_haptic') {
-      Haptics.selectionAsync().catch(() => {});
+      fireSelectionHaptic();
       return;
     }
     if (name === 'settings_open') {
@@ -1047,7 +1028,8 @@ export default function HomeScreen() {
 
   // Match the native safe-area backdrop to the experience's --background token
   // (light: cream 32 72% 97%, dark: warm 20 34% 10%) so there's no black strip.
-  const baseBackdrop = experienceTheme === 'light' ? '#fdf8f2' : '#221711';
+  const colors = palette[experienceTheme];
+  const baseBackdrop = colors.canvas;
   const resolvedActiveMode = resolvePersistedMode(activeModeName) ?? ModeName.Box;
   const modeColor = launchTintColor ?? BREATHING_PATTERNS[resolvedActiveMode].color;
   const backdrop = isSessionRunning ? blendHex(baseBackdrop, modeColor, 0.16) : baseBackdrop;
@@ -1062,6 +1044,37 @@ export default function HomeScreen() {
   const handleDismissSummary = useCallback(() => {
     setSummaryData(null);
   }, []);
+
+  const modesRef = useRef<ModeLibraryHandle>(null);
+  const [backRequest, setBackRequest] = useState<BreathingBackRequest>();
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== 'android') return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      const action = androidBackAction({
+        consentVisible: analyticsConsentSheetVisible,
+        canDismissConsent: analyticsConsent != null,
+        accountOpen,
+        modesExpanded: modesRef.current?.expanded ?? false,
+        summaryVisible: summaryData != null,
+        settingsOpen,
+        running: isSessionRunning,
+      });
+      switch (action) {
+        case 'system': return false;
+        case 'close-privacy': setPrivacyChoicesOpen(false); break;
+        case 'close-account': setAccountOpen(false); break;
+        case 'collapse-modes': modesRef.current?.collapse(); break;
+        case 'dismiss-summary': handleDismissSummary(); break;
+        case 'close-settings':
+        case 'pause':
+          setBackRequest(previous => ({ id: (previous?.id ?? 0) + 1, action }));
+          break;
+      }
+      return true;
+    });
+    return () => subscription.remove();
+  }, [accountOpen, analyticsConsent, analyticsConsentSheetVisible, handleDismissSummary,
+    isSessionRunning, settingsOpen, summaryData]));
 
   const handleOpenAccount = useCallback(() => {
     // Opening account controls is a deliberate next action. Registered users'
@@ -1111,6 +1124,7 @@ export default function HomeScreen() {
         {snapshotReady && ready ? (
           <BreathingExperienceDom
             key={snapshotVersion}
+            backRequest={backRequest}
             dom={{
               style: { flex: 1, backgroundColor: baseBackdrop },
               contentInsetAdjustmentBehavior: 'never',
@@ -1164,8 +1178,9 @@ export default function HomeScreen() {
             // horizontal inset 24) so this native button aligns with the
             // webview-rendered settings button in the opposite corner.
             {
-              top: safeAreaInsets.top + 24,
+              top: safeAreaInsets.top + metrics.gutter,
               opacity: accountButtonOpacity,
+              display: settingsOpen ? 'none' : 'flex',
             },
           ]}
         >
@@ -1178,8 +1193,9 @@ export default function HomeScreen() {
             style={[
               styles.accountButton,
               {
-                backgroundColor: experienceTheme === 'dark' ? 'rgba(49,31,24,0.78)' : 'rgba(255,249,243,0.82)',
-                borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
+                backgroundColor: colors.control,
+                boxShadow: `0 3px 12px ${colors.shadow}`,
+                borderColor: colors.border,
               },
             ]}
           >
@@ -1192,52 +1208,14 @@ export default function HomeScreen() {
               />
             ) : (
               <View style={styles.guestPortrait}>
-                <View style={[styles.guestHead, { borderColor: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' }]} />
-                <View style={[styles.guestShoulders, { borderColor: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' }]} />
+                <View style={[styles.guestHead, { borderColor: colors.text }]} />
+                <View style={[styles.guestShoulders, { borderColor: colors.text }]} />
               </View>
             )}
           </Pressable>
         </Animated.View>
-        {USAGE_ANALYTICS_AVAILABLE && (
-          <Animated.View
-            pointerEvents={topChromeVisible ? 'auto' : 'none'}
-            style={[
-              styles.privacyButtonWrap,
-              {
-                top: safeAreaInsets.top + 78,
-                opacity: accountButtonOpacity,
-              },
-            ]}
-          >
-            <Pressable
-              onPress={() => setPrivacyChoicesOpen(true)}
-              accessibilityRole="button"
-              accessibilityLanguage={bcp47}
-              accessibilityLabel={tShell('privacy_choices_open')}
-              accessibilityElementsHidden={!topChromeVisible}
-              style={[
-                styles.privacyButton,
-                {
-                  backgroundColor:
-                    experienceTheme === 'dark'
-                      ? 'rgba(49,31,24,0.78)'
-                      : 'rgba(255,249,243,0.82)',
-                  borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
-                },
-              ]}
-            >
-              <Text
-                style={[
-                  styles.privacyButtonLabel,
-                  { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
-                ]}
-              >
-                {tShell('privacy')}
-              </Text>
-            </Pressable>
-          </Animated.View>
-        )}
         <ModeLibrarySheet
+          ref={modesRef}
           theme={experienceTheme}
           hidden={isSessionRunning || settingsOpen}
           launchRevealed={experienceReady && modesRevealed}
@@ -1253,13 +1231,22 @@ export default function HomeScreen() {
           activeModeName={activeModeName}
           onSelectMode={handleSelectMode}
         />
-        <AccountSheet
-          open={accountOpen}
-          theme={experienceTheme}
-          user={authSession?.user ?? null}
-          practice={practiceSummary}
-          onClose={() => setAccountOpen(false)}
-        />
+        {/* A closed Android backdrop can intercept the WebView's first tap. */}
+        <View
+          style={[StyleSheet.absoluteFill, styles.accountLayer]}
+          pointerEvents={accountOpen ? 'box-none' : 'none'}
+          accessibilityElementsHidden={!accountOpen}
+          importantForAccessibility={accountOpen ? 'auto' : 'no-hide-descendants'}
+        >
+          <AccountSheet
+            open={accountOpen}
+            theme={experienceTheme}
+            user={authSession?.user ?? null}
+            practice={practiceSummary}
+            onPrivacyChoices={USAGE_ANALYTICS_AVAILABLE ? () => setPrivacyChoicesOpen(true) : undefined}
+            onClose={() => setAccountOpen(false)}
+          />
+        </View>
         {analyticsConsentSheetVisible && (
           <View
             style={styles.analyticsConsentBackdrop}
@@ -1269,8 +1256,8 @@ export default function HomeScreen() {
               style={[
                 styles.analyticsConsentCard,
                 {
-                  backgroundColor: experienceTheme === 'dark' ? '#311f18' : '#fff9f3',
-                  borderColor: experienceTheme === 'dark' ? '#604536' : '#e3cdbb',
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
                 },
               ]}
             >
@@ -1278,7 +1265,7 @@ export default function HomeScreen() {
                 accessibilityRole="header"
                 style={[
                   styles.analyticsConsentTitle,
-                  { color: experienceTheme === 'dark' ? '#f0dac8' : '#3b2418' },
+                  { color: colors.text },
                 ]}
               >
                 {tShell('privacy_choices')}
@@ -1286,7 +1273,7 @@ export default function HomeScreen() {
               <Text
                 style={[
                   styles.analyticsConsentBody,
-                  { color: experienceTheme === 'dark' ? '#e5cfc1' : '#654b3b' },
+                  { color: colors.subtle },
                 ]}
               >
                 {tShell('analytics_consent_body')}
@@ -1317,7 +1304,7 @@ export default function HomeScreen() {
                 <Text
                   style={[
                     styles.analyticsConsentSecondaryLabel,
-                    { color: experienceTheme === 'dark' ? '#f0dac8' : '#5a3826' },
+                    { color: colors.text },
                   ]}
                 >
                   {tShell(analyticsConsent === 'granted' ? 'analytics_turn_off' : 'analytics_keep_off')}
@@ -1332,6 +1319,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  accountLayer: { zIndex: 100 },
   container: { flex: 1, backgroundColor: '#000' },
   safeArea: { flex: 1 },
   launchBackdrop: {
@@ -1339,23 +1327,9 @@ const styles = StyleSheet.create({
   },
   accountButtonWrap: {
     position: 'absolute',
-    left: 24,
+    left: metrics.gutter,
     zIndex: 95,
   },
-  privacyButtonWrap: {
-    position: 'absolute',
-    right: 24,
-    zIndex: 95,
-  },
-  privacyButton: {
-    minHeight: 34,
-    paddingHorizontal: 12,
-    borderRadius: 17,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  privacyButtonLabel: { fontSize: 12, fontWeight: '600' },
   analyticsConsentBackdrop: {
     position: 'absolute',
     top: 0,
@@ -1418,9 +1392,9 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   accountButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: metrics.target,
+    height: metrics.target,
+    borderRadius: metrics.target / 2,
     borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',

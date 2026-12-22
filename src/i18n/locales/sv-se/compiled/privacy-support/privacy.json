@@ -21,7 +21,7 @@
   "sections": {
     "collection": {
       "title": "Vilka uppgifter vi samlar in",
-      "body": "Som gäst kan du öva utan att uppge namn eller e-postadress. När du startar mobilappen första gången ber den om samtycke till användningsanalys. Innan du samtycker skickar appen inga analyshändelser och skapar inget analys-ID. Om du samtycker skickar appen grundläggande användningshändelser via vår server till GA4, till exempel när pass startar och slutar, passets längd, andningsläge och plattform. Appen använder ett slumpmässigt ID för varje installation. Du kan återkalla ditt samtycke under Integritet i appen. Då upphör framtida analys och ID:t tas bort. Appen använder inte enhetens annonsidentifierare och ber inte om tillstånd att spåra dig."
+      "body": "Som gäst kan du öva utan att uppge namn eller e-postadress. När du startar Android-appen första gången ber den om samtycke till användningsanalys. Innan du samtycker skickar appen inga analyshändelser och skapar inget analys-ID. Om du samtycker skickar appen grundläggande användningshändelser via vår server till GA4, till exempel när pass startar och slutar, passets längd, andningsläge och plattform. Appen använder ett slumpmässigt ID för varje installation. Du kan återkalla ditt samtycke under Konto och sedan Integritetsval. Då upphör framtida analys och ID:t tas bort. Appen använder inte enhetens annonsidentifierare och ber inte om tillstånd att spåra dig."
     },
     "accounts": {
       "title": "Frivilliga konton och synkronisering",

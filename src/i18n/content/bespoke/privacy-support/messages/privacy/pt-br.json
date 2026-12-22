@@ -24,7 +24,7 @@
       "title": "Contas opcionais e sincronização"
     },
     "collection": {
-      "body": "Visitantes podem praticar sem nos fornecer nome ou e-mail. O app móvel pede consentimento para análises na primeira abertura; antes de você permitir, não envia eventos de análise nem cria um identificador de análise. Se você aceitar, o app envia ao GA4, por meio do nosso servidor, eventos básicos de uso, como início, término e duração da sessão, modo de respiração e plataforma, usando um identificador aleatório por instalação. Você pode retirar o consentimento na opção Privacidade do app; isso interrompe as análises futuras e remove o identificador. O app não usa o identificador de publicidade nem solicita permissão de rastreamento.",
+      "body": "Visitantes podem praticar sem nos fornecer nome ou e-mail. O app para Android pede consentimento para análises na primeira abertura; antes de você permitir, não envia eventos de análise nem cria um identificador de análise. Se você aceitar, o app envia ao GA4, por meio do nosso servidor, eventos básicos de uso, como início, término e duração da sessão, modo de respiração e plataforma, usando um identificador aleatório por instalação. Você pode retirar o consentimento em Conta, nas Opções de privacidade; isso interrompe as análises futuras e remove o identificador. O app não usa o identificador de publicidade nem solicita permissão de rastreamento.",
       "title": "O que coletamos"
     },
     "contact": {

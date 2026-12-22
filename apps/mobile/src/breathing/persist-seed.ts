@@ -1,3 +1,5 @@
+import type { ModePreset } from '@resonance/domain';
+
 //
 // Snapshot values arrive encodeURIComponent-encoded: the @expo/dom-webview
 // injectedObjectJson bridge embeds props in an unescaped JS template literal,
@@ -84,6 +86,35 @@ export function resolvePersistedItem(
     return isPersistedValueUsable(key, decoded) ? decoded : null;
   }
   return null;
+}
+
+type ExperiencePreferences = {
+  muted: boolean;
+  binauralEnabled: boolean;
+  themeOverride: 'light' | 'dark' | null;
+};
+
+export function restoreExperiencePreferences(
+  settings: Record<string, unknown> | null,
+  legacyTheme: string | null,
+): ExperiencePreferences {
+  // An explicit null means follow the host, even if an old theme key remains.
+  const theme = settings && 'themeOverride' in settings ? settings.themeOverride : legacyTheme;
+  return {
+    muted: settings?.muted === true,
+    binauralEnabled: settings?.binauralEnabled !== false,
+    themeOverride: theme === 'light' || theme === 'dark' ? theme : null,
+  };
+}
+
+export function serializeExperienceSettings(settings: ExperiencePreferences & {
+  mode: string;
+  speed: number;
+  color: string;
+  duration: number | null;
+  modePresets: Record<string, ModePreset>;
+}): string {
+  return JSON.stringify(settings);
 }
 
 export function shouldMirrorPersist(isNativeApp: boolean, storageHydrated: boolean): boolean {

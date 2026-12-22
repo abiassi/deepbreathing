@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useEffectEvent, useRef, useCallback, useMemo } from 'react';
+import { metrics, surfaceVariables } from '../mobile-theme';
 import { Volume2, Activity, Waves, Wind, Sun, Moon, X, SettingsIcon } from './icons';
-import { BreathingPhase, ModeName, ProtocolPhase, ProtocolState, BreathingPattern } from './types';
+import { BreathingPhase, ModeName, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL } from './constants';
+import { breathingFrame, sessionClock, startsQuietly } from '@resonance/domain';
 import { AudioService } from '@resonance/audio';
 import {
   clampSpeed,
@@ -28,6 +30,8 @@ import { MOBILE_LOCALES, type MobileLocaleId } from '../../i18n/generated-transl
 import {
   parsePersistedJson,
   resolvePersistedItem,
+  restoreExperiencePreferences,
+  serializeExperienceSettings,
   seedLocalStorageFromSnapshot,
   shouldMirrorPersist,
 } from '../../breathing/persist-seed';
@@ -36,6 +40,7 @@ import {
   hydrateTotalSeconds,
   type SessionEndReason,
 } from '../../breathing/practice-stats';
+import type { BreathingBackRequest } from '../../breathing/android-back';
 import { getPhaseAudioCue } from '../../breathing/phase-feedback';
 import { LAUNCH_PACE, LAUNCH_TIMING, scaleLaunchMs } from './launch-choreography';
 
@@ -57,6 +62,7 @@ interface BreathingExperienceProps {
   snowMode?: boolean;
   backgroundVariant?: 'default' | 'winter-blue';
   appState?: 'active' | 'background';
+  backRequest?: BreathingBackRequest;
   onSessionComplete?: (
     seconds: number,
     stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string },
@@ -155,30 +161,6 @@ const resolvePersistedDuration = (raw: unknown): number | null | undefined => {
   return Math.min(value, MAX_DURATION);
 };
 
-const nextBreathingPhase = (phase: BreathingPhase, pattern: BreathingPattern): BreathingPhase => {
-  switch (phase) {
-    case BreathingPhase.Inhale:
-      return (pattern.inhale2 ?? 0) > 0
-        ? BreathingPhase.Inhale2
-        : pattern.holdIn > 0
-          ? BreathingPhase.HoldIn
-          : BreathingPhase.Exhale;
-    case BreathingPhase.Inhale2:
-      return pattern.holdIn > 0 ? BreathingPhase.HoldIn : BreathingPhase.Exhale;
-    case BreathingPhase.HoldIn:
-      return BreathingPhase.Exhale;
-    case BreathingPhase.Exhale:
-      return pattern.holdOut > 0 ? BreathingPhase.HoldOut : BreathingPhase.Inhale;
-    case BreathingPhase.HoldOut:
-      return BreathingPhase.Inhale;
-    case BreathingPhase.Idle:
-    default:
-      return BreathingPhase.Inhale;
-  }
-};
-
-
-
 const toRgba = (hex: string, alpha: number) => {
   const sanitized = hex.replace('#', '');
   const bigint = parseInt(sanitized, 16);
@@ -250,16 +232,13 @@ const PaceSlider: React.FC<PaceSliderProps> = ({
       }}
       onPointerDown={onInteract}
       onFocus={onInteract}
-      className={`h-1 w-full cursor-pointer appearance-none rounded-full ${
+      className={`pace-slider block h-1 w-full cursor-pointer appearance-none rounded-full ${
         visible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
       style={{
-        background: track,
-        accentColor: 'hsl(var(--background))',
-        // Keep the visual hairline while giving keyboard/touch users the
-        // recommended 44pt hit target.
-        minHeight: 44,
-      }}
+        '--pace-track': track,
+        minHeight: metrics.target,
+      } as React.CSSProperties}
       aria-label={t('ui.breath_speed')}
       aria-valuemin={speedOf(SLIDER_MAX)}
       aria-valuemax={speedOf(SLIDER_MIN)}
@@ -283,7 +262,7 @@ const PaceSlider: React.FC<PaceSliderProps> = ({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground/90">{t('ui.speed')}</span>
-        <span className="text-sm font-semibold tabular-nums" style={{ color: accent }}>
+        <span className="text-sm font-semibold tabular-nums" style={{ color: 'var(--surface-text)' }}>
           {t('ui.speed_multiplier', { n: speedLabel })}
         </span>
       </div>
@@ -304,6 +283,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   snowMode = false,
   backgroundVariant = 'default',
   appState = 'active',
+  backRequest,
   onSessionComplete,
   onEvent,
   noMobileBottomPad = false,
@@ -361,6 +341,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       initialPersistedSnapshot,
     );
     const parsedSettings = parsePersistedJson(savedSettings);
+    const preferences = restoreExperiencePreferences(
+      parsedSettings,
+      resolvePersistedItem(STORAGE_KEYS.THEME, readStorageItem(STORAGE_KEYS.THEME), initialPersistedSnapshot),
+    );
+    setMuted(preferences.muted);
+    setBinauralEnabled(preferences.binauralEnabled);
+    setThemeOverride(preferences.themeOverride);
     if (parsedSettings) {
       const savedMode = resolvePersistedMode(
         parsedSettings.mode ?? parsedSettings.selectedMode ?? parsedSettings.pattern,
@@ -514,6 +501,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   // the protocol state update. Keep the terminal session commit idempotent.
   const protocolCompletionHandledRef = useRef(false);
   const [muted, setMuted] = useState(false);
+  const [binauralEnabled, setBinauralEnabled] = useState(true);
   const [controlsOpen, setControlsOpen] = useState(false);
   const settingsTriggerRef = useRef<HTMLButtonElement | null>(null);
   const settingsDialogRef = useRef<HTMLDivElement | null>(null);
@@ -528,7 +516,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   const [scale, setScale] = useState(0);
   const scaleRef = useRef(0);
-  scaleRef.current = scale;
+  useEffect(() => {
+    scaleRef.current = scale;
+  }, [scale]);
   const [sessionProgress, setSessionProgress] = useState(0);
   const runtimePhrases = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
   const { code, direction, translations } = runtimePhrases;
@@ -921,22 +911,26 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     return audioServiceRef.current;
   }, []);
 
+  useEffect(() => {
+    if (mounted && !isNativeApp) getAudioService().toggleMute(muted);
+  }, [getAudioService, isNativeApp, mounted, muted]);
+
   const startSoundscape = useCallback(async (mode: ModeName, color: string) => {
     if (isNativeApp) return;
     const audio = getAudioService();
     if (mode === ModeName.WimHof) {
       await audio.startDrone(color);
-      await audio.startBinaural(15);
+      if (binauralEnabled) await audio.startBinaural(15);
       return;
     }
     if (mode === ModeName.Relax || mode === ModeName.Coherent) {
       await audio.startPinkNoise();
-      await audio.startBinaural(mode === ModeName.Relax ? 2 : 10);
+      if (binauralEnabled) await audio.startBinaural(mode === ModeName.Relax ? 2 : 10);
       return;
     }
     await audio.startDrone(color);
-    await audio.startBinaural(10);
-  }, [getAudioService, isNativeApp]);
+    if (binauralEnabled) await audio.startBinaural(10);
+  }, [binauralEnabled, getAudioService, isNativeApp]);
 
   const playPhaseCue = useCallback((nextPhase: BreathingPhase) => {
     const cue = getPhaseAudioCue(nextPhase);
@@ -964,12 +958,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const syncSessionClock = useCallback((wallNow = Date.now()) => {
     const start = sessionClockStartRef.current;
     if (start <= 0) return;
-    const elapsedSeconds = Math.max(0, Math.floor((wallNow - start) / 1000));
-    sessionSecondsRef.current = elapsedSeconds;
-    setSessionSeconds((current) => current === elapsedSeconds ? current : elapsedSeconds);
-    if (typeof selectedDuration === 'number' && selectedDuration > 0) {
-      setSessionProgress(Math.min(Math.max((wallNow - start) / 1000 / selectedDuration, 0), 1));
+    const clock = sessionClock(wallNow, start, selectedDuration);
+    if (sessionSecondsRef.current !== clock.seconds) {
+      sessionSecondsRef.current = clock.seconds;
+      setSessionSeconds(clock.seconds);
     }
+    setSessionProgress(clock.progress);
+    return clock;
   }, [selectedDuration]);
 
   const applyThemePreference = useCallback((mode: 'dark' | 'light') => {
@@ -1157,7 +1152,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   useEffect(() => {
     if (!mounted) return;
-    const value = JSON.stringify({
+    const value = serializeExperienceSettings({
+      muted,
+      binauralEnabled,
+      themeOverride,
       mode: activeMode,
       speed: speedMultiplier,
       color: themeColor,
@@ -1166,7 +1164,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     });
     writeStorageItem(STORAGE_KEYS.SETTINGS, value);
     mirrorPersist(STORAGE_KEYS.SETTINGS, value);
-  }, [activeMode, speedMultiplier, themeColor, selectedDuration, modePresets, mounted, mirrorPersist]);
+  }, [activeMode, speedMultiplier, themeColor, selectedDuration, modePresets, muted, binauralEnabled, themeOverride, mounted, mirrorPersist]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -1272,7 +1270,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   // a ref so this only crosses the DOM bridge when playback state/config changes,
   // not once per second.
   useEffect(() => {
-    if (!isNativeApp) return;
+    if (!isNativeApp || !mounted) return;
     onEvent?.('audio_state', {
       active: isRunning,
       muted,
@@ -1280,15 +1278,16 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       elapsedSeconds: sessionSecondsRef.current,
       duration: selectedDuration,
     });
-  }, [activeMode, isNativeApp, isRunning, muted, onEvent, selectedDuration]);
+  }, [activeMode, isNativeApp, isRunning, mounted, muted, onEvent, selectedDuration]);
 
   const activeTheme = themeOverride ?? forcedTheme;
   const resolvedFontScale = Math.min(2, Math.max(1, finiteNumber(fontScale) ?? (largeText ? 1.2 : 1)));
 
   useEffect(() => {
+    if (!mounted) return;
     applyThemePreference(activeTheme);
     onEvent?.('theme_change', { theme: activeTheme });
-  }, [activeTheme, applyThemePreference, onEvent]);
+  }, [activeTheme, applyThemePreference, mounted, onEvent]);
 
   useEffect(() => {
     if (!isNativeApp || !mounted || nativeLaunchReadySentRef.current) return;
@@ -1472,6 +1471,40 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     modePresets,
   ]);
 
+  const pauseSession = useCallback((audio = getAudioService()) => {
+    const currentSessionSeconds = sessionClockStartRef.current > 0
+      ? Math.max(sessionSeconds, Math.floor((Date.now() - sessionClockStartRef.current) / 1000))
+      : sessionSeconds;
+    setIsRunning(false);
+    clearPaceBarHideTimer();
+    setIsProtocolMode(false);
+    setPhase(BreathingPhase.Idle);
+    phaseRef.current = BreathingPhase.Idle;
+    setInstructionKey('session.paused');
+    // Soft end: commit elapsed time so a pause-and-walk-away still credits
+    // practice time. Resume keeps sessionId + sessionSeconds, and the next
+    // commit only credits the new delta.
+    setSessionSeconds(currentSessionSeconds);
+    endSession('paused', currentSessionSeconds, false);
+    audio.stopDrone();
+    audio.stopPinkNoise();
+    audio.stopBinaural();
+    setScale(0);
+  }, [clearPaceBarHideTimer, endSession, getAudioService, sessionSeconds, setInstructionKey, setIsRunning, setSessionSeconds]);
+
+  // Expo serializes all props again on updates. Never replay a previous Back
+  // request on a new owner mount, a locale change, or a later resume.
+  const handleBackRequest = useEffectEvent((action: BreathingBackRequest['action']) => {
+    if (action === 'close-settings') setControlsOpen(false);
+    else if (isRunning) pauseSession();
+  });
+  const handledBackId = useRef(backRequest?.id);
+  useEffect(() => {
+    if (!backRequest || backRequest.id === handledBackId.current) return;
+    handledBackId.current = backRequest.id;
+    handleBackRequest(backRequest.action);
+  }, [backRequest]);
+
   const handleTogglePlay = useCallback(async () => {
     if (suppressClickRef.current) {
       suppressClickRef.current = false;
@@ -1505,7 +1538,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       // true start (not a resume from pause). Resume keeps the same id so
       // the next end-commit credits only the new delta.
       const isResume = sessionId !== null && sessionSeconds > 0;
-      sessionClockStartRef.current = Date.now() - (sessionSeconds * 1000);
+      const startedAt = Date.now();
+      sessionClockStartRef.current = startedAt - sessionSeconds * 1000;
       if (!isResume) {
         setSessionId(
           typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -1536,14 +1570,23 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         announcePhase(BreathingPhase.Inhale);
       } else {
         setIsProtocolMode(false);
-        setPhase(BreathingPhase.Inhale);
-        phaseRef.current = BreathingPhase.Inhale;
-        phaseStartRef.current = performance.now();
-
+        const quiet = isResume && selectedDuration !== null &&
+          startsQuietly(BREATHING_PATTERNS[activeMode], speedMultiplier, (selectedDuration - sessionSeconds) * 1000);
+        const initialPhase = quiet ? BreathingPhase.Idle : BreathingPhase.Inhale;
+        setPhase(initialPhase);
+        phaseRef.current = initialPhase;
+        phaseStartRef.current = startedAt;
+        lastPhaseDurationRef.current = 0;
+        if (quiet) {
+          setScale(0);
+          setInstruction('');
+          setPhaseAnnouncement(null);
+        } else {
+          playPhaseCue(initialPhase);
+          announcePhase(initialPhase);
+          setInstructionKey('instruction.inhale_slowly');
+        }
         await startSoundscape(activeMode, themeColor);
-        playPhaseCue(BreathingPhase.Inhale);
-        announcePhase(BreathingPhase.Inhale);
-        setInstructionKey('instruction.inhale_slowly');
       }
 
       if (isIOS && soundStatus !== 'confirmed') {
@@ -1553,31 +1596,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         soundHintTimeoutRef.current = window.setTimeout(() => setSoundHintVisible(false), 4200);
       }
     } else {
-      const currentSessionSeconds = sessionClockStartRef.current > 0
-        ? Math.max(sessionSeconds, Math.floor((Date.now() - sessionClockStartRef.current) / 1000))
-        : sessionSeconds;
-      setIsRunning(false);
-      clearPaceBarHideTimer();
-      setIsProtocolMode(false);
-      setPhase(BreathingPhase.Idle);
-      phaseRef.current = BreathingPhase.Idle;
-      setInstructionKey('session.paused');
-      // Soft end: commit elapsed time so a pause-and-walk-away still credits
-      // practice time. Resume keeps sessionId + sessionSeconds, and the next
-      // commit only credits the new delta.
-      setSessionSeconds(currentSessionSeconds);
-      endSession('paused', currentSessionSeconds, false);
-      audio.stopDrone();
-      audio.stopPinkNoise();
-      audio.stopBinaural();
-      scaleRef.current = 0;
-      setScale(0);
+      pauseSession(audio);
     }
   }, [
     isRunning,
     activeMode,
-    clearPaceBarHideTimer,
-    endSession,
+    pauseSession,
+    setIsRunning,
     getAudioService,
     isIOS,
     onEvent,
@@ -1589,6 +1614,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     sessionSeconds,
     setInstructionKey,
     soundStatus,
+    speedMultiplier,
     startSoundscape,
     playPhaseCue,
     announcePhase,
@@ -1620,9 +1646,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   };
 
   const toggleMute = () => {
-    const newMute = !muted;
-    setMuted(newMute);
-    getAudioService().toggleMute(newMute);
+    setMuted((current) => !current);
   };
 
   const lastPhaseDurationRef = useRef(0);
@@ -1656,75 +1680,20 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const animate = useCallback((time: number) => {
     if (!isRunning) return;
 
-    // Session dot + timer: Date.now is the absolute wall clock, so a suspended
-    // WKWebView catches up on its first foreground frame instead of freezing
-    // at the last interval tick.
-    if (sessionClockStartRef.current > 0) {
-      const elapsedSeconds = Math.max(
-        0,
-        Math.floor((Date.now() - sessionClockStartRef.current) / 1000),
-      );
-      sessionSecondsRef.current = elapsedSeconds;
-      setSessionSeconds((current) => current === elapsedSeconds ? current : elapsedSeconds);
-      if (typeof selectedDuration === 'number' && selectedDuration > 0) {
-        setSessionProgress(
-          Math.min(Math.max((Date.now() - sessionClockStartRef.current) / 1000 / selectedDuration, 0), 1),
-        );
-      }
-    }
+    const now = Date.now();
+    const clock = syncSessionClock(now);
+    if (!clock || clock.complete) return;
+    getAudioService().updateSpatial(time);
 
-    const audio = getAudioService();
-    audio.updateSpatial(time);
-
-    const pattern = BREATHING_PATTERNS[activeMode];
-    // Advance across *all* elapsed phase boundaries. The prior one-boundary
-    // update reset phaseStartRef to `time`, so a stalled frame skipped time and
-    // slowly drifted out of sync. Anchoring each boundary to the previous
-    // absolute start preserves the deterministic schedule.
-    let currentPhase = phaseRef.current;
-    let currentPhaseStart = phaseStartRef.current;
-    let currentPhaseDuration = phaseDurationMs(currentPhase, pattern, speedMultiplier);
-    let transitionCount = 0;
-    while (
-      currentPhaseDuration > 0 &&
-      time - currentPhaseStart >= currentPhaseDuration &&
-      transitionCount < 10000
-    ) {
-      currentPhaseStart += currentPhaseDuration;
-      currentPhase = nextBreathingPhase(currentPhase, pattern);
-      currentPhaseDuration = phaseDurationMs(currentPhase, pattern, speedMultiplier);
-      transitionCount += 1;
-    }
-
-    phaseStartRef.current = currentPhaseStart;
+    const frame = breathingFrame(BREATHING_PATTERNS[activeMode], speedMultiplier,
+      phaseRef.current, phaseStartRef.current, now, clock.deadlineMs);
+    const currentPhase = frame.phase;
+    phaseStartRef.current = frame.startMs;
     phaseRef.current = currentPhase;
-    const timeSincePhaseStart = Math.max(0, time - currentPhaseStart);
-    const progress = currentPhaseDuration > 0
-      ? Math.min(timeSincePhaseStart / currentPhaseDuration, 1)
-      : 0;
+    scaleRef.current = frame.scale;
+    setScale(frame.scale);
 
-    if (currentPhase === BreathingPhase.Inhale) {
-      const maxScale = (pattern.inhale2 ?? 0) > 0 ? 0.75 : 1;
-      const nextScale = progress * maxScale;
-      scaleRef.current = nextScale;
-      setScale(nextScale);
-    } else if (currentPhase === BreathingPhase.Inhale2) {
-      const nextScale = 0.75 + progress * 0.25;
-      scaleRef.current = nextScale;
-      setScale(nextScale);
-    } else if (currentPhase === BreathingPhase.HoldIn) {
-      scaleRef.current = 1;
-      setScale(1);
-    } else if (currentPhase === BreathingPhase.Exhale) {
-      const nextScale = 1 - progress;
-      scaleRef.current = nextScale;
-      setScale(nextScale);
-    } else {
-      scaleRef.current = 0;
-      setScale(0);
-    }
-
-    if (transitionCount > 0) {
+    if (frame.changed) {
       setPhase(currentPhase);
       if (currentPhase === BreathingPhase.Inhale2) {
         setInstructionKey('instruction.inhale_again');
@@ -1732,19 +1701,21 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         setInstructionKey('instruction.inhale');
       } else if (currentPhase === BreathingPhase.Exhale) {
         setInstructionKey('instruction.exhale');
-      } else if (currentPhase === BreathingPhase.HoldIn || currentPhase === BreathingPhase.HoldOut) {
+      } else {
         setInstruction('');
       }
-      announcePhase(currentPhase);
-      // One cue for the phase that is actually visible after catch-up; firing
-      // every missed cue in a stalled tab would produce an audible burst.
-      playPhaseCue(currentPhase);
+      if (currentPhase === BreathingPhase.Idle) {
+        setPhaseAnnouncement(null);
+      } else {
+        announcePhase(currentPhase);
+        playPhaseCue(currentPhase);
+      }
     }
 
-    lastPhaseDurationRef.current = currentPhaseDuration;
+    lastPhaseDurationRef.current = frame.durationMs;
 
     requestRef.current = requestAnimationFrame(animate);
-  }, [activeMode, announcePhase, getAudioService, isRunning, playPhaseCue, selectedDuration, setInstructionKey, speedMultiplier]);
+  }, [activeMode, announcePhase, getAudioService, isRunning, playPhaseCue, setInstructionKey, speedMultiplier, syncSessionClock]);
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode || protocolCompletionHandledRef.current) return;
@@ -1951,8 +1922,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     if (!isRunning || isProtocolMode || phase === BreathingPhase.Idle) return;
     const prevDur = lastPhaseDurationRef.current;
     if (prevDur <= 0) return;
-    const now = performance.now();
+    const now = Date.now();
     const newDur = phaseDurationMs(phase, BREATHING_PATTERNS[activeMode], speedMultiplier);
+    if (prevDur === newDur) return;
     phaseStartRef.current = remapPhaseStartMs(now, phaseStartRef.current, prevDur, speedMultiplier, phase, BREATHING_PATTERNS[activeMode]);
     lastPhaseDurationRef.current = newDur;
   }, [activeMode, isProtocolMode, isRunning, phase, speedMultiplier]);
@@ -2023,7 +1995,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
     if (isWimHof) {
       return (
-        <div className="mt-4 rounded-lg bg-card/70 p-3 text-xs text-muted-foreground shadow-inner backdrop-blur supports-[backdrop-filter]:bg-card/60 dark:bg-card/30">
+        <div className="space-y-3 p-4 text-xs text-muted-foreground">
           <div className="grid grid-cols-3 gap-2 text-center divide-x divide-border/60">
             <div>
               <span className="block font-bold text-card-foreground">{WIM_HOF_PROTOCOL.rounds}</span>
@@ -2060,8 +2032,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     const ambienceType = t(hasRain ? 'ui.pink_noise_rain' : 'ui.drone_synth');
 
     return (
-      <div className="mt-4 rounded-lg bg-card/70 p-3 text-xs text-muted-foreground shadow-inner backdrop-blur supports-[backdrop-filter]:bg-card/60 dark:bg-card/30">
-        <div className="grid grid-cols-4 gap-2 text-center divide-x divide-border/60">
+      <div className="space-y-3 p-4 text-xs text-muted-foreground">
+        <div className="phase-durations grid gap-2 text-center divide-x divide-border/60">
           <div>
             <span className="block font-bold text-card-foreground">{phaseDuration(p.inhale)}</span>
             <span className="text-[10px] uppercase tracking-wide">{t('phase.inhale')}</span>
@@ -2119,13 +2091,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       phase={phase}
       color={themeColor}
       speedMultiplier={speedMultiplier}
-      mode={
-        !isProtocolMode
-          ? activeMode
-          : isRunning && protocolState.phase === ProtocolPhase.PowerBreathe
-            ? activeMode
-            : undefined
-      }
+      mode={activeMode}
       volumeRef={scaleRef}
       orbRef={orbBallRef}
       orbSpringStateRef={orbSpringStateRef}
@@ -2146,8 +2112,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       }}
       type="button"
       tabIndex={isRunning ? -1 : 0}
-      className="inline-flex items-center justify-center rounded-full border border-border/60 bg-card/80 p-3 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:bg-card dark:border-border/40 dark:bg-card/40 dark:text-card-foreground"
-      style={{ minWidth: 44, minHeight: 44 }}
+      className="settings-trigger inline-flex items-center justify-center rounded-full p-3 backdrop-blur"
+      style={{ minWidth: metrics.target, minHeight: metrics.target }}
       aria-label={t('ui.settings')}
     >
       <SettingsIcon size={18} />
@@ -2201,7 +2167,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             tabIndex={isRunning ? -1 : 0}
             aria-pressed={isSelected}
             aria-label={t('ui.session_duration_aria', { label: option.label })}
-            style={{ minWidth: 44, minHeight: 44 }}
+            style={{ minWidth: metrics.target, minHeight: metrics.target }}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
               isSelected
                 ? 'bg-card/80 text-card-foreground shadow-sm backdrop-blur'
@@ -2221,6 +2187,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       style={{
         backgroundColor: getBackgroundColor(),
         '--resonance-font-scale': resolvedFontScale,
+        ...surfaceVariables(activeTheme),
         ...(isNativeApp ? { '--launch-pace': LAUNCH_PACE } : {}),
       } as React.CSSProperties}
       data-runtime-locale={runtimePhrases.locale}
@@ -2276,9 +2243,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         }`}
         aria-hidden={isRunning ? true : undefined}
         style={{
-          paddingTop: safeAreaInsets.top + 24,
-          paddingRight: safeAreaInsets.right + 24,
-          paddingLeft: safeAreaInsets.left + 24,
+          paddingTop: safeAreaInsets.top + metrics.gutter,
+          paddingRight: safeAreaInsets.right + metrics.gutter,
+          paddingLeft: safeAreaInsets.left + metrics.gutter,
         }}
       >
           {isNativeApp ? (
@@ -2292,7 +2259,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
       <main
         className={`relative z-10 flex flex-1 flex-col items-center justify-center sm:pb-0 ${noMobileBottomPad ? 'pb-24' : 'pb-44'}`}
-        style={{ touchAction: 'none' }}
+        style={{
+          touchAction: 'none',
+          paddingBottom: isNativeApp ? safeAreaInsets.bottom + metrics.handleHeight + metrics.target : undefined,
+        }}
       >
         {isProtocolMode && isRunning && (
           <div className="absolute top-8 left-0 right-0 z-20 flex flex-col items-center gap-2">
@@ -2349,7 +2319,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             onClick={handleEndHold}
             type="button"
             className="mt-6 rounded-full bg-card/90 px-6 py-3 text-sm font-semibold text-card-foreground shadow-lg backdrop-blur transition-all hover:bg-card hover:scale-105 active:scale-95"
-            style={{ borderColor: themeColor, borderWidth: 2, minHeight: 44 }}
+            style={{ borderColor: themeColor, borderWidth: 2, minHeight: metrics.target }}
           >
             {t('ui.end_hold_recovery')}
           </button>
@@ -2425,8 +2395,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
               style={{
                 paddingTop: safeAreaInsets.top + 16,
                 paddingBottom: 12,
-                paddingLeft: safeAreaInsets.left + 24,
-                paddingRight: safeAreaInsets.right + 24,
+                paddingLeft: safeAreaInsets.left + metrics.gutter,
+                paddingRight: safeAreaInsets.right + metrics.gutter,
               }}
             >
               <h2 id="breathing-settings-title" className="min-w-0 text-xl font-semibold text-card-foreground">{t('ui.settings')}</h2>
@@ -2435,7 +2405,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                 onClick={() => setControlsOpen(false)}
                 type="button"
                 className="inline-flex shrink-0 items-center justify-center rounded-full p-1.5 text-muted-foreground hover:bg-card hover:text-card-foreground transition-colors"
-                style={{ minWidth: 44, minHeight: 44 }}
+                style={{ minWidth: metrics.target, minHeight: metrics.target }}
                 aria-label={t('ui.close_settings')}
               >
                 <X size={20} />
@@ -2446,38 +2416,38 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
               />
             </div>
             <div
-              className="space-y-6"
+              className="settings-panels"
               style={{
-                paddingTop: 22,
+                paddingTop: 12,
                 paddingBottom: safeAreaInsets.bottom + 40,
-                paddingLeft: safeAreaInsets.left + 24,
-                paddingRight: safeAreaInsets.right + 24,
+                paddingLeft: safeAreaInsets.left + metrics.gutter,
+                paddingRight: safeAreaInsets.right + metrics.gutter,
               }}
             >
-              <div className="flex flex-col gap-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
+              <div className="flex flex-col gap-4 p-4">
                 <div>
                   <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{t('ui.session')}</p>
                   <p className="text-3xl font-semibold text-card-foreground tabular-nums">
                     {Math.floor(sessionSeconds / 60)}:{String(sessionSeconds % 60).padStart(2, '0')}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="settings-actions flex flex-wrap gap-2">
                   <button
                     onClick={toggleMute}
                     type="button"
                     aria-pressed={muted}
-                    style={{ minHeight: 44 }}
-                    className={`flex flex-1 items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition ${muted ? 'bg-foreground text-background' : 'bg-card text-card-foreground'
-                      }`}
+                    style={{ minHeight: metrics.target }}
+                    className="flex flex-1 items-center justify-center px-3 py-2 text-sm font-medium transition"
                   >
+                    <Volume2 size={16} aria-hidden />
                     {muted ? t('ui.sound_off') : t('ui.sound_on')}
                   </button>
                   <button
                     onClick={() => setThemeOverride(activeTheme === 'dark' ? 'light' : 'dark')}
                     type="button"
                     aria-pressed={themeOverride !== null}
-                    style={{ minHeight: 44 }}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-card px-3 py-2 text-sm font-medium text-card-foreground transition"
+                    style={{ minHeight: metrics.target }}
+                    className="flex flex-1 items-center justify-center px-3 py-2 text-sm font-medium transition"
                     aria-label={t('ui.toggle_theme')}
                   >
                     {activeTheme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
@@ -2486,7 +2456,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-4 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
+              <div className="space-y-4 p-4">
                 <div className="space-y-1">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('ui.pattern')}</p>
                   <p className="text-base text-card-foreground">{translations.modes[activeMode].description}</p>
@@ -2501,14 +2471,14 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
               </div>
 
               {localeOverride !== undefined && (
-                <div className="space-y-2 rounded-2xl bg-card/70 p-4 shadow-inner dark:bg-card/30">
+                <div className="space-y-2 p-4">
                   <label htmlFor="breathing-language" className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {t('ui.language')}
                   </label>
                   <select
                     id="breathing-language"
-                    className="w-full rounded-xl border border-border/60 bg-card px-3 py-2 text-base text-card-foreground"
-                    style={{ minHeight: 44 }}
+                    className="w-full px-3 py-2 text-base text-card-foreground"
+                    style={{ minHeight: metrics.target }}
                     value={localeOverride ?? ''}
                     onChange={(event) => {
                       const option = MOBILE_LOCALES.find(({ id }) => id === event.currentTarget.value);
@@ -2525,7 +2495,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
               {renderStats()}
 
-              <div className="rounded-2xl border border-border/60 bg-background/50 p-4 text-sm text-muted-foreground dark:border-border/40 dark:bg-background/20">
+              <div className="p-4 text-sm text-muted-foreground">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-card-foreground">{t('ui.safety')}</p>
                 <p>
                   {t('ui.safety_disclaimer')}

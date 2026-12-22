@@ -1,13 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, type RefObject } from 'react';
-import {
-  createFlowParticleField,
-  getFlowParticleCount,
-  resetFlowFieldPositions,
-  stepAndDrawFlowField,
-  type FlowParticleField,
-} from '@resonance/domain';
+import { BREATH_DARK_LIFT, createBreathSim, type BreathSim } from '@resonance/domain';
 import { BreathingPhase, ModeName } from '../types';
 import { LAUNCH_TIMING, scaleLaunchMs } from '../launch-choreography';
 
@@ -25,7 +19,6 @@ interface ParticleProps {
   color: string;
   speedMultiplier: number;
   mode?: ModeName;
-  volume?: number;
   volumeRef?: RefObject<number>;
   orbRef?: RefObject<HTMLDivElement | null>;
   orbSpringStateRef?: RefObject<OrbSpringState>;
@@ -297,12 +290,12 @@ class Particle {
     }
   }
 
-  draw(ctx: CanvasRenderingContext2D, colorHex: string) {
+  draw(ctx: CanvasRenderingContext2D, colorHex: string, opacity: number) {
     if (this.launchFading && this.alpha <= 0) return;
     const a = Math.max(0, Math.min(this.alpha + this.heat * 0.45, 0.92));
     if (a <= 0.001) return;
     ctx.fillStyle = colorHex;
-    ctx.globalAlpha = a;
+    ctx.globalAlpha = a * opacity;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size + this.heat * 1.4, 0, Math.PI * 2);
     ctx.fill();
@@ -314,7 +307,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   color,
   speedMultiplier,
   mode,
-  volume = 0,
   volumeRef,
   orbRef,
   orbSpringStateRef,
@@ -325,7 +317,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particles = useRef<Particle[]>([]);
-  const flowFieldRef = useRef<FlowParticleField | null>(null);
+  const simRef = useRef<BreathSim | null>(null);
   const smoothedRadialSpeedRef = useRef<number>(0);
   const smoothedDriftSpeedRef = useRef<number>(0.2 * 60);
   const pointerRef = useRef<PointerState>({
@@ -342,7 +334,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   const colorRef = useRef(color);
   const speedMultiplierRef = useRef(speedMultiplier);
   const modeRef = useRef<ModeName | undefined>(mode);
-  const volumePropRef = useRef(volume);
   const externalVolumeRef = useRef<RefObject<number> | undefined>(volumeRef);
   const orbRefRef = useRef(orbRef);
   const orbSpringRefRef = useRef(orbSpringStateRef);
@@ -359,7 +350,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   const animateRef = useRef<((timestamp: number) => void) | null>(null);
 
   modeRef.current = mode;
-  volumePropRef.current = volume;
   externalVolumeRef.current = volumeRef;
   orbSpringRefRef.current = orbSpringStateRef;
 
@@ -445,7 +435,8 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     let orbHomeX = displayWidth / 2;
     let orbHomeY = displayHeight / 2;
     let orbRadius = 128;
-    let flowElapsed = 0;
+    // 0 shows the interactive idle motes, 1 the breathing ones.
+    let sessionMix = 0;
 
     let cachedTargetHex = colorRef.current;
     let cachedTargetRgb = parseHexColor(cachedTargetHex) ?? DEFAULT_PARTICLE_RGB;
@@ -454,10 +445,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
     let cachedFrameColor = formatHexColor(displayedColor);
 
     const initParticles = () => {
-      const baseCount = getFlowParticleCount(
-        displayWidth,
-        window.innerHeight || displayHeight,
-      );
+      const baseCount = displayWidth < 768 || window.innerHeight < 768 ? 46 : 76;
       const particleCount = reducedMotionRef.current ? Math.floor(baseCount / 2) : baseCount;
       const staggerLaunch =
         nativeLaunchStageRef.current !== undefined &&
@@ -466,20 +454,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
         { length: particleCount },
         () => new Particle(displayWidth, displayHeight, staggerLaunch),
       );
-      flowFieldRef.current = createFlowParticleField(particleCount);
-    };
-
-    const ensureFlowField = (reduced: boolean) => {
-      const targetCount = getFlowParticleCount(
-        displayWidth,
-        window.innerHeight || displayHeight,
-        reduced,
-        true,
-      );
-      if (!flowFieldRef.current || flowFieldRef.current.count !== targetCount) {
-        flowFieldRef.current = createFlowParticleField(targetCount);
-      }
-      return flowFieldRef.current;
     };
 
     let animationFrameId = 0;
@@ -670,35 +644,6 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
       }
 
       const activeMode = modeRef.current;
-      if (currentPhase !== BreathingPhase.Idle && activeMode !== undefined) {
-        const field = ensureFlowField(reducedMotion);
-        if (prevPhaseRef.current === BreathingPhase.Idle) {
-          resetFlowFieldPositions(field);
-        }
-        prevPhaseRef.current = currentPhase;
-        if (!reducedMotion) flowElapsed += deltaSeconds;
-        const rawVolume = externalVolumeRef.current
-          ? (externalVolumeRef.current.current ?? 0)
-          : volumePropRef.current;
-        stepAndDrawFlowField(ctx, field, {
-          color: cachedFrameColor,
-          width: displayWidth,
-          height: displayHeight,
-          centerX: orbHomeX,
-          centerY: orbHomeY,
-          radius: orbRadius,
-          mode: activeMode,
-          isExhale: currentPhase === BreathingPhase.Exhale,
-          volume: rawVolume,
-          time: flowElapsed,
-          dt: deltaSeconds,
-          reducedMotion,
-        });
-        animationFrameId = requestAnimationFrame(animate);
-        animFrameIdRef.current = animationFrameId;
-        return;
-      }
-
       if (prevPhaseRef.current !== BreathingPhase.Idle && currentPhase === BreathingPhase.Idle) {
         const list = particles.current;
         for (let i = 0; i < list.length; i++) {
@@ -712,6 +657,40 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
         }
       }
       prevPhaseRef.current = currentPhase;
+
+      const breathing = currentPhase !== BreathingPhase.Idle && activeMode !== undefined;
+      if (breathing || sessionMix > 0) {
+        const mixStep = reducedMotion ? 1 : deltaSeconds / 0.8;
+        sessionMix = clamp(sessionMix + (breathing ? mixStep : -mixStep), 0, 1);
+      }
+      if (activeMode !== undefined && sessionMix > 0) {
+        const lift = document.documentElement.classList.contains('dark') ? BREATH_DARK_LIFT : 0;
+        simRef.current ??= createBreathSim(displayWidth, displayHeight);
+        simRef.current.frame(ctx, {
+          color: formatHexColor({
+            r: displayedColor.r + (255 - displayedColor.r) * lift,
+            g: displayedColor.g + (255 - displayedColor.g) * lift,
+            b: displayedColor.b + (255 - displayedColor.b) * lift,
+          }),
+          width: displayWidth,
+          height: displayHeight,
+          centerX: orbHomeX,
+          centerY: orbHomeY,
+          // The guide ring sits 8% outside the orb.
+          radius: orbRadius * 1.08,
+          mode: activeMode,
+          phase: currentPhase,
+          volume: externalVolumeRef.current?.current ?? 0,
+          dt: deltaSeconds,
+          opacity: sessionMix,
+          reducedMotion,
+        });
+        if (sessionMix === 1) {
+          animationFrameId = requestAnimationFrame(animate);
+          animFrameIdRef.current = animationFrameId;
+          return;
+        }
+      }
 
       const currentMultiplier = speedMultiplierRef.current;
       const SPEED_PER_SECOND = 60;
@@ -781,7 +760,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
             p.heat = Math.max(p.heat, band * 0.85);
           }
         }
-        p.draw(ctx, cachedFrameColor);
+        p.draw(ctx, cachedFrameColor, 1 - sessionMix);
       }
 
       ctx.globalAlpha = 1;
@@ -793,6 +772,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
 
       if (
         !launchInProgress &&
+        sessionMix === 0 &&
         phaseRef.current === BreathingPhase.Idle &&
         Date.now() - lastActivityTimeRef.current > 4000
       ) {

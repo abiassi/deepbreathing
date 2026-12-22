@@ -2299,8 +2299,8 @@
           "text": "Welke gegevens verzamelen we?"
         },
         "/sections/collection/body": {
-          "sourceHash": "613db2431692499365369cf7c9e6afebd120b226824ceeee6f462f452a53dc2d",
-          "text": "Je kunt als gast oefenen zonder je naam of e-mailadres op te geven. De mobiele app vraagt bij de eerste keer openen toestemming voor gebruiksanalyse. Zolang je geen toestemming geeft, verstuurt de app geen analysegebeurtenissen en maakt die geen analyse-ID aan. Geef je toestemming, dan stuurt de app via onze server basisgegevens over je gebruik naar GA4. Het gaat bijvoorbeeld om het begin en einde van sessies, de duur, de ademhalingsoefening en het platform. De app gebruikt hiervoor een willekeurige ID per installatie. Via Privacy in de app kun je de toestemming intrekken. Daarna stopt de gebruiksanalyse en verwijdert de app die ID. De app gebruikt geen advertentie-ID en vraagt geen toestemming om je te volgen."
+          "sourceHash": "23a4e5638982040bf8c27815534e1bcc074264daece9a3336b4aaa56808b6cc5",
+          "text": "Je kunt als gast oefenen zonder je naam of e-mailadres op te geven. De Android-app vraagt bij de eerste keer openen toestemming voor gebruiksanalyse. Zolang je geen toestemming geeft, verstuurt de app geen analysegebeurtenissen en maakt die geen analyse-ID aan. Geef je toestemming, dan stuurt de app via onze server basisgegevens over je gebruik naar GA4. Het gaat bijvoorbeeld om het begin en einde van sessies, de duur, de ademhalingsoefening en het platform. De app gebruikt hiervoor een willekeurige ID per installatie. Via Account en vervolgens Privacykeuzes kun je de toestemming intrekken. Daarna stopt de gebruiksanalyse en verwijdert de app die ID. De app gebruikt geen advertentie-ID en vraagt geen toestemming om je te volgen."
         },
         "/sections/accounts/title": {
           "sourceHash": "6bd79b7e7d961a1463b5910e47cb973daa1d7a5fe67fcb3deef83298ae15d421",
@@ -2457,16 +2457,16 @@
           "text": "Hoe verwijder ik mijn account?"
         },
         "/commonQuestions/deletion/beforeAction": {
-          "sourceHash": "d8f7e8c41dc3af6524aa1877305457ad89ea6d5e25e56ee17544217cbda2cbd6",
-          "text": "Open in de app het accountmenu. Ga op de website naar Jouw oefeningen en scrol naar beneden. Kies daarna"
+          "sourceHash": "de69b20a731757b7150cb27ca707968d5fa107a5478c9495c91fcd385ec59161",
+          "text": "Open je oefenoverzicht op de website"
         },
         "/commonQuestions/deletion/action": {
-          "sourceHash": "8a17ab9433bbc3f1b4ba75ca3cb8e86652d40589e8ec51f69eb93aadb94e4fbe",
-          "text": "Account verwijderen."
+          "sourceHash": "c73cff0958814f45fbee44fc7b1cc77ed4ae33640841e9e0bb815dc0fdbee9d1",
+          "text": "Meld je aan met hetzelfde account als in Deep Breathing. Kies onderaan ‘Account verwijderen’ en bevestig het verzoek."
         },
         "/commonQuestions/deletion/afterAction": {
-          "sourceHash": "f745245fa2f881c0a9d72e17bc1ae26f57b733c5da4f4fe449f8954f667c0f97",
-          "text": "We mailen je een bevestigingslink. Pas als je via die link bevestigt, worden je account en gesynchroniseerde oefengegevens definitief verwijderd."
+          "sourceHash": "9acb5cf87a884001edc5bc23fd667633fc3d4f3fe0ebbaad20dd976a409b99d9",
+          "text": "Open de bevestigingslink in de e-mail. Pas dan verwijderen we je account en je gesynchroniseerde sessies, statistieken en instellingen definitief. Lokale kopieën blijven bewaard totdat je de app- of browsergegevens wist."
         },
         "/commonQuestions/data/question": {
           "sourceHash": "925edc61b511165e785699cb26e89c5c3b008eb2a6d96e0c2c2f2a05f6a3b57e",

@@ -349,3 +349,88 @@ input:focus-visible {
     hsl(var(--background) / 0) 100%
   );
 }
+
+/* WebKit and Chromium should paint the same track inside the full touch target. */
+.pace-slider {
+  background: transparent;
+  touch-action: pan-y;
+}
+.pace-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pace-track);
+}
+.pace-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: #fffaf5;
+  box-shadow: 0 2px 6px var(--surface-shadow);
+}
+
+.settings-trigger,
+[data-duration-controls] button[aria-pressed='true'] {
+  color: var(--surface-text);
+  background: var(--surface-control);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 3px 12px var(--surface-shadow);
+}
+
+[data-launch-chrome='durations'] {
+  max-width: calc(100% - 24px);
+}
+
+[data-duration-controls] {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 28px;
+  background: var(--surface-control);
+  box-shadow: 0 4px 20px var(--surface-shadow);
+}
+
+.phase-durations {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.settings-panels {
+  display: grid;
+  gap: 14px;
+  color: var(--surface-text);
+}
+
+.settings-panels > div {
+  border-radius: var(--card-radius);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 3px 14px var(--surface-shadow);
+}
+
+.settings-actions button,
+.settings-panels select {
+  gap: 8px;
+  border-radius: var(--button-radius);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--surface-text);
+}
+
+.settings-actions button:first-child[aria-pressed='true'] {
+  background: var(--surface-text);
+  color: var(--surface);
+}
+
+.settings-panels select {
+  appearance: none;
+  padding-inline-end: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--surface-subtle) 50%),
+    linear-gradient(135deg, var(--surface-subtle) 50%, transparent 50%);
+  background-position: right 19px center, right 14px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}

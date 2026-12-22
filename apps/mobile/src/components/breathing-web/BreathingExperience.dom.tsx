@@ -5,6 +5,7 @@ import BreathingExperience from './BreathingExperience';
 import type { ModeName } from './types';
 import type { ResonancePersistedSnapshot } from '../../breathing/resonance-mirror';
 import type { MobileLocaleId } from '../../i18n/generated-translations';
+import type { BreathingBackRequest } from '../../breathing/android-back';
 
 interface BreathingExperienceDomProps {
   dom: import('expo/dom').DOMProps;
@@ -14,6 +15,7 @@ interface BreathingExperienceDomProps {
   initialMode?: ModeName;
   initialDuration?: number | null;
   appState?: 'active' | 'background';
+  backRequest?: BreathingBackRequest;
   isNativeApp?: boolean;
   reduceMotion?: boolean;
   largeText?: boolean;
@@ -34,6 +36,7 @@ export default function BreathingExperienceDom({
   initialMode,
   initialDuration,
   appState,
+  backRequest,
   reduceMotion,
   largeText,
   fontScale,
@@ -57,6 +60,7 @@ export default function BreathingExperienceDom({
         initialMode={initialMode}
         initialDuration={initialDuration}
         appState={appState}
+        backRequest={backRequest}
         isNativeApp
         reduceMotion={reduceMotion}
         largeText={largeText}
