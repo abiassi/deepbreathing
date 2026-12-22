@@ -133,6 +133,14 @@ export function createBreathSim(width: number, height: number): BreathSim {
   // Where a mote rests, as a fraction of the screen.
   const homeX = new Float32Array(count), homeY = new Float32Array(count);
   const seat = new Float32Array(count);
+  // Pre-allocated scratch buffers for zero-GC phase transitions.
+  const rankIdxA = new Uint16Array(count);
+  const rankIdxB = new Uint16Array(count);
+  const rankAngle = new Float64Array(count);
+  const rankFar = new Float64Array(count);
+  const tmpHomeX = new Float32Array(count);
+  const tmpHomeY = new Float32Array(count);
+  const sortStack = new Int32Array(64);
   let homesFor: ModeName | null = null;
 
   for (let i = 0; i < count; i++) {
@@ -180,25 +188,103 @@ export function createBreathSim(width: number, height: number): BreathSim {
     homeY[i] = reflect(cy + dy * out, h) / h;
   };
 
-  /** Orders motes around the orb, cut opposite `facing` so both sides travel towards it without crossing. */
-  const rankAround = (facing: number, cx: number, cy: number, px: (i: number) => number, py: (i: number) => number) => {
-    const spots = Array.from({ length: count }, (_, i) => {
-      const dx = px(i) - cx, dy = py(i) - cy;
-      const angle = Math.atan2(dy, dx) - facing;
-      return { i, angle: angle - TAU * Math.round(angle / TAU), far: dx * dx + dy * dy };
-    }).sort((a, b) => a.angle - b.angle);
-    const order: number[] = [];
-    for (let k = 0; k < count; k += 40) {
-      for (const spot of spots.slice(k, k + 40).sort((a, b) => a.far - b.far)) order.push(spot.i);
+  const sortIndicesByKey = (idx: Uint16Array, key: Float64Array, n: number) => {
+    let top = 0;
+    sortStack[top++] = 0;
+    sortStack[top++] = n - 1;
+    while (top > 0) {
+      const hi = sortStack[--top];
+      const lo = sortStack[--top];
+      if (hi - lo <= 16) {
+        for (let i = lo + 1; i <= hi; i++) {
+          const v = idx[i];
+          const kv = key[v];
+          let j = i - 1;
+          while (j >= lo && key[idx[j]] > kv) {
+            idx[j + 1] = idx[j];
+            j--;
+          }
+          idx[j + 1] = v;
+        }
+        continue;
+      }
+      const mid = (lo + hi) >> 1;
+      // Median-of-three pivot
+      let a = idx[lo], b = idx[mid], c = idx[hi];
+      if (key[b] < key[a]) { const t = a; a = b; b = t; }
+      if (key[c] < key[a]) { const t = a; a = c; c = t; }
+      if (key[c] < key[b]) { const t = b; b = c; c = t; }
+      const pivot = key[b];
+      let i = lo, j = hi;
+      while (i <= j) {
+        while (key[idx[i]] < pivot) i++;
+        while (key[idx[j]] > pivot) j--;
+        if (i <= j) {
+          const t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+          i++; j--;
+        }
+      }
+      if (j - lo > hi - i) {
+        if (lo < j) { sortStack[top++] = lo; sortStack[top++] = j; }
+        if (i < hi) { sortStack[top++] = i; sortStack[top++] = hi; }
+      } else {
+        if (i < hi) { sortStack[top++] = i; sortStack[top++] = hi; }
+        if (lo < j) { sortStack[top++] = lo; sortStack[top++] = j; }
+      }
     }
-    return order;
+  };
+
+  /** Orders motes around the orb, cut opposite `facing` so both sides travel towards it without crossing. */
+  const rankAround = (
+    out: Uint16Array,
+    facing: number,
+    cx: number,
+    cy: number,
+    xs: Float32Array,
+    ys: Float32Array,
+    scaleX: number,
+    scaleY: number,
+  ) => {
+    const invTau = 1 / TAU;
+    for (let i = 0; i < count; i++) {
+      out[i] = i;
+      const dx = xs[i] * scaleX - cx;
+      const dy = ys[i] * scaleY - cy;
+      const angle = Math.atan2(dy, dx) - facing;
+      rankAngle[i] = angle - TAU * Math.round(angle * invTau);
+      rankFar[i] = dx * dx + dy * dy;
+    }
+    sortIndicesByKey(out, rankAngle, count);
+    for (let k = 0; k < count; k += 40) {
+      const end = k + 40 < count ? k + 40 : count;
+      for (let i = k + 1; i < end; i++) {
+        const v = out[i];
+        const kv = rankFar[v];
+        let j = i - 1;
+        while (j >= k && rankFar[out[j]] > kv) {
+          out[j + 1] = out[j];
+          j--;
+        }
+        out[j + 1] = v;
+      }
+    }
+    return out;
   };
 
   /** Hands each mote a resting place straight outward from where it is, so an exhale never criss-crosses. */
   const shareHomes = (w: number, h: number, cx: number, cy: number, facing: number) => {
-    const motes = rankAround(facing, cx, cy, i => x[i], i => y[i]);
-    const homes = rankAround(facing, cx, cy, i => homeX[i] * w, i => homeY[i] * h).map(i => [homeX[i], homeY[i]]);
-    motes.forEach((i, k) => { [homeX[i], homeY[i]] = homes[k]; });
+    rankAround(rankIdxA, facing, cx, cy, x, y, 1, 1);
+    rankAround(rankIdxB, facing, cx, cy, homeX, homeY, w, h);
+    for (let k = 0; k < count; k++) {
+      const src = rankIdxB[k];
+      tmpHomeX[k] = homeX[src];
+      tmpHomeY[k] = homeY[src];
+    }
+    for (let k = 0; k < count; k++) {
+      const dst = rankIdxA[k];
+      homeX[dst] = tmpHomeX[k];
+      homeY[dst] = tmpHomeY[k];
+    }
   };
 
   /** Chooses where this exhale leaves the motes. */
@@ -239,8 +325,10 @@ export function createBreathSim(width: number, height: number): BreathSim {
         // Air drawn from one side wraps round the orb, so every mote gets a seat on the halo.
         if (recipe.jet || recipe.sided) {
           const from = facing();
-          rankAround(from, cx, cy, i => x[i], i => y[i])
-            .forEach((i, k) => { seat[i] = from - Math.PI + TAU * (k / count + 0.12 * (Math.random() - 0.5)); });
+          rankAround(rankIdxA, from, cx, cy, x, y, 1, 1);
+          for (let k = 0; k < count; k++) {
+            seat[rankIdxA[k]] = from - Math.PI + TAU * (k / count + 0.12 * (Math.random() - 0.5));
+          }
         }
         newBreath();
       }
