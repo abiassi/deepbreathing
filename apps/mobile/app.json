@@ -2,7 +2,7 @@
   "expo": {
     "name": "Deep Breathing",
     "slug": "deep-breathing",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -19,6 +19,7 @@
       "usesAppleSignIn": true,
       "supportsTablet": false,
       "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true,
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": [
           "audio"
