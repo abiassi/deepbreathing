@@ -4,6 +4,7 @@ export * from "./sessions";
 export * from "./sync";
 export * from "./sensory";
 export * from "./pacing";
+export * from "./calibration";
 export * from "./settings";
 export * from "./modes";
 export * from "./patterns";

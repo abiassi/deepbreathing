@@ -1,13 +1,15 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, useState } from 'react';
 import { ActionSheetIOS, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle, type ViewInstance } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BREATHING_PATTERNS, ModeName, WIM_HOF_PROTOCOL } from '@resonance/domain';
+import { BREATHING_PATTERNS, CALIBRATION_MIN_EXHALE_SECONDS, ModeName, WIM_HOF_PROTOCOL } from '@resonance/domain';
 
 import { MOBILE_LOCALES } from '../../i18n/generated-translations';
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import { metrics, palette, type MobileTheme } from '../mobile-theme';
+import { BreathCalibrator } from './BreathCalibrator';
 import { Icon } from './Icon';
 import { PaceSlider } from './PaceSlider';
+import { PanelButton } from './PanelButton';
 import { tokens } from './theme';
 
 interface Props {
@@ -18,17 +20,21 @@ interface Props {
   speed: number;
   muted: boolean;
   sessionSeconds: number;
+  reduceMotion: boolean;
   formatDecimal: (value: number) => string;
   onSpeed: (multiplier: number) => void;
+  onHaptic: () => void;
   onToggleMute: () => void;
   onToggleTheme: () => void;
   onClose: () => void;
 }
 
 export function SettingsPanel({
-  theme, scale, insets, mode, speed, muted, sessionSeconds, formatDecimal, onSpeed, onToggleMute, onToggleTheme, onClose,
+  theme, scale, insets, mode, speed, muted, sessionSeconds, reduceMotion, formatDecimal, onSpeed, onHaptic, onToggleMute,
+  onToggleTheme, onClose,
 }: Props) {
   const { bcp47, tRuntime: t, tShell, modeInfo, override, setOverride } = useMobileLocale();
+  const [calibrating, setCalibrating] = useState(false);
   const languageRef = useRef<ViewInstance>(null);
   const colors = palette[theme];
   const { ink, muted: soft, line, primary } = tokens[theme];
@@ -55,23 +61,6 @@ export function SettingsPanel({
       if (index < options.length - 1) void setOverride(index === 0 ? null : MOBILE_LOCALES[index - 1].id);
     });
   };
-
-  const button = (key: string, label: string, icon: ReactNode, onPress: () => void, filled: boolean, state?: object, spoken?: string) => (
-    <Pressable
-      key={key}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={spoken ?? label}
-      accessibilityState={state}
-      style={[styles.button, {
-        borderColor: colors.border, backgroundColor: filled ? colors.text : colors.surface,
-        paddingHorizontal: rem(0.75), paddingVertical: rem(0.5),
-      }]}
-    >
-      {icon}
-      <Text allowFontScaling={false} style={[font(0.875, 1.25), styles.medium, { color: filled ? colors.surface : colors.text }]}>{label}</Text>
-    </Pressable>
-  );
 
   const pattern = BREATHING_PATTERNS[mode];
   const wimHof = mode === ModeName.WimHof;
@@ -130,8 +119,8 @@ export function SettingsPanel({
               </Text>
             </View>
             <View style={[styles.wrap, { gap: rem(0.5) }]}>
-              {button('mute', t(muted ? 'ui.sound_off' : 'ui.sound_on'), <Icon name="volume" size={16} color={muted ? colors.surface : colors.text} />, onToggleMute, muted, { selected: muted })}
-              {button('theme', t(theme === 'dark' ? 'ui.light' : 'ui.dark'), <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} color={colors.text} />, onToggleTheme, false, undefined, t('ui.toggle_theme'))}
+              <PanelButton theme={theme} scale={scale} label={t(muted ? 'ui.sound_off' : 'ui.sound_on')} icon="volume" filled={muted} selected={muted} onPress={onToggleMute} />
+              <PanelButton theme={theme} scale={scale} label={t(theme === 'dark' ? 'ui.light' : 'ui.dark')} spoken={t('ui.toggle_theme')} icon={theme === 'dark' ? 'sun' : 'moon'} onPress={onToggleTheme} />
             </View>
           </View>
 
@@ -140,22 +129,45 @@ export function SettingsPanel({
               <Text allowFontScaling={false} style={heading}>{t('ui.pattern')}</Text>
               <Text allowFontScaling={false} style={[font(1, 1.5), { color: ink }]}>{modeInfo(mode).description}</Text>
             </View>
-            <View style={{ gap: rem(0.5) }}>
-              <View style={styles.between}>
-                <Text allowFontScaling={false} style={[styles.speed, { color: soft }]}>{t('ui.speed')}</Text>
-                <Text allowFontScaling={false} style={[font(0.875, 1.25), styles.title, styles.tabular, { color: colors.text }]}>
-                  {t('ui.speed_multiplier', { n: speedText(1 / speed) })}
-                </Text>
-              </View>
-              <PaceSlider
-                value={speed}
-                accent={pattern.color}
+            {calibrating ? (
+              <BreathCalibrator
                 theme={theme}
-                label={t('ui.breath_speed')}
-                valueText={(value) => t('ui.speed_valuetext', { n: speedText(value) })}
-                onChange={onSpeed}
+                scale={scale}
+                mode={mode}
+                reduceMotion={reduceMotion}
+                formatDecimal={formatDecimal}
+                onHaptic={onHaptic}
+                onApply={(next) => {
+                  onSpeed(next);
+                  setCalibrating(false);
+                }}
+                onCancel={() => setCalibrating(false)}
               />
-            </View>
+            ) : (
+              <>
+                <View style={{ gap: rem(0.5) }}>
+                  <View style={styles.between}>
+                    <Text allowFontScaling={false} style={[styles.speed, { color: soft }]}>{t('ui.speed')}</Text>
+                    <Text allowFontScaling={false} style={[font(0.875, 1.25), styles.title, styles.tabular, { color: colors.text }]}>
+                      {t('ui.speed_multiplier', { n: speedText(1 / speed) })}
+                    </Text>
+                  </View>
+                  <PaceSlider
+                    value={speed}
+                    accent={pattern.color}
+                    theme={theme}
+                    label={t('ui.breath_speed')}
+                    valueText={(value) => t('ui.speed_valuetext', { n: speedText(value) })}
+                    onChange={onSpeed}
+                  />
+                </View>
+                {pattern.exhale >= CALIBRATION_MIN_EXHALE_SECONDS && (
+                  <View style={styles.row}>
+                    <PanelButton theme={theme} scale={scale} label={t('ui.calibrate_breath')} icon="gauge" onPress={() => setCalibrating(true)} />
+                  </View>
+                )}
+              </>
+            )}
           </View>
 
           <View style={[card, { gap: rem(0.5) }]}>
@@ -229,10 +241,6 @@ const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   flex: { flex: 1 },
   figure: { flex: 1, alignItems: 'center' },
-  button: {
-    flexGrow: 1, flexBasis: 0, minWidth: 'auto', minHeight: metrics.target, flexDirection: 'row', gap: 8,
-    alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: metrics.buttonRadius,
-  },
   select: { minHeight: metrics.target, flexDirection: 'row', alignItems: 'center', paddingRight: 14, borderWidth: 1, borderRadius: metrics.buttonRadius },
   caret: { width: 0, height: 0, borderLeftWidth: 5, borderRightWidth: 5, borderTopWidth: 5, borderLeftColor: 'transparent', borderRightColor: 'transparent' },
 });

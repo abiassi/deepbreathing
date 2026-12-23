@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-23 | [Breath pace calibration and phone-movement particles on iOS](#2026-12-23-breath-pace-calibration-and-phone-movement-particles-on-ios) | 🔄 Implemented on a branch; device check pending |
 | 2026-12-23 | [Native 120 Hz breathing canvas on iOS](#2026-12-23-native-120-hz-breathing-canvas-on-ios) | 🔄 Implemented; device check and release pending |
 | 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
 | 2026-12-21 | [Studio 7-mode audio suite](#studio-seven) | ⏳ Awaiting release |
@@ -75,6 +76,21 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-23: Breath pace calibration and phone-movement particles on iOS
+
+**Status:** 🔄 Implemented on a branch on top of the native canvas; device check and release pending.
+
+**Hypothesis:** The pace slider asks people to know a number. Holding a pad for one comfortable exhale, as on the web, sets a pace that fits short or long breaths without one, which makes the app usable for more people. Particles that lag when the phone turns make the waiting screen more playful without touching the breath.
+
+**What changed:**
+
+- Settings → Pattern has a "Calibrate my breath" button under the pace slider. Hold for one exhale (1.5 s minimum, 12 s maximum), preview the phase lengths, then apply. It uses the web's calculation, now shared in `@resonance/domain`, and the pace is saved to one decimal like the slider's.
+- With VoiceOver, a double tap starts the measurement and the next one ends it, so no long press is needed.
+- The button is hidden for modes with an exhale under 2 s (Wim Hof, Tummo, Breath of Fire), where a calm exhale says nothing about the pace.
+- Turning, tilting or nudging the phone pushes the particles. It only moves where they are drawn, at half strength during a session, ignores hand tremor, and is off with Reduce Motion.
+
+**Measurement:** This adds no new usage event, so there is no funnel read for it. Judge it on device feedback and App Store reviews.
 
 ### 2026-12-23: Native 120 Hz breathing canvas on iOS
 

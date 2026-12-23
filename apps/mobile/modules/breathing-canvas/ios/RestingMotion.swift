@@ -29,8 +29,8 @@ struct LaunchFade {
   }
 }
 
-/// How the motes answer to touch, at rest and while breathing, plus a slow float between sessions.
-/// Mirrors components/breathing-web/lib/resting-motion.ts.
+/// How the motes answer to touch and to the phone being moved, at rest and while breathing, plus a slow float between sessions.
+/// Mirrors components/breathing-web/lib/resting-motion.ts, which has no phone movement.
 ///
 /// It only displaces where a mote is drawn. `BreathField` keeps the real positions, so a touch
 /// always flows back into the breath, and a session starts from the very motes that were waiting.
@@ -58,6 +58,11 @@ final class RestingMotion {
   private static let orbClearance = 1.16
   /// Extra clearance, different for each mote, so a dragged orb parts them instead of sweeping up a ring.
   private static let orbSpread = 0.4
+  /// Beyond this distance from the orb a turn of the phone pushes no harder.
+  private static let turnReach = 200.0
+  /// Near motes sway further than far ones, and the breath stays readable while the phone moves.
+  private static let depth = (far: 0.5, near: 1.3)
+  private static let swayWhileBreathing = 0.5
   static let rippleLife = 0.9
 
   private struct Offset {
@@ -88,14 +93,14 @@ final class RestingMotion {
   /// `body` is the orb's drawn radius, and `carried` how far it is from home.
   func step(
     resting: Bool, dt: Double, field: BreathField, pointer: Pointer, orb: OrbMotion, body: Double, carried: Double,
-    rippleAge: Double?
+    rippleAge: Double?, sway: Sway
   ) {
     time += dt
     calm += ((resting ? 1 : 0) - calm) * (1 - exp(-dt * Self.calmRate))
     let orbSpeed = hypot(orb.vx, orb.vy)
     let pulling = pointer.active && hypot(pointer.x - orb.x, pointer.y - orb.y) < Self.orbRadius
     let residual = !pointer.active && orbSpeed > Self.orbResidualSpeed
-    guard displaced || pointer.active || residual || carried > 0.5 || rippleAge != nil else { return }
+    guard displaced || pointer.active || residual || carried > 0.5 || rippleAge != nil || !sway.isStill else { return }
 
     let wake = pulling ? Self.orbWake : residual ? Self.orbResidualWake * min(1, orbSpeed / 420) : 0
     let stir = min(hypot(pointer.vx, pointer.vy) / Self.fullSwirlSpeed, 1) * pointer.swirl
@@ -103,6 +108,7 @@ final class RestingMotion {
     let swirl = Self.swirlPeak * stir * (pointer.vx >= 0 ? 1 : -1)
     let solid = body * Self.orbClearance
     let spread = body * Self.orbSpread * min(1, carried / 40)
+    let give = Self.swayWhileBreathing + (1 - Self.swayWhileBreathing) * calm
     displaced = false
     for i in offsets.indices {
       var o = offsets[i]
@@ -124,6 +130,12 @@ final class RestingMotion {
         let near = wake * (1 - d / Self.orbRadius)
         ax += orb.vx * near
         ay += orb.vy * near
+      }
+      if !sway.isStill {
+        let near = give * (Self.depth.far + (Self.depth.near - Self.depth.far) * jitter[i])
+        let turn = sway.turn * min(1, Self.turnReach / max(d, 1))
+        ax += (sway.x - dy * turn) * near
+        ay += (sway.y + dx * turn) * near
       }
       if let rippleAge, d > 0.001 {
         let band = 1 - min(abs(d - Self.rippleStart - Self.rippleSpeed * rippleAge) / Self.rippleBand, 1)
@@ -149,7 +161,7 @@ final class RestingMotion {
       if abs(o.x) + abs(o.y) > 0.05 || abs(o.vx) + abs(o.vy) > 0.5 { displaced = true }
       offsets[i] = o
     }
-    if !displaced, !pointer.active, rippleAge == nil {
+    if !displaced, !pointer.active, rippleAge == nil, sway.isStill {
       for i in offsets.indices { offsets[i] = Offset() }
     }
   }
