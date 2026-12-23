@@ -38,3 +38,4 @@ node .claude/skills/verify-deepbreathing-mobile/bin/metro.mjs cleanup
 - **Release simulator `.app`:** `xcodebuild -configuration Release -sdk iphonesimulator ... CODE_SIGNING_ALLOWED=NO` or `eas build --platform ios --profile simulator` → `"$AD" install`.
 - **Release app dies at launch with `Code Signature Invalid`:** an unsigned build can carry a framework with a broken signature. Copy the `.app`, run `codesign --force --sign -` on each item in `Frameworks/` and then on the app, and install the copy.
 - **Swift file added to or removed from a local module:** run `pod install` in `apps/mobile/ios` before building, or Xcode keeps the old file list.
+- **`pnpm test` fails on the native i18n inventory after a local iOS build:** the test also scans `apps/mobile/ios/build`. Move or delete `apps/mobile/ios` before running it.
