@@ -18,7 +18,7 @@ import {
   SLIDER_STEP,
 } from './pacing';
 import { type ModePreset, sanitizeModePresets } from './presets';
-import Visualizer from './components/Visualizer';
+import Visualizer, { type VisualizerHandle } from './components/Visualizer';
 import ParticleBackground from './components/ParticleBackground';
 import SnowBackground from './components/SnowBackground';
 import {
@@ -516,6 +516,14 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   const [scale, setScale] = useState(0);
   const scaleRef = useRef(0);
+  const visualizerRef = useRef<VisualizerHandle | null>(null);
+  const sessionProgressRef = useRef(0);
+  // Frames bypass React state, so setScale alone is a no-op when the state already holds the resting value.
+  const settleOrb = useCallback((next: number) => {
+    scaleRef.current = next;
+    setScale(next);
+    visualizerRef.current?.setFrame(next, typeof selectedDuration === 'number' ? sessionProgressRef.current : null);
+  }, [selectedDuration]);
   useEffect(() => {
     scaleRef.current = scale;
   }, [scale]);
@@ -963,7 +971,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       sessionSecondsRef.current = clock.seconds;
       setSessionSeconds(clock.seconds);
     }
-    setSessionProgress(clock.progress);
+    sessionProgressRef.current = clock.progress;
     return clock;
   }, [selectedDuration]);
 
@@ -1451,7 +1459,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       setPhase(BreathingPhase.Idle);
       setInstructionKey('session.ready_to_start');
       endSession('mode_switched', sessionSeconds, true);
-      setScale(0);
+      settleOrb(0);
       setSessionProgress(0);
       audio.stopDrone();
       audio.stopPinkNoise();
@@ -1474,6 +1482,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     sessionSeconds,
     setInstructionKey,
     modePresets,
+    settleOrb,
   ]);
 
   const pauseSession = useCallback((audio = getAudioService()) => {
@@ -1494,8 +1503,8 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     audio.stopDrone();
     audio.stopPinkNoise();
     audio.stopBinaural();
-    setScale(0);
-  }, [clearPaceBarHideTimer, endSession, getAudioService, sessionSeconds, setInstructionKey, setIsRunning, setSessionSeconds]);
+    settleOrb(0);
+  }, [clearPaceBarHideTimer, endSession, getAudioService, sessionSeconds, setInstructionKey, setIsRunning, setSessionSeconds, settleOrb]);
 
   // Expo serializes all props again on updates. Never replay a previous Back
   // request on a new owner mount, a locale change, or a later resume.
@@ -1583,7 +1592,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         phaseStartRef.current = startedAt;
         lastPhaseDurationRef.current = 0;
         if (quiet) {
-          setScale(0);
+          settleOrb(0);
           setInstruction('');
           setPhaseAnnouncement(null);
         } else {
@@ -1625,6 +1634,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     announcePhase,
     settleNativeLaunch,
     themeColor,
+    settleOrb,
   ]);
 
   const handleStop = () => {
@@ -1644,7 +1654,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     });
     setInstructionKey('session.ready_to_start');
     endSession('mode_switched', sessionSeconds, true);
-    setScale(0);
+    settleOrb(0);
     audio.stopDrone();
     audio.stopPinkNoise();
     audio.stopBinaural();
@@ -1696,7 +1706,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     phaseStartRef.current = frame.startMs;
     phaseRef.current = currentPhase;
     scaleRef.current = frame.scale;
-    setScale(frame.scale);
+    visualizerRef.current?.setFrame(
+      frame.scale,
+      typeof selectedDuration === 'number' ? clock.progress : null,
+    );
 
     if (frame.changed) {
       setPhase(currentPhase);
@@ -1720,7 +1733,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     lastPhaseDurationRef.current = frame.durationMs;
 
     requestRef.current = requestAnimationFrame(animate);
-  }, [activeMode, announcePhase, getAudioService, isRunning, playPhaseCue, setInstructionKey, speedMultiplier, syncSessionClock]);
+  }, [activeMode, announcePhase, getAudioService, isRunning, playPhaseCue, selectedDuration, setInstructionKey, speedMultiplier, syncSessionClock]);
 
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode || protocolCompletionHandledRef.current) return;
@@ -1760,8 +1773,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       setIsRunning(false);
       setSessionProgress(0);
       setInstructionKey('protocol.complete');
-      scaleRef.current = 0.5;
-      setScale(0.5);
+      settleOrb(0.5);
       audio.stopDrone();
       audio.stopBinaural();
     }
@@ -1784,19 +1796,19 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
           playPhaseCue(BreathingPhase.HoldOut);
           announcePhase(BreathingPhase.HoldOut);
           scaleRef.current = 0;
-          setScale(0);
+          visualizerRef.current?.setFrame(0, typeof selectedDuration === 'number' ? sessionProgressRef.current : null);
         } else {
           next.currentBreathIndex = breathIndex + 1;
 
           if (withinBreathTime < inhaleDur) {
             const progress = withinBreathTime / inhaleDur;
             scaleRef.current = progress;
-            setScale(progress);
+            visualizerRef.current?.setFrame(progress, typeof selectedDuration === 'number' ? sessionProgressRef.current : null);
           } else {
             const progress = (withinBreathTime - inhaleDur) / exhaleDur;
             const nextScale = 1 - progress;
             scaleRef.current = nextScale;
-            setScale(nextScale);
+            visualizerRef.current?.setFrame(nextScale, typeof selectedDuration === 'number' ? sessionProgressRef.current : null);
           }
         }
       }
@@ -1819,7 +1831,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       else if (prev.phase === ProtocolPhase.RecoveryInhale) {
         const progress = Math.min(timeSincePhaseStart / recoveryInhaleDur, 1);
         scaleRef.current = progress;
-        setScale(progress);
+        visualizerRef.current?.setFrame(progress, typeof selectedDuration === 'number' ? sessionProgressRef.current : null);
 
         if (timeSincePhaseStart >= recoveryInhaleDur) {
           next.phase = ProtocolPhase.RecoveryHold;
@@ -1831,7 +1843,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       }
       else if (prev.phase === ProtocolPhase.RecoveryHold) {
         scaleRef.current = 1;
-        setScale(1);
+        visualizerRef.current?.setFrame(1, typeof selectedDuration === 'number' ? sessionProgressRef.current : null);
         const holdProgress = timeSincePhaseStart / recoveryHoldDur;
 
         if (timeSincePhaseStart >= recoveryHoldDur) {
@@ -1841,8 +1853,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
             next.phase = ProtocolPhase.RoundComplete;
             protocolPhaseStartRef.current += recoveryHoldDur;
             setInstructionKey('protocol.round_complete', { round: prev.currentRound });
-            scaleRef.current = 0.5;
-            setScale(0.5);
+            settleOrb(0.5);
           } else {
             next.phase = ProtocolPhase.ProtocolComplete;
           }
@@ -1890,7 +1901,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     if (!protocolCompletionHandledRef.current) {
       requestRef.current = requestAnimationFrame(animateProtocol);
     }
-  }, [announcePhase, endSession, getAudioService, isProtocolMode, isRunning, phase, playPhaseCue, setInstructionKey, speedMultiplier, syncSessionClock]);
+  }, [announcePhase, endSession, getAudioService, isProtocolMode, isRunning, phase, playPhaseCue, selectedDuration, setInstructionKey, speedMultiplier, syncSessionClock, settleOrb]);
 
   const handleEndHold = useCallback(() => {
     if (!isProtocolMode || protocolState.phase !== ProtocolPhase.RetentionHold) return;
@@ -1954,12 +1965,12 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       // Native app shows its own summary card — suppress the webview overlay text.
       if (!isNativeApp) setInstructionKey('session.complete');
       endSession('completed', selectedDuration, true);
-      setScale(0);
+      settleOrb(0);
       audio.stopDrone();
       audio.stopPinkNoise();
       audio.stopBinaural();
     }
-  }, [selectedDuration, isRunning, isProtocolMode, sessionSeconds, getAudioService, setInstructionKey, endSession, isNativeApp]);
+  }, [selectedDuration, isRunning, isProtocolMode, sessionSeconds, getAudioService, setInstructionKey, endSession, isNativeApp, settleOrb]);
 
   useEffect(() => {
     if (!isRunning) {
@@ -2127,6 +2138,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   const visualizerNode = (
     <Visualizer
+      ref={visualizerRef}
       dragRef={orbBallRef}
       glowRef={glowRef}
       ringRef={ringLayerRef}

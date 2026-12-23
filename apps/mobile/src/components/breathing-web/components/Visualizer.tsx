@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pause } from '../icons';
 import { BreathingPhase } from '../types';
 import { createRuntimePhraseResolver } from '../runtime-phrases';
@@ -117,14 +117,20 @@ interface VisualizerProps {
   isNativeLaunch?: boolean;
 }
 
-const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress, reduceMotion = false, statusId, isNativeLaunch = false }) => {
+export interface VisualizerHandle {
+  setFrame(scale: number, sessionProgress: number | null): void;
+}
+
+const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress = null, reduceMotion = false, statusId, isNativeLaunch = false }, ref) => {
+  const orbButtonRef = useRef<HTMLButtonElement | null>(null);
+  const glowSpanRef = useRef<HTMLSpanElement | null>(null);
+  const dotSpanRef = useRef<HTMLSpanElement | null>(null);
+
   const { language, resolve } = useMemo(() => createRuntimePhraseResolver(locale), [locale]);
   const japanese = language === 'ja';
   const isCjkLabel = japanese || CJK_RE.test(label);
   const pauseText = resolve('ui.tap_to_pause').text;
   const isCjkPause = japanese || CJK_RE.test(pauseText);
-  const blobScale = 0.6 + scale * 0.4;
-  const glowScale = 0.65 + scale * 0.5;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const labelRef = useRef<HTMLHeadingElement | null>(null);
@@ -132,6 +138,46 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
   const pauseRef = useRef<HTMLDivElement | null>(null);
 
   const [orbWidth, setOrbWidth] = useState(256);
+  const orbWidthRef = useRef(256);
+  const liveScaleRef = useRef(scale);
+  const liveSessionProgressRef = useRef(sessionProgress);
+
+  const applyFrame = useCallback((nextScale: number, nextSessionProgress: number | null, widthPx: number) => {
+    const bs = 0.6 + nextScale * 0.4;
+    const gs = 0.65 + nextScale * 0.5;
+    if (orbButtonRef.current) {
+      orbButtonRef.current.style.transform = `scale(${bs})`;
+    }
+    if (glowSpanRef.current) {
+      glowSpanRef.current.style.transform = `scale(${gs})`;
+    }
+    if (dotSpanRef.current) {
+      const showDot = nextSessionProgress != null;
+      const half = widthPx * 0.5;
+      const dotAngle = (nextSessionProgress ?? 0) * 2 * Math.PI;
+      dotSpanRef.current.style.transform = `translate3d(${half * Math.sin(dotAngle)}px, ${-half * Math.cos(dotAngle)}px, 0)`;
+      dotSpanRef.current.style.opacity = showDot ? '0.7' : '0';
+    }
+  }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    orbWidthRef.current = orbWidth;
+    applyFrame(liveScaleRef.current, liveSessionProgressRef.current, orbWidth);
+  }, [applyFrame, orbWidth]);
+
+  useIsomorphicLayoutEffect(() => {
+    liveScaleRef.current = scale;
+    liveSessionProgressRef.current = sessionProgress;
+    applyFrame(scale, sessionProgress, orbWidthRef.current);
+  }, [applyFrame, scale, sessionProgress]);
+
+  useImperativeHandle(ref, () => ({
+    setFrame(nextScale: number, nextSessionProgress: number | null) {
+      liveScaleRef.current = nextScale;
+      liveSessionProgressRef.current = nextSessionProgress;
+      applyFrame(nextScale, nextSessionProgress, orbWidthRef.current);
+    },
+  }), [applyFrame]);
   const [labelFontSize, setLabelFontSize] = useState(() =>
     estimateOrbFontSize(label, 256, 0.086, 10, 0.46, isCjkLabel),
   );
@@ -232,22 +278,23 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
     [color]
   );
 
-  const orbTransformStyle = {
-    transform: `scale(${blobScale})`,
-    animation: reduceMotion ? 'none' : 'morph 16s ease-in-out infinite, hue-rotate 20s linear infinite'
-  };
+  const orbTransformStyle = useMemo(
+    () => ({
+      animation: reduceMotion ? 'none' : 'morph 16s ease-in-out infinite, hue-rotate 20s linear infinite',
+    }),
+    [reduceMotion],
+  );
 
   const glowStyle = useMemo(
     () => ({
       backgroundColor: color,
       filter: 'blur(50px)',
-      transform: `scale(${glowScale})`,
       width: '180%',
       height: '180%',
       borderRadius: '50%',
-      willChange: 'transform'
+      willChange: 'transform',
     }),
-    [color, glowScale]
+    [color],
   );
 
   const ringStyle = useMemo(
@@ -255,23 +302,22 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
       borderColor: `${color}55`,
       transform: 'scale(1.08)',
     }),
-    [color]
+    [color],
   );
 
-  const showDot = sessionProgress != null;
-  const dotAngle = (sessionProgress ?? 0) * 2 * Math.PI;
   const dotStyle = useMemo(
     () => ({
-      left: `calc(50% + ${50 * Math.sin(dotAngle)}% - 3px)`,
-      top: `calc(50% - ${50 * Math.cos(dotAngle)}% - 3px)`,
+      left: '50%',
+      top: '50%',
+      marginLeft: '-3px',
+      marginTop: '-3px',
       width: '6px',
       height: '6px',
       backgroundColor: color,
       boxShadow: `0 0 7px ${color}, 0 0 16px ${color}44`,
-      opacity: showDot ? 0.7 : 0,
       transition: 'opacity 300ms',
     }),
-    [color, dotAngle, showDot],
+    [color],
   );
 
   return (
@@ -295,7 +341,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
           >
             {/* Session-progress dot — travels clockwise along the ring border.
                 Hidden for open-ended (no-duration) sessions. */}
-            <span data-session-dot aria-hidden className="absolute rounded-full will-change-[left,top]" style={dotStyle} />
+            <span ref={dotSpanRef} data-session-dot aria-hidden className="absolute rounded-full will-change-transform" style={dotStyle} />
           </div>
         </div>
       </div>
@@ -322,7 +368,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
             aria-hidden
             style={{ opacity: 0.32 }}
           >
-            <span className="block rounded-full" style={glowStyle} />
+            <span ref={glowSpanRef} className="block rounded-full" style={glowStyle} />
           </div>
         </div>
 
@@ -331,6 +377,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
           className="pointer-events-none absolute inset-0 z-20"
         >
           <button
+            ref={orbButtonRef}
             type="button"
             onClick={onClick}
             className="pointer-events-auto absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
@@ -427,6 +474,8 @@ const Visualizer: React.FC<VisualizerProps> = ({ scale, color, label, locale, in
       </div>
     </div>
   );
-};
+});
+
+Visualizer.displayName = 'Visualizer';
 
 export default Visualizer;

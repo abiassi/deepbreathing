@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { BreathingPhase } from '../types';
 
@@ -93,9 +93,13 @@ export interface VisualizerProps {
   tuning?: VisualizerTuning;
 }
 
+export interface VisualizerHandle {
+  setFrame(scale: number, progress: number): void;
+}
+
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
-const Visualizer: React.FC<VisualizerProps> = ({
+const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({
   progress,
   scale,
   color,
@@ -105,9 +109,26 @@ const Visualizer: React.FC<VisualizerProps> = ({
   onClick,
   interactionLabel,
   tuning,
-}) => {
-  const normalizedScale = clamp01(scale);
-  const clampedProgress = clamp01(progress);
+}, ref) => {
+  const orbRef = useRef<HTMLButtonElement | null>(null);
+  const glowRef = useRef<HTMLSpanElement | null>(null);
+  const dotRef = useRef<HTMLSpanElement | null>(null);
+
+  const lastPropScaleRef = useRef(scale);
+  const lastPropProgressRef = useRef(progress);
+  const liveScaleRef = useRef(scale);
+  const liveProgressRef = useRef(progress);
+  if (scale !== lastPropScaleRef.current) {
+    lastPropScaleRef.current = scale;
+    liveScaleRef.current = scale;
+  }
+  if (progress !== lastPropProgressRef.current) {
+    lastPropProgressRef.current = progress;
+    liveProgressRef.current = progress;
+  }
+
+  const normalizedScale = clamp01(liveScaleRef.current);
+  const clampedProgress = clamp01(liveProgressRef.current);
   const minScale = tuning?.minScale ?? 0.6;
   const maxScale = tuning?.maxScale ?? 1;
   const accentColor = tuning?.accentColor ?? color;
@@ -126,6 +147,43 @@ const Visualizer: React.FC<VisualizerProps> = ({
   const instructionsRef = useRef<HTMLParagraphElement | null>(null);
 
   const [orbWidth, setOrbWidth] = useState(256);
+  const orbWidthRef = useRef(256);
+  orbWidthRef.current = orbWidth;
+  const isRunningRef = useRef(isRunning);
+  isRunningRef.current = isRunning;
+  const minScaleRef = useRef(minScale);
+  minScaleRef.current = minScale;
+  const maxScaleRef = useRef(maxScale);
+  maxScaleRef.current = maxScale;
+
+  useImperativeHandle(ref, () => ({
+    setFrame(nextScale: number, nextProgress: number) {
+      const ns = clamp01(nextScale);
+      const np = clamp01(nextProgress);
+      liveScaleRef.current = ns;
+      liveProgressRef.current = np;
+      const bs = minScaleRef.current + ns * (maxScaleRef.current - minScaleRef.current);
+      const gs = 0.65 + ns * 0.5;
+      if (orbRef.current) {
+        orbRef.current.style.transform = `scale(${bs})`;
+      }
+      if (glowRef.current) {
+        glowRef.current.style.transform = `scale(${gs})`;
+      }
+      if (dotRef.current) {
+        const half = orbWidthRef.current * 0.5;
+        const angle = np * 2 * Math.PI;
+        const tx = half * Math.sin(angle);
+        const ty = -half * Math.cos(angle);
+        dotRef.current.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        dotRef.current.style.opacity = isRunningRef.current && np > 0 ? '0.75' : '0';
+      }
+    },
+  }), []);
+  // setFrame may have shown the dot since the last render, which React would not notice when hiding it.
+  useIsomorphicLayoutEffect(() => {
+    if (dotRef.current) dotRef.current.style.opacity = isRunning && liveProgressRef.current > 0 ? '0.75' : '0';
+  }, [isRunning]);
   const [labelFontSize, setLabelFontSize] = useState(() =>
     estimateOrbFontSize(label, 256, 0.088, 10, 0.48, isCjkLabel),
   );
@@ -244,10 +302,14 @@ const Visualizer: React.FC<VisualizerProps> = ({
 
   const showDot = isRunning && clampedProgress > 0;
   const dotAngle = clampedProgress * 2 * Math.PI;
+  const dotHalf = orbWidth * 0.5;
   const dotStyle = useMemo(
     () => ({
-      left: `calc(50% + ${50 * Math.sin(dotAngle)}% - 3px)`,
-      top: `calc(50% - ${50 * Math.cos(dotAngle)}% - 3px)`,
+      left: '50%',
+      top: '50%',
+      marginLeft: '-3px',
+      marginTop: '-3px',
+      transform: `translate3d(${dotHalf * Math.sin(dotAngle)}px, ${-dotHalf * Math.cos(dotAngle)}px, 0)`,
       width: '6px',
       height: '6px',
       backgroundColor: accentColor,
@@ -256,7 +318,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
       transition:
         'opacity 300ms ease, background-color 450ms var(--dock-ease-out, cubic-bezier(0.23, 1, 0.32, 1)), box-shadow 450ms var(--dock-ease-out, cubic-bezier(0.23, 1, 0.32, 1))',
     }),
-    [accentColor, dotAngle, showDot]
+    [accentColor, dotAngle, dotHalf, showDot]
   );
 
   const rootStyle = tuning?.hueShiftDegrees === undefined
@@ -270,7 +332,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
       style={rootStyle}
     >
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <span className="visualizer-glow-wash block shrink-0 rounded-full" aria-hidden style={glowStyle} />
+        <span ref={glowRef} className="visualizer-glow-wash block shrink-0 rounded-full" aria-hidden style={glowStyle} />
       </div>
 
       <div
@@ -283,14 +345,16 @@ const Visualizer: React.FC<VisualizerProps> = ({
           style={ringBorderStyle}
         />
         <span
+          ref={dotRef}
           data-session-dot
           aria-hidden
-          className="absolute rounded-full will-change-[left,top]"
+          className="absolute rounded-full will-change-transform"
           style={dotStyle}
         />
       </div>
 
       <button
+        ref={orbRef}
         onClick={onClick}
         className="visualizer-orb-wash group absolute z-20 flex h-full w-full cursor-pointer items-center justify-center rounded-full outline-none hover:brightness-110 animate-blob animate-hue"
         style={{ ...orbStyle, ...orbTransformStyle }}
@@ -357,6 +421,8 @@ const Visualizer: React.FC<VisualizerProps> = ({
       </div>
     </div>
   );
-};
+});
+
+Visualizer.displayName = 'Visualizer';
 
 export default Visualizer;
