@@ -80,6 +80,7 @@ final class BreathingCanvasView: ExpoView {
   private var renderer: MoteRenderer?
   private var link: CADisplayLink?
   private let observer = TouchObserver()
+  private let deviceSway = DeviceSway()
 
   private var orbCenter = CGPoint.zero
   private var orbSize = 0.0
@@ -204,6 +205,7 @@ final class BreathingCanvasView: ExpoView {
     super.didMoveToWindow()
     link?.invalidate()
     link = nil
+    updateDeviceSway()
     guard window != nil else { return }
     let link = CADisplayLink(target: DisplayLinkProxy(self), selector: #selector(DisplayLinkProxy.tick))
     link.add(to: .main, forMode: .common)
@@ -212,12 +214,20 @@ final class BreathingCanvasView: ExpoView {
   }
 
   /// Metal work is not allowed in the background.
-  @objc private func suspend() { link?.isPaused = true }
+  @objc private func suspend() {
+    link?.isPaused = true
+    deviceSway.run(false)
+  }
   @objc private func resumeDrawing() {
     lastTarget = nil
     wake()
     // The app still counts as in the background during this notification.
     link?.isPaused = false
+    updateDeviceSway(inBackground: false)
+  }
+
+  private func updateDeviceSway(inBackground: Bool = UIApplication.shared.applicationState == .background) {
+    deviceSway.run(window != nil && !reduceMotion && !inBackground)
   }
 
   private func wake() {
@@ -273,6 +283,7 @@ final class BreathingCanvasView: ExpoView {
 
   func propsDidChange() {
     paint()
+    updateDeviceSway()
     wake()
   }
 
@@ -593,7 +604,7 @@ final class BreathingCanvasView: ExpoView {
         resting: phase == .idle, dt: dt, field: field, pointer: pointer,
         orb: OrbMotion(x: ballCenter.x, y: ballCenter.y, vx: orbMotion.vx, vy: orbMotion.vy),
         body: orbSize / 2 * bodyScale, carried: hypot(orbMotion.x, orbMotion.y),
-        rippleAge: rippleStart.map { max(0, now - $0) })
+        rippleAge: rippleStart.map { max(0, now - $0) }, sway: deviceSway.read())
     }
 
     let fade = launchFade(dt, wallMs)

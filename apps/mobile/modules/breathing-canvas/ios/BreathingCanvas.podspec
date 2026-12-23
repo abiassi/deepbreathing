@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.platforms      = { :ios => '16.4' }
   s.source         = { git: '' }
   s.static_framework = true
-  s.frameworks     = 'Metal', 'QuartzCore'
+  s.frameworks     = 'CoreMotion', 'Metal', 'QuartzCore'
   s.dependency 'ExpoModulesCore'
   s.source_files   = '**/*.swift'
   # The particle step is far over budget at -Onone, so debug builds optimise it too.
