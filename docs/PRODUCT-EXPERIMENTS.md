@@ -88,6 +88,9 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - iOS renders background, particles, glow, orb, ring and progress dot in a local Swift module (`apps/mobile/modules/breathing-canvas`), driven by the display refresh. JavaScript hears about phase changes only.
 - Labels, duration chips, pace bar and settings are React Native views that follow the web layout.
 - Pacing and particle physics are ports of `packages/domain`. Android and web keep the DOM version.
+- After the first device check on 2026-12-23, iOS and the Android web view draw one particle field from launch to finish, as the web app does. Before, 46 waiting particles crossfaded into about 1,400 breathing ones on Play and were scattered again on pause.
+- While waiting, those particles float by about 5 pt and give way to touch, then return. The web app's stay still while waiting, except in Ujjayi. The float fades out as a session starts.
+- On iOS, the orb eases back to rest in about half a second after a pause or finish, and a quick resume continues from its current size. The play triangle clears before the label arrives.
 - Small differences from the web view version: the Wim Hof round label clears the Dynamic Island, Wim Hof ends with the orb at rest, its End Hold button no longer pushes the orb up, its recovery breath shows "Deep breath in" instead of the stopped timer, resuming keeps the exact elapsed time instead of rounding down to a second, Japanese labels no longer break inside an ellipsis, the language picker is a native menu, and particles stay sharp under the status bar, where iOS blurred the web view's edge.
 
 **Success criteria (set before release):**

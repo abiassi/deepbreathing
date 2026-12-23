@@ -36,7 +36,6 @@ export type BreathingCanvasProps = ViewProps & {
   reduceMotion: boolean;
   mode: string;
   recipe: BreathRecipe;
-  speed: number;
   orb: { x: number; y: number; size: number } | null;
   timeline: CanvasTimeline | null;
   progress: { value: number; startMs?: number; durationMs: number } | null;

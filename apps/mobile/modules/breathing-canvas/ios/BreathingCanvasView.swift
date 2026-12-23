@@ -36,7 +36,6 @@ final class BreathingCanvasView: ExpoView {
   var reduceMotion = false
   var mode = ""
   var forces = BreathForces()
-  var speed = 1.0
   var progress: ProgressRecord?
   var launch = LaunchRecord()
 
@@ -56,6 +55,14 @@ final class BreathingCanvasView: ExpoView {
   private static let haloOpacity = (base: 0.32, peak: 0.45)
   private static let moteOpacity = 0.7
   private static let idleSeconds = 4.0
+  /// Critically damped, per second. The orb is back at rest about half a second after a stop.
+  private static let settleRate = 9.0
+  /// Seconds for motes to finish fading in when a touch cuts the launch short.
+  private static let launchLiftSeconds = 0.35
+  // The triangle clears before the label arrives, and waits for the label to go before it returns.
+  // The label's half of this is in breathing-native/OrbLabel.tsx.
+  private static let playExit = 0.2
+  private static let playReturn = (delay: 0.12, duration: 0.4)
 
   // React Native owns the view's own background and clears it on updates.
   private let backdrop = CALayer()
@@ -84,15 +91,20 @@ final class BreathingCanvasView: ExpoView {
   private var timeline: BreathTimeline?
   private var deadlineSent = false
   private var phase = BreathPhase.idle
+  /// Orb fullness on screen, and how fast it is changing per second.
   private var scale = 0.0
+  private var scaleVelocity = 0.0
+  /// How far the orb was from the schedule when it joined it. It fades out over that first segment.
+  private var carry = 0.0
+  private var joining = false
   private var dotAngle = 0.0
   private var dotOpacity = 0.0
 
   private var field: BreathField?
-  private var idle: IdleField?
-  private var sessionMix = 0.0
+  private var resting: RestingMotion?
+  private var launchLift = 0.0
+  private var motesShown = false
   private var moteColor: Rgb?
-  private var motesPaused = false
   private var lastActivity = CACurrentMediaTime()
 
   private var pointer = Pointer()
@@ -113,9 +125,11 @@ final class BreathingCanvasView: ExpoView {
   private var rippleStart: Double?
 
   private var playShown = 1.0
+  private var playWait = 0.0
   private var lastTarget: Double?
   private var readyTicks = 0
-  private var stats = FrameStats()
+  private var breathingStats = FrameStats(label: "breathing")
+  private var waitingStats = FrameStats(label: "waiting")
 
   required init(appContext: AppContext? = nil) {
     super.init(appContext: appContext)
@@ -207,7 +221,6 @@ final class BreathingCanvasView: ExpoView {
 
   private func wake() {
     lastActivity = CACurrentMediaTime()
-    motesPaused = false
     if UIApplication.shared.applicationState != .background { link?.isPaused = false }
   }
 
@@ -227,11 +240,10 @@ final class BreathingCanvasView: ExpoView {
     renderer?.layer.frame = bounds
     CATransaction.commit()
     let field = BreathField(width: width, height: height, seed: Self.seed)
-    let idle = IdleField(width: width, height: height, reducedMotion: reduceMotion, seed: Self.seed)
     self.field = field
-    self.idle = idle
+    resting = RestingMotion(count: field.count, seed: Self.seed)
     let pixels = window?.screen.scale ?? traitCollection.displayScale
-    renderer?.resize(to: bounds.size, scale: max(1, pixels), capacity: field.count + idle.count)
+    renderer?.resize(to: bounds.size, scale: max(1, pixels), capacity: field.count)
     wake()
   }
 
@@ -250,7 +262,11 @@ final class BreathingCanvasView: ExpoView {
   func setTimeline(_ record: TimelineRecord?) {
     // An unrelated render can deliver the same schedule again. It must not rewind.
     guard record?.id != timeline?.id else { return }
-    timeline = record.flatMap(BreathTimeline.init)
+    let next = record.flatMap(BreathTimeline.init)
+    // A resume can catch the orb still settling. It breathes on from there.
+    joining = timeline == nil || carry != 0
+    if next == nil, timeline != nil { playWait = Self.playReturn.delay }
+    timeline = next
     deadlineSent = false
   }
 
@@ -368,7 +384,7 @@ final class BreathingCanvasView: ExpoView {
     guard orbSize > 0, layoutSize.width > 0 else { return }
     let wallMs = Date().timeIntervalSince1970 * 1000 + (target - began) * 1000
 
-    advanceSession(wallMs)
+    advanceSession(wallMs, dt)
     stepSprings(dt, target)
 
     CATransaction.begin()
@@ -376,17 +392,20 @@ final class BreathingCanvasView: ExpoView {
     layoutOrb(target, wallMs, dt)
     CATransaction.commit()
 
-    if !motesPaused { drawMotes(dt, target, wallMs) }
+    drawMotes(dt, target, wallMs)
     announceReady()
     setPace(link, target, wallMs)
-    if let lastTarget { stats.record(work: CACurrentMediaTime() - began, interval: target - lastTarget, busy: timeline != nil) }
+    if let lastTarget {
+      let work = CACurrentMediaTime() - began, interval = target - lastTarget
+      if timeline != nil { breathingStats.record(work: work, interval: interval) } else { waitingStats.record(work: work, interval: interval) }
+    }
     lastTarget = target
   }
 
-  private func advanceSession(_ wallMs: Double) {
+  private func advanceSession(_ wallMs: Double, _ dt: Double) {
     guard timeline != nil else {
       phase = .idle
-      scale = 0
+      settleScale(dt)
       return
     }
     if let deadline = timeline?.deadlineMs, wallMs >= deadline {
@@ -399,10 +418,33 @@ final class BreathingCanvasView: ExpoView {
     }
     guard let position = timeline?.advance(to: wallMs), let timeline else { return }
     phase = position.phase
-    scale = position.scale
+    if phase == .idle { settleScale(dt) } else { followScale(position, dt) }
     if position.changed {
       onSegment(["id": timeline.id, "index": timeline.isQuiet ? -1 : timeline.index, "startMs": timeline.startMs])
     }
+  }
+
+  /// Eases the orb to its resting size from wherever a stop caught it.
+  private func settleScale(_ dt: Double) {
+    carry = 0
+    guard scale != 0 else { return }
+    let pull = scaleVelocity + Self.settleRate * scale, keep = exp(-Self.settleRate * dt)
+    scale = max(0, (scale + pull * dt) * keep)
+    scaleVelocity = (scaleVelocity - Self.settleRate * pull * dt) * keep
+    if scale < 0.0005 { (scale, scaleVelocity) = (0, 0) }
+  }
+
+  private func followScale(_ position: BreathTimeline.Position, _ dt: Double) {
+    let left = 1 - position.progress
+    if joining {
+      joining = false
+      carry = scale > 0 && left > 0.01 ? (scale - position.scale) / left : 0
+    } else if position.changed {
+      carry = 0
+    }
+    let next = position.scale + carry * left
+    if dt > 0 { scaleVelocity = (next - scale) / dt }
+    scale = next
   }
 
   private func stepSprings(_ dt: Double, _ now: Double) {
@@ -504,10 +546,14 @@ final class BreathingCanvasView: ExpoView {
     orbLayer.opacity = Float(entrance("body", wallMs).opacity)
     orbLayer.setAffineTransform(CGAffineTransform(scaleX: body, y: body))
 
-    // The triangle takes half a second to leave when a session starts, and to come back.
-    playShown = clamp(playShown + (timeline == nil ? dt : -dt) / 0.5, 0, 1)
-    let shown = timeline == nil
-      ? TimingCurve.standard.value(at: playShown) : 1 - TimingCurve.standard.value(at: 1 - playShown)
+    if timeline != nil {
+      playShown = max(0, playShown - dt / Self.playExit)
+    } else if playWait > 0 {
+      playWait -= dt
+    } else {
+      playShown = min(1, playShown + dt / Self.playReturn.duration)
+    }
+    let shown = playShown * playShown * (3 - 2 * playShown)
     play.opacity = Float(0.9 * shown * entrance("play", wallMs).opacity)
     play.setAffineTransform(CGAffineTransform(scaleX: 0.5 + 0.5 * shown, y: 0.5 + 0.5 * shown))
   }
@@ -523,64 +569,48 @@ final class BreathingCanvasView: ExpoView {
     dot.position = CGPoint(x: radius + radius * sin(dotAngle), y: radius - radius * cos(dotAngle))
   }
 
+  /// One field from launch to finish. A session only changes the forces on the motes already there.
   private func drawMotes(_ dt: Double, _ now: Double, _ wallMs: Double) {
-    guard let renderer, renderer.isReady, let field, let idle else { return }
-    let width = Double(layoutSize.width), height = Double(layoutSize.height)
-    let breathing = phase != .idle
-    let step = reduceMotion ? 1 : dt / 0.8
-    let wasResting = sessionMix == 0
-    sessionMix = clamp(sessionMix + (breathing ? step : -step), 0, 1)
-    if breathing { restingMotesStale = true } else if restingMotesStale {
-      restingMotesStale = false
-      idle.scatter(width: width, height: height)
-    }
-
+    guard let renderer, renderer.isReady, let field, let resting else { return }
     var shown = moteColor ?? themeColor
     shown = reduceMotion ? themeColor : shown.mixed(with: themeColor, 1 - exp(-dt * 9))
     moteColor = shown
 
-    var light = 0.0
-    if !wasResting || breathing {
-      light = field.advance(
-        .init(
-          width: width, height: height, centerX: orbCenter.x, centerY: orbCenter.y,
-          // The guide ring sits 8% outside the orb.
-          radius: orbSize / 2 * 1.08, phase: phase, volume: scale, dt: dt, reducedMotion: reduceMotion),
-        forces: forces, mode: mode)
-    }
-    if sessionMix < 1 {
-      var rippleAge = rippleStart.map { now - $0 }
-      if let age = rippleAge, age >= IdleField.rippleLife {
-        rippleStart = nil
-        rippleAge = nil
-      }
-      let orb = OrbMotion(x: ballCenter.x, y: ballCenter.y, vx: orbMotion.vx, vy: orbMotion.vy)
-      idle.step(
-        phase: phase, speed: speed, dt: dt, width: width, height: height, centerX: width / 2, centerY: orbCenter.y,
-        pointer: pointer, orb: orb, rippleAge: rippleAge,
-        launch: LaunchFade(
-          elapsedMs: launch.t0.map { wallMs - $0 }, settled: launch.settled, baseDelayMs: launch.moteDelayMs,
-          jitterMs: launch.moteJitterMs, durationMs: launch.moteDurationMs),
-        reducedMotion: reduceMotion)
+    let light = field.advance(
+      .init(
+        width: Double(layoutSize.width), height: Double(layoutSize.height), centerX: orbCenter.x, centerY: orbCenter.y,
+        // The guide ring sits 8% outside the orb.
+        radius: orbSize / 2 * 1.08, phase: phase, volume: scale, dt: dt, reducedMotion: reduceMotion),
+      forces: forces, mode: mode)
+
+    if let start = rippleStart, now - start >= RestingMotion.rippleLife { rippleStart = nil }
+    if !reduceMotion {
+      resting.step(
+        resting: phase == .idle, dt: dt, field: field, pointer: pointer,
+        orb: OrbMotion(x: ballCenter.x, y: ballCenter.y, vx: orbMotion.vx, vy: orbMotion.vy),
+        rippleAge: rippleStart.map { max(0, now - $0) })
     }
 
-    let mix = sessionMix
+    let fade = launchFade(dt, wallMs)
     renderer.draw(
-      size: layoutSize, breathColor: shown.mixed(with: Rgb(1, 1, 1), dark ? darkLift : 0).simd, idleColor: shown.simd
+      size: layoutSize, color: shown.mixed(with: Rgb(1, 1, 1), dark ? darkLift : 0).simd, count: field.count
     ) { motes in
-      var breath = 0, resting = 0
-      if mix > 0 {
-        field.write(to: motes, alpha: Float(light * mix))
-        breath = field.count
-      }
-      if mix < 1 {
-        idle.write(to: motes + breath, opacity: 1 - mix)
-        resting = idle.count
-      }
-      return (breath, resting)
+      field.write(to: motes, alpha: Float(light))
+      resting.apply(to: motes, fade: fade, still: reduceMotion)
     }
   }
-  private var restingMotesStale = false
+
+  /// Nil once every mote is fully in.
+  private func launchFade(_ dt: Double, _ wallMs: Double) -> LaunchFade? {
+    guard !motesShown else { return nil }
+    if launch.settled { launchLift = min(1, launchLift + dt / Self.launchLiftSeconds) }
+    let elapsed = launch.t0.map { wallMs - $0 }
+    motesShown = launchLift >= 1
+      || (elapsed ?? 0) > launch.moteDelayMs + launch.moteJitterMs + launch.moteDurationMs
+    return motesShown ? nil : LaunchFade(
+      elapsedMs: elapsed, delayMs: launch.moteDelayMs, jitterMs: launch.moteJitterMs,
+      durationMs: launch.moteDurationMs, lift: launchLift)
+  }
 
   /// Tells JavaScript the first frame is on screen, one refresh after it was drawn.
   private func announceReady() {
@@ -589,24 +619,22 @@ final class BreathingCanvasView: ExpoView {
     if readyTicks == 2 { onReady() }
   }
 
-  /// Full refresh rate while something is being breathed, dragged or launched. The slow morph
-  /// needs less, and a still screen needs nothing.
+  /// Full refresh rate while something is being breathed, dragged or launched. The slow float
+  /// between sessions needs less, and with reduced motion a waiting screen needs nothing.
   private func setPace(_ link: CADisplayLink, _ now: Double, _ wallMs: Double) {
-    let launching = !launchFinished(wallMs)
-    let moving = timeline != nil || springing || haloMoving || ringOffset != ringTarget || pointer.active
-      || sessionMix > 0 || launching || (idle?.isFading ?? false)
+    let moving = timeline != nil || scale != 0 || playShown < 1 || springing || haloMoving || ringOffset != ringTarget
+      || pointer.active || !launchFinished(wallMs) || !motesShown || (!reduceMotion && resting?.isSettling ?? false)
     if moving { lastActivity = now }
-    let resting = now - lastActivity > Self.idleSeconds
-    motesPaused = resting
-    if resting, reduceMotion {
+    let waiting = now - lastActivity > Self.idleSeconds
+    if waiting, reduceMotion {
       link.isPaused = true
       lastTarget = nil
       return
     }
     let screen = Float(window?.screen.maximumFramesPerSecond ?? 60)
-    let top = resting ? min(60, screen) : screen
+    let top = waiting ? min(60, screen) : screen
     if link.preferredFrameRateRange.preferred != top {
-      link.preferredFrameRateRange = CAFrameRateRange(minimum: min(top, resting ? 30 : 80), maximum: top, preferred: top)
+      link.preferredFrameRateRange = CAFrameRateRange(minimum: min(top, waiting ? 30 : 80), maximum: top, preferred: top)
     }
   }
 }
@@ -614,19 +642,22 @@ final class BreathingCanvasView: ExpoView {
 /// Frame timings, printed when the `breathingFrameStats` default is on.
 private struct FrameStats {
   private static let enabled = UserDefaults.standard.bool(forKey: "breathingFrameStats")
+  let label: String
   private var work: [Double] = []
   private var intervals: [Double] = []
 
-  mutating func record(work seconds: Double, interval: Double, busy: Bool) {
-    guard Self.enabled, busy else { return }
+  init(label: String) { self.label = label }
+
+  mutating func record(work seconds: Double, interval: Double) {
+    guard Self.enabled else { return }
     work.append(seconds * 1000)
     intervals.append(interval * 1000)
     guard work.count == 600 else { return }
     work.sort()
     intervals.sort()
     NSLog(
-      "[BreathingCanvas] 600 frames: work p50 %.2f p95 %.2f p99 %.2f max %.2f ms, interval p50 %.2f p95 %.2f max %.2f ms",
-      work[300], work[570], work[594], work[599], intervals[300], intervals[570], intervals[599])
+      "[BreathingCanvas] 600 %@ frames: work p50 %.2f p95 %.2f p99 %.2f max %.2f ms, interval p50 %.2f p95 %.2f max %.2f ms",
+      label, work[300], work[570], work[594], work[599], intervals[300], intervals[570], intervals[599])
     work.removeAll(keepingCapacity: true)
     intervals.removeAll(keepingCapacity: true)
   }

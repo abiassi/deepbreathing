@@ -72,12 +72,21 @@ export interface BreathSimFrame {
   /** Orb fullness, 0 to 1. */
   volume: number;
   dt: number;
-  /** Fades the whole field, 0 to 1. */
-  opacity?: number;
   reducedMotion?: boolean;
 }
 
+/** The live state of every mote. Read only: the simulation owns it. */
+export interface BreathMotes {
+  readonly count: number;
+  readonly x: Readonly<ArrayLike<number>>;
+  readonly y: Readonly<ArrayLike<number>>;
+  readonly radius: Readonly<ArrayLike<number>>;
+}
+
 export interface BreathSim {
+  readonly motes: BreathMotes;
+  /** Moves the motes on by one frame without drawing, and returns the opacity they all share. */
+  advance(params: Omit<BreathSimFrame, 'color'>): number;
   frame(ctx: CanvasRenderingContext2D, params: BreathSimFrame): void;
 }
 
@@ -345,7 +354,7 @@ export function createBreathSim(width: number, height: number): BreathSim {
     strength = 0.85 + 0.35 * Math.random();
   };
 
-  const step = (p: BreathSimFrame, surface: number, recipe: BreathRecipe) => {
+  const step = (p: Omit<BreathSimFrame, 'color'>, surface: number, recipe: BreathRecipe) => {
     const { width: w, height: h, centerX: cx, centerY: cy, radius: R, dt, phase } = p;
     const facing = () => recipe.sided ? (side > 0 ? 0 : Math.PI) : (w < h ? Math.PI / 2 : -Math.PI / 7) + 0.4 * Math.sin(plume);
     if (phase !== lastPhase) {
@@ -568,32 +577,33 @@ export function createBreathSim(width: number, height: number): BreathSim {
     }
   };
 
-  const render = (ctx: CanvasRenderingContext2D, color: string, still: boolean, opacity: number) => {
-    // The breath brightens or dims the whole field together, never single motes.
-    const light = OPACITY * (still ? 0.95 : 1 + 0.1 * sip - 0.12 * rest);
-    ctx.fillStyle = color;
-    ctx.globalAlpha = light * opacity;
-    ctx.beginPath();
-    for (let i = 0; i < count; i++) {
-      const radius = dotRadius[i];
-      ctx.moveTo(x[i] + radius, y[i]);
-      ctx.arc(x[i], y[i], radius, 0, TAU);
+  const advance = (params: Omit<BreathSimFrame, 'color'>) => {
+    const surface = params.radius / 1.08 * (0.6 + 0.4 * clamp(params.volume, 0, 1));
+    if (!started) {
+      for (let i = 0; i < count; i++) {
+        scatter(i, params.width, params.height, params.centerX, params.centerY, params.radius * 0.7);
+      }
+      started = true;
     }
-    ctx.fill();
-    ctx.globalAlpha = 1;
+    if (!params.reducedMotion) step(params, surface, BREATH_RECIPES[params.mode]);
+    // The breath brightens or dims the whole field together, never single motes.
+    return OPACITY * (params.reducedMotion ? 0.95 : 1 + 0.1 * sip - 0.12 * rest);
   };
 
   return {
+    motes: { count, x, y, radius: dotRadius },
+    advance,
     frame(ctx, params) {
-      const surface = params.radius / 1.08 * (0.6 + 0.4 * clamp(params.volume, 0, 1));
-      if (!started) {
-        for (let i = 0; i < count; i++) {
-          scatter(i, params.width, params.height, params.centerX, params.centerY, params.radius * 0.7);
-        }
-        started = true;
+      ctx.globalAlpha = advance(params);
+      ctx.fillStyle = params.color;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const radius = dotRadius[i];
+        ctx.moveTo(x[i] + radius, y[i]);
+        ctx.arc(x[i], y[i], radius, 0, TAU);
       }
-      if (!params.reducedMotion) step(params, surface, BREATH_RECIPES[params.mode]);
-      render(ctx, params.color, params.reducedMotion ?? false, params.opacity ?? 1);
+      ctx.fill();
+      ctx.globalAlpha = 1;
     },
   };
 }

@@ -21,7 +21,6 @@ public final class BreathingCanvasModule: Module {
       Prop("reduceMotion") { (view, reduce: Bool) in view.reduceMotion = reduce }
       Prop("mode") { (view, mode: String) in view.mode = mode }
       Prop("recipe") { (view, recipe: RecipeRecord) in view.forces = recipe.forces }
-      Prop("speed") { (view, speed: Double) in view.speed = speed }
       Prop("orb") { (view, orb: OrbRecord?) in view.setOrb(orb) }
       Prop("timeline") { (view, timeline: TimelineRecord?) in view.setTimeline(timeline) }
       Prop("progress") { (view, progress: ProgressRecord?) in view.progress = progress }

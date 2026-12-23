@@ -225,7 +225,8 @@ export default function BreathingExperience({
     // With the pace bar tucked away, the first tap in a hold brings it back instead of pausing.
     if (!paceBarVisible && (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut)) return revealPaceBar();
     endSession('paused', Date.now() - run.clockStartMs);
-    stopRun(t('session.paused'));
+    // The words fade out as they are. Swapping them here would flash a new one on the way.
+    stopRun(label);
   };
 
   const finish = () => {
@@ -377,7 +378,6 @@ export default function BreathingExperience({
           reduceMotion={reduceMotion}
           mode={mode}
           recipe={BREATH_RECIPES[mode]}
-          speed={speed}
           orb={orb}
           timeline={run?.timeline ?? null}
           progress={session && duration !== null ? {

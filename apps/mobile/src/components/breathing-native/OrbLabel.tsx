@@ -101,7 +101,9 @@ export function OrbLabel({ orbSize, running, reduceMotion, japanese, label, deta
       style={[styles.column, {
         opacity: running ? 1 : 0,
         transitionProperty: 'opacity',
-        transitionDuration: reduceMotion ? 0 : 300,
+        // The other half of the hand-off with the play triangle, timed in BreathingCanvasView.swift.
+        transitionDuration: reduceMotion ? 0 : running ? 260 : 180,
+        transitionDelay: reduceMotion || !running ? 0 : 120,
       }]}
     >
       {title.lines.map((line, index) => (

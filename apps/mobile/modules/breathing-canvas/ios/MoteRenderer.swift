@@ -38,12 +38,11 @@ final class MoteRenderer {
   let layer = CAMetalLayer()
   private let device: MTLDevice
   private let queue: MTLCommandQueue
-  private var breathPipeline: MTLRenderPipelineState?
-  private var idlePipeline: MTLRenderPipelineState?
+  private var pipeline: MTLRenderPipelineState?
   private var buffers: [MTLBuffer] = []
   private var frame = 0
   private let inFlight = DispatchSemaphore(value: MoteRenderer.framesInFlight)
-  var isReady: Bool { idlePipeline != nil }
+  var isReady: Bool { pipeline != nil }
 
   init?(onReady: @escaping () -> Void) {
     guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else { return nil }
@@ -61,32 +60,28 @@ final class MoteRenderer {
         NSLog("[BreathingCanvas] shader compile failed: %@", String(describing: error))
         return
       }
-      // MAX keeps overlapping motes the same shade, as one path filled once would be.
-      let breath = Self.pipeline(device, library, operation: .max, destination: .one)
-      let idle = Self.pipeline(device, library, operation: .add, destination: .oneMinusSourceAlpha)
+      let pipeline = Self.makePipeline(device, library)
       DispatchQueue.main.async {
-        self?.breathPipeline = breath
-        self?.idlePipeline = idle
+        self?.pipeline = pipeline
         onReady()
       }
     }
   }
 
-  private static func pipeline(
-    _ device: MTLDevice, _ library: MTLLibrary, operation: MTLBlendOperation, destination: MTLBlendFactor
-  ) -> MTLRenderPipelineState? {
+  private static func makePipeline(_ device: MTLDevice, _ library: MTLLibrary) -> MTLRenderPipelineState? {
     let descriptor = MTLRenderPipelineDescriptor()
     descriptor.vertexFunction = library.makeFunction(name: "moteVertex")
     descriptor.fragmentFunction = library.makeFunction(name: "moteFragment")
     let target = descriptor.colorAttachments[0]!
     target.pixelFormat = .bgra8Unorm
     target.isBlendingEnabled = true
-    target.rgbBlendOperation = operation
-    target.alphaBlendOperation = operation
+    // MAX keeps overlapping motes the same shade, as one path filled once would be.
+    target.rgbBlendOperation = .max
+    target.alphaBlendOperation = .max
     target.sourceRGBBlendFactor = .one
     target.sourceAlphaBlendFactor = .one
-    target.destinationRGBBlendFactor = destination
-    target.destinationAlphaBlendFactor = destination
+    target.destinationRGBBlendFactor = .one
+    target.destinationAlphaBlendFactor = .one
     return try? device.makeRenderPipelineState(descriptor: descriptor)
   }
 
@@ -98,12 +93,9 @@ final class MoteRenderer {
     buffers = (0..<Self.framesInFlight).compactMap { _ in device.makeBuffer(length: length, options: .storageModeShared) }
   }
 
-  /// `fill` writes the breathing motes first, then the idle ones, and returns both counts.
-  func draw(
-    size: CGSize, breathColor: SIMD4<Float>, idleColor: SIMD4<Float>,
-    fill: (UnsafeMutablePointer<Mote>) -> (breath: Int, idle: Int)
-  ) {
-    guard let breathPipeline, let idlePipeline, buffers.count == Self.framesInFlight, size.width > 0 else { return }
+  /// `fill` writes `count` motes.
+  func draw(size: CGSize, color: SIMD4<Float>, count: Int, fill: (UnsafeMutablePointer<Mote>) -> Void) {
+    guard let pipeline, count > 0, buffers.count == Self.framesInFlight, size.width > 0 else { return }
     // Skip a frame rather than block the main thread when the GPU is behind.
     guard inFlight.wait(timeout: .now()) == .success else { return }
     guard let drawable = layer.nextDrawable(), let commands = queue.makeCommandBuffer() else {
@@ -113,7 +105,7 @@ final class MoteRenderer {
     commands.addCompletedHandler { [inFlight] _ in inFlight.signal() }
     let buffer = buffers[frame % buffers.count]
     frame += 1
-    let counts = fill(buffer.contents().assumingMemoryBound(to: Mote.self))
+    fill(buffer.contents().assumingMemoryBound(to: Mote.self))
 
     let pass = MTLRenderPassDescriptor()
     pass.colorAttachments[0].texture = drawable.texture
@@ -121,18 +113,13 @@ final class MoteRenderer {
     pass.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
     pass.colorAttachments[0].storeAction = .store
     if let encoder = commands.makeRenderCommandEncoder(descriptor: pass) {
+      var uniforms = Uniforms(
+        color: color, size: SIMD2(Float(size.width), Float(size.height)), scale: Float(layer.contentsScale))
+      encoder.setRenderPipelineState(pipeline)
       encoder.setVertexBuffer(buffer, offset: 0, index: 0)
-      func motes(_ pipeline: MTLRenderPipelineState, _ color: SIMD4<Float>, _ start: Int, _ count: Int) {
-        guard count > 0 else { return }
-        var uniforms = Uniforms(
-          color: color, size: SIMD2(Float(size.width), Float(size.height)), scale: Float(layer.contentsScale))
-        encoder.setRenderPipelineState(pipeline)
-        encoder.setVertexBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 1)
-        encoder.setFragmentBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 1)
-        encoder.drawPrimitives(type: .point, vertexStart: start, vertexCount: count)
-      }
-      motes(breathPipeline, breathColor, 0, counts.breath)
-      motes(idlePipeline, idleColor, counts.breath, counts.idle)
+      encoder.setVertexBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 1)
+      encoder.setFragmentBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 1)
+      encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: count)
       encoder.endEncoding()
     }
     commands.present(drawable)

@@ -2106,7 +2106,6 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     <ParticleBackground
       phase={phase}
       color={themeColor}
-      speedMultiplier={speedMultiplier}
       mode={activeMode}
       volumeRef={scaleRef}
       orbRef={orbBallRef}

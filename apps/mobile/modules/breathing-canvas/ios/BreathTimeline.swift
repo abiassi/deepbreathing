@@ -28,6 +28,8 @@ struct BreathTimeline {
   struct Position {
     var phase: BreathPhase
     var scale: Double
+    /// Share of the segment already gone, 0 to 1.
+    var progress: Double
     var changed: Bool
   }
 
@@ -63,7 +65,7 @@ struct BreathTimeline {
   }
 
   mutating func advance(to nowMs: Double) -> Position {
-    if quiet { return Position(phase: .idle, scale: 0, changed: false) }
+    if quiet { return Position(phase: .idle, scale: 0, progress: 0, changed: false) }
     let previousStart = startMs
     if nowMs >= startMs + segments[index].durationMs {
       if cyclic {
@@ -78,7 +80,7 @@ struct BreathTimeline {
       }
       if quietTail, index == 0, let deadlineMs, deadlineMs - startMs < segments[0].durationMs {
         quiet = true
-        return Position(phase: .idle, scale: 0, changed: true)
+        return Position(phase: .idle, scale: 0, progress: 0, changed: true)
       }
     }
     let segment = segments[index]
@@ -86,6 +88,7 @@ struct BreathTimeline {
     return Position(
       phase: segment.phase,
       scale: segment.from + (segment.to - segment.from) * progress,
+      progress: progress,
       changed: startMs != previousStart
     )
   }
