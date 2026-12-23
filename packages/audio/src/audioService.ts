@@ -1,4 +1,4 @@
-import { StudioAudioPlayer, type StudioStemId, type SoundEngine } from './studio';
+import { STUDIO_ASSET_VERSION, StudioAudioPlayer, type StudioStemId, type SoundEngine } from './studio';
 import { ModeName } from './modes';
 import { ladderBaseHz, roomImpulseResponse, SoundGuide, soundGuideProfileFor, type GuidePhaseKind } from './soundGuide';
 
@@ -757,7 +757,7 @@ export class AudioService {
   public preloadStudio(mode: ModeName) {
     return this.studio.preload(mode, async id => {
       if (this.platform) return this.platform.loadAudioBuffer?.(id) ?? null;
-      const response = await fetch(`/audio/studio/${id}.m4a`);
+      const response = await fetch(`/audio/studio/${id}.m4a?v=${STUDIO_ASSET_VERSION}`);
       if (!response.ok || this.disposed) return null;
       this.initContext();
       return this.ctx?.decodeAudioData(await response.arrayBuffer()) ?? null;

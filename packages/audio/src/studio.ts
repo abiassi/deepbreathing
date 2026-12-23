@@ -24,17 +24,30 @@ const settledSigh = {
 } as const satisfies Score;
 
 type Values<T> = T extends unknown ? T[keyof T] : never;
+export const STUDIO_ASSET_VERSION = '2';
+
 export type StudioStemId = Values<Values<typeof scores> | typeof settledSigh>;
 export type SoundEngine = 'studio' | 'guide' | 'classic';
 type StudioScore = Partial<Record<GuidePhaseKind, StudioStemId>>;
 const byMode: Partial<Record<ModeName, StudioScore>> = scores;
 
-function stems(mode: ModeName): StudioStemId[] {
-  const ids = Object.values(byMode[mode] ?? {});
-  return mode === ModeName.Sigh ? [...ids, ...Object.values(settledSigh)] : ids;
+const DEFAULT_MAX_CACHED_MODES = 2;
+
+function requiredStems(mode: ModeName): StudioStemId[] {
+  return Object.values(byMode[mode] ?? {});
+}
+
+function deferredStems(mode: ModeName): StudioStemId[] {
+  return mode === ModeName.Sigh ? Object.values(settledSigh) : [];
+}
+
+function allStems(mode: ModeName): StudioStemId[] {
+  const deferred = deferredStems(mode);
+  return deferred.length > 0 ? [...requiredStems(mode), ...deferred] : requiredStems(mode);
 }
 
 type Voice = {
+  stemId: StudioStemId;
   source: AudioBufferSourceNode;
   gain: GainNode;
   attackEnd?: number;
@@ -48,29 +61,91 @@ type Voice = {
 export class StudioAudioPlayer {
   private buffers = new Map<StudioStemId, AudioBuffer>();
   private pending = new Map<StudioStemId, Promise<void>>();
+  private modeOrder: ModeName[] = [];
   private voices = new Set<Voice>();
   private bus?: GainNode;
   private settled = false;
   private lastPhase?: GuidePhaseKind;
   private disposed = false;
 
+  constructor(private readonly maxCachedModes = DEFAULT_MAX_CACHED_MODES) {}
+
+  get cachedModes(): readonly ModeName[] {
+    return this.modeOrder;
+  }
+
+  get cachedStemCount(): number {
+    return this.buffers.size;
+  }
+
+  get activeVoiceCount(): number {
+    return this.voices.size;
+  }
+
+  private touchMode(mode: ModeName) {
+    if (requiredStems(mode).length === 0) return;
+    const idx = this.modeOrder.indexOf(mode);
+    if (idx !== -1) this.modeOrder.splice(idx, 1);
+    this.modeOrder.push(mode);
+    this.evictOverflow();
+  }
+
+  private evictOverflow() {
+    if (this.modeOrder.length <= this.maxCachedModes) return;
+    const activeStemIds = new Set<StudioStemId>();
+    for (const voice of this.voices) activeStemIds.add(voice.stemId);
+
+    // Only evict modes outside the MRU window (never evict a newer mode just
+    // because an older mode still has a briefly fading voice).
+    let i = 0;
+    while (i < this.modeOrder.length - this.maxCachedModes) {
+      const candidate = this.modeOrder[i];
+      const stems = allStems(candidate);
+      if (stems.some(id => activeStemIds.has(id))) {
+        i += 1;
+        continue;
+      }
+      this.modeOrder.splice(i, 1);
+      for (const id of stems) this.buffers.delete(id);
+    }
+  }
+
+  private loadStem(mode: ModeName, id: StudioStemId, load: (id: StudioStemId) => Promise<AudioBuffer | null>) {
+    if (this.buffers.has(id)) return Promise.resolve();
+    const task = this.pending.get(id);
+    if (task) return task;
+    let promise: Promise<AudioBuffer | null>;
+    try {
+      promise = this.disposed ? Promise.resolve(null) : Promise.resolve(load(id));
+    } catch (error) {
+      promise = Promise.reject(error);
+    }
+    const request = promise.then(buffer => {
+      if (buffer && buffer.length > 0 && !this.disposed && this.modeOrder.includes(mode)) {
+        this.buffers.set(id, buffer);
+        this.evictOverflow();
+      }
+    }).catch(() => {
+      // Missing/offline stems leave this mode on its fallback. Allow a retry.
+    }).finally(() => this.pending.delete(id));
+    this.pending.set(id, request);
+    return request;
+  }
+
   async preload(mode: ModeName, load: (id: StudioStemId) => Promise<AudioBuffer | null>) {
-    await Promise.all(stems(mode).map(id => {
-      if (this.buffers.has(id)) return;
-      const task = this.pending.get(id);
-      if (task) return task;
-      const request = Promise.resolve().then(() => this.disposed ? null : load(id)).then(buffer => {
-        if (buffer && buffer.length > 0 && !this.disposed) this.buffers.set(id, buffer);
-      }).catch(() => {
-        // Missing/offline stems leave this mode on its fallback. Allow a retry.
-      }).finally(() => this.pending.delete(id));
-      this.pending.set(id, request);
-      return request;
-    }));
+    const required = requiredStems(mode);
+    if (required.length === 0 || this.disposed) return;
+    this.touchMode(mode);
+    await Promise.all(required.map(id => this.loadStem(mode, id, load)));
+    if (this.disposed || !this.modeOrder.includes(mode)) return;
+    const deferred = deferredStems(mode);
+    if (deferred.length > 0) {
+      void Promise.all(deferred.map(id => this.loadStem(mode, id, load)));
+    }
   }
 
   ready(mode: ModeName) {
-    const ids = stems(mode);
+    const ids = requiredStems(mode);
     return ids.length > 0 && ids.every(id => this.buffers.has(id));
   }
 
@@ -84,15 +159,22 @@ export class StudioAudioPlayer {
     if (kind === 'inhale' && this.lastPhase && this.lastPhase !== 'inhale') this.settled = true;
     this.lastPhase = kind;
     if (!output || this.disposed) return;
+    this.touchMode(mode);
     const context = output.context;
     const now = context.currentTime;
     for (const voice of this.voices) {
       if (!voice.release) this.release(voice, now, 1);
     }
-    const score: StudioScore | undefined = mode === ModeName.Sigh && this.settled ? settledSigh : byMode[mode];
-    const id = score?.[kind];
-    const buffer = id && this.buffers.get(id);
-    if (!buffer || offset >= buffer.duration) return; // Sigh's empty hold is silent.
+    const primaryScore: StudioScore | undefined = mode === ModeName.Sigh && this.settled ? settledSigh : byMode[mode];
+    let id = primaryScore?.[kind];
+    let buffer = id ? this.buffers.get(id) : undefined;
+    // If Sigh settled stems are still prefetching on a slow connection, fall
+    // back to the already-decoded cycle-0 stem rather than playing silence.
+    if (!buffer && mode === ModeName.Sigh && this.settled) {
+      id = byMode[mode]?.[kind];
+      buffer = id ? this.buffers.get(id) : undefined;
+    }
+    if (!id || !buffer || offset >= buffer.duration) return; // Sigh's empty hold is silent.
 
     if (!this.bus || this.bus.context !== context) {
       this.disconnect();
@@ -112,7 +194,7 @@ export class StudioAudioPlayer {
       gain.gain.setValueAtTime(1, now);
     }
     const voice: Voice = {
-      source, gain, attackEnd: offset > 0 ? now + 0.02 : undefined,
+      stemId: id, source, gain, attackEnd: offset > 0 ? now + 0.02 : undefined,
       cleanup: () => {
         if (!this.voices.delete(voice)) return;
         clearTimeout(voice.timer);
@@ -120,6 +202,7 @@ export class StudioAudioPlayer {
         else source.onended = null;
         source.disconnect();
         gain.disconnect();
+        this.evictOverflow();
       },
     };
     this.voices.add(voice);
@@ -160,5 +243,6 @@ export class StudioAudioPlayer {
     this.disposed = true;
     this.disconnect();
     this.buffers.clear();
+    this.modeOrder.length = 0;
   }
 }
