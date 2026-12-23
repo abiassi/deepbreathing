@@ -73,3 +73,19 @@ One spectrogram per clip, on the same time, frequency and colour scale.
 - `cues.py` reads stems. Each stem passes the master compressor alone, so its level is not its level inside the full mix. Use the differences to compare modes and versions.
 - `width_db` in `contours.py` reads the whole mix. In the drone modes the drone orbits the listener and sets the width; the guide's own width is only visible with `&bed=0`.
 - The clips come from headless Chromium. Safari, Firefox and phones are not covered.
+
+## Verify Studio or compare recordings
+
+Follow the [audio verification skill](../../.agents/skills/verify-deepbreathing-audio/SKILL.md).
+`verify.py render` uses Chromium OfflineAudioContext with the real Studio player,
+decoded stems and domain timings. It records one cycle of Box, Sigh and 4-7-8
+at half, normal and double breathing rate. Phone is a 280 Hz high-pass proxy.
+These are Studio bus renders before the master chain. Device playback still needs a device check.
+
+Signal checks reject missing or invalid audio, RMS below -60 dBFS, absolute channel
+DC above 0.01, full-scale samples and true peaks at or above 0 dBTP.
+The randomized listening copies use mono 24 kHz PCM with independent spoken
+challenges. The receipt tests delivery through the listener's audio input.
+It depends on keeping the key separate from the listener and cannot establish
+the quality of a subjective judgment. The revealed board uses clean stereo
+renders without probes, embedded as 16-bit FLAC.
