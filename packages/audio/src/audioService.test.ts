@@ -678,11 +678,27 @@ describe('sound guide lifecycle', () => {
 });
 
 describe('Studio session playback', () => {
+  const STEMS = ['v2-bed-harmony', 'v2-bed-melody', 'v2-bed-answer', 'v2-cue-inhale', 'v2-cue-hold', 'v2-cue-exhale', 'v2-cue-empty'];
+  const seconds: Record<string, number> = { 'v2-bed-harmony': 36, 'v2-bed-melody': 42, 'v2-bed-answer': 28 };
+
   function setup(mode: ModeName, fail?: string) {
     const context = new FakeContext();
+    const starts: Array<{ id: string; at: number; offset: number; source: FakeSource }> = [];
+    const createSource = context.createBufferSource.bind(context);
+    context.createBufferSource = () => {
+      const source = createSource();
+      const start = source.start.bind(source);
+      source.start = (when = 0, offset = 0) => {
+        const id = (source.buffer as { id?: string } | null)?.id;
+        if (id) starts.push({ id, at: when, offset, source });
+        start(when);
+      };
+      return source;
+    };
     const load = vi.fn(async (id: string) => {
       if (id === fail) throw new Error('offline');
-      return { id, length: 480000, duration: 10 } as unknown as AudioBuffer;
+      const duration = seconds[id] ?? 2.2;
+      return { id, length: duration * 48000, duration } as unknown as AudioBuffer;
     });
     const service = new AudioService({
       platform: {
@@ -692,135 +708,155 @@ describe('Studio session playback', () => {
       },
     });
     service.setBreathingMode(mode);
-    const played = () => context.sources.filter(source => source.buffer && 'id' in (source.buffer as object));
-    const ids = () => played().map(source => (source.buffer as { id: string }).id);
-    return { context, service, load, played, ids };
+    const start = async () => {
+      await service.preloadStudio(mode);
+      await service.resume();
+      expect(service.beginSession()).toBe('studio');
+    };
+    const bed = () => starts.filter(({ id }) => id.startsWith('v2-bed'));
+    const cues = () => starts.filter(({ id }) => id.startsWith('v2-cue'));
+    const voices = () => (service as unknown as { studio: { activeVoiceCount: number } }).studio.activeVoiceCount;
+    return { context, service, load, start, starts, bed, cues, voices };
   }
 
-  it.each([0.5, 1, 2])('keeps pitch and a one-second linear overlap at pace %s', async pace => {
-    const { context, service, played, ids } = setup(ModeName.Box);
-    await service.preloadStudio(ModeName.Box);
-    await service.resume();
-    expect(service.beginSession()).toBe('studio');
-    service.playStudioPhase('inhale');
-    context.currentTime = 4 * pace;
-    service.playStudioPhase('holdIn');
-    const [first, next] = played();
-    const gain = first.connections[0] as FakeGain;
-    const bus = gain.connections[0] as FakeGain;
-    expect(bus.gain.value).toBe(0.7079);
-    expect((next.connections[0] as FakeGain).connections[0]).toBe(bus);
-    expect(gain.gain.timeline.slice(-2)).toMatchObject([
-      { kind: 'set', value: 1, time: 4 * pace },
-      { kind: 'linear', value: 0, time: 4 * pace + 1 },
+  it.each([0.5, 1, 2])('moves only the cues at pace %s and leaves the music on its own clock', async pace => {
+    const { context, service, start, bed, cues } = setup(ModeName.Box);
+    await start();
+    const kinds = ['inhale', 'holdIn', 'exhale', 'holdOut'] as const;
+    for (let i = 0; i * 4 * pace <= 80; i++) {
+      context.currentTime = i * 4 * pace;
+      service.playStudioPhase(kinds[i % 4]);
+    }
+    expect(cues().slice(0, 4).map(({ id, at }) => [id, at])).toEqual([
+      ['v2-cue-inhale', 0], ['v2-cue-hold', 4 * pace], ['v2-cue-exhale', 8 * pace], ['v2-cue-empty', 12 * pace],
     ]);
-    expect(first.stopCalls.at(-1)).toBeCloseTo(4 * pace + 1.05);
-    expect(first.disconnectCalls).toHaveLength(0);
-    first.onEnded?.();
-    expect(first.disconnectCalls).toHaveLength(1);
-    expect(gain.disconnectCalls).toHaveLength(1);
-    context.currentTime += 4 * pace;
+    const at = (id: string) => bed().filter(tile => tile.id === id && tile.at <= 80).map(tile => tile.at);
+    expect(at('v2-bed-harmony')).toEqual([0, 31, 62]);
+    expect(at('v2-bed-melody')).toEqual([0, 37, 74]);
+    expect(at('v2-bed-answer')).toEqual([0, 23, 46, 69]);
+    expect(bed().every(({ offset, source }) => offset === 0 && source.stopCalls.length === 1)).toBe(true);
+    await service.dispose();
+  });
+
+  it('dips the music at each cue and continues from the level already reached', async () => {
+    const { context, service, start, bed, cues } = setup(ModeName.Coherent);
+    await start();
+    service.playStudioPhase('inhale');
+    const { gain } = bed()[0].source.connections[0] as FakeGain;
+    expect(gain.timeline.slice(-4)).toMatchObject([
+      { kind: 'set', value: 1, time: 0 }, { kind: 'linear', value: 0.631, time: 0.06 },
+      { kind: 'set', value: 0.631, time: 0.25 }, { kind: 'linear', value: 1, time: 1.25 },
+    ]);
+    context.currentTime = 0.75;
     service.playStudioPhase('exhale');
-    context.currentTime += 4 * pace;
-    service.playStudioPhase('holdOut');
-    expect(ids()).toEqual(['inhale', 'hold', 'exhale', 'empty'].map(name => '01-box-aligned-' + name));
+    expect(gain.timeline.at(-4)?.value).toBeCloseTo(0.8155);
+    expect(cues()[0].source.stopCalls).toHaveLength(1); // the first cue still rings
     await service.dispose();
-    expect(bus.disconnectCalls).toHaveLength(1);
-    expect(played().every(source => source.onEnded === null)).toBe(true);
   });
 
-  it('uses the opening Sigh once, rests silently, then settles until the next session', async () => {
-    const { context, service, ids } = setup(ModeName.Sigh);
-    await service.preloadStudio(ModeName.Sigh);
-    await service.resume();
+  it('gives Sigh a quieter second inhale and a silent rest', async () => {
+    const { context, service, start, cues } = setup(ModeName.Sigh);
+    await start();
+    for (const kind of ['inhale', 'inhaleTopUp', 'exhale', 'holdOut'] as const) {
+      service.playStudioPhase(kind);
+      context.currentTime += 2;
+    }
+    expect(cues().map(({ id }) => id)).toEqual(['v2-cue-inhale', 'v2-cue-hold', 'v2-cue-exhale']);
+    await service.dispose();
+  });
+
+  it('resumes the music where it stopped, without repeating a late cue', async () => {
+    const { context, service, start, bed, cues } = setup(ModeName.Box);
+    await start();
+    service.playStudioPhase('inhale');
+    context.currentTime = 10;
+    service.toggleMute(true);
+    service.playStudioPhase('exhale');
+    expect(cues()).toHaveLength(1);
+    context.currentTime = 50;
+    service.toggleMute(false);
+    const before = bed().length;
+    service.playStudioPhase('exhale', 1);
+    expect(cues()).toHaveLength(1);
+    expect(bed().slice(before).filter(({ offset }) => offset > 0).map(({ id, at, offset }) => [id, at, offset]))
+      .toEqual(['v2-bed-harmony', 'v2-bed-melody', 'v2-bed-answer'].map(id => [id, 50, 10]));
     service.beginSession();
-    const cycle = () => {
-      for (const kind of ['inhale', 'inhaleTopUp', 'exhale', 'holdOut'] as const) {
-        service.playStudioPhase(kind);
-        context.currentTime += 1;
-      }
-    };
-    cycle();
+    const restarted = bed().length;
+    service.playStudioPhase('inhale');
+    expect(bed().slice(restarted).find(({ id }) => id === 'v2-bed-harmony')).toMatchObject({ at: 50, offset: 0 });
+    await service.dispose();
+  });
+
+  it('picks up a tail that was still ringing when the music resumes', async () => {
+    const { context, service, start, bed } = setup(ModeName.Box);
+    await start();
+    service.playStudioPhase('inhale');
+    context.currentTime = 33;
     service.stopAmbient();
-    cycle();
-    cycle();
-    service.beginSession();
-    cycle();
-    const first = ['inhale', 'topup', 'exhale'];
-    const later = first.map(id => id + 'B');
-    expect(ids()).toEqual([...first, ...later, ...later, ...first].map(id => '04-sigh-aligned-' + id));
+    const before = bed().length;
+    service.playStudioPhase('inhale');
+    expect(bed().slice(before).filter(({ id, at }) => id === 'v2-bed-harmony' && at === 33).map(({ offset }) => offset)).toEqual([33, 2]);
     await service.dispose();
   });
 
-  it('fades Relax over three seconds and suppresses completion cues including classic', async () => {
-    const { context, service, played } = setup(ModeName.Relax);
-    await service.preloadStudio(ModeName.Relax);
-    await service.resume();
-    service.beginSession();
+  it('fades over three seconds at the end, and a stop during the fade shortens it from the level reached', async () => {
+    const { context, service, start, bed } = setup(ModeName.Relax);
+    await start();
     service.playStudioPhase('exhale');
     context.currentTime = 8;
     service.finishStudio();
-    const [source] = played();
-    expect((source.connections[0] as FakeGain).gain.timeline.at(-1)).toMatchObject({ kind: 'linear', time: 11, value: 0 });
+    const fade = (bed()[0].source.connections[0] as FakeGain).connections[0] as FakeGain;
+    expect(fade.gain.timeline.at(-1)).toMatchObject({ kind: 'linear', time: 11, value: 0 });
+    context.currentTime = 9.5;
+    service.stopAmbient();
+    expect(fade.gain.timeline.at(-2)?.value).toBeCloseTo(0.5);
+    expect(fade.gain.timeline.at(-1)?.time).toBeCloseTo(9.55);
     const count = context.sources.length;
-    service.playCompletionCue();
-    service.beginSession('classic');
     service.playCompletionCue();
     expect(context.sources).toHaveLength(count);
     await service.dispose();
   });
 
-  it('shortens overlapping releases on mute without jumping back to full gain, then cleans up on pause and mode change', async () => {
-    const { context, service, played } = setup(ModeName.Box);
-    await service.preloadStudio(ModeName.Box);
-    await service.resume();
-    service.beginSession();
+  it('restarts the music at the next phase after the device paused the audio clock', async () => {
+    vi.useFakeTimers();
+    const { context, service, start, bed } = setup(ModeName.Box);
+    await start();
     service.playStudioPhase('inhale');
-    context.currentTime = 4;
-    service.playStudioPhase('holdIn');
-    context.currentTime = 4.5;
-    service.toggleMute(true);
-    const [first, second] = played();
-    expect((first.connections[0] as FakeGain).gain.timeline.at(-2)?.value).toBeCloseTo(0.5);
-    expect(second.stopCalls.at(-1)).toBeCloseTo(4.6);
-    service.playStudioPhase('exhale');
-    expect(played()).toHaveLength(2);
-    service.toggleMute(false);
-    service.playStudioPhase('exhale', 1);
-    context.currentTime = 6;
-    service.stopAmbient();
-    expect(played()[2].stopCalls.at(-1)).toBeCloseTo(6.1);
+    context.currentTime = 5;
+    await vi.advanceTimersByTimeAsync(60_000);
+    const before = bed().length;
     service.playStudioPhase('inhale');
-    service.setBreathingMode(ModeName.Belly);
-    expect(played()[3].stopCalls.at(-1)).toBeCloseTo(6.1);
-    service.playStudioPhase('inhale');
-    expect(played()).toHaveLength(4);
+    expect(bed().slice(before)).toContainEqual(expect.objectContaining({ id: 'v2-bed-melody', at: 5, offset: 5 }));
+    vi.useRealTimers();
     await service.dispose();
   });
 
-  it('deduplicates in-flight loads and keeps an early start on Guide until the next run', async () => {
+  it('shares one set of recordings across modes and keeps an early start on Guide until the next run', async () => {
     const { service, load } = setup(ModeName.Sigh);
     const pending = service.preloadStudio(ModeName.Sigh);
     expect(service.beginSession()).toBe('guide');
     await Promise.all([pending, service.preloadStudio(ModeName.Sigh)]);
-    expect(load).toHaveBeenCalledTimes(6);
     expect(service.sound).toBe('guide');
     for (const option of ['classic', 'guide', 'studio']) {
       expect(service.beginSession(new URLSearchParams('?sound=' + option).get('sound'))).toBe(option);
     }
-    await service.preloadStudio(ModeName.Sigh);
-    expect(load).toHaveBeenCalledTimes(6);
+    for (const mode of [ModeName.Box, ModeName.Relax, ModeName.Coherent, ModeName.Ujjayi, ModeName.Belly, ModeName.PursedLip]) {
+      service.setBreathingMode(mode);
+      await service.preloadStudio(mode);
+      expect(service.beginSession()).toBe('studio');
+    }
+    expect(load.mock.calls.map(([id]) => id).sort()).toEqual([...STEMS].sort());
   });
 
-  it('plays fallback audio if even one required stem fails and retries only missing files', async () => {
-    const { service, context, load } = setup(ModeName.Box, '01-box-aligned-empty');
+  it('plays fallback audio if one stem fails and retries only the missing file', async () => {
+    const { service, context, load } = setup(ModeName.Box, 'v2-cue-empty');
     await service.preloadStudio(ModeName.Box);
     await service.resume();
     expect(service.beginSession()).toBe('guide');
     await service.startSoundGuide();
     service.playGuidePhase('inhale', 4);
     expect(context.sources.filter(node => node.started).length).toBeGreaterThan(1);
-    expect(load).toHaveBeenCalledTimes(5);
+    expect(load).toHaveBeenCalledTimes(8);
     service.stopAmbient();
     expect(service.beginSession(null, 'classic')).toBe('classic');
     await service.dispose();
@@ -835,135 +871,25 @@ describe('Studio session playback', () => {
     },
   );
 
-  it('resolves Sigh cycle-0 readiness before cycle-1+ stems finish and prefetches settled stems in the background', async () => {
-    const context = new FakeContext();
-    const deferred = new Map<string, (buf: AudioBuffer) => void>();
-    const load = vi.fn((id: string) => {
-      if (id.endsWith('B')) {
-        return new Promise<AudioBuffer | null>(resolve => {
-          deferred.set(id, resolve);
-        });
-      }
-      return Promise.resolve({ id, length: 480000, duration: 10 } as unknown as AudioBuffer);
-    });
-    const service = new AudioService({
-      platform: {
-        createContext: () => context as unknown as AudioContext,
-        loadAudioBuffer: load,
-        preferLinearRamps: true,
-      },
-    });
-    service.setBreathingMode(ModeName.Sigh);
-
-    // Preload resolves as soon as the 3 cycle-0 stems finish; 3 settled stems are kicked off in background.
-    await service.preloadStudio(ModeName.Sigh);
-    await service.resume();
-    expect(service.beginSession()).toBe('studio');
-    expect(deferred.size).toBe(3);
-
-    const playedIds = () =>
-      context.sources
-        .filter(source => source.buffer && 'id' in (source.buffer as object))
-        .map(source => (source.buffer as { id: string }).id);
-
-    // Cycle 0 plays opening stems.
-    service.playStudioPhase('inhale');
-    context.currentTime += 2.5;
-    service.playStudioPhase('inhaleTopUp');
-    context.currentTime += 1.5;
-    service.playStudioPhase('exhale');
-    context.currentTime += 6;
-
-    // Cycle 1 arrives before settled stems resolve: falls back cleanly to cycle-0 inhale (never silence).
-    service.playStudioPhase('inhale');
-    expect(playedIds().at(-1)).toBe('04-sigh-aligned-inhale');
-
-    // Once background prefetch resolves, settled stems play automatically.
-    for (const [id, resolve] of deferred) {
-      resolve({ id, length: 480000, duration: 10 } as unknown as AudioBuffer);
-    }
-    await Promise.resolve();
-    await Promise.resolve();
-    context.currentTime += 2.5;
-    service.playStudioPhase('inhaleTopUp');
-    expect(playedIds().at(-1)).toBe('04-sigh-aligned-topupB');
-    await service.dispose();
-  });
-
-  it('bounds decoded AudioBuffer cache via mode LRU without evicting an actively fading voice', async () => {
-    const { context, service, load } = setup(ModeName.Box);
-    const studio = (service as unknown as {
-      studio: { cachedModes: readonly ModeName[]; cachedStemCount: number; activeVoiceCount: number };
-    }).studio;
-
-    await service.preloadStudio(ModeName.Box);
-    await service.resume();
-    expect(service.beginSession()).toBe('studio');
-    service.playStudioPhase('inhale');
-    expect(studio.activeVoiceCount).toBe(1);
-
-    // Switch through Relax and Coherent while Box's inhale voice is still fading out.
-    service.setBreathingMode(ModeName.Relax);
-    await service.preloadStudio(ModeName.Relax);
-    service.setBreathingMode(ModeName.Coherent);
-    await service.preloadStudio(ModeName.Coherent);
-
-    // Box must stay protected while its voice is still active/fading.
-    expect(studio.cachedModes).toContain(ModeName.Box);
-
-    // Once the fading Box voice ends, LRU immediately evicts Box down to 2 cached modes.
-    const boxSource = context.sources.find(s => (s.buffer as { id?: string } | null)?.id === '01-box-aligned-inhale');
-    expect(boxSource).toBeDefined();
-    boxSource?.onEnded?.();
-    expect(studio.cachedModes).toEqual([ModeName.Relax, ModeName.Coherent]);
-    expect(studio.cachedStemCount).toBe(5); // 3 Relax + 2 Coherent
-
-    // Cycling through all remaining studio modes keeps cache bounded to 2 modes (never all 21 stems).
-    for (const mode of [ModeName.Sigh, ModeName.Ujjayi, ModeName.Belly, ModeName.PursedLip]) {
-      service.setBreathingMode(mode);
-      await service.preloadStudio(mode);
-      expect(studio.cachedModes.length).toBeLessThanOrEqual(2);
-    }
-    expect(studio.cachedModes).toEqual([ModeName.Belly, ModeName.PursedLip]);
-    expect(studio.cachedStemCount).toBe(4);
-
-    // Returning to an evicted mode cleanly reloads it.
-    const callsBefore = load.mock.calls.length;
-    service.setBreathingMode(ModeName.Box);
-    await service.preloadStudio(ModeName.Box);
-    expect(load.mock.calls.length).toBe(callsBefore + 4);
-    expect(service.beginSession()).toBe('studio');
-    await service.dispose();
-  });
-
-  it('leaks zero source or gain nodes across repeated start, pause, and mode-switch cycles', async () => {
+  it('leaves no nodes behind across repeated start, pause and mode-switch cycles', async () => {
     vi.useFakeTimers();
-    const { context, service } = setup(ModeName.Box);
-    const studio = (service as unknown as {
-      studio: { activeVoiceCount: number };
-    }).studio;
-
-    const modes = [ModeName.Box, ModeName.Relax, ModeName.Coherent, ModeName.Ujjayi, ModeName.Belly, ModeName.PursedLip];
-    await service.resume();
-    for (const mode of modes) {
+    const { context, service, start, starts, voices } = setup(ModeName.Box);
+    await start();
+    for (const mode of [ModeName.Box, ModeName.Relax, ModeName.Sigh, ModeName.Belly]) {
       service.setBreathingMode(mode);
-      await service.preloadStudio(mode);
       expect(service.beginSession()).toBe('studio');
       service.playStudioPhase('inhale');
       context.currentTime += 1;
       service.playStudioPhase('exhale');
       context.currentTime += 1;
       service.stopAmbient();
+      context.currentTime += 1;
       vi.advanceTimersByTime(1500);
     }
-
-    expect(studio.activeVoiceCount).toBe(0);
-    const studioSources = context.sources.filter(s => s.buffer && 'id' in (s.buffer as object));
-    expect(studioSources.length).toBe(modes.length * 2);
-    for (const source of studioSources) {
+    expect(voices()).toBe(0);
+    for (const { source } of starts) {
       expect(source.disconnectCalls.length).toBeGreaterThan(0);
-      const gain = source.connections[0] as FakeGain;
-      expect(gain.disconnectCalls.length).toBeGreaterThan(0);
+      expect((source.connections[0] as FakeGain).disconnectCalls.length).toBeGreaterThan(0);
     }
     vi.useRealTimers();
     await service.dispose();
