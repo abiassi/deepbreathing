@@ -115,7 +115,7 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 **Hypothesis.** Music that changes with every phase becomes tiring, most of all at a quick pace. Continuous music that ignores the breath, with a short cue on each phase, will stay comfortable for longer without losing eyes-closed guidance. This contradicts the Studio 7-mode hypothesis below, which relies on a different musical attack per phase.
 
-**Change.** All seven Studio modes share one piece of music and four marimba notes: higher for the inhale, lower for the exhale, and a quieter repeat on each hold. Three layers restart every 31, 37 and 23 seconds. The music dips by 2–4 dB at each cue. Pace changes move the cues only. The set is 7 AAC-LC files (1,128,487 bytes), down from 21 (2,449,405 bytes). Web loads all 7 for the first session, which is more than a single mode needed before.
+**Change.** All seven Studio modes share one piece of music and four marimba notes: higher for the inhale, lower for the exhale, and a quieter repeat on each hold. Three layers restart every 31, 37 and 23 seconds. The music dips by 2–4 dB at each cue. Pace changes move the cues only. The marimba is the yarn-mallet recording from the [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html), which may be "used for any projects, without restrictions". The set is 7 AAC-LC files (1,086,529 bytes), down from 21 (2,449,405 bytes). Web loads all 7 for the first session, which is more than a single mode needed before.
 
 **Before release.** Set the baseline, thresholds and read date. If Studio 7-mode ships first, let its window close or record it as interrupted.
 

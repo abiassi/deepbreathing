@@ -1,7 +1,7 @@
 import { ModeName } from './modes';
 import type { GuidePhaseKind } from './soundGuide';
 
-export const STUDIO_ASSET_VERSION = '4';
+export const STUDIO_ASSET_VERSION = '5';
 export type SoundEngine = 'studio' | 'guide' | 'classic';
 
 // One piece of music for every mode. Three layers restart on unequal periods,
