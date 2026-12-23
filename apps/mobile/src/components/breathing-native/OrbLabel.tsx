@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { PAUSE_HINT_FADE_MS } from '../../breathing/usePauseHint';
 import { textWidth } from '../../../modules/breathing-canvas';
 
 const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
@@ -69,10 +70,11 @@ interface Props {
   label: string;
   detail: string;
   pauseHint: string;
+  pauseHintVisible: boolean;
 }
 
-/** Words inside the orb. They ride on the native layer, so React only renders on a phase change. */
-export function OrbLabel({ orbSize, running, reduceMotion, japanese, label, detail, pauseHint }: Props) {
+/** Words inside the orb. They ride on the native layer, independent of the canvas frame rate. */
+export function OrbLabel({ orbSize, running, reduceMotion, japanese, label, detail, pauseHint, pauseHintVisible }: Props) {
   const box = orbSize * 0.46;
   const caps = (text: string) => (japanese ? text : text.toUpperCase());
   const half = (value: number) => Math.round(value * 2) / 2;
@@ -120,7 +122,12 @@ export function OrbLabel({ orbSize, running, reduceMotion, japanese, label, deta
           ))}
         </View>
       )}
-      <View style={styles.hint}>
+      <Animated.View style={[styles.hint, {
+        width: box,
+        opacity: pauseHintVisible ? 0.95 : 0,
+        transitionProperty: 'opacity',
+        transitionDuration: reduceMotion ? 0 : PAUSE_HINT_FADE_MS,
+      }]}>
         {hint.lines.map((line, index) => (
           <View key={index} style={styles.row}>
             {index === 0 && (
@@ -134,7 +141,7 @@ export function OrbLabel({ orbSize, running, reduceMotion, japanese, label, deta
             }]}>{line}</Text>
           </View>
         ))}
-      </View>
+      </Animated.View>
     </Animated.View>
   );
 }
@@ -145,7 +152,7 @@ const styles = StyleSheet.create({
   title: { fontWeight: '700', opacity: 0.9 },
   detail: { marginTop: 6, alignItems: 'center' },
   sub: { fontWeight: '500', opacity: 0.6 },
-  hint: { marginTop: 10, alignItems: 'center', opacity: 0.95 },
+  hint: { position: 'absolute', top: '100%', marginTop: 10, alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   pause: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   bar: { backgroundColor: '#fff', borderRadius: 0.5 },

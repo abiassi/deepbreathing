@@ -2,6 +2,7 @@
 
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pause } from '../icons';
+import { PAUSE_HINT_FADE_MS } from '../../../breathing/usePauseHint';
 import { BreathingPhase } from '../types';
 import { createRuntimePhraseResolver } from '../runtime-phrases';
 
@@ -107,6 +108,7 @@ interface VisualizerProps {
   locale: string;
   instructions: string;
   isRunning: boolean;
+  pauseHintVisible: boolean;
   onClick: () => void;
   dragRef?: React.RefObject<HTMLDivElement | null>;
   glowRef?: React.RefObject<HTMLDivElement | null>;
@@ -121,7 +123,7 @@ export interface VisualizerHandle {
   setFrame(scale: number, sessionProgress: number | null): void;
 }
 
-const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color, label, locale, instructions, isRunning, onClick, dragRef, ringRef, glowRef, sessionProgress = null, reduceMotion = false, statusId, isNativeLaunch = false }, ref) => {
+const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color, label, locale, instructions, isRunning, pauseHintVisible, onClick, dragRef, ringRef, glowRef, sessionProgress = null, reduceMotion = false, statusId, isNativeLaunch = false }, ref) => {
   const orbButtonRef = useRef<HTMLButtonElement | null>(null);
   const glowSpanRef = useRef<HTMLSpanElement | null>(null);
   const dotSpanRef = useRef<HTMLSpanElement | null>(null);
@@ -442,13 +444,12 @@ const Visualizer = forwardRef<VisualizerHandle, VisualizerProps>(({ scale, color
                 {instructions}
               </p>
             )}
-            {/* Tap-to-pause hint: subtle on mobile (always visible at low opacity),
-                brightens on hover for desktop. Addresses UX-BACKLOG P0 #1 — users
-                were abandoning because the orb had no visual cue it's clickable. */}
             <div
               ref={pauseRef}
-              className={`mt-2.5 w-full text-center text-white opacity-60 group-hover:opacity-95 transition-opacity ${japanese ? 'tracking-normal' : 'uppercase'}`}
+              className={`absolute top-full mt-2.5 w-full text-center text-white transition-opacity ${japanese ? 'tracking-normal' : 'uppercase'}`}
               style={{
+                opacity: pauseHintVisible ? 0.6 : 0,
+                transitionDuration: reduceMotion ? '0ms' : `${PAUSE_HINT_FADE_MS}ms`,
                 maxWidth: '92%',
                 fontSize: `${pauseFontSize}px`,
                 lineHeight: 1.25,

@@ -26,6 +26,7 @@ import { LAUNCH_CURVES, LAUNCH_TIMING, scaleLaunchMs } from '../breathing-web/la
 import type { RuntimePhraseKey } from '../breathing-web/runtime-phrases';
 import { metrics, palette } from '../mobile-theme';
 import { Icon } from './Icon';
+import { usePauseHint } from '../../breathing/usePauseHint';
 import { OrbLabel } from './OrbLabel';
 import { PaceSlider } from './PaceSlider';
 import { SettingsPanel } from './SettingsPanel';
@@ -126,6 +127,7 @@ export default function BreathingExperience({
   const formatDecimal = new Intl.NumberFormat(bcp47, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format;
 
   const running = run !== null;
+  const { pauseHintVisible, revealPauseHint } = usePauseHint(running, mode);
   const quiet = running && run.index < 0;
   const step = run && run.index >= 0 ? run.steps[run.index] : null;
   const phase = step?.phase ?? BreathingPhase.Idle;
@@ -223,7 +225,10 @@ export default function BreathingExperience({
   const pressOrb = () => {
     if (!run) return start();
     // With the pace bar tucked away, the first tap in a hold brings it back instead of pausing.
-    if (!paceBarVisible && (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut)) return revealPaceBar();
+    if (!paceBarVisible && (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut)) {
+      revealPauseHint();
+      return revealPaceBar();
+    }
     endSession('paused', Date.now() - run.clockStartMs);
     // The words fade out as they are. Swapping them here would flash a new one on the way.
     stopRun(label);
@@ -388,6 +393,7 @@ export default function BreathingExperience({
           onLaunchTouch={settleLaunch}
           onOrbPress={pressOrb}
           onOrbDrag={({ nativeEvent }) => {
+            revealPauseHint();
             if (appState === 'active') void onEvent?.('drag_haptic', { action: nativeEvent.action });
           }}
           onSegment={({ nativeEvent: { id, index, startMs } }) => {
@@ -453,6 +459,7 @@ export default function BreathingExperience({
               japanese={locale === 'ja-jp'}
               label={label}
               detail={protocol?.kind === 'power' ? t('ui.power_breath') : ''}
+              pauseHintVisible={pauseHintVisible}
               pauseHint={t('ui.tap_to_pause')}
             />
           </View>
