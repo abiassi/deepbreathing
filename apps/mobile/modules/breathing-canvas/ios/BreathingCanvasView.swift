@@ -201,6 +201,8 @@ final class BreathingCanvasView: ExpoView {
   @objc private func resumeDrawing() {
     lastTarget = nil
     wake()
+    // The app still counts as in the background during this notification.
+    link?.isPaused = false
   }
 
   private func wake() {
