@@ -1,7 +1,7 @@
 import { ModeName } from './modes';
 import type { GuidePhaseKind } from './soundGuide';
 
-export const STUDIO_ASSET_VERSION = '3';
+export const STUDIO_ASSET_VERSION = '4';
 export type SoundEngine = 'studio' | 'guide' | 'classic';
 
 // One piece of music for every mode. Three layers restart on unequal periods,
@@ -40,8 +40,8 @@ const LATE_CUE = 0.25;
 // The music makes room for a cue: it falls, waits, then returns.
 const DIP = { fall: 0.06, hold: 0.25, end: 1.25 };
 const DIP_LEVEL: Record<GuidePhaseKind, number> = {
-  inhale: 0.562, exhale: 0.562, // -5 dB
-  inhaleTopUp: 0.708, holdIn: 0.708, holdOut: 0.708, // -3 dB
+  inhale: 0.631, exhale: 0.631, // -4 dB
+  inhaleTopUp: 0.759, holdIn: 0.759, holdOut: 0.759, // -2.4 dB
 };
 
 type Voice = { source: AudioBufferSourceNode; timer?: ReturnType<typeof setTimeout>; cleanup: () => void };

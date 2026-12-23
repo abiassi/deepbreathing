@@ -744,12 +744,12 @@ describe('Studio session playback', () => {
     service.playStudioPhase('inhale');
     const { gain } = bed()[0].source.connections[0] as FakeGain;
     expect(gain.timeline.slice(-4)).toMatchObject([
-      { kind: 'set', value: 1, time: 0 }, { kind: 'linear', value: 0.562, time: 0.06 },
-      { kind: 'set', value: 0.562, time: 0.25 }, { kind: 'linear', value: 1, time: 1.25 },
+      { kind: 'set', value: 1, time: 0 }, { kind: 'linear', value: 0.631, time: 0.06 },
+      { kind: 'set', value: 0.631, time: 0.25 }, { kind: 'linear', value: 1, time: 1.25 },
     ]);
     context.currentTime = 0.75;
     service.playStudioPhase('exhale');
-    expect(gain.timeline.at(-4)?.value).toBeCloseTo(0.781);
+    expect(gain.timeline.at(-4)?.value).toBeCloseTo(0.8155);
     expect(cues()[0].source.stopCalls).toHaveLength(1); // the first cue still rings
     await service.dispose();
   });

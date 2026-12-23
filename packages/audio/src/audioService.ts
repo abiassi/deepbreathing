@@ -523,15 +523,17 @@ export class AudioService {
       this.masterCompressor = null;
       this.masterLimiter = null;
       this.masterSoftClip = this.ctx.createWaveShaper();
-      // tanh(kx)/k: unity gain at low level (slope 1 at 0 — the earlier
-      // /tanh(k) normalization boosted quiet signal by +4.6dB), soft ceiling
-      // tanh(k)/k ≈ 0.695 ≈ -3.2dBFS, matching the web limiter's -3dB
-      // threshold behavior.
-      const k = 1.2;
+      // Straight through up to 0.55, then a knee into a soft ceiling of
+      // 0.695 ≈ -3.2dBFS, matching the web limiter's -3dB threshold behavior.
+      // A plain tanh bends everything below the ceiling too, which was audible
+      // as a strident edge on the pure marimba notes.
+      const linear = 0.55;
+      const knee = 0.695 - linear;
       const curve = new Float32Array(1024);
       for (let i = 0; i < curve.length; i++) {
         const x = (i / (curve.length - 1)) * 2 - 1;
-        curve[i] = Math.tanh(x * k) / k;
+        const level = Math.abs(x);
+        curve[i] = level <= linear ? x : Math.sign(x) * (linear + knee * Math.tanh((level - linear) / knee));
       }
       this.masterSoftClip.curve = curve;
       this.masterSoftClip.oversample = '2x';
