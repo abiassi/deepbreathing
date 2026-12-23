@@ -1,8 +1,7 @@
-// The app's main screen IS the web-parity breathing experience, rendered as an
-// Expo DOM component (WebView on native, plain DOM on web) so it is 1:1 with the
-// branded website by construction. This native host bridges device locale, theme,
-// app-background -> audio-suspend, and sets up the audio session.
-//
+// The app's main screen. BreathingSurface is a native canvas on iOS and the
+// branded website's own DOM experience on Android and web, behind one contract.
+// This host bridges device locale, theme, app-background -> audio-suspend, and
+// sets up the audio session.
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
@@ -30,8 +29,9 @@ import { StatusBar } from 'expo-status-bar';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
 import { metrics, palette } from '../components/mobile-theme';
-import BreathingExperienceDom from '../components/breathing-web/BreathingExperience.dom';
+import BreathingSurface from '../components/BreathingSurface';
 import { parsePersistedJson } from '../breathing/persist-seed';
+import { resolvePersistedMode } from '../breathing/restore-experience';
 import {
   beginMirrorOwnerTransition,
   loadPersistedSnapshot,
@@ -90,38 +90,6 @@ const KEEP_AWAKE_TAG = 'breathing-session';
 
 const toBreathingAppState = (status: typeof AppState.currentState): 'active' | 'background' =>
   status === 'active' ? 'active' : 'background';
-
-const MODE_VALUES = Object.values(ModeName) as ModeName[];
-
-const LEGACY_MODE_ALIASES: Record<string, ModeName> = {
-  box: ModeName.Box,
-  boxbreathing: ModeName.Box,
-  relax: ModeName.Relax,
-  '478': ModeName.Relax,
-  '478relax': ModeName.Relax,
-  coherent: ModeName.Coherent,
-  coherentbreathing: ModeName.Coherent,
-  sigh: ModeName.Sigh,
-  physiologicalsigh: ModeName.Sigh,
-  wimhof: ModeName.WimHof,
-  wimhofbreathing: ModeName.WimHof,
-  pursedlip: ModeName.PursedLip,
-  pursedlipbreathing: ModeName.PursedLip,
-  nadishodhana: ModeName.NadiShodhana,
-  ujjayi: ModeName.Ujjayi,
-  belly: ModeName.Belly,
-  bellybreathing: ModeName.Belly,
-  buteyko: ModeName.Buteyko,
-  tummo: ModeName.Tummo,
-  breathoffire: ModeName.BreathOfFire,
-};
-
-function resolvePersistedMode(raw: unknown): ModeName | null {
-  if (typeof raw !== 'string') return null;
-  if (MODE_VALUES.includes(raw as ModeName)) return raw as ModeName;
-  const normalized = raw.trim().toLowerCase().replace(/[\s_-]+/g, '');
-  return LEGACY_MODE_ALIASES[normalized] ?? null;
-}
 
 function normalizeHexColor(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
@@ -1122,9 +1090,10 @@ export default function HomeScreen() {
       />
       <SafeAreaView style={styles.safeArea} edges={[]}>
         {snapshotReady && ready ? (
-          <BreathingExperienceDom
+          <BreathingSurface
             key={snapshotVersion}
             backRequest={backRequest}
+            // Web view settings, unused by the native canvas.
             dom={{
               style: { flex: 1, backgroundColor: baseBackdrop },
               contentInsetAdjustmentBehavior: 'never',
