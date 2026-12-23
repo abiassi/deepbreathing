@@ -47,28 +47,52 @@ test("mobile: one particle field runs from launch to finish", () => {
   assert.doesNotMatch(pb, /sessionMix|class Particle\b/, "a second set of idle motes must not return");
 });
 
-test("mobile: touch moves waiting motes, lets them return, and never reaches a session", () => {
+test("mobile: touch moves motes at rest and mid-breath, and lets them flow back", () => {
   const motes = { count: 3, x: [100, 200, 300], y: [100, 100, 100], radius: [2, 2, 2] };
   const still = { active: false, x: 0, y: 0, vx: 0, vy: 0, pressBurst: 0, swirl: 0 };
   const press = { ...still, active: true, x: 90, y: 100, pressBurst: 1 };
   const orb = { x: 1000, y: 1000, vx: 0, vy: 0 };
   const furthest = (motion) => Math.max(...motes.x.map((x, i) => Math.hypot(motion.x[i] - x, motion.y[i] - motes.y[i])));
   const run = (motion, resting, pointer, seconds) => {
-    for (let t = 0; t < seconds; t += 1 / 60) motion.step(resting, 1 / 60, pointer, orb, null);
+    for (let t = 0; t < seconds; t += 1 / 60) motion.step(resting, 1 / 60, pointer, orb, 77, 0, null);
   };
 
   const waiting = createRestingMotion(motes);
   run(waiting, true, still, 5);
   assert.ok(furthest(waiting) < 8, "an untouched mote only floats around its place");
   run(waiting, true, press, 1);
-  assert.ok(furthest(waiting) > 12, "a press parts the motes near it");
-  run(waiting, true, still, 3);
+  assert.ok(furthest(waiting) > 30, "a press parts the motes near it");
+  run(waiting, true, still, 4);
   assert.ok(furthest(waiting) < 8, "and they come back");
   assert.equal(waiting.isSettling(), false);
 
   const breathing = createRestingMotion(motes);
-  run(breathing, false, press, 5);
-  assert.ok(furthest(breathing) < 0.1, "a session is left to the breath alone");
+  run(breathing, false, still, 5);
+  assert.ok(furthest(breathing) < 0.1, "an untouched session is left to the breath alone");
+  run(breathing, false, press, 1);
+  assert.ok(furthest(breathing) > 30, "a press parts the motes mid-breath too");
+  run(breathing, false, still, 4);
+  assert.ok(furthest(breathing) < 0.1, "and they rejoin the breath");
+});
+
+test("mobile: motes make way for the orb, wherever it is dragged", () => {
+  const count = 60;
+  const motes = {
+    count, radius: Array(count).fill(2),
+    x: Array.from({ length: count }, (_, i) => 100 + 4 * i), y: Array.from({ length: count }, (_, i) => 200 + (i % 7)),
+  };
+  const finger = { active: true, x: 100, y: 200, vx: 0, vy: 0, pressBurst: 0, swirl: 0 };
+  const body = 77;
+  const motion = createRestingMotion(motes);
+  for (let t = 0; t < 2; t += 1 / 60) {
+    const x = Math.min(220, 60 + 160 * t);
+    motion.step(false, 1 / 60, { ...finger, x }, { x, y: 200, vx: x < 220 ? 160 : 0, vy: 0 }, body, x - 60, null);
+    // The slow float takes a second to fade once a session starts.
+    if (t < 1) continue;
+    for (let i = 0; i < count; i++) {
+      assert.ok(Math.hypot(motion.x[i] - x, motion.y[i] - 200) > body * 1.1, "no mote is drawn under the orb");
+    }
+  }
 });
 
 test("mobile: play triangle keeps the sharp-desktop geometry with subtle radius", () => {

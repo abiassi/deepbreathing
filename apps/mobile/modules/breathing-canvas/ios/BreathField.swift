@@ -18,6 +18,13 @@ struct BreathForces {
   var gap = 1.2, reach = 0.3, attack = 3.0
 }
 
+/// How large the orb is drawn, as a share of its full layout size.
+enum OrbBody {
+  static let rest = 0.6
+  static let peak = 0.9
+  static func scale(_ fullness: Double) -> Double { rest + (peak - rest) * fullness }
+}
+
 struct Mote {
   var x: Float
   var y: Float
@@ -41,6 +48,10 @@ private let tau = Double.pi * 2
 private let opacityBase = 0.8
 private let moteSize = 1.9
 private let loose = 0.5
+/// Closest motes rest to the empty orb, in its own radii. The wobble reaches about 1.13.
+private let restCushion = 1.2
+/// How much denser the waiting field is near the orb. 0 is even.
+private let nestle = 0.45
 
 @inline(__always) func clamp(_ n: Double, _ lo: Double, _ hi: Double) -> Double {
   n < lo ? lo : n > hi ? hi : n
@@ -49,8 +60,9 @@ private let loose = 0.5
 /// Math.round: halves go up.
 @inline(__always) private func jsRound(_ n: Double) -> Double { (n + 0.5).rounded(.down) }
 
-/// Port of `createBreathSim` in packages/domain/src/particle-sim.ts. Keep the two in step:
-/// same storage precision, same formulas, same order of random draws.
+/// Port of `createBreathSim` in packages/domain/src/particle-sim.ts, with the same storage precision
+/// and the same order of random draws. Two things differ on purpose, for the smaller orb drawn here:
+/// the halo gathers round `OrbBody.peak`, and motes close in on the orb as it empties. Keep the rest in step.
 final class BreathField {
   struct Frame {
     var width: Double
@@ -83,6 +95,7 @@ final class BreathField {
   private var time = 0.0
   private var sway = 0.0
   private var lastPhase = BreathPhase.idle
+  private var lastVolume = 0.0
   private var direction = 1.0, directionTarget = 1.0
   private var breath = 0.0
   private var plume = 0.0
@@ -159,12 +172,13 @@ final class BreathField {
 
   /// Advances the field and returns the uniform opacity of this frame.
   func advance(_ p: Frame, forces: BreathForces, mode: String) -> Double {
-    let surface = p.radius / 1.08 * (0.6 + 0.4 * clamp(p.volume, 0, 1))
+    let orb = p.radius / 1.08
     if !started {
-      for i in 0..<count { scatter(i, p, keepOut: p.radius * 0.7) }
+      for i in 0..<count { scatter(i, p, keepOut: orb * OrbBody.rest * restCushion) }
       started = true
     }
-    if !p.reducedMotion { step(p, surface, forces, mode) }
+    if !p.reducedMotion { step(p, orb * OrbBody.scale(clamp(p.volume, 0, 1)), forces, mode) }
+    lastVolume = p.volume
     return opacityBase * (p.reducedMotion ? 0.95 : 1 + 0.1 * sip - 0.12 * rest)
   }
 
@@ -209,6 +223,14 @@ final class BreathField {
       x[i] = Float((rng.next() * 1.1 - 0.05) * p.width)
       y[i] = Float((rng.next() * 1.1 - 0.05) * p.height)
       if hypot(Double(x[i]) - p.centerX, Double(y[i]) - p.centerY) > keepOut { break }
+    }
+    let dx = Double(x[i]) - p.centerX, dy = Double(y[i]) - p.centerY
+    let d = hypot(dx, dy), span = 1.6 * p.radius
+    let t = (d - keepOut) / span
+    if t > 0, t < 1 {
+      let near = (keepOut + span * t * (1 - nestle + nestle * t)) / d
+      x[i] = Float(p.centerX + dx * near)
+      y[i] = Float(p.centerY + dy * near)
     }
     homeX[i] = Float(Double(x[i]) / p.width)
     homeY[i] = Float(Double(y[i]) / p.height)
@@ -287,7 +309,7 @@ final class BreathField {
         px = Double(homeX[i]) * w + cos(a) * far
         py = Double(homeY[i]) * h + sin(a) * far
       }
-      settleHome(i, px, py, p, clear: R * 0.8, margin: margin)
+      settleHome(i, px, py, p, clear: R / 1.08 * OrbBody.rest * restCushion, margin: margin)
     }
   }
 
@@ -346,7 +368,8 @@ final class BreathField {
     sway += dt * 0.11
     // A small screen has less room round the orb, so every mode's gap shrinks in proportion.
     let roomy = clamp((min(cx, cy, h - cy) / R - 1.08) / 0.8, 0.3, 1)
-    let inner = (1.08 + max(0.01, recipe.gap - 1.08) * roomy) * R
+    let stand = (1.08 + max(0.01, recipe.gap - 1.08) * roomy) * 1.08
+    let inner = stand * R / 1.08 * OrbBody.peak
     let margin = recipe.reach * R
 
     let invR = 1 / R
@@ -380,10 +403,16 @@ final class BreathField {
     let slideCoeff = R * 1.3 * (inhale + hold)
     let eager = max(1, recipe.attack / 4)
     let eagerInhale = inhale * eager
-    let skinBase = surface * (inner * invR * 1.08)
-    let skinLot = surface * 0.35 * roomy
+    let restSkin = R / 1.08 * OrbBody.rest * restCushion
+    let volume = clamp(p.volume, 0, 1)
+    let skinBase = surface * (restCushion + (stand - restCushion) * volume)
+    let skinLot = surface * (0.2 + (0.35 * roomy - 0.2) * volume)
     let liftMin = surface * 1.16
-    let negDtRespMul = -dt * (recipe.attack > 6 ? 2 : 1)
+    // After a stop, the motes gathered round the orb close in with it as it empties.
+    let closing = phase == .idle ? min(0, p.volume - lastVolume) / max(dt, 0.001) * (inner - restSkin) : 0
+    let closeFrom = inner + R
+    let invCloseSpan = 1 / R
+    let negDtRespMul = -dt * (recipe.attack > 6 || phase == .idle ? 2 : 1)
 
     for i in 0..<count {
       let px = Double(x[i]), py = Double(y[i])
@@ -423,7 +452,11 @@ final class BreathField {
       // A home behind the orb is reached by going round it.
       let inward = -(gapX * ux + gapY * uy)
       if inward > 0 {
-        let turn = inward * clamp(2.2 - d * invInner, 0, 1)
+        // One on this side is reached straight in, so the orb is not left with a bare ring round it.
+        let homeOut = d - inward
+        let aside = abs(ux * gapY - uy * gapX)
+        let behind = homeOut <= 0 ? 1 : clamp(2 * aside / homeOut - 0.5, 0, 1)
+        let turn = inward * behind * clamp(2.2 - d * invInner, 0, 1)
         let way: Double = ux * gapY - uy * gapX < 0 ? -1 : 1
         gapX += turn * (ux - way * uy)
         gapY += turn * (uy + way * ux)
@@ -482,6 +515,11 @@ final class BreathField {
         let out = (skin - d) * 5
         tx += ux * out
         ty += uy * out
+      }
+      if closing < 0 {
+        let pull = closing * (0.7 + 0.45 * berthFrac[i]) * clamp((closeFrom - d) * invCloseSpan, 0, 1)
+        tx += pull * ux
+        ty += pull * uy
       }
       if homeward > 0 {
         tx += homeward * (gapX * bendX - gapY * bendY)

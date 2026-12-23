@@ -29,19 +29,22 @@ struct LaunchFade {
   }
 }
 
-/// What the motes do between sessions: a slow float, and a gentle answer to touch. Mirrors
-/// components/breathing-web/lib/resting-motion.ts.
+/// How the motes answer to touch, at rest and while breathing, plus a slow float between sessions.
+/// Mirrors components/breathing-web/lib/resting-motion.ts.
 ///
 /// It only displaces where a mote is drawn. `BreathField` keeps the real positions, so a touch
-/// always springs back, and a session starts from the very motes that were waiting.
+/// always flows back into the breath, and a session starts from the very motes that were waiting.
 final class RestingMotion {
   private static let floatReach = 5.0
   private static let calmRate = 3.0
-  // Critically damped, so a displaced mote returns without swinging past its place.
-  private static let spring = (k: 25.0, c: 10.0)
-  private static let touchRadius = 190.0
-  private static let pressPush = 700.0
-  private static let swirlPeak = 900.0
+  // Soft and just under critical damping, so motes trail the finger and drift back with a little life.
+  private static let spring = (k: 10.0, c: 5.0)
+  private static let touchRadius = 200.0
+  private static let pressPush = 1400.0
+  /// Strong enough that, against the spring, a swipe carries motes as far as the first version did.
+  private static let swirlPeak = 3400.0
+  /// A moving finger also opens a path. Turning alone is hard to see in a field this dense.
+  private static let partPush = 3200.0
   private static let fullSwirlSpeed = 1400.0
   private static let orbRadius = 175.0
   private static let orbWake = 0.85
@@ -50,7 +53,11 @@ final class RestingMotion {
   private static let rippleStart = 30.0
   private static let rippleSpeed = 240.0
   private static let rippleBand = 120.0
-  private static let ripplePush = 900.0
+  private static let ripplePush = 1500.0
+  /// Closest a displaced mote is drawn to the orb, in orb radii. The wobble reaches about 1.13.
+  private static let orbClearance = 1.16
+  /// Extra clearance, different for each mote, so a dragged orb parts them instead of sweeping up a ring.
+  private static let orbSpread = 0.4
   static let rippleLife = 0.9
 
   private struct Offset {
@@ -63,7 +70,7 @@ final class RestingMotion {
   private let jitter: [Double]
   private var offsets: [Offset]
   private var time = 0.0
-  /// 1 at rest, 0 while breathing. Scales everything here, so none of it reaches a session.
+  /// 1 at rest, 0 while breathing. Scales the float only.
   private var calm = 1.0
   private var displaced = false
 
@@ -78,18 +85,24 @@ final class RestingMotion {
     offsets = Array(repeating: Offset(), count: count)
   }
 
-  func step(resting: Bool, dt: Double, field: BreathField, pointer: Pointer, orb: OrbMotion, rippleAge: Double?) {
+  /// `body` is the orb's drawn radius, and `carried` how far it is from home.
+  func step(
+    resting: Bool, dt: Double, field: BreathField, pointer: Pointer, orb: OrbMotion, body: Double, carried: Double,
+    rippleAge: Double?
+  ) {
     time += dt
     calm += ((resting ? 1 : 0) - calm) * (1 - exp(-dt * Self.calmRate))
     let orbSpeed = hypot(orb.vx, orb.vy)
     let pulling = pointer.active && hypot(pointer.x - orb.x, pointer.y - orb.y) < Self.orbRadius
     let residual = !pointer.active && orbSpeed > Self.orbResidualSpeed
-    guard displaced || pointer.active || residual || rippleAge != nil else { return }
+    guard displaced || pointer.active || residual || carried > 0.5 || rippleAge != nil else { return }
 
     let wake = pulling ? Self.orbWake : residual ? Self.orbResidualWake * min(1, orbSpeed / 420) : 0
-    let press = Self.pressPush * pointer.pressBurst
-    let swirl = min(hypot(pointer.vx, pointer.vy) / Self.fullSwirlSpeed, 1)
-      * Self.swirlPeak * pointer.swirl * (pointer.vx >= 0 ? 1 : -1)
+    let stir = min(hypot(pointer.vx, pointer.vy) / Self.fullSwirlSpeed, 1) * pointer.swirl
+    let press = Self.pressPush * pointer.pressBurst + Self.partPush * stir
+    let swirl = Self.swirlPeak * stir * (pointer.vx >= 0 ? 1 : -1)
+    let solid = body * Self.orbClearance
+    let spread = body * Self.orbSpread * min(1, carried / 40)
     displaced = false
     for i in offsets.indices {
       var o = offsets[i]
@@ -118,10 +131,21 @@ final class RestingMotion {
         ax += dx * push
         ay += dy * push
       }
-      o.vx += (ax * calm - Self.spring.k * o.x - Self.spring.c * o.vx) * dt
-      o.vy += (ay * calm - Self.spring.k * o.y - Self.spring.c * o.vy) * dt
+      o.vx += (ax - Self.spring.k * o.x - Self.spring.c * o.vx) * dt
+      o.vy += (ay - Self.spring.k * o.y - Self.spring.c * o.vy) * dt
       o.x += o.vx * dt
       o.y += o.vy * dt
+      // Nothing is ever drawn under the orb, wherever it is dragged or however fast it swells.
+      let ox = Double(fieldX) + o.x - orb.x, oy = Double(fieldY) + o.y - orb.y
+      let away = hypot(ox, oy), stand = solid + spread * jitter[i]
+      if away < stand, away > 0.001 {
+        let ux = ox / away, uy = oy / away
+        o.x += ux * (stand - away)
+        o.y += uy * (stand - away)
+        let inward = min(0, o.vx * ux + o.vy * uy)
+        o.vx -= inward * ux
+        o.vy -= inward * uy
+      }
       if abs(o.x) + abs(o.y) > 0.05 || abs(o.vx) + abs(o.vy) > 0.5 { displaced = true }
       offsets[i] = o
     }

@@ -61,6 +61,7 @@ const LAUNCH_SHADES = 16;
 /** Time for motes to finish fading in when a touch cuts the launch short. */
 const LAUNCH_LIFT_S = 0.35;
 const IDLE_AFTER_MS = 4000;
+const STIR_FADE = 5;
 
 const ParticleBackground: React.FC<ParticleProps> = React.memo(({
   phase,
@@ -443,6 +444,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
         resting = createRestingMotion(motes);
         launchJitter = Float64Array.from({ length: motes.count }, () => Math.random());
       }
+      const volume = externalVolumeRef.current?.current ?? 0;
       const light = sim.advance({
         width: displayWidth,
         height: displayHeight,
@@ -452,7 +454,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
         radius: orbRadius * 1.08,
         mode: modeRef.current,
         phase: currentPhase,
-        volume: externalVolumeRef.current?.current ?? 0,
+        volume,
         dt: deltaSeconds,
         reducedMotion,
       });
@@ -465,12 +467,16 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
           ripple.current = null;
           rippleAge = null;
         }
+        // A finger that stops moving stops stirring.
+        const stir = Math.exp(-deltaSeconds * STIR_FADE);
+        pointerRef.current.vx *= stir;
+        pointerRef.current.vy *= stir;
         resting.step(currentPhase === BreathingPhase.Idle, deltaSeconds, pointerRef.current, {
           x: orbHomeX + (spring?.x ?? 0),
           y: orbHomeY + (spring?.y ?? 0),
           vx: spring?.vx ?? 0,
           vy: spring?.vy ?? 0,
-        }, rippleAge);
+        }, orbRadius * (0.6 + 0.4 * volume), Math.hypot(spring?.x ?? 0, spring?.y ?? 0), rippleAge);
       }
       const x = reducedMotion ? motes.x : resting.x;
       const y = reducedMotion ? motes.y : resting.y;

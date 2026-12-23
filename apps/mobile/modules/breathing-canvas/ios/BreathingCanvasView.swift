@@ -54,6 +54,7 @@ final class BreathingCanvasView: ExpoView {
   private static let haloSettleSpeed = 32.0
   private static let haloOpacity = (base: 0.32, peak: 0.45)
   private static let moteOpacity = 0.7
+  private static let stirFade = 5.0
   private static let idleSeconds = 4.0
   /// Critically damped, per second. The orb is back at rest about half a second after a stop.
   private static let settleRate = 9.0
@@ -314,7 +315,7 @@ final class BreathingCanvasView: ExpoView {
   // MARK: - Touch
 
   private var ballCenter: CGPoint { CGPoint(x: orbCenter.x + orbMotion.x, y: orbCenter.y + orbMotion.y) }
-  private var bodyScale: Double { 0.6 + 0.4 * scale }
+  private var bodyScale: Double { OrbBody.scale(scale) }
 
   private func orbContains(_ point: CGPoint) -> Bool {
     let local = CGPoint(
@@ -531,7 +532,7 @@ final class BreathingCanvasView: ExpoView {
     over.transform = CGAffineTransform(translationX: orbMotion.x, y: orbMotion.y)
 
     let glow = entrance("glow", wallMs)
-    let glowScale = 0.65 + 0.5 * scale
+    let glowScale = 0.65 + 0.375 * scale
     let lift = min(1, stretch.value / Self.haloStretchMax)
     halo.position = CGPoint(x: haloMotion.x * glow.scale, y: 0)
     halo.opacity = Float(glow.opacity * (Self.haloOpacity.base + (Self.haloOpacity.peak - Self.haloOpacity.base) * lift))
@@ -585,9 +586,13 @@ final class BreathingCanvasView: ExpoView {
 
     if let start = rippleStart, now - start >= RestingMotion.rippleLife { rippleStart = nil }
     if !reduceMotion {
+      // A finger that stops moving stops stirring.
+      pointer.vx *= exp(-dt * Self.stirFade)
+      pointer.vy *= exp(-dt * Self.stirFade)
       resting.step(
         resting: phase == .idle, dt: dt, field: field, pointer: pointer,
         orb: OrbMotion(x: ballCenter.x, y: ballCenter.y, vx: orbMotion.vx, vy: orbMotion.vy),
+        body: orbSize / 2 * bodyScale, carried: hypot(orbMotion.x, orbMotion.y),
         rippleAge: rippleStart.map { max(0, now - $0) })
     }
 

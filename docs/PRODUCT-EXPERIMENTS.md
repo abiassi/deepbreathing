@@ -90,6 +90,11 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - Pacing and particle physics are ports of `packages/domain`. Android and web keep the DOM version.
 - After the first device check on 2026-12-23, iOS and the Android web view draw one particle field from launch to finish, as the web app does. Before, 46 waiting particles crossfaded into about 1,400 breathing ones on Play and were scattered again on pause.
 - While waiting, those particles float by about 5 pt and give way to touch, then return. The web app's stay still while waiting, except in Ujjayi. The float fades out as a session starts.
+- After the second device check on 2026-12-23:
+  - The orb on iOS peaks at 0.90 of its full size instead of 1.00. The resting size stays 0.60. The glow shrinks to match.
+  - Touch and orb drags move the particles during a session too, not only while waiting. A swipe carries them about as far as it did in the web view version, then they flow back. This applies to iOS and the Android web view.
+  - On iOS, particles close in on the orb as it empties. The nearest ones rest at about 1.2 times its radius after an exhale or a pause, down from about 2.0.
+  - Android keeps its orb size and resting distance, and the web app is unchanged.
 - On iOS, the orb eases back to rest in about half a second after a pause or finish, and a quick resume continues from its current size. The play triangle clears before the label arrives.
 - Small differences from the web view version: the Wim Hof round label clears the Dynamic Island, Wim Hof ends with the orb at rest, its End Hold button no longer pushes the orb up, its recovery breath shows "Deep breath in" instead of the stopped timer, resuming keeps the exact elapsed time instead of rounding down to a second, Japanese labels no longer break inside an ellipsis, the language picker is a native menu, and particles stay sharp under the status bar, where iOS blurred the web view's edge.
 
