@@ -509,7 +509,7 @@ export default function BreathingExperience({
           <Animated.View
             pointerEvents={paceBarVisible ? 'auto' : 'none'}
             accessibilityElementsHidden={!paceBarVisible}
-            style={[styles.paceBar, { paddingBottom: insets.bottom + 14 }, slide(paceBarVisible, 140, 500)]}
+            style={[styles.paceBar, { paddingBottom: insets.bottom + 14, paddingHorizontal: rem(3) }, slide(paceBarVisible, 140, 500)]}
           >
             <View style={{ width: '100%', maxWidth: rem(12), gap: rem(0.375) }}>
               <Text allowFontScaling={false} style={[styles.speed, { color: soft }]}>{t('ui.speed')}</Text>
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
   round: { borderRadius: 999, opacity: 0.9 },
   endHold: { minHeight: metrics.target, borderRadius: 999, borderWidth: 2, boxShadow: '0 10px 15px rgba(0,0,0,0.1)' },
   settings: { position: 'absolute' },
-  paceBar: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingHorizontal: 48 },
+  paceBar: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
   speed: { fontSize: 10, lineHeight: 15, fontWeight: '600', letterSpacing: 3, textTransform: 'uppercase', textAlign: 'center', opacity: 0.7 },
   medium: { fontWeight: '500' },
   semibold: { fontWeight: '600' },
