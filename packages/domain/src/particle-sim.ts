@@ -127,6 +127,7 @@ export function createBreathSim(width: number, height: number): BreathSim {
   const noise = createNoise();
   const x = new Float32Array(count), y = new Float32Array(count);
   const vx = new Float32Array(count), vy = new Float32Array(count);
+  const fx = new Float32Array(count), fy = new Float32Array(count);
   const size = new Float32Array(count), own = new Float32Array(count), pace = new Float32Array(count), lot = new Float32Array(count);
   const response = new Float32Array(count), bond = new Float32Array(count);
   const halo = new Float32Array(count);
@@ -426,7 +427,12 @@ export function createBreathSim(width: number, height: number): BreathSim {
     const skinBase = surface * (inner * invR * 1.08);
     const skinLot = surface * 0.35 * roomy;
     const liftMin = surface * 1.16;
+    const cushion = liftMin * 1.06;
+    const invCushionBand = 1 / (cushion - liftMin);
     const negDtRespMul = -dt * (recipe.attack > 6 ? 2 : 1);
+    // Short C1-smooth pre-filter on breath target velocity (tau ~21ms) removes 1-frame force snaps
+    // at breath transitions while keeping orb-skin clearance unlagged and <=25ms response lag.
+    const forceEase = 1 - Math.exp(-dt * 48);
 
     for (let i = 0; i < count; i++) {
       const px = x[i], py = y[i];
@@ -539,22 +545,32 @@ export function createBreathSim(width: number, height: number): BreathSim {
         ty -= outY * back;
       }
 
-      // Motes each stand off by their own distance, so the swelling orb never sweeps them into a ring.
-      const skin = skinBase + skinLot * lot[i];
-      if (d < skin) {
-        const out = (skin - d) * 5;
-        tx += ux * out;
-        ty += uy * out;
-      }
-
       if (homeward > 0) {
         tx += homeward * (gapX * bendX - gapY * bendY);
         ty += homeward * (gapY * bendX + gapX * bendY);
       }
 
+      fx[i] += (tx - fx[i]) * forceEase;
+      fy[i] += (ty - fy[i]) * forceEase;
+      let targetVx = fx[i];
+      let targetVy = fy[i];
+
+      // Motes each stand off by their own distance, so the swelling orb never sweeps them into a ring.
+      // Smooth quadratic cushion just outside liftMin prevents hard 1-frame boundary snaps.
+      const skin = skinBase + skinLot * lot[i];
+      if (d < skin || d < cushion) {
+        let out = d < skin ? (skin - d) * 5 : 0;
+        if (d < cushion) {
+          const pen = (cushion - d) * invCushionBand;
+          out += pen * pen * R * 1.5;
+        }
+        targetVx += ux * out;
+        targetVy += uy * out;
+      }
+
       const follow = 1 - Math.exp(negDtRespMul * response[i]);
-      vx[i] += (tx - vx[i]) * follow;
-      vy[i] += (ty - vy[i]) * follow;
+      vx[i] += (targetVx - vx[i]) * follow;
+      vy[i] += (targetVy - vy[i]) * follow;
       x[i] = px + vx[i] * dt;
       y[i] = py + vy[i] * dt;
       const ox = x[i] - cx, oy = y[i] - cy;
