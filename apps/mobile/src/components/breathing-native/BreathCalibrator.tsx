@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
+import { GestureDetector, useLongPressGesture } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
 import {
   BREATHING_PATTERNS,
@@ -18,7 +19,7 @@ import { tokens, withAlpha } from './theme';
 
 const MAX_HOLD_MS = CALIBRATION_MAX_EXHALE_SECONDS * 1000;
 /** Size of the inner disc before a hold, as a share of the pad. It fills the pad at the longest exhale. */
-const RESTING_DISC = 0.6;
+const RESTING_DISC = 0.72;
 
 type Stage =
   | { kind: 'ready' | 'tooShort' }
@@ -75,6 +76,19 @@ export function BreathCalibrator({ theme, scale, mode, reduceMotion, formatDecim
     setStage({ kind: 'ready' });
   };
 
+  // A native recogniser keeps the touch from the page's scrolling when the finger drifts during a long exhale.
+  const hold = useLongPressGesture({
+    minDuration: 0,
+    maxDistance: 10_000,
+    shouldCancelWhenOutside: false,
+    runOnJS: true,
+    onActivate: begin,
+    onDeactivate: ({ canceled }) => {
+      if (!canceled) finish();
+      else if (holding) reset();
+    },
+  });
+
   const finishAtLimit = useEffectEvent(finish);
   const startMs = stage.kind === 'holding' ? stage.startMs : null;
   useEffect(() => {
@@ -101,39 +115,35 @@ export function BreathCalibrator({ theme, scale, mode, reduceMotion, formatDecim
         <Text allowFontScaling={false} style={[font(0.875, 1.25), { color: soft }]}>{t('ui.calibrate_instruction')}</Text>
       </View>
 
-      <View
-        accessible
-        accessibilityRole="button"
-        accessibilityLabel={t(holding ? 'ui.calibrate_holding' : 'ui.calibrate_hold_cta')}
-        onAccessibilityTap={holding ? finish : begin}
-        // Keeping the touch also stops the page from scrolling when the finger drifts during a long exhale.
-        onStartShouldSetResponder={() => true}
-        onResponderTerminationRequest={() => false}
-        onResponderGrant={begin}
-        onResponderRelease={finish}
-        onResponderTerminate={reset}
-        style={[styles.pad, { width: pad, height: pad, borderRadius: pad / 2, borderColor: withAlpha(pattern.color, 0.45) }]}
-      >
-        <Animated.View
-          pointerEvents="none"
-          style={[StyleSheet.absoluteFill, {
-            borderRadius: pad / 2,
-            backgroundColor: withAlpha(pattern.color, holding ? 0.3 : 0.18),
-            transform: [{ scale: RESTING_DISC + (1 - RESTING_DISC) * (reduceMotion ? 0 : filled) }],
-            transitionProperty: 'transform',
-            transitionDuration: reduceMotion ? 0 : holding ? MAX_HOLD_MS : 300,
-            transitionTimingFunction: holding ? 'linear' : 'ease-out',
-          }]}
-        />
-        {holding || stage.kind === 'result' ? (
-          <>
-            {stage.kind === 'result' && <Icon name="check" size={rem(1.25)} color={ink} />}
-            <Text allowFontScaling={false} style={[font(1.875, 2.25), styles.semibold, styles.tabular, { color: ink }]}>{seconds(elapsedMs / 1000)}</Text>
-          </>
-        ) : (
-          <Text allowFontScaling={false} style={[font(0.875, 1.25), styles.semibold, styles.centered, { color: ink, paddingHorizontal: rem(1.5) }]}>{t('ui.calibrate_hold_cta')}</Text>
-        )}
-      </View>
+      <GestureDetector gesture={hold}>
+        <View
+          accessible
+          accessibilityRole="button"
+          accessibilityLabel={t(holding ? 'ui.calibrate_holding' : 'ui.calibrate_hold_cta')}
+          onAccessibilityTap={holding ? finish : begin}
+          style={[styles.pad, { width: pad, height: pad, borderRadius: pad / 2, borderColor: withAlpha(pattern.color, 0.45) }]}
+        >
+          <Animated.View
+            pointerEvents="none"
+            style={[StyleSheet.absoluteFill, {
+              borderRadius: pad / 2,
+              backgroundColor: withAlpha(pattern.color, holding ? 0.3 : 0.18),
+              transform: [{ scale: RESTING_DISC + (1 - RESTING_DISC) * (reduceMotion ? 0 : filled) }],
+              transitionProperty: 'transform',
+              transitionDuration: reduceMotion ? 0 : holding ? MAX_HOLD_MS : 300,
+              transitionTimingFunction: holding ? 'linear' : 'ease-out',
+            }]}
+          />
+          {holding || stage.kind === 'result' ? (
+            <>
+              {stage.kind === 'result' && <Icon name="check" size={rem(1.25)} color={ink} />}
+              <Text allowFontScaling={false} style={[font(1.875, 2.25), styles.semibold, styles.tabular, { color: ink }]}>{seconds(elapsedMs / 1000)}</Text>
+            </>
+          ) : (
+            <Text allowFontScaling={false} style={[font(0.875, 1.25), styles.semibold, styles.centered, { color: ink, paddingHorizontal: rem(1.5) }]}>{t('ui.calibrate_hold_cta')}</Text>
+          )}
+        </View>
+      </GestureDetector>
 
       <View style={{ minHeight: rem(2.5), justifyContent: 'center' }}>
         {stage.kind === 'result' ? (
