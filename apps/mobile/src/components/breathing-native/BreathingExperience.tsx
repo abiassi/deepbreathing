@@ -543,8 +543,10 @@ export default function BreathingExperience({
           speed={speed}
           muted={muted}
           sessionSeconds={Math.floor((session?.elapsedMs ?? 0) / 1000)}
+          reduceMotion={reduceMotion}
           formatDecimal={formatDecimal}
           onSpeed={changeSpeed}
+          onHaptic={() => void onEvent?.('pace_haptic')}
           onToggleMute={() => setMuted(!muted)}
           onToggleTheme={() => setThemeOverride(theme === 'dark' ? 'light' : 'dark')}
           onClose={() => setSettingsOpen(false)}
