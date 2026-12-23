@@ -80,8 +80,8 @@ The pre-Studio thinned iPhone install was about 28.5 MB. Measure the next thinne
 - `react-native-audio-api` needs FFmpeg to decode the Studio AAC-LC recordings (verified at
   source in `react-native-audio-api@0.13.6`: `AudioDecoding.h` routes `.m4a`/`.aac`/`.mp4`
   exclusively to FFmpeg with no OS hardware decoder fallback). Keep the separate static Opus
-  and Vorbis libraries disabled. Metro bundles the same 21 VBR AAC-LC files
-  (2,449,405 bytes) as the web app from `public/audio/studio`. Rebuild native binaries
+  and Vorbis libraries disabled. Metro bundles the same 7 AAC-LC files
+  (1,128,487 bytes) as the web app from `public/audio/studio`. Rebuild native binaries
   after changing decoder flags. Older development builds will use classic cues.
 - Import lucide icons from `src/components/breathing-web/icons.ts`. Metro does not
   tree-shake, so `from 'lucide-react'` embeds all icons (about 1.8 MB).

@@ -1,4 +1,4 @@
-import { STUDIO_ASSET_VERSION, StudioAudioPlayer, type StudioStemId, type SoundEngine } from './studio';
+import { STUDIO_ASSET_VERSION, STUDIO_ROOT_HZ, StudioAudioPlayer, type StudioStemId, type SoundEngine } from './studio';
 import { ModeName } from './modes';
 import { ladderBaseHz, roomImpulseResponse, SoundGuide, soundGuideProfileFor, type GuidePhaseKind } from './soundGuide';
 
@@ -1801,7 +1801,8 @@ export class AudioService {
    * a 10 Hz flutter.
    */
   public inKeyBinauralCarrierHz(colorHex?: string) {
-    return ladderBaseHz(this.getDroneRootFrequency(colorHex || this.themeColor)) * 0.75;
+    const root = this.sessionSound === 'studio' ? STUDIO_ROOT_HZ : this.getDroneRootFrequency(colorHex || this.themeColor);
+    return ladderBaseHz(root) * 0.75;
   }
 
   public async startSoundGuide(colorHex?: string) {

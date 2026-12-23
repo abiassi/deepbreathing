@@ -24,6 +24,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | Date | Entry | Status |
 |------|-------|--------|
 | 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
+| 2026-12-23 | [Studio continuous music with marimba cues](#studio-continuous) | 🎧 Trial on a branch |
 | 2026-12-21 | [Studio 7-mode audio suite](#studio-seven) | ⏳ Awaiting release |
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
@@ -105,6 +106,18 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 **Measure-after:** `2027-01-08`
 
 ---
+
+<a id="studio-continuous"></a>
+
+### 2026-12-23: Studio continuous music with marimba cues
+
+**Trial on a branch, not released.** [Implementation](../packages/audio/src/studio.ts)
+
+**Hypothesis.** Music that changes with every phase becomes tiring, most of all at a quick pace. Continuous music that ignores the breath, with a short cue on each phase, will stay comfortable for longer without losing eyes-closed guidance. This contradicts the Studio 7-mode hypothesis below, which relies on a different musical attack per phase.
+
+**Change.** All seven Studio modes share one piece of music and four marimba notes: higher for the inhale, lower for the exhale, and a quieter repeat on each hold. Three layers restart every 31, 37 and 23 seconds. The music dips by 3–5 dB at each cue. Pace changes move the cues only. The set is 7 AAC-LC files (1,128,487 bytes), down from 21 (2,449,405 bytes). Web loads all 7 for the first session, which is more than a single mode needed before.
+
+**Before release.** Set the baseline, thresholds and read date. If Studio 7-mode ships first, let its window close or record it as interrupted.
 
 <a id="studio-seven"></a>
 
