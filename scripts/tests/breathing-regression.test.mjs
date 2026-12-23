@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createRestingMotion } from "../../apps/mobile/src/components/breathing-web/lib/resting-motion.ts";
 
 const ROOT = process.cwd();
 const MOBILE = path.join(ROOT, "apps/mobile/src/components/breathing-web");
@@ -41,26 +42,57 @@ test("mobile: ONE speed measure — no per-phase sliders, no toggle pill", () =>
   assert.match(exp, /minimal/, "bare (label-less) slider mode exists");
 });
 
-test("mobile: particles idle-float — no outward expulsion, no pile, no center rake", () => {
-  const idleIdx = pb.indexOf("// Idle: pure float");
-  assert.ok(idleIdx >= 0, "idle branch documented");
-  const idleBlock = pb.slice(idleIdx, idleIdx + 500);
-  assert.match(idleBlock, /targetRadialSpeed = 0/, "idle radial must be 0 (float, not expulsion)");
-  assert.match(pb, /prevPhaseRef\.current !== BreathingPhase\.Idle && currentPhase === BreathingPhase\.Idle/);
-  assert.match(pb, /pullingBall/);
-  assert.doesNotMatch(pb, /ORB_PULL_ACCEL/, "attraction toward the ball must not return");
-  assert.match(pb, /orb\.vx \* wake/, "wake-only drag coupling");
+test("mobile: one particle field runs from launch to finish", () => {
+  assert.match(pb, /createBreathSim\(/);
+  assert.doesNotMatch(pb, /sessionMix|class Particle\b/, "a second set of idle motes must not return");
 });
 
-test("mobile: particle update() signature and call site stay aligned", () => {
-  // Regression for the dt/radial/drift argument swap that froze the field.
-  const sigIdx = pb.indexOf("update(");
-  const sig = pb.slice(sigIdx, sigIdx + 160);
-  assert.match(sig, /radialSpeed: number,/, "first param radialSpeed");
-  assert.match(sig, /driftSpeed: number,/, "second param driftSpeed");
-  assert.match(sig, /deltaTime: number,/, "third param deltaTime");
-  assert.match(pb, /p\.update\(smoothedRadialSpeedRef\.current, smoothedDriftSpeedRef\.current, deltaSeconds/,
-    "call site passes (radial, drift, deltaSeconds)");
+test("mobile: touch moves motes at rest and mid-breath, and lets them flow back", () => {
+  const motes = { count: 3, x: [100, 200, 300], y: [100, 100, 100], radius: [2, 2, 2] };
+  const still = { active: false, x: 0, y: 0, vx: 0, vy: 0, pressBurst: 0, swirl: 0 };
+  const press = { ...still, active: true, x: 90, y: 100, pressBurst: 1 };
+  const orb = { x: 1000, y: 1000, vx: 0, vy: 0 };
+  const furthest = (motion) => Math.max(...motes.x.map((x, i) => Math.hypot(motion.x[i] - x, motion.y[i] - motes.y[i])));
+  const run = (motion, resting, pointer, seconds) => {
+    for (let t = 0; t < seconds; t += 1 / 60) motion.step(resting, 1 / 60, pointer, orb, 77, 0, null);
+  };
+
+  const waiting = createRestingMotion(motes);
+  run(waiting, true, still, 5);
+  assert.ok(furthest(waiting) < 8, "an untouched mote only floats around its place");
+  run(waiting, true, press, 1);
+  assert.ok(furthest(waiting) > 30, "a press parts the motes near it");
+  run(waiting, true, still, 4);
+  assert.ok(furthest(waiting) < 8, "and they come back");
+  assert.equal(waiting.isSettling(), false);
+
+  const breathing = createRestingMotion(motes);
+  run(breathing, false, still, 5);
+  assert.ok(furthest(breathing) < 0.1, "an untouched session is left to the breath alone");
+  run(breathing, false, press, 1);
+  assert.ok(furthest(breathing) > 30, "a press parts the motes mid-breath too");
+  run(breathing, false, still, 4);
+  assert.ok(furthest(breathing) < 0.1, "and they rejoin the breath");
+});
+
+test("mobile: motes make way for the orb, wherever it is dragged", () => {
+  const count = 60;
+  const motes = {
+    count, radius: Array(count).fill(2),
+    x: Array.from({ length: count }, (_, i) => 100 + 4 * i), y: Array.from({ length: count }, (_, i) => 200 + (i % 7)),
+  };
+  const finger = { active: true, x: 100, y: 200, vx: 0, vy: 0, pressBurst: 0, swirl: 0 };
+  const body = 77;
+  const motion = createRestingMotion(motes);
+  for (let t = 0; t < 2; t += 1 / 60) {
+    const x = Math.min(220, 60 + 160 * t);
+    motion.step(false, 1 / 60, { ...finger, x }, { x, y: 200, vx: x < 220 ? 160 : 0, vy: 0 }, body, x - 60, null);
+    // The slow float takes a second to fade once a session starts.
+    if (t < 1) continue;
+    for (let i = 0; i < count; i++) {
+      assert.ok(Math.hypot(motion.x[i] - x, motion.y[i] - 200) > body * 1.1, "no mote is drawn under the orb");
+    }
+  }
 });
 
 test("mobile: play triangle keeps the sharp-desktop geometry with subtle radius", () => {
@@ -216,14 +248,10 @@ test("desktop: single speed slider — LEFT = slower, RIGHT = faster, default ce
 test("mobile: ParticleBackground respects prefers-reduced-motion", () => {
   assert.match(pb, /matchMedia\('\(prefers-reduced-motion:\s*reduce\)'\)/,
     "ParticleBackground must query prefers-reduced-motion");
-  assert.match(pb, /!reducedMotion\s*&&\s*pointer\.active/,
-    "interaction field must be gated on reducedMotion");
-  assert.match(pb, /if\s*\(!reducedMotion\s*&&\s*orb\s*!=\s*null\)\s*\{/,
-    "orb interaction block must be gated on reducedMotion");
+  assert.match(pb, /if \(!reducedMotion\) \{[^}]*rippleRefRef[\s\S]*?resting\.step\(/,
+    "touch, orb and float motion must be gated on reducedMotion");
   assert.match(pb, /data-reduced-motion/,
     "canvas must set data-reduced-motion attribute");
-  assert.match(pb, /reducedMotionRef\.current\s*\?\s*Math\.floor\(baseCount\s*\/\s*2\)/,
-    "particle count must be halved when reduced motion is active");
 });
 
 test("mobile: ParticleBackground has idle-pause mechanism for battery", () => {
@@ -233,8 +261,10 @@ test("mobile: ParticleBackground has idle-pause mechanism for battery", () => {
     "must have an idle-paused flag");
   assert.match(pb, /cancelAnimationFrame/,
     "must cancel animation frames on cleanup");
-  assert.match(pb, /BreathingPhase\.Idle\s*&&\s*Date\.now\(\)\s*-\s*lastActivityTimeRef\.current\s*>\s*4000/,
-    "must pause rAF when Idle and inactive for ~4s");
+  assert.match(pb, /BreathingPhase\.Idle\s*&&\s*Date\.now\(\)\s*-\s*lastActivityTimeRef\.current\s*>\s*IDLE_AFTER_MS/,
+    "must detect a waiting screen that nobody has touched for a while");
+  assert.match(pb, /if \(waiting && reducedMotion\) \{\s*idlePausedRef\.current = true;/,
+    "must stop drawing a still field, and never freeze a moving one");
   assert.match(pb, /idlePausedRef\.current\s*=\s*false/,
     "must clear idle-paused flag on resume");
   assert.match(pb, /animateRef\.current\s*=\s*animate/,

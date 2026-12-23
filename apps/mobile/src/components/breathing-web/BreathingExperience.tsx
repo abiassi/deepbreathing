@@ -18,6 +18,7 @@ import {
   SLIDER_STEP,
 } from './pacing';
 import { type ModePreset, sanitizeModePresets } from './presets';
+import { usePauseHint } from '../../breathing/usePauseHint';
 import Visualizer, { type VisualizerHandle } from './components/Visualizer';
 import ParticleBackground from './components/ParticleBackground';
 import SnowBackground from './components/SnowBackground';
@@ -483,6 +484,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   const [phase, setPhase] = useState<BreathingPhase>(BreathingPhase.Idle);
   const phaseRef = useRef<BreathingPhase>(BreathingPhase.Idle);
   const [isRunning, setIsRunning] = useState(false);
+  const { pauseHintVisible, revealPauseHint } = usePauseHint(isRunning, activeMode);
   const [paceBarVisible, setPaceBarVisible] = useState(false);
 
   const [isProtocolMode, setIsProtocolMode] = useState(false);
@@ -792,6 +794,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     const dy = e.clientY - (r.top + r.height / 2);
     if (Math.hypot(dx, dy) > r.width / 2 + 12) return;
     orbDragRef.current = { dragging: true, startX: e.clientX, startY: e.clientY, moved: 0 };
+    revealPauseHint();
     orbPointerDownRef.current = true;
     // A press on the ball: light selection tick. The ball keeps gliding if
     // it was mid-return — a plain tap shouldn't snatch it; the pull takes
@@ -802,7 +805,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         navigator.vibrate(5);
       }
     }
-  }, [appState, isNativeApp, onEvent]);
+  }, [appState, isNativeApp, onEvent, revealPauseHint]);
 
   const orbPointerMove = useCallback((e: PointerEvent) => {
     const drag = orbDragRef.current;
@@ -851,6 +854,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     orbPointerDownRef.current = false;
     if (drag.moved > 10) suppressClickRef.current = true;
     if (el && drag.moved > 4) {
+      revealPauseHint();
       if (reduceMotionRef.current) {
         el.style.transition = 'transform 300ms ease-out';
         el.style.transform = 'translate3d(0, 0, 0)';
@@ -872,7 +876,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
         }
       }
     }
-  }, [appState, ensureGlowAura, ensureRingChase, isNativeApp, onEvent, stepOrbSpring]);
+  }, [appState, ensureGlowAura, ensureRingChase, isNativeApp, onEvent, revealPauseHint, stepOrbSpring]);
 
   useEffect(() => {
     window.addEventListener('pointerdown', orbPointerDown, { passive: true });
@@ -1534,6 +1538,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       !paceBarVisible &&
       (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut)
     ) {
+      revealPauseHint();
       revealPaceBar(true);
       return;
     }
@@ -1623,6 +1628,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     paceBarVisible,
     phase,
     revealPaceBar,
+    revealPauseHint,
     selectedDuration,
     sessionId,
     sessionSeconds,
@@ -2106,7 +2112,6 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     <ParticleBackground
       phase={phase}
       color={themeColor}
-      speedMultiplier={speedMultiplier}
       mode={activeMode}
       volumeRef={scaleRef}
       orbRef={orbBallRef}
@@ -2159,6 +2164,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       progress={0}
       sessionProgress={sessionId !== null && typeof selectedDuration === 'number' ? sessionProgress : null}
       isRunning={isRunning}
+      pauseHintVisible={pauseHintVisible}
       reduceMotion={prefersReducedMotion}
       isNativeLaunch={isNativeApp}
       statusId="breathing-phase-status"
