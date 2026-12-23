@@ -28,11 +28,12 @@ export function launchTracks(dark: boolean, reduceMotion: boolean): Record<strin
   };
 }
 
-export const launchMotes = {
-  moteDelayMs: scaleLaunchMs(T.PARTICLE_BASE_DELAY_MS),
-  moteJitterMs: scaleLaunchMs(T.PARTICLE_JITTER_MS),
-  moteDurationMs: scaleLaunchMs(T.PARTICLE_FADE_DURATION_MS),
-};
+/** Motes drift in one by one, or all together with reduced motion. */
+export const launchMotes = (reduceMotion: boolean) => ({
+  moteDelayMs: reduceMotion ? 0 : scaleLaunchMs(T.PARTICLE_BASE_DELAY_MS),
+  moteJitterMs: reduceMotion ? 0 : scaleLaunchMs(T.PARTICLE_JITTER_MS),
+  moteDurationMs: scaleLaunchMs(reduceMotion ? T.REDUCED_MOTION_FADE_MS : T.PARTICLE_FADE_DURATION_MS),
+});
 
 export const launchSettleMs = (reduceMotion: boolean) =>
   scaleLaunchMs(reduceMotion ? T.REDUCED_MOTION_FADE_MS + 60 : T.SETTLED_TIMEOUT_MS);

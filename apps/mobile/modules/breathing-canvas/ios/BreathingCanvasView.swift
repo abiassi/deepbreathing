@@ -57,6 +57,8 @@ final class BreathingCanvasView: ExpoView {
   private static let moteOpacity = 0.7
   private static let idleSeconds = 4.0
 
+  // React Native owns the view's own background and clears it on updates.
+  private let backdrop = CALayer()
   private let under = PassthroughView()
   private let over = PassthroughView()
   private let atmosphere = CAGradientLayer()
@@ -118,6 +120,7 @@ final class BreathingCanvasView: ExpoView {
   required init(appContext: AppContext? = nil) {
     super.init(appContext: appContext)
     clipsToBounds = true
+    layer.addSublayer(backdrop)
     renderer = MoteRenderer { [weak self] in self?.wake() }
     if let motes = renderer?.layer {
       motes.opacity = Float(Self.moteOpacity)
@@ -218,6 +221,7 @@ final class BreathingCanvasView: ExpoView {
     CATransaction.setDisableActions(true)
     let side = min(2 * bounds.width, 1.15 * bounds.height)
     atmosphere.bounds = CGRect(x: 0, y: 0, width: side, height: side)
+    backdrop.frame = bounds
     renderer?.layer.frame = bounds
     CATransaction.commit()
     let field = BreathField(width: width, height: height, seed: Self.seed)
@@ -262,12 +266,12 @@ final class BreathingCanvasView: ExpoView {
     if background != paintedBackground {
       if paintedBackground != nil {
         let fade = CABasicAnimation(keyPath: "backgroundColor")
-        fade.fromValue = layer.presentation()?.backgroundColor ?? layer.backgroundColor
+        fade.fromValue = backdrop.presentation()?.backgroundColor ?? backdrop.backgroundColor
         fade.duration = 1
         fade.timingFunction = CAMediaTimingFunction(controlPoints: 0.4, 0, 0.2, 1)
-        layer.add(fade, forKey: "background")
+        backdrop.add(fade, forKey: "background")
       }
-      layer.backgroundColor = background.cgColor()
+      backdrop.backgroundColor = background.cgColor()
       paintedBackground = background
     }
 

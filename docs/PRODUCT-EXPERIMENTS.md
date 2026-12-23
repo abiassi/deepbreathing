@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-23 | [Native 120 Hz breathing canvas on iOS](#2026-12-23-native-120-hz-breathing-canvas-on-ios) | 🔄 Implemented; device check and release pending |
 | 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
 | 2026-12-21 | [Studio 7-mode audio suite](#studio-seven) | ⏳ Awaiting release |
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
@@ -74,6 +75,28 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+### 2026-12-23: Native 120 Hz breathing canvas on iOS
+
+**Status:** 🔄 Implemented on `feat/native-120hz-canvas`. Not merged or released. Needs a check on a ProMotion iPhone first.
+
+**Hypothesis:** Drawing the orb and particles natively removes the visible stepping of slow breaths on ProMotion iPhones. The screen should otherwise look and behave as it does today, so practice habits should hold or improve.
+
+**Baseline:** The iOS app draws the session in a web view, which updates pages at about 60 fps by default even on a 120 Hz screen. iOS usage analytics were removed on 2026-10-08, so there is no in-app funnel to compare. Use App Store Connect sessions per active device and crashes for the 28 days before release, read on release day.
+
+**Exact change:**
+- iOS renders background, particles, glow, orb, ring and progress dot in a local Swift module (`apps/mobile/modules/breathing-canvas`), driven by the display refresh. JavaScript hears about phase changes only.
+- Labels, duration chips, pace bar and settings are React Native views that follow the web layout.
+- Pacing and particle physics are ports of `packages/domain`. Android and web keep the DOM version.
+- Small differences from the web view version: the Wim Hof round label clears the Dynamic Island, Wim Hof ends with the orb at rest, resuming keeps the exact elapsed time instead of rounding down to a second, and Japanese labels no longer break inside an ellipsis.
+
+**Success criteria (set before release):**
+- On a ProMotion iPhone, a 60 second Box session has a p95 frame interval of 8.4 ms or less, and p99 main-thread work per frame under 4 ms.
+- 28 days after release, sessions per active device are no more than 5% below baseline, and crashes per session are no higher than baseline.
+
+**Revert if:** crashes per session rise after release, or the device check shows more dropped frames than the web view version. To revert, point `BreathingSurface.ios.tsx` at the DOM experience.
+
+**Measure after:** 28 days after the App Store release.
 
 ### 2026-12-22: Followable breathing particles in all 12 modes
 

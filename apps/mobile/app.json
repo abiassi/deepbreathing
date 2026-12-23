@@ -21,7 +21,6 @@
       "infoPlist": {
         "CADisableMinimumFrameDurationOnPhone": true,
         "ITSAppUsesNonExemptEncryption": false,
-        "CADisableMinimumFrameDurationOnPhone": true,
         "UIBackgroundModes": [
           "audio"
         ]

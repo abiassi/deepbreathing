@@ -229,9 +229,9 @@ export default function BreathingExperience({
   };
 
   const finish = () => {
-    if (!run) return;
-    const elapsedMs = Date.now() - run.clockStartMs;
-    endSession('completed', duration === null ? elapsedMs : Math.min(elapsedMs, duration * 1000));
+    if (!run?.timeline.deadlineMs) return;
+    // Credit up to the deadline, not up to now. A locked phone only reports it once it wakes.
+    endSession('completed', run.timeline.deadlineMs - run.clockStartMs);
     stopRun(label);
   };
 
@@ -383,7 +383,7 @@ export default function BreathingExperience({
           progress={session && duration !== null ? {
             value: session.elapsedMs / (duration * 1000), startMs: run?.clockStartMs, durationMs: duration * 1000,
           } : null}
-          launch={{ t0: launch.t0 ?? undefined, settled: launch.settled, tracks: launchTracks(theme === 'dark', reduceMotion), ...launchMotes }}
+          launch={{ t0: launch.t0 ?? undefined, settled: launch.settled, tracks: launchTracks(theme === 'dark', reduceMotion), ...launchMotes(reduceMotion) }}
           onReady={handleReady}
           onLaunchTouch={settleLaunch}
           onOrbPress={pressOrb}
