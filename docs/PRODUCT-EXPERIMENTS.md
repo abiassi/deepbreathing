@@ -88,7 +88,7 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 - iOS renders background, particles, glow, orb, ring and progress dot in a local Swift module (`apps/mobile/modules/breathing-canvas`), driven by the display refresh. JavaScript hears about phase changes only.
 - Labels, duration chips, pace bar and settings are React Native views that follow the web layout.
 - Pacing and particle physics are ports of `packages/domain`. Android and web keep the DOM version.
-- Small differences from the web view version: the Wim Hof round label clears the Dynamic Island, Wim Hof ends with the orb at rest, resuming keeps the exact elapsed time instead of rounding down to a second, and Japanese labels no longer break inside an ellipsis.
+- Small differences from the web view version: the Wim Hof round label clears the Dynamic Island, Wim Hof ends with the orb at rest, resuming keeps the exact elapsed time instead of rounding down to a second, Japanese labels no longer break inside an ellipsis, the language picker is a native menu, and particles stay sharp under the status bar, where iOS blurred the web view's edge.
 
 **Success criteria (set before release):**
 - On a ProMotion iPhone, a 60 second Box session has a p95 frame interval of 8.4 ms or less, and p99 main-thread work per frame under 4 ms.

@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   title: { fontWeight: '700', opacity: 0.9 },
   detail: { marginTop: 6, alignItems: 'center' },
   sub: { fontWeight: '500', opacity: 0.6 },
-  hint: { marginTop: 10, alignItems: 'center', opacity: 0.6 },
+  hint: { marginTop: 10, alignItems: 'center', opacity: 0.95 },
   row: { flexDirection: 'row', alignItems: 'center' },
   pause: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   bar: { backgroundColor: '#fff', borderRadius: 0.5 },
