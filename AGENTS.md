@@ -8,3 +8,7 @@ Web app (Next.js App Router in `src/`, production `https://deepbreathingexercise
 - **Checks over prose:** Encode mechanical invariants as ESLint rules or `scripts/tests/*.test.mjs`, not comments or docs.
 - **Experiments & ops:** Read `docs/SEO-EXPERIMENTS.md` before any SEO change; log SEO/UX experiments in `docs/SEO-EXPERIMENTS.md` / `docs/PRODUCT-EXPERIMENTS.md` before shipping. Tool IDs & gotchas: `docs/runbooks/tools-and-data-sources.md`. On-demand ops skills live in `.claude/skills/`.
 - **Verify:** `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm run check:native-i18n`, `pnpm --filter mobile test`, `pnpm exec next build`, `pnpm seo:audit`.
+
+| Change | Owner and verification |
+| --- | --- |
+| Audio | Codex Astra 6.3 medium makes or signs off every audio change. Use [verify-deepbreathing-audio](.agents/skills/verify-deepbreathing-audio/SKILL.md). |
