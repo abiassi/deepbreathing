@@ -110,7 +110,8 @@ runCli(import.meta.url, async () => {
   const after = sourceEntries(live);
   const english = compareSources(before, after);
   printChanges("English copy", english);
-  console.log(`English manifest: ${json(checked) === json(live) ? "current" : "stale"}`);
+  const manifestCurrent = json(checked) === json(live);
+  console.log(`English manifest: ${manifestCurrent ? "current" : "stale"}`);
   const selection = values.locale ? [requireLocale(locales, values.locale)] : locales;
   for (const locale of selection) {
     if (locale.source === "english") continue;
@@ -123,7 +124,7 @@ runCli(import.meta.url, async () => {
       delta = translations;
     } else {
       const current = await legacyCoverage(locale.id, live);
-      const previous = await legacyCoverage(locale.id, checked);
+      const previous = manifestCurrent ? current : await legacyCoverage(locale.id, checked);
       const sharedFamilies = new Set(
         Object.entries(live.families).filter(([, units]) => Object.values(units).some((unit) => unit.route && current.get(unit.route)))
           .map(([family]) => family),
