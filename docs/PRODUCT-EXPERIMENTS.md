@@ -85,7 +85,7 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 **Status** 🔄 Implemented on a branch. Measure after 2027-01-22, or 28 days after release if later.
 
-**Hypothesis** A sustained bed with quieter marimba replies will help people finish longer practices. Melodic stays the default across the seven Studio modes.
+**Hypothesis** A sustained bed with quieter marimba replies will help people finish longer practices. Melodic stays the default across the seven Studio modes. The controls label this option **Drone** because the web sound presets already include Ambient. Stored settings and analytics keep the value `ambient`.
 
 **Baseline** Ambient accounts for 0% of starts before release. Compare with concurrent Melodic web sessions in the same mode and duration. Count timed Studio starts of at least five minutes and divide completed sessions by starts for each group.
 

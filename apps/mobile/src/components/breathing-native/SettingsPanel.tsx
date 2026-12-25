@@ -126,11 +126,14 @@ export function SettingsPanel({
               <PanelButton theme={theme} scale={scale} label={t(theme === 'dark' ? 'ui.light' : 'ui.dark')} spoken={t('ui.toggle_theme')} icon={theme === 'dark' ? 'sun' : 'moon'} onPress={onToggleTheme} />
             </View>
             {supportsStudio(mode) && (
-              <View style={[styles.wrap, { gap: rem(0.5) }]}>
-                {(['melodic', 'ambient'] as const).map(value => (
-                  <PanelButton key={value} theme={theme} scale={scale} label={value === 'ambient' ? 'Ambient' : 'Melodic'}
-                    filled={soundscape === value} selected={soundscape === value} onPress={() => onSoundscapeChange(value)} />
-                ))}
+              <View style={{ gap: rem(0.5) }}>
+                <Text allowFontScaling={false} style={heading}>Studio</Text>
+                <View style={[styles.wrap, { gap: rem(0.5) }]}>
+                  {(['melodic', 'ambient'] as const).map(value => (
+                    <PanelButton key={value} theme={theme} scale={scale} label={value === 'ambient' ? 'Drone' : 'Melodic'}
+                      filled={soundscape === value} selected={soundscape === value} onPress={() => onSoundscapeChange(value)} />
+                  ))}
+                </View>
               </View>
             )}
           </View>

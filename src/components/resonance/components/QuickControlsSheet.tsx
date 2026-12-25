@@ -329,7 +329,7 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                           className={`flex-1 rounded-lg py-2 text-xs font-medium transition-colors ${
                             soundscape === value ? 'bg-background text-foreground shadow-sm dark:bg-card' : 'text-muted-foreground hover:text-foreground'
                           }`}>
-                          {value === 'ambient' ? 'Ambient' : 'Melodic'}
+                          {value === 'ambient' ? 'Drone' : 'Melodic'}
                         </button>
                       ))}
                     </div>

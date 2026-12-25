@@ -288,7 +288,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
     const override = new URLSearchParams(window.location.search).get('soundscape');
     const parsed = savedSettings && JSON.parse(savedSettings);
-    setSoundscape(override === 'ambient' || override === 'melodic'
+    // The UI calls the stored 'ambient' soundscape "Drone".
+    setSoundscape(override === 'drone' ? 'ambient' : override === 'ambient' || override === 'melodic'
       ? override : parsed?.soundscape === 'ambient' ? 'ambient' : 'melodic');
     if (parsed) {
       if (!defaultMode && parsed.mode) setActiveMode(parsed.mode);

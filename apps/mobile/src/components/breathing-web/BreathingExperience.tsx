@@ -2482,14 +2482,17 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                   </button>
                 </div>
                 {supportsStudio(activeMode) && (
-                  <div className="settings-actions flex gap-2">
-                    {(['melodic', 'ambient'] as const).map(value => (
-                      <button key={value} type="button" aria-pressed={soundscape === value}
-                        style={{ minHeight: metrics.target }} className="flex-1 px-3 py-2 text-sm font-medium"
-                        onClick={() => setSoundscape(value)}>
-                        {value === 'ambient' ? 'Ambient' : 'Melodic'}
-                      </button>
-                    ))}
+                  <div role="group" aria-label="Studio" className="space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Studio</p>
+                    <div className="settings-actions flex gap-2">
+                      {(['melodic', 'ambient'] as const).map(value => (
+                        <button key={value} type="button" aria-pressed={soundscape === value}
+                          style={{ minHeight: metrics.target }} className="flex-1 px-3 py-2 text-sm font-medium"
+                          onClick={() => setSoundscape(value)}>
+                          {value === 'ambient' ? 'Drone' : 'Melodic'}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
