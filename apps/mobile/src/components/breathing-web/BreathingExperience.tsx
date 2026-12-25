@@ -4,7 +4,7 @@ import { Volume2, Activity, Waves, Wind, Sun, Moon, X, SettingsIcon } from './ic
 import { BreathingPhase, ModeName, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL } from './constants';
 import { breathingFrame, sessionClock, startsQuietly } from '@resonance/domain';
-import { AudioService } from '@resonance/audio';
+import { AudioService, supportsStudio, type StudioSoundscape } from '@resonance/audio';
 import {
   clampSpeed,
   phaseDurationMs,
@@ -317,6 +317,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     []
   );
 
+  const [soundscape, setSoundscape] = useState<StudioSoundscape>('melodic');
   const [mounted, setMounted] = useState(false);
   const storageHydratedRef = useRef(false);
   const durationHydratedRef = useRef(false);
@@ -346,6 +347,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       parsedSettings,
       resolvePersistedItem(STORAGE_KEYS.THEME, readStorageItem(STORAGE_KEYS.THEME), initialPersistedSnapshot),
     );
+    setSoundscape(preferences.soundscape ?? 'melodic');
     setMuted(preferences.muted);
     setBinauralEnabled(preferences.binauralEnabled);
     setThemeOverride(preferences.themeOverride);
@@ -1166,6 +1168,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     if (!mounted) return;
     const value = serializeExperienceSettings({
       muted,
+      soundscape,
       binauralEnabled,
       themeOverride,
       mode: activeMode,
@@ -1176,7 +1179,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     });
     writeStorageItem(STORAGE_KEYS.SETTINGS, value);
     mirrorPersist(STORAGE_KEYS.SETTINGS, value);
-  }, [activeMode, speedMultiplier, themeColor, selectedDuration, modePresets, muted, binauralEnabled, themeOverride, mounted, mirrorPersist]);
+  }, [activeMode, speedMultiplier, themeColor, selectedDuration, modePresets, muted, soundscape, binauralEnabled, themeOverride, mounted, mirrorPersist]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -1289,13 +1292,14 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     onEvent?.('audio_state', {
       active: isRunning,
       muted,
+      soundscape,
       mode: activeMode,
       phase: phaseRef.current,
       sessionId,
       elapsedSeconds: sessionSecondsRef.current,
       duration: selectedDuration,
     });
-  }, [activeMode, isNativeApp, isRunning, mounted, muted, onEvent, quietTail, selectedDuration, sessionId]);
+  }, [activeMode, isNativeApp, isRunning, mounted, muted, soundscape, onEvent, quietTail, selectedDuration, sessionId]);
 
   const activeTheme = themeOverride ?? forcedTheme;
   const resolvedFontScale = Math.min(2, Math.max(1, finiteNumber(fontScale) ?? (largeText ? 1.2 : 1)));
@@ -2477,6 +2481,17 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
                     {t(activeTheme === 'dark' ? 'ui.light' : 'ui.dark')}
                   </button>
                 </div>
+                {supportsStudio(activeMode) && (
+                  <div className="settings-actions flex gap-2">
+                    {(['melodic', 'ambient'] as const).map(value => (
+                      <button key={value} type="button" aria-pressed={soundscape === value}
+                        style={{ minHeight: metrics.target }} className="flex-1 px-3 py-2 text-sm font-medium"
+                        onClick={() => setSoundscape(value)}>
+                        {value === 'ambient' ? 'Ambient' : 'Melodic'}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="space-y-4 p-4">

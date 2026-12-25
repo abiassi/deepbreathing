@@ -1,3 +1,4 @@
+import type { StudioSoundscape } from '@resonance/audio';
 import type { ModePreset } from '@resonance/domain';
 
 //
@@ -89,6 +90,7 @@ export function resolvePersistedItem(
 }
 
 type ExperiencePreferences = {
+  soundscape?: StudioSoundscape;
   muted: boolean;
   binauralEnabled: boolean;
   themeOverride: 'light' | 'dark' | null;
@@ -101,6 +103,7 @@ export function restoreExperiencePreferences(
   // An explicit null means follow the host, even if an old theme key remains.
   const theme = settings && 'themeOverride' in settings ? settings.themeOverride : legacyTheme;
   return {
+    ...(settings?.soundscape === 'ambient' ? { soundscape: 'ambient' as const } : {}),
     muted: settings?.muted === true,
     binauralEnabled: settings?.binauralEnabled !== false,
     themeOverride: theme === 'light' || theme === 'dark' ? theme : null,

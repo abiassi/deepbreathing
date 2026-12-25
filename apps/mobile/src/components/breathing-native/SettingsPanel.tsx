@@ -1,3 +1,4 @@
+import { supportsStudio, type StudioSoundscape } from '@resonance/audio';
 import { useRef, useState } from 'react';
 import { ActionSheetIOS, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle, type ViewInstance } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -18,6 +19,8 @@ interface Props {
   insets: { top: number; right: number; bottom: number; left: number };
   mode: ModeName;
   speed: number;
+  soundscape: StudioSoundscape;
+  onSoundscapeChange: (value: StudioSoundscape) => void;
   muted: boolean;
   sessionSeconds: number;
   reduceMotion: boolean;
@@ -30,7 +33,7 @@ interface Props {
 }
 
 export function SettingsPanel({
-  theme, scale, insets, mode, speed, muted, sessionSeconds, reduceMotion, formatDecimal, onSpeed, onHaptic, onToggleMute,
+  theme, scale, insets, mode, speed, soundscape, onSoundscapeChange, muted, sessionSeconds, reduceMotion, formatDecimal, onSpeed, onHaptic, onToggleMute,
   onToggleTheme, onClose,
 }: Props) {
   const { bcp47, tRuntime: t, tShell, modeInfo, override, setOverride } = useMobileLocale();
@@ -122,6 +125,14 @@ export function SettingsPanel({
               <PanelButton theme={theme} scale={scale} label={t(muted ? 'ui.sound_off' : 'ui.sound_on')} icon="volume" filled={muted} selected={muted} onPress={onToggleMute} />
               <PanelButton theme={theme} scale={scale} label={t(theme === 'dark' ? 'ui.light' : 'ui.dark')} spoken={t('ui.toggle_theme')} icon={theme === 'dark' ? 'sun' : 'moon'} onPress={onToggleTheme} />
             </View>
+            {supportsStudio(mode) && (
+              <View style={[styles.wrap, { gap: rem(0.5) }]}>
+                {(['melodic', 'ambient'] as const).map(value => (
+                  <PanelButton key={value} theme={theme} scale={scale} label={value === 'ambient' ? 'Ambient' : 'Melodic'}
+                    filled={soundscape === value} selected={soundscape === value} onPress={() => onSoundscapeChange(value)} />
+                ))}
+              </View>
+            )}
           </View>
 
           <View style={[card, { gap: rem(1) }]}>

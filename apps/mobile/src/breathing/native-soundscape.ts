@@ -50,7 +50,7 @@ function isModeName(value: unknown): value is ModeName {
 const TICK_MS = 100; // Breath-coupled ramps are setTargetAtTime smoothed; 10Hz is plenty.
 
 export interface NativeSoundscapeHandle {
-  onAudioState(params: { active?: unknown; muted?: unknown; mode?: unknown; phase?: unknown; sessionId?: unknown; elapsedSeconds?: unknown; duration?: unknown }): void;
+  onAudioState(params: { active?: unknown; soundscape?: unknown; muted?: unknown; mode?: unknown; phase?: unknown; sessionId?: unknown; elapsedSeconds?: unknown; duration?: unknown }): void;
   onPhase(phase: unknown, color?: unknown): void;
   onSessionComplete(): void;
   onSpeedMultiplier(speed: number): void;
@@ -62,6 +62,7 @@ export interface NativeSoundscapeHandle {
 export function useNativeSoundscape(): NativeSoundscapeHandle {
   const engineRef = useRef<AudioService | null>(null);
   const sessionIdRef = useRef<unknown>(null);
+  const scoreRef = useRef<'melodic' | 'ambient'>('melodic');
   const preloadedModeRef = useRef<ModeName | null>(null);
   const backgroundRef = useRef(false);
   const deadlineRef = useRef(Infinity);
@@ -311,10 +312,12 @@ export function useNativeSoundscape(): NativeSoundscapeHandle {
     const mode = isModeName(params.mode) ? (params.mode as ModeName) : modeRef.current;
 
     const engine = getEngine();
-    if (preloadedModeRef.current !== mode) {
+    const score = params.soundscape === 'ambient' ? 'ambient' : 'melodic';
+    if (preloadedModeRef.current !== mode || scoreRef.current !== score) {
+      scoreRef.current = score;
       preloadedModeRef.current = mode;
       engine.setBreathingMode(mode);
-      void engine.preloadStudio(mode);
+      void engine.preloadStudio(mode, score);
     }
     if (Platform.OS === 'android' && active && !muted) {
       endPlaybackRef.current ??= beginAndroidPlayback((silent) => {

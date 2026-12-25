@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Volume2, VolumeX, Settings as SettingsIcon, LogOut, Sprout } from 'lucide-react';
 import { BreathingPhase, ModeName, AIRecommendation, ProtocolPhase, ProtocolState } from './types';
 import { BREATHING_PATTERNS, DEFAULT_SPEED_MULTIPLIER, WIM_HOF_PROTOCOL, modeToSlug } from './constants';
-import { AudioService, type GuidePhaseKind } from '@resonance/audio';
+import { AudioService, type StudioSoundscape, type GuidePhaseKind } from '@resonance/audio';
 import { MAX_SPEED, MIN_SPEED, breathingFrame, phaseDurationMs, remapPhaseStartMs, sessionClock, startsQuietly } from '@resonance/domain';
 import Visualizer, { type VisualizerHandle } from './components/Visualizer';
 import {
@@ -238,6 +238,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const [activeMode, setActiveMode] = useState<ModeName>(initialMode);
   const [speedMultiplier, setSpeedMultiplier] = useState(DEFAULT_SPEED_MULTIPLIER);
   const [themeColor, setThemeColor] = useState(BREATHING_PATTERNS[initialMode].color);
+  const [soundscape, setSoundscape] = useState<StudioSoundscape>('melodic');
   const [soundPreset, setSoundPreset] = useState<SoundPreset>(() =>
     resolveInitialSoundPreset(null, binauralFromUrl)
   );
@@ -285,8 +286,11 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     setMounted(true);
 
     const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-    if (savedSettings) {
-      const parsed = JSON.parse(savedSettings);
+    const override = new URLSearchParams(window.location.search).get('soundscape');
+    const parsed = savedSettings && JSON.parse(savedSettings);
+    setSoundscape(override === 'ambient' || override === 'melodic'
+      ? override : parsed?.soundscape === 'ambient' ? 'ambient' : 'melodic');
+    if (parsed) {
       if (!defaultMode && parsed.mode) setActiveMode(parsed.mode);
       if (parsed.speed) setSpeedMultiplier(parsed.speed);
       if (!defaultMode && parsed.color) setThemeColor(parsed.color);
@@ -591,6 +595,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const audio = getAudioService();
     audio.setBreathingMode(activeMode);
     if (
+      !mounted ||
       requestedSound === 'classic' ||
       requestedSound === 'guide' ||
       soundPreset === 'off' ||
@@ -602,7 +607,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     // After first paint has completed, mode switches preload immediately so
     // Start stays instant without delaying initial LCP.
     if (studioInitialPreloadDoneRef.current) {
-      void audio.preloadStudio(activeMode);
+      void audio.preloadStudio(activeMode, soundscape);
       return;
     }
 
@@ -617,7 +622,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       cancelled = true;
       studioInitialPreloadDoneRef.current = true;
       cleanupListeners();
-      void audio.preloadStudio(activeMode);
+      void audio.preloadStudio(activeMode, soundscape);
     };
 
     const cleanupListeners = () => {
@@ -656,7 +661,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       }
       if (timerHandle !== null) clearTimeout(timerHandle);
     };
-  }, [getAudioService, activeMode, requestedSound, soundPreset]);
+  }, [getAudioService, activeMode, requestedSound, soundPreset, soundscape, mounted]);
 
   useEffect(() => () => {
     void audioServiceRef.current?.dispose();
@@ -759,6 +764,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       color: themeColor,
       duration: selectedDuration,
       soundPreset,
+      soundscape,
       volume,
       muted: soundPreset === 'off',
       binauralEnabled: soundPreset === 'deep',
@@ -769,7 +775,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       onSettingsChange();
       syncSettings({ mode: activeMode, speed: speedMultiplier, duration: selectedDuration });
     }
-  }, [activeMode, speedMultiplier, themeColor, selectedDuration, soundPreset, volume, eyesClosed, mounted, onSettingsChange, syncSettings]);
+  }, [activeMode, speedMultiplier, themeColor, selectedDuration, soundPreset, soundscape, volume, eyesClosed, mounted, onSettingsChange, syncSettings]);
 
   useEffect(() => {
     if (serverStreak > 0) setCurrentStreak(serverStreak);
@@ -1136,6 +1142,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         seconds_elapsed: seconds,
         sound: sessionSoundRef.current,
         sound_preset: soundPresetRef.current,
+        soundscape,
       });
       if (hard) {
         sessionClockStartRef.current = 0;
@@ -1148,6 +1155,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     [
       activeMode,
       currentStreak,
+      soundscape,
       lastSessionDate,
       isAuthenticated,
       onSessionComplete,
@@ -1202,13 +1210,14 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         setSessionCommittedSeconds(0);
         sessionPromptFiredRef.current = false;
         authenticatedReceiptFiredRef.current = false;
-        const engine = audio.beginSession(requestedSound);
+        const engine = audio.beginSession(requestedSound, 'guide', soundscape);
         sessionSoundRef.current = soundPreset === 'chimes' ? 'classic' : engine;
         trackEvent('breathing_session_start', {
           mode: activeMode,
           duration: selectedDuration ?? 0,
           sound: sessionSoundRef.current,
           sound_preset: soundPreset,
+          soundscape,
         });
       }
 
@@ -1291,7 +1300,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopSoundGuide();
       settleOrb(0);
     }
-  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, startAmbientLayers, soundGuideEnabled, requestedSound, speedMultiplier, settleOrb]);
+  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, soundscape, startAmbientLayers, soundGuideEnabled, requestedSound, speedMultiplier, settleOrb]);
 
   const handleStop = () => {
     const audio = getAudioService();
@@ -2604,6 +2613,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         locale={locale}
         runtimeLocale={runtimePhrases.locale}
         themeColor={themeColor}
+        soundscape={soundscape}
+        onSoundscapeChange={setSoundscape}
         soundPreset={soundPreset}
         onSoundPresetChange={handleSoundPresetChange}
         volume={volume}

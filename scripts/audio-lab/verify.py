@@ -42,7 +42,7 @@ def measure(path):
     return stats
 
 
-def render(folder, assets):
+def render(folder, assets, soundscape):
     from playwright.sync_api import sync_playwright
 
     folder.mkdir(parents=True)
@@ -69,7 +69,7 @@ def render(folder, assets):
                 route.fulfill(content_type="audio/wav", body=stems[stem])
 
         stems = {}
-        for path in assets.glob("v2-*.m4a"):
+        for path in assets.glob("ambient-*.m4a" if soundscape == "ambient" else "v2-*.m4a"):
             measure(path)
             stems[path.stem] = ffmpeg("-i", path, "-c:a", "pcm_f32le", "-f", "wav", "-")
         page.route("https://studio.invalid/**", respond)
@@ -77,7 +77,7 @@ def render(folder, assets):
         page.add_script_tag(content=bundle)
         for mode, label in [("Box", "Box"), ("Sigh", "Sigh"), ("Relax", "4-7-8")]:
             for pace in [.5, 1, 2]:
-                encoded = page.evaluate("opts => Studio.render(opts)", dict(mode=mode, pace=pace))
+                encoded = page.evaluate("opts => Studio.render(opts)", dict(mode=mode, pace=pace, soundscape=soundscape))
                 for variant, effect in [("Full", "anull"), ("Phone", "highpass=f=280")]:
                     path = folder / f"{label}-{pace}x-{variant}.wav"
                     ffmpeg("-f", "f32le", "-ar", "44100", "-ac", "2", "-i", "-",
@@ -207,6 +207,7 @@ def main():
         sub = commands.add_parser(name)
         sub.add_argument("folder", type=Path)
         if name == "render":
+            sub.add_argument("--soundscape", choices=["melodic", "ambient"], default="melodic")
             sub.add_argument("--assets", type=Path, default=Path("public/audio/studio"))
         elif name == "blind":
             sub.add_argument("clips", nargs="+", type=Path)
@@ -218,7 +219,7 @@ def main():
     args = parser.parse_args()
     folder = args.folder
     if args.command == "render":
-        render(folder, args.assets)
+        render(folder, args.assets, args.soundscape)
     elif args.command == "blind":
         blind(folder, args.clips)
     elif args.command == "receipt":

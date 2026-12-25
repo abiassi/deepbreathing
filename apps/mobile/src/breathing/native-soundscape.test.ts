@@ -63,12 +63,15 @@ describe('native Studio handoff', () => {
     const player = useNativeSoundscape();
     const state = { mode: ModeName.Sigh, sessionId: 'one', phase: 'Inhale' };
     player.onAudioState({ mode: state.mode, active: false });
-    expect(engine.preloadStudio).toHaveBeenCalledWith(state.mode);
+    expect(engine.preloadStudio).toHaveBeenCalledWith(state.mode, 'melodic');
     player.onPhase('Inhale');
     player.onAudioState({ ...state, active: true });
     await Promise.resolve();
     if (os === 'ios') expect(native.session).toHaveBeenCalledWith(expect.objectContaining({ iosCategory: 'playback' }));
     else expect(native.focus).toHaveBeenCalledOnce();
+    player.onAudioState({ ...state, active: true, soundscape: 'ambient' });
+    expect(engine.preloadStudio).toHaveBeenLastCalledWith(state.mode, 'ambient');
+    expect(engine.beginSession).toHaveBeenCalledOnce();
     player.onSpeedMultiplier(0.5);
     for (const phase of ['Inhale (Top up)', 'Exhale', 'Hold Out', 'Inhale', 'Hold In']) player.onPhase(phase);
     expect(engine.playStudioPhase.mock.calls.map(([kind]) => kind)).toEqual([

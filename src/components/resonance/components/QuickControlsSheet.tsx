@@ -1,5 +1,6 @@
 'use client';
 
+import { supportsStudio, type StudioSoundscape } from '@resonance/audio';
 import React, { useEffect, useState } from 'react';
 import {
   Activity,
@@ -125,6 +126,8 @@ interface QuickControlsSheetProps {
   locale?: string;
   runtimeLocale: string;
   themeColor: string;
+  soundscape: StudioSoundscape;
+  onSoundscapeChange: (value: StudioSoundscape) => void;
   soundPreset: SoundPreset;
   onSoundPresetChange: (preset: SoundPreset) => void;
   volume: number;
@@ -162,6 +165,8 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
   locale,
   runtimeLocale,
   themeColor,
+  soundscape,
+  onSoundscapeChange,
   soundPreset,
   onSoundPresetChange,
   volume,
@@ -315,6 +320,20 @@ export const QuickControlsSheet: React.FC<QuickControlsSheetProps> = ({
                       );
                     })}
                   </div>
+                  {supportsStudio(activeMode) && (soundPreset === 'ambient' || soundPreset === 'deep') && (
+                    <div role="group" aria-label="Studio" className="flex items-center gap-1 rounded-xl bg-muted/45 p-1 dark:bg-muted/25">
+                      <span className="px-2 text-[11px] font-medium text-muted-foreground">Studio</span>
+                      {(['melodic', 'ambient'] as const).map(value => (
+                        <button key={value} type="button" aria-pressed={soundscape === value}
+                          onClick={() => onSoundscapeChange(value)}
+                          className={`flex-1 rounded-lg py-2 text-xs font-medium transition-colors ${
+                            soundscape === value ? 'bg-background text-foreground shadow-sm dark:bg-card' : 'text-muted-foreground hover:text-foreground'
+                          }`}>
+                          {value === 'ambient' ? 'Ambient' : 'Melodic'}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <p className="px-0.5 text-xs text-muted-foreground">
                     {getSafePhrase(activeSoundMeta.descKey)}
                   </p>

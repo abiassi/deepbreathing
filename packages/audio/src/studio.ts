@@ -2,6 +2,7 @@ import { ModeName } from './modes';
 import type { GuidePhaseKind } from './soundGuide';
 
 export const STUDIO_ASSET_VERSION = '5';
+export type StudioSoundscape = 'melodic' | 'ambient';
 export type SoundEngine = 'studio' | 'guide' | 'classic';
 
 // One piece of music for every mode. Three layers restart on unequal periods,
@@ -21,15 +22,36 @@ const CUES = {
   holdOut: 'v2-cue-empty',
 } as const satisfies Record<GuidePhaseKind, string>;
 
-export type StudioStemId = (typeof BED)[number]['id'] | (typeof CUES)[GuidePhaseKind];
-const STEMS: StudioStemId[] = [...new Set<StudioStemId>([...BED.map(layer => layer.id), ...Object.values(CUES)])];
+const SCORES = {
+  melodic: { bed: BED, cues: CUES },
+  ambient: {
+    // The 40-second recording has complementary four-second fades.
+    bed: [{ id: 'ambient-bed', period: 36 }],
+    cues: {
+      inhale: 'ambient-cue-inhale', inhaleTopUp: 'ambient-cue-hold',
+      holdIn: 'ambient-cue-hold', exhale: 'ambient-cue-exhale', holdOut: 'ambient-cue-empty',
+    },
+  },
+} as const;
+
+type Score = (typeof SCORES)[StudioSoundscape];
+export type StudioStemId = Score['bed'][number]['id'] | Score['cues'][GuidePhaseKind];
+
+function stems(name: StudioSoundscape) {
+  const { bed, cues } = SCORES[name];
+  return [...new Set<StudioStemId>([...bed.map(layer => layer.id), ...Object.values(cues)])];
+}
 
 const MODES: ReadonlySet<ModeName> = new Set([
   ModeName.Box, ModeName.Relax, ModeName.Coherent, ModeName.Sigh,
   ModeName.Ujjayi, ModeName.Belly, ModeName.PursedLip,
 ]);
 
-/** The music is in D. Tones layered over it should share that root. */
+export function supportsStudio(mode: ModeName) {
+  return MODES.has(mode);
+}
+
+/** Melodic is in D. */
 export const STUDIO_ROOT_HZ = 146.83;
 
 const BUS_GAIN = 0.7079; // -3 dB
@@ -70,6 +92,11 @@ function dipLevelAt(bed: Bed, now: number) {
 
 // Pace changes move the cues only; no recording is stretched or repitched.
 export class StudioAudioPlayer {
+  private selected: StudioSoundscape = 'melodic';
+  private current: StudioSoundscape = 'melodic';
+
+  get soundscape() { return this.current; }
+
   private buffers = new Map<StudioStemId, AudioBuffer>();
   private pending = new Map<StudioStemId, Promise<void>>();
   private cues = new Set<Cue>();
@@ -90,7 +117,7 @@ export class StudioAudioPlayer {
     const task = this.pending.get(id);
     if (task) return task;
     const request = (async () => load(id))().then(buffer => {
-      if (buffer && buffer.length > 0 && !this.disposed) this.buffers.set(id, buffer);
+      if (buffer && buffer.length > 0 && !this.disposed && stems(this.selected).includes(id)) this.buffers.set(id, buffer);
     }).catch(() => {
       // Missing/offline stems leave the session on its fallback. Allow a retry.
     }).finally(() => this.pending.delete(id));
@@ -98,13 +125,30 @@ export class StudioAudioPlayer {
     return request;
   }
 
-  async preload(mode: ModeName, load: (id: StudioStemId) => Promise<AudioBuffer | null>) {
-    if (!MODES.has(mode) || this.disposed) return;
-    await Promise.all(STEMS.map(id => this.loadStem(id, load)));
+  async preload(mode: ModeName, load: (id: StudioStemId) => Promise<AudioBuffer | null>, name: StudioSoundscape = this.selected) {
+    if (!supportsStudio(mode) || this.disposed) return;
+    this.selected = name;
+    if (name === this.current) {
+      // A cancelled or failed switch may have left a partial score.
+      for (const id of this.buffers.keys()) if (!stems(name).includes(id)) this.buffers.delete(id);
+    }
+    const ids = stems(name);
+    await Promise.all(ids.map(id => this.loadStem(id, load)));
+    if (this.disposed || this.selected !== name || this.current === name) return;
+    if (!ids.every(id => this.buffers.has(id))) return;
+
+    // Keep playing the previous score during decoding. Only a complete, still
+    // requested score can take over, without replaying the current phase cue.
+    const bus = this.bed && this.bus;
+    this.stop(RESUME_FADE);
+    this.current = name;
+    for (const id of this.buffers.keys()) if (!ids.includes(id)) this.buffers.delete(id);
+    this.position = bus ? 4 : 0;
+    if (bus) this.scheduleBed(this.startBed(bus.context, bus));
   }
 
   ready(mode: ModeName) {
-    return MODES.has(mode) && STEMS.every(id => this.buffers.has(id));
+    return supportsStudio(mode) && stems(this.current).every(id => this.buffers.has(id));
   }
 
   /** Stop, and begin the next session from the opening of the music. */
@@ -127,7 +171,7 @@ export class StudioAudioPlayer {
     // Sigh rests in silence after its long exhale.
     if (offset > LATE_CUE || (mode === ModeName.Sigh && kind === 'holdOut')) return;
     this.dipBed(bed, DIP_LEVEL[kind]);
-    this.playCue(CUES[kind], this.bus);
+    this.playCue(SCORES[this.current].cues[kind], this.bus);
   }
 
   private startBed(context: BaseAudioContext, bus: GainNode): Bed {
@@ -136,6 +180,8 @@ export class StudioAudioPlayer {
     const fade = context.createGain();
     dip.connect(fade);
     fade.connect(bus);
+    // Skip the overlap lead-in on first play. Later repeats need both tails.
+    if (this.current === 'ambient' && !this.position) this.position = 4;
     const resuming = this.position > 0;
     fade.gain.setValueAtTime(resuming ? 0 : 1, now);
     if (resuming) fade.gain.linearRampToValueAtTime(1, now + RESUME_FADE);
@@ -144,7 +190,7 @@ export class StudioAudioPlayer {
       startedAt: now - this.position,
       fadeInEnd: resuming ? now + RESUME_FADE : now,
       // Begin one repetition early to pick up a tail that is still ringing.
-      next: BED.map(({ period }) => Math.max(0, Math.floor(this.position / period) - 1)),
+      next: SCORES[this.current].bed.map(({ period }) => Math.max(0, Math.floor(this.position / period) - 1)),
     };
     this.bed = bed;
     return bed;
@@ -153,7 +199,7 @@ export class StudioAudioPlayer {
   // Driven by phase changes, which keep arriving behind a locked screen.
   private scheduleBed(bed: Bed) {
     const now = bed.context.currentTime;
-    BED.forEach(({ id, period }, layer) => {
+    SCORES[this.current].bed.forEach(({ id, period }, layer) => {
       const buffer = this.buffers.get(id);
       if (!buffer) return;
       for (;;) {
