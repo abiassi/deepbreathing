@@ -9,6 +9,10 @@ on:
       - 'src/i18n/locales.json'
       - 'src/components/resonance/runtime-phrases.ts'
 
+concurrency:
+  group: english-drift-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
