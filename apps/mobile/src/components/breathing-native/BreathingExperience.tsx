@@ -100,6 +100,7 @@ export default function BreathingExperience({
   const [speed, setSpeed] = useState(restored.speed);
   const [duration, setDuration] = useState(initialDuration ?? restored.duration);
   const [presets, setPresets] = useState(restored.presets);
+  const [soundscape, setSoundscape] = useState(restored.soundscape ?? 'melodic');
   const [muted, setMuted] = useState(restored.muted);
   const [themeOverride, setThemeOverride] = useState(restored.themeOverride);
   const [stats, setStats] = useState(restored.stats);
@@ -309,7 +310,7 @@ export default function BreathingExperience({
   const emit = useEffectEvent((name: string, params?: Record<string, unknown>) => void onEvent?.(name, params));
 
   const savedSettings = serializeExperienceSettings({
-    muted, binauralEnabled: restored.binauralEnabled, themeOverride, mode, speed, color, duration, modePresets: allPresets,
+    soundscape, muted, binauralEnabled: restored.binauralEnabled, themeOverride, mode, speed, color, duration, modePresets: allPresets,
   });
   const savedStats = JSON.stringify({ totalMinutes: Math.floor(stats.totalSeconds / 60), ...stats });
   useEffect(() => emit('persist', { key: RESONANCE_STORAGE_KEYS.SETTINGS, value: savedSettings }), [savedSettings]);
@@ -319,10 +320,10 @@ export default function BreathingExperience({
 
   const sessionId = session?.id ?? null;
   const emitAudio = useEffectEvent(() => emit('audio_state', {
-    active: running, muted, mode, phase, sessionId, duration,
+    active: running, muted, soundscape, mode, phase, sessionId, duration,
     elapsedSeconds: Math.floor((run ? Date.now() - run.clockStartMs : session?.elapsedMs ?? 0) / 1000),
   }));
-  useEffect(() => emitAudio(), [duration, mode, muted, quiet, running, sessionId]);
+  useEffect(() => emitAudio(), [duration, mode, muted, soundscape, quiet, running, sessionId]);
 
   useEffect(() => emit('theme_change', { theme }), [theme]);
   const emitView = useEffectEvent(() => emit('page_viewed_breathing', { mode }));
@@ -541,6 +542,8 @@ export default function BreathingExperience({
           insets={insets}
           mode={mode}
           speed={speed}
+          soundscape={soundscape}
+          onSoundscapeChange={setSoundscape}
           muted={muted}
           sessionSeconds={Math.floor((session?.elapsedMs ?? 0) / 1000)}
           reduceMotion={reduceMotion}

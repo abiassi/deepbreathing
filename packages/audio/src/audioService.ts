@@ -1,4 +1,4 @@
-import { STUDIO_ASSET_VERSION, STUDIO_ROOT_HZ, StudioAudioPlayer, type StudioStemId, type SoundEngine } from './studio';
+import { STUDIO_ASSET_VERSION, STUDIO_ROOT_HZ, StudioAudioPlayer, type StudioStemId, type StudioSoundscape, type SoundEngine } from './studio';
 import { ModeName } from './modes';
 import { ladderBaseHz, roomImpulseResponse, SoundGuide, soundGuideProfileFor, type GuidePhaseKind } from './soundGuide';
 
@@ -234,7 +234,7 @@ export class AudioService {
   }[] = [];
   // Every drone partial passes through this lowpass to strip panner-zipper HF hiss.
   private droneLowpass: BiquadFilterNode | null = null;
-  private binauralNodes: { osc: OscillatorNode; pan: StereoPannerNode; gain: GainNode }[] = [];
+  private binauralNodes: { detune: number; osc: OscillatorNode; pan: StereoPannerNode; gain: GainNode }[] = [];
   private noiseNode: {
     source: AudioBufferSourceNode;
     gain: GainNode;
@@ -756,26 +756,34 @@ export class AudioService {
     this.breathingMode = mode;
   }
 
-  public preloadStudio(mode: ModeName) {
-    return this.studio.preload(mode, async id => {
+  public async preloadStudio(mode: ModeName, soundscape?: StudioSoundscape) {
+    const previous = this.studio.soundscape;
+    await this.studio.preload(mode, async id => {
       if (this.platform) return this.platform.loadAudioBuffer?.(id) ?? null;
       const response = await fetch(`/audio/studio/${id}.m4a?v=${STUDIO_ASSET_VERSION}`);
       if (!response.ok || this.disposed) return null;
       this.initContext();
       return this.ctx?.decodeAudioData(await response.arrayBuffer()) ?? null;
-    });
+    }, soundscape);
+    if (this.sessionSound === 'studio' && previous !== this.studio.soundscape && this.ctx) {
+      const now = this.ctx.currentTime;
+      const carrier = this.inKeyBinauralCarrierHz();
+      for (const { osc, detune } of this.binauralNodes) {
+        osc.frequency.setTargetAtTime(carrier + detune, now, 0.08);
+      }
+    }
   }
 
   // Pin a complete score for the whole session, including pause/resume.
   // Never switch instruments in the middle of a breath as downloads finish.
-  public beginSession(sound: string | null = null, fallback: 'guide' | 'classic' = 'guide') {
+  public beginSession(sound: string | null = null, fallback: 'guide' | 'classic' = 'guide', soundscape?: StudioSoundscape) {
     this.studio.reset();
     if (sound === 'classic' || this.breathingMode === ModeName.WimHof) this.sessionSound = 'classic';
     else if (sound === 'guide') this.sessionSound = 'guide';
     else if (this.studio.ready(this.breathingMode)) this.sessionSound = 'studio';
     else {
       this.sessionSound = fallback;
-      void this.preloadStudio(this.breathingMode);
+      void this.preloadStudio(this.breathingMode, soundscape);
     }
     this.log('session sound', this.sessionSound, this.breathingMode);
     return this.sessionSound;
@@ -1415,7 +1423,7 @@ export class AudioService {
       pan.connect(this.masterGain!);
       osc.start(t);
 
-      this.binauralNodes.push({ osc, pan, gain });
+      this.binauralNodes.push({ osc, pan, gain, detune });
     };
 
     makeChannel(-1, 0);
@@ -1803,6 +1811,7 @@ export class AudioService {
    * a 10 Hz flutter.
    */
   public inKeyBinauralCarrierHz(colorHex?: string) {
+    if (this.sessionSound === 'studio' && this.studio.soundscape === 'ambient') return 195.65;
     const root = this.sessionSound === 'studio' ? STUDIO_ROOT_HZ : this.getDroneRootFrequency(colorHex || this.themeColor);
     return ladderBaseHz(root) * 0.75;
   }

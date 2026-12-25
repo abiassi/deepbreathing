@@ -420,7 +420,8 @@ input:focus-visible {
   color: var(--surface-text);
 }
 
-.settings-actions button:first-child[aria-pressed='true'] {
+.settings-actions button:first-child[aria-pressed='true'],
+[role='group'] > .settings-actions button[aria-pressed='true'] {
   background: var(--surface-text);
   color: var(--surface);
 }

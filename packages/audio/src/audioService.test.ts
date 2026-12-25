@@ -679,7 +679,7 @@ describe('sound guide lifecycle', () => {
 
 describe('Studio session playback', () => {
   const STEMS = ['v2-bed-harmony', 'v2-bed-melody', 'v2-bed-answer', 'v2-cue-inhale', 'v2-cue-hold', 'v2-cue-exhale', 'v2-cue-empty'];
-  const seconds: Record<string, number> = { 'v2-bed-harmony': 36, 'v2-bed-melody': 42, 'v2-bed-answer': 28 };
+  const seconds: Record<string, number> = { 'ambient-bed': 40, 'v2-bed-harmony': 36, 'v2-bed-melody': 42, 'v2-bed-answer': 28 };
 
   function setup(mode: ModeName, fail?: string) {
     const context = new FakeContext();
@@ -718,6 +718,26 @@ describe('Studio session playback', () => {
     const voices = () => (service as unknown as { studio: { activeVoiceCount: number } }).studio.activeVoiceCount;
     return { context, service, load, start, starts, bed, cues, voices };
   }
+
+  it('switches complete scores without replaying a cue and ignores superseded loads', async () => {
+    const { service, start, starts, load, context } = setup(ModeName.Box);
+    await start();
+    expect(load).toHaveBeenCalledTimes(7);
+    service.playStudioPhase('inhale');
+    const before = starts.length;
+    await Promise.all([service.preloadStudio(ModeName.Box, 'ambient'), service.preloadStudio(ModeName.Box, 'melodic')]);
+    expect(starts).toHaveLength(before);
+    await service.preloadStudio(ModeName.Box, 'ambient');
+    expect(starts.slice(before).map(v => v.id)).toEqual(['ambient-bed']);
+    expect(service.inKeyBinauralCarrierHz()).toBeCloseTo(195.65);
+    context.currentTime = 4;
+    service.playStudioPhase('inhaleTopUp');
+    expect(starts.at(-1)?.id).toBe('ambient-cue-hold');
+    await service.preloadStudio(ModeName.Box, 'melodic');
+    service.playStudioPhase('exhale');
+    expect(starts.at(-1)?.id).toBe('v2-cue-exhale');
+    await service.dispose();
+  });
 
   it.each([0.5, 1, 2])('moves only the cues at pace %s and leaves the music on its own clock', async pace => {
     const { context, service, start, bed, cues } = setup(ModeName.Box);

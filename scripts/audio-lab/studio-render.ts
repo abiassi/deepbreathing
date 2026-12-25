@@ -1,4 +1,4 @@
-import { StudioAudioPlayer } from '../../packages/audio/src/studio';
+import { StudioAudioPlayer, type StudioSoundscape } from '../../packages/audio/src/studio';
 import { BREATHING_PATTERNS, BreathingPhase, ModeName, phaseDurationMs } from '@resonance/domain';
 
 const phases = [
@@ -10,7 +10,7 @@ const phases = [
 ] as const;
 
 // Render one cycle at the Studio bus, before the app's master chain.
-export async function render({ mode, pace }: { mode: 'Box' | 'Sigh' | 'Relax'; pace: number }) {
+export async function render({ mode, pace, soundscape, cycles = 1 }: { mode: 'Box' | 'Sigh' | 'Relax'; pace: number; soundscape?: StudioSoundscape; cycles?: number }) {
   const name = ModeName[mode];
   const pattern = BREATHING_PATTERNS[name];
   const events = [];
@@ -22,6 +22,12 @@ export async function render({ mode, pace }: { mode: 'Box' | 'Sigh' | 'Relax'; p
     events.push({ seconds, kind });
     seconds += ms / 1000;
   }
+  const cycle = [...events];
+  const duration = seconds;
+  for (let i = 1; i < cycles; i++) {
+    for (const event of cycle) events.push({ ...event, seconds: seconds + event.seconds });
+    seconds += duration;
+  }
   const context = new OfflineAudioContext(2, Math.ceil(seconds * 44100), 44100);
   const output = context.createGain();
   output.connect(context.destination);
@@ -29,7 +35,7 @@ export async function render({ mode, pace }: { mode: 'Box' | 'Sigh' | 'Relax'; p
   await player.preload(name, async id => {
     const response = await fetch('/' + id);
     return context.decodeAudioData(await response.arrayBuffer());
-  });
+  }, soundscape);
   if (!player.ready(name)) throw new Error('Studio stem missing or undecodable');
   player.phase(name, 'inhale', output);
   const steps = events.slice(1).map(async event => {

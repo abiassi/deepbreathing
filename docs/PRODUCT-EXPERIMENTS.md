@@ -23,6 +23,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-25 | [Ambient Studio soundscape](#ambient-studio) | 🔄 Implemented on a branch |
 | 2026-12-23 | [Breath pace calibration and phone-movement particles on iOS](#2026-12-23-breath-pace-calibration-and-phone-movement-particles-on-ios) | 🔄 Implemented on a branch; device check pending |
 | 2026-12-23 | [Native 120 Hz breathing canvas on iOS](#2026-12-23-native-120-hz-breathing-canvas-on-ios) | 🔄 Implemented; device check and release pending |
 | 2026-12-22 | [Followable breathing particles in all 12 modes](#2026-12-22-followable-breathing-particles-in-all-12-modes) | 🔄 Implemented |
@@ -77,6 +78,20 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 ---
 
 ## Active Experiments
+
+<a id="ambient-studio"></a>
+
+### 2026-12-25 Ambient Studio soundscape
+
+**Status** 🔄 Implemented on a branch. Measure after 2027-01-22, or 28 days after release if later.
+
+**Hypothesis** A sustained bed with quieter marimba replies will help people finish longer practices. Melodic stays the default across the seven Studio modes. The controls label this option **Drone** because the web sound presets already include Ambient. Stored settings and analytics keep the value `ambient`.
+
+**Baseline** Ambient accounts for 0% of starts before release. Compare with concurrent Melodic web sessions in the same mode and duration. Count timed Studio starts of at least five minutes and divide completed sessions by starts for each group.
+
+**Success criteria** At least 100 starts per group and a completion rate at least 3 percentage points higher for Ambient after matching the mode and duration mix. Smaller samples are inconclusive. Selection is voluntary, so report the difference as observational.
+
+**Recordings** The approved R2 bed and R4 cues use CC0 samples from [VCSL](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e) (Knight piano G1, bowed vibes A4 and Outrigger marimba G2/F3) and [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e) (viola ensemble D3). The 40-second bed overlaps by four seconds.
 
 ### 2026-12-23: Breath pace calibration and phone-movement particles on iOS
 
