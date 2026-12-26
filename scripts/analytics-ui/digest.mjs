@@ -398,7 +398,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
       minDen: 50,
     },
     {
-      name: "Session completion rate",
+      name: "Session end rate (includes pauses)",
       curNum: curEv.breathing_session_end ?? 0,
       curDen: curEv.breathing_session_start ?? 0,
       prevNum: prevEv.breathing_session_end ?? 0,
@@ -462,7 +462,7 @@ export function evaluateTriggers({ overview7d, overview28d, appleCur, applePrev,
                 `${m.name} moved ${fmtPct(m.prevRate)} → ${fmtPct(m.curRate)} (monthly avg ${fmtPct(m.m28Rate)}${m.wilsonOverlap ? ", likely normal weekly noise" : ""})`,
             )
             .join("; ")
-        : "Start, completion, signup, and App Store click rates are all steady",
+        : "Start, end, signup, and App Store click rates are all steady",
   });
 
   // 5. Top GSC page regressions (>=2 avg pos loss or >=30% CTR loss with broadly stable impressions)

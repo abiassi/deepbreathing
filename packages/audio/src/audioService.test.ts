@@ -729,6 +729,7 @@ describe('Studio session playback', () => {
     expect(starts).toHaveLength(before);
     await service.preloadStudio(ModeName.Box, 'ambient');
     expect(starts.slice(before).map(v => v.id)).toEqual(['ambient-bed']);
+    expect(service.studioSoundscape).toBe('ambient');
     expect(service.inKeyBinauralCarrierHz()).toBeCloseTo(195.65);
     context.currentTime = 4;
     service.playStudioPhase('inhaleTopUp');
@@ -736,6 +737,18 @@ describe('Studio session playback', () => {
     await service.preloadStudio(ModeName.Box, 'melodic');
     service.playStudioPhase('exhale');
     expect(starts.at(-1)?.id).toBe('v2-cue-exhale');
+    expect(service.studioSoundscape).toBe('melodic');
+    await service.dispose();
+  });
+
+  it('reports the score that actually plays when the new bed fails to load', async () => {
+    const { service, start, starts } = setup(ModeName.Box, 'ambient-bed');
+    await start();
+    await service.preloadStudio(ModeName.Box, 'ambient');
+    expect(service.beginSession(null, 'guide', 'ambient')).toBe('studio');
+    service.playStudioPhase('inhale');
+    expect(starts.at(-1)?.id).toBe('v2-cue-inhale');
+    expect(service.studioSoundscape).toBe('melodic');
     await service.dispose();
   });
 

@@ -793,6 +793,11 @@ export class AudioService {
     return this.sessionSound;
   }
 
+  /** The loaded score can differ from the requested one during or after a failed switch. */
+  public get studioSoundscape() {
+    return this.studio.soundscape;
+  }
+
   public playStudioPhase(kind: GuidePhaseKind, offset = 0) {
     if (this.sessionSound !== 'studio') return;
     const output = !this.isMuted && this.ctx?.state === 'running' ? this.masterGain : null;
