@@ -82,7 +82,7 @@ import {
   type AccountPracticeSummary,
   type SyncOwner,
 } from '../sync/session-sync-client';
-import { createSessionSegment, localCalendarDate } from '../sync/session-sync';
+import { createSessionSegment, localCalendarDate, SessionSegmentCursor } from '../sync/session-sync';
 import AccountSheet from '../auth/AccountSheet';
 import { accountAvatarUri } from '../auth/account-avatar';
 
@@ -144,8 +144,7 @@ export default function HomeScreen() {
   const [snapshotVersion, setSnapshotVersion] = useState(0);
   const [domOwnerGeneration, setDomOwnerGeneration] = useState(0);
   const guestIdRef = useRef<string | null>(null);
-  const practiceIdRef = useRef<string | null>(null);
-  const committedSecondsRef = useRef(0);
+  const [segmentCursor] = useState(() => new SessionSegmentCursor());
   const hydratedUserIdRef = useRef<string | null>(null);
   const ownerIntentUserIdRef = useRef<string | null>(null);
   const pendingGuestRemountRef = useRef(false);
@@ -882,8 +881,8 @@ export default function HomeScreen() {
       return;
     }
     if (name === 'breathing_session_start') {
-      practiceIdRef.current = randomUUID();
-      committedSecondsRef.current = 0;
+      if (!eventOwnerGenerationAccepted && !ownerTransitionPending) return;
+      segmentCursor.start(randomUUID());
     }
     if (name === 'breathing_session_end') {
       // The old DOM instance may finish the session after auth changed but
@@ -896,27 +895,22 @@ export default function HomeScreen() {
           : 0;
       const reason = params?.reason as SessionEndReason | undefined;
       const mode = params?.mode as BreathingMode | undefined;
-      const guestId = guestIdRef.current ?? (await getOrCreateGuestId());
-      guestIdRef.current = guestId;
-      const practiceId = practiceIdRef.current ?? randomUUID();
-      practiceIdRef.current = practiceId;
-      if (reason && mode) {
+      const segment = reason && mode ? segmentCursor.take(elapsedSeconds, reason) : null;
+      if (segment && mode) {
         const endedAt = new Date();
+        const guestId = guestIdRef.current ?? (await getOrCreateGuestId());
+        guestIdRef.current = guestId;
         const event = createSessionSegment({
+          ...segment,
           eventId: randomUUID(),
-          practiceId,
           guestId,
           mode,
-          reason,
-          elapsedSeconds,
-          previouslyCommittedSeconds: committedSecondsRef.current,
           endedAt,
           localDate: localCalendarDate(endedAt),
           clientVersion: getClientVersion(),
         });
         if (event) {
           await enqueueSessionEvent(event, eventOwner ?? undefined);
-          committedSecondsRef.current = elapsedSeconds;
           if (
             authSession?.user.id &&
             eventOwner?.kind === 'account' &&
@@ -926,10 +920,6 @@ export default function HomeScreen() {
             void flushSessionOutbox();
           }
         }
-      }
-      if (reason === 'completed' || reason === 'mode_switched') {
-        practiceIdRef.current = null;
-        committedSecondsRef.current = 0;
       }
     }
     if (name === 'persist' && typeof params?.key === 'string') {
@@ -986,6 +976,7 @@ export default function HomeScreen() {
     authSession?.user.id,
     edgeGlowOpacity,
     eventOwnerGeneration,
+    segmentCursor,
     launchBackdropOpacity,
     onAudioState,
     onBinauralEnabled,

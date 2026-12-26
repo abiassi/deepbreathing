@@ -1,14 +1,26 @@
 "use client";
 
-import type {
-  BreathingMode,
-  SessionEndReason,
-  SessionEvent,
+import {
+  acknowledgedSessionBatch,
+  commitPracticeStats,
+  createSessionEvent,
+  hydrateTotalSeconds,
+  localCalendarDate,
+  MAX_SESSION_EVENT_SECONDS,
+  MAX_SESSION_RETRY_MS,
+  retryDelayMs,
+  sessionRetryDue,
+  splitSessionEvent,
+  type PracticeSegment,
+  type SessionEvent,
 } from "@resonance/domain";
 
 const OUTBOX_KEY = "resonance_session_event_outbox_v1";
 const GUEST_ID_KEY = "resonance_guest_id_v1";
+const STATS_KEY = "resonance_stats";
+const ACTIVE_DAYS_KEY = "resonance_active_days";
 const MAX_BATCH_SIZE = 100;
+const SYNC_TIMEOUT_MS = 15_000;
 
 interface OutboxItem {
   event: SessionEvent;
@@ -16,18 +28,12 @@ interface OutboxItem {
   nextAttemptAt: number;
 }
 
-interface CreateWebSessionEventInput {
-  eventId: string;
-  practiceId: string;
-  mode: BreathingMode;
-  reason: SessionEndReason;
-  elapsedSeconds: number;
-  previouslyCommittedSeconds: number;
-  endedAt: Date;
-}
-
-function createUuid(): string {
-  return crypto.randomUUID();
+export interface WebStats {
+  totalSeconds: number;
+  totalMinutes: number;
+  sessionsCompleted: number;
+  currentStreak: number;
+  lastSessionDate: string | null;
 }
 
 function readOutbox(): OutboxItem[] {
@@ -43,112 +49,152 @@ function writeOutbox(items: OutboxItem[]) {
   localStorage.setItem(OUTBOX_KEY, JSON.stringify(items));
 }
 
-function localDate(date: Date): string {
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
-}
-
 export function getWebGuestId(): string {
   const existing = localStorage.getItem(GUEST_ID_KEY);
   if (existing) return existing;
-  const guestId = createUuid();
+  const guestId = crypto.randomUUID();
   localStorage.setItem(GUEST_ID_KEY, guestId);
   return guestId;
-}
-
-export function createWebSessionEvent(
-  input: CreateWebSessionEventInput
-): SessionEvent | null {
-  const seconds = Math.floor(
-    input.elapsedSeconds - input.previouslyCommittedSeconds
-  );
-  if (seconds <= 0) return null;
-  const startedAt = new Date(input.endedAt.getTime() - seconds * 1000);
-  return {
-    id: input.eventId,
-    practiceId: input.practiceId,
-    guestId: getWebGuestId(),
-    startedAt: startedAt.toISOString(),
-    endedAt: input.endedAt.toISOString(),
-    seconds,
-    mode: input.mode,
-    completed: input.reason === "completed",
-    endReason: input.reason,
-    platform: "web",
-    localDate: localDate(input.endedAt),
-  };
 }
 
 export function enqueueWebSessionEvent(event: SessionEvent) {
   const outbox = readOutbox();
   if (outbox.some((item) => item.event.id === event.id)) return;
-  outbox.push({ event, attempt: 0, nextAttemptAt: 0 });
+  for (const row of splitSessionEvent(event, () => crypto.randomUUID())) {
+    outbox.push({ event: row, attempt: 0, nextAttemptAt: 0 });
+  }
   writeOutbox(outbox);
+}
+
+function readStoredObject(key: string) {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+export function readWebStats(): WebStats {
+  const saved = readStoredObject(STATS_KEY);
+  const totalSeconds = hydrateTotalSeconds(saved?.totalMinutes ?? 0, saved?.totalSeconds);
+  return {
+    totalSeconds,
+    totalMinutes: Math.floor(totalSeconds / 60),
+    sessionsCompleted: saved?.sessionsCompleted ?? 0,
+    currentStreak: saved?.currentStreak ?? 0,
+    lastSessionDate: saved?.lastSessionDate ?? null,
+  };
+}
+
+export function commitWebPractice(segment: PracticeSegment, endedAt = new Date()): WebStats | null {
+  const event = createSessionEvent({
+    ...segment,
+    eventId: crypto.randomUUID(),
+    guestId: getWebGuestId(),
+    endedAt,
+    localDate: localCalendarDate(endedAt),
+  }, "web");
+  if (!event) return null;
+  const previous = readWebStats();
+  const totals = commitPracticeStats(previous, {
+    sessionSeconds: segment.elapsedSeconds,
+    sessionCommittedSeconds: segment.previouslyCommittedSeconds,
+    reason: segment.reason,
+  });
+  const day = event.localDate;
+  const last = previous.lastSessionDate;
+  let currentStreak = previous.currentStreak;
+  if (!last || day > last) {
+    currentStreak = last && Date.parse(day) - Date.parse(last) === 86_400_000
+      ? currentStreak + 1 : 1;
+  }
+  const stats = { ...totals, currentStreak, lastSessionDate: last && day < last ? last : day };
+
+  // Persist both before notifying React or starting an upload. On pagehide
+  // the tab can disappear before a state update's effect gets to run.
+  enqueueWebSessionEvent(event);
+  localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  try {
+    const days = JSON.parse(localStorage.getItem(ACTIVE_DAYS_KEY) ?? "[]");
+    const history = new Set<string>(Array.isArray(days) ? days : []);
+    history.add(day);
+    localStorage.setItem(ACTIVE_DAYS_KEY, JSON.stringify([...history].slice(-400)));
+  } catch {
+    // The local calendar is best effort. The ledger also carries the day.
+  }
+  return stats;
+}
+
+// Guest reconciliation and bootstrap share the upload loop. A hung response
+// at any stage must release it so new commits and reconnects can make progress.
+export async function fetchWebSync(endpoint: "merge" | "bootstrap" | "session-events", body?: unknown) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), SYNC_TIMEOUT_MS);
+  try {
+    const response = await fetch(`/api/v1/sync/${endpoint}`, {
+      signal: controller.signal,
+      ...(body === undefined ? {} : {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    });
+    return {
+      status: response.status,
+      ok: response.ok,
+      data: response.ok ? await response.json() : null,
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 let activeFlush: Promise<boolean> | null = null;
 
 async function performFlush(): Promise<boolean> {
-  if (typeof navigator !== "undefined" && !navigator.onLine) return false;
-  const now = Date.now();
-  const outbox = readOutbox();
-  const eligible = outbox
-    .filter((item) => item.nextAttemptAt <= now)
-    .slice(0, MAX_BATCH_SIZE);
-  if (eligible.length === 0) return true;
+  while (true) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+    const now = Date.now();
+    let outbox = readOutbox();
+    // Old clients could queue an oversized row that rejected the entire batch.
+    // Save the replacement ids before the first attempt so retries reuse them.
+    if (outbox.some(({ event }) => event.seconds > MAX_SESSION_EVENT_SECONDS)) {
+      outbox = outbox.flatMap((item) =>
+        splitSessionEvent(item.event, () => crypto.randomUUID()).map((event) => ({ ...item, event }))
+      );
+      writeOutbox(outbox);
+    }
+    const eligible = outbox.filter((item) => sessionRetryDue(item.nextAttemptAt, now)).slice(0, MAX_BATCH_SIZE);
+    if (!eligible.length) return outbox.length === 0;
 
-  let response: Response;
-  try {
-    response = await fetch("/api/v1/sync/session-events", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        idempotencyKey: createUuid(),
+    const ids = new Set(eligible.map((item) => item.event.id));
+    let acknowledged = false;
+    try {
+      const response = await fetchWebSync("session-events", {
+        idempotencyKey: crypto.randomUUID(),
         clientTimestamp: new Date().toISOString(),
         payload: { events: eligible.map((item) => item.event) },
-      }),
-    });
-  } catch {
-    const ids = new Set(eligible.map((item) => item.event.id));
-    writeOutbox(
-      outbox.map((item) =>
-        ids.has(item.event.id)
-          ? {
-              ...item,
-              attempt: item.attempt + 1,
-              nextAttemptAt:
-                now + Math.min(60_000, 1_000 * 2 ** item.attempt),
-            }
-          : item
-      )
-    );
+      });
+      if (response.status === 401) return false;
+      acknowledged = response.ok && acknowledgedSessionBatch(response.data, eligible.length);
+    } catch {
+      // Network failures, timeouts and unreadable acknowledgements all retry
+      // the original immutable rows, including after a lost commit response.
+    }
+
+    // Fetch yielded to other commits. Only mutate the ids in this request.
+    const current = readOutbox();
+    if (acknowledged) {
+      writeOutbox(current.filter((item) => !ids.has(item.event.id)));
+      continue;
+    }
+    writeOutbox(current.map((item) => ids.has(item.event.id) ? {
+      ...item,
+      attempt: item.attempt + 1,
+      nextAttemptAt: Date.now() + retryDelayMs(item.attempt),
+    } : item));
     return false;
   }
-
-  const ids = new Set(eligible.map((item) => item.event.id));
-  if (response.ok) {
-    const remaining = outbox.filter((item) => !ids.has(item.event.id));
-    writeOutbox(remaining);
-    return remaining.length > 0 ? performFlush() : true;
-  }
-  if (response.status !== 401) {
-    writeOutbox(
-      outbox.map((item) =>
-        ids.has(item.event.id)
-          ? {
-              ...item,
-              attempt: item.attempt + 1,
-              nextAttemptAt:
-                now + Math.min(60_000, 1_000 * 2 ** item.attempt),
-            }
-          : item
-      )
-    );
-  }
-  return false;
 }
 
 export function flushWebSessionOutbox(): Promise<boolean> {
@@ -158,4 +204,37 @@ export function flushWebSessionOutbox(): Promise<boolean> {
     });
   }
   return activeFlush;
+}
+
+export function nextWebSessionRetry(): number | null {
+  const outbox = readOutbox();
+  if (!outbox.length) return null;
+  const next = Math.min(...outbox.map((item) => item.nextAttemptAt));
+  return Math.min(MAX_SESSION_RETRY_MS, Math.max(0, next - Date.now()));
+}
+
+export async function mergeWebGuestData(): Promise<boolean> {
+  // Any pending row, including a row in backoff, would be counted twice if
+  // the server inferred a legacy baseline from the aggregate before the row.
+  if (!(await flushWebSessionOutbox()) || readOutbox().length) return false;
+  const response = await fetchWebSync("merge", {
+    settings: readStoredObject("resonance_settings"),
+    stats: readStoredObject(STATS_KEY),
+  });
+  return response.ok;
+}
+
+export function hydrateWebStats(server: Partial<WebStats>): WebStats {
+  const local = readWebStats();
+  const totalSeconds = hydrateTotalSeconds(server.totalMinutes ?? 0, server.totalSeconds);
+  if (totalSeconds < local.totalSeconds || readOutbox().length) return local;
+  const stats = {
+    totalSeconds,
+    totalMinutes: Math.floor(totalSeconds / 60),
+    sessionsCompleted: Math.max(local.sessionsCompleted, server.sessionsCompleted ?? 0),
+    currentStreak: server.currentStreak ?? 0,
+    lastSessionDate: server.lastSessionDate?.slice(0, 10) ?? null,
+  };
+  localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  return stats;
 }

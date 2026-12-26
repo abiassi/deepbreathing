@@ -177,8 +177,7 @@ export default function BreathingExperience({
     settleLaunch();
     revealPaceBar();
     const now = Date.now();
-    // A pause inside the first second leaves nothing to resume.
-    const resumed = session && session.elapsedMs >= 1000 ? session : null;
+    const resumed = session;
     const clockStartMs = now - (resumed?.elapsedMs ?? 0);
     const deadlineMs = duration === null ? null : clockStartMs + duration * 1000;
     const rests = resumed !== null && deadlineMs !== null
@@ -202,6 +201,11 @@ export default function BreathingExperience({
   /** Credits new practice time and reports the end. A pause keeps the session, anything else clears it. */
   const endSession = (reason: SessionEndReason, elapsedMs: number) => {
     if (!session) return;
+    if (duration !== null && elapsedMs >= duration * 1000) {
+      elapsedMs = duration * 1000;
+      reason = 'completed';
+    }
+    elapsedMs = Math.max(session.elapsedMs, elapsedMs);
     const seconds = Math.floor(elapsedMs / 1000);
     if (seconds > session.committed) {
       const { totalMinutes, ...next } = commitPracticeStats(stats, {

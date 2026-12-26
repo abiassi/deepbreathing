@@ -2,7 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import { randomUUID } from 'expo-crypto';
 import { getNetworkStateAsync } from 'expo-network';
-import type { SessionEvent } from '@resonance/domain';
+import {
+  acknowledgedSessionBatch,
+  MAX_SESSION_EVENT_SECONDS,
+  sessionRetryDue,
+  splitSessionEvent,
+  type SessionEvent,
+} from '@resonance/domain';
 
 import { AUTH_API_ORIGIN, authClient } from '../auth/auth-client';
 import {
@@ -51,6 +57,7 @@ interface BootstrapResponse {
   } | null;
   stats: {
     totalMinutes: number;
+    totalSeconds?: number;
     sessionsCompleted: number;
     currentStreak: number;
     lastSessionDate: string | null;
@@ -508,7 +515,8 @@ export function enqueueSessionEvent(
     const owner = ownerOverride ?? (await resolveCurrentOwner()) ?? (await guestOwner());
     await mutateOutbox(owner, (outbox) => {
       if (outbox.some((item) => item.event.id === event.id)) return outbox;
-      return [...outbox, { event, attempt: 0, nextAttemptAt: 0 }];
+      const rows = splitSessionEvent(event, randomUUID);
+      return [...outbox, ...rows.map((row) => ({ event: row, attempt: 0, nextAttemptAt: 0 }))];
     });
   });
   // Keep later writes and account hydration alive if AsyncStorage fails once.
@@ -527,22 +535,33 @@ async function performFlushForOwner(
 
   // A bounded loop handles batches and events appended while a request is in
   // flight. It also avoids an unbounded loop if a producer continuously queues.
-  let sessionsFlushed = true;
+  let sessionsFlushed = false;
   for (let batch = 0; batch < 50; batch += 1) {
     const now = Date.now();
-    const outbox = await loadOutbox(owner);
+    let outbox = await loadOutbox(owner);
+    if (outbox.some(({ event }) => event.seconds > MAX_SESSION_EVENT_SECONDS)) {
+      // Preserve the replacement ids even if the first response is lost.
+      await mutateOutbox(owner, (current) => current.flatMap((item) =>
+        splitSessionEvent(item.event, randomUUID).map((event) => ({ ...item, event })),
+      ));
+      outbox = await loadOutbox(owner);
+    }
     const eligible = outbox
-      .filter((item) => item.nextAttemptAt <= now)
+      .filter((item) => sessionRetryDue(item.nextAttemptAt, now))
       .slice(0, MAX_BATCH_SIZE);
     if (eligible.length === 0) {
       sessionsFlushed = outbox.length === 0;
       break;
     }
 
-    let response: Response;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15_000);
+    let acknowledged = false;
+    let unauthorized = false;
     try {
-      response = await fetch(`${AUTH_API_ORIGIN}/api/v1/sync/session-events`, {
+      const response = await fetch(`${AUTH_API_ORIGIN}/api/v1/sync/session-events`, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Cookie: cookie,
@@ -553,47 +572,34 @@ async function performFlushForOwner(
           payload: { events: eligible.map((item) => item.event) },
         }),
       });
+      unauthorized = response.status === 401;
+      acknowledged = response.ok && acknowledgedSessionBatch(await response.json(), eligible.length);
     } catch {
-      const eligibleIds = new Set(eligible.map((item) => item.event.id));
-      await mutateOutbox(owner, (current) =>
-        current.map((item) =>
-          eligibleIds.has(item.event.id)
-            ? {
-                ...item,
-                attempt: item.attempt + 1,
-                nextAttemptAt: now + retryDelayMs(item.attempt),
-              }
-            : item,
-        ),
-      );
-      sessionsFlushed = false;
-      break;
+      // Retry the same ids even if the request committed but the reply was lost.
+    } finally {
+      clearTimeout(timeout);
     }
 
     const eligibleIds = new Set(eligible.map((item) => item.event.id));
-    if (response.ok) {
-      // Never filter the stale `outbox` snapshot here. `mutateOutbox` reads the
-      // latest value after fetch() resolves, preserving concurrent enqueues.
+    if (acknowledged) {
       await mutateOutbox(owner, (current) =>
         current.filter((item) => !eligibleIds.has(item.event.id)),
       );
       continue;
     }
-
-    if (response.status !== 401) {
+    if (!unauthorized) {
       await mutateOutbox(owner, (current) =>
         current.map((item) =>
           eligibleIds.has(item.event.id)
             ? {
                 ...item,
                 attempt: item.attempt + 1,
-                nextAttemptAt: now + retryDelayMs(item.attempt),
+                nextAttemptAt: Date.now() + retryDelayMs(item.attempt),
               }
             : item,
         ),
       );
     }
-    sessionsFlushed = false;
     break;
   }
 
@@ -906,9 +912,11 @@ export async function hydrateAccountState(): Promise<boolean> {
   const existingStats = accountState.stats ?? {};
   let nextStats: Record<string, unknown> | null = accountState.stats;
   if (bootstrap.stats) {
-    const totalMinutes = Math.max(
-      finiteNonNegative(existingStats.totalMinutes),
-      finiteNonNegative(bootstrap.stats.totalMinutes),
+    const totalSeconds = Math.max(
+      finiteNonNegative(existingStats.totalSeconds),
+      finiteNonNegative(existingStats.totalMinutes) * 60,
+      finiteNonNegative(bootstrap.stats.totalSeconds),
+      finiteNonNegative(bootstrap.stats.totalMinutes) * 60,
     );
     const sessionsCompleted = Math.max(
       finiteNonNegative(existingStats.sessionsCompleted),
@@ -916,11 +924,8 @@ export async function hydrateAccountState(): Promise<boolean> {
     );
     nextStats = {
       ...existingStats,
-      totalMinutes,
-      totalSeconds: Math.max(
-        finiteNonNegative(existingStats.totalSeconds),
-        totalMinutes * 60,
-      ),
+      totalMinutes: Math.floor(totalSeconds / 60),
+      totalSeconds,
       sessionsCompleted,
       currentStreak: finiteNonNegative(bootstrap.stats.currentStreak),
       lastSessionDate:

@@ -83,18 +83,13 @@ import { signOut } from '@/lib/auth-client';
 import { useConversionTriggers } from '@/lib/conversion/use-conversion-triggers';
 import { SessionCompletePrompt } from '@/components/auth/session-complete-prompt';
 import { SignInSheet } from '@/components/auth/sign-in-sheet';
-import {
-  createWebSessionEvent,
-  enqueueWebSessionEvent,
-  flushWebSessionOutbox,
-} from '@/lib/sync/web-session-events';
+import { commitWebPractice } from '@/lib/sync/web-session-events';
+import { WebPractice } from '@/lib/sync/web-practice';
 
 const STORAGE_KEYS = {
-  STATS: 'resonance_stats',
   SETTINGS: 'resonance_settings',
   THEME: 'resonance_theme',
   SOUND_OK: 'resonance_sound_ok',
-  ACTIVE_DAYS: 'resonance_active_days'
 };
 
 interface ResonanceProps {
@@ -244,16 +239,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   );
   const [volume, setVolume] = useState<number>(DEFAULT_VOLUME);
   const [eyesClosed, setEyesClosed] = useState<boolean>(() => eyesClosedFromUrl ?? false);
-  const [totalMinutes, setTotalMinutes] = useState(0);
-  const [sessionsCompleted, setSessionsCompleted] = useState(0);
-  const [currentStreak, setCurrentStreak] = useState(0);
-  const [lastSessionDate, setLastSessionDate] = useState<string | null>(null);
-  // Identity of the in-progress session. Set on first start, kept across
-  // pause/resume, cleared on hard-end (complete/mode-switch). committed
-  // tracks how many seconds of THIS session have already been credited
-  // to totalMinutes — so resume → next pause only commits the new delta.
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [sessionCommittedSeconds, setSessionCommittedSeconds] = useState(0);
+  const [practice] = useState(() => new WebPractice());
+  const pendingStartRef = useRef<symbol | null>(null);
   const [themePreference, setThemePreference] = useState<ThemePreference>('system');
   const [systemPrefersDark, setSystemPrefersDark] = useState(false);
   const [themeReady, setThemeReady] = useState(false);
@@ -262,7 +249,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     []
   );
 
-  const { isAuthenticated, user, syncSettings, syncStats, currentStreak: serverStreak } = useAuth();
+  const { isAuthenticated, user, syncSettings, onPracticeCommit, stats } = useAuth();
+  const { totalMinutes = 0, sessionsCompleted = 0, currentStreak = 0 } = stats ?? {};
   const [controlsOpen, setControlsOpen] = useState(false);
   const {
     variant: conversionVariant,
@@ -325,14 +313,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setThemeColor(BREATHING_PATTERNS[defaultMode].color);
     }
 
-    const savedStats = localStorage.getItem(STORAGE_KEYS.STATS);
-    if (savedStats) {
-      const parsed = JSON.parse(savedStats);
-      setTotalMinutes(parsed.totalMinutes || 0);
-      setSessionsCompleted(parsed.sessionsCompleted || 0);
-      setCurrentStreak(parsed.currentStreak || 0);
-      setLastSessionDate(parsed.lastSessionDate ?? null);
-    }
     presenceTokenRef.current =
       typeof crypto !== "undefined" && "randomUUID" in crypto
         ? crypto.randomUUID()
@@ -522,7 +502,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   // Mirror sessionSeconds into a ref so the rAF loop can read it without
   // re-creating the animate callback on every tick.
   const sessionSecondsRef = useRef<number>(0);
-  const sessionClockStartRef = useRef<number>(0);
   const selectedDurationRef = useRef<number | null>(selectedDuration);
   selectedDurationRef.current = selectedDuration;
   // Guards the signed-out conversion prompt to fire at most once per physical
@@ -533,12 +512,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   // Reset to false only on a true start (not a pause→resume).
   const sessionPromptFiredRef = useRef<boolean>(false);
   const authenticatedReceiptFiredRef = useRef<boolean>(false);
-  // Lets the background/pagehide effect (defined above endSession) call the
-  // latest endSession without a TDZ reference in its dependency array.
-  const endSessionRef = useRef<
-    ((reason: 'paused' | 'completed' | 'mode_switched', seconds: number, hard: boolean) => void) | null
-  >(null);
-
   const applyThemePreference = useCallback((mode: 'dark' | 'light') => {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
@@ -669,49 +642,6 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     audioServiceRef.current = null;
   }, []);
 
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    if (typeof window === 'undefined') return;
-
-    const audio = getAudioService();
-
-    const handleBackground = () => {
-      if (!isRunning) return;
-      scheduledPhaseRef.current = BreathingPhase.Idle;
-      setIsRunning(false);
-      setInstructionKey('session.paused');
-      // Soft-commit the elapsed time. iOS Safari fires visibilitychange/
-      // pagehide aggressively (screen dim/lock, Control Center, audio
-      // interruption) and throttles background timers, so the auto-complete
-      // effect may never reach selectedDuration. Committing here credits the
-      // minutes AND, past ~60s, triggers the signed-out sign-up prompt — which
-      // it silently never did before. sessionSecondsRef holds the live count
-      // (this effect's closure only re-binds on isRunning). hard=false keeps
-      // sessionId/committedSeconds so a resume doesn't double-count. Called via
-      // endSessionRef because endSession is declared further down the body.
-      endSessionRef.current?.('paused', sessionSecondsRef.current, false);
-      void audio.fadeOutAndSuspend({ fadeSeconds: 0.25 });
-    };
-
-    const handleVisibility = () => {
-      if (document.visibilityState === 'hidden') {
-        handleBackground();
-      }
-    };
-
-    const handlePageHide = () => {
-      handleBackground();
-    };
-
-    document.addEventListener('visibilitychange', handleVisibility);
-    window.addEventListener('pagehide', handlePageHide);
-
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibility);
-      window.removeEventListener('pagehide', handlePageHide);
-    };
-  }, [getAudioService, isRunning, setInstructionKey]);
-
   // Proactively unlock mobile audio on the first user interaction
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -779,26 +709,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   }, [activeMode, speedMultiplier, themeColor, selectedDuration, soundPreset, soundscape, volume, eyesClosed, mounted, onSettingsChange, syncSettings]);
 
   useEffect(() => {
-    if (serverStreak > 0) setCurrentStreak(serverStreak);
-  }, [serverStreak]);
-
-  useEffect(() => {
     if (!mounted) return;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = (event: MediaQueryListEvent) => setSystemPrefersDark(event.matches);
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, [mounted]);
-
-  useEffect(() => {
-    if (!mounted) return;
-    localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify({
-      totalMinutes,
-      sessionsCompleted,
-      currentStreak,
-      lastSessionDate,
-    }));
-  }, [totalMinutes, sessionsCompleted, currentStreak, lastSessionDate, mounted]);
 
   useEffect(() => {
     if (!mounted || !themeReady) return;
@@ -849,12 +765,18 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
 
   const handleDurationSelect = useCallback((value: number | null) => {
     setSelectedDuration(value);
-    if (!isRunningRef.current) {
-      sessionClockStartRef.current = 0;
-      setSessionProgress(0);
-    }
     updateDurationParam(value);
   }, [updateDurationParam]);
+
+  // A new timer or pattern starts fresh. Any paused time was already saved.
+  useEffect(() => {
+    if (practice.running) return;
+    pendingStartRef.current = null;
+    practice.resetPaused();
+    sessionSecondsRef.current = 0;
+    setSessionSeconds(0);
+    setSessionProgress(0);
+  }, [activeMode, selectedDuration, practice]);
 
   const startBinauralForActiveMode = useCallback(async (audio: AudioService) => {
     if (activeMode === ModeName.WimHof) {
@@ -1054,125 +976,78 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     }
   }, [eyesClosed, isRunning, getAudioService, themeColor, soundGuideEnabled, soundPreset]);
 
-  // End the in-progress session. `hard` resets seconds + sessionId so a
-  // future togglePlay starts fresh; soft (pause) keeps seconds + id so
-  // resume picks up where the user left off, and a later commit only
-  // credits the new delta (no double-count).
-  const endSession = useCallback(
-    (
-      reason: 'paused' | 'completed' | 'mode_switched',
-      seconds: number,
-      hard: boolean
-    ) => {
-      const delta = seconds - sessionCommittedSeconds;
-      let newMinutes = totalMinutes;
-      let newSessions = sessionsCompleted;
-      if (delta > 0) {
-        newMinutes = totalMinutes + Math.floor(delta / 60);
-        if (sessionCommittedSeconds === 0) newSessions = sessionsCompleted + 1;
-        setTotalMinutes(newMinutes);
-        if (newSessions !== sessionsCompleted) setSessionsCompleted(newSessions);
-        setSessionCommittedSeconds(seconds);
+  const endSession = useCallback((reason: 'paused' | 'completed' | 'mode_switched') => {
+    pendingStartRef.current = null;
+    const segment = practice.end(reason, performance.now(), selectedDurationRef.current);
+    if (!segment) return;
+    const { elapsedSeconds: seconds, mode } = segment;
+    const paused = segment.reason === 'paused';
+    sessionSecondsRef.current = paused ? seconds : 0;
+    setSessionSeconds(sessionSecondsRef.current);
+    if (!paused) setSessionProgress(0);
 
-        // Persist the immutable delta before any network attempt. A pause keeps
-        // the same practiceId; a hard end clears it after this commit.
-        const practiceId = sessionId ?? crypto.randomUUID();
-        const event = createWebSessionEvent({
-          eventId: crypto.randomUUID(),
-          practiceId: sessionId ?? practiceId,
-          mode: activeMode,
-          reason,
-          elapsedSeconds: seconds,
-          previouslyCommittedSeconds: sessionCommittedSeconds,
-          endedAt: new Date(),
+    const next = commitWebPractice(segment);
+    if (next) {
+      onPracticeCommit(next);
+      // The conversion experiment qualifies on elapsed practice, even on pause.
+      if (seconds >= 60 && !sessionPromptFiredRef.current) {
+        sessionPromptFiredRef.current = true;
+        setLastSessionSeconds(seconds);
+        onSessionComplete(seconds);
+      }
+      if (isAuthenticated && seconds >= 60 && !authenticatedReceiptFiredRef.current) {
+        authenticatedReceiptFiredRef.current = true;
+        setAuthenticatedReceipt({
+          mode,
+          sessionSeconds: seconds,
+          totalMinutes: next.totalMinutes,
+          sessionsCompleted: next.sessionsCompleted,
         });
-        if (event) {
-          enqueueWebSessionEvent(event);
-          if (isAuthenticated) void flushWebSessionOutbox();
-        }
-
-        // Compute streak locally (mirrors the SQL CASE in /api/v1/sync/stats).
-        // Server is the authoritative store; this keeps the UI in sync immediately.
-        const sessionDate = new Date().toISOString().slice(0, 10);
-        let newStreak = currentStreak;
-        if (!lastSessionDate) {
-          newStreak = 1;
-        } else if (lastSessionDate !== sessionDate) {
-          const last = new Date(lastSessionDate);
-          const curr = new Date(sessionDate);
-          const diffDays = Math.round((curr.getTime() - last.getTime()) / 86_400_000);
-          newStreak = diffDays === 1 ? currentStreak + 1 : 1;
-        }
-        setCurrentStreak(newStreak);
-        setLastSessionDate(sessionDate);
-
-        try {
-          const stored = localStorage.getItem(STORAGE_KEYS.ACTIVE_DAYS);
-          const parsed: unknown = stored ? JSON.parse(stored) : [];
-          const activeDays = Array.isArray(parsed)
-            ? parsed.filter((day): day is string => typeof day === 'string')
-            : [];
-          if (!activeDays.includes(sessionDate)) activeDays.push(sessionDate);
-          localStorage.setItem(
-            STORAGE_KEYS.ACTIVE_DAYS,
-            JSON.stringify(activeDays.slice(-400))
-          );
-        } catch {
-          // Activity history is best-effort local persistence.
-        }
-
-        if (seconds >= 60 && !sessionPromptFiredRef.current) {
-          sessionPromptFiredRef.current = true;
-          setLastSessionSeconds(seconds);
-          onSessionComplete(seconds);
-        }
-        if (isAuthenticated && seconds >= 60 && !authenticatedReceiptFiredRef.current) {
-          authenticatedReceiptFiredRef.current = true;
-          setAuthenticatedReceipt({
-            mode: activeMode,
-            sessionSeconds: seconds,
-            totalMinutes: newMinutes,
-            sessionsCompleted: newSessions,
-          });
-        }
-        syncStats(newMinutes, newSessions, sessionDate);
       }
-      trackEvent('breathing_session_end', {
-        mode: activeMode,
-        reason,
-        seconds_elapsed: seconds,
-        sound: sessionSoundRef.current,
-        sound_preset: soundPresetRef.current,
-        soundscape,
-      });
-      if (hard) {
-        sessionClockStartRef.current = 0;
-        setSessionSeconds(0);
-        setSessionProgress(0);
-        setSessionId(null);
-        setSessionCommittedSeconds(0);
-      }
-    },
-    [
-      activeMode,
-      currentStreak,
+    }
+    trackEvent('breathing_session_end', {
+      mode,
+      reason: segment.reason,
+      seconds_elapsed: seconds,
+      sound: sessionSoundRef.current,
+      sound_preset: soundPresetRef.current,
       soundscape,
-      lastSessionDate,
-      isAuthenticated,
-      onSessionComplete,
-      sessionId,
-      sessionCommittedSeconds,
-      sessionsCompleted,
-      syncStats,
-      totalMinutes,
-    ]
-  );
+    });
+  }, [practice, onPracticeCommit, onSessionComplete, isAuthenticated, soundscape]);
 
-  useEffect(() => {
+  const endSessionRef = useRef(endSession);
+  useIsomorphicLayoutEffect(() => {
     endSessionRef.current = endSession;
   }, [endSession]);
 
+  useEffect(() => {
+    const handleBackground = () => {
+      pendingStartRef.current = null;
+      if (!practice.running) return;
+      scheduledPhaseRef.current = BreathingPhase.Idle;
+      setIsRunning(false);
+      setInstructionKey('session.paused');
+      endSessionRef.current('paused');
+      void getAudioService().fadeOutAndSuspend({ fadeSeconds: 0.25 });
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') handleBackground();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pagehide', handleBackground);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pagehide', handleBackground);
+    };
+  }, [practice, getAudioService, setInstructionKey]);
+
+  // Client-side navigation can unmount the player without a pagehide event.
+  useEffect(() => () => endSessionRef.current('paused'), []);
+
   const handleTogglePlay = useCallback(async () => {
+    // Ignore repeated requests while audio is unlocking or React is still
+    // displaying the previous control state.
+    if (pendingStartRef.current || isRunning !== practice.running) return;
     const audio = getAudioService();
     if (!isRunning) {
       setAuthenticatedReceipt(null);
@@ -1181,34 +1056,24 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       } else {
         audio.toggleMute(false);
         // Resume audio context first (critical for mobile)
-        const resumed = await audio.resume();
+        const request = Symbol();
+        pendingStartRef.current = request;
+        const resumed = await audio.resume().catch(() => false);
+        if (pendingStartRef.current !== request) return;
+        pendingStartRef.current = null;
         if (!resumed) {
           setInstructionKey('session.tap_enable_sound');
           return;
         }
       }
 
+      const start = practice.start(activeMode, performance.now());
+      if (!start) return;
       const startedAt = Date.now();
-      sessionSecondsRef.current = sessionSeconds;
-      sessionClockStartRef.current = startedAt - sessionSeconds * 1000;
-      if (typeof selectedDuration === 'number' && selectedDuration > 0) {
-        setSessionProgress(Math.min(Math.max(sessionSeconds / selectedDuration, 0), 1));
-      } else {
-        setSessionProgress(0);
-      }
-
+      const isResume = start.resumed;
+      setSessionProgress(selectedDuration ? start.elapsedMs / (selectedDuration * 1000) : 0);
       setIsRunning(true);
-      // Only emit a fresh "start" + assign a new sessionId when this is a
-      // true start (not a resume from pause). Resume keeps the same id so
-      // the next end-commit credits only the new delta.
-      const isResume = sessionId !== null && sessionSeconds > 0;
       if (!isResume) {
-        setSessionId(
-          typeof crypto !== 'undefined' && 'randomUUID' in crypto
-            ? crypto.randomUUID()
-            : `${Date.now()}-${Math.random().toString(36).slice(2)}`
-        );
-        setSessionCommittedSeconds(0);
         sessionPromptFiredRef.current = false;
         authenticatedReceiptFiredRef.current = false;
         const engine = audio.beginSession(requestedSound, 'guide', soundscape);
@@ -1265,7 +1130,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
           if (audio.sound === 'studio') audio.playStudioPhase('inhale');
           await startAmbientLayers(audio, soundPreset);
           if (audio.sound === 'guide' && soundPresetRef.current === soundPreset && phaseStartRef.current === startedAt &&
-              sessionClockStartRef.current !== 0 &&
+              practice.running &&
               scheduledPhaseRef.current === BreathingPhase.Inhale) {
             const pattern = BREATHING_PATTERNS[activeMode];
             const remaining = pattern.inhale * speedMultiplier - (Date.now() - startedAt) / 1000;
@@ -1288,11 +1153,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setIsProtocolMode(false);
       setPhase(BreathingPhase.Idle);
       setInstructionKey('session.paused');
-      // Soft end: commit elapsed time so a pause-and-walk-away still credits
-      // minutes. Resume keeps sessionId + sessionSeconds, and the next commit
-      // only credits the new delta — server's GREATEST guards against
-      // double-counting if both fire.
-      endSession('paused', sessionSeconds, false);
+      endSession('paused');
       audio.stopDrone();
       audio.stopSubBass();
       audio.stopPhaseEnvelope();
@@ -1301,7 +1162,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       audio.stopSoundGuide();
       settleOrb(0);
     }
-  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, sessionId, endSession, soundPreset, soundscape, startAmbientLayers, soundGuideEnabled, requestedSound, speedMultiplier, settleOrb]);
+  }, [isRunning, activeMode, themeColor, getAudioService, isIOS, soundStatus, sessionSeconds, selectedDuration, setInstructionKey, practice, endSession, soundPreset, soundscape, startAmbientLayers, soundGuideEnabled, requestedSound, speedMultiplier, settleOrb]);
 
   const handleStop = () => {
     const audio = getAudioService();
@@ -1316,7 +1177,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       isUserControlledHold: false
     });
     setInstructionKey('session.ready_to_start');
-    endSession('mode_switched', sessionSeconds, true);
+    endSession('mode_switched');
     settleOrb(0);
     audio.stopDrone();
     audio.stopSubBass();
@@ -1434,21 +1295,24 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     const nextPreset: SoundPreset = soundPreset === 'off' ? lastActiveSoundPresetRef.current : 'off';
     handleSoundPresetChange(nextPreset, source);
   }, [handleSoundPresetChange, soundPreset]);
-  const syncSessionClock = useCallback((now: number) => {
-    const clock = sessionClock(now, sessionClockStartRef.current, selectedDurationRef.current);
+  const syncSessionClock = useCallback((wallNow: number) => {
+    const elapsed = practice.elapsed(performance.now());
+    if (elapsed === null) return null;
+    const clock = sessionClock(elapsed, 0, selectedDurationRef.current);
     if (clock.seconds !== sessionSecondsRef.current) {
       sessionSecondsRef.current = clock.seconds;
       setSessionSeconds(clock.seconds);
     }
     sessionProgressRef.current = clock.progress;
-    return clock;
-  }, []);
+    // Phase scheduling uses wall time. Practice duration uses the monotonic clock.
+    return { ...clock, deadlineMs: wallNow + (clock.deadlineMs - elapsed) };
+  }, [practice]);
 
   const animate = useCallback((time: number) => {
     if (!isRunning) return;
     const now = Date.now();
     const clock = syncSessionClock(now);
-    if (clock.complete) return;
+    if (!clock || clock.complete) return;
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1503,7 +1367,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const animateProtocol = useCallback((time: number) => {
     if (!isRunning || !isProtocolMode) return;
 
-    if (syncSessionClock(Date.now()).complete) return;
+    const clock = syncSessionClock(Date.now());
+    if (!clock || clock.complete) return;
 
     const audio = getAudioService();
     audio.updateSpatial(time);
@@ -1650,6 +1515,12 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
     requestRef.current = requestAnimationFrame(animateProtocol);
   }, [isRunning, isProtocolMode, getAudioService, phase, setInstructionKey, syncSessionClock, themeColor, settleOrb]);
 
+  useEffect(() => {
+    if (protocolState.phase === ProtocolPhase.ProtocolComplete && practice.running) {
+      endSession('completed');
+    }
+  }, [protocolState.phase, practice, endSession]);
+
   const handleEndHold = useCallback(() => {
     if (!isProtocolMode || protocolState.phase !== ProtocolPhase.RetentionHold) return;
 
@@ -1692,7 +1563,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       setIsRunning(false);
       setPhase(BreathingPhase.Idle);
       setInstructionKey('session.complete');
-      endSession('completed', selectedDuration, true);
+      endSession('completed');
       audio.stopDrone();
       audio.stopSubBass();
       audio.stopPhaseEnvelope();

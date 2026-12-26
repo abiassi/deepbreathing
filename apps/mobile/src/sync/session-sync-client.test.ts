@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
   const values = new Map<string, string>();
@@ -105,6 +105,11 @@ beforeEach(() => {
   vi.stubGlobal('fetch', mocks.fetch);
 });
 
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
 describe('scoped session outbox', () => {
   it('queues signed-in settings and flushes them to the settings endpoint', async () => {
     const client = await loadClient();
@@ -196,19 +201,25 @@ describe('scoped session outbox', () => {
     const firstResponse = new Promise<Response>((resolve) => {
       resolveFirstResponse = resolve;
     });
+    let started!: () => void;
+    const inFlight = new Promise<void>((resolve) => { started = resolve; });
     let requestCount = 0;
     mocks.fetch.mockImplementation(async () => {
       requestCount += 1;
-      if (requestCount === 1) return firstResponse;
+      if (requestCount === 1) {
+        started();
+        return firstResponse;
+      }
       throw new Error('network dropped for the follow-up batch');
     });
 
     await client.enqueueSessionEvent(event('event-a'));
     const flushing = client.flushSessionOutbox();
+    await inFlight;
     // The request is now waiting on the first server response. This write must
     // survive the acknowledgement's read-modify-write.
     const enqueuedDuringFlush = client.enqueueSessionEvent(event('event-b'));
-    resolveFirstResponse(okJson({ ok: true }));
+    resolveFirstResponse(okJson({ accepted: true, acceptedCount: 1, duplicateCount: 0 }));
 
     await enqueuedDuringFlush;
     await expect(flushing).resolves.toBe(false);
@@ -220,6 +231,86 @@ describe('scoped session outbox', () => {
     }>;
     expect(stored.map((item) => item.event.id)).toEqual(['event-b']);
     expect(stored[0]?.attempt).toBe(1);
+  });
+
+  it.each(['offline', '500', 'timeout', 'network', 'partial'])(
+    'retains a %s batch across reload and accepts a duplicate-only replay',
+    async (failure) => {
+      vi.useFakeTimers();
+      const client = await loadClient();
+      const row = event('retry-me');
+      await client.enqueueSessionEvent(row);
+      const key = client.getOwnerStorageKeys({ kind: 'account', id: 'user-a' }).outbox;
+      if (failure === 'offline') {
+        mocks.getNetworkStateAsync.mockResolvedValueOnce({ isConnected: false });
+      } else if (failure === 'timeout') {
+        mocks.fetch.mockImplementationOnce((_url, init) => new Promise((_, reject) => {
+          init.signal.addEventListener('abort', () => reject(new Error('timeout')));
+        }));
+      } else if (failure === 'network') {
+        mocks.fetch.mockRejectedValueOnce(new TypeError('network'));
+      } else if (failure === '500') {
+        mocks.fetch.mockResolvedValueOnce(new Response(null, { status: 500 }));
+      } else {
+        mocks.fetch.mockResolvedValueOnce(okJson({ accepted: true, acceptedCount: 0, duplicateCount: 0 }));
+      }
+      const uploading = client.flushSessionOutbox();
+      expect(client.flushSessionOutbox()).toBe(uploading);
+      if (failure === 'timeout') await vi.advanceTimersByTimeAsync(15_000);
+      await expect(uploading).resolves.toBe(false);
+      expect(JSON.parse(mocks.values.get(key) ?? '[]')).toMatchObject([
+        { event: row, attempt: failure === 'offline' ? 0 : 1 },
+      ]);
+      vi.resetModules();
+      const reloaded = await loadClient();
+      if (failure !== 'offline') {
+        await expect(reloaded.flushSessionOutbox()).resolves.toBe(false);
+        await vi.advanceTimersByTimeAsync(1000);
+      }
+      mocks.fetch.mockResolvedValueOnce(okJson({ accepted: true, acceptedCount: 0, duplicateCount: 1 }));
+      await expect(reloaded.flushSessionOutbox()).resolves.toBe(true);
+      expect(JSON.parse(mocks.fetch.mock.calls.at(-1)?.[1].body).payload.events).toEqual([row]);
+      expect(JSON.parse(mocks.values.get(key) ?? '[]')).toEqual([]);
+      expect(mocks.fetch).toHaveBeenCalledTimes(failure === 'offline' ? 1 : 2);
+    },
+  );
+
+  it('repairs oversized legacy rows before upload and preserves the replacement ids on retry', async () => {
+    vi.useFakeTimers();
+    const client = await loadClient();
+    const key = client.getOwnerStorageKeys({ kind: 'account', id: 'user-a' }).outbox;
+    const row = { ...event('long'), seconds: 3601, endedAt: '2026-08-13T10:00:01.000Z' };
+    mocks.values.set(key, JSON.stringify([{ event: row, attempt: 0, nextAttemptAt: 0 }]));
+    mocks.fetch.mockRejectedValueOnce(new TypeError('response lost'));
+    await expect(client.flushSessionOutbox()).resolves.toBe(false);
+    const sent = JSON.parse(mocks.fetch.mock.calls[0][1].body).payload.events;
+    expect(sent).toMatchObject([
+      { seconds: 3600, completed: false, endReason: 'paused', practiceId: row.practiceId },
+      { seconds: 1, completed: true, id: row.id, practiceId: row.practiceId },
+    ]);
+    vi.setSystemTime(Date.now() - 3_600_000);
+    mocks.fetch.mockResolvedValueOnce(okJson({ accepted: true, acceptedCount: 0, duplicateCount: 2 }));
+    await expect(client.flushSessionOutbox()).resolves.toBe(true);
+    expect(JSON.parse(mocks.fetch.mock.calls[1][1].body).payload.events).toEqual(sent);
+    expect(JSON.parse(mocks.values.get(key) ?? '[]')).toEqual([]);
+  });
+
+  it('hydrates exact server seconds so the next short practice can cross a minute', async () => {
+    const client = await loadClient();
+    mocks.fetch
+      .mockResolvedValueOnce(okJson({ ok: true }))
+      .mockResolvedValueOnce(okJson({
+        stats: { totalMinutes: 1, totalSeconds: 105, sessionsCompleted: 1 },
+        sessionEvents: [],
+        nextCursor: null,
+      }));
+    await expect(client.hydrateAccountState()).resolves.toBe(true);
+    const saved = JSON.parse(mocks.values.get('resonance_stats') ?? '{}');
+    expect(saved).toMatchObject({ totalMinutes: 1, totalSeconds: 105, sessionsCompleted: 1 });
+    const { commitPracticeStats } = await import('../breathing/practice-stats');
+    expect(commitPracticeStats(saved, {
+      sessionSeconds: 15, sessionCommittedSeconds: 0, reason: 'paused',
+    })).toEqual({ totalMinutes: 2, totalSeconds: 120, sessionsCompleted: 1 });
   });
 
   it('pins a session completion to the mounted owner during an auth switch', async () => {

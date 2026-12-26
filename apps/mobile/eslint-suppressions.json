@@ -20,7 +20,7 @@
   },
   "src/components/breathing-web/BreathingExperience.tsx": {
     "react-hooks/immutability": {
-      "count": 16
+      "count": 14
     },
     "react-hooks/preserve-manual-memoization": {
       "count": 2

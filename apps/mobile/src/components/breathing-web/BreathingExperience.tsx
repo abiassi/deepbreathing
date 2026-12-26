@@ -312,6 +312,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   // to totalMinutes — so resume → next pause only commits the new delta.
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionCommittedSeconds, setSessionCommittedSeconds] = useState(0);
+  const sessionClockStartRef = useRef<number>(0);
+  const pausedElapsedMsRef = useRef(0);
+  const pendingStartRef = useRef<symbol | null>(null);
   const isIOS = useMemo(
     () => (typeof navigator !== 'undefined' ? /iP(hone|od|ad)/i.test(navigator.userAgent) : false),
     []
@@ -963,7 +966,6 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
 
   const requestRef = useRef<number | null>(null);
   const phaseStartRef = useRef<number>(0);
-  const sessionClockStartRef = useRef<number>(0);
   const sessionSecondsRef = useRef(0);
   const lastExternalModeRef = useRef<ModeName | undefined>(effectiveDefaultMode);
   const previousAppStateRef = useRef(appState);
@@ -1396,6 +1398,10 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     };
   }, [resolvedFontScale]);
 
+  useEffect(() => () => {
+    pendingStartRef.current = null;
+  }, [activeMode, selectedDuration]);
+
   const handleDurationSelect = useCallback((value: number | null) => {
     settleNativeLaunch();
     setSelectedDuration(value);
@@ -1411,6 +1417,11 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       seconds: number,
       hard: boolean
     ) => {
+      if (reason === 'mode_switched' && sessionClockStartRef.current > 0) {
+        const clock = sessionClock(Date.now(), sessionClockStartRef.current, selectedDuration);
+        seconds = Math.max(seconds, clock.seconds);
+        if (clock.complete) reason = 'completed';
+      }
       const delta = seconds - sessionCommittedSeconds;
       if (delta > 0) {
         const nextStats = commitPracticeStats(
@@ -1449,6 +1460,7 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       activeMode,
       onSessionComplete,
       onEvent,
+      selectedDuration,
       sessionCommittedSeconds,
       sessionsCompleted,
       totalSeconds,
@@ -1494,9 +1506,11 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
   ]);
 
   const pauseSession = useCallback((audio = getAudioService()) => {
-    const currentSessionSeconds = sessionClockStartRef.current > 0
-      ? Math.max(sessionSeconds, Math.floor((Date.now() - sessionClockStartRef.current) / 1000))
-      : sessionSeconds;
+    if (sessionClockStartRef.current === 0) return;
+    const elapsedMs = Math.max(sessionSeconds * 1000, Date.now() - sessionClockStartRef.current);
+    const clock = sessionClock(elapsedMs, 0, selectedDuration);
+    pausedElapsedMsRef.current = elapsedMs;
+    sessionClockStartRef.current = 0;
     setIsRunning(false);
     clearPaceBarHideTimer();
     setIsProtocolMode(false);
@@ -1506,13 +1520,13 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     // Soft end: commit elapsed time so a pause-and-walk-away still credits
     // practice time. Resume keeps sessionId + sessionSeconds, and the next
     // commit only credits the new delta.
-    setSessionSeconds(currentSessionSeconds);
-    endSession('paused', currentSessionSeconds, false);
+    setSessionSeconds(clock.seconds);
+    endSession(clock.complete ? 'completed' : 'paused', clock.seconds, clock.complete);
     audio.stopDrone();
     audio.stopPinkNoise();
     audio.stopBinaural();
     settleOrb(0);
-  }, [clearPaceBarHideTimer, endSession, getAudioService, sessionSeconds, setInstructionKey, setIsRunning, setSessionSeconds, settleOrb]);
+  }, [clearPaceBarHideTimer, endSession, getAudioService, selectedDuration, sessionSeconds, setInstructionKey, setIsRunning, setSessionSeconds, settleOrb]);
 
   // Expo serializes all props again on updates. Never replay a previous Back
   // request on a new owner mount, a locale change, or a later resume.
@@ -1548,8 +1562,12 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
     }
     const audio = getAudioService();
     if (!isRunning) {
-      // Resume audio context first (critical for mobile)
-      const resumed = await audio.resume();
+      if (pendingStartRef.current || sessionClockStartRef.current !== 0) return;
+      const request = Symbol();
+      pendingStartRef.current = request;
+      const resumed = await audio.resume().catch(() => false);
+      if (pendingStartRef.current !== request) return;
+      pendingStartRef.current = null;
       if (!resumed) {
         setInstructionKey('session.tap_enable_sound');
         return;
@@ -1560,9 +1578,9 @@ const BreathingExperience: React.FC<BreathingExperienceProps> = ({
       // Only emit a fresh "start" + assign a new sessionId when this is a
       // true start (not a resume from pause). Resume keeps the same id so
       // the next end-commit credits only the new delta.
-      const isResume = sessionId !== null && sessionSeconds > 0;
+      const isResume = sessionId !== null;
       const startedAt = Date.now();
-      sessionClockStartRef.current = startedAt - sessionSeconds * 1000;
+      sessionClockStartRef.current = startedAt - (isResume ? pausedElapsedMsRef.current : 0);
       if (!isResume) {
         setSessionId(
           typeof crypto !== 'undefined' && 'randomUUID' in crypto

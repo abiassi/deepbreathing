@@ -1,7 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 import { useSession } from "@/lib/auth-client";
+import type { WebStats } from "@/lib/sync/web-session-events";
 import { useSync } from "@/lib/sync/use-sync";
 import { readConversionVariant } from "@/lib/conversion/variant";
 
@@ -9,16 +10,16 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   user: { id: string; name: string; email: string; image?: string | null } | null;
   syncSettings: (settings: { mode: string; speed: number; duration: number | null }) => void;
-  syncStats: (totalMinutes: number, sessionsCompleted: number, sessionDate?: string) => void;
-  currentStreak: number;
+  onPracticeCommit: (stats: WebStats) => void;
+  stats: WebStats | null;
 }
 
 const AuthContext = createContext<AuthContextValue>({
   isAuthenticated: false,
   user: null,
   syncSettings: () => {},
-  syncStats: () => {},
-  currentStreak: 0,
+  onPracticeCommit: () => {},
+  stats: null,
 });
 
 export function useAuth() {
@@ -34,19 +35,7 @@ function gtagSafe(...args: unknown[]) {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
   const isAuthenticated = !!session?.user;
-  const { mergeGuestData, hydrateFromServer, syncSettings, syncStats, currentStreak } =
-    useSync(isAuthenticated);
-  const hasMerged = useRef(false);
-
-  useEffect(() => {
-    if (!isAuthenticated || hasMerged.current) return;
-    hasMerged.current = true;
-
-    (async () => {
-      await mergeGuestData();
-      await hydrateFromServer();
-    })();
-  }, [isAuthenticated, mergeGuestData, hydrateFromServer]);
+  const { syncSettings, onPracticeCommit, stats } = useSync(session?.user.id);
 
   // Identify the user to GA4 so events stitch across devices and signed-up
   // users are segmentable in reports. Send only the non-PII user UUID — never
@@ -79,8 +68,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated,
         user: session?.user ?? null,
         syncSettings,
-        syncStats,
-        currentStreak,
+        onPracticeCommit,
+        stats,
       }}
     >
       {children}

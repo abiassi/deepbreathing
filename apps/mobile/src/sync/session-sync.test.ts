@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { createSessionSegment, retryDelayMs } from './session-sync';
+import { createSessionSegment, retryDelayMs, SessionSegmentCursor } from './session-sync';
 
 const base = {
   eventId: '018f3e02-ff1d-7c55-9bd1-2f32672a95d8',
@@ -71,5 +71,28 @@ describe('retryDelayMs', () => {
     expect(retryDelayMs(0)).toBe(1_000);
     expect(retryDelayMs(3)).toBe(8_000);
     expect(retryDelayMs(99)).toBe(60_000);
+  });
+});
+
+describe('native session event ordering', () => {
+  it.each([[45, 45], [35, 35, 35]])('claims each delta before native persistence resolves (%i-second segments)', (...seconds) => {
+    const cursor = new SessionSegmentCursor();
+    cursor.start(base.practiceId);
+    let elapsed = 0;
+    const segments = seconds.map((delta, index) => {
+      elapsed += delta;
+      const reason = index === seconds.length - 1 ? 'completed' : 'paused';
+      const claim = cursor.take(elapsed, reason);
+      expect(cursor.take(elapsed, reason)).toBeNull();
+      return createSessionSegment({ ...base, ...claim!, eventId: String(index) });
+    });
+    expect(segments.map((row) => row?.seconds)).toEqual(seconds);
+    expect(segments.filter((row) => row?.completed)).toHaveLength(1);
+    expect(segments.every((row) => row?.practiceId === base.practiceId)).toBe(true);
+    cursor.start('next-practice');
+    expect(cursor.take(2, 'mode_switched')).toMatchObject({
+      practiceId: 'next-practice', previouslyCommittedSeconds: 0, elapsedSeconds: 2,
+    });
+    expect(cursor.take(3, 'completed')).toBeNull();
   });
 });
