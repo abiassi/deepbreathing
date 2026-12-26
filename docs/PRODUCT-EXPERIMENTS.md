@@ -93,6 +93,8 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 **Recordings** The approved R2 bed and R4 cues use CC0 samples from [VCSL](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e) (Knight piano G1, bowed vibes A4 and Outrigger marimba G2/F3) and [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e) (viola ensemble D3). The 40-second bed overlaps by four seconds.
 
+**Measurement note (2026-12-26).** Use the [Studio GA4 read](runbooks/tools-and-data-sources.md#studio-web-experiments) for both audio entries. The original seven-mode score reached production on Dec 22 and continuous Melodic replaced it on Dec 23, interrupting its 28-day window. Drone shipped on Dec 25. The first days lack queryable starting cohorts. Report that gap and keep the original read dates and criteria.
+
 ### 2026-12-23: Breath pace calibration and phone-movement particles on iOS
 
 **Status:** 🔄 Implemented on a branch on top of the native canvas; device check and release pending.

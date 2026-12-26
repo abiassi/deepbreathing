@@ -85,6 +85,7 @@ import { SessionCompletePrompt } from '@/components/auth/session-complete-prompt
 import { SignInSheet } from '@/components/auth/sign-in-sheet';
 import { commitWebPractice } from '@/lib/sync/web-session-events';
 import { WebPractice } from '@/lib/sync/web-practice';
+import { trackPracticeStart } from './practice-telemetry';
 
 const STORAGE_KEYS = {
   SETTINGS: 'resonance_settings',
@@ -472,7 +473,7 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
   const presenceTokenRef = useRef<string | null>(null);
 
   const audioServiceRef = useRef<AudioService | null>(null);
-  const sessionSoundRef = useRef<AudioService['sound']>('classic');
+  const trackPracticeEndRef = useRef<ReturnType<typeof trackPracticeStart> | null>(null);
   const soundHintTimeoutRef = useRef<number | null>(null);
   const soundHintUnmountRef = useRef<number | null>(null);
   const lastSafeRuntimeTextRef = useRef<Partial<Record<RuntimePhraseKey, string>>>({
@@ -1005,15 +1006,8 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
         });
       }
     }
-    trackEvent('breathing_session_end', {
-      mode,
-      reason: segment.reason,
-      seconds_elapsed: seconds,
-      sound: sessionSoundRef.current,
-      sound_preset: soundPresetRef.current,
-      soundscape,
-    });
-  }, [practice, onPracticeCommit, onSessionComplete, isAuthenticated, soundscape]);
+    trackPracticeEndRef.current?.(segment);
+  }, [practice, onPracticeCommit, onSessionComplete, isAuthenticated]);
 
   const endSessionRef = useRef(endSession);
   useIsomorphicLayoutEffect(() => {
@@ -1076,13 +1070,13 @@ const Resonance: React.FC<ResonanceProps> = ({ apiKey, className = '', defaultMo
       if (!isResume) {
         sessionPromptFiredRef.current = false;
         authenticatedReceiptFiredRef.current = false;
-        const engine = audio.beginSession(requestedSound, 'guide', soundscape);
-        sessionSoundRef.current = soundPreset === 'chimes' ? 'classic' : engine;
-        trackEvent('breathing_session_start', {
+        audio.beginSession(requestedSound, 'guide', soundscape);
+        trackPracticeEndRef.current = trackPracticeStart(trackEvent, {
           mode: activeMode,
-          duration: selectedDuration ?? 0,
-          sound: sessionSoundRef.current,
-          sound_preset: soundPreset,
+          duration: selectedDuration,
+          startedAt,
+          audio,
+          soundPreset,
           soundscape,
         });
       }

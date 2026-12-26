@@ -10,7 +10,7 @@ const REPO_ROOT = path.resolve(__dirname, "../..");
 
 const SITE_URL = "sc-domain:deepbreathingexercises.com";
 const BING_SITE_URL = "https://deepbreathingexercises.com/";
-const GA4_PROPERTY_ID = "527524722";
+export const GA4_PROPERTY_ID = "527524722";
 const GA4_AI_CHANNEL_DIM = "sessionCustomChannelGroup:15333285890";
 const APPLE_APP_ID = "6786431781";
 const YOUTUBE_CHANNEL_ID = "UC17_GvnAKkxsv39BMVE3MdQ";
@@ -173,7 +173,7 @@ async function gscQuery(token, body) {
   return (await res.json()).rows ?? [];
 }
 
-export async function ga4RunReport(token, body) {
+export async function ga4RunReport(token, body, { requireComplete = false } = {}) {
   const res = await fetch(
     `https://analyticsdata.googleapis.com/v1beta/properties/${GA4_PROPERTY_ID}:runReport`,
     {
@@ -187,7 +187,14 @@ export async function ga4RunReport(token, body) {
     },
   );
   if (!res.ok) throw new Error(`GA4 runReport failed (${res.status})`);
-  return (await res.json()).rows ?? [];
+  const report = await res.json();
+  const rows = report.rows ?? [];
+  const { rowCount, metadata } = report;
+  if (requireComplete && (rowCount > rows.length || metadata?.dataLossFromOtherRow ||
+      metadata?.subjectToThresholding || metadata?.samplingMetadatas?.length)) {
+    throw new Error("Incomplete GA4 report (truncated, grouped, thresholded or sampled)");
+  }
+  return rows;
 }
 
 function parseBingDate(raw) {

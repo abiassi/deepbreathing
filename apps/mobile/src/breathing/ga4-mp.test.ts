@@ -17,7 +17,7 @@ const storageMock = vi.hoisted(() => {
 });
 
 vi.mock('react-native', () => ({
-  Platform: { OS: 'ios' },
+  Platform: { OS: 'android' },
 }));
 
 vi.mock('@react-native-async-storage/async-storage', () => {
@@ -31,6 +31,7 @@ vi.mock('@react-native-async-storage/async-storage', () => {
 import {
   GA4_ANALYTICS_ENDPOINT,
   GA4_FORWARDED_EVENTS,
+  fireGA4Event,
   getAnalyticsConsent,
   getOrCreateClientId,
   sendGA4Event,
@@ -57,6 +58,7 @@ describe('iOS analytics removal', () => {
 
     iosAnalytics.warmClientId();
     iosAnalytics.fireGA4Event('breathing_session_start', { mode: 'Box Breathing' });
+    iosAnalytics.fireGA4Event('breathing_session_end', { mode: 'Box Breathing', reason: 'completed', seconds_elapsed: 300 });
     iosAnalytics.fireGA4Event('mode_switch', { from: 'Box Breathing', to: 'Coherent' });
 
     expect(iosAnalytics.USAGE_ANALYTICS_AVAILABLE).toBe(false);
@@ -152,8 +154,27 @@ describe('sendGA4Event — server proxy', () => {
     const parsed = JSON.parse(init.body as string);
     expect(parsed.clientId).toBe(VALID_CLIENT_ID);
     expect(parsed.eventName).toBe('breathing_session_start');
-    expect(parsed.platform).toBe('ios');
+    expect(parsed.platform).toBe('android');
     expect(parsed.params).toEqual({ duration: 30, mode: 'Box Breathing' });
+  });
+
+  it('keeps Android audio state local and forwards cumulative ends only with consent', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }));
+    const mode = 'Box Breathing';
+    const send = (name: string, params: Record<string, unknown>) => fireGA4Event(name, params, { fetcher });
+    send('breathing_session_start', { mode, duration: 300 });
+    send('audio_state', { mode, active: true, soundscape: 'ambient' });
+    send('breathing_session_end', { mode, reason: 'paused', seconds_elapsed: 45 });
+    send('breathing_session_end', { mode, reason: 'completed', seconds_elapsed: 300 });
+    await vi.waitFor(() => expect(fetcher).toHaveBeenCalledTimes(3));
+    expect(fetcher.mock.calls.map(([, init]) => {
+      const { eventName, platform, params } = JSON.parse(String(init?.body));
+      return [eventName, platform, params];
+    })).toEqual([
+      ['breathing_session_start', 'android', { mode, duration: 300 }],
+      ['breathing_session_end', 'android', { mode, reason: 'paused', seconds_elapsed: 45 }],
+      ['breathing_session_end', 'android', { mode, reason: 'completed', seconds_elapsed: 300 }],
+    ]);
   });
 
   it('drops events when consent is withdrawn, without touching the network', async () => {
