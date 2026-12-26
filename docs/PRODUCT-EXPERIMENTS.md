@@ -712,6 +712,12 @@ readback, and resubmission are pending. Measure after Apple's next review.
 
 **Change:** Add Apple-first and Google-secondary auth on iOS and web; secure native Better Auth cookies in Keychain-backed SecureStore; preserve guest mode; write practice deltas to an offline outbox; migrate them after sign-in; persist an idempotent append-only `session_events` ledger; hydrate account history/stats across devices; add verified in-app deletion; use the Keep Practice receipt for guests and a persistent swipe-up success banner for registered users.
 
+**Practice accounting clarification (2026-12-26, pending review)**
+
+Web and mobile carry active milliseconds through pauses. Each ledger row credits the increase in whole active seconds since the last commit. Displayed minutes are the floor of all credited seconds divided by 60, including the remainder from prior practices. For example, 45 seconds, a pause and another 45 seconds give 90 seconds and one displayed minute. Only a completed timer or protocol increments the completion count. Pausing or switching modes still earns time and calendar credit. Existing whole-minute history stays intact.
+
+GA4 keeps one `breathing_session_start` per practice and cumulative `seconds_elapsed` on each `breathing_session_end`. The conversion prompt still qualifies once at the first commit of at least 60 cumulative seconds, including a pause. This threshold is independent of the completion count.
+
 **Pre-committed success criteria:**
 - Product correctness gate: 100% of the physical TestFlight matrix passes for guest practice, Apple sign-in, Google sign-in, offline completion/retry, guest migration, web-to-phone hydration, phone-to-web hydration, sign-out persistence, and account deletion initiation.
 - ✅ Success after public rollout if account creation from a completed-session prompt is at least **16%**, weekly signups do not fall below the trailing four-week web baseline, and session-start rate does not fall by more than 5% relative.

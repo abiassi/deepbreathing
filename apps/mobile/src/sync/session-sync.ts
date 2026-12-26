@@ -1,55 +1,29 @@
-import type {
-  BreathingMode,
-  SessionEndReason,
-  SessionEvent,
-} from '@resonance/domain';
+import { createSessionEvent, type SessionEndReason, type SessionEventInput } from '@resonance/domain';
 
-export interface CreateSessionSegmentInput {
-  eventId: string;
-  practiceId: string;
-  guestId: string;
-  mode: BreathingMode;
-  reason: SessionEndReason;
-  elapsedSeconds: number;
-  previouslyCommittedSeconds: number;
-  endedAt: Date;
-  localDate: string;
-  clientVersion?: string;
-}
-
-export function createSessionSegment(
-  input: CreateSessionSegmentInput,
-): SessionEvent | null {
-  const seconds = Math.floor(
-    input.elapsedSeconds - input.previouslyCommittedSeconds,
-  );
-  if (seconds <= 0) return null;
-
+export function createSessionSegment(input: SessionEventInput) {
   const platform = process.env.EXPO_OS;
-  const startedAt = new Date(input.endedAt.getTime() - seconds * 1000);
-  return {
-    id: input.eventId,
-    practiceId: input.practiceId,
-    guestId: input.guestId,
-    startedAt: startedAt.toISOString(),
-    endedAt: input.endedAt.toISOString(),
-    seconds,
-    mode: input.mode,
-    completed: input.reason === 'completed',
-    endReason: input.reason,
-    platform: platform === 'android' || platform === 'ios' ? platform : 'web',
-    localDate: input.localDate,
-    ...(input.clientVersion ? { clientVersion: input.clientVersion } : {}),
-  };
+  return createSessionEvent(input, platform === 'android' || platform === 'ios' ? platform : 'web');
 }
 
-export function retryDelayMs(attempt: number): number {
-  return Math.min(60_000, 1_000 * 2 ** Math.max(0, attempt));
-}
+export { localCalendarDate, retryDelayMs } from '@resonance/domain';
 
-export function localCalendarDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+/** Claim a delta before crossing the async native storage bridge. A later
+ * pause, completion or fresh start must not read an in-flight commit twice. */
+export class SessionSegmentCursor {
+  private practice: { id: string; seconds: number } | null = null;
+
+  start(id: string) {
+    this.practice = { id, seconds: 0 };
+  }
+
+  take(elapsedSeconds: number, reason: SessionEndReason) {
+    const practice = this.practice;
+    if (!practice) return null;
+    elapsedSeconds = Math.floor(elapsedSeconds);
+    const previouslyCommittedSeconds = practice.seconds;
+    if (reason !== 'paused') this.practice = null;
+    if (elapsedSeconds <= previouslyCommittedSeconds) return null;
+    practice.seconds = elapsedSeconds;
+    return { practiceId: practice.id, previouslyCommittedSeconds, elapsedSeconds, reason };
+  }
 }

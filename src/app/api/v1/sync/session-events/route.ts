@@ -49,16 +49,6 @@ function serializeRow(row: LedgerRow) {
 }
 
 async function recomputeStats(client: PoolClient, userId: string) {
-  await client.query(
-    `INSERT INTO user_stats (
-       user_id, total_minutes, sessions_completed,
-       ledger_baseline_minutes, ledger_baseline_sessions, updated_at
-     )
-     VALUES ($1, 0, 0, 0, 0, now())
-     ON CONFLICT (user_id) DO NOTHING`,
-    [userId]
-  );
-
   const days = await client.query<{ day: string }>(
     `SELECT day::text AS day
      FROM user_active_days
@@ -143,6 +133,13 @@ export async function POST(request: NextRequest) {
   let acceptedCount = 0;
   try {
     await client.query("BEGIN");
+    // Serialize writes per account. Concurrent uploads must see each other's
+    // completions and segments before recomputing the same aggregate row.
+    await client.query(
+      "INSERT INTO user_stats (user_id) VALUES ($1) ON CONFLICT (user_id) DO NOTHING",
+      [session.user.id]
+    );
+    await client.query("SELECT user_id FROM user_stats WHERE user_id = $1 FOR UPDATE", [session.user.id]);
     for (const result of validated) {
       if (!result.ok) continue;
       const event = result.event;
@@ -151,7 +148,10 @@ export async function POST(request: NextRequest) {
            id, practice_id, user_id, guest_id, started_at, ended_at, seconds, mode,
            completed, end_reason, platform, local_date, client_version
          )
-         VALUES ($1, $2, $3, $4, $5::timestamptz, $6::timestamptz, $7, $8, $9, $10, $11, $12::date, $13)
+         SELECT $1, $2, $3, $4, $5::timestamptz, $6::timestamptz, $7, $8, $9::boolean, $10, $11, $12::date, $13
+         WHERE NOT $9::boolean OR NOT EXISTS (
+           SELECT 1 FROM session_events WHERE user_id = $3 AND practice_id = $2 AND completed
+         )
          ON CONFLICT (id) DO NOTHING
          RETURNING id`,
         [
@@ -210,18 +210,23 @@ export async function GET(request: NextRequest) {
   if (cursorValue && !cursor) {
     return NextResponse.json({ error: "Invalid cursor" }, { status: 400 });
   }
-  const requestedLimit = Number(request.nextUrl.searchParams.get("limit"));
+  const requestedLimit = Number(request.nextUrl.searchParams.get("limit") ?? DEFAULT_PAGE_SIZE);
   const limit = Number.isInteger(requestedLimit)
     ? Math.min(Math.max(requestedLimit, 1), MAX_BATCH_SIZE)
     : DEFAULT_PAGE_SIZE;
 
+  // JS Date drops Postgres microseconds. Use the immutable cursor row's
+  // original timestamp so the tail of a full page cannot repeat forever.
   const result = await pool.query<LedgerRow>(
     `SELECT
        id, practice_id, guest_id, started_at, ended_at, seconds, mode, completed,
        end_reason, platform, local_date::text, client_version, created_at
      FROM session_events
      WHERE user_id = $1
-       AND ($2::timestamptz IS NULL OR (created_at, id) > ($2::timestamptz, $3::text))
+       AND ($2::timestamptz IS NULL OR (created_at, id) > (
+         COALESCE((SELECT created_at FROM session_events WHERE user_id = $1 AND id = $3), $2::timestamptz),
+         $3::text
+       ))
      ORDER BY created_at, id
      LIMIT $4`,
     [session.user.id, cursor?.createdAt ?? null, cursor?.id ?? null, limit]

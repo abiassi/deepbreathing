@@ -1,15 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import path from "node:path";
+import vm from "node:vm";
+import { userInfo } from "node:os";
+import { Client } from "pg";
+import ts from "typescript";
 
 import {
   decodeSessionCursor,
   encodeSessionCursor,
   validateSessionEvent,
 } from "../../src/lib/sync/session-events.ts";
-
-const ROOT = process.cwd();
 
 const VALID_EVENT = {
   id: "018f3e02-ff1d-7c55-9bd1-2f32672a95d8",
@@ -78,47 +79,102 @@ test("session cursor decoder rejects malformed values", () => {
   assert.equal(decodeSessionCursor("not-a-cursor"), null);
 });
 
-const MIGRATION = path.join(
-  ROOT,
-  "src/lib/db/migrations/004_session_events.sql"
-);
+function loadRoute(name, session, pool) {
+  const file = new URL(`../../src/app/api/v1/sync/${name}/route.ts`, import.meta.url);
+  const { outputText } = ts.transpileModule(fs.readFileSync(file, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const imports = {
+    "next/server": { NextResponse: Response },
+    "next/headers": { headers: () => ({}) },
+    "@/lib/auth": { auth: { api: { getSession: () => session } } },
+    "@/lib/db": { pool },
+    "@/lib/sync/session-events": { validateSessionEvent, encodeSessionCursor, decodeSessionCursor },
+  };
+  const handlers = {};
+  vm.runInNewContext(outputText, { exports: handlers, require: (id) => imports[id], console });
+  return handlers;
+}
 
-test("migration 004 creates an immutable, cascading session ledger", () => {
-  assert.ok(fs.existsSync(MIGRATION), "missing 004_session_events.sql");
-  const sql = fs.readFileSync(MIGRATION, "utf8");
-  assert.match(sql, /CREATE TABLE IF NOT EXISTS session_events/i);
-  assert.match(sql, /id\s+TEXT\s+PRIMARY KEY/i);
-  assert.match(sql, /practice_id\s+TEXT\s+NOT NULL/i);
-  assert.match(sql, /REFERENCES\s+"user"\s*\(id\)\s+ON DELETE CASCADE/i);
-  assert.match(sql, /CHECK\s*\(seconds BETWEEN 1 AND 3600\)/i);
-  assert.match(sql, /ledger_baseline_minutes/i);
-  assert.match(sql, /ledger_baseline_sessions/i);
-  assert.doesNotMatch(sql, /ON UPDATE/i, "ledger rows must not be mutable");
+const account = { user: { id: crypto.randomUUID() } };
+const batch = (events) => ({ json: async () => ({ payload: { events } }) });
+
+test("session routes require an account and reject bad uploads before opening a transaction", async () => {
+  const guest = loadRoute("session-events", null);
+  assert.equal((await guest.GET()).status, 401);
+  assert.equal((await guest.POST(batch([VALID_EVENT]))).status, 401);
+  assert.equal((await loadRoute("bootstrap", null).GET()).status, 401);
+  const { POST } = loadRoute("session-events", account);
+  assert.equal((await POST(batch([]))).status, 400);
+  assert.equal((await POST(batch(Array(101).fill(VALID_EVENT)))).status, 413);
+  const invalid = await POST(batch([VALID_EVENT, { ...VALID_EVENT, seconds: 0 }]));
+  assert.equal(invalid.status, 400);
+  assert.equal((await invalid.json()).eventIndex, 1);
 });
 
-const ROUTE = path.join(
-  ROOT,
-  "src/app/api/v1/sync/session-events/route.ts"
-);
+test("PostgreSQL replay, legacy merge, exact bootstrap and paging use the same ledger", {
+  skip: process.env.CHECK_SESSION_DB !== "1" && "set CHECK_SESSION_DB=1 with the local dev schema",
+}, async (t) => {
+  // Ignore deployment connection strings. Only empty, connection-local copies
+  // are writable and they disappear when the client disconnects.
+  const db = new Client({
+    host: "127.0.0.1", port: 5432, database: "deepbreathing", user: userInfo().username, ssl: false,
+  });
+  await db.connect();
+  t.after(() => db.end());
+  await db.query("SET search_path = pg_temp");
+  for (const table of ["user_stats", "user_settings", "session_events", "user_active_days"]) {
+    await db.query(`CREATE TEMP TABLE ${table} (LIKE public.${table} INCLUDING ALL)`);
+  }
+  // Serialize bootstrap's parallel reads onto the one temporary connection.
+  let tail = Promise.resolve();
+  const query = (...args) => {
+    const result = tail.then(() => db.query(...args));
+    tail = result.catch(() => {});
+    return result;
+  };
+  const pool = { query, connect: async () => ({ query, release() {} }) };
+  const { GET, POST } = loadRoute("session-events", account, pool);
+  const bootstrap = loadRoute("bootstrap", account, pool);
+  const merge = loadRoute("merge", account, pool);
+  const read = async () => (await bootstrap.GET()).json();
+  const post = async (...events) => (await POST(batch(events))).json();
+  const pause = { ...VALID_EVENT, completed: false, endReason: "paused", seconds: 45 };
+  const finish = { ...VALID_EVENT, id: crypto.randomUUID(), seconds: 45 };
+  assert.equal((await post(pause)).acceptedCount, 1);
+  assert.equal((await read()).stats.totalSeconds, 45);
+  assert.equal((await read()).stats.sessionsCompleted, 0);
+  assert.equal((await post(finish)).acceptedCount, 1);
+  assert.equal((await post(pause, finish)).duplicateCount, 2);
+  assert.equal((await post({ ...finish, id: crypto.randomUUID() })).duplicateCount, 1);
+  const saved = await read();
+  assert.equal(saved.sessionEvents.length, 2);
+  assert.equal(saved.stats.totalMinutes, 1);
+  assert.equal(saved.stats.totalSeconds, 90);
+  assert.equal(saved.stats.sessionsCompleted, 1);
+  assert.equal(saved.stats.lastSessionDate, pause.localDate);
 
-test("session events route authenticates and inserts idempotently", () => {
-  assert.ok(fs.existsSync(ROUTE), "missing sync/session-events route");
-  const source = fs.readFileSync(ROUTE, "utf8");
-  assert.match(source, /auth\.api\.getSession/);
-  assert.match(source, /ON CONFLICT\s*\(id\)\s*DO NOTHING/i);
-  assert.match(source, /MAX_BATCH_SIZE/);
-  assert.match(source, /encodeSessionCursor/);
-});
-
-const BOOTSTRAP_ROUTE = path.join(
-  ROOT,
-  "src/app/api/v1/sync/bootstrap/route.ts"
-);
-
-test("sync bootstrap includes the first canonical session page and cursor", () => {
-  const source = fs.readFileSync(BOOTSTRAP_ROUTE, "utf8");
-  assert.match(source, /FROM session_events/i);
-  assert.match(source, /sessionEvents/);
-  assert.match(source, /nextCursor/);
-  assert.match(source, /serverTime/);
+  const stats = { totalMinutes: 11, sessionsCompleted: 3 };
+  for (let i = 0; i < 2; i++) await merge.POST({ json: async () => ({ stats }) });
+  assert.equal((await read()).stats.totalSeconds, 690);
+  const more = Array.from({ length: 99 }, () => ({
+    ...pause, id: crypto.randomUUID(), practiceId: crypto.randomUUID(), seconds: 1,
+  }));
+  await post(...more);
+  // Make truncation to JS millisecond precision deterministic, even on a
+  // database whose transaction start happened to land on an exact millisecond.
+  await db.query("UPDATE pg_temp.session_events SET created_at = '2026-07-12T00:00:00.123456Z'");
+  const first = await read();
+  const page = async (cursor) => (await GET({
+    nextUrl: new URL(`http://localhost/?cursor=${cursor}`),
+  })).json();
+  const defaultPage = await GET({ nextUrl: new URL("http://localhost/") });
+  assert.equal((await defaultPage.json()).events.length, 100);
+  const second = await page(first.nextCursor);
+  const last = await page(second.nextCursor);
+  assert.deepEqual([first.sessionEvents.length, second.events.length, last.events.length], [100, 1, 0]);
+  assert.equal(new Set([...first.sessionEvents, ...second.events].map((e) => e.id)).size, 101);
+  assert.equal(first.stats.totalSeconds, 789);
+  assert.equal(first.stats.totalMinutes, 13);
+  assert.equal(first.stats.sessionsCompleted, 3);
 });

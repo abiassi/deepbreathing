@@ -24,7 +24,12 @@ export async function GET() {
 
   const [settingsResult, statsResult, sessionEventsResult, activeDaysResult] = await Promise.all([
     pool.query("SELECT * FROM user_settings WHERE user_id = $1", [userId]),
-    pool.query("SELECT * FROM user_stats WHERE user_id = $1", [userId]),
+    pool.query(
+      `SELECT total_minutes, sessions_completed, current_streak, last_session_date::text, updated_at,
+              (SELECT COALESCE(SUM(seconds), 0) % 60 FROM session_events WHERE user_id = $1) AS remaining_seconds
+       FROM user_stats WHERE user_id = $1`,
+      [userId]
+    ),
     pool.query(
       `SELECT
          id, practice_id, guest_id, started_at, ended_at, seconds, mode, completed,
@@ -56,6 +61,7 @@ export async function GET() {
     stats: stats
       ? {
           totalMinutes: stats.total_minutes,
+          totalSeconds: stats.total_minutes * 60 + Number(stats.remaining_seconds),
           sessionsCompleted: stats.sessions_completed,
           currentStreak: stats.current_streak ?? 0,
           lastSessionDate: stats.last_session_date ?? null,

@@ -1,94 +1,92 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { flushWebSessionOutbox } from "@/lib/sync/web-session-events";
+import {
+  fetchWebSync,
+  flushWebSessionOutbox,
+  hydrateWebStats,
+  mergeWebGuestData,
+  nextWebSessionRetry,
+  readWebStats,
+  type WebStats,
+} from "@/lib/sync/web-session-events";
 
-const STORAGE_KEYS = {
-  SETTINGS: "resonance_settings",
-  STATS: "resonance_stats",
-};
-
-export function useSync(isAuthenticated: boolean) {
+export function useSync(userId: string | undefined) {
+  const isAuthenticated = !!userId;
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
-  const [currentStreak, setCurrentStreak] = useState(0);
-
-  const mergeGuestData = useCallback(async () => {
-    if (!isAuthenticated) return;
-
-    const settings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-    const stats = localStorage.getItem(STORAGE_KEYS.STATS);
-
-    try {
-      // Insert canonical guest ledger rows first. The merge route can then
-      // derive only the untracked legacy remainder as the aggregate baseline.
-      await flushWebSessionOutbox();
-      await fetch("/api/v1/sync/merge", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          settings: settings ? JSON.parse(settings) : null,
-          stats: stats ? JSON.parse(stats) : null,
-        }),
-      });
-    } catch {
-      // Silent fail — data stays in localStorage
-    }
-  }, [isAuthenticated]);
+  const syncRef = useRef<() => void>();
+  const [stats, setStats] = useState<WebStats | null>(null);
 
   useEffect(() => {
-    if (!isAuthenticated) return;
-    const flush = () => void flushWebSessionOutbox();
-    flush();
-    window.addEventListener("online", flush);
-    return () => window.removeEventListener("online", flush);
-  }, [isAuthenticated]);
+    const refresh = () => setStats(readWebStats());
+    refresh();
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
 
-  const hydrateFromServer = useCallback(async () => {
-    if (!isAuthenticated) return;
+  useEffect(() => {
+    if (!userId) return;
+    let disposed = false;
+    let busy = false;
+    let requested = false;
+    let merged = false;
+    let hydrated = false;
+    let retry: ReturnType<typeof setTimeout> | undefined;
 
-    try {
-      const res = await fetch("/api/v1/sync/bootstrap");
-      if (!res.ok) return;
-
-      const data = await res.json();
-
-      if (data.settings) {
-        localStorage.setItem(
-          STORAGE_KEYS.SETTINGS,
-          JSON.stringify({
+    const sync = async () => {
+      if (disposed || !navigator.onLine) return;
+      if (busy) {
+        requested = true;
+        return;
+      }
+      clearTimeout(retry);
+      busy = true;
+      requested = false;
+      try {
+        if (!merged) {
+          merged = await mergeWebGuestData();
+          if (!merged || disposed) return;
+        } else if (!(await flushWebSessionOutbox()) || disposed) {
+          return;
+        }
+        if (hydrated) return;
+        const { ok, data } = await fetchWebSync("bootstrap");
+        if (!ok || disposed || nextWebSessionRetry() !== null) return;
+        if (data.settings) {
+          localStorage.setItem("resonance_settings", JSON.stringify({
             mode: data.settings.mode,
             speed: data.settings.speedMultiplier,
             duration: data.settings.selectedDuration,
-          })
-        );
-      }
-
-      if (data.stats) {
-        const localStats = localStorage.getItem(STORAGE_KEYS.STATS);
-        const parsed = localStats ? JSON.parse(localStats) : {};
-        const localMinutes = parsed.totalMinutes ?? 0;
-        const localSessions = parsed.sessionsCompleted ?? 0;
-        // Server wins only if it has more minutes (monotonic)
-        if (data.stats.totalMinutes >= localMinutes) {
-          const serverStreak: number = data.stats.currentStreak ?? 0;
-          setCurrentStreak(serverStreak);
-          localStorage.setItem(
-            STORAGE_KEYS.STATS,
-            JSON.stringify({
-              totalMinutes: data.stats.totalMinutes,
-              sessionsCompleted: Math.max(
-                data.stats.sessionsCompleted ?? 0,
-                localSessions
-              ),
-              currentStreak: serverStreak,
-              lastSessionDate: data.stats.lastSessionDate ?? null,
-            })
-          );
+          }));
+        }
+        if (data.stats) setStats(hydrateWebStats(data.stats));
+        hydrated = true;
+      } catch {
+        // Keep the durable queue and retry initial reconciliation on reconnect.
+      } finally {
+        busy = false;
+        if (!disposed && navigator.onLine) {
+          const delay = nextWebSessionRetry();
+          if (requested) retry = setTimeout(sync, 0);
+          else if (delay !== null || !hydrated) retry = setTimeout(sync, delay || 30_000);
         }
       }
-    } catch {
-    }
-  }, [isAuthenticated]);
+    };
+    syncRef.current = sync;
+    void sync();
+    window.addEventListener("online", sync);
+    return () => {
+      disposed = true;
+      syncRef.current = undefined;
+      clearTimeout(retry);
+      window.removeEventListener("online", sync);
+    };
+  }, [userId]);
+
+  const onPracticeCommit = useCallback((next: WebStats) => {
+    setStats(next);
+    syncRef.current?.();
+  }, []);
 
   const syncSettings = useCallback(
     (settings: { mode: string; speed: number; duration: number | null }) => {
@@ -113,21 +111,5 @@ export function useSync(isAuthenticated: boolean) {
     [isAuthenticated]
   );
 
-  const syncStats = useCallback(
-    (totalMinutes: number, sessionsCompleted: number, sessionDate?: string) => {
-      if (!isAuthenticated) return;
-
-      try {
-        fetch("/api/v1/sync/stats", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ totalMinutes, sessionsCompleted, sessionDate }),
-        });
-      } catch {
-      }
-    },
-    [isAuthenticated]
-  );
-
-  return { mergeGuestData, hydrateFromServer, syncSettings, syncStats, currentStreak };
+  return { syncSettings, onPracticeCommit, stats };
 }
