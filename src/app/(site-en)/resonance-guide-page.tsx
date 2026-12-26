@@ -434,7 +434,7 @@ export function ResonanceGuidePage({
       url: siteUrl,
     },
     datePublished: "2026-01-27",
-    dateModified: "2026-01-27",
+    dateModified: route === "physiological-sigh-panic-attack" && !renderContext ? "2026-12-26" : "2026-01-27",
     mainEntityOfPage: canonicalUrl,
   };
   const faqSchema = {
