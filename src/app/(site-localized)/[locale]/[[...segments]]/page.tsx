@@ -77,6 +77,7 @@ import {
   loadBreatheIndexContent,
   type BreatheIndexContentLocale,
 } from "@/i18n/content/bespoke/breathe-index/server/load-breathe-index-content";
+import { withBookingFacts } from "@/i18n/content/breathe/hope-cartel-booking";
 import { loadBreatheRoute } from "@/i18n/content/breathe/server/load-breathe-content";
 import {
   BREATHE_CONTENT_SLUGS,
@@ -730,7 +731,9 @@ export default async function LocalizedContentPage({
     };
     return (
       <PatternPage
-        content={content}
+        content={request.breatheSlug === "hope-cartel-9d-breathwork"
+          ? withBookingFacts(content, request.contentLocale as BreatheContentLocale)
+          : content}
         renderContext={renderContext}
         slug={request.breatheSlug}
       />
