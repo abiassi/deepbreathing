@@ -41,7 +41,7 @@
       "title": "Ihre Wahlmöglichkeiten und Löschung"
     },
     "device": {
-      "body": "Audio und Haptik werden auf Ihrem Gerät erzeugt oder abgespielt. Wir verwenden weder das Mikrofon, HealthKit, den genauen Standort, Kontakte, Fotos noch die Werbe-ID.",
+      "body": "Audio und Haptik werden auf Ihrem Gerät erzeugt oder abgespielt. Wir verwenden weder das Mikrofon, den genauen Standort, Kontakte, Fotos noch die Werbe-ID. Unter iOS kannst du abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Wir lesen keine Health-Daten. Tägliche Erinnerungen und die zugehörigen Übungseinstellungen bleiben auf deinem Gerät. Du kannst beide Funktionen in der App deaktivieren.",
       "title": "Gerätefunktionen"
     },
     "thirdParty": {

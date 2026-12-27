@@ -1,9 +1,10 @@
+import type { PracticeSetup } from '../breathing/restore-experience';
+import { ReminderButton } from './breathing-native/ReminderButton';
 import { SheetSurface } from './SheetSurface';
 import { metrics, palette } from './mobile-theme';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Animated,
-  useAnimatedValue,
   AccessibilityInfo,
   PanResponder,
   Pressable,
@@ -22,6 +23,7 @@ import { useMobileLocale } from '../i18n/useMobileLocale';
 export interface CompletionSummaryData {
   sessionSeconds: number;
   sessionMode: string;
+  setup?: PracticeSetup;
   totalMinutes: number | null;
   sessionsCompleted: number | null;
 }
@@ -42,8 +44,8 @@ export default function CompletionSummary({
   onDismiss,
 }: Props) {
   const { bcp47, formatPlural, modeInfo, tRuntime, tShell } = useMobileLocale();
-  const opacity = useAnimatedValue(0);
-  const translateY = useAnimatedValue(isAuthenticated ? -18 : 16);
+  const [opacity] = useState(() => new Animated.Value(0));
+  const [translateY] = useState(() => new Animated.Value(isAuthenticated ? -18 : 16));
   const insets = useSafeAreaInsets();
   const { surface: bg, text, subtle, border } = palette[theme];
   const mode = Object.values(ModeName).find((name) => name === data.sessionMode);
@@ -120,6 +122,7 @@ export default function CompletionSummary({
     );
   }, [headline, isAuthenticated, sessionLabel, tShell]);
 
+  const reminder = data.setup && <ReminderButton theme={theme} setup={data.setup} />;
   if (isAuthenticated) {
     return (
       <Animated.View
@@ -141,6 +144,7 @@ export default function CompletionSummary({
         <View style={styles.bannerCopy}>
           <Text style={[styles.bannerTitle, { color: text }]}>{tShell('practice_saved')}</Text>
           <Text style={[styles.bannerSubtitle, { color: subtle }]}>{tShell('practice_synced', { duration: sessionLabel })}</Text>
+          {reminder}
         </View>
         <Pressable
           onPress={dismiss}
@@ -201,6 +205,7 @@ export default function CompletionSummary({
               <Text style={[styles.sessionMeta, { color: subtle }]}>{tShell('session_meta', { duration: durationLabel, time: tShell('just_now') })}</Text>
             </View>
           </View>
+          {reminder}
           <Text style={[styles.receiptTitle, { color: text }]}>{headline}</Text>
           {progressStats ? <Text style={[styles.progressStats, { color: text }]}>{progressStats}</Text> : null}
           <Text style={[styles.receiptBody, { color: subtle }]}>

@@ -354,7 +354,18 @@ export type MobileShellKey =
   | "breathing_pace"
   | "muted"
   | "duration_seconds_short"
-  | "duration_minutes_short";
+  | "duration_minutes_short"
+  | "health_title"
+  | "health_detail"
+  | "health_denied"
+  | "health_unavailable"
+  | "health_error"
+  | "reminder_title"
+  | "reminder_body"
+  | "reminder_save"
+  | "reminder_remove"
+  | "reminder_denied"
+  | "reminder_error";
 export type MobilePluralKey =
   | "minutes_of_calm"
   | "sessions_count"
@@ -729,7 +740,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Breathing pace",
       "muted": "Muted",
       "duration_seconds_short": "{n}s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Apple Health",
+      "health_detail": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+      "health_denied": "Allow Deep Breathing to write Mindful Minutes in the Health app.",
+      "health_unavailable": "Apple Health is unavailable on this device.",
+      "health_error": "Couldn’t save to Apple Health.",
+      "reminder_title": "Daily reminder",
+      "reminder_body": "Take a moment to breathe.",
+      "reminder_save": "Save reminder",
+      "reminder_remove": "Remove reminder",
+      "reminder_denied": "Allow notifications in Settings.",
+      "reminder_error": "Couldn’t save the reminder. Try again."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -1104,7 +1126,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Ritmo de respiración",
       "muted": "Silenciado",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Salud de Apple",
+      "health_detail": "Guarda las sesiones completadas como minutos de atención plena en Salud de Apple. Deep Breathing nunca lee tus datos de salud.",
+      "health_denied": "Permite que Deep Breathing registre minutos de atención plena en la app Salud.",
+      "health_unavailable": "Salud no está disponible en este dispositivo.",
+      "health_error": "No se pudo guardar en Salud.",
+      "reminder_title": "Recordatorio diario",
+      "reminder_body": "Tómate un momento para respirar.",
+      "reminder_save": "Guardar recordatorio",
+      "reminder_remove": "Eliminar recordatorio",
+      "reminder_denied": "Permite las notificaciones en Ajustes.",
+      "reminder_error": "No se pudo guardar el recordatorio. Inténtalo de nuevo."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -1482,7 +1515,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Ritmo da respiração",
       "muted": "Sem som",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Saúde da Apple",
+      "health_detail": "Salve sessões concluídas como minutos de atenção plena no Saúde da Apple. O Deep Breathing nunca lê seus dados de saúde.",
+      "health_denied": "Permita que o Deep Breathing registre minutos de atenção plena no app Saúde.",
+      "health_unavailable": "O app Saúde não está disponível neste dispositivo.",
+      "health_error": "Não foi possível salvar no Saúde.",
+      "reminder_title": "Lembrete diário",
+      "reminder_body": "Reserve um momento para respirar.",
+      "reminder_save": "Salvar lembrete",
+      "reminder_remove": "Remover lembrete",
+      "reminder_denied": "Permita notificações nos Ajustes.",
+      "reminder_error": "Não foi possível salvar o lembrete. Tente novamente."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -1860,7 +1904,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Rythme respiratoire",
       "muted": "Son coupé",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Santé d’Apple",
+      "health_detail": "Enregistrez les séances terminées en minutes de pleine conscience dans Santé. Deep Breathing ne lit jamais vos données de santé.",
+      "health_denied": "Autorisez Deep Breathing à enregistrer des minutes de pleine conscience dans Santé.",
+      "health_unavailable": "Santé est indisponible sur cet appareil.",
+      "health_error": "Échec de l’enregistrement dans Santé.",
+      "reminder_title": "Rappel quotidien",
+      "reminder_body": "Prenez un moment pour respirer.",
+      "reminder_save": "Enregistrer le rappel",
+      "reminder_remove": "Supprimer le rappel",
+      "reminder_denied": "Autorisez les notifications dans Réglages.",
+      "reminder_error": "Impossible d’enregistrer le rappel. Réessayez."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -2238,7 +2293,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Atemtempo",
       "muted": "Stumm",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} Min."
+      "duration_minutes_short": "{n} Min.",
+      "health_title": "Apple Health",
+      "health_detail": "Abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Deep Breathing liest keine Gesundheitsdaten.",
+      "health_denied": "Erlaube Deep Breathing in der Health-App, Achtsamkeitsminuten zu schreiben.",
+      "health_unavailable": "Apple Health ist auf diesem Gerät nicht verfügbar.",
+      "health_error": "Speichern in Apple Health fehlgeschlagen.",
+      "reminder_title": "Tägliche Erinnerung",
+      "reminder_body": "Nimm dir einen Moment zum Atmen.",
+      "reminder_save": "Erinnerung speichern",
+      "reminder_remove": "Erinnerung löschen",
+      "reminder_denied": "Erlaube Mitteilungen in den Einstellungen.",
+      "reminder_error": "Speichern fehlgeschlagen. Versuche es erneut."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -2613,7 +2679,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "呼吸のペース",
       "muted": "消音",
       "duration_seconds_short": "{n}秒",
-      "duration_minutes_short": "{n}分"
+      "duration_minutes_short": "{n}分",
+      "health_title": "Appleヘルスケア",
+      "health_detail": "完了したセッションをヘルスケアにマインドフル時間として記録します。Deep Breathingは健康データを読み取りません。",
+      "health_denied": "ヘルスケアでDeep Breathingにマインドフル時間の書き込みを許可してください。",
+      "health_unavailable": "この端末ではヘルスケアを利用できません。",
+      "health_error": "ヘルスケアに保存できませんでした。",
+      "reminder_title": "毎日のリマインダー",
+      "reminder_body": "少し時間をとって呼吸を整えましょう。",
+      "reminder_save": "リマインダーを保存",
+      "reminder_remove": "リマインダーを削除",
+      "reminder_denied": "「設定」で通知を許可してください。",
+      "reminder_error": "保存できませんでした。もう一度お試しください。"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -2985,7 +3062,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Ritmo della respirazione",
       "muted": "Audio disattivato",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Salute di Apple",
+      "health_detail": "Salva le sessioni completate come minuti di mindfulness in Salute. Deep Breathing non legge mai i tuoi dati sanitari.",
+      "health_denied": "Consenti a Deep Breathing di registrare minuti di mindfulness nell’app Salute.",
+      "health_unavailable": "Salute non è disponibile su questo dispositivo.",
+      "health_error": "Impossibile salvare in Salute.",
+      "reminder_title": "Promemoria giornaliero",
+      "reminder_body": "Prenditi un momento per respirare.",
+      "reminder_save": "Salva promemoria",
+      "reminder_remove": "Elimina promemoria",
+      "reminder_denied": "Consenti le notifiche in Impostazioni.",
+      "reminder_error": "Impossibile salvare il promemoria. Riprova."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -3363,7 +3451,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Ademtempo",
       "muted": "Gedempt",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Apple Gezondheid",
+      "health_detail": "Bewaar voltooide sessies als mindfulnessminuten in Gezondheid. Deep Breathing leest nooit je gezondheidsgegevens.",
+      "health_denied": "Geef Deep Breathing in Gezondheid toestemming om mindfulnessminuten te registreren.",
+      "health_unavailable": "Gezondheid is niet beschikbaar op dit apparaat.",
+      "health_error": "Opslaan in Gezondheid is mislukt.",
+      "reminder_title": "Dagelijkse herinnering",
+      "reminder_body": "Neem even de tijd om te ademen.",
+      "reminder_save": "Herinnering bewaren",
+      "reminder_remove": "Herinnering verwijderen",
+      "reminder_denied": "Sta meldingen toe in Instellingen.",
+      "reminder_error": "Bewaren is mislukt. Probeer het opnieuw."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -3738,7 +3837,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Tempo oddychania",
       "muted": "Wyciszono",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Zdrowie Apple",
+      "health_detail": "Zapisuj ukończone sesje jako minuty uważności w aplikacji Zdrowie. Deep Breathing nigdy nie odczytuje danych zdrowotnych.",
+      "health_denied": "Zezwól Deep Breathing na zapisywanie minut uważności w aplikacji Zdrowie.",
+      "health_unavailable": "Aplikacja Zdrowie jest niedostępna na tym urządzeniu.",
+      "health_error": "Nie udało się zapisać w aplikacji Zdrowie.",
+      "reminder_title": "Codzienne przypomnienie",
+      "reminder_body": "Znajdź chwilę na oddech.",
+      "reminder_save": "Zapisz przypomnienie",
+      "reminder_remove": "Usuń przypomnienie",
+      "reminder_denied": "Zezwól na powiadomienia w Ustawieniach.",
+      "reminder_error": "Nie udało się zapisać przypomnienia. Spróbuj ponownie."
     },
     "plurals": {
       "minutes_of_calm": {
@@ -4119,7 +4229,18 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "breathing_pace": "Andningstakt",
       "muted": "Ljud av",
       "duration_seconds_short": "{n} s",
-      "duration_minutes_short": "{n} min"
+      "duration_minutes_short": "{n} min",
+      "health_title": "Apple Hälsa",
+      "health_detail": "Spara avslutade pass som mindfulnessminuter i Hälsa. Deep Breathing läser aldrig dina hälsodata.",
+      "health_denied": "Tillåt att Deep Breathing registrerar mindfulnessminuter i appen Hälsa.",
+      "health_unavailable": "Hälsa är inte tillgänglig på enheten.",
+      "health_error": "Det gick inte att spara i Hälsa.",
+      "reminder_title": "Daglig påminnelse",
+      "reminder_body": "Ta en stund för att andas.",
+      "reminder_save": "Spara påminnelse",
+      "reminder_remove": "Ta bort påminnelse",
+      "reminder_denied": "Tillåt notiser i Inställningar.",
+      "reminder_error": "Det gick inte att spara påminnelsen. Försök igen."
     },
     "plurals": {
       "minutes_of_calm": {

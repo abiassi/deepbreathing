@@ -3,11 +3,11 @@
 // This host bridges device locale, theme, app-background -> audio-suspend, and
 // sets up the audio session.
 
+import type { PracticeSetup } from '../breathing/restore-experience';
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
   Alert,
   Animated,
-  useAnimatedValue,
   AccessibilityInfo,
   AppState,
   BackHandler,
@@ -162,9 +162,9 @@ export default function HomeScreen() {
     committedDomOwnerRef.current = owner;
     setDomOwnerGeneration(generation);
   }, []);
-  const edgeGlowOpacity = useAnimatedValue(0);
-  const accountButtonOpacity = useAnimatedValue(0);
-  const launchBackdropOpacity = useAnimatedValue(1);
+  const [edgeGlowOpacity] = useState(() => new Animated.Value(0));
+  const [accountButtonOpacity] = useState(() => new Animated.Value(0));
+  const [launchBackdropOpacity] = useState(() => new Animated.Value(1));
   const initialChromeSettledRef = useRef(false);
   const splashHiddenRef = useRef(false);
   const launchT0Ref = useRef<number | null>(null);
@@ -715,7 +715,7 @@ export default function HomeScreen() {
   // async callbacks.
   const handleSessionComplete = useCallback(async (
     seconds: number,
-    stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string },
+    stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string; setup?: PracticeSetup },
   ) => {
     // The native hook queues this until the webview's audio_state {active:false}
     // stop has completed, so the stop path cannot cut off or duplicate it.
@@ -737,6 +737,7 @@ export default function HomeScreen() {
     setSummaryData({
       sessionSeconds: seconds,
       sessionMode: stats.sessionMode,
+      setup: stats.setup,
       totalMinutes: stats.totalMinutes,
       sessionsCompleted: stats.sessionsCompleted,
     });
@@ -763,6 +764,13 @@ export default function HomeScreen() {
       name === 'persist' &&
       !eventOwnerGenerationAccepted
     ) {
+      return;
+    }
+    if (name === 'reminder_open' && eventOwnerGenerationAccepted) {
+      setSelectedMode(params?.mode);
+      setSummaryData(null);
+      setAccountOpen(false);
+      modesRef.current?.collapse();
       return;
     }
     if (name === 'native_launch_ready') {

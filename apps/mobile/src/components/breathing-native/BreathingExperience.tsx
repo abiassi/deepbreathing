@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { cubicBezier } from 'react-native-reanimated';
 import { randomUUID } from 'expo-crypto';
 import {
@@ -17,9 +17,10 @@ import {
 import { BreathingCanvas, type CanvasTimeline } from '../../../modules/breathing-canvas';
 import { breathSteps, rescaledStartMs, scheduleBreath, type BreathStep } from '../../breathing/breath-timeline';
 import { serializeExperienceSettings } from '../../breathing/persist-seed';
-import { commitPracticeStats, type SessionEndReason } from '../../breathing/practice-stats';
+import { practice } from '../../breathing/practice';
+import { commitPracticeStats, practiceIntervals, type SessionEndReason } from '../../breathing/practice-stats';
 import { RESONANCE_STORAGE_KEYS } from '../../breathing/resonance-mirror';
-import { restoreExperience } from '../../breathing/restore-experience';
+import { parseReminderSetup, restoreExperience } from '../../breathing/restore-experience';
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import type BreathingExperienceDom from '../breathing-web/BreathingExperience.dom';
 import { LAUNCH_CURVES, LAUNCH_TIMING, scaleLaunchMs } from '../breathing-web/launch-choreography';
@@ -53,6 +54,7 @@ interface Session {
   elapsedMs: number;
   /** Seconds already credited to the practice total. */
   committed: number;
+  intervals: number[][];
 }
 
 /** The stretch between a start, or a resume, and the next stop. */
@@ -94,7 +96,7 @@ export default function BreathingExperience({
   onSessionComplete,
   onEvent,
 }: Omit<React.ComponentProps<typeof BreathingExperienceDom>, 'dom'>) {
-  const { bcp47, locale, tRuntime: t } = useMobileLocale();
+  const { bcp47, locale, tShell, tRuntime: t } = useMobileLocale();
   const [restored] = useState(() => restoreExperience(initialPersistedSnapshot, initialMode));
   const [mode, setMode] = useState(restored.mode);
   const [speed, setSpeed] = useState(restored.speed);
@@ -192,7 +194,7 @@ export default function BreathingExperience({
       opening: true,
     });
     if (!resumed) {
-      setSession({ id: randomUUID(), elapsedMs: 0, committed: 0 });
+      setSession({ id: randomUUID(), elapsedMs: 0, committed: 0, intervals: [] });
       void onEvent?.('breathing_session_start', { mode, duration: duration ?? 0 });
     }
     if (!rests) cue(BreathingPhase.Inhale);
@@ -206,6 +208,7 @@ export default function BreathingExperience({
       reason = 'completed';
     }
     elapsedMs = Math.max(session.elapsedMs, elapsedMs);
+    const intervals = practiceIntervals(session, run?.clockStartMs, elapsedMs);
     const seconds = Math.floor(elapsedMs / 1000);
     if (seconds > session.committed) {
       const { totalMinutes, ...next } = commitPracticeStats(stats, {
@@ -213,11 +216,17 @@ export default function BreathingExperience({
       });
       setStats(next);
       if (reason === 'completed') {
-        void onSessionComplete?.(seconds, { totalMinutes, sessionsCompleted: next.sessionsCompleted, sessionMode: mode });
+        void practice?.savePractice(session.id, intervals).catch(() => {
+          if (practice?.healthStatus() === 'on') Alert.alert(tShell('health_title'), tShell('health_error'));
+        });
+        void onSessionComplete?.(seconds, {
+          totalMinutes, sessionsCompleted: next.sessionsCompleted, sessionMode: mode,
+          setup: { mode, speed, duration, soundscape, muted },
+        });
       }
     }
     void onEvent?.('breathing_session_end', { mode, reason, seconds_elapsed: seconds });
-    setSession(reason === 'paused' ? { ...session, elapsedMs, committed: Math.max(seconds, session.committed) } : null);
+    setSession(reason === 'paused' ? { ...session, intervals, elapsedMs, committed: Math.max(seconds, session.committed) } : null);
   };
 
   const stopRun = (nextLabel: string) => {
@@ -308,6 +317,28 @@ export default function BreathingExperience({
     shownMode.current = initialMode;
     switchMode(initialMode);
   }, [initialMode]);
+
+  const openReminder = useEffectEvent((raw: string | null) => {
+    const setup = parseReminderSetup(raw);
+    if (!setup || session || run) return;
+    shownMode.current = setup.mode;
+    setPresets(allPresets);
+    setMode(setup.mode);
+    setSpeed(setup.speed);
+    setDuration(setup.duration);
+    setSoundscape(setup.soundscape);
+    setMuted(setup.muted);
+    setRestLabel('');
+    setSettingsOpen(false);
+    void onEvent?.('reminder_open', { mode: setup.mode });
+  });
+  useEffect(() => {
+    if (!practice) return;
+    const subscription = practice.addListener('onReminder', () => {
+      void practice?.consumeTap().then(openReminder);
+    });
+    return () => subscription.remove();
+  }, []);
 
   // --- What the host screen needs to know ---
 
@@ -549,6 +580,7 @@ export default function BreathingExperience({
           soundscape={soundscape}
           onSoundscapeChange={setSoundscape}
           muted={muted}
+          duration={duration}
           sessionSeconds={Math.floor((session?.elapsedMs ?? 0) / 1000)}
           reduceMotion={reduceMotion}
           formatDecimal={formatDecimal}

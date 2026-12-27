@@ -39,7 +39,7 @@
     },
     "device": {
       "title": "Enhetens funktioner",
-      "body": "Ljud och vibrationer skapas eller spelas upp på din enhet. Vi använder varken mikrofonen, HealthKit, exakt platsinformation, kontakter, bilder eller annonsidentifieraren."
+      "body": "Ljud och vibrationer skapas eller spelas upp på din enhet. Vi använder varken mikrofonen, exakt platsinformation, kontakter, bilder eller annonsidentifieraren. På iOS kan du välja att spara avslutade pass som mindfulnessminuter i Apple Hälsa. Vi läser aldrig data från Hälsa. Dagliga påminnelser och tillhörande övningsinställningar stannar på enheten. Du kan stänga av båda funktionerna i appen."
     },
     "thirdParty": {
       "title": "Länkar till andra webbplatser",

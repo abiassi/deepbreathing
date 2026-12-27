@@ -39,7 +39,7 @@
     },
     "device": {
       "title": "Device features",
-      "body": "Audio and haptics are generated or played on your device. We do not use the microphone, HealthKit, precise location, contacts, photos, or the advertising identifier."
+      "body": "Audio and haptics are generated or played on your device. We do not use the microphone, precise location, contacts, photos, or the advertising identifier. On iOS, you can opt in to save completed sessions as Mindful Minutes in Apple Health. We never read Health data. Daily reminders and their exercise settings stay on your device. You can turn off both features in the app."
     },
     "thirdParty": {
       "title": "Third-party links",

@@ -617,6 +617,50 @@
         "/duration_minutes_short": {
           "sourceHash": "913185ba21fbe409494debb11eaeaad2fea9ccc97bc227f813f3884faf0d317d",
           "text": "{n} min"
+        },
+        "/health_title": {
+          "sourceHash": "a2ea37de4fe8b6c870d2045ea28fe3426a13e689ac123d379010e57da0f83cca",
+          "text": "Apple Hälsa"
+        },
+        "/health_detail": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "Spara avslutade pass som mindfulnessminuter i Hälsa. Deep Breathing läser aldrig dina hälsodata."
+        },
+        "/health_denied": {
+          "sourceHash": "7bbb5ee02e877b426cd6d68ef91d059e8ba1ca53c14ccf05462134128fff473c",
+          "text": "Tillåt att Deep Breathing registrerar mindfulnessminuter i appen Hälsa."
+        },
+        "/health_unavailable": {
+          "sourceHash": "10cc704e299786e5e2810c7499f572c939484c844dce73cc093c9f1d15a3398a",
+          "text": "Hälsa är inte tillgänglig på enheten."
+        },
+        "/health_error": {
+          "sourceHash": "ecd320cfab941dce04737090b77276eaadc3606f75300dcd9faa33159cdc1865",
+          "text": "Det gick inte att spara i Hälsa."
+        },
+        "/reminder_title": {
+          "sourceHash": "0811d862679ac450303a04563e9201711fdb483cbf5b8970c28c95389124fa1d",
+          "text": "Daglig påminnelse"
+        },
+        "/reminder_body": {
+          "sourceHash": "4cc5d92eab4015fc630a95ed2db5d74001569d0d21d1b7a0994633c94aec5da5",
+          "text": "Ta en stund för att andas."
+        },
+        "/reminder_save": {
+          "sourceHash": "ac7f6759f63ea99e40163d6914023108dbf80ac6569caa6018b8cc594189b22a",
+          "text": "Spara påminnelse"
+        },
+        "/reminder_remove": {
+          "sourceHash": "aab6824ce696ab2bf9328eb5f6050fd8bf939c28184d4a50417a97e8119369b5",
+          "text": "Ta bort påminnelse"
+        },
+        "/reminder_denied": {
+          "sourceHash": "3220c0a53ec2c0e2538229fe7797e495636422e69439b16af671a1669639e337",
+          "text": "Tillåt notiser i Inställningar."
+        },
+        "/reminder_error": {
+          "sourceHash": "224a4c99feeb221101d36e4558804e02744e992424cc43ce0d86fd8a22587768",
+          "text": "Det gick inte att spara påminnelsen. Försök igen."
         }
       },
       "plurals": {
@@ -653,6 +697,10 @@
         "/NSMicrophoneUsageDescription": {
           "sourceHash": "f79044e883fa1c776f2a8b9df4bf86c6782de735269f751ca016e236a33ad375",
           "text": "Deep Breathing spelar inte in ljud och begär inte åtkomst till mikrofonen. Den här informationen krävs eftersom ljuduppspelningen använder ett bibliotek som hänvisar till mikrofonens API:er."
+        },
+        "/NSHealthUpdateUsageDescription": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "Spara avslutade pass som mindfulnessminuter i Hälsa. Deep Breathing läser aldrig dina hälsodata."
         }
       }
     }

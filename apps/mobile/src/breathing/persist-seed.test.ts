@@ -1,3 +1,5 @@
+import { ModeName } from '@resonance/domain';
+import { parseReminderSetup } from './restore-experience';
 import { describe, expect, it } from 'vitest';
 import {
   parsePersistedJson,
@@ -151,4 +153,13 @@ describe('seedLocalStorageFromSnapshot', () => {
     seedLocalStorageFromSnapshot(['resonance_stats'], undefined, makeStorage(store));
     expect(store).toEqual({});
   });
+});
+
+it('restores only known reminder settings and rejects malformed or obsolete exercises', () => {
+  const setup = { mode: ModeName.Box, speed: 1.25, duration: 30, muted: true, soundscape: 'ambient' };
+  expect(parseReminderSetup(JSON.stringify({ ...setup, autoplay: true }))).toEqual(setup);
+  expect(parseReminderSetup('bad JSON')).toBeNull();
+  for (const change of [{ mode: 'unknown' }, { duration: -1 }, { speed: 5 }, { muted: 'false' }, { soundscape: null }]) {
+    expect(parseReminderSetup(JSON.stringify({ ...setup, ...change }))).toBeNull();
+  }
 });

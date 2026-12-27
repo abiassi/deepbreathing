@@ -1,4 +1,5 @@
-import { BREATHING_PATTERNS, ModeName, clampSpeed, sanitizeModePresets, type ModePreset } from '@resonance/domain';
+import type { StudioSoundscape } from '@resonance/audio';
+import { BREATHING_PATTERNS, ModeName, MIN_SPEED, MAX_SPEED, clampSpeed, sanitizeModePresets, type ModePreset } from '@resonance/domain';
 
 import { parsePersistedJson, resolvePersistedItem, restoreExperiencePreferences } from './persist-seed';
 import { hydrateTotalSeconds } from './practice-stats';
@@ -101,4 +102,26 @@ export function restoreExperience(snapshot: ResonancePersistedSnapshot | undefin
       sessionsCompleted: Math.max(0, Math.floor(finiteNumber(stats?.sessionsCompleted) ?? 0)),
     },
   };
+}
+
+export interface PracticeSetup {
+  mode: ModeName;
+  duration: number | null;
+  speed: number;
+  muted: boolean;
+  soundscape: StudioSoundscape;
+}
+
+export function parseReminderSetup(raw: string | null): PracticeSetup | null {
+  if (!raw) return null;
+  try {
+    const { mode, duration, speed, muted, soundscape } = JSON.parse(raw);
+    if (!Object.values(ModeName).includes(mode) ||
+        !(duration === null || (Number.isFinite(duration) && duration > 0 && duration <= MAX_DURATION)) ||
+        !Number.isFinite(speed) || speed < MIN_SPEED || speed > MAX_SPEED ||
+        typeof muted !== 'boolean' || (soundscape !== 'ambient' && soundscape !== 'melodic')) return null;
+    return { mode, duration, speed, muted, soundscape };
+  } catch {
+    return null;
+  }
 }

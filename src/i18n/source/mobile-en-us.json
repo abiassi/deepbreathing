@@ -178,7 +178,18 @@
     "breathing_pace": "Breathing pace",
     "muted": "Muted",
     "duration_seconds_short": "{n}s",
-    "duration_minutes_short": "{n} min"
+    "duration_minutes_short": "{n} min",
+    "health_title": "Apple Health",
+    "health_detail": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+    "health_denied": "Allow Deep Breathing to write Mindful Minutes in the Health app.",
+    "health_unavailable": "Apple Health is unavailable on this device.",
+    "health_error": "Couldn’t save to Apple Health.",
+    "reminder_title": "Daily reminder",
+    "reminder_body": "Take a moment to breathe.",
+    "reminder_save": "Save reminder",
+    "reminder_remove": "Remove reminder",
+    "reminder_denied": "Allow notifications in Settings.",
+    "reminder_error": "Couldn’t save the reminder. Try again."
   },
   "plurals": {
     "minutes_of_calm": {
@@ -196,6 +207,7 @@
   },
   "infoPlist": {
     "CFBundleDisplayName": "Deep Breathing",
-    "NSMicrophoneUsageDescription": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs."
+    "NSMicrophoneUsageDescription": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs.",
+    "NSHealthUpdateUsageDescription": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data."
   }
 }

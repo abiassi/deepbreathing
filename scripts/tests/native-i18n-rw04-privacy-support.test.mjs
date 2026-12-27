@@ -61,15 +61,15 @@ test("R-W04 privacy/support compiler emits complete semantic value-only bundles"
   assert.equal(stringLeaves(privacySource).length, 32);
   assert.equal(stringLeaves(supportSource).length, 36);
   assert.equal(publication.routes.privacy.reviewedGapCells, 15);
-  assert.equal(publication.routes.privacy.renderedGapCells, 15);
-  assert.equal(publication.routes.privacy.staleGapCells, 0);
+  assert.equal(publication.routes.privacy.renderedGapCells, 10);
+  assert.equal(publication.routes.privacy.staleGapCells, 5);
   assert.equal(publication.routes.support.reviewedGapCells, 140);
   assert.equal(publication.routes.support.renderedGapCells, 125);
   assert.equal(publication.routes.support.staleGapCells, 15);
   assert.equal(publication.unresolvedCells, 0);
   assert.deepEqual(unresolved, []);
-  assert.equal(stale.length, 3);
-  assert.equal(stale.reduce((total, item) => total + item.cells, 0), 15);
+  assert.equal(stale.length, 4);
+  assert.equal(stale.reduce((total, item) => total + item.cells, 0), 20);
 
   for (const route of ["privacy", "support"]) {
     assert.deepEqual(
@@ -102,7 +102,7 @@ test("R-W04 privacy/support retains high-stakes current English claims", async (
   assert.match(privacy.sections.accounts.body, /stays on your device/);
   assert.match(privacy.sections.useAndShare.body, /do not sell personal information/);
   assert.match(privacy.sections.deletion.afterAction, /permanently delete/);
-  assert.match(privacy.sections.device.body, /do not use the microphone, HealthKit/);
+  assert.match(privacy.sections.device.body, /opt in to save completed sessions as Mindful Minutes in Apple Health/);
   assert.match(support.commonQuestions.deletion.afterAction, /confirmation link/);
   assert.match(support.commonQuestions.data.bodyBeforeLink, /do not sell data/);
   assert.match(support.commonQuestions.medical.answer, /not a medical device/);

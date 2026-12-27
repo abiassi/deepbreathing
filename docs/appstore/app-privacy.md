@@ -93,7 +93,7 @@ the user allows it.
 
 The following are **not collected** and should be answered No / Not Applicable:
 
-- Health & Fitness data (HealthKit is not used; breathing sessions are not written to Apple Health)
+- Health & Fitness data (optional HealthKit writes only, no Health data read or collected by us. Daily notifications are scheduled locally. Neither permission state nor reminder schedules are synced)
 - Location
 - Contacts
 - Photos or videos

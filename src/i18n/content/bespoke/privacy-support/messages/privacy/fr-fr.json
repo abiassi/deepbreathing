@@ -41,7 +41,7 @@
       "title": "Vos choix et la suppression"
     },
     "device": {
-      "body": "L'audio et le retour haptique sont générés ou lus sur votre appareil. Nous n'utilisons pas le microphone, HealthKit, la localisation précise, les contacts, les photos ni l'identifiant publicitaire.",
+      "body": "L'audio et le retour haptique sont générés ou lus sur votre appareil. Nous n'utilisons pas le microphone, la localisation précise, les contacts, les photos ni l'identifiant publicitaire. Sur iOS, vous pouvez enregistrer vos séances terminées en minutes de pleine conscience dans Santé d’Apple. Nous ne lisons jamais les données de Santé. Les rappels quotidiens et les réglages associés restent sur votre appareil. Vous pouvez désactiver ces deux fonctions dans l’app.",
       "title": "Fonctionnalités de l'appareil"
     },
     "thirdParty": {

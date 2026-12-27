@@ -2339,8 +2339,8 @@
           "text": "Funzioni del dispositivo"
         },
         "/sections/device/body": {
-          "sourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
-          "text": "Audio e vibrazioni vengono generati o riprodotti sul dispositivo. Non usiamo il microfono, HealthKit, la posizione precisa, i contatti, le foto o l'identificativo pubblicitario."
+          "sourceHash": "517d68ef41cfd4289049684329ca77750e94086d79fcc699a5d9b1751a018251",
+          "text": "Audio e vibrazioni vengono generati o riprodotti sul dispositivo. Non usiamo il microfono, la posizione precisa, i contatti, le foto o l'identificativo pubblicitario. Su iOS puoi salvare le sessioni completate come minuti di mindfulness in Salute di Apple. Non leggiamo mai i dati di Salute. I promemoria giornalieri e le relative impostazioni degli esercizi restano sul dispositivo. Puoi disattivare entrambe le funzioni nell’app."
         },
         "/sections/thirdParty/title": {
           "sourceHash": "f4c0f0ab2af419afc9c23a49e3f8049d89fc30f1c83d2c77d3a4b6ff0d7c5db1",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { commitPracticeStats, hydrateTotalSeconds } from './practice-stats';
+import { commitPracticeStats, hydrateTotalSeconds, practiceIntervals } from './practice-stats';
 
 describe('hydrateTotalSeconds', () => {
   it('prefers exact persisted seconds when available', () => {
@@ -57,4 +57,13 @@ describe('commitPracticeStats', () => {
       ),
     ).toEqual({ totalSeconds: 90, totalMinutes: 1, sessionsCompleted: 2 });
   });
+});
+
+it('keeps milliseconds across pauses and stops at the effective deadline', () => {
+  const first = practiceIntervals({ intervals: [], elapsedMs: 0 }, 1000, 12345);
+  const paused = { intervals: first, elapsedMs: 12345 };
+  expect(practiceIntervals(paused, undefined, 12345)).toEqual([[1000, 13345]]);
+  const resumed = practiceIntervals(paused, 30000 - 12345, 60000);
+  expect(resumed).toEqual([[1000, 13345], [30000, 77655]]);
+  expect(resumed.reduce((sum, [start, end]) => sum + end - start, 0)).toBe(60000);
 });

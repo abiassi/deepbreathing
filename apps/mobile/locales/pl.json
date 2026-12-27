@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Deep Breathing",
-    "NSMicrophoneUsageDescription": "Deep Breathing nie nagrywa dźwięku ani nie prosi o dostęp do mikrofonu. To wyjaśnienie jest wymagane, ponieważ silnik odtwarzania dźwięku korzysta z biblioteki odwołującej się do interfejsów API mikrofonu."
+    "NSMicrophoneUsageDescription": "Deep Breathing nie nagrywa dźwięku ani nie prosi o dostęp do mikrofonu. To wyjaśnienie jest wymagane, ponieważ silnik odtwarzania dźwięku korzysta z biblioteki odwołującej się do interfejsów API mikrofonu.",
+    "NSHealthUpdateUsageDescription": "Zapisuj ukończone sesje jako minuty uważności w aplikacji Zdrowie. Deep Breathing nigdy nie odczytuje danych zdrowotnych."
   }
 }
