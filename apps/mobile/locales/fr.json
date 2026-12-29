@@ -2,6 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "Deep Breathing",
     "NSMicrophoneUsageDescription": "Deep Breathing n’enregistre pas de son et ne demande pas l’accès au microphone. Cette mention est obligatoire parce que le système de lecture audio utilise une bibliothèque qui fait référence aux API du microphone.",
-    "NSHealthUpdateUsageDescription": "Enregistrez les séances terminées en minutes de pleine conscience dans Santé. Deep Breathing ne lit jamais vos données de santé."
+    "NSHealthUpdateUsageDescription": "Enregistrez les séances terminées en minutes de pleine conscience dans Santé. Deep Breathing ne lit jamais vos données de santé.",
+    "NSHealthShareUsageDescription": "Enregistrez les séances terminées en minutes de pleine conscience dans Santé. Deep Breathing ne lit jamais vos données de santé."
   }
 }

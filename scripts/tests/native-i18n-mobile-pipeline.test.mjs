@@ -129,11 +129,12 @@ test("Expo locale files retain the brand and localize microphone and write-only 
     const locale = await readJson(join(root, "apps/mobile/locales", `${language}.json`));
     assert.deepEqual(Object.keys(locale), ["ios"]);
     const strings = locale.ios;
-    assert.deepEqual(Object.keys(strings).sort(), ["CFBundleDisplayName", "NSHealthUpdateUsageDescription", "NSMicrophoneUsageDescription"]);
+    assert.deepEqual(Object.keys(strings).sort(), ["CFBundleDisplayName", "NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription", "NSMicrophoneUsageDescription"]);
     assert.equal(strings.CFBundleDisplayName, "Deep Breathing");
     assert.ok(strings.NSMicrophoneUsageDescription.startsWith(language === "pt" ? "O Deep Breathing" : "Deep Breathing"));
     assert.ok(strings.NSMicrophoneUsageDescription.length > strings.CFBundleDisplayName.length);
     assert.ok(strings.NSHealthUpdateUsageDescription.length > 20);
+    assert.equal(strings.NSHealthShareUsageDescription, strings.NSHealthUpdateUsageDescription);
     descriptions.add(strings.NSMicrophoneUsageDescription);
   }
   assert.equal(descriptions.size, 10);
@@ -143,7 +144,7 @@ test("Expo locale files retain the brand and localize microphone and write-only 
   assert.equal(english.ios.NSMicrophoneUsageDescription, audio.microphonePermission);
   assert.equal(english.ios.NSHealthUpdateUsageDescription, expo.ios.infoPlist.NSHealthUpdateUsageDescription);
   assert.equal(expo.ios.entitlements["com.apple.developer.healthkit"], true);
-  assert.equal(expo.ios.infoPlist.NSHealthShareUsageDescription, undefined);
+  assert.equal(english.ios.NSHealthShareUsageDescription, expo.ios.infoPlist.NSHealthShareUsageDescription);
 });
 
 test("legacy and pipeline catalogs reject stale source hashes and changed placeholders", async () => {

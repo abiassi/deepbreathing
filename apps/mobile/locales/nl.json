@@ -2,6 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "Deep Breathing",
     "NSMicrophoneUsageDescription": "Deep Breathing neemt geen audio op en vraagt geen toegang tot de microfoon. Deze melding is verplicht omdat het afspeelsysteem een bibliotheek gebruikt die verwijst naar microfoon-API’s.",
-    "NSHealthUpdateUsageDescription": "Bewaar voltooide sessies als mindfulnessminuten in Gezondheid. Deep Breathing leest nooit je gezondheidsgegevens."
+    "NSHealthUpdateUsageDescription": "Bewaar voltooide sessies als mindfulnessminuten in Gezondheid. Deep Breathing leest nooit je gezondheidsgegevens.",
+    "NSHealthShareUsageDescription": "Bewaar voltooide sessies als mindfulnessminuten in Gezondheid. Deep Breathing leest nooit je gezondheidsgegevens."
   }
 }

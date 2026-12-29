@@ -705,6 +705,10 @@
         "/NSHealthUpdateUsageDescription": {
           "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
           "text": "Abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Deep Breathing liest keine Gesundheitsdaten."
+        },
+        "/NSHealthShareUsageDescription": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "Abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Deep Breathing liest keine Gesundheitsdaten."
         }
       }
     }

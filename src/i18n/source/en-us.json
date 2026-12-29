@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "locale": "en-us",
   "routeCount": 56,
-  "stringCount": 6059,
+  "stringCount": 6060,
   "families": {
     "breathe": {
       "_shared": {
@@ -37824,7 +37824,8 @@
         "template": {
           "CFBundleDisplayName": null,
           "NSMicrophoneUsageDescription": null,
-          "NSHealthUpdateUsageDescription": null
+          "NSHealthUpdateUsageDescription": null,
+          "NSHealthShareUsageDescription": null
         },
         "messages": {
           "/CFBundleDisplayName": {
@@ -37836,6 +37837,10 @@
             "sha256": "f79044e883fa1c776f2a8b9df4bf86c6782de735269f751ca016e236a33ad375"
           },
           "/NSHealthUpdateUsageDescription": {
+            "text": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+            "sha256": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e"
+          },
+          "/NSHealthShareUsageDescription": {
             "text": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
             "sha256": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e"
           }

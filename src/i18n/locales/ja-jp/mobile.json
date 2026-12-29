@@ -693,6 +693,10 @@
         "/NSHealthUpdateUsageDescription": {
           "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
           "text": "完了したセッションをヘルスケアにマインドフル時間として記録します。Deep Breathingは健康データを読み取りません。"
+        },
+        "/NSHealthShareUsageDescription": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "完了したセッションをヘルスケアにマインドフル時間として記録します。Deep Breathingは健康データを読み取りません。"
         }
       }
     }

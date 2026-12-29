@@ -717,6 +717,10 @@
         "/NSHealthUpdateUsageDescription": {
           "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
           "text": "Enregistrez les séances terminées en minutes de pleine conscience dans Santé. Deep Breathing ne lit jamais vos données de santé."
+        },
+        "/NSHealthShareUsageDescription": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "Enregistrez les séances terminées en minutes de pleine conscience dans Santé. Deep Breathing ne lit jamais vos données de santé."
         }
       }
     }

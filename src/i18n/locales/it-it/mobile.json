@@ -717,6 +717,10 @@
         "/NSHealthUpdateUsageDescription": {
           "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
           "text": "Salva le sessioni completate come minuti di mindfulness in Salute. Deep Breathing non legge mai i tuoi dati sanitari."
+        },
+        "/NSHealthShareUsageDescription": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "Salva le sessioni completate come minuti di mindfulness in Salute. Deep Breathing non legge mai i tuoi dati sanitari."
         }
       }
     }

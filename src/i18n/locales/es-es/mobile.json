@@ -717,6 +717,10 @@
         "/NSHealthUpdateUsageDescription": {
           "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
           "text": "Guarda las sesiones completadas como minutos de atención plena en Salud de Apple. Deep Breathing nunca lee tus datos de salud."
+        },
+        "/NSHealthShareUsageDescription": {
+          "sourceHash": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e",
+          "text": "Guarda las sesiones completadas como minutos de atención plena en Salud de Apple. Deep Breathing nunca lee tus datos de salud."
         }
       }
     }
