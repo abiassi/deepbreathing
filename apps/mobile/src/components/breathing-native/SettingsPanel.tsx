@@ -191,7 +191,7 @@ export function SettingsPanel({
           {practice && (
             <View style={[card, { gap: rem(1) }]}>
               <HealthSetting theme={theme} />
-              <ReminderButton theme={theme} setup={{ mode, speed, duration, muted, soundscape }} editing />
+              <ReminderButton theme={theme} setup={{ mode, speed, duration, muted, soundscape }} />
             </View>
           )}
 

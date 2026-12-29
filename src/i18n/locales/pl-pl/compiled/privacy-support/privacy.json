@@ -39,7 +39,7 @@
     },
     "device": {
       "title": "Funkcje urządzenia",
-      "body": "Dźwięk i elementy dotykowe są generowane lub odtwarzane na twoim urządzeniu. Nie używamy mikrofonu, dokładnej lokalizacji, kontaktów, zdjęć ani identyfikatora reklamowego. W systemie iOS możesz zapisywać ukończone sesje jako minuty uważności w aplikacji Zdrowie. Nigdy nie odczytujemy danych z tej aplikacji. Codzienne przypomnienia i powiązane ustawienia ćwiczeń pozostają na urządzeniu. Obie funkcje możesz wyłączyć w aplikacji."
+      "body": "Dźwięk i elementy dotykowe są generowane lub odtwarzane na twoim urządzeniu. Nie używamy mikrofonu, dokładnej lokalizacji, kontaktów, zdjęć ani identyfikatora reklamowego. W systemie iOS możesz zapisywać ukończone sesje jako minuty uważności w aplikacji Zdrowie. Nigdy nie odczytujemy danych z tej aplikacji. Codzienne przypomnienia i powiązane ustawienia ćwiczeń pozostają na urządzeniu. O zgodę prosimy tylko po włączeniu integracji z aplikacją Zdrowie lub zapisaniu przypomnienia w ustawieniach aplikacji. Tam też możesz wyłączyć każdą z tych funkcji."
     },
     "thirdParty": {
       "title": "Linki stron trzecich",

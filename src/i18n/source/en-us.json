@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "locale": "en-us",
   "routeCount": 56,
-  "stringCount": 6058,
+  "stringCount": 6059,
   "families": {
     "breathe": {
       "_shared": {
@@ -31563,8 +31563,8 @@
             "sha256": "5c99c329e170834e3acb8af54691f3c95f065489c02573e55e6f2218161d63c7"
           },
           "/sections/device/body": {
-            "text": "Audio and haptics are generated or played on your device. We do not use the microphone, precise location, contacts, photos, or the advertising identifier. On iOS, you can opt in to save completed sessions as Mindful Minutes in Apple Health. We never read Health data. Daily reminders and their exercise settings stay on your device. You can turn off both features in the app.",
-            "sha256": "517d68ef41cfd4289049684329ca77750e94086d79fcc699a5d9b1751a018251"
+            "text": "Audio and haptics are generated or played on your device. We do not use the microphone, precise location, contacts, photos, or the advertising identifier. On iOS, you can opt in to save completed sessions as Mindful Minutes in Apple Health. We never read Health data. Daily reminders and their exercise settings stay on your device. We ask for permission only when you turn on Apple Health or save a reminder in the app’s settings. You can turn either feature off there.",
+            "sha256": "44dec5f92391acd1998dd01d2d540cb0870103932888a71cda0cc6b93ffaedef"
           },
           "/sections/thirdParty/title": {
             "text": "Third-party links",
@@ -37304,7 +37304,8 @@
           "reminder_save": null,
           "reminder_remove": null,
           "reminder_denied": null,
-          "reminder_error": null
+          "reminder_error": null,
+          "reminder_use_current": null
         },
         "messages": {
           "/modes": {
@@ -37770,6 +37771,10 @@
           "/reminder_error": {
             "text": "Couldn’t save the reminder. Try again.",
             "sha256": "224a4c99feeb221101d36e4558804e02744e992424cc43ce0d86fd8a22587768"
+          },
+          "/reminder_use_current": {
+            "text": "Use current exercise and settings",
+            "sha256": "672d6f8a5e5b6730c69b0d299867ad8abcfed73d5e9cf009a0b0f4f0b49ef175"
           }
         }
       },

@@ -41,7 +41,7 @@
       "title": "Tus opciones y la eliminación"
     },
     "device": {
-      "body": "El audio y la respuesta háptica se generan o reproducen en tu dispositivo. No utilizamos el micrófono, la ubicación precisa, los contactos, las fotos ni el identificador de publicidad. En iOS puedes guardar las sesiones completadas como minutos de atención plena en Salud de Apple. Nunca leemos datos de Salud. Los recordatorios diarios y sus ajustes de ejercicio se quedan en tu dispositivo. Puedes desactivar ambas funciones en la app.",
+      "body": "El audio y la respuesta háptica se generan o reproducen en tu dispositivo. No utilizamos el micrófono, la ubicación precisa, los contactos, las fotos ni el identificador de publicidad. En iOS puedes guardar las sesiones completadas como minutos de atención plena en Salud de Apple. Nunca leemos datos de Salud. Los recordatorios diarios y sus ajustes de ejercicio se quedan en tu dispositivo. Solo solicitamos permiso cuando activas Salud o guardas un recordatorio en los ajustes de la app. Allí puedes desactivar cada función.",
       "title": "Funciones del dispositivo"
     },
     "thirdParty": {

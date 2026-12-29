@@ -1,5 +1,3 @@
-import type { PracticeSetup } from '../breathing/restore-experience';
-import { ReminderButton } from './breathing-native/ReminderButton';
 import { SheetSurface } from './SheetSurface';
 import { metrics, palette } from './mobile-theme';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -23,7 +21,6 @@ import { useMobileLocale } from '../i18n/useMobileLocale';
 export interface CompletionSummaryData {
   sessionSeconds: number;
   sessionMode: string;
-  setup?: PracticeSetup;
   totalMinutes: number | null;
   sessionsCompleted: number | null;
 }
@@ -122,7 +119,6 @@ export default function CompletionSummary({
     );
   }, [headline, isAuthenticated, sessionLabel, tShell]);
 
-  const reminder = data.setup && <ReminderButton theme={theme} setup={data.setup} />;
   if (isAuthenticated) {
     return (
       <Animated.View
@@ -144,7 +140,6 @@ export default function CompletionSummary({
         <View style={styles.bannerCopy}>
           <Text style={[styles.bannerTitle, { color: text }]}>{tShell('practice_saved')}</Text>
           <Text style={[styles.bannerSubtitle, { color: subtle }]}>{tShell('practice_synced', { duration: sessionLabel })}</Text>
-          {reminder}
         </View>
         <Pressable
           onPress={dismiss}
@@ -205,7 +200,6 @@ export default function CompletionSummary({
               <Text style={[styles.sessionMeta, { color: subtle }]}>{tShell('session_meta', { duration: durationLabel, time: tShell('just_now') })}</Text>
             </View>
           </View>
-          {reminder}
           <Text style={[styles.receiptTitle, { color: text }]}>{headline}</Text>
           {progressStats ? <Text style={[styles.progressStats, { color: text }]}>{progressStats}</Text> : null}
           <Text style={[styles.receiptBody, { color: subtle }]}>

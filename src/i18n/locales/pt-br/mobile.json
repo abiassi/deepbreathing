@@ -661,6 +661,10 @@
         "/reminder_error": {
           "sourceHash": "224a4c99feeb221101d36e4558804e02744e992424cc43ce0d86fd8a22587768",
           "text": "Não foi possível salvar o lembrete. Tente novamente."
+        },
+        "/reminder_use_current": {
+          "sourceHash": "672d6f8a5e5b6730c69b0d299867ad8abcfed73d5e9cf009a0b0f4f0b49ef175",
+          "text": "Usar o exercício e os ajustes atuais"
         }
       },
       "plurals": {

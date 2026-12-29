@@ -9,31 +9,31 @@
           "path": "messages/privacy/de-de.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "e1700b64a8b914c41fd58594fdb46c653a8a04b8d137575c38c11e9b624a6425"
+          "sha256": "9c693cbbaf0f733929601cce4cfb256b6b3321b155dce1dda7c97dbdfecd7e1e"
         },
         "es-es": {
           "path": "messages/privacy/es-es.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "9b79b5bbdcb25be692dab7065384743ed898abd93c642e669bb556b81e51dc0d"
+          "sha256": "fb3ab8f021ac89f740d1db34ccdf3e7e9f1d9a5fcb57fd50e37c1189f00809b1"
         },
         "fr-fr": {
           "path": "messages/privacy/fr-fr.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "4249895a5e273b7a675e2fa7c3c519448b58a0e7245017a4a6376aaa41ac2e45"
+          "sha256": "1ce192e6f191ff14101ec00995846fa6111030e3dec0835108b4feee826b7a5b"
         },
         "ja-jp": {
           "path": "messages/privacy/ja-jp.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "69a37d59de32b72b6d0d97f9d103b9504327d3cbe9ae7067e80b194284b88642"
+          "sha256": "f9b8f41c20bbe0cd294a91e01be18ae7cb154fd2af168b8b525560f73d0306ea"
         },
         "pt-br": {
           "path": "messages/privacy/pt-br.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "9da42dab33f1aecede1b39155c108501eb3c7528d52da4d850cc581aea811f30"
+          "sha256": "6b4d1b7a8d2d548ed34496b35f4d774e6bfd5b9d81c08cda49aef619d8a8d5e1"
         }
       },
       "mirrorBindings": 2,

@@ -365,7 +365,8 @@ export type MobileShellKey =
   | "reminder_save"
   | "reminder_remove"
   | "reminder_denied"
-  | "reminder_error";
+  | "reminder_error"
+  | "reminder_use_current";
 export type MobilePluralKey =
   | "minutes_of_calm"
   | "sessions_count"
@@ -751,7 +752,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Save reminder",
       "reminder_remove": "Remove reminder",
       "reminder_denied": "Allow notifications in Settings.",
-      "reminder_error": "Couldn’t save the reminder. Try again."
+      "reminder_error": "Couldn’t save the reminder. Try again.",
+      "reminder_use_current": "Use current exercise and settings"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -1137,7 +1139,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Guardar recordatorio",
       "reminder_remove": "Eliminar recordatorio",
       "reminder_denied": "Permite las notificaciones en Ajustes.",
-      "reminder_error": "No se pudo guardar el recordatorio. Inténtalo de nuevo."
+      "reminder_error": "No se pudo guardar el recordatorio. Inténtalo de nuevo.",
+      "reminder_use_current": "Usar el ejercicio y los ajustes actuales"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -1526,7 +1529,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Salvar lembrete",
       "reminder_remove": "Remover lembrete",
       "reminder_denied": "Permita notificações nos Ajustes.",
-      "reminder_error": "Não foi possível salvar o lembrete. Tente novamente."
+      "reminder_error": "Não foi possível salvar o lembrete. Tente novamente.",
+      "reminder_use_current": "Usar o exercício e os ajustes atuais"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -1915,7 +1919,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Enregistrer le rappel",
       "reminder_remove": "Supprimer le rappel",
       "reminder_denied": "Autorisez les notifications dans Réglages.",
-      "reminder_error": "Impossible d’enregistrer le rappel. Réessayez."
+      "reminder_error": "Impossible d’enregistrer le rappel. Réessayez.",
+      "reminder_use_current": "Utiliser l’exercice et les réglages actuels"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -2304,7 +2309,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Erinnerung speichern",
       "reminder_remove": "Erinnerung löschen",
       "reminder_denied": "Erlaube Mitteilungen in den Einstellungen.",
-      "reminder_error": "Speichern fehlgeschlagen. Versuche es erneut."
+      "reminder_error": "Speichern fehlgeschlagen. Versuche es erneut.",
+      "reminder_use_current": "Aktuelle Übung und Einstellungen verwenden"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -2690,7 +2696,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "リマインダーを保存",
       "reminder_remove": "リマインダーを削除",
       "reminder_denied": "「設定」で通知を許可してください。",
-      "reminder_error": "保存できませんでした。もう一度お試しください。"
+      "reminder_error": "保存できませんでした。もう一度お試しください。",
+      "reminder_use_current": "現在の呼吸法と設定を使う"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -3073,7 +3080,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Salva promemoria",
       "reminder_remove": "Elimina promemoria",
       "reminder_denied": "Consenti le notifiche in Impostazioni.",
-      "reminder_error": "Impossibile salvare il promemoria. Riprova."
+      "reminder_error": "Impossibile salvare il promemoria. Riprova.",
+      "reminder_use_current": "Usa l’esercizio e le impostazioni attuali"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -3462,7 +3470,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Herinnering bewaren",
       "reminder_remove": "Herinnering verwijderen",
       "reminder_denied": "Sta meldingen toe in Instellingen.",
-      "reminder_error": "Bewaren is mislukt. Probeer het opnieuw."
+      "reminder_error": "Bewaren is mislukt. Probeer het opnieuw.",
+      "reminder_use_current": "Huidige oefening en instellingen gebruiken"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -3848,7 +3857,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Zapisz przypomnienie",
       "reminder_remove": "Usuń przypomnienie",
       "reminder_denied": "Zezwól na powiadomienia w Ustawieniach.",
-      "reminder_error": "Nie udało się zapisać przypomnienia. Spróbuj ponownie."
+      "reminder_error": "Nie udało się zapisać przypomnienia. Spróbuj ponownie.",
+      "reminder_use_current": "Użyj bieżącego ćwiczenia i ustawień"
     },
     "plurals": {
       "minutes_of_calm": {
@@ -4240,7 +4250,8 @@ export const MOBILE_TRANSLATIONS: Readonly<Record<MobileLocaleId, MobileTranslat
       "reminder_save": "Spara påminnelse",
       "reminder_remove": "Ta bort påminnelse",
       "reminder_denied": "Tillåt notiser i Inställningar.",
-      "reminder_error": "Det gick inte att spara påminnelsen. Försök igen."
+      "reminder_error": "Det gick inte att spara påminnelsen. Försök igen.",
+      "reminder_use_current": "Använd aktuell övning och aktuella inställningar"
     },
     "plurals": {
       "minutes_of_calm": {

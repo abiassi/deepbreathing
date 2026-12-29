@@ -1,5 +1,4 @@
 "use dom";
-import type { PracticeSetup } from '../../breathing/restore-experience';
 import './breathing-web.css';
 
 import BreathingExperience from './BreathingExperience';
@@ -25,7 +24,7 @@ interface BreathingExperienceDomProps {
   initialPersistedSnapshot?: ResonancePersistedSnapshot;
   onSessionComplete?: (
     seconds: number,
-    stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string; setup?: PracticeSetup },
+    stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string },
   ) => Promise<void>;
   onEvent?: (name: string, params?: Record<string, any>) => Promise<void>;
 }

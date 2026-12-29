@@ -189,7 +189,8 @@
     "reminder_save": "Save reminder",
     "reminder_remove": "Remove reminder",
     "reminder_denied": "Allow notifications in Settings.",
-    "reminder_error": "Couldn’t save the reminder. Try again."
+    "reminder_error": "Couldn’t save the reminder. Try again.",
+    "reminder_use_current": "Use current exercise and settings"
   },
   "plurals": {
     "minutes_of_calm": {

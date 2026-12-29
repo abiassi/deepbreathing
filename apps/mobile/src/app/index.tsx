@@ -3,7 +3,6 @@
 // This host bridges device locale, theme, app-background -> audio-suspend, and
 // sets up the audio session.
 
-import type { PracticeSetup } from '../breathing/restore-experience';
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
   Alert,
@@ -715,7 +714,7 @@ export default function HomeScreen() {
   // async callbacks.
   const handleSessionComplete = useCallback(async (
     seconds: number,
-    stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string; setup?: PracticeSetup },
+    stats: { totalMinutes: number; sessionsCompleted: number; sessionMode: string },
   ) => {
     // The native hook queues this until the webview's audio_state {active:false}
     // stop has completed, so the stop path cannot cut off or duplicate it.
@@ -737,7 +736,6 @@ export default function HomeScreen() {
     setSummaryData({
       sessionSeconds: seconds,
       sessionMode: stats.sessionMode,
-      setup: stats.setup,
       totalMinutes: stats.totalMinutes,
       sessionsCompleted: stats.sessionsCompleted,
     });

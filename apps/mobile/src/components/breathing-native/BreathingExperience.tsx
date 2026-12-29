@@ -221,7 +221,6 @@ export default function BreathingExperience({
         });
         void onSessionComplete?.(seconds, {
           totalMinutes, sessionsCompleted: next.sessionsCompleted, sessionMode: mode,
-          setup: { mode, speed, duration, soundscape, muted },
         });
       }
     }
