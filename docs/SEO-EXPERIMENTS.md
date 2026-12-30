@@ -109,7 +109,7 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 
 ### 2026-12-30: ES and DE visualizer snippet recovery
 
-**Waiting for release.** Keep this draft on hold until the 2027-01-29 locale verdict. No release date is set. Only the Spanish and German titles and meta descriptions change. Explaining how the animation sets the breathing rhythm and that the tool is free in the browser may recover clicks at comparable positions.
+**[PR #202](https://github.com/abiassi/deepbreathing/pull/202) approved for release on 2026-12-30.** If deployed that day (Pacific), measure Dec 31–Jan 27 vs Dec 2–29 on 2027-01-30, with a conditional recheck on 2027-02-27. Use actual deployment day if later. Flag both URLs as overlapping treatments in the Jan 29 locale review and report a sensitivity cut excluding them alongside the original criteria. Only the Spanish and German titles and meta descriptions change. Explaining how the animation sets the breathing rhythm and that the tool is free in the browser may recover clicks at comparable positions.
 
 **Baseline.** Final GSC Web totals for each exact URL, all countries and devices, Pacific dates in 2026. Each window has 25 observed days. Cells show clicks / impressions, CTR and average position.
 
