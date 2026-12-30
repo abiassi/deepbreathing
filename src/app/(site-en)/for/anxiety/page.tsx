@@ -16,7 +16,7 @@ const content: UseCasePageContent = {
   hero: {
     title: "Breathing exercises for anxiety",
     subtitle:
-      "Try box breathing. To skip the holds, breathe gently without the timer.",
+      "Breathe slowly and comfortably. There's no need to force deep breaths.",
     intro:
       "Sit with your back supported and your feet on the floor. Let one easy breath come in through your nose and flow out through your mouth. There’s no need to take a big breath or follow a count.",
   },
