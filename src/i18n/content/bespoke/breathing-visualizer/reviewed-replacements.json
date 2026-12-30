@@ -59,8 +59,8 @@
       "reviewedSourceHash": "3396f1df68eb8b54f46b780584ac5ffb9271d1fa95c9da2019ce63b2ce658b94",
       "reason": "Replace malformed or Markdown-bearing catalog titles with complete plain-text translations.",
       "translations": {
-        "de-de": "Kostenloser Online-Atem-Visualizer (2026): 10 Techniken, kein Download",
-        "es-es": "Visualizador de respiración guiada online gratis (2026): 10 técnicas, sin descargas",
+        "de-de": "Atemübungen mit Animation – kostenlos online",
+        "es-es": "Visualizador de respiración guiada gratis y online",
         "fr-fr": "Visualiseur de respiration gratuit en ligne (2026) : 10 techniques, sans téléchargement",
         "ja-jp": "深呼吸 アプリで実践！無料で使えるオンライン呼吸ビジュアライザー（2026年版）— 10種類のテクニック、ダウンロード不要",
         "pt-br": "Visualizador gratuito de respiração guiada online (2026): 10 técnicas, sem download"
@@ -72,8 +72,8 @@
       "reviewedSourceHash": "9a5b94b279bdc658913b675fc19bd8db66d9d89c73d136aaeeb0ef2cf654d838",
       "reason": "Replace the truncated Spanish value and remove literal Markdown emphasis from the Portuguese plain-text metadata.",
       "translations": {
-        "de-de": "Kostenloser Atem-Visualizer mit 10 geführten Atemtechniken – Box-Atmung, 4-7-8 Atemtechnik, physiologisches Seufzen und mehr. Anpassbares Tempo, kein Download, keine Anmeldung. Starten Sie jetzt.",
-        "es-es": "Visualizador de respiración guiada gratis con 10 técnicas: respiración cuadrada, 4-7-8, suspiro fisiológico y más. Ritmo ajustable, sin descargas ni registro. Empieza ahora.",
+        "de-de": "Der Atem-Visualizer gibt den Rhythmus beim Ein- und Ausatmen vor. Alle 10 Übungen, auch die 4-7-8-Atmung, sind kostenlos im Browser verfügbar.",
+        "es-es": "Una animación marca el ritmo al inhalar y exhalar. Puedes practicar gratis en tu navegador con 10 técnicas, como la respiración 4-7-8.",
         "fr-fr": "Une animation respiration gratuite avec 10 techniques de respiration guidée – respiration carrée, 4-7-8, soupir physiologique, et plus encore. Rythme ajustable, sans téléchargement ni inscription. Commencez dès maintenant.",
         "ja-jp": "ボックス呼吸、4-7-8呼吸法、生理的ため息など、10種類のガイド付きテクニックを無料で体験できる呼吸ビジュアライザー。ペース調整可能、ダウンロード・登録不要。今すぐ始めましょう。",
         "pt-br": "Visualizador gratuito de respiração guiada com 10 técnicas, incluindo respiração quadrada, 4-7-8, suspiro fisiológico e mais. Ritmo ajustável, sem download ou cadastro. Comece agora."

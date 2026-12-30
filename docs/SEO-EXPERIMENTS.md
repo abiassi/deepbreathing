@@ -18,6 +18,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 
 | Date | Entry | Status |
 |------|-------|--------|
+| 2026-12-30 | [ES and DE visualizer snippet recovery](#2026-12-30-es-and-de-visualizer-snippet-recovery) | ⏳ Waiting |
 | 2026-12-30 | [EN Wave 2 timer, app and anxiety](#2026-12-30-en-wave-2-timer-app-and-anxiety) | ⏳ Waiting |
 | 2026-12-26 | [Panic guidance and localized booking facts](#2026-12-26-panic-guidance-and-localized-booking-facts) | 🔄 Implemented |
 | 2026-12-19 | [EN Wave 1 app searches and Hope Cartel reviews](#2026-12-19-en-wave-1-app-searches-and-hope-cartel-reviews) | 🔄 Implemented |
@@ -105,6 +106,25 @@ See also: [Key Learnings (Jan 2026)](#key-learnings-jan-2026) — synthesis of w
 ---
 
 ## Active Experiments
+
+### 2026-12-30: ES and DE visualizer snippet recovery
+
+**Waiting for release.** Keep this draft on hold until the 2027-01-29 locale verdict. No release date is set. Only the Spanish and German titles and meta descriptions change. Explaining how the animation sets the breathing rhythm and that the tool is free in the browser may recover clicks at comparable positions.
+
+**Baseline.** Final GSC Web totals for each exact URL, all countries and devices, Pacific dates in 2026. Each window has 25 observed days. Cells show clicks / impressions, CTR and average position.
+
+| Path | Nov 4–29 excluding Nov 9 | Dec 2–27 excluding Dec 7 |
+|---|---|---|
+| `/es/breathing-visualizer` | 37 / 161, 22.98%, 3.03 | 14 / 134, 10.45%, 4.49 |
+| `/de/breathing-visualizer` | 16 / 64, 25.00%, 4.63 | 5 / 61, 8.20%, 5.66 |
+
+Query/device breakdowns disclosed none of these clicks. Use page totals and avoid attributing clicks to individual queries or devices. Both positions worsened. These comparisons cannot establish why clicks fell or isolate a snippet effect.
+
+**Decision per page.** Let D be the actual production release date in Pacific time. Compare D+1 through D+28 with D−28 through D−1, excluding release day. Read at D+31 or when GSC data are final, whichever is later. Report the same four metrics. Require at least 100 impressions for ES and 45 for DE in each window.
+
+- **Success** requires more clicks than before release and a CTR gain of at least 4 percentage points for ES or 5 points for DE.
+- **Failure** requires fewer clicks and a CTR loss of at least 4 percentage points for ES or 5 points for DE. Review that locale for rollback.
+- **Inconclusive** takes precedence if volume falls below the floor, average position shifts by more than one place in either direction, a post-release crawl is unconfirmed or indexing, canonical or hreflang changes confound the comparison. All intermediate results are also inconclusive. Repeat once for D+29 through D+56 against the same pre-release window at D+59 or when final, whichever is later. Leave unresolved results inconclusive.
 
 ### 2026-12-30: EN Wave 2 timer, app and anxiety
 
