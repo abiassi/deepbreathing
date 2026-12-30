@@ -12,6 +12,7 @@ import type {
 } from "@/i18n/content/bespoke/timer-4-7-8/types";
 import type { NativeRouteRenderContext } from "@/i18n/render-context";
 import { resolveNativeInternalHref } from "@/i18n/route-manifest";
+import { renderInlineLinks } from "@/lib/render-inline-links";
 import { createOgImagePath } from "@/lib/seo/og-image";
 import { ResonanceClient as Resonance } from "@/components/resonance/resonance-client";
 
@@ -31,7 +32,9 @@ export function createTimerMetadataFromContent(
 
   return {
     metadataBase: new URL(siteUrl),
-    title: content["metadata.title"],
+    title: canonicalPath === sourceRoute
+      ? { absolute: content["metadata.title"] }
+      : content["metadata.title"],
     description: content["metadata.description"],
     alternates,
     openGraph: {
@@ -64,6 +67,7 @@ export function TimerPage({
 }) {
   const copy = (messageId: TimerMessageId) => content[messageId];
   const canonicalPath = renderContext?.canonicalPath ?? sourceRoute;
+  const isEnglish = canonicalPath === sourceRoute;
   const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
   const href = (path: string) => renderContext
     ? resolveNativeInternalHref(path, renderContext.locale, renderContext.linkMode)
@@ -103,7 +107,7 @@ export function TimerPage({
       url: siteUrl
     },
     datePublished: "2025-11-17",
-    dateModified: "2026-02-03",
+    dateModified: isEnglish ? "2026-12-30" : "2026-02-03",
     mainEntityOfPage: canonicalUrl
   };
 
@@ -112,7 +116,7 @@ export function TimerPage({
     "@type": "HowTo",
     name: copy("howTo.name"),
     description: copy("howTo.description"),
-    totalTime: "PT2M",
+    totalTime: isEnglish ? "PT1M" : "PT2M",
     step: [
       {
         "@type": "HowToStep",
@@ -153,7 +157,7 @@ export function TimerPage({
     ]
   };
 
-  const faqItems = Array.from({ length: 10 }, (_, index) => ({
+  const faqItems = Array.from({ length: isEnglish ? 4 : 10 }, (_, index) => ({
     question: copy(`faq.items.${index}.question` as TimerMessageId),
     answer: copy(`faq.items.${index}.answer` as TimerMessageId),
   }));
@@ -182,11 +186,19 @@ export function TimerPage({
           localizedRoutePaths={renderContext?.localizedRoutePaths}
           modeDisplayName={copy("breadcrumb.current")}
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex w-full flex-col px-4 pb-20 sm:inset-y-0 sm:left-0 sm:max-w-xl sm:justify-center sm:px-6 sm:py-20 lg:px-8">
-          <div className="pointer-events-auto space-y-4">
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-30 flex w-full flex-col px-4 pb-20 sm:inset-y-0 sm:left-0 sm:justify-center sm:px-6 sm:py-20 lg:px-8 ${
+          isEnglish
+            ? "sm:max-w-[min(36rem,50%_-_7rem)] max-sm:[@media(max-height:44rem)]:pb-4 [@media(max-height:35rem)]:relative"
+            : "sm:max-w-xl"
+        }`}>
+          <div className={`pointer-events-auto space-y-4 ${isEnglish ? "resonance-hero-fade transition-all duration-500" : ""}`}>
             <p className="text-xs uppercase tracking-[0.35em] text-primary">{copy("hero.eyebrow")}</p>
-            <h1 className="text-4xl font-semibold text-foreground sm:text-5xl">{copy("hero.title")}</h1>
-            <p className="max-w-xl text-lg text-muted-foreground">{copy("hero.intro")}</p>
+            <h1 className={`font-semibold text-foreground ${isEnglish ? "text-balance text-2xl sm:text-3xl lg:text-5xl" : "text-4xl sm:text-5xl"}`}>
+              {copy("hero.title")}
+            </h1>
+            <p className={`max-w-xl text-muted-foreground ${isEnglish ? "text-balance sm:text-lg" : "text-lg"}`}>
+              {copy("hero.intro")}
+            </p>
           </div>
         </div>
       </section>
@@ -229,11 +241,20 @@ export function TimerPage({
         </section>
 
         <section className="mt-12 space-y-6">
-          <div className="glow-card rounded-[32px] border border-border bg-card p-8">
+          <div id={isEnglish ? "how-to" : undefined} className="glow-card rounded-[32px] border border-border bg-card p-8">
             <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.whatIs.title")}</h2>
             <div className="mt-4 space-y-4 text-muted-foreground">
               <p>{copy("article.whatIs.paragraph1")}</p>
-              <p>{copy("article.whatIs.paragraph2")}</p>
+              {isEnglish && (
+                <ol className="list-decimal space-y-3 pl-5">
+                  {howToSchema.step.map((step) => (
+                    <li key={step.name}>
+                      <strong className="text-card-foreground">{step.name}.</strong> {step.text}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p>{isEnglish ? renderInlineLinks(copy("article.whatIs.paragraph2")) : copy("article.whatIs.paragraph2")}</p>
               <p>{copy("article.whatIs.paragraph3.beforeSleep")}{wordGap}<Link prefetch={false} href={href("/for/sleep")} className="text-primary hover:underline">{copy("article.whatIs.paragraph3.sleep")}</Link>{wordGap}{copy("article.whatIs.paragraph3.betweenLinks")}{wordGap}<Link prefetch={false} href={href("/for/anxiety")} className="text-primary hover:underline">{copy("article.whatIs.paragraph3.anxiety")}</Link>{copy("article.whatIs.paragraph3.afterAnxiety")}</p>
             </div>
           </div>
@@ -276,150 +297,122 @@ export function TimerPage({
                 </table>
               </div>
               <p className="mt-4">
-                <strong className="text-card-foreground">{copy("article.comparison.bottomLine.label")}</strong>{wordGap}{copy("article.comparison.bottomLine.beforeLink")}{wordGap}<Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.comparison.bottomLine.link")}</Link>.
+                <strong className="text-card-foreground">{copy("article.comparison.bottomLine.label")}</strong>{wordGap}
+                {isEnglish ? renderInlineLinks(copy("article.comparison.bottomLine.beforeLink")) : copy("article.comparison.bottomLine.beforeLink")}{wordGap}
+                <Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.comparison.bottomLine.link")}</Link>.
               </p>
             </div>
           </div>
 
-          <div className="glow-card rounded-[32px] border border-border bg-card p-8">
-            <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.benefits.title")}</h2>
-            <div className="mt-4 space-y-4 text-muted-foreground">
-              <p>{copy("article.benefits.intro")}</p>
-              <ul className="space-y-3">
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.benefits.sleep.label")}</strong>{wordGap}{copy("article.benefits.sleep.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.benefits.anxiety.label")}</strong>{wordGap}{copy("article.benefits.anxiety.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.benefits.bloodPressure.label")}</strong>{wordGap}{copy("article.benefits.bloodPressure.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.benefits.anger.label")}</strong>{wordGap}{copy("article.benefits.anger.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.benefits.energy.label")}</strong>{wordGap}{copy("article.benefits.energy.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.benefits.cravings.label")}</strong>{wordGap}{copy("article.benefits.cravings.body")}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+          {!isEnglish && (
+            <>
+              <div className="glow-card rounded-[32px] border border-border bg-card p-8">
+                <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.benefits.title")}</h2>
+                <div className="mt-4 space-y-4 text-muted-foreground">
+                  <p>{copy("article.benefits.intro")}</p>
+                  <ul className="space-y-3">
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.benefits.sleep.label")}</strong>{wordGap}{copy("article.benefits.sleep.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.benefits.anxiety.label")}</strong>{wordGap}{copy("article.benefits.anxiety.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.benefits.bloodPressure.label")}</strong>{wordGap}{copy("article.benefits.bloodPressure.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.benefits.anger.label")}</strong>{wordGap}{copy("article.benefits.anger.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.benefits.energy.label")}</strong>{wordGap}{copy("article.benefits.energy.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.benefits.cravings.label")}</strong>{wordGap}{copy("article.benefits.cravings.body")}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
 
-          <div className="glow-card rounded-[32px] border border-border bg-card p-8">
-            <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.mechanism.title")}</h2>
-            <div className="mt-4 space-y-4 text-muted-foreground">
-              <p>{copy("article.mechanism.paragraph1")}</p>
-              <p>{copy("article.mechanism.paragraph2")}</p>
-              <p>{copy("article.mechanism.paragraph3")}</p>
-              <p>{copy("article.mechanism.paragraph4")}</p>
-              <p>{copy("article.mechanism.paragraph5")}</p>
-            </div>
-          </div>
+              <div className="glow-card rounded-[32px] border border-border bg-card p-8">
+                <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.mechanism.title")}</h2>
+                <div className="mt-4 space-y-4 text-muted-foreground">
+                  <p>{copy("article.mechanism.paragraph1")}</p>
+                  <p>{copy("article.mechanism.paragraph2")}</p>
+                  <p>{copy("article.mechanism.paragraph3")}</p>
+                  <p>{copy("article.mechanism.paragraph4")}</p>
+                  <p>{copy("article.mechanism.paragraph5")}</p>
+                </div>
+              </div>
 
-          <div className="glow-card rounded-[32px] border border-border bg-card p-8">
-            <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.whenToUse.title")}</h2>
-            <div className="mt-4 space-y-4 text-muted-foreground">
-              <p>{copy("article.whenToUse.intro")}</p>
-              <ul className="space-y-3">
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.bed.label")}</strong>{wordGap}{copy("article.whenToUse.bed.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.panic.label")}</strong>{wordGap}{copy("article.whenToUse.panic.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.stress.label")}</strong>{wordGap}{copy("article.whenToUse.stress.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.events.label")}</strong>{wordGap}{copy("article.whenToUse.events.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.night.label")}</strong>{wordGap}{copy("article.whenToUse.night.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.anger.label")}</strong>{wordGap}{copy("article.whenToUse.anger.body")}</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-primary">•</span>
-                  <span>
-                    <strong className="text-card-foreground">{copy("article.whenToUse.cravings.label")}</strong>{wordGap}{copy("article.whenToUse.cravings.body")}</span>
-                </li>
-              </ul>
-              <p className="mt-4">
-                <strong className="text-card-foreground">{copy("article.whenToUse.note.label")}</strong>{wordGap}{copy("article.whenToUse.note.beforeCoherent")}{wordGap}<Link prefetch={false} href={href("/breathe/coherent")} className="text-primary hover:underline">{copy("article.whenToUse.note.coherent")}</Link>{wordGap}{copy("article.whenToUse.note.betweenLinks")}{wordGap}<Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.whenToUse.note.sigh")}</Link>{wordGap}{copy("article.whenToUse.note.afterSigh")}</p>
-            </div>
-          </div>
+              <div className="glow-card rounded-[32px] border border-border bg-card p-8">
+                <h2 className="text-2xl font-semibold text-card-foreground">{copy("article.whenToUse.title")}</h2>
+                <div className="mt-4 space-y-4 text-muted-foreground">
+                  <p>{copy("article.whenToUse.intro")}</p>
+                  <ul className="space-y-3">
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.bed.label")}</strong>{wordGap}{copy("article.whenToUse.bed.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.panic.label")}</strong>{wordGap}{copy("article.whenToUse.panic.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.stress.label")}</strong>{wordGap}{copy("article.whenToUse.stress.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.events.label")}</strong>{wordGap}{copy("article.whenToUse.events.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.night.label")}</strong>{wordGap}{copy("article.whenToUse.night.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.anger.label")}</strong>{wordGap}{copy("article.whenToUse.anger.body")}</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      <span>
+                        <strong className="text-card-foreground">{copy("article.whenToUse.cravings.label")}</strong>{wordGap}{copy("article.whenToUse.cravings.body")}</span>
+                    </li>
+                  </ul>
+                  <p className="mt-4">
+                    <strong className="text-card-foreground">{copy("article.whenToUse.note.label")}</strong>{wordGap}{copy("article.whenToUse.note.beforeCoherent")}{wordGap}<Link prefetch={false} href={href("/breathe/coherent")} className="text-primary hover:underline">{copy("article.whenToUse.note.coherent")}</Link>{wordGap}{copy("article.whenToUse.note.betweenLinks")}{wordGap}<Link prefetch={false} href={href("/breathe/physiological-sigh")} className="text-primary hover:underline">{copy("article.whenToUse.note.sigh")}</Link>{wordGap}{copy("article.whenToUse.note.afterSigh")}</p>
+                </div>
+              </div>
+            </>
+          )}
 
           <div className="glow-card rounded-[32px] border border-border bg-card p-8">
             <h2 className="text-2xl font-semibold text-card-foreground">{copy("faq.title")}</h2>
             <div className="mt-6 space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.0.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.0.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.1.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.1.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.2.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.2.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.3.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.3.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.4.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.4.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.5.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.5.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.6.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.6.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.7.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.7.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.8.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.8.answer")}</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-card-foreground">{copy("faq.items.9.question")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{copy("faq.items.9.answer")}</p>
-              </div>
+              {faqItems.map(({ question, answer }) => (
+                <div key={question}>
+                  <h3 className="text-lg font-semibold text-card-foreground">{question}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{answer}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
