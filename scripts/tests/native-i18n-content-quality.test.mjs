@@ -75,7 +75,7 @@ test("Japanese localized runtime footer labels do not fall back to About", async
 
 test("confirmed migration defects stay corrected in generated bundles", async () => {
   const checks = [
-    ["src/i18n/content/bespoke/breathing-visualizer/messages/es-es.json", "metadata.title", "Visualizador de respiración guiada online gratis (2026): 10 técnicas, sin descargas"],
+    ["src/i18n/content/bespoke/breathing-visualizer/messages/es-es.json", "metadata.title", "Visualizador de respiración guiada gratis y online"],
     ["src/i18n/content/bespoke/breathing-visualizer/messages/pt-br.json", "howItWorks.title", "Como funciona"],
     ["src/i18n/content/use-cases/routes/pt-br/pranayama.json", "meta.title", "Pranayama: guia completo da respiração iogue (2026)"],
     ["src/i18n/content/use-cases/routes/pt-br/public-speaking.json", "meta.title", "Exercícios de respiração para falar em público: elimine o medo de palco em 60 segundos"],

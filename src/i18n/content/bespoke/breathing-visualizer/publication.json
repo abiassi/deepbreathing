@@ -3,7 +3,7 @@
   "locales": {
     "de-de": {
       "contentPath": "messages/de-de.json",
-      "contentSha256": "326b8b8e2ebafc086887c1217482108a07f3a3c079ae33312b151de26617bf77",
+      "contentSha256": "8246402fd59a4fcd2742810f6c4451aa68cca5c01105c56506b9521d7b08a4ad",
       "publishable": true,
       "resolvedRouteClientMessages": 12,
       "resolvedServerMessages": 112,
@@ -12,7 +12,7 @@
     },
     "es-es": {
       "contentPath": "messages/es-es.json",
-      "contentSha256": "39060737aca0dec7aa123f863508af917e84ac15fd3a67b19cbd4fd7ab3cb4df",
+      "contentSha256": "d3ba3727aaab78bc976ba8c5eaa1ea0dc28320c67e2d6a6169b85b899c076096",
       "publishable": true,
       "resolvedRouteClientMessages": 12,
       "resolvedServerMessages": 112,
