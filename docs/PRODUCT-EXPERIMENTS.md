@@ -160,6 +160,8 @@ See also: [docs/FUNNEL-DASHBOARD.md](FUNNEL-DASHBOARD.md) for the current state,
 
 **Not measured:** frame rate and battery use on a physical phone.
 
+**2026-12-30 web resize fix (inside measurement window)** — Resizing the viewport could leave empty strips or crowd particles around the old orb position. The field now follows the new canvas bounds and density while keeping the breath in progress.
+
 **2026-12-22 note (inside measurement window):** Performance optimization branch (`perf/particles-120hz`) lands inside this experiment's measurement window with zero visual or motion changes (pre-allocated phase-transition buffers and precomputed per-mote invariants in `particle-sim.ts`, cached dark-mode color lifting in web and mobile `ParticleBackground.tsx`, and imperative `Visualizer` frame updates to remove per-frame React re-renders and layout-triggering progress-dot positioning). Keep this in mind if mobile session completion or abandonment shifts mid-window.
 
 **Pre-committed criteria (14 full days post-deploy, after 2 days of GA4 maturation):**
