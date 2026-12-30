@@ -131,8 +131,11 @@ function createNoise(): (x: number, y: number, z: number) => number {
  * Motes the breath draws in and pushes out. Every mote stays for the whole session,
  * so any one can be followed from the first breath to the last.
  */
-export function createBreathSim(width: number, height: number): BreathSim {
-  const count = Math.round(1.5 * clamp((width * height) / 400, 950, 2600));
+export function createBreathSim(width: number, height: number, { resizable = false } = {}): BreathSim {
+  const maxCount = 3900;
+  const countFor = (w: number, h: number) => Math.round(clamp(1.5 * (w * h / 400), 1425, maxCount));
+  // Reserve the web field's maximum once so a resize never replaces live motion buffers.
+  let count = resizable ? maxCount : countFor(width, height);
   const noise = createNoise();
   const x = new Float32Array(count), y = new Float32Array(count);
   const vx = new Float32Array(count), vy = new Float32Array(count);
@@ -193,7 +196,11 @@ export function createBreathSim(width: number, height: number): BreathSim {
     marginScale[i] = 0.8 + 0.4 * lot[i];
   }
 
+  count = countFor(width, height);
   let started = false;
+  let hasBreathed = false;
+  let centerY = 0;
+  let scatterWidth = width, scatterHeight = height;
   let time = Math.random() * 100;
   let sway = Math.random() * 20;
   let lastPhase = BreathingPhase.Idle;
@@ -579,19 +586,43 @@ export function createBreathSim(width: number, height: number): BreathSim {
 
   const advance = (params: Omit<BreathSimFrame, 'color'>) => {
     const surface = params.radius / 1.08 * (0.6 + 0.4 * clamp(params.volume, 0, 1));
-    if (!started) {
-      for (let i = 0; i < count; i++) {
-        scatter(i, params.width, params.height, params.centerX, params.centerY, params.radius * 0.7);
+    const { width: w, height: h, centerY: cy } = params;
+    if (!started || (resizable && (width !== w || height !== h || centerY !== cy))) {
+      const previousCount = started ? count : 0;
+      if (resizable) count = countFor(w, h);
+      // A large change stretches the initial empty circle into an ellipse. Only
+      // re-scatter before the first breath, and ignore small browser bar changes.
+      const scatterAll = !started || (!hasBreathed &&
+        (Math.abs(w / scatterWidth - 1) > 0.15 || Math.abs(h / scatterHeight - 1) > 0.15));
+      if (scatterAll) {
+        scatterWidth = w;
+        scatterHeight = h;
       }
+      const retained = scatterAll ? 0 : Math.min(previousCount, count);
+      // Anchor both edges and the off-centre orb. Homes are already normalized.
+      for (let i = 0; i < retained; i++) {
+        x[i] *= w / width;
+        y[i] = y[i] < centerY
+          ? y[i] * cy / Math.max(1, centerY)
+          : cy + (y[i] - centerY) * (h - cy) / Math.max(1, height - centerY);
+      }
+      for (let i = retained; i < count; i++) {
+        scatter(i, w, h, params.centerX, cy, params.radius * 0.7);
+        vx[i] = vy[i] = 0;
+      }
+      width = w;
+      height = h;
+      centerY = cy;
       started = true;
     }
+    if (params.phase !== BreathingPhase.Idle) hasBreathed = true;
     if (!params.reducedMotion) step(params, surface, BREATH_RECIPES[params.mode]);
     // The breath brightens or dims the whole field together, never single motes.
     return OPACITY * (params.reducedMotion ? 0.95 : 1 + 0.1 * sip - 0.12 * rest);
   };
 
   return {
-    motes: { count, x, y, radius: dotRadius },
+    motes: { get count() { return count; }, x, y, radius: dotRadius },
     advance,
     frame(ctx, params) {
       ctx.globalAlpha = advance(params);

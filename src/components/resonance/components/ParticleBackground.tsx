@@ -318,7 +318,7 @@ const ParticleBackground: React.FC<ParticleProps> = React.memo(({
 
       const activeMode = modeRef.current;
       if (activeMode !== undefined) {
-        simRef.current ??= createBreathSim(displayWidth, displayHeight);
+        simRef.current ??= createBreathSim(displayWidth, displayHeight, { resizable: true });
         simRef.current.frame(ctx, {
           color: cachedBreathColor,
           width: displayWidth,
