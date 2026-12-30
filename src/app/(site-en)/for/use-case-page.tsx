@@ -83,7 +83,9 @@ export function createUseCaseMetadataFromContent(
 
   return {
     metadataBase: new URL(baseUrl),
-    title: pageContent.meta.title,
+    title: canonicalPath === "/for/anxiety"
+      ? { absolute: pageContent.meta.title }
+      : pageContent.meta.title,
     description: pageContent.meta.description,
     keywords: pageContent.keywords,
     alternates,
@@ -126,6 +128,8 @@ interface UseCasePageProps {
   content?: UseCasePageContent;
   canonicalPath?: string;
   renderContext?: NativeRouteRenderContext;
+  messageOverrides?: NativeRouteRenderContext["serverMessages"];
+  heroOverlayClassName?: string;
 }
 
 export function UseCasePage({
@@ -133,6 +137,8 @@ export function UseCasePage({
   content,
   canonicalPath,
   renderContext,
+  messageOverrides,
+  heroOverlayClassName = "absolute inset-y-0 left-0 z-30 flex w-full max-w-xl flex-col justify-end sm:justify-center px-6 py-20 pointer-events-none",
 }: UseCasePageProps) {
   const page = content ?? useCasePageMap[slug];
   if (!page) {
@@ -141,7 +147,7 @@ export function UseCasePage({
 
   const routeSlug = page.slug;
   const chrome = (messageId: `chrome.${string}`, fallback: string) =>
-    renderContext?.serverMessages?.[messageId] ?? fallback;
+    messageOverrides?.[messageId] ?? renderContext?.serverMessages?.[messageId] ?? fallback;
   const localizeInternalPath = (path: string) =>
     renderContext
       ? resolveNativeInternalHref(
@@ -351,7 +357,7 @@ export function UseCasePage({
           forcedTheme={isHolidayPage ? "dark" : undefined}
           backgroundVariant={isHolidayPage ? "winter-blue" : "default"}
         />
-        <div className="absolute inset-y-0 left-0 z-30 flex w-full max-w-xl flex-col justify-end sm:justify-center px-6 py-20 pointer-events-none">
+        <div className={heroOverlayClassName}>
           <div className="pointer-events-auto">{heroHeader}</div>
         </div>
       </section>
