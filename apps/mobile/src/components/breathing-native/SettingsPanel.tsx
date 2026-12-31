@@ -12,9 +12,14 @@ import { BreathCalibrator } from './BreathCalibrator';
 import { HealthSetting } from './HealthSetting';
 import { Icon } from './Icon';
 import { PaceSlider } from './PaceSlider';
-import { PanelButton } from './PanelButton';
+import { PanelButton, panelButtonWidth } from './PanelButton';
 import { ReminderButton } from './ReminderButton';
 import { tokens } from './theme';
+
+const STUDIO_CHOICES = [
+  { value: 'melodic', label: 'Melodic' },
+  { value: 'ambient', label: 'Drone' },
+] as const;
 
 interface Props {
   theme: MobileTheme;
@@ -89,6 +94,8 @@ export function SettingsPanel({
   const wave = wimHof ? t('ui.beta_waves', { n: 15 }) : relax ? t('ui.delta_waves', { n: 2 }) : t('ui.alpha_waves');
   const waveUse = t(wimHof ? 'ui.alertness' : relax ? 'ui.deep_sleep' : 'ui.flow_state');
   const small = font(0.75, 1);
+  // Shared by both choices, so they sit in equal columns or stack together.
+  const studioWidth = panelButtonWidth(STUDIO_CHOICES.map(({ label }) => label), scale);
   const speedText = (value: number) => formatDecimal(value);
 
   return (
@@ -133,8 +140,8 @@ export function SettingsPanel({
               <View style={{ gap: rem(0.5) }}>
                 <Text allowFontScaling={false} style={heading}>Studio</Text>
                 <View style={[styles.wrap, { gap: rem(0.5) }]}>
-                  {(['melodic', 'ambient'] as const).map(value => (
-                    <PanelButton key={value} theme={theme} scale={scale} label={value === 'ambient' ? 'Drone' : 'Melodic'}
+                  {STUDIO_CHOICES.map(({ value, label }) => (
+                    <PanelButton key={value} theme={theme} scale={scale} label={label} minWidth={studioWidth}
                       filled={soundscape === value} selected={soundscape === value} onPress={() => onSoundscapeChange(value)} />
                   ))}
                 </View>
