@@ -22,10 +22,13 @@ const LABEL_REM = 0.875;
 const PADDING_REM = 0.75;
 const BORDER = 1;
 
-/** Width at which every one of these labels, without an icon, stays on one line. */
+/**
+ * Width at which every one of these labels, without an icon, stays on one line.
+ * Measured in bold, because iOS Bold Text draws the medium label that heavy.
+ */
 export function panelButtonWidth(labels: string[], scale: number) {
   const rem = 16 * scale;
-  const widest = Math.max(...labels.map((label) => textWidth(label, LABEL_REM * rem, 'medium')));
+  const widest = Math.max(...labels.map((label) => textWidth(label, LABEL_REM * rem, 'bold')));
   // One spare point, because layout rounds to whole pixels.
   return Math.ceil(widest) + 1 + 2 * (PADDING_REM * rem + BORDER);
 }
