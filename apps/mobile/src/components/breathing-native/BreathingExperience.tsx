@@ -59,6 +59,8 @@ interface Session {
 
 /** The stretch between a start, or a resume, and the next stop. */
 interface Run {
+  /** Tells this run from the ones before and after it, whatever the clock says. */
+  id: number;
   steps: BreathStep[];
   timeline: CanvasTimeline;
   /** Current step, or -1 while resting out the end of a session. */
@@ -69,11 +71,11 @@ interface Run {
 }
 
 interface Activity {
+  /** Chosen session length in seconds. Fixed while a run is under way. */
+  duration: number | null;
   session: Session | null;
   run: Run | null;
 }
-
-const IDLE: Activity = { session: null, run: null };
 
 // The launch plays once per app start, so a remount for a new account joins it in progress.
 let launchedAt: number | null = null;
@@ -98,9 +100,9 @@ function useSecondsSince(startMs: number | null, key: string) {
  * Native events and touches can arrive together, before React renders the first one's result.
  * Handlers read `latest()`, so the second sees what the first did.
  */
-function useActivity() {
-  const [rendered, setRendered] = useState(IDLE);
-  const live = useRef(IDLE);
+function useActivity(initialDuration: number | null) {
+  const [rendered, setRendered] = useState<Activity>({ duration: initialDuration, session: null, run: null });
+  const live = useRef(rendered);
   const latest = useCallback(() => live.current, []);
   const updateActivity = useCallback((next: Partial<Activity>) => {
     live.current = { ...live.current, ...next };
@@ -126,14 +128,13 @@ export default function BreathingExperience({
   const [restored] = useState(() => restoreExperience(initialPersistedSnapshot, initialMode));
   const [mode, setMode] = useState(restored.mode);
   const [speed, setSpeed] = useState(restored.speed);
-  const [duration, setDuration] = useState(initialDuration ?? restored.duration);
   const [presets, setPresets] = useState(restored.presets);
   const [soundscape, setSoundscape] = useState(restored.soundscape ?? 'melodic');
   const [muted, setMuted] = useState(restored.muted);
   const [themeOverride, setThemeOverride] = useState(restored.themeOverride);
   const [stats, setStats] = useState(restored.stats);
 
-  const { session, run, latest, updateActivity } = useActivity();
+  const { duration, session, run, latest, updateActivity } = useActivity(initialDuration ?? restored.duration);
   const [restLabel, setRestLabel] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [paceBarVisible, setPaceBarVisible] = useState(false);
@@ -163,7 +164,7 @@ export default function BreathingExperience({
   const heldSeconds = useSecondsSince(
     run && protocol?.kind === 'retention' ? run.startMs : null,
     // Unlike startMs, this stays put when a pace change reschedules the hold.
-    `${run?.clockStartMs}:${run?.index}`,
+    `${run?.id}:${run?.index}`,
   );
   const allPresets = { ...presets, [mode]: { speed, duration } };
 
@@ -208,17 +209,19 @@ export default function BreathingExperience({
     settleLaunch();
     revealPaceBar();
     const now = Date.now();
-    const resumed = latest().session;
+    const { duration, session: resumed } = latest();
     const clockStartMs = now - (resumed?.elapsedMs ?? 0);
     const deadlineMs = duration === null ? null : clockStartMs + duration * 1000;
     const rests = resumed !== null && deadlineMs !== null
       && startsQuietly(BREATHING_PATTERNS[mode], speed, deadlineMs - now);
     const steps = breathSteps(mode, speed);
+    const timeline = scheduleBreath(mode, steps, { startMs: now, deadlineMs, quiet: rests });
     updateActivity({
       session: resumed ?? { id: randomUUID(), elapsedMs: 0, committed: 0, intervals: [] },
       run: {
+        id: timeline.id,
         steps,
-        timeline: scheduleBreath(mode, steps, { startMs: now, deadlineMs, quiet: rests }),
+        timeline,
         index: rests ? -1 : 0,
         startMs: now,
         clockStartMs,
@@ -233,7 +236,7 @@ export default function BreathingExperience({
 
   /** Credits new practice time and reports the end. A pause keeps the session, anything else clears it. */
   const endSession = (reason: SessionEndReason, elapsedMs: number) => {
-    const { session, run } = latest();
+    const { duration, session, run } = latest();
     if (!session) return;
     if (duration !== null && elapsedMs >= duration * 1000) {
       elapsedMs = duration * 1000;
@@ -305,7 +308,7 @@ export default function BreathingExperience({
   };
 
   const endHold = () => {
-    const { run: current } = latest();
+    const { duration, run: current } = latest();
     // Only the hold this button was shown for can end here, and only once.
     if (!current || current.index !== run?.index) return;
     const now = Date.now();
@@ -318,7 +321,7 @@ export default function BreathingExperience({
   };
 
   const changeSpeed = (next: number) => {
-    const { run } = latest();
+    const { duration, run } = latest();
     const step = run?.steps[run.index];
     setSpeed(next);
     if (run && step) {
@@ -339,10 +342,12 @@ export default function BreathingExperience({
   };
 
   const changeDuration = (next: number) => {
+    const { duration, run } = latest();
+    // A press that got in first has already started a session of the length shown.
+    if (run) return;
     settleLaunch();
     // A new length restarts the clock of a paused session, whose time is already credited.
-    if (next !== duration) updateActivity({ session: null });
-    setDuration(next);
+    if (next !== duration) updateActivity({ duration: next, session: null });
   };
 
   const switchMode = useEffectEvent((next: ModeName) => {
@@ -356,7 +361,7 @@ export default function BreathingExperience({
     const preset = allPresets[next];
     if (preset) {
       setSpeed(preset.speed);
-      setDuration(preset.duration);
+      updateActivity({ duration: preset.duration });
     }
   });
   const shownMode = useRef(initialMode);
@@ -373,7 +378,7 @@ export default function BreathingExperience({
     setPresets(allPresets);
     setMode(setup.mode);
     setSpeed(setup.speed);
-    setDuration(setup.duration);
+    updateActivity({ duration: setup.duration });
     setSoundscape(setup.soundscape);
     setMuted(setup.muted);
     setRestLabel('');

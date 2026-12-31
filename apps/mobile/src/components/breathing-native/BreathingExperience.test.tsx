@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BreathingPhase, ModeName } from '@resonance/domain';
 
+import { RESONANCE_STORAGE_KEYS } from '../../breathing/resonance-mirror';
 import type { BreathingCanvasProps, CanvasTimeline } from '../../../modules/breathing-canvas';
 import BreathingExperience from './BreathingExperience';
 
@@ -11,6 +12,7 @@ const screen = vi.hoisted(() => ({
   canvas: null as unknown as BreathingCanvasProps,
   label: '',
   endHold: null as (() => void) | null,
+  chips: {} as Record<string, () => void>,
   pace: null as { value: number; onChange: (value: number) => void } | null,
 }));
 
@@ -24,7 +26,9 @@ vi.mock('react-native', () => ({
     return children;
   },
   Pressable: function Pressable({ children, onPress }: { children: ReactElement<{ children: unknown }>; onPress: () => void }) {
-    const endsHold = children.props.children === 'ui.end_hold_recovery';
+    const text = String(children.props.children);
+    useLayoutEffect(() => { screen.chips[text] = onPress; }, [text, onPress]);
+    const endsHold = text === 'ui.end_hold_recovery';
     useLayoutEffect(() => {
       if (!endsHold) return;
       screen.endHold = onPress;
@@ -46,7 +50,10 @@ vi.mock('../../../modules/breathing-canvas', () => ({
 }));
 vi.mock('../../breathing/practice', () => ({ practice: null }));
 vi.mock('../../i18n/useMobileLocale', () => ({
-  useMobileLocale: () => ({ bcp47: 'en-US', locale: 'en-us', tShell: (key: string) => key, tRuntime: (key: string) => key }),
+  useMobileLocale: () => ({
+    bcp47: 'en-US', locale: 'en-us', tShell: (key: string) => key,
+    tRuntime: (key: string, vars?: { n?: number }) => (vars?.n ? `${key} ${vars.n}` : key),
+  }),
 }));
 vi.mock('./Icon', () => ({ Icon: () => null }));
 vi.mock('./SettingsPanel', () => ({ SettingsPanel: () => null }));
@@ -120,7 +127,7 @@ describe('native breathing session when two inputs land in one React update', ()
     for (const deliver of order === 'native first' ? [native, input] : [input, native]) deliver();
   });
 
-  const open = (mode: ModeName, duration: number | null) => {
+  const open = (mode: ModeName, duration: number | null, begin = true) => {
     act(() => root.render(
       <Profiler id="commits" onRender={() => commits.push({ label: screen.label, canEndHold: screen.endHold !== null })}>
         <BreathingExperience
@@ -131,7 +138,7 @@ describe('native breathing session when two inputs land in one React update', ()
         />
       </Profiler>,
     ));
-    act(pressOrb);
+    if (begin) act(pressOrb);
   };
 
   beforeEach(() => {
@@ -150,6 +157,7 @@ describe('native breathing session when two inputs land in one React update', ()
     } as unknown as HTMLElement);
     nextEvent = nativeClock();
     commits = [];
+    screen.chips = {};
   });
 
   afterEach(() => {
@@ -199,6 +207,66 @@ describe('native breathing session when two inputs land in one React update', ()
       settle(12_000);
       expect(cues()).toEqual([BreathingPhase.Inhale, BreathingPhase.HoldIn, BreathingPhase.Exhale]);
     });
+  });
+
+  describe.each(['press first', 'chip first'])('%s', (order) => {
+    const pressWithChip = () => {
+      const chip = screen.chips['ui.duration_sec 30'];
+      act(() => { for (const input of order === 'press first' ? [pressOrb, chip] : [chip, pressOrb]) input(); });
+    };
+    const expectOneEnd = (seconds: number, totalSeconds: number) => {
+      expect(calls('breathing_session_end').filter(({ reason }) => reason === 'completed'))
+        .toEqual([{ mode: ModeName.Coherent, reason: 'completed', seconds_elapsed: seconds }]);
+      expect(onSessionComplete).toHaveBeenCalledExactlyOnceWith(seconds, expect.objectContaining({ sessionsCompleted: 1 }));
+      const saved = calls('persist').filter(({ key }) => key === RESONANCE_STORAGE_KEYS.STATS).at(-1)!;
+      expect(JSON.parse(saved.value as string)).toMatchObject({ totalSeconds, sessionsCompleted: 1 });
+      expect(screen.canvas.timeline).toBeNull();
+    };
+
+    it('starts one session with one length when a duration chip meets the orb press', () => {
+      const seconds = order === 'press first' ? 60 : 30;
+      open(ModeName.Coherent, 60, false);
+      pressWithChip();
+
+      expect(calls('breathing_session_start')).toEqual([{ mode: ModeName.Coherent, duration: seconds }]);
+      expect(timeline().deadlineMs).toBe(T0 + seconds * 1000);
+      expect(screen.canvas.progress).toEqual({ value: 0, startMs: T0, durationMs: seconds * 1000 });
+
+      settle(seconds * 1000 - 1);
+      expect(onSessionComplete).not.toHaveBeenCalled();
+      settle(seconds * 1000);
+      expectOneEnd(seconds, seconds);
+    });
+
+    it('credits all the practiced time when a duration chip meets a resume', () => {
+      open(ModeName.Coherent, 60);
+      settle(20_000);
+      act(pressOrb);
+      settle(25_000);
+      pressWithChip();
+
+      // The press resumes the last 40 s. The chip restarts the clock at its own length.
+      const [startMs, seconds] = order === 'press first' ? [T0 + 5000, 60] : [T0 + 25_000, 30];
+      expect(screen.canvas.progress).toMatchObject({ startMs, durationMs: seconds * 1000 });
+      expect(timeline().deadlineMs).toBe(startMs + seconds * 1000);
+      settle(startMs - T0 + seconds * 1000);
+      expectOneEnd(seconds, order === 'press first' ? 60 : 50);
+    });
+  });
+
+  it('starts the next hold from zero after a pause and resume within one millisecond', () => {
+    open(ModeName.WimHof, null);
+    settle(90_000);
+    settle(100_000);
+    expect(screen.label).toBe('0:10');
+    act(pressOrb); // The first press in a hold only brings the pace bar back.
+    act(pressOrb);
+    act(pressOrb);
+    settle(189_999);
+    commits = [];
+    settle(190_000);
+    expect(commits.length).toBeGreaterThan(0);
+    expect(commits.every(({ label, canEndHold }) => label === '0:00' && !canEndHold)).toBe(true);
   });
 
   it('starts every retention hold from zero without the recovery action', () => {
