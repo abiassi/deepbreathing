@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { cubicBezier } from 'react-native-reanimated';
 import { randomUUID } from 'expo-crypto';
@@ -59,6 +59,8 @@ interface Session {
 
 /** The stretch between a start, or a resume, and the next stop. */
 interface Run {
+  /** Tells this run from the ones before and after it, whatever the clock says. */
+  id: number;
   steps: BreathStep[];
   timeline: CanvasTimeline;
   /** Current step, or -1 while resting out the end of a session. */
@@ -68,19 +70,45 @@ interface Run {
   opening: boolean;
 }
 
+interface Activity {
+  /** Chosen session length in seconds. Fixed while a run is under way. */
+  duration: number | null;
+  session: Session | null;
+  run: Run | null;
+}
+
 // The launch plays once per app start, so a remount for a new account joins it in progress.
 let launchedAt: number | null = null;
 
-function useSecondsSince(startMs: number | null) {
-  const [seconds, setSeconds] = useState(0);
+/** Whole seconds since `startMs`. A new `key` reads zero at once, never the previous count. */
+function useSecondsSince(startMs: number | null, key: string) {
+  const [counted, setCounted] = useState({ key, seconds: 0 });
   useEffect(() => {
     if (startMs === null) return;
-    const update = () => setSeconds(Math.max(0, Math.floor((Date.now() - startMs) / 1000)));
+    const update = () => {
+      const seconds = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      setCounted((last) => (last.key === key && last.seconds === seconds ? last : { key, seconds }));
+    };
     update();
     const timer = setInterval(update, 250);
     return () => clearInterval(timer);
-  }, [startMs]);
-  return startMs === null ? 0 : seconds;
+  }, [startMs, key]);
+  return startMs !== null && counted.key === key ? counted.seconds : 0;
+}
+
+/**
+ * Native events and touches can arrive together, before React renders the first one's result.
+ * Handlers read `latest()`, so the second sees what the first did.
+ */
+function useActivity(initialDuration: number | null) {
+  const [rendered, setRendered] = useState<Activity>({ duration: initialDuration, session: null, run: null });
+  const live = useRef(rendered);
+  const latest = useCallback(() => live.current, []);
+  const updateActivity = useCallback((next: Partial<Activity>) => {
+    live.current = { ...live.current, ...next };
+    setRendered(live.current);
+  }, []);
+  return { ...rendered, latest, updateActivity };
 }
 
 /** Same contract as the DOM experience, drawn by the native canvas instead of a web view. */
@@ -100,15 +128,13 @@ export default function BreathingExperience({
   const [restored] = useState(() => restoreExperience(initialPersistedSnapshot, initialMode));
   const [mode, setMode] = useState(restored.mode);
   const [speed, setSpeed] = useState(restored.speed);
-  const [duration, setDuration] = useState(initialDuration ?? restored.duration);
   const [presets, setPresets] = useState(restored.presets);
   const [soundscape, setSoundscape] = useState(restored.soundscape ?? 'melodic');
   const [muted, setMuted] = useState(restored.muted);
   const [themeOverride, setThemeOverride] = useState(restored.themeOverride);
   const [stats, setStats] = useState(restored.stats);
 
-  const [session, setSession] = useState<Session | null>(null);
-  const [run, setRun] = useState<Run | null>(null);
+  const { duration, session, run, latest, updateActivity } = useActivity(initialDuration ?? restored.duration);
   const [restLabel, setRestLabel] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [paceBarVisible, setPaceBarVisible] = useState(false);
@@ -135,7 +161,11 @@ export default function BreathingExperience({
   const step = run && run.index >= 0 ? run.steps[run.index] : null;
   const phase = step?.phase ?? BreathingPhase.Idle;
   const protocol = step?.protocol;
-  const heldSeconds = useSecondsSince(run && protocol?.kind === 'retention' ? run.startMs : null);
+  const heldSeconds = useSecondsSince(
+    run && protocol?.kind === 'retention' ? run.startMs : null,
+    // Unlike startMs, this stays put when a pace change reschedules the hold.
+    `${run?.id}:${run?.index}`,
+  );
   const allPresets = { ...presets, [mode]: { speed, duration } };
 
   // --- Words in the orb ---
@@ -179,22 +209,26 @@ export default function BreathingExperience({
     settleLaunch();
     revealPaceBar();
     const now = Date.now();
-    const resumed = session;
+    const { duration, session: resumed } = latest();
     const clockStartMs = now - (resumed?.elapsedMs ?? 0);
     const deadlineMs = duration === null ? null : clockStartMs + duration * 1000;
     const rests = resumed !== null && deadlineMs !== null
       && startsQuietly(BREATHING_PATTERNS[mode], speed, deadlineMs - now);
     const steps = breathSteps(mode, speed);
-    setRun({
-      steps,
-      timeline: scheduleBreath(mode, steps, { startMs: now, deadlineMs, quiet: rests }),
-      index: rests ? -1 : 0,
-      startMs: now,
-      clockStartMs,
-      opening: true,
+    const timeline = scheduleBreath(mode, steps, { startMs: now, deadlineMs, quiet: rests });
+    updateActivity({
+      session: resumed ?? { id: randomUUID(), elapsedMs: 0, committed: 0, intervals: [] },
+      run: {
+        id: timeline.id,
+        steps,
+        timeline,
+        index: rests ? -1 : 0,
+        startMs: now,
+        clockStartMs,
+        opening: true,
+      },
     });
     if (!resumed) {
-      setSession({ id: randomUUID(), elapsedMs: 0, committed: 0, intervals: [] });
       void onEvent?.('breathing_session_start', { mode, duration: duration ?? 0 });
     }
     if (!rests) cue(BreathingPhase.Inhale);
@@ -202,6 +236,7 @@ export default function BreathingExperience({
 
   /** Credits new practice time and reports the end. A pause keeps the session, anything else clears it. */
   const endSession = (reason: SessionEndReason, elapsedMs: number) => {
+    const { duration, session, run } = latest();
     if (!session) return;
     if (duration !== null && elapsedMs >= duration * 1000) {
       elapsedMs = duration * 1000;
@@ -225,29 +260,36 @@ export default function BreathingExperience({
       }
     }
     void onEvent?.('breathing_session_end', { mode, reason, seconds_elapsed: seconds });
-    setSession(reason === 'paused' ? { ...session, intervals, elapsedMs, committed: Math.max(seconds, session.committed) } : null);
+    updateActivity({
+      session: reason === 'paused' ? { ...session, intervals, elapsedMs, committed: Math.max(seconds, session.committed) } : null,
+    });
   };
 
   const stopRun = (nextLabel: string) => {
     clearTimeout(paceBarTimer.current);
     setPaceBarVisible(false);
     setRestLabel(nextLabel);
-    setRun(null);
+    updateActivity({ run: null });
   };
 
   const pressOrb = () => {
-    if (!run) return start();
+    const { run: current } = latest();
+    // The press was meant for the orb on screen. If that run just ended or began, it has nothing left to do.
+    if ((run === null) !== (current === null)) return;
+    if (!current) return start();
+    const livePhase = current.steps[current.index]?.phase;
     // With the pace bar tucked away, the first tap in a hold brings it back instead of pausing.
-    if (!paceBarVisible && (phase === BreathingPhase.HoldIn || phase === BreathingPhase.HoldOut)) {
+    if (!paceBarVisible && (livePhase === BreathingPhase.HoldIn || livePhase === BreathingPhase.HoldOut)) {
       revealPauseHint();
       return revealPaceBar();
     }
-    endSession('paused', Date.now() - run.clockStartMs);
+    endSession('paused', Date.now() - current.clockStartMs);
     // The words fade out as they are. Swapping them here would flash a new one on the way.
     stopRun(label);
   };
 
   const finish = () => {
+    const { run } = latest();
     if (!run?.timeline.deadlineMs) return;
     // Credit up to the deadline, not up to now. A locked phone only reports it once it wakes.
     endSession('completed', run.timeline.deadlineMs - run.clockStartMs);
@@ -255,8 +297,9 @@ export default function BreathingExperience({
   };
 
   const enterStep = (index: number, startMs: number) => {
+    const { run } = latest();
     if (!run) return;
-    setRun({ ...run, index, startMs, opening: false });
+    updateActivity({ run: { ...run, index, startMs, opening: false } });
     const next = run.steps[index];
     if (!next || next.protocol?.kind === 'rest') return;
     // Power breaths come too fast to cue one by one.
@@ -265,22 +308,30 @@ export default function BreathingExperience({
   };
 
   const endHold = () => {
-    if (!run) return;
+    const { duration, run: current } = latest();
+    // Only the hold this button was shown for can end here, and only once.
+    if (!current || current.index !== run?.index) return;
     const now = Date.now();
-    const index = run.index + 1;
-    const deadlineMs = duration === null ? null : run.clockStartMs + duration * 1000;
-    setRun({ ...run, index, startMs: now, timeline: scheduleBreath(mode, run.steps, { index, startMs: now, deadlineMs }) });
+    const index = current.index + 1;
+    const deadlineMs = duration === null ? null : current.clockStartMs + duration * 1000;
+    updateActivity({
+      run: { ...current, index, startMs: now, timeline: scheduleBreath(mode, current.steps, { index, startMs: now, deadlineMs }) },
+    });
     cue(BreathingPhase.Inhale);
   };
 
   const changeSpeed = (next: number) => {
+    const { duration, run } = latest();
+    const step = run?.steps[run.index];
     setSpeed(next);
     if (run && step) {
       const now = Date.now();
       const steps = breathSteps(mode, next);
       const startMs = rescaledStartMs(now, run.startMs, step.durationMs, steps[run.index].durationMs);
       const deadlineMs = duration === null ? null : run.clockStartMs + duration * 1000;
-      setRun({ ...run, steps, startMs, timeline: scheduleBreath(mode, steps, { index: run.index, startMs, deadlineMs }) });
+      updateActivity({
+        run: { ...run, steps, startMs, timeline: scheduleBreath(mode, steps, { index: run.index, startMs, deadlineMs }) },
+      });
     }
     const at = Date.now();
     const position = multiplierToSlider(next);
@@ -291,13 +342,16 @@ export default function BreathingExperience({
   };
 
   const changeDuration = (next: number) => {
+    const { duration, run } = latest();
+    // A press that got in first has already started a session of the length shown.
+    if (run) return;
     settleLaunch();
     // A new length restarts the clock of a paused session, whose time is already credited.
-    if (next !== duration) setSession(null);
-    setDuration(next);
+    if (next !== duration) updateActivity({ duration: next, session: null });
   };
 
   const switchMode = useEffectEvent((next: ModeName) => {
+    const { session, run } = latest();
     if (session) {
       endSession('mode_switched', run ? Date.now() - run.clockStartMs : session.elapsedMs);
       stopRun('');
@@ -307,7 +361,7 @@ export default function BreathingExperience({
     const preset = allPresets[next];
     if (preset) {
       setSpeed(preset.speed);
-      setDuration(preset.duration);
+      updateActivity({ duration: preset.duration });
     }
   });
   const shownMode = useRef(initialMode);
@@ -319,12 +373,12 @@ export default function BreathingExperience({
 
   const openReminder = useEffectEvent((raw: string | null) => {
     const setup = parseReminderSetup(raw);
-    if (!setup || session || run) return;
+    if (!setup || latest().session || latest().run) return;
     shownMode.current = setup.mode;
     setPresets(allPresets);
     setMode(setup.mode);
     setSpeed(setup.speed);
-    setDuration(setup.duration);
+    updateActivity({ duration: setup.duration });
     setSoundscape(setup.soundscape);
     setMuted(setup.muted);
     setRestLabel('');
@@ -432,10 +486,10 @@ export default function BreathingExperience({
             if (appState === 'active') void onEvent?.('drag_haptic', { action: nativeEvent.action });
           }}
           onSegment={({ nativeEvent: { id, index, startMs } }) => {
-            if (id === run?.timeline.id) enterStep(index, startMs);
+            if (id === latest().run?.timeline.id) enterStep(index, startMs);
           }}
           onDeadline={({ nativeEvent }) => {
-            if (nativeEvent.id === run?.timeline.id) finish();
+            if (nativeEvent.id === latest().run?.timeline.id) finish();
           }}
         >
           <View

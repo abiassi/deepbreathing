@@ -14,8 +14,9 @@ import {
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import type { MobileTheme } from '../mobile-theme';
 import { Icon } from './Icon';
-import { PanelButton } from './PanelButton';
+import { PanelButtons } from './PanelButton';
 import { tokens, withAlpha } from './theme';
+import { WholeWordText } from './WholeWordText';
 
 const MAX_HOLD_MS = CALIBRATION_MAX_EXHALE_SECONDS * 1000;
 /** Size of the inner disc before a hold, as a share of the pad. It fills the pad at the longest exhale. */
@@ -111,7 +112,7 @@ export function BreathCalibrator({ theme, scale, mode, reduceMotion, formatDecim
   return (
     <View style={{ gap: rem(1) }}>
       <View style={{ gap: rem(0.25) }}>
-        <Text accessibilityRole="header" allowFontScaling={false} style={[font(1, 1.5), styles.semibold, { color: ink }]}>{t('ui.calibrate_title')}</Text>
+        <WholeWordText accessibilityRole="header" size={rem(1)} style={[styles.semibold, { lineHeight: rem(1.5), color: ink }]}>{t('ui.calibrate_title')}</WholeWordText>
         <Text allowFontScaling={false} style={[font(0.875, 1.25), { color: soft }]}>{t('ui.calibrate_instruction')}</Text>
       </View>
 
@@ -158,16 +159,12 @@ export function BreathCalibrator({ theme, scale, mode, reduceMotion, formatDecim
         )}
       </View>
 
-      <View style={[styles.actions, { gap: rem(0.5) }]}>
-        {stage.kind === 'result' ? (
-          <>
-            <PanelButton theme={theme} scale={scale} label={t('ui.calibrate_try_again')} onPress={reset} />
-            <PanelButton theme={theme} scale={scale} label={t('ui.calibrate_apply')} filled onPress={() => onApply(stage.speed)} />
-          </>
-        ) : (
-          <PanelButton theme={theme} scale={scale} label={t('ui.back')} onPress={onCancel} />
-        )}
-      </View>
+      <PanelButtons theme={theme} scale={scale} buttons={stage.kind === 'result' ? [
+        { label: t('ui.calibrate_try_again'), onPress: reset },
+        { label: t('ui.calibrate_apply'), filled: true, onPress: () => onApply(stage.speed) },
+      ] : [
+        { label: t('ui.back'), onPress: onCancel },
+      ]} />
     </View>
   );
 }
@@ -177,5 +174,4 @@ const styles = StyleSheet.create({
   tabular: { fontVariant: ['tabular-nums'] },
   centered: { textAlign: 'center' },
   pad: { alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap' },
 });

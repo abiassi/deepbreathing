@@ -1,11 +1,14 @@
 import { requireNativeView } from 'expo';
+import { useCalendars, useLocales } from 'expo-localization';
 import { useEffect, useState } from 'react';
-import { AppState, Linking, Modal, Pressable, ScrollView, Switch, Text, View, type ViewProps } from 'react-native';
+import { AppState, Linking, Modal, Pressable, ScrollView, Switch, Text, View, useWindowDimensions, type ViewProps } from 'react-native';
 
 import { parseReminderSetup, type PracticeSetup } from '../../breathing/restore-experience';
 import { practice, type DailyReminder } from '../../breathing/practice';
+import { formatDeviceTime } from '../../i18n/device-time';
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import { palette, type MobileTheme } from '../mobile-theme';
+import { WholeWordText } from './WholeWordText';
 
 const TimePicker = practice && requireNativeView<ViewProps & {
   minutes: number;
@@ -19,7 +22,10 @@ interface Props {
 }
 
 export function ReminderButton({ theme, setup }: Props) {
-  const { bcp47, modeInfo, tShell } = useMobileLocale();
+  const { modeInfo, tShell } = useMobileLocale();
+  const locales = useLocales();
+  const [calendar] = useCalendars();
+  const { fontScale } = useWindowDimensions();
   const colors = palette[theme];
   const [current, setCurrent] = useState<DailyReminder | null>();
   const [minutes, setMinutes] = useState<number | null>(null);
@@ -40,8 +46,7 @@ export function ReminderButton({ theme, setup }: Props) {
   const previous = parseReminderSetup(current?.setup ?? null);
   const target = previous && !replaceSetup ? previous : setup;
   const title = tShell('reminder_title');
-  const time = current && new Date(2000, 0, 1, 0, current.minutes)
-    .toLocaleTimeString(bcp47, { hour: 'numeric', minute: '2-digit' });
+  const time = current && formatDeviceTime(current.minutes, locales, calendar?.uses24hourClock);
   const denied = current?.denied || error === 'reminder_denied';
   const save = async (remove: boolean) => {
     if (!practice || minutes === null || busy) return;
@@ -69,7 +74,7 @@ export function ReminderButton({ theme, setup }: Props) {
   const button = (text: string, action: () => void) => (
     <Pressable accessibilityRole="button" disabled={busy} onPress={action}
       style={{ minHeight: 44, justifyContent: 'center', opacity: busy ? 0.5 : 1 }}>
-      <Text style={{ color: colors.accent, fontWeight: '600', fontSize: 15 }}>{text}</Text>
+      <WholeWordText size={15 * fontScale} style={{ color: colors.accent, fontWeight: '600' }}>{text}</WholeWordText>
     </Pressable>
   );
   return (
