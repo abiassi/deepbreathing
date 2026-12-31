@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { textWidth } from '../../../modules/breathing-canvas';
 import { metrics, palette, type MobileTheme } from '../mobile-theme';
 import { Icon, type IconName } from './Icon';
+import { wholeWordSize, widestWord } from './whole-words';
 
 interface Look {
   theme: MobileTheme;
@@ -21,7 +21,6 @@ interface Button {
 }
 
 const LABEL_REM = 0.875;
-const MIN_LABEL = 11;
 const PADDING_REM = 0.75;
 const BORDER = 1;
 const ICON = 16;
@@ -29,14 +28,6 @@ const ICON_GAP = 8;
 
 /** Room a button takes up beside its label. */
 const chrome = (icon: IconName | undefined, rem: number) => (icon ? ICON + ICON_GAP : 0) + 2 * (PADDING_REM * rem + BORDER);
-
-/**
- * Widest piece of a label that must stay whole. Japanese has no spaces, so there it is the full label.
- * Measured in bold, because iOS Bold Text draws the medium label that heavy. The spare point covers
- * layout rounding to whole pixels.
- */
-const widestWord = (label: string, size: number) =>
-  Math.ceil(Math.max(...label.trim().split(/\s+/).map((word) => textWidth(word, size, 'bold')))) + 1;
 
 /** Buttons in equal columns, or one per line once a word no longer fits its column. */
 export function PanelButtons({ theme, scale, buttons }: Look & { buttons: Button[] }) {
@@ -59,9 +50,8 @@ function PanelButton({
   const colors = palette[theme];
   const color = filled ? colors.surface : colors.text;
   const rem = (value: number) => value * 16 * scale;
-  let size = rem(LABEL_REM);
   // On a narrow screen a long word can be wider than a whole line. Shrink it rather than break it.
-  while (size > MIN_LABEL && widestWord(label, size) + chrome(icon, rem(1)) > lineWidth) size -= 0.5;
+  const size = wholeWordSize(label, rem(LABEL_REM), lineWidth - chrome(icon, rem(1)));
   return (
     <Pressable
       onPress={onPress}
@@ -70,7 +60,10 @@ function PanelButton({
       accessibilityState={selected === undefined ? undefined : { selected }}
       style={[styles.button, {
         borderColor: colors.border, backgroundColor: filled ? colors.text : colors.surface,
-        paddingHorizontal: rem(PADDING_REM), paddingVertical: rem(0.5), flexBasis: width,
+        paddingHorizontal: rem(PADDING_REM), paddingVertical: rem(0.5),
+        // Not flexBasis: Yoga keeps the first one it resolves, so a button that gets a new label,
+        // text size or neighbour would still be laid out with its old width.
+        width,
       }]}
     >
       {icon && <Icon name={icon} size={ICON} color={color} />}
