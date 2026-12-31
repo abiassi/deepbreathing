@@ -12,7 +12,7 @@ import { BreathCalibrator } from './BreathCalibrator';
 import { HealthSetting } from './HealthSetting';
 import { Icon } from './Icon';
 import { PaceSlider } from './PaceSlider';
-import { PanelButton, panelButtonWidth } from './PanelButton';
+import { PanelButtons } from './PanelButton';
 import { ReminderButton } from './ReminderButton';
 import { tokens } from './theme';
 
@@ -94,8 +94,6 @@ export function SettingsPanel({
   const wave = wimHof ? t('ui.beta_waves', { n: 15 }) : relax ? t('ui.delta_waves', { n: 2 }) : t('ui.alpha_waves');
   const waveUse = t(wimHof ? 'ui.alertness' : relax ? 'ui.deep_sleep' : 'ui.flow_state');
   const small = font(0.75, 1);
-  // Shared by both choices, so they sit in equal columns or stack together.
-  const studioWidth = panelButtonWidth(STUDIO_CHOICES.map(({ label }) => label), scale);
   const speedText = (value: number) => formatDecimal(value);
 
   return (
@@ -132,19 +130,16 @@ export function SettingsPanel({
                 {Math.floor(sessionSeconds / 60)}:{String(sessionSeconds % 60).padStart(2, '0')}
               </Text>
             </View>
-            <View style={[styles.wrap, { gap: rem(0.5) }]}>
-              <PanelButton theme={theme} scale={scale} label={t(muted ? 'ui.sound_off' : 'ui.sound_on')} icon="volume" filled={muted} selected={muted} onPress={onToggleMute} />
-              <PanelButton theme={theme} scale={scale} label={t(theme === 'dark' ? 'ui.light' : 'ui.dark')} spoken={t('ui.toggle_theme')} icon={theme === 'dark' ? 'sun' : 'moon'} onPress={onToggleTheme} />
-            </View>
+            <PanelButtons theme={theme} scale={scale} buttons={[
+              { label: t(muted ? 'ui.sound_off' : 'ui.sound_on'), icon: 'volume', filled: muted, selected: muted, onPress: onToggleMute },
+              { label: t(theme === 'dark' ? 'ui.light' : 'ui.dark'), spoken: t('ui.toggle_theme'), icon: theme === 'dark' ? 'sun' : 'moon', onPress: onToggleTheme },
+            ]} />
             {supportsStudio(mode) && (
               <View style={{ gap: rem(0.5) }}>
                 <Text allowFontScaling={false} style={heading}>Studio</Text>
-                <View style={[styles.wrap, { gap: rem(0.5) }]}>
-                  {STUDIO_CHOICES.map(({ value, label }) => (
-                    <PanelButton key={value} theme={theme} scale={scale} label={label} minWidth={studioWidth}
-                      filled={soundscape === value} selected={soundscape === value} onPress={() => onSoundscapeChange(value)} />
-                  ))}
-                </View>
+                <PanelButtons theme={theme} scale={scale} buttons={STUDIO_CHOICES.map(({ value, label }) => ({
+                  label, filled: soundscape === value, selected: soundscape === value, onPress: () => onSoundscapeChange(value),
+                }))} />
               </View>
             )}
           </View>
@@ -187,9 +182,9 @@ export function SettingsPanel({
                   />
                 </View>
                 {pattern.exhale >= CALIBRATION_MIN_EXHALE_SECONDS && (
-                  <View style={styles.row}>
-                    <PanelButton theme={theme} scale={scale} label={t('ui.calibrate_breath')} icon="gauge" onPress={() => setCalibrating(true)} />
-                  </View>
+                  <PanelButtons theme={theme} scale={scale} buttons={[
+                    { label: t('ui.calibrate_breath'), icon: 'gauge', onPress: () => setCalibrating(true) },
+                  ]} />
                 )}
               </>
             )}
@@ -268,7 +263,6 @@ const styles = StyleSheet.create({
   tabular: { fontVariant: ['tabular-nums'] },
   speed: { fontSize: 11, fontWeight: '600', letterSpacing: 2.75, textTransform: 'uppercase' },
   caption: { fontSize: 10, lineHeight: 15, letterSpacing: 0.25, textAlign: 'center' },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   row: { flexDirection: 'row', alignItems: 'center' },
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   flex: { flex: 1 },

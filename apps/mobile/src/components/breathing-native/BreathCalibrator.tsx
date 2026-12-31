@@ -14,7 +14,7 @@ import {
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import type { MobileTheme } from '../mobile-theme';
 import { Icon } from './Icon';
-import { PanelButton } from './PanelButton';
+import { PanelButtons } from './PanelButton';
 import { tokens, withAlpha } from './theme';
 
 const MAX_HOLD_MS = CALIBRATION_MAX_EXHALE_SECONDS * 1000;
@@ -158,16 +158,12 @@ export function BreathCalibrator({ theme, scale, mode, reduceMotion, formatDecim
         )}
       </View>
 
-      <View style={[styles.actions, { gap: rem(0.5) }]}>
-        {stage.kind === 'result' ? (
-          <>
-            <PanelButton theme={theme} scale={scale} label={t('ui.calibrate_try_again')} onPress={reset} />
-            <PanelButton theme={theme} scale={scale} label={t('ui.calibrate_apply')} filled onPress={() => onApply(stage.speed)} />
-          </>
-        ) : (
-          <PanelButton theme={theme} scale={scale} label={t('ui.back')} onPress={onCancel} />
-        )}
-      </View>
+      <PanelButtons theme={theme} scale={scale} buttons={stage.kind === 'result' ? [
+        { label: t('ui.calibrate_try_again'), onPress: reset },
+        { label: t('ui.calibrate_apply'), filled: true, onPress: () => onApply(stage.speed) },
+      ] : [
+        { label: t('ui.back'), onPress: onCancel },
+      ]} />
     </View>
   );
 }
@@ -177,5 +173,4 @@ const styles = StyleSheet.create({
   tabular: { fontVariant: ['tabular-nums'] },
   centered: { textAlign: 'center' },
   pad: { alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap' },
 });
