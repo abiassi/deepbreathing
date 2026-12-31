@@ -15,9 +15,12 @@ import BottomSheet, {
   BottomSheetBackdrop,
   BottomSheetHandle,
   BottomSheetScrollView,
+  useBottomSheetInternal,
+  useGestureEventsHandlersDefault,
   useScrollEventsHandlersDefault,
   type BottomSheetBackdropProps,
   type BottomSheetHandleProps,
+  type GestureEventsHandlersHookType,
 } from '@gorhom/bottom-sheet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -39,6 +42,7 @@ const SHIPPED_MODES = [
 
 export interface ModeLibraryHandle {
   expanded: boolean;
+  /** Back to the tab at the bottom, from any position. Never closes the sheet. */
   collapse: () => void;
 }
 
@@ -55,6 +59,8 @@ interface Props {
 const ROW_HEIGHT = 62;
 const HANDLE_HEIGHT = metrics.handleHeight;
 const DRAWER_LABEL_HEIGHT = metrics.target;
+// ANIMATION_SOURCE.GESTURE, which the library does not export.
+const FROM_GESTURE = 2;
 
 function relativeLuminance(hex: string) {
   const channels = hex.slice(1).match(/../g)?.map((value) => Number.parseInt(value, 16) / 255);
@@ -101,6 +107,7 @@ export default function ModeLibrarySheet({
   const drawerLabelRef = useRef<ViewInstance>(null);
   const prevHiddenRef = useRef(hidden);
   const [sheetIndex, setSheetIndex] = useState(0);
+  const collapsing = useSharedValue(false);
   const collapsedHeight = HANDLE_HEIGHT + Math.max(DRAWER_LABEL_HEIGHT, labelHeight) + insets.bottom;
   const expandedHeight = Math.max(
     collapsedHeight + 1,
@@ -137,17 +144,45 @@ export default function ModeLibrarySheet({
   const contentHidden = !launchRevealed || hidden || sheetIndex < 0;
   const rowsHidden = contentHidden || sheetIndex !== 1;
 
-  const closeSheet = useCallback(() => {
-    if (sheetIndex === 1) {
-      setSheetIndex(0);
-      sheetRef.current?.snapToIndex(0);
-    } else sheetRef.current?.close();
-  }, [sheetIndex]);
+  const collapseSheet = useCallback(() => {
+    // A hidden sheet comes back collapsed by itself.
+    if (hidden) return;
+    collapsing.set(true);
+    setSheetIndex(0);
+    sheetRef.current?.snapToIndex(0);
+  }, [collapsing, hidden]);
+
+  // A drag under way when the sheet is told to collapse must not carry it back up.
+  const useSheetGestureHandlers: GestureEventsHandlersHookType = () => {
+    const { handleOnStart: start, handleOnChange: change, handleOnEnd: end, handleOnFinalize } = useGestureEventsHandlersDefault();
+    const { animatedDetentsState, animateToPosition } = useBottomSheetInternal();
+    const settle = useCallback(() => {
+      'worklet';
+      const collapsed = animatedDetentsState.get().detents?.[0];
+      if (collapsed !== undefined) animateToPosition(collapsed, FROM_GESTURE);
+    }, [animateToPosition, animatedDetentsState]);
+    const handleOnStart: typeof start = useCallback((source, event) => {
+      'worklet';
+      collapsing.set(false);
+      start(source, event);
+    }, [start]);
+    const handleOnChange: typeof change = useCallback((source, event) => {
+      'worklet';
+      if (collapsing.get()) settle();
+      else change(source, event);
+    }, [change, settle]);
+    const handleOnEnd: typeof end = useCallback((source, event) => {
+      'worklet';
+      if (collapsing.get()) settle();
+      else end(source, event);
+    }, [end, settle]);
+    return { handleOnStart, handleOnChange, handleOnEnd, handleOnFinalize };
+  };
 
   useImperativeHandle(ref, () => ({
     expanded: !rowsHidden,
-    collapse: closeSheet,
-  }), [closeSheet, rowsHidden]);
+    collapse: collapseSheet,
+  }), [collapseSheet, rowsHidden]);
 
   const focusDrawerLabel = useCallback(() => {
     const tag = findNodeHandle(drawerLabelRef.current);
@@ -242,6 +277,7 @@ export default function ModeLibrarySheet({
         enablePanDownToClose={false}
         enableContentPanningGesture
         enableHandlePanningGesture
+        gestureEventsHandlersHook={useSheetGestureHandlers}
         backdropComponent={renderBackdrop}
         {...sheetMaterial(theme)}
         handleComponent={renderHandle}
@@ -258,7 +294,7 @@ export default function ModeLibrarySheet({
           accessibilityElementsHidden={contentHidden}
           importantForAccessibility={contentHidden ? 'no-hide-descendants' : 'yes'}
           accessibilityViewIsModal={sheetIndex === 1 && !hidden && launchRevealed}
-          onAccessibilityEscape={closeSheet}
+          onAccessibilityEscape={collapseSheet}
         >
         <Pressable
           ref={drawerLabelRef}
@@ -279,7 +315,7 @@ export default function ModeLibrarySheet({
           accessibilityLabel={tShell(sheetIndex === 1 ? 'mode_library_collapse' : 'mode_library_open')}
           accessibilityHint={tShell(sheetIndex === 1 ? 'mode_library_collapse_hint' : 'mode_library_choose_hint')}
           accessibilityState={{ expanded: sheetIndex === 1 }}
-          onAccessibilityEscape={closeSheet}
+          onAccessibilityEscape={collapseSheet}
         >
           <Text style={[styles.drawerLabelText, { color: subtle }]}>{tShell('modes')}</Text>
         </Pressable>

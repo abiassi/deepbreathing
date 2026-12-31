@@ -1,9 +1,9 @@
 import { Profiler, act, useLayoutEffect, type ReactElement, type ReactNode } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BreathingPhase, ModeName } from '@resonance/domain';
 
 import { RESONANCE_STORAGE_KEYS } from '../../breathing/resonance-mirror';
+import { createHeadlessRoot } from '../../headless-root';
 import type { BreathingCanvasProps, CanvasTimeline } from '../../../modules/breathing-canvas';
 import BreathingExperience from './BreathingExperience';
 
@@ -99,7 +99,7 @@ function nativeClock() {
 }
 
 describe('native breathing session when two inputs land in one React update', () => {
-  let root: Root;
+  let root: ReturnType<typeof createHeadlessRoot>;
   let nextEvent: ReturnType<typeof nativeClock>;
   let commits: { label: string; canEndHold: boolean }[];
   const onEvent = vi.fn(async () => {});
@@ -143,25 +143,14 @@ describe('native breathing session when two inputs land in one React update', ()
 
   beforeEach(() => {
     vi.useFakeTimers({ now: T0 });
-    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-    // Nothing here renders a host element, so React DOM only needs somewhere to attach.
-    const document = {
-      nodeType: 9, activeElement: null, defaultView: { HTMLIFrameElement: class {} },
-      addEventListener() {}, removeEventListener() {},
-    };
-    vi.stubGlobal('document', document);
-    vi.stubGlobal('window', document.defaultView);
-    root = createRoot({
-      nodeType: 1, nodeName: 'DIV', tagName: 'DIV', namespaceURI: 'http://www.w3.org/1999/xhtml', ownerDocument: document,
-      addEventListener() {}, removeEventListener() {},
-    } as unknown as HTMLElement);
+    root = createHeadlessRoot();
     nextEvent = nativeClock();
     commits = [];
     screen.chips = {};
   });
 
   afterEach(() => {
-    act(() => root.unmount());
+    root.unmount();
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
