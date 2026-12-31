@@ -15,6 +15,7 @@ import { PaceSlider } from './PaceSlider';
 import { PanelButtons } from './PanelButton';
 import { ReminderButton } from './ReminderButton';
 import { tokens } from './theme';
+import { WholeWordText } from './WholeWordText';
 
 const STUDIO_CHOICES = [
   { value: 'melodic', label: 'Melodic' },
@@ -55,7 +56,7 @@ export function SettingsPanel({
   const card = [styles.card, {
     padding: rem(1), backgroundColor: colors.card, borderColor: colors.border, boxShadow: `0 3px 14px ${colors.shadow}`,
   }];
-  const heading = [font(0.75, 1), styles.heading, { color: soft }];
+  const heading = { size: rem(0.75), letterSpacing: 0.6, uppercase: true, style: [styles.semibold, { lineHeight: rem(1), color: soft }] };
 
   const chooseLanguage = () => {
     const mark = (selected: boolean, label: string) => (selected ? `✓ ${label}` : label);
@@ -109,7 +110,7 @@ export function SettingsPanel({
             backgroundColor: `${colors.canvas}f5`,
             paddingTop: insets.top + 16, paddingLeft: insets.left + metrics.gutter, paddingRight: insets.right + metrics.gutter,
           }]}>
-            <Text accessibilityRole="header" allowFontScaling={false} style={[font(1.25, 1.75), styles.title, { color: ink }]}>{t('ui.settings')}</Text>
+            <WholeWordText accessibilityRole="header" size={rem(1.25)} style={[styles.semibold, styles.flex, { lineHeight: rem(1.75), color: ink }]}>{t('ui.settings')}</WholeWordText>
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('ui.close_settings')} style={styles.close}>
               <Icon name="x" size={20} color={soft} />
             </Pressable>
@@ -125,7 +126,7 @@ export function SettingsPanel({
         <View style={[styles.panels, { paddingLeft: insets.left + metrics.gutter, paddingRight: insets.right + metrics.gutter }]}>
           <View style={[card, { gap: rem(1) }]}>
             <View>
-              <Text allowFontScaling={false} style={[small, styles.upper, { color: soft, letterSpacing: rem(0.75) * 0.35 }]}>{t('ui.session')}</Text>
+              <WholeWordText {...heading} letterSpacing={rem(0.75) * 0.35} style={{ lineHeight: rem(1), color: soft }}>{t('ui.session')}</WholeWordText>
               <Text allowFontScaling={false} style={[font(1.875, 2.25), styles.title, styles.tabular, { color: ink }]}>
                 {Math.floor(sessionSeconds / 60)}:{String(sessionSeconds % 60).padStart(2, '0')}
               </Text>
@@ -136,7 +137,7 @@ export function SettingsPanel({
             ]} />
             {supportsStudio(mode) && (
               <View style={{ gap: rem(0.5) }}>
-                <Text allowFontScaling={false} style={heading}>Studio</Text>
+                <WholeWordText {...heading}>Studio</WholeWordText>
                 <PanelButtons theme={theme} scale={scale} buttons={STUDIO_CHOICES.map(({ value, label }) => ({
                   label, filled: soundscape === value, selected: soundscape === value, onPress: () => onSoundscapeChange(value),
                 }))} />
@@ -146,7 +147,7 @@ export function SettingsPanel({
 
           <View style={[card, { gap: rem(1) }]}>
             <View style={{ gap: rem(0.25) }}>
-              <Text allowFontScaling={false} style={heading}>{t('ui.pattern')}</Text>
+              <WholeWordText {...heading}>{t('ui.pattern')}</WholeWordText>
               <Text allowFontScaling={false} style={[font(1, 1.5), { color: ink }]}>{modeInfo(mode).description}</Text>
             </View>
             {calibrating ? (
@@ -198,7 +199,7 @@ export function SettingsPanel({
           )}
 
           <View style={[card, { gap: rem(0.5) }]}>
-            <Text allowFontScaling={false} style={heading}>{t('ui.language')}</Text>
+            <WholeWordText {...heading}>{t('ui.language')}</WholeWordText>
             <Pressable
               ref={languageRef}
               onPress={chooseLanguage}
@@ -238,7 +239,7 @@ export function SettingsPanel({
           </View>
 
           <View style={[card, { gap: rem(0.5) }]}>
-            <Text allowFontScaling={false} style={[heading, { color: ink }]}>{t('ui.safety')}</Text>
+            <WholeWordText {...heading} style={[heading.style, { color: ink }]}>{t('ui.safety')}</WholeWordText>
             <Text allowFontScaling={false} style={[font(0.875, 1.25), { color: soft }]}>{t('ui.safety_disclaimer')}</Text>
           </View>
         </View>
@@ -254,7 +255,6 @@ const styles = StyleSheet.create({
   close: { width: metrics.target, height: metrics.target, alignItems: 'center', justifyContent: 'center' },
   panels: { paddingTop: 12, gap: 14 },
   card: { borderRadius: metrics.cardRadius, borderWidth: 1 },
-  heading: { fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.6 },
   title: { fontWeight: '600' },
   bold: { fontWeight: '700' },
   semibold: { fontWeight: '600' },

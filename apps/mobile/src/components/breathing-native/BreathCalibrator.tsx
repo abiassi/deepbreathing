@@ -16,6 +16,7 @@ import type { MobileTheme } from '../mobile-theme';
 import { Icon } from './Icon';
 import { PanelButtons } from './PanelButton';
 import { tokens, withAlpha } from './theme';
+import { WholeWordText } from './WholeWordText';
 
 const MAX_HOLD_MS = CALIBRATION_MAX_EXHALE_SECONDS * 1000;
 /** Size of the inner disc before a hold, as a share of the pad. It fills the pad at the longest exhale. */
@@ -111,7 +112,7 @@ export function BreathCalibrator({ theme, scale, mode, reduceMotion, formatDecim
   return (
     <View style={{ gap: rem(1) }}>
       <View style={{ gap: rem(0.25) }}>
-        <Text accessibilityRole="header" allowFontScaling={false} style={[font(1, 1.5), styles.semibold, { color: ink }]}>{t('ui.calibrate_title')}</Text>
+        <WholeWordText accessibilityRole="header" size={rem(1)} style={[styles.semibold, { lineHeight: rem(1.5), color: ink }]}>{t('ui.calibrate_title')}</WholeWordText>
         <Text allowFontScaling={false} style={[font(0.875, 1.25), { color: soft }]}>{t('ui.calibrate_instruction')}</Text>
       </View>
 

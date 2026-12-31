@@ -17,7 +17,9 @@ vi.mock('react-native', () => ({
   Switch: () => null,
   Text: ({ children }: { children: string }) => { texts.add(children); return null; },
   View: ({ children }: { children?: ReactNode }) => children,
+  useWindowDimensions: () => ({ fontScale: 1 }),
 }));
+vi.mock('../../../modules/breathing-canvas', () => ({ textWidth: () => 0 }));
 vi.mock('expo', () => ({ requireNativeView: () => () => null }));
 vi.mock('expo-localization', () => ({
   useLocales: () => device.languages.map((languageTag) => ({ languageTag, languageCode: languageTag.split('-')[0] })),
@@ -56,14 +58,20 @@ describe('saved reminder time', () => {
     ['the 24-hour switch in a 12-hour region', ['en-US'], true, 1239, '20:39'],
     ['the 12-hour switch in a 24-hour region', ['de-DE'], false, 1239, '8:39 PM'],
     ['a 12-hour region', ['en-US'], false, 1239, '8:39 PM'],
+    ['midnight on a 12-hour clock in a 12-hour region', ['en-US'], false, 5, '12:05 AM'],
+    ['midnight on a 12-hour clock in a 24-hour region', ['de-DE'], false, 5, '12:05 AM'],
+    ['noon on a 12-hour clock in a 12-hour region', ['en-US'], false, 750, '12:30 PM'],
+    ['noon on a 12-hour clock in a 24-hour region', ['de-DE'], false, 750, '12:30 PM'],
+    ['noon on a 24-hour clock in a 12-hour region', ['en-US'], true, 750, '12:30'],
+    ['noon on a 24-hour clock in a 24-hour region', ['de-DE'], true, 750, '12:30'],
     ['the language of the device, not of the app', ['ja-JP'], false, 1239, '午後8:39'],
     ['the first device language the app ships in', ['ko-KR', 'en-US'], false, 1239, '8:39 PM'],
   ])('follows %s', async (_name, languages, uses24hourClock, minutes, expected) => {
     expect(await show(languages, uses24hourClock, minutes)).toBe(expected);
   });
 
-  it('writes midnight as hour zero on a 24-hour clock', async () => {
-    expect(await show(['en-US'], true, 5)).toMatch(/^0?0:05$/);
+  it.each(['en-US', 'de-DE'])('writes midnight as hour zero on a 24-hour clock in %s', async (language) => {
+    expect(await show([language], true, 5)).toMatch(/^0?0:05$/);
   });
 
   it('updates when the clock setting changes', async () => {

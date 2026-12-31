@@ -16,6 +16,6 @@ export function formatDeviceTime(
     hour: 'numeric',
     minute: '2-digit',
     // The 24-hour switch is separate from the region, so the tag alone does not carry it.
-    ...(uses24HourClock == null ? {} : uses24HourClock ? { hourCycle: 'h23' } : { hour12: true }),
+    ...(uses24HourClock == null ? {} : { hourCycle: uses24HourClock ? 'h23' : 'h12' }),
   });
 }

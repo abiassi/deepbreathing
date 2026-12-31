@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
-import { AppState, Switch, Text, View } from 'react-native';
+import { AppState, Switch, Text, View, useWindowDimensions } from 'react-native';
 
 import { practice } from '../../breathing/practice';
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import { palette, type MobileTheme } from '../mobile-theme';
+import { WholeWordText } from './WholeWordText';
 
 export function HealthSetting({ theme }: { theme: MobileTheme }) {
   const { tShell } = useMobileLocale();
+  const { fontScale } = useWindowDimensions();
   const colors = palette[theme];
   const [status, setStatus] = useState(() => practice?.healthStatus());
   const [busy, setBusy] = useState(false);
@@ -31,7 +33,7 @@ export function HealthSetting({ theme }: { theme: MobileTheme }) {
   return (
     <View style={{ gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <Text style={{ flex: 1, color: colors.text, fontSize: 16, fontWeight: '600' }}>{tShell('health_title')}</Text>
+        <WholeWordText size={16 * fontScale} style={{ flex: 1, color: colors.text, fontWeight: '600' }}>{tShell('health_title')}</WholeWordText>
         <Switch accessibilityLabel={tShell('health_title')} disabled={busy || status === 'unavailable' || status === 'denied'}
           value={status === 'on'} onValueChange={toggle} />
       </View>
