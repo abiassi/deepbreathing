@@ -32,7 +32,7 @@ Reverse chronological. Legend: ✅ Success · ❌ Failed · ⚪ Inconclusive · 
 | 2026-12-07 | [iOS Safari Smart App Banner + Post-Completion iOS App Handoff](#2026-12-07-ios-safari-smart-app-banner--post-completion-ios-app-handoff) | 🔄 Implemented |
 | 2026-12-03 | [Gate `conversion_prompt_shown` settings-nudge tracking to visible sheet](#2026-12-03-gate-conversion_prompt_shown-settings-nudge-tracking-to-visible-sheet) | 🔄 Implemented |
 | 2026-12-01 | [Mobile App & App Store Localization (Option A)](#2026-12-01-mobile-app--app-store-localization-option-a-9-non-en-in-app-wave-1-7-storefronts) | ⏳ Waiting for Wave 1 release |
-| 2026-12-01 | [Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay](#2026-12-01-breathing-visualizer-in-place-start-cta-and-fading-hero-overlay) | 🔄 Implemented |
+| 2026-12-01 | [Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay](#2026-12-01-breathing-visualizer-in-place-start-cta-and-fading-hero-overlay) | ✅ Success |
 | 2026-11-30 | [Web Quick Controls sheet and hold-to-calibrate breath pace](#2026-11-30-web-quick-controls-sheet-and-hold-to-calibrate-breath-pace) | 🔄 Implemented locally; PR pending |
 | 2026-11-30 | [Web homepage above-the-fold intent pills and active pattern tag](#2026-11-30-web-homepage-above-the-fold-intent-pills-and-active-pattern-tag) | 🔄 Implemented locally; deployment pending |
 | 2026-11-30 | [Web player bar: silent-desk sound pill and orbiting session-progress dot](#2026-11-30-web-player-bar-silent-desk-sound-pill-and-orbiting-session-progress-dot) | 🔄 Implemented; PR pending |
@@ -263,7 +263,7 @@ The website uses one Apple campaign token, `ct=dbe_website`. Read web engagement
 
 ### 2026-12-01: Breathing Visualizer: In-Place Start CTA and Fading Hero Overlay
 
-**Status:** 🔄 Implemented (companion SEO title/meta entry in `docs/SEO-EXPERIMENTS.md`).
+**Status:** ✅ Success (verdict 2027-01-01; companion SEO title/meta entry in `docs/SEO-EXPERIMENTS.md`).
 
 **Hypothesis:** On `/breathing-visualizer` (and its localized routes), the primary `"Start session"` hero button was an `<a href="/breathe/box">` that navigated away from the page instead of starting the embedded `Resonance` visualizer in-place, and the hero overlay did not use `<FadingHeroTitle>` so it stayed visible over the orb when a session ran. Switching the hero to `<FadingHeroTitle>` + `<button type="button" data-resonance-start>` (matching the homepage pattern) lets visitors start breathing in 1 tap on `/breathing-visualizer` without a page reload and fades the hero cleanly out of the way, lifting `viewed -> start` across English and localized visualizer pages.
 
@@ -275,6 +275,17 @@ The website uses one Apple campaign token, `ct=dbe_website`. Read web engagement
 - ✅ **Success:** EN `/breathing-visualizer` `viewed -> start` reaches **≥35%** (+10pp) on ≥100 views without dropping `start -> end` below 85%.
 - ❌ **Failed:** EN `viewed -> start` stays **≤26%** on ≥100 views.
 - ⚪ **Inconclusive:** Between 26% and 35%, or <100 views.
+
+**Verdict (2027-01-01): ✅ Success on the pre-committed criteria.** GA4 property `527524722`, production hosts, exact EN path, all channels. Counts are users (`totalUsers`), the metric behind the baseline.
+
+| EN `/breathing-visualizer` | Viewed | Started | Ended | `viewed -> start` | `start -> end` |
+|---|---:|---:|---:|---:|---:|
+| Baseline, `2026-11-02..2026-11-29` | 179 | 45 | 45 | 25.1% | 100% |
+| Test, `2026-12-02..2026-12-29` | 226 | 138 | 137 | **61.1%** | 99.3% |
+
+**Limit: most of the gain is starts that moved page.** The old button sent visitors to `/breathe/box`. Among users who landed on the EN visualizer, those who started on any page went from 110/173 (63.6%) to 156/224 (69.6%), or +6 points. The approximate 95% range (-3 to +15) includes zero, so an increase in people practising is not proven. This check was added after the fact and does not change the verdict.
+
+This is a before/after comparison with no control group. `breathing_session_end` includes pauses. The Dec 10 snippet, Dec 22 particles, Dec 26 session tracking changes and the holidays overlap the test window.
 
 ### 2026-11-30: Web Quick Controls sheet and hold-to-calibrate breath pace
 
