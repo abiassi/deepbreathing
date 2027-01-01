@@ -2339,8 +2339,8 @@
           "text": "Funkcje urządzenia"
         },
         "/sections/device/body": {
-          "sourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
-          "text": "Dźwięk i elementy dotykowe są generowane lub odtwarzane na twoim urządzeniu. Nie używamy mikrofonu, zestawu HealthKit, dokładnej lokalizacji, kontaktów, zdjęć ani identyfikatora reklamowego."
+          "sourceHash": "44dec5f92391acd1998dd01d2d540cb0870103932888a71cda0cc6b93ffaedef",
+          "text": "Dźwięk i elementy dotykowe są generowane lub odtwarzane na twoim urządzeniu. Nie używamy mikrofonu, dokładnej lokalizacji, kontaktów, zdjęć ani identyfikatora reklamowego. W systemie iOS możesz zapisywać ukończone sesje jako minuty uważności w aplikacji Zdrowie. Nigdy nie odczytujemy danych z tej aplikacji. Codzienne przypomnienia i powiązane ustawienia ćwiczeń pozostają na urządzeniu. O zgodę prosimy tylko po włączeniu integracji z aplikacją Zdrowie lub zapisaniu przypomnienia w ustawieniach aplikacji. Tam też możesz wyłączyć każdą z tych funkcji."
         },
         "/sections/thirdParty/title": {
           "sourceHash": "f4c0f0ab2af419afc9c23a49e3f8049d89fc30f1c83d2c77d3a4b6ff0d7c5db1",

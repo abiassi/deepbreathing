@@ -61,8 +61,8 @@ function assertComplete(
     coverage.resolvedMessages !== routeReport.expectedMessages ||
     !/^[0-9a-f]{64}$/.test(coverage.sha256) ||
     routeReport.reviewedGapCells !== (route === "privacy" ? 15 : 140) ||
-    routeReport.renderedGapCells !== (route === "privacy" ? 15 : 125) ||
-    routeReport.staleGapCells !== (route === "privacy" ? 0 : 15)
+    routeReport.renderedGapCells !== (route === "privacy" ? 10 : 125) ||
+    routeReport.staleGapCells !== (route === "privacy" ? 5 : 15)
   ) {
     throw new Error(
       `Native i18n ${route} content is incomplete for ${locale}; refusing English fallback`,

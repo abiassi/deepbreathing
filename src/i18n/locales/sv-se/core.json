@@ -2339,8 +2339,8 @@
           "text": "Enhetens funktioner"
         },
         "/sections/device/body": {
-          "sourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
-          "text": "Ljud och vibrationer skapas eller spelas upp på din enhet. Vi använder varken mikrofonen, HealthKit, exakt platsinformation, kontakter, bilder eller annonsidentifieraren."
+          "sourceHash": "44dec5f92391acd1998dd01d2d540cb0870103932888a71cda0cc6b93ffaedef",
+          "text": "Ljud och vibrationer skapas eller spelas upp på din enhet. Vi använder varken mikrofonen, exakt platsinformation, kontakter, bilder eller annonsidentifieraren. På iOS kan du välja att spara avslutade pass som mindfulnessminuter i Apple Hälsa. Vi läser aldrig data från Hälsa. Dagliga påminnelser och tillhörande övningsinställningar stannar på enheten. Vi ber bara om tillstånd när du aktiverar Hälsa eller sparar en påminnelse i appens inställningar. Där kan du stänga av varje funktion för sig."
         },
         "/sections/thirdParty/title": {
           "sourceHash": "f4c0f0ab2af419afc9c23a49e3f8049d89fc30f1c83d2c77d3a4b6ff0d7c5db1",

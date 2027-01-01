@@ -41,7 +41,7 @@
       "title": "Suas escolhas e exclusão"
     },
     "device": {
-      "body": "O áudio e o feedback tátil são gerados ou reproduzidos no seu dispositivo. Não usamos o microfone, o HealthKit, a localização precisa, os contatos, as fotos nem o identificador de publicidade.",
+      "body": "O áudio e o feedback tátil são gerados ou reproduzidos no seu dispositivo. Não usamos o microfone, a localização precisa, os contatos, as fotos nem o identificador de publicidade. No iOS, você pode salvar sessões concluídas como minutos de atenção plena no Saúde da Apple. Nunca lemos dados do Saúde. Os lembretes diários e os ajustes dos exercícios ficam no dispositivo. Só pedimos permissão quando você ativa o Saúde ou salva um lembrete nos ajustes do app. Você pode desativar cada função ali.",
       "title": "Recursos do dispositivo"
     },
     "thirdParty": {

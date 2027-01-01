@@ -171,7 +171,7 @@ function mobileUnits(source, modeNames) {
     assert(Object.values(variants).every((text) => typeof text === "string" && text.includes("{n}")),
       `mobile-en-us.json:plurals:${key}: expected a {n} placeholder in every variant`);
   }
-  exactKeys(source.infoPlist, ["CFBundleDisplayName", "NSMicrophoneUsageDescription"], "mobile-en-us.json:infoPlist");
+  exactKeys(source.infoPlist, ["CFBundleDisplayName", "NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription", "NSMicrophoneUsageDescription"], "mobile-en-us.json:infoPlist");
   assert(source.infoPlist.CFBundleDisplayName === "Deep Breathing", "mobile-en-us.json: app name must be Deep Breathing");
   assert(typeof source.infoPlist.NSMicrophoneUsageDescription === "string",
     "mobile-en-us.json: microphone explanation must be text");

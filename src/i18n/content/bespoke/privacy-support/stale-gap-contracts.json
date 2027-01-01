@@ -1,6 +1,22 @@
 [
   {
     "cells": 5,
+    "classification": "superseded",
+    "locales": [
+      "de-de",
+      "es-es",
+      "fr-fr",
+      "ja-jp",
+      "pt-br"
+    ],
+    "placementId": "3e3145d4-5921-4996-938d-75690c554220",
+    "reason": "The iOS app now supports optional write-only HealthKit access.",
+    "reviewedSourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
+    "route": "/privacy",
+    "sourceText": "Audio and haptics are generated or played on your device. We do not use the microphone, HealthKit, precise location, contacts, photos, or the advertising identifier."
+  },
+  {
+    "cells": 5,
     "classification": "stale-pre-confirmation-link-deletion-copy",
     "locales": [
       "de-de",

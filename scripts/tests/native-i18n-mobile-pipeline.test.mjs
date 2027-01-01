@@ -123,16 +123,18 @@ test("mobile plural formatting falls back when locale-aware Intl is unavailable"
   assert.equal(fallback.formatMobilePlural("ja-jp", "sessions_count", 1), "1回のセッション");
 });
 
-test("Expo locale files retain the brand and localize the microphone explanation", async () => {
+test("Expo locale files retain the brand and localize microphone and write-only Health explanations", async () => {
   const descriptions = new Set();
   for (const { language } of MOBILE_LOCALES) {
     const locale = await readJson(join(root, "apps/mobile/locales", `${language}.json`));
     assert.deepEqual(Object.keys(locale), ["ios"]);
     const strings = locale.ios;
-    assert.deepEqual(Object.keys(strings).sort(), ["CFBundleDisplayName", "NSMicrophoneUsageDescription"]);
+    assert.deepEqual(Object.keys(strings).sort(), ["CFBundleDisplayName", "NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription", "NSMicrophoneUsageDescription"]);
     assert.equal(strings.CFBundleDisplayName, "Deep Breathing");
     assert.ok(strings.NSMicrophoneUsageDescription.startsWith(language === "pt" ? "O Deep Breathing" : "Deep Breathing"));
     assert.ok(strings.NSMicrophoneUsageDescription.length > strings.CFBundleDisplayName.length);
+    assert.ok(strings.NSHealthUpdateUsageDescription.length > 20);
+    assert.equal(strings.NSHealthShareUsageDescription, strings.NSHealthUpdateUsageDescription);
     descriptions.add(strings.NSMicrophoneUsageDescription);
   }
   assert.equal(descriptions.size, 10);
@@ -140,6 +142,9 @@ test("Expo locale files retain the brand and localize the microphone explanation
   const [, audio] = expo.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === "expo-audio");
   const english = await readJson(join(root, "apps/mobile/locales/en.json"));
   assert.equal(english.ios.NSMicrophoneUsageDescription, audio.microphonePermission);
+  assert.equal(english.ios.NSHealthUpdateUsageDescription, expo.ios.infoPlist.NSHealthUpdateUsageDescription);
+  assert.equal(expo.ios.entitlements["com.apple.developer.healthkit"], true);
+  assert.equal(english.ios.NSHealthShareUsageDescription, expo.ios.infoPlist.NSHealthShareUsageDescription);
 });
 
 test("legacy and pipeline catalogs reject stale source hashes and changed placeholders", async () => {

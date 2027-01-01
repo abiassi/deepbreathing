@@ -1,6 +1,8 @@
 {
   "ios": {
     "CFBundleDisplayName": "Deep Breathing",
-    "NSMicrophoneUsageDescription": "Deep Breathingは音声を録音せず、マイクへのアクセスも要求しません。音声再生エンジンがマイクのAPIを参照するライブラリを使用しているため、この記載が必要です。"
+    "NSMicrophoneUsageDescription": "Deep Breathingは音声を録音せず、マイクへのアクセスも要求しません。音声再生エンジンがマイクのAPIを参照するライブラリを使用しているため、この記載が必要です。",
+    "NSHealthUpdateUsageDescription": "完了したセッションをヘルスケアにマインドフル時間として記録します。Deep Breathingは健康データを読み取りません。",
+    "NSHealthShareUsageDescription": "完了したセッションをヘルスケアにマインドフル時間として記録します。Deep Breathingは健康データを読み取りません。"
   }
 }

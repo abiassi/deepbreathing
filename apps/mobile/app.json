@@ -17,8 +17,11 @@
     "ios": {
       "bundleIdentifier": "com.deepbreathing.app",
       "usesAppleSignIn": true,
+      "entitlements": { "com.apple.developer.healthkit": true },
       "supportsTablet": false,
       "infoPlist": {
+        "NSHealthShareUsageDescription": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+        "NSHealthUpdateUsageDescription": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
         "CADisableMinimumFrameDurationOnPhone": true,
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": [

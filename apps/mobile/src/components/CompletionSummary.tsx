@@ -1,9 +1,8 @@
 import { SheetSurface } from './SheetSurface';
 import { metrics, palette } from './mobile-theme';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Animated,
-  useAnimatedValue,
   AccessibilityInfo,
   PanResponder,
   Pressable,
@@ -42,8 +41,8 @@ export default function CompletionSummary({
   onDismiss,
 }: Props) {
   const { bcp47, formatPlural, modeInfo, tRuntime, tShell } = useMobileLocale();
-  const opacity = useAnimatedValue(0);
-  const translateY = useAnimatedValue(isAuthenticated ? -18 : 16);
+  const [opacity] = useState(() => new Animated.Value(0));
+  const [translateY] = useState(() => new Animated.Value(isAuthenticated ? -18 : 16));
   const insets = useSafeAreaInsets();
   const { surface: bg, text, subtle, border } = palette[theme];
   const mode = Object.values(ModeName).find((name) => name === data.sessionMode);

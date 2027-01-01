@@ -1,6 +1,8 @@
 {
   "ios": {
     "CFBundleDisplayName": "Deep Breathing",
-    "NSMicrophoneUsageDescription": "Deep Breathing zeichnet keinen Ton auf und fordert keinen Mikrofonzugriff an. Dieser Hinweis ist erforderlich, weil das Audiowiedergabesystem eine Bibliothek verwendet, die auf Mikrofon-APIs verweist."
+    "NSMicrophoneUsageDescription": "Deep Breathing zeichnet keinen Ton auf und fordert keinen Mikrofonzugriff an. Dieser Hinweis ist erforderlich, weil das Audiowiedergabesystem eine Bibliothek verwendet, die auf Mikrofon-APIs verweist.",
+    "NSHealthUpdateUsageDescription": "Abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Deep Breathing liest keine Gesundheitsdaten.",
+    "NSHealthShareUsageDescription": "Abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Deep Breathing liest keine Gesundheitsdaten."
   }
 }

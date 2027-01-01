@@ -20,7 +20,7 @@ interface IosPrivacyCopy {
 const policy: Record<LocaleCode, IosPrivacyCopy> = {
   "en-US": {
     title: "Deep Breathing for iOS: Privacy Policy",
-    updated: "Last updated October 8, 2026.",
+    updated: "Last updated December 27, 2026.",
     scope: "This policy applies to the Deep Breathing: Calm & Sleep iOS app, version 1.0.1 and later.",
     sections: [
       { heading: "Guest practice", paragraphs: [
@@ -37,7 +37,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "We use account and synced practice data for authentication, practice sync, account management, and support. Service providers help us run authentication, email, hosting, and database storage. Apple or Google handles sign-in when you choose that provider. We do not use breathing data for advertising.",
       ] },
       { heading: "Device features", paragraphs: [
-        "Audio and haptics play on your device. The app does not use the microphone, HealthKit, precise location, contacts, or photos.",
+        "Audio and haptics play on your device. The app does not use the microphone, precise location, contacts, or photos. On iOS, you can opt in to save completed sessions as Mindful Minutes in Apple Health. We never read Health data. Daily reminders and their exercise settings stay on your device. We ask for permission only when you turn on Apple Health or save a reminder in the app’s settings. You can turn either feature off there.",
       ] },
       { heading: "Your choices and deletion", paragraphs: [
         "Sign-in is optional. To delete your account, open the account menu and choose Delete account. Confirm deletion through the email link we send. After confirmation, we delete the account and synced practice data. Delete the app to remove local practice data.",
@@ -48,7 +48,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "es-ES": {
     title: "Política de privacidad de Deep Breathing para iOS",
-    updated: "Última actualización el 8 de octubre de 2026.",
+    updated: "Última actualización el 27 de diciembre de 2026.",
     scope: "Esta política se aplica a la aplicación Deep Breathing: Calm & Sleep para iOS, a partir de la versión 1.0.1.",
     sections: [
       { heading: "Práctica sin cuenta", paragraphs: [
@@ -65,7 +65,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Usamos los datos de la cuenta y de la práctica sincronizada para la autenticación, la sincronización de la práctica, la gestión de la cuenta y la asistencia. Nuestros proveedores nos ayudan con la autenticación, el correo electrónico, el alojamiento y el almacenamiento en bases de datos. Apple o Google gestiona el inicio de sesión si eliges su servicio. No usamos los datos de respiración con fines publicitarios.",
       ] },
       { heading: "Funciones del dispositivo", paragraphs: [
-        "El audio y la respuesta háptica se reproducen en tu dispositivo. La aplicación no usa el micrófono, HealthKit, la ubicación precisa, los contactos ni las fotos.",
+        "El audio y la respuesta háptica se reproducen en tu dispositivo. La aplicación no usa el micrófono, la ubicación precisa, los contactos ni las fotos. En iOS puedes guardar las sesiones completadas como minutos de atención plena en Salud de Apple. Nunca leemos datos de Salud. Los recordatorios diarios y sus ajustes de ejercicio se quedan en tu dispositivo. Solo solicitamos permiso cuando activas Salud o guardas un recordatorio en los ajustes de la app. Allí puedes desactivar cada función.",
       ] },
       { heading: "Tus opciones y cómo eliminar tus datos", paragraphs: [
         "Iniciar sesión es opcional. Para eliminar tu cuenta, abre el menú de la cuenta y elige «Eliminar cuenta». Confirma la eliminación mediante el enlace que te enviamos por correo electrónico. Tras la confirmación, eliminamos la cuenta y los datos de práctica sincronizados. Borra la aplicación para eliminar los datos de práctica guardados en el dispositivo.",
@@ -76,7 +76,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "pt-BR": {
     title: "Política de privacidade do Deep Breathing para iOS",
-    updated: "Última atualização em 8 de outubro de 2026.",
+    updated: "Última atualização em 27 de dezembro de 2026.",
     scope: "Esta política se aplica ao aplicativo Deep Breathing: Calm & Sleep para iOS a partir da versão 1.0.1.",
     sections: [
       { heading: "Prática sem conta", paragraphs: [
@@ -93,7 +93,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Usamos os dados da conta e da prática sincronizada para autenticação, sincronização da prática, gerenciamento da conta e suporte. Prestadores de serviço nos ajudam com autenticação, e-mail, hospedagem e armazenamento em banco de dados. A Apple ou o Google gerencia o login quando você escolhe esse provedor. Não usamos dados de respiração para publicidade.",
       ] },
       { heading: "Recursos do dispositivo", paragraphs: [
-        "O áudio e o feedback tátil são reproduzidos no seu dispositivo. O app não usa o microfone, o HealthKit, a localização precisa, os contatos nem as fotos.",
+        "O áudio e o feedback tátil são reproduzidos no seu dispositivo. O app não usa o microfone, a localização precisa, os contatos nem as fotos. No iOS, você pode salvar sessões concluídas como minutos de atenção plena no Saúde da Apple. Nunca lemos dados do Saúde. Os lembretes diários e os ajustes dos exercícios ficam no dispositivo. Só pedimos permissão quando você ativa o Saúde ou salva um lembrete nos ajustes do app. Você pode desativar cada função ali.",
       ] },
       { heading: "Suas opções e exclusão de dados", paragraphs: [
         "Entrar é opcional. Para excluir sua conta, abra o menu da conta e escolha “Excluir conta”. Confirme a exclusão pelo link que enviamos por e-mail. Após a confirmação, excluímos a conta e os dados de prática sincronizados. Apague o app para remover os dados de prática salvos no dispositivo.",
@@ -104,7 +104,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "fr-FR": {
     title: "Politique de confidentialité de Deep Breathing pour iOS",
-    updated: "Dernière mise à jour le 8 octobre 2026.",
+    updated: "Dernière mise à jour le 27 décembre 2026.",
     scope: "Cette politique s’applique à l’application Deep Breathing: Calm & Sleep pour iOS à partir de la version 1.0.1.",
     sections: [
       { heading: "Pratique sans compte", paragraphs: [
@@ -121,7 +121,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Nous utilisons les données du compte et de la pratique synchronisée pour l’authentification, la synchronisation, la gestion du compte et l’assistance. Des prestataires nous aident à assurer l’authentification, l’envoi d’e-mails, l’hébergement et le stockage en base de données. Apple ou Google gère votre connexion si vous choisissez ce fournisseur. Nous n’utilisons pas les données de respiration à des fins publicitaires.",
       ] },
       { heading: "Fonctions de l’appareil", paragraphs: [
-        "Les sons et les vibrations sont produits sur votre appareil. L’application n’utilise ni le micro, ni HealthKit, ni la localisation précise, ni les contacts, ni les photos.",
+        "Les sons et les vibrations sont produits sur votre appareil. L’application n’utilise ni le micro, ni la localisation précise, ni les contacts, ni les photos. Sur iOS, vous pouvez enregistrer vos séances terminées en minutes de pleine conscience dans Santé d’Apple. Nous ne lisons jamais les données de Santé. Les rappels quotidiens et les réglages associés restent sur votre appareil. Nous demandons votre autorisation uniquement quand vous activez Santé ou enregistrez un rappel dans les réglages de l’app. Vous pouvez y désactiver chaque fonction.",
       ] },
       { heading: "Vos choix et la suppression de vos données", paragraphs: [
         "La connexion est facultative. Pour supprimer votre compte, ouvrez le menu du compte et choisissez « Supprimer le compte ». Confirmez la suppression à l’aide du lien que nous vous envoyons par e-mail. Après confirmation, nous supprimons le compte et les données de pratique synchronisées. Supprimez l’application pour effacer les données de pratique stockées sur l’appareil.",
@@ -132,7 +132,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "de-DE": {
     title: "Datenschutzerklärung für Deep Breathing für iOS",
-    updated: "Zuletzt aktualisiert am 8. Oktober 2026.",
+    updated: "Zuletzt aktualisiert am 27. Dezember 2026.",
     scope: "Diese Datenschutzerklärung gilt für die iOS-App Deep Breathing: Calm & Sleep ab Version 1.0.1.",
     sections: [
       { heading: "Üben ohne Konto", paragraphs: [
@@ -149,7 +149,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Wir verwenden Konto- und synchronisierte Übungsdaten für die Authentifizierung, die Synchronisierung der Übungen, die Kontoverwaltung und den Support. Dienstleister unterstützen uns bei Authentifizierung, E-Mail, Hosting und Datenbankspeicherung. Wenn du dich über Apple oder Google anmeldest, übernimmt der gewählte Anbieter die Anmeldung. Wir nutzen keine Atemdaten für Werbung.",
       ] },
       { heading: "Gerätefunktionen", paragraphs: [
-        "Töne und haptisches Feedback werden auf deinem Gerät ausgegeben. Die App verwendet weder das Mikrofon noch HealthKit, den genauen Standort, Kontakte oder Fotos.",
+        "Töne und haptisches Feedback werden auf deinem Gerät ausgegeben. Die App verwendet weder das Mikrofon noch den genauen Standort, Kontakte oder Fotos. Unter iOS kannst du abgeschlossene Übungen als Achtsamkeitsminuten in Apple Health speichern. Wir lesen keine Health-Daten. Tägliche Erinnerungen und die zugehörigen Übungseinstellungen bleiben auf deinem Gerät. Wir fragen nur dann um Erlaubnis, wenn du in den App-Einstellungen Apple Health aktivierst oder eine Erinnerung speicherst. Dort kannst du beide Funktionen einzeln deaktivieren.",
       ] },
       { heading: "Deine Wahlmöglichkeiten und das Löschen von Daten", paragraphs: [
         "Die Anmeldung ist freiwillig. Um dein Konto zu löschen, öffne das Kontomenü und wähle „Konto löschen“. Bestätige die Löschung über den Link in der E-Mail, die wir dir schicken. Nach der Bestätigung löschen wir das Konto und die synchronisierten Übungsdaten. Lösche die App, um die lokal gespeicherten Übungsdaten zu entfernen.",
@@ -160,7 +160,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "ja-JP": {
     title: "Deep Breathing iOS版のプライバシーポリシー",
-    updated: "最終更新日：2026年10月8日",
+    updated: "最終更新日：2026年12月27日",
     scope: "このポリシーは、iOSアプリ「Deep Breathing: Calm & Sleep」のバージョン1.0.1以降に適用されます。",
     sections: [
       { heading: "アカウントを使わない場合", paragraphs: [
@@ -177,7 +177,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "アカウントデータと同期済みの練習データは、認証、練習データの同期、アカウント管理、サポートのために使用します。認証、メール、ホスティング、データベースへの保存にはサービス提供事業者の協力を得ています。AppleまたはGoogleを選んだ場合、サインインは選択したプロバイダが処理します。呼吸データを広告に使用することはありません。",
       ] },
       { heading: "端末の機能", paragraphs: [
-        "音声と触覚フィードバックはお使いの端末で再生されます。アプリはマイク、HealthKit、正確な位置情報、連絡先、写真を使用しません。",
+        "音声と触覚フィードバックはお使いの端末で再生されます。アプリはマイク、正確な位置情報、連絡先、写真を使用しません。iOSでは、希望する場合に完了したセッションをヘルスケアにマインドフル時間として記録できます。ヘルスケアのデータは読み取りません。毎日のリマインダーと該当する呼吸法の設定は端末内に保存されます。アプリの設定でヘルスケアをオンにするか、リマインダーを保存したときにのみ許可を求めます。どちらの機能も同じ画面でオフにできます。",
       ] },
       { heading: "利用者の選択とデータの削除", paragraphs: [
         "サインインは任意です。アカウントを削除するには、アカウントメニューを開き、「アカウントを削除」を選びます。送信されたメールのリンクから削除を確定してください。確定後、アカウントと同期済みの練習データを削除します。端末に保存された練習データを消すには、アプリを削除してください。",
@@ -188,7 +188,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "it-IT": {
     title: "Informativa sulla privacy di Deep Breathing per iOS",
-    updated: "Ultimo aggiornamento l’8 ottobre 2026.",
+    updated: "Ultimo aggiornamento il 27 dicembre 2026.",
     scope: "Questa informativa si applica all’app Deep Breathing: Calm & Sleep per iOS dalla versione 1.0.1 in poi.",
     sections: [
       { heading: "Pratica senza account", paragraphs: [
@@ -205,7 +205,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Usiamo i dati dell’account e della pratica sincronizzata per l’autenticazione, la sincronizzazione, la gestione dell’account e l’assistenza. I fornitori di servizi ci aiutano con autenticazione, email, hosting e archiviazione nei database. Apple o Google gestisce l’accesso quando scegli il relativo fornitore. Non usiamo i dati sulla respirazione per la pubblicità.",
       ] },
       { heading: "Funzionalità del dispositivo", paragraphs: [
-        "L’audio e il feedback aptico sono riprodotti sul dispositivo. L’app non usa il microfono, HealthKit, la posizione precisa, i contatti o le foto.",
+        "L’audio e il feedback aptico sono riprodotti sul dispositivo. L’app non usa il microfono, la posizione precisa, i contatti o le foto. Su iOS puoi salvare le sessioni completate come minuti di mindfulness in Salute di Apple. Non leggiamo mai i dati di Salute. I promemoria giornalieri e le relative impostazioni degli esercizi restano sul dispositivo. Chiediamo il permesso solo quando attivi Salute o salvi un promemoria nelle impostazioni dell’app. Lì puoi disattivare ogni funzione.",
       ] },
       { heading: "Le tue scelte e la cancellazione dei dati", paragraphs: [
         "L’accesso è facoltativo. Per eliminare l’account, apri il menu dell’account e scegli «Elimina account». Conferma l’eliminazione tramite il link che ti inviamo via email. Dopo la conferma eliminiamo l’account e i dati di pratica sincronizzati. Elimina l’app per rimuovere i dati di pratica salvati sul dispositivo.",
@@ -216,7 +216,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "nl-NL": {
     title: "Privacybeleid voor Deep Breathing op iOS",
-    updated: "Laatst bijgewerkt op 8 oktober 2026.",
+    updated: "Laatst bijgewerkt op 27 december 2026.",
     scope: "Dit beleid geldt voor de iOS-app Deep Breathing: Calm & Sleep vanaf versie 1.0.1.",
     sections: [
       { heading: "Oefenen zonder account", paragraphs: [
@@ -233,7 +233,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "We gebruiken accountgegevens en gesynchroniseerde oefengegevens voor authenticatie, synchronisatie van oefeningen, accountbeheer en ondersteuning. Dienstverleners helpen ons met authenticatie, e-mail, hosting en gegevensopslag in databases. Als je Apple of Google kiest, regelt die aanbieder het inloggen. We gebruiken geen ademhalingsgegevens voor advertenties.",
       ] },
       { heading: "Apparaatfuncties", paragraphs: [
-        "Geluid en trillingen worden op je apparaat afgespeeld. De app gebruikt geen microfoon, HealthKit, nauwkeurige locatie, contacten of foto’s.",
+        "Geluid en trillingen worden op je apparaat afgespeeld. De app gebruikt geen microfoon, nauwkeurige locatie, contacten of foto’s. Op iOS kun je voltooide sessies als mindfulnessminuten bewaren in Apple Gezondheid. We lezen nooit gegevens uit Gezondheid. Dagelijkse herinneringen en de bijbehorende oefeninstellingen blijven op je apparaat. We vragen alleen toestemming wanneer je in de appinstellingen Gezondheid inschakelt of een herinnering bewaart. Daar kun je elke functie ook uitschakelen.",
       ] },
       { heading: "Je keuzes en het verwijderen van gegevens", paragraphs: [
         "Inloggen is optioneel. Om je account te verwijderen, open je het accountmenu en kies je ‘Account verwijderen’. Bevestig de verwijdering via de link die we je per e-mail sturen. Na bevestiging verwijderen we je account en de gesynchroniseerde oefengegevens. Verwijder de app om lokaal opgeslagen oefengegevens te wissen.",
@@ -244,7 +244,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "pl-PL": {
     title: "Polityka prywatności Deep Breathing na iOS",
-    updated: "Ostatnia aktualizacja: 8 października 2026 r.",
+    updated: "Ostatnia aktualizacja: 27 grudnia 2026 r.",
     scope: "Ta polityka dotyczy aplikacji Deep Breathing: Calm & Sleep na iOS od wersji 1.0.1.",
     sections: [
       { heading: "Ćwiczenia bez konta", paragraphs: [
@@ -261,7 +261,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Danych konta i zsynchronizowanych danych ćwiczeń używamy do uwierzytelniania, synchronizacji ćwiczeń, zarządzania kontem oraz udzielania pomocy. Dostawcy usług pomagają nam w uwierzytelnianiu, obsłudze poczty elektronicznej, hostingu i przechowywaniu danych w bazach. Jeśli wybierzesz Apple lub Google, wybrany dostawca obsłuży logowanie. Nie używamy danych dotyczących oddychania do celów reklamowych.",
       ] },
       { heading: "Funkcje urządzenia", paragraphs: [
-        "Dźwięk i wibracje są odtwarzane na Twoim urządzeniu. Aplikacja nie używa mikrofonu, HealthKit, dokładnej lokalizacji, kontaktów ani zdjęć.",
+        "Dźwięk i wibracje są odtwarzane na Twoim urządzeniu. Aplikacja nie używa mikrofonu, dokładnej lokalizacji, kontaktów ani zdjęć. W systemie iOS możesz zapisywać ukończone sesje jako minuty uważności w aplikacji Zdrowie. Nigdy nie odczytujemy danych z tej aplikacji. Codzienne przypomnienia i powiązane ustawienia ćwiczeń pozostają na urządzeniu. O zgodę prosimy tylko po włączeniu integracji z aplikacją Zdrowie lub zapisaniu przypomnienia w ustawieniach aplikacji. Tam też możesz wyłączyć każdą z tych funkcji.",
       ] },
       { heading: "Twoje wybory i usuwanie danych", paragraphs: [
         "Logowanie jest opcjonalne. Aby usunąć konto, otwórz menu konta i wybierz „Usuń konto”. Potwierdź usunięcie za pomocą linku, który wyślemy Ci e-mailem. Po potwierdzeniu usuniemy konto i zsynchronizowane dane ćwiczeń. Usuń aplikację, aby skasować dane ćwiczeń zapisane na urządzeniu.",
@@ -272,7 +272,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
   },
   "sv-SE": {
     title: "Integritetspolicy för Deep Breathing på iOS",
-    updated: "Senast uppdaterad den 8 oktober 2026.",
+    updated: "Senast uppdaterad den 27 december 2026.",
     scope: "Den här policyn gäller iOS-appen Deep Breathing: Calm & Sleep från och med version 1.0.1.",
     sections: [
       { heading: "Öva utan konto", paragraphs: [
@@ -289,7 +289,7 @@ const policy: Record<LocaleCode, IosPrivacyCopy> = {
         "Vi använder kontouppgifter och synkade övningsdata för autentisering, synkning av övningar, kontohantering och support. Tjänsteleverantörer hjälper oss med autentisering, e-post, webbhotell och databaslagring. Apple eller Google hanterar inloggningen när du väljer den leverantören. Vi använder inte andningsdata för reklam.",
       ] },
       { heading: "Enhetens funktioner", paragraphs: [
-        "Ljud och vibrationer spelas upp på din enhet. Appen använder inte mikrofonen, HealthKit, exakt platsinformation, kontakter eller bilder.",
+        "Ljud och vibrationer spelas upp på din enhet. Appen använder inte mikrofonen, exakt platsinformation, kontakter eller bilder. På iOS kan du välja att spara avslutade pass som mindfulnessminuter i Apple Hälsa. Vi läser aldrig data från Hälsa. Dagliga påminnelser och tillhörande övningsinställningar stannar på enheten. Vi ber bara om tillstånd när du aktiverar Hälsa eller sparar en påminnelse i appens inställningar. Där kan du stänga av varje funktion för sig.",
       ] },
       { heading: "Dina val och radering av uppgifter", paragraphs: [
         "Du väljer själv om du vill logga in. Öppna kontomenyn och välj ”Radera konto” för att ta bort ditt konto. Bekräfta raderingen via länken som vi skickar med e-post. Efter bekräftelsen raderar vi kontot och synkade övningsdata. Ta bort appen för att radera övningsdata som sparats på enheten.",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "locale": "en-us",
   "routeCount": 56,
-  "stringCount": 6046,
+  "stringCount": 6060,
   "families": {
     "breathe": {
       "_shared": {
@@ -31563,8 +31563,8 @@
             "sha256": "5c99c329e170834e3acb8af54691f3c95f065489c02573e55e6f2218161d63c7"
           },
           "/sections/device/body": {
-            "text": "Audio and haptics are generated or played on your device. We do not use the microphone, HealthKit, precise location, contacts, photos, or the advertising identifier.",
-            "sha256": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65"
+            "text": "Audio and haptics are generated or played on your device. We do not use the microphone, precise location, contacts, photos, or the advertising identifier. On iOS, you can opt in to save completed sessions as Mindful Minutes in Apple Health. We never read Health data. Daily reminders and their exercise settings stay on your device. We ask for permission only when you turn on Apple Health or save a reminder in the app’s settings. You can turn either feature off there.",
+            "sha256": "44dec5f92391acd1998dd01d2d540cb0870103932888a71cda0cc6b93ffaedef"
           },
           "/sections/thirdParty/title": {
             "text": "Third-party links",
@@ -37293,7 +37293,19 @@
           "breathing_pace": null,
           "muted": null,
           "duration_seconds_short": null,
-          "duration_minutes_short": null
+          "duration_minutes_short": null,
+          "health_title": null,
+          "health_detail": null,
+          "health_denied": null,
+          "health_unavailable": null,
+          "health_error": null,
+          "reminder_title": null,
+          "reminder_body": null,
+          "reminder_save": null,
+          "reminder_remove": null,
+          "reminder_denied": null,
+          "reminder_error": null,
+          "reminder_use_current": null
         },
         "messages": {
           "/modes": {
@@ -37715,6 +37727,54 @@
           "/duration_minutes_short": {
             "text": "{n} min",
             "sha256": "913185ba21fbe409494debb11eaeaad2fea9ccc97bc227f813f3884faf0d317d"
+          },
+          "/health_title": {
+            "text": "Apple Health",
+            "sha256": "a2ea37de4fe8b6c870d2045ea28fe3426a13e689ac123d379010e57da0f83cca"
+          },
+          "/health_detail": {
+            "text": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+            "sha256": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e"
+          },
+          "/health_denied": {
+            "text": "Allow Deep Breathing to write Mindful Minutes in the Health app.",
+            "sha256": "7bbb5ee02e877b426cd6d68ef91d059e8ba1ca53c14ccf05462134128fff473c"
+          },
+          "/health_unavailable": {
+            "text": "Apple Health is unavailable on this device.",
+            "sha256": "10cc704e299786e5e2810c7499f572c939484c844dce73cc093c9f1d15a3398a"
+          },
+          "/health_error": {
+            "text": "Couldn’t save to Apple Health.",
+            "sha256": "ecd320cfab941dce04737090b77276eaadc3606f75300dcd9faa33159cdc1865"
+          },
+          "/reminder_title": {
+            "text": "Daily reminder",
+            "sha256": "0811d862679ac450303a04563e9201711fdb483cbf5b8970c28c95389124fa1d"
+          },
+          "/reminder_body": {
+            "text": "Take a moment to breathe.",
+            "sha256": "4cc5d92eab4015fc630a95ed2db5d74001569d0d21d1b7a0994633c94aec5da5"
+          },
+          "/reminder_save": {
+            "text": "Save reminder",
+            "sha256": "ac7f6759f63ea99e40163d6914023108dbf80ac6569caa6018b8cc594189b22a"
+          },
+          "/reminder_remove": {
+            "text": "Remove reminder",
+            "sha256": "aab6824ce696ab2bf9328eb5f6050fd8bf939c28184d4a50417a97e8119369b5"
+          },
+          "/reminder_denied": {
+            "text": "Allow notifications in Settings.",
+            "sha256": "3220c0a53ec2c0e2538229fe7797e495636422e69439b16af671a1669639e337"
+          },
+          "/reminder_error": {
+            "text": "Couldn’t save the reminder. Try again.",
+            "sha256": "224a4c99feeb221101d36e4558804e02744e992424cc43ce0d86fd8a22587768"
+          },
+          "/reminder_use_current": {
+            "text": "Use current exercise and settings",
+            "sha256": "672d6f8a5e5b6730c69b0d299867ad8abcfed73d5e9cf009a0b0f4f0b49ef175"
           }
         }
       },
@@ -37763,7 +37823,9 @@
       "infoPlist": {
         "template": {
           "CFBundleDisplayName": null,
-          "NSMicrophoneUsageDescription": null
+          "NSMicrophoneUsageDescription": null,
+          "NSHealthUpdateUsageDescription": null,
+          "NSHealthShareUsageDescription": null
         },
         "messages": {
           "/CFBundleDisplayName": {
@@ -37773,6 +37835,14 @@
           "/NSMicrophoneUsageDescription": {
             "text": "Deep Breathing does not record audio or request microphone access. This key is required because the audio playback engine links a library that references microphone APIs.",
             "sha256": "f79044e883fa1c776f2a8b9df4bf86c6782de735269f751ca016e236a33ad375"
+          },
+          "/NSHealthUpdateUsageDescription": {
+            "text": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+            "sha256": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e"
+          },
+          "/NSHealthShareUsageDescription": {
+            "text": "Save completed sessions as Mindful Minutes in Apple Health. Deep Breathing never reads your health data.",
+            "sha256": "3d50c12d5a4a04df46772bd5f6e0ea68d128a124299e8eef38531bfd868abb6e"
           }
         }
       }

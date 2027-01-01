@@ -7,7 +7,6 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
-  useAnimatedValue,
   AccessibilityInfo,
   AppState,
   BackHandler,
@@ -162,9 +161,9 @@ export default function HomeScreen() {
     committedDomOwnerRef.current = owner;
     setDomOwnerGeneration(generation);
   }, []);
-  const edgeGlowOpacity = useAnimatedValue(0);
-  const accountButtonOpacity = useAnimatedValue(0);
-  const launchBackdropOpacity = useAnimatedValue(1);
+  const [edgeGlowOpacity] = useState(() => new Animated.Value(0));
+  const [accountButtonOpacity] = useState(() => new Animated.Value(0));
+  const [launchBackdropOpacity] = useState(() => new Animated.Value(1));
   const initialChromeSettledRef = useRef(false);
   const splashHiddenRef = useRef(false);
   const launchT0Ref = useRef<number | null>(null);
@@ -763,6 +762,13 @@ export default function HomeScreen() {
       name === 'persist' &&
       !eventOwnerGenerationAccepted
     ) {
+      return;
+    }
+    if (name === 'reminder_open' && eventOwnerGenerationAccepted) {
+      setSelectedMode(params?.mode);
+      setSummaryData(null);
+      setAccountOpen(false);
+      modesRef.current?.collapse();
       return;
     }
     if (name === 'native_launch_ready') {

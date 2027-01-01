@@ -3,45 +3,45 @@
     "privacy": {
       "catalogBindings": 13,
       "expectedMessages": 32,
-      "gapBindings": 3,
+      "gapBindings": 2,
       "locales": {
         "de-de": {
           "path": "messages/privacy/de-de.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "be750741669e041c8acef43e5438182f07833e2714998ff69c65f78160d7fe61"
+          "sha256": "9c693cbbaf0f733929601cce4cfb256b6b3321b155dce1dda7c97dbdfecd7e1e"
         },
         "es-es": {
           "path": "messages/privacy/es-es.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "17d72d06062dea73ca222c06a7e0b96ae945eeacf01a8f29f5227303bdf64141"
+          "sha256": "fb3ab8f021ac89f740d1db34ccdf3e7e9f1d9a5fcb57fd50e37c1189f00809b1"
         },
         "fr-fr": {
           "path": "messages/privacy/fr-fr.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "c18a1fc8288d34b7e1a82ac6ce12ad1cd4a3fb1e04777a54afbe6ec7e16b5f5f"
+          "sha256": "1ce192e6f191ff14101ec00995846fa6111030e3dec0835108b4feee826b7a5b"
         },
         "ja-jp": {
           "path": "messages/privacy/ja-jp.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "45972a199bdaf75df30217ab314bbdea951305b8daf0822f0aca3b57269b81b5"
+          "sha256": "f9b8f41c20bbe0cd294a91e01be18ae7cb154fd2af168b8b525560f73d0306ea"
         },
         "pt-br": {
           "path": "messages/privacy/pt-br.json",
           "publishable": true,
           "resolvedMessages": 32,
-          "sha256": "c21145928784fdd3d3474e7d69d2f10c080b1d0c0faa85667de615f38924a6c6"
+          "sha256": "6b4d1b7a8d2d548ed34496b35f4d774e6bfd5b9d81c08cda49aef619d8a8d5e1"
         }
       },
       "mirrorBindings": 2,
-      "renderedGapCells": 15,
-      "replacementBindings": 14,
-      "replacementCells": 70,
+      "renderedGapCells": 10,
+      "replacementBindings": 15,
+      "replacementCells": 75,
       "reviewedGapCells": 15,
-      "staleGapCells": 0
+      "staleGapCells": 5
     },
     "support": {
       "catalogBindings": 5,

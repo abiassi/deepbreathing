@@ -4,13 +4,16 @@ import { ActionSheetIOS, Pressable, ScrollView, StyleSheet, Text, View, findNode
 import { LinearGradient } from 'expo-linear-gradient';
 import { BREATHING_PATTERNS, CALIBRATION_MIN_EXHALE_SECONDS, ModeName, WIM_HOF_PROTOCOL } from '@resonance/domain';
 
+import { practice } from '../../breathing/practice';
 import { MOBILE_LOCALES } from '../../i18n/generated-translations';
 import { useMobileLocale } from '../../i18n/useMobileLocale';
 import { metrics, palette, type MobileTheme } from '../mobile-theme';
 import { BreathCalibrator } from './BreathCalibrator';
+import { HealthSetting } from './HealthSetting';
 import { Icon } from './Icon';
 import { PaceSlider } from './PaceSlider';
 import { PanelButton } from './PanelButton';
+import { ReminderButton } from './ReminderButton';
 import { tokens } from './theme';
 
 interface Props {
@@ -22,6 +25,7 @@ interface Props {
   soundscape: StudioSoundscape;
   onSoundscapeChange: (value: StudioSoundscape) => void;
   muted: boolean;
+  duration: number | null;
   sessionSeconds: number;
   reduceMotion: boolean;
   formatDecimal: (value: number) => string;
@@ -33,7 +37,7 @@ interface Props {
 }
 
 export function SettingsPanel({
-  theme, scale, insets, mode, speed, soundscape, onSoundscapeChange, muted, sessionSeconds, reduceMotion, formatDecimal, onSpeed, onHaptic, onToggleMute,
+  theme, scale, insets, mode, speed, soundscape, onSoundscapeChange, muted, duration, sessionSeconds, reduceMotion, formatDecimal, onSpeed, onHaptic, onToggleMute,
   onToggleTheme, onClose,
 }: Props) {
   const { bcp47, tRuntime: t, tShell, modeInfo, override, setOverride } = useMobileLocale();
@@ -183,6 +187,13 @@ export function SettingsPanel({
               </>
             )}
           </View>
+
+          {practice && (
+            <View style={[card, { gap: rem(1) }]}>
+              <HealthSetting theme={theme} />
+              <ReminderButton theme={theme} setup={{ mode, speed, duration, muted, soundscape }} />
+            </View>
+          )}
 
           <View style={[card, { gap: rem(0.5) }]}>
             <Text allowFontScaling={false} style={heading}>{t('ui.language')}</Text>

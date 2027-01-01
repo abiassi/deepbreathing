@@ -117,11 +117,6 @@
       "messagePath": "sections.device.title",
       "reviewedSourceHash": "5c99c329e170834e3acb8af54691f3c95f065489c02573e55e6f2218161d63c7",
       "placementId": "b6e7325c-d55d-4fed-9967-f9f460f05b46"
-    },
-    {
-      "messagePath": "sections.device.body",
-      "reviewedSourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
-      "placementId": "3e3145d4-5921-4996-938d-75690c554220"
     }
   ],
   "mirrors": [
@@ -138,5 +133,13 @@
       "reason": "The breadcrumb current label duplicates the visible title."
     }
   ],
-  "staleGaps": []
+  "staleGaps": [
+    {
+      "reviewedSourceHash": "4595b885ab1b539a4bab43628e1a169be813f7cbbbd352772500495abfed9f65",
+      "placementId": "3e3145d4-5921-4996-938d-75690c554220",
+      "sourceText": "Audio and haptics are generated or played on your device. We do not use the microphone, HealthKit, precise location, contacts, photos, or the advertising identifier.",
+      "classification": "superseded",
+      "reason": "The iOS app now supports optional write-only HealthKit access."
+    }
+  ]
 }

@@ -39,7 +39,7 @@
     },
     "device": {
       "title": "Functies van je apparaat",
-      "body": "Je apparaat maakt of speelt de geluiden en trillingen af. We gebruiken je microfoon, HealthKit, precieze locatie, contacten, foto's en advertentie-ID niet."
+      "body": "Je apparaat maakt of speelt de geluiden en trillingen af. We gebruiken je microfoon, precieze locatie, contacten, foto's en advertentie-ID niet. Op iOS kun je voltooide sessies als mindfulnessminuten bewaren in Apple Gezondheid. We lezen nooit gegevens uit Gezondheid. Dagelijkse herinneringen en de bijbehorende oefeninstellingen blijven op je apparaat. We vragen alleen toestemming wanneer je in de appinstellingen Gezondheid inschakelt of een herinnering bewaart. Daar kun je elke functie ook uitschakelen."
     },
     "thirdParty": {
       "title": "Links naar andere websites",
